@@ -1222,3 +1222,11 @@ msgstr "列なし：この枠は空のままです。"
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "列を移動：上下で運び、OK で置きます。"
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "このフォルダーには何もありません。OK で別のフォルダーを選びます。"

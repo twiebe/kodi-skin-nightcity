@@ -1222,3 +1222,11 @@ msgstr "Žádná řada: pozice zůstane prázdná."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Přesune řadu: Nahoru a Dolů ji nesou, OK ji položí."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Načítání…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "V této složce nic není. OK vybere jinou."

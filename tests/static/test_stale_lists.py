@@ -155,7 +155,8 @@ def test_row_box_waits_for_fresh_items():
     defaults = {p.get('name'): p.get('default') for p in box.findall('param')}
     assert defaults['fresh'] == defaults['freshrow'] == 'true'
     group = box.find('definition/control')
-    assert group.findtext('visible') == ('[Integer.IsGreater(Container($PARAM[loader]).NumItems,0) + [$PARAM[fresh]]]'
+    # keep: a custom row stays with a card that says why it has no items
+    assert group.findtext('visible') == ('[$PARAM[keep]] | [Integer.IsGreater(Container($PARAM[loader]).NumItems,0) + [$PARAM[fresh]]]'
                                          ' | [Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)]')
     row = next(c for c in group.iter('control') if c.get('id') == '$PARAM[id]')
     assert row.findtext('visible') == '!$PARAM[wait] | [Integer.IsGreater(Container($PARAM[loader]).NumItems,0) + [$PARAM[fresh]]]'

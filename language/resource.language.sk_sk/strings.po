@@ -1222,3 +1222,11 @@ msgstr "Žiadny rad: miesto zostane prázdne."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Presunie rad: Hore a Dole ho nesú, OK ho položí."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Načítava sa…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "V tomto priečinku nič nie je. OK vyberie iný."

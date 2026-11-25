@@ -1,4 +1,5 @@
-"""The top folder holds one folder and two titles, the folder five titles; nothing plays."""
+"""The top folder holds one folder and two titles, the folder five titles, ?folder=empty nothing;
+nothing plays."""
 import sys
 
 import xbmcgui
@@ -14,7 +15,9 @@ def title(name):
     xbmcplugin.addDirectoryItem(HANDLE, BASE + '?play=' + name.replace(' ', '_'), item, isFolder=False)
 
 
-if QUERY == '?folder=picks':
+if QUERY == '?folder=empty':
+    pass
+elif QUERY == '?folder=picks':
     for n in range(1, 6):
         title('Neon pick {}'.format(n))
 else:

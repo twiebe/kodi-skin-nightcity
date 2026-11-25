@@ -1222,3 +1222,11 @@ msgstr "Keine Reihe: der Platz bleibt leer."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Verschiebt die Reihe: Hoch und Runter tragen sie, OK legt sie ab."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Lädt …"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Nichts in diesem Ordner. OK wählt einen anderen."

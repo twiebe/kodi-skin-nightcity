@@ -1350,10 +1350,12 @@
              item (SplitLoader) -->
         <param name="split" default="RowNoSplit"/>
         <param name="splitloader" default=""/>
+        <!-- keep: shown without items too (a custom row: CustomRowEmpty in nested says why) -->
+        <param name="keep" default="false"/>
         <definition>
             <control type="group" id="$PARAM[group]">
                 <height>468</height>
-                <visible>[Integer.IsGreater(Container($PARAM[loader]).NumItems,0) + [$PARAM[fresh]]] | [Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)]</visible>
+                <visible>[$PARAM[keep]] | [Integer.IsGreater(Container($PARAM[loader]).NumItems,0) + [$PARAM[fresh]]] | [Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)]</visible>
                 <include content="$PARAM[header]">
                     <param name="label" value="$PARAM[label]"/>
                     <param name="num" value="$PARAM[num]"/>
@@ -1374,6 +1376,7 @@
                     <textcolor>state_text</textcolor>
                     <selectedcolor>state_text</selectedcolor>
                     <label>$INFO[Container($PARAM[id]).CurrentItem]/$INFO[Container($PARAM[id]).NumItems]</label>
+                    <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0)</visible>
                 </control>
                 <control type="list" id="$PARAM[id]">
                     <left>LookRowListLeft</left>
@@ -1428,6 +1431,66 @@
                 </control>
                 <!-- extra controls, e.g. tabs in the top line instead of the title -->
                 <nested/>
+            </control>
+        </definition>
+    </include>
+
+    <!-- A custom row without items (RowBox nested, keep): one card in the place of the first
+         that says it is loading (waiting: the add-on has not started yet) or that the folder
+         gave nothing; OK on it picks another folder (scripts/nightcity.py folder_pick_slot) -->
+    <include name="CustomRowEmpty">
+        <param name="id"/>
+        <param name="loader"/>
+        <param name="up"/>
+        <param name="down"/>
+        <param name="waiting"/>
+        <param name="onclick"/>
+        <definition>
+            <!-- the size of a card: the focus zoom centres on the group -->
+            <control type="group">
+                <left>64</left>
+                <top>78</top>
+                <width>200</width>
+                <height>300</height>
+                <visible>!Integer.IsGreater(Container($PARAM[loader]).NumItems,0)</visible>
+                <include content="CutCard">
+                    <param name="image" value=""/>
+                    <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                    <control type="textbox">
+                        <left>16</left>
+                        <top>16</top>
+                        <width>168</width>
+                        <height>268</height>
+                        <font>font_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <label>$LOCALIZE[31709]</label>
+                        <visible>[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating</visible>
+                    </control>
+                    <control type="textbox">
+                        <left>16</left>
+                        <top>16</top>
+                        <width>168</width>
+                        <height>268</height>
+                        <font>font_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <label>$LOCALIZE[31710]</label>
+                        <visible>![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating</visible>
+                    </control>
+                </include>
+                <control type="button" id="$PARAM[id]">
+                    <width>200</width>
+                    <height>300</height>
+                    <label/>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <onup>$PARAM[up]</onup>
+                    <ondown>$PARAM[down]</ondown>
+                    <onclick>$PARAM[onclick]</onclick>
+                </control>
             </control>
         </definition>
     </include>

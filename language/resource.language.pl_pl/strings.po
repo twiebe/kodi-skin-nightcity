@@ -1222,3 +1222,11 @@ msgstr "Brak rzędu: miejsce pozostaje puste."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Przenosi rząd: Góra i Dół go niosą, OK go odkłada."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Wczytywanie…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "W tym folderze nic nie ma. OK wybiera inny."

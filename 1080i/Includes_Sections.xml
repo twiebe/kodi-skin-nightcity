@@ -18,6 +18,7 @@
         <param name="up"/>
         <param name="down" default="noop"/>
         <param name="custom"/>
+        <param name="customwait"/>
         <param name="def_continue" default="false"/>
         <param name="def_nextup" default="false"/>
         <param name="def_combo" default="false"/>
@@ -377,6 +378,15 @@
                 <param name="wait" value="true"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
+                <param name="keep" value="true"/>
+                <include content="CustomRowEmpty">
+                    <param name="id" value="928$PARAM[n]"/>
+                    <param name="loader" value="922$PARAM[n]"/>
+                    <param name="up" value="$PARAM[up]"/>
+                    <param name="down" value="$PARAM[down]"/>
+                    <param name="waiting" value="$PARAM[customwait]"/>
+                    <param name="onclick" value="NotifyAll(nightcity,folder_pick_slot:home:$PARAM[n])"/>
+                </include>
             </include>
             <include content="SlotPlaceholder" condition="![[String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),continue) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_continue]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),nextup) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_nextup]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),combo) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_combo]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),newmovies) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_newmovies]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),newepisodes) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_newepisodes]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),genres) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_genres]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),random) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_random]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),toprated) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_toprated]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),favourites) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_favourites]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),trending) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_trending]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),recent) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_recent]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_custom]]]]">
                 <param name="id" value="921$PARAM[n]"/>
@@ -473,6 +483,7 @@
                 <param name="num" value="$VAR[RowNumber_home_1]"/>
                 <param name="up" value="$PARAM[up]"/>
                 <param name="custom" value="$VAR[CustomPath_home_1]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot1.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),3)"/>
                 <param name="down" value="9212"/>
                 <param name="def_combo" value="true"/>
             </include>
@@ -481,6 +492,7 @@
                 <param name="num" value="$VAR[RowNumber_home_2]"/>
                 <param name="up" value="9211"/>
                 <param name="custom" value="$VAR[CustomPath_home_2]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot2.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),4)"/>
                 <param name="down" value="9213"/>
                 <param name="def_newmovies" value="true"/>
             </include>
@@ -489,6 +501,7 @@
                 <param name="num" value="$VAR[RowNumber_home_3]"/>
                 <param name="up" value="9212"/>
                 <param name="custom" value="$VAR[CustomPath_home_3]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot3.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),5)"/>
                 <param name="down" value="9214"/>
                 <param name="def_newepisodes" value="true"/>
             </include>
@@ -497,6 +510,7 @@
                 <param name="num" value="$VAR[RowNumber_home_4]"/>
                 <param name="up" value="9213"/>
                 <param name="custom" value="$VAR[CustomPath_home_4]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot4.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),6)"/>
                 <param name="down" value="9215"/>
             </include>
             <include content="HomeSlot">
@@ -504,6 +518,7 @@
                 <param name="num" value="$VAR[RowNumber_home_5]"/>
                 <param name="up" value="9214"/>
                 <param name="custom" value="$VAR[CustomPath_home_5]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot5.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),7)"/>
                 <param name="down" value="9216"/>
             </include>
             <include content="HomeSlot">
@@ -511,6 +526,7 @@
                 <param name="num" value="$VAR[RowNumber_home_6]"/>
                 <param name="up" value="9215"/>
                 <param name="custom" value="$VAR[CustomPath_home_6]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot6.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),8)"/>
                 <param name="down" value="9217"/>
             </include>
             <include content="HomeSlot">
@@ -518,6 +534,7 @@
                 <param name="num" value="$VAR[RowNumber_home_7]"/>
                 <param name="up" value="9216"/>
                 <param name="custom" value="$VAR[CustomPath_home_7]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot7.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),9)"/>
                 <param name="down" value="9218"/>
             </include>
             <include content="HomeSlot">
@@ -525,6 +542,7 @@
                 <param name="num" value="$VAR[RowNumber_home_8]"/>
                 <param name="up" value="9217"/>
                 <param name="custom" value="$VAR[CustomPath_home_8]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot8.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),10)"/>
                 <param name="down" value="9219"/>
             </include>
             <include content="HomeSlot">
@@ -532,6 +550,7 @@
                 <param name="num" value="$VAR[RowNumber_home_9]"/>
                 <param name="up" value="9218"/>
                 <param name="custom" value="$VAR[CustomPath_home_9]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot9.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),11)"/>
                 <param name="down" value="92110"/>
             </include>
             <include content="HomeSlot">
@@ -539,6 +558,7 @@
                 <param name="num" value="$VAR[RowNumber_home_10]"/>
                 <param name="up" value="9219"/>
                 <param name="custom" value="$VAR[CustomPath_home_10]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot10.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),12)"/>
                 <param name="down" value="92111"/>
             </include>
             <include content="HomeSlot">
@@ -546,6 +566,7 @@
                 <param name="num" value="$VAR[RowNumber_home_11]"/>
                 <param name="up" value="92110"/>
                 <param name="custom" value="$VAR[CustomPath_home_11]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot11.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),13)"/>
                 <param name="down" value="92112"/>
             </include>
             <include content="HomeSlot">
@@ -553,6 +574,7 @@
                 <param name="num" value="$VAR[RowNumber_home_12]"/>
                 <param name="up" value="92111"/>
                 <param name="custom" value="$VAR[CustomPath_home_12]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot12.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),14)"/>
             </include>
         </definition>
     </include>
@@ -689,6 +711,7 @@
         <param name="up"/>
         <param name="down" default="noop"/>
         <param name="custom"/>
+        <param name="customwait"/>
         <param name="def_continue" default="false"/>
         <param name="def_newmovies" default="false"/>
         <param name="def_random" default="false"/>
@@ -840,6 +863,15 @@
                 <param name="wait" value="true"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
+                <param name="keep" value="true"/>
+                <include content="CustomRowEmpty">
+                    <param name="id" value="948$PARAM[n]"/>
+                    <param name="loader" value="942$PARAM[n]"/>
+                    <param name="up" value="$PARAM[up]"/>
+                    <param name="down" value="$PARAM[down]"/>
+                    <param name="waiting" value="$PARAM[customwait]"/>
+                    <param name="onclick" value="NotifyAll(nightcity,folder_pick_slot:movies:$PARAM[n])"/>
+                </include>
             </include>
             <include content="SlotPlaceholder" condition="![[String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),continue) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_continue]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),newmovies) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_newmovies]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),random) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_random]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),toprated) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_toprated]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),genres) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_genres]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),sets) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_sets]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),trending) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_trending]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_custom]]]]">
                 <param name="id" value="941$PARAM[n]"/>
@@ -882,6 +914,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_1]"/>
                 <param name="up" value="$PARAM[up]"/>
                 <param name="custom" value="$VAR[CustomPath_movies_1]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot1.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),3)"/>
                 <param name="down" value="9412"/>
                 <param name="def_newmovies" value="true"/>
             </include>
@@ -890,6 +923,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_2]"/>
                 <param name="up" value="9411"/>
                 <param name="custom" value="$VAR[CustomPath_movies_2]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot2.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),4)"/>
                 <param name="down" value="9413"/>
                 <param name="def_continue" value="true"/>
             </include>
@@ -898,6 +932,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_3]"/>
                 <param name="up" value="9412"/>
                 <param name="custom" value="$VAR[CustomPath_movies_3]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot3.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),5)"/>
                 <param name="down" value="9414"/>
                 <param name="def_genres" value="true"/>
             </include>
@@ -906,6 +941,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_4]"/>
                 <param name="up" value="9413"/>
                 <param name="custom" value="$VAR[CustomPath_movies_4]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot4.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),6)"/>
                 <param name="down" value="9415"/>
             </include>
             <include content="MoviesSlot">
@@ -913,6 +949,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_5]"/>
                 <param name="up" value="9414"/>
                 <param name="custom" value="$VAR[CustomPath_movies_5]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot5.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),7)"/>
                 <param name="down" value="9416"/>
             </include>
             <include content="MoviesSlot">
@@ -920,6 +957,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_6]"/>
                 <param name="up" value="9415"/>
                 <param name="custom" value="$VAR[CustomPath_movies_6]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot6.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),8)"/>
                 <param name="down" value="9417"/>
             </include>
             <include content="MoviesSlot">
@@ -927,6 +965,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_7]"/>
                 <param name="up" value="9416"/>
                 <param name="custom" value="$VAR[CustomPath_movies_7]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot7.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),9)"/>
                 <param name="down" value="9418"/>
             </include>
             <include content="MoviesSlot">
@@ -934,6 +973,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_8]"/>
                 <param name="up" value="9417"/>
                 <param name="custom" value="$VAR[CustomPath_movies_8]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot8.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),10)"/>
                 <param name="down" value="9419"/>
             </include>
             <include content="MoviesSlot">
@@ -941,6 +981,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_9]"/>
                 <param name="up" value="9418"/>
                 <param name="custom" value="$VAR[CustomPath_movies_9]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot9.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),11)"/>
                 <param name="down" value="94110"/>
             </include>
             <include content="MoviesSlot">
@@ -948,6 +989,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_10]"/>
                 <param name="up" value="9419"/>
                 <param name="custom" value="$VAR[CustomPath_movies_10]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot10.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),12)"/>
                 <param name="down" value="94111"/>
             </include>
             <include content="MoviesSlot">
@@ -955,6 +997,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_11]"/>
                 <param name="up" value="94110"/>
                 <param name="custom" value="$VAR[CustomPath_movies_11]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot11.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),13)"/>
                 <param name="down" value="94112"/>
             </include>
             <include content="MoviesSlot">
@@ -962,6 +1005,7 @@
                 <param name="num" value="$VAR[RowNumber_movies_12]"/>
                 <param name="up" value="94111"/>
                 <param name="custom" value="$VAR[CustomPath_movies_12]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.movies.slot12.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),14)"/>
             </include>
         </definition>
     </include>
@@ -1098,6 +1142,7 @@
         <param name="up"/>
         <param name="down" default="noop"/>
         <param name="custom"/>
+        <param name="customwait"/>
         <param name="def_nextup" default="false"/>
         <param name="def_combo" default="false"/>
         <param name="def_newepisodes" default="false"/>
@@ -1231,6 +1276,15 @@
                 <param name="wait" value="true"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
+                <param name="keep" value="true"/>
+                <include content="CustomRowEmpty">
+                    <param name="id" value="958$PARAM[n]"/>
+                    <param name="loader" value="952$PARAM[n]"/>
+                    <param name="up" value="$PARAM[up]"/>
+                    <param name="down" value="$PARAM[down]"/>
+                    <param name="waiting" value="$PARAM[customwait]"/>
+                    <param name="onclick" value="NotifyAll(nightcity,folder_pick_slot:shows:$PARAM[n])"/>
+                </include>
             </include>
             <include content="SlotPlaceholder" condition="![[String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),nextup) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_nextup]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),combo) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_combo]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),newepisodes) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_newepisodes]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),inprogress) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_inprogress]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),genres) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_genres]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),trending) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_trending]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_custom]]]]">
                 <param name="id" value="951$PARAM[n]"/>
@@ -1285,6 +1339,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_1]"/>
                 <param name="up" value="$PARAM[up]"/>
                 <param name="custom" value="$VAR[CustomPath_shows_1]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot1.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),3)"/>
                 <param name="down" value="9512"/>
                 <param name="def_combo" value="true"/>
             </include>
@@ -1293,6 +1348,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_2]"/>
                 <param name="up" value="9511"/>
                 <param name="custom" value="$VAR[CustomPath_shows_2]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot2.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),4)"/>
                 <param name="down" value="9513"/>
                 <param name="def_newepisodes" value="true"/>
             </include>
@@ -1301,6 +1357,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_3]"/>
                 <param name="up" value="9512"/>
                 <param name="custom" value="$VAR[CustomPath_shows_3]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot3.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),5)"/>
                 <param name="down" value="9514"/>
             </include>
             <include content="ShowsSlot">
@@ -1308,6 +1365,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_4]"/>
                 <param name="up" value="9513"/>
                 <param name="custom" value="$VAR[CustomPath_shows_4]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot4.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),6)"/>
                 <param name="down" value="9515"/>
             </include>
             <include content="ShowsSlot">
@@ -1315,6 +1373,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_5]"/>
                 <param name="up" value="9514"/>
                 <param name="custom" value="$VAR[CustomPath_shows_5]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot5.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),7)"/>
                 <param name="down" value="9516"/>
             </include>
             <include content="ShowsSlot">
@@ -1322,6 +1381,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_6]"/>
                 <param name="up" value="9515"/>
                 <param name="custom" value="$VAR[CustomPath_shows_6]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot6.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),8)"/>
                 <param name="down" value="9517"/>
             </include>
             <include content="ShowsSlot">
@@ -1329,6 +1389,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_7]"/>
                 <param name="up" value="9516"/>
                 <param name="custom" value="$VAR[CustomPath_shows_7]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot7.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),9)"/>
                 <param name="down" value="9518"/>
             </include>
             <include content="ShowsSlot">
@@ -1336,6 +1397,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_8]"/>
                 <param name="up" value="9517"/>
                 <param name="custom" value="$VAR[CustomPath_shows_8]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot8.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),10)"/>
                 <param name="down" value="9519"/>
             </include>
             <include content="ShowsSlot">
@@ -1343,6 +1405,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_9]"/>
                 <param name="up" value="9518"/>
                 <param name="custom" value="$VAR[CustomPath_shows_9]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot9.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),11)"/>
                 <param name="down" value="95110"/>
             </include>
             <include content="ShowsSlot">
@@ -1350,6 +1413,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_10]"/>
                 <param name="up" value="9519"/>
                 <param name="custom" value="$VAR[CustomPath_shows_10]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot10.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),12)"/>
                 <param name="down" value="95111"/>
             </include>
             <include content="ShowsSlot">
@@ -1357,6 +1421,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_11]"/>
                 <param name="up" value="95110"/>
                 <param name="custom" value="$VAR[CustomPath_shows_11]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot11.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),13)"/>
                 <param name="down" value="95112"/>
             </include>
             <include content="ShowsSlot">
@@ -1364,6 +1429,7 @@
                 <param name="num" value="$VAR[RowNumber_shows_12]"/>
                 <param name="up" value="95111"/>
                 <param name="custom" value="$VAR[CustomPath_shows_12]"/>
+                <param name="customwait" value="String.StartsWith(Skin.String(nc.shows.slot12.path),plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),14)"/>
             </include>
         </definition>
     </include>

@@ -1222,3 +1222,11 @@ msgstr "Nessuna riga: lo spazio resta vuoto."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Sposta la riga: Su e Giù la portano, OK la posa."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Caricamento…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Niente in questa cartella. OK ne sceglie un'altra."

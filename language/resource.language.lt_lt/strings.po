@@ -1222,3 +1222,11 @@ msgstr "Be eilės: vieta lieka tuščia."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Perkelia eilę: Aukštyn ir Žemyn neša, OK padeda."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Įkeliama…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Šiame aplanke nieko nėra. OK parenka kitą."

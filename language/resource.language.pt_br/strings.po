@@ -1222,3 +1222,11 @@ msgstr "Sem fileira: o espaço fica vazio."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Move a fileira: Cima e Baixo a levam, OK a solta."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Carregando…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Nada nesta pasta. OK escolhe outra."

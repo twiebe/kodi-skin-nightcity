@@ -1222,3 +1222,11 @@ msgstr "Tanpa baris: slot tetap kosong."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Memindahkan baris: Atas dan Bawah membawanya, OK meletakkannya."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Memuat…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Tidak ada apa pun di folder ini. OK memilih yang lain."

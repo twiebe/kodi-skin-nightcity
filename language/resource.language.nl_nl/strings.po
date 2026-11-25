@@ -1222,3 +1222,11 @@ msgstr "Geen rij: het vak blijft leeg."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Verplaatst de rij: Omhoog en Omlaag dragen hem, OK zet hem neer."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Laden…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Niets in deze map. OK kiest een andere."

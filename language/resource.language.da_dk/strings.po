@@ -1222,3 +1222,11 @@ msgstr "Ingen række: pladsen forbliver tom."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Flytter rækken: Op og Ned bærer den, OK sætter den."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Indlæser…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Intet i denne mappe. OK vælger en anden."

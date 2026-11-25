@@ -1222,3 +1222,11 @@ msgstr "Bez reda: mjesto ostaje prazno."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Premješta red: Gore i Dolje ga nose, OK ga spušta."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Učitavanje…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "U ovoj mapi nema ničega. OK bira drugu."

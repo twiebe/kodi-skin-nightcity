@@ -1222,3 +1222,11 @@ msgstr "Rida pole: koht jääb tühjaks."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Liigutab rida: Üles ja Alla kannavad, OK paneb maha."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Laadimine…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Selles kaustas pole midagi. OK valib teise."

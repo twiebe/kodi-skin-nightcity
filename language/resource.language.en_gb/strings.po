@@ -1224,3 +1224,11 @@ msgstr ""
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr ""
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr ""
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr ""

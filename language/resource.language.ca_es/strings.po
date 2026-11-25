@@ -1222,3 +1222,11 @@ msgstr "Cap fila: l'espai queda buit."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Mou la fila: Amunt i Avall la porten, OK la deixa."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "S'està carregant…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "No hi ha res en aquesta carpeta. OK en tria una altra."

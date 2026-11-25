@@ -385,7 +385,8 @@ def combos():
 
 LOADERS = {'9000', '9001', '9002', '9003', '9721', '9722', '9723', '9724', '9725', '9822'} | \
           {'{}{}{}'.format(b, kind, n) for b in PAGES.values() for kind in (2, 7) for n in range(1, 13)} | \
-          {'9290', '9490', '9590'}  # the row counters (row numbers)
+          {'9290', '9490', '9590'} | \
+          {'{}8{}'.format(b, n) for b in PAGES.values() for n in range(1, 13)}  # row counters; the card of an empty custom row, reached once its list is empty
 # reached by Back in the quick menu only, a numeric target that passes the focus on
 STAND_INS = {'9189'}
 
@@ -749,3 +750,17 @@ def test_section_dialog_has_a_help_line():
     source = (ROOT / 'scripts' / 'nightcity.py').read_text()
     assert "item.setProperty('nc.desc', text(descriptions[key]))" in source
     assert "none=31707, move=31708" in source
+
+
+def test_empty_custom_row_keeps_its_place():
+    """A custom row shows without items too: its card says it is loading (the add-on still to
+    start, or at work) or that nothing came, and OK on it picks another folder."""
+    text = (ROOT / '1080i' / 'Includes_Sections.xml').read_text()
+    assert '<param name="keep" value="true"/>' in text
+    assert 'NotifyAll(nightcity,folder_pick_slot:home:$PARAM[n])' in text
+    assert '<param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot6.path),plugin://) + ' \
+        '!Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),8)"/>' in text
+    card = next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include') if i.get('name') == 'CustomRowEmpty')
+    labels = {c.findtext('label'): c.findtext('visible') for c in card.iter('control') if c.get('type') == 'textbox'}
+    assert labels == {'$LOCALIZE[31709]': '[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating',
+                      '$LOCALIZE[31710]': '![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating'}

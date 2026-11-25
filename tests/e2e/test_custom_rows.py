@@ -174,3 +174,30 @@ def test_cancel_below_the_list_ends_the_pick(clean):
     wait_for('!Window.IsActive(selectdialog)', timeout=15)
     assert skin('nc.home.slot6') == 'none'
     assert cond("String.IsEmpty(Window(Home).Property(nc.select.cancelled))")["String.IsEmpty(Window(Home).Property(nc.select.cancelled))"]
+
+
+def test_empty_folder_keeps_its_row(addon, clean):
+    """A folder that gives nothing: the row stays with its heading, its card says loading, then
+    that nothing came; OK on the card opens the folder dialogs."""
+    builtins('Skin.SetString(nc.home.slot4,custom)',
+             'Skin.SetString(nc.home.slot4.path,plugin://{}/?folder=empty)'.format(ADDON),
+             'Skin.SetString(nc.home.slot4.label,Nothing here)')
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+    wait_for('Control.IsVisible(9214)')
+    wait_for('Control.IsVisible(9284)')
+    # the add-on of slot 4 starts 6 s after the page came up, then gives nothing
+    wait_for('Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),7) + !Container(9224).IsUpdating', timeout=20)
+    time.sleep(1)
+    assert cond('Control.IsVisible(9214)')['Control.IsVisible(9214)']
+    builtin('SetFocus(9214)')
+    wait_for('Control.HasFocus(9284)')
+    time.sleep(1)  # the page scrolls to the row
+    screenshot('cr-empty')
+    action('select', delay=0.5)
+    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Custom folder)', timeout=15)
+    action('left', delay=1)
+    wait_for('!Window.IsActive(selectdialog)', timeout=15)
+    assert skin('nc.home.slot4.path') == 'plugin://{}/?folder=empty'.format(ADDON)

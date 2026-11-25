@@ -91,7 +91,7 @@ def section(page, key, kind):
         # (CustomPath_<page>_<n>); Kodi's own click opens a folder and plays a title
         return dict(loader, content=['$PARAM[custom]'],
                     label='$INFO[Skin.String(nc.{}.slot$PARAM[n].label)]'.format(page),
-                    click='ProviderClick', art='$VAR[FavouriteArt]')
+                    click='ProviderClick', art='$VAR[FavouriteArt]', keep=True)
     if key == 'genres':
         db, prop, _, _ = GENRES[kind]
         return {'content': ['videodb://{}/genres/$INFO[Window(Home).Property(nc.{}.id)]/'.format(db, prop)],
@@ -141,7 +141,7 @@ def slot_include(page):
     out = ['    <!-- One slot of the {} page: the row of its section (n, num, up and down from {}Slots) -->'.format(page, page.capitalize()),
            '    <include name="{}Slot">'.format(page.capitalize()),
            '        <param name="n"/>', '        <param name="num"/>', '        <param name="up"/>',
-           '        <param name="down" default="noop"/>', '        <param name="custom"/>']
+           '        <param name="down" default="noop"/>', '        <param name="custom"/>', '        <param name="customwait"/>']
     out += ['        <param name="def_{}" default="false"/>'.format(key) for key, _ in nightcity.CATALOGUE[page]]
     out.append('        <definition>')
     for key, kind, values, value in variants(page):
@@ -171,6 +171,14 @@ def slot_include(page):
             params += [param('card', 'LookRowWideCard'), param('itemwidth', 'LookRowWideItemWidth'),
                        param('art', '$VAR[LookRowWideArt]')]
         nested = []
+        if row.get('keep'):
+            # shown without items too, with a card that says why
+            params.append(param('keep', 'true'))
+            nested = ['<include content="CustomRowEmpty">',
+                      '    ' + param('id', base + '8$PARAM[n]'), '    ' + param('loader', loader),
+                      '    ' + param('up', '$PARAM[up]'), '    ' + param('down', '$PARAM[down]'),
+                      '    ' + param('waiting', '$PARAM[customwait]'),
+                      '    ' + param('onclick', 'NotifyAll(nightcity,folder_pick_slot:{}:$PARAM[n])'.format(page)), '</include>']
         if row.get('genres'):
             db, prop, label, pick = GENRES[row['genres']]
             params += [param('sortby', 'dateadded'),
@@ -231,6 +239,7 @@ def slots_include(page):
         out.append('                ' + param('num', '$VAR[RowNumber_{}_{}]'.format(page, n)))
         out.append('                ' + param('up', '$PARAM[up]' if n == 1 else '{}1{}'.format(base, n - 1)))
         out.append('                ' + param('custom', '$VAR[CustomPath_{}_{}]'.format(page, n)))
+        out.append('                ' + param('customwait', custom_waiting(page, n)))
         if n < nightcity.SLOTS:
             out.append('                ' + param('down', '{}1{}'.format(base, n + 1)))
         if defaults[n - 1] != 'none':
@@ -312,6 +321,12 @@ def row_numbers():
             out.append('        <value>{:02d}</value>'.format(n))
             out.append('    </variable>')
     return out
+
+
+def custom_waiting(page, n):
+    """While the add-on of custom row n is still to start (CustomPath_<page>_<n>)."""
+    return 'String.StartsWith({},plugin://) + !Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_{}_page),{})'.format(
+        slot_field(page, n, 'path'), page, 2 + n)
 
 
 def custom_variables():

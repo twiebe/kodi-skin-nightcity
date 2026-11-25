@@ -1222,3 +1222,11 @@ msgstr "Ei riviä: paikka jää tyhjäksi."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Siirtää riviä: Ylös ja Alas kantavat sitä, OK laskee sen."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Ladataan…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Tässä kansiossa ei ole mitään. OK valitsee toisen."

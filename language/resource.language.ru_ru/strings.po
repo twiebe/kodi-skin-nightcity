@@ -1222,3 +1222,11 @@ msgstr "Без ряда: место остаётся пустым."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Перемещает ряд: Вверх и Вниз несут его, OK ставит."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Загрузка…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "В этой папке ничего нет. OK выбирает другую."

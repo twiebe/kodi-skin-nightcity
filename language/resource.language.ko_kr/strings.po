@@ -1222,3 +1222,11 @@ msgstr "줄 없음: 칸이 비어 있습니다."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "줄 이동: 위/아래로 옮기고 OK로 놓습니다."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "불러오는 중…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "이 폴더에 아무것도 없습니다. OK로 다른 폴더를 고릅니다."

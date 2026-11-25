@@ -1222,3 +1222,11 @@ msgstr "Sıra yok: yer boş kalır."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Sırayı taşır: Yukarı ve Aşağı taşır, OK bırakır."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Bu klasörde hiçbir şey yok. OK başka birini seçer."

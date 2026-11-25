@@ -1222,3 +1222,11 @@ msgstr "Geen ry nie: die gleuf bly leeg."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Skuif die ry: Op en Af dra dit, OK sit dit neer."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Laai tans…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Niks in hierdie vouer nie. OK kies 'n ander een."

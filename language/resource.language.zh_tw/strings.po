@@ -1222,3 +1222,11 @@ msgstr "無列：此位置保持空白。"
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "移動此列：上下鍵移動，按 OK 放下。"
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "正在載入…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "此資料夾中沒有內容。按 OK 選擇其他資料夾。"

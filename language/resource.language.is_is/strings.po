@@ -1222,3 +1222,11 @@ msgstr "Engin röð: plássið er autt."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Færir röðina: Upp og Niður bera hana, OK leggur hana niður."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Hleður…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Ekkert í þessari möppu. OK velur aðra."

@@ -1222,3 +1222,11 @@ msgstr "Aucune rangée : l'emplacement reste vide."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Déplace la rangée : Haut et Bas la portent, OK la pose."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Chargement…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Rien dans ce dossier. OK en choisit un autre."

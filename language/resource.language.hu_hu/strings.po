@@ -1222,3 +1222,11 @@ msgstr "Nincs sor: a hely üres marad."
 msgctxt "#31708"
 msgid "Moves the row: Up and Down carry it, OK puts it down."
 msgstr "Áthelyezi a sort: Fel és Le viszi, az OK leteszi."
+
+msgctxt "#31709"
+msgid "Loading…"
+msgstr "Betöltés…"
+
+msgctxt "#31710"
+msgid "Nothing in this folder. OK picks another one."
+msgstr "Ebben a mappában nincs semmi. Az OK másikat választ."
