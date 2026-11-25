@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "自訂資料夾"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "你選擇的資料夾：來自影片附加元件、媒體庫或播放清單。按 OK 選擇其他資料夾。"
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "你選擇的資料夾：來自影片附加元件、媒體庫或播放清單。按"
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "使用此資料夾"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "列名稱"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "無列：此位置保持空白。"
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "移動此列：上下鍵移動，按 OK 放下。"

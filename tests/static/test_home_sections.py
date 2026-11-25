@@ -734,3 +734,16 @@ def test_menu_category_switches_search_history():
     assert clear.get('type') == 'button' and clear.findtext('width') == '1260'  # padded, test_glow.py
     assert clear.findtext('onclick') == 'NotifyAll(nightcity,search_clear)'
     assert clear.findtext('visible') == '!String.IsEmpty(Window(Home).Property(nc.search.recent.1))'
+
+
+def test_section_dialog_has_a_help_line():
+    """The section dialog of a slot describes the focused choice under the list: each entry
+    carries its description (nc.desc), DialogSelect.xml shows it left of the buttons."""
+    dialog = parse(ROOT / '1080i' / 'DialogSelect.xml')
+    help_line = next(c for c in dialog.iter('control') if c.get('id') == '9060')
+    assert help_line.get('type') == 'textbox'
+    assert help_line.findtext('label') == '$INFO[Container(6).ListItem.Property(nc.desc)]'
+    assert int(help_line.findtext('left')) + int(help_line.findtext('width')) <= 30 + 1040 - 260  # clear of Cancel
+    source = (ROOT / 'scripts' / 'nightcity.py').read_text()
+    assert "item.setProperty('nc.desc', text(descriptions[key]))" in source
+    assert "none=31707, move=31708" in source

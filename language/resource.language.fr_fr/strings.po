@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Dossier personnalisé"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Un dossier de votre choix : d'une extension vidéo, de la médiathèque ou d'une liste de lecture. OK choisit un autre dossier."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Un dossier de votre choix : d'une extension vidéo, de la médiathèque ou d'une liste de lecture."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Utiliser ce dossier"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Nom de la rangée"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Aucune rangée : l'emplacement reste vide."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Déplace la rangée : Haut et Bas la portent, OK la pose."

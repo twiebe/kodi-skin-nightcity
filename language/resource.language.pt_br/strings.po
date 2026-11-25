@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Pasta própria"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Uma pasta à sua escolha: de um add-on de vídeo, da biblioteca ou de uma playlist. OK escolhe outra pasta."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Uma pasta à sua escolha: de um add-on de vídeo, da biblioteca ou de uma playlist."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Usar esta pasta"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Nome da fileira"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Sem fileira: o espaço fica vazio."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Move a fileira: Cima e Baixo a levam, OK a solta."

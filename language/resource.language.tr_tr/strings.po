@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Özel klasör"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Seçtiğiniz bir klasör: bir video eklentisinden, kitaplıktan veya bir çalma listesinden. OK başka bir klasör seçer."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Seçtiğiniz bir klasör: bir video eklentisinden, kitaplıktan veya bir çalma listesinden."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Bu klasörü kullan"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Sıranın adı"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Sıra yok: yer boş kalır."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Sırayı taşır: Yukarı ve Aşağı taşır, OK bırakır."

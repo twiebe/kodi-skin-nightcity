@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Oma kansio"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Valitsemasi kansio: videolisäosasta, kirjastosta tai soittolistasta. OK valitsee toisen kansion."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Valitsemasi kansio: videolisäosasta, kirjastosta tai soittolistasta."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Käytä tätä kansiota"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Rivin nimi"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Ei riviä: paikka jää tyhjäksi."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Siirtää riviä: Ylös ja Alas kantavat sitä, OK laskee sen."

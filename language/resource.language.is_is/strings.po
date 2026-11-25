@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Eigin mappa"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Mappa að eigin vali: úr myndbandsviðbót, safninu eða spilunarlista. OK velur aðra möppu."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Mappa að eigin vali: úr myndbandsviðbót, safninu eða spilunarlista."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Nota þessa möppu"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Heiti raðar"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Engin röð: plássið er autt."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Færir röðina: Upp og Niður bera hana, OK leggur hana niður."

@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "カスタムフォルダー"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "好きなフォルダー：ビデオアドオン、ライブラリ、プレイリストから。OK で別のフォルダーを選びます。"
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "好きなフォルダー：ビデオアドオン、ライブラリ、プレイリストから。"
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "このフォルダーを使う"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "列の名前"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "列なし：この枠は空のままです。"
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "列を移動：上下で運び、OK で置きます。"

@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Eie vouer"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Enige vouer van jou keuse: uit 'n video-byvoeging, die biblioteek of 'n snitlys. OK kies 'n ander vouer."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Enige vouer van jou keuse: uit 'n video-byvoeging, die biblioteek of 'n snitlys."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Gebruik hierdie vouer"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Naam van die ry"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Geen ry nie: die gleuf bly leeg."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Skuif die ry: Op en Af dra dit, OK sit dit neer."

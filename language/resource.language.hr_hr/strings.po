@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Vlastita mapa"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Mapa po vašem izboru: iz video dodatka, biblioteke ili popisa izvođenja. OK bira drugu mapu."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Mapa po vašem izboru: iz video dodatka, biblioteke ili popisa izvođenja."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Koristi ovu mapu"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Naziv reda"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Bez reda: mjesto ostaje prazno."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Premješta red: Gore i Dolje ga nose, OK ga spušta."

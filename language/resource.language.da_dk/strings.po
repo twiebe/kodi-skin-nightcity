@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Egen mappe"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "En mappe efter eget valg: fra en video-tilføjelse, biblioteket eller en afspilningsliste. OK vælger en anden mappe."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "En mappe efter eget valg: fra en video-tilføjelse, biblioteket eller en afspilningsliste."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Brug denne mappe"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Rækkens navn"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Ingen række: pladsen forbliver tom."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Flytter rækken: Op og Ned bærer den, OK sætter den."

@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Своя тека"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Тека на ваш вибір: з відеододатка, медіатеки або списку відтворення. OK вибирає іншу теку."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Тека на ваш вибір: з відеододатка, медіатеки або списку відтворення."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Використати цю теку"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Назва ряду"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Без ряду: місце лишається порожнім."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Переміщує ряд: Вгору і Вниз несуть його, OK ставить."

@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Carpeta pròpia"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Una carpeta a la teva elecció: d'un complement de vídeo, la biblioteca o una llista de reproducció. OK tria una altra carpeta."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Una carpeta a la teva elecció: d'un complement de vídeo, la biblioteca o una llista de reproducció."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Fes servir aquesta carpeta"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Nom de la fila"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Cap fila: l'espai queda buit."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Mou la fila: Amunt i Avall la porten, OK la deixa."

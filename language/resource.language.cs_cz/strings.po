@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Vlastní složka"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Složka podle vašeho výběru: z video doplňku, knihovny nebo seznamu stop. OK vybere jinou složku."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Složka podle vašeho výběru: z video doplňku, knihovny nebo seznamu stop."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Použít tuto složku"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Název řady"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Žádná řada: pozice zůstane prázdná."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Přesune řadu: Nahoru a Dolů ji nesou, OK ji položí."

@@ -71,6 +71,19 @@
                     <param name="rowwidth" value="1020"/>
                     <param name="inset" value="10"/>
                 </include>
+                <!-- help line: what the focused choice does (ListItem property nc.desc, set by the
+                     skin's own dialogs such as the section dialog of a home slot) -->
+                <control type="textbox" id="9060">
+                    <left>40</left>
+                    <top>730</top>
+                    <width>700</width>
+                    <height>74</height>
+                    <font>font_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <aligny>center</aligny>
+                    <label>$INFO[Container(6).ListItem.Property(nc.desc)]</label>
+                    <visible>Control.IsVisible(6) + !String.IsEmpty(Container(6).ListItem.Property(nc.desc))</visible>
+                </control>
                 <control type="grouplist" id="9001">
                     <onleft condition="Control.IsVisible(6)">6</onleft>
                     <onleft>3</onleft>

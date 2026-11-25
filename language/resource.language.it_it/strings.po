@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Cartella personalizzata"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Una cartella a tua scelta: da un add-on video, dalla libreria o da una playlist. OK sceglie un'altra cartella."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Una cartella a tua scelta: da un add-on video, dalla libreria o da una playlist."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Usa questa cartella"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Nome della riga"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Nessuna riga: lo spazio resta vuoto."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Sposta la riga: Su e Giù la portano, OK la posa."

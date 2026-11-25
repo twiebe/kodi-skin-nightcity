@@ -491,9 +491,12 @@ def section_pick(page, n):
     def text(string_id):
         return xbmc.getInfoLabel('$LOCALIZE[{}]'.format(string_id))
     names = dict({key: ids[0] for key, ids in SECTIONS.items()}, none=504, move=116)
+    # the help line under the list (DialogSelect.xml) describes the focused choice
+    descriptions = dict({key: ids[1] for key, ids in SECTIONS.items()}, none=31707, move=31708)
     items = []
     for key, used in rows:
         item = xbmcgui.ListItem(text(names[key]))
+        item.setProperty('nc.desc', text(descriptions[key]))
         if used:
             item.setLabel2('{} {}, {}'.format(text(31229), used, text(31263)))
         items.append(item)

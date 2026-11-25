@@ -83,6 +83,9 @@ def test_pick_a_folder_of_an_add_on(addon, clean):
     action('select', delay=0.5)
     wait_for('Window.IsActive(selectdialog)', timeout=15)
     builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
+    # the help line describes the focused choice
+    wait_for('String.StartsWith(Control.GetLabel(9060),A folder of your choice)')
+    screenshot('cr-section-dialog')
     time.sleep(0.3)
     action('select', delay=0.5)
     select('Custom folder', 'Video add-ons')

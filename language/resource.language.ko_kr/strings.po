@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "사용자 폴더"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "원하는 폴더: 비디오 애드온, 라이브러리 또는 재생목록에서. OK로 다른 폴더를 고릅니다."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "원하는 폴더: 비디오 애드온, 라이브러리 또는 재생목록에서."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "이 폴더 사용"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "줄 이름"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "줄 없음: 칸이 비어 있습니다."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "줄 이동: 위/아래로 옮기고 OK로 놓습니다."

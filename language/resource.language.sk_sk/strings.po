@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Vlastný priečinok"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Priečinok podľa vášho výberu: z video doplnku, knižnice alebo zoznamu skladieb. OK vyberie iný priečinok."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Priečinok podľa vášho výberu: z video doplnku, knižnice alebo zoznamu skladieb."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Použiť tento priečinok"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Názov radu"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Žiadny rad: miesto zostane prázdne."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Presunie rad: Hore a Dole ho nesú, OK ho položí."

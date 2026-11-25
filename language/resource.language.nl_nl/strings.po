@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Eigen map"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Een map naar keuze: uit een video-add-on, de bibliotheek of een afspeellijst. OK kiest een andere map."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Een map naar keuze: uit een video-add-on, de bibliotheek of een afspeellijst."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Deze map gebruiken"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Naam van de rij"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Geen rij: het vak blijft leeg."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Verplaatst de rij: Omhoog en Omlaag dragen hem, OK zet hem neer."

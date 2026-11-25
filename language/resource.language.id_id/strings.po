@@ -1204,8 +1204,8 @@ msgid "Custom folder"
 msgstr "Folder pilihan"
 
 msgctxt "#31704"
-msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
-msgstr "Folder pilihan Anda: dari add-on video, pustaka, atau daftar putar. OK memilih folder lain."
+msgid "A folder of your choice: from a video add-on, the library or a playlist."
+msgstr "Folder pilihan Anda: dari add-on video, pustaka, atau daftar putar."
 
 msgctxt "#31705"
 msgid "Use this folder"
@@ -1214,3 +1214,11 @@ msgstr "Gunakan folder ini"
 msgctxt "#31706"
 msgid "Name of the row"
 msgstr "Nama baris"
+
+msgctxt "#31707"
+msgid "No row: the slot stays empty."
+msgstr "Tanpa baris: slot tetap kosong."
+
+msgctxt "#31708"
+msgid "Moves the row: Up and Down carry it, OK puts it down."
+msgstr "Memindahkan baris: Atas dan Bawah membawanya, OK meletakkannya."
