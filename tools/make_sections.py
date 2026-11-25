@@ -285,14 +285,15 @@ def row_numbers():
 
 
 def custom_variables():
-    out = ['    <!-- The folder of a custom row: a library path at once, an add-on only on its page, 2 s',
-           '         after it came up and one second apart per slot, so no two add-ons start together -->']
+    out = ['    <!-- The folder of a custom row: a library path at once, an add-on only on its page, 3 s',
+           '         after it came up (the TMDb rows start at 2 s) and one second apart per slot, so no',
+           '         two add-ons start together -->']
     for page in PAGES:
         for n in range(1, nightcity.SLOTS + 1):
             path = slot_field(page, n, 'path')
             out.append('    <variable name="CustomPath_{}_{}">'.format(page, n))
             out.append('        <value condition="!String.StartsWith({},plugin://) | [{} + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_{}_page),{})]">$INFO[{}]</value>'.format(
-                path, PAGE_SHOWN[page], page, 1 + n, path))
+                path, PAGE_SHOWN[page], page, 2 + n, path))
             out.append('    </variable>')
     return out
 

@@ -1457,79 +1457,80 @@
     <variable name="TmdbTrendingShowsShows">
         <value condition="String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),2)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv</value>
     </variable>
-    <!-- The folder of a custom row: a library path at once, an add-on only on its page, 2 s
-         after it came up and one second apart per slot, so no two add-ons start together -->
+    <!-- The folder of a custom row: a library path at once, an add-on only on its page, 3 s
+         after it came up (the TMDb rows start at 2 s) and one second apart per slot, so no
+         two add-ons start together -->
     <variable name="CustomPath_home_1">
-        <value condition="!String.StartsWith(Skin.String(nc.home.slot1.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),2)]">$INFO[Skin.String(nc.home.slot1.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.home.slot1.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),3)]">$INFO[Skin.String(nc.home.slot1.path)]</value>
     </variable>
     <variable name="CustomPath_home_2">
-        <value condition="!String.StartsWith(Skin.String(nc.home.slot2.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),3)]">$INFO[Skin.String(nc.home.slot2.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.home.slot2.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),4)]">$INFO[Skin.String(nc.home.slot2.path)]</value>
     </variable>
     <variable name="CustomPath_home_3">
-        <value condition="!String.StartsWith(Skin.String(nc.home.slot3.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),4)]">$INFO[Skin.String(nc.home.slot3.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.home.slot3.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),5)]">$INFO[Skin.String(nc.home.slot3.path)]</value>
     </variable>
     <variable name="CustomPath_home_4">
-        <value condition="!String.StartsWith(Skin.String(nc.home.slot4.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),5)]">$INFO[Skin.String(nc.home.slot4.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.home.slot4.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),6)]">$INFO[Skin.String(nc.home.slot4.path)]</value>
     </variable>
     <variable name="CustomPath_home_5">
-        <value condition="!String.StartsWith(Skin.String(nc.home.slot5.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),6)]">$INFO[Skin.String(nc.home.slot5.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.home.slot5.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),7)]">$INFO[Skin.String(nc.home.slot5.path)]</value>
     </variable>
     <variable name="CustomPath_home_6">
-        <value condition="!String.StartsWith(Skin.String(nc.home.slot6.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),7)]">$INFO[Skin.String(nc.home.slot6.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.home.slot6.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),8)]">$INFO[Skin.String(nc.home.slot6.path)]</value>
     </variable>
     <variable name="CustomPath_home_7">
-        <value condition="!String.StartsWith(Skin.String(nc.home.slot7.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),8)]">$INFO[Skin.String(nc.home.slot7.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.home.slot7.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),9)]">$INFO[Skin.String(nc.home.slot7.path)]</value>
     </variable>
     <variable name="CustomPath_home_8">
-        <value condition="!String.StartsWith(Skin.String(nc.home.slot8.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),9)]">$INFO[Skin.String(nc.home.slot8.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.home.slot8.path),plugin://) | [[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),10)]">$INFO[Skin.String(nc.home.slot8.path)]</value>
     </variable>
     <variable name="CustomPath_movies_1">
-        <value condition="!String.StartsWith(Skin.String(nc.movies.slot1.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),2)]">$INFO[Skin.String(nc.movies.slot1.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.movies.slot1.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),3)]">$INFO[Skin.String(nc.movies.slot1.path)]</value>
     </variable>
     <variable name="CustomPath_movies_2">
-        <value condition="!String.StartsWith(Skin.String(nc.movies.slot2.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),3)]">$INFO[Skin.String(nc.movies.slot2.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.movies.slot2.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),4)]">$INFO[Skin.String(nc.movies.slot2.path)]</value>
     </variable>
     <variable name="CustomPath_movies_3">
-        <value condition="!String.StartsWith(Skin.String(nc.movies.slot3.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),4)]">$INFO[Skin.String(nc.movies.slot3.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.movies.slot3.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),5)]">$INFO[Skin.String(nc.movies.slot3.path)]</value>
     </variable>
     <variable name="CustomPath_movies_4">
-        <value condition="!String.StartsWith(Skin.String(nc.movies.slot4.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),5)]">$INFO[Skin.String(nc.movies.slot4.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.movies.slot4.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),6)]">$INFO[Skin.String(nc.movies.slot4.path)]</value>
     </variable>
     <variable name="CustomPath_movies_5">
-        <value condition="!String.StartsWith(Skin.String(nc.movies.slot5.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),6)]">$INFO[Skin.String(nc.movies.slot5.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.movies.slot5.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),7)]">$INFO[Skin.String(nc.movies.slot5.path)]</value>
     </variable>
     <variable name="CustomPath_movies_6">
-        <value condition="!String.StartsWith(Skin.String(nc.movies.slot6.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),7)]">$INFO[Skin.String(nc.movies.slot6.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.movies.slot6.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),8)]">$INFO[Skin.String(nc.movies.slot6.path)]</value>
     </variable>
     <variable name="CustomPath_movies_7">
-        <value condition="!String.StartsWith(Skin.String(nc.movies.slot7.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),8)]">$INFO[Skin.String(nc.movies.slot7.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.movies.slot7.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),9)]">$INFO[Skin.String(nc.movies.slot7.path)]</value>
     </variable>
     <variable name="CustomPath_movies_8">
-        <value condition="!String.StartsWith(Skin.String(nc.movies.slot8.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),9)]">$INFO[Skin.String(nc.movies.slot8.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.movies.slot8.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),movies) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_movies_page),10)]">$INFO[Skin.String(nc.movies.slot8.path)]</value>
     </variable>
     <variable name="CustomPath_shows_1">
-        <value condition="!String.StartsWith(Skin.String(nc.shows.slot1.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),2)]">$INFO[Skin.String(nc.shows.slot1.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.shows.slot1.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),3)]">$INFO[Skin.String(nc.shows.slot1.path)]</value>
     </variable>
     <variable name="CustomPath_shows_2">
-        <value condition="!String.StartsWith(Skin.String(nc.shows.slot2.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),3)]">$INFO[Skin.String(nc.shows.slot2.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.shows.slot2.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),4)]">$INFO[Skin.String(nc.shows.slot2.path)]</value>
     </variable>
     <variable name="CustomPath_shows_3">
-        <value condition="!String.StartsWith(Skin.String(nc.shows.slot3.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),4)]">$INFO[Skin.String(nc.shows.slot3.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.shows.slot3.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),5)]">$INFO[Skin.String(nc.shows.slot3.path)]</value>
     </variable>
     <variable name="CustomPath_shows_4">
-        <value condition="!String.StartsWith(Skin.String(nc.shows.slot4.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),5)]">$INFO[Skin.String(nc.shows.slot4.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.shows.slot4.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),6)]">$INFO[Skin.String(nc.shows.slot4.path)]</value>
     </variable>
     <variable name="CustomPath_shows_5">
-        <value condition="!String.StartsWith(Skin.String(nc.shows.slot5.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),6)]">$INFO[Skin.String(nc.shows.slot5.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.shows.slot5.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),7)]">$INFO[Skin.String(nc.shows.slot5.path)]</value>
     </variable>
     <variable name="CustomPath_shows_6">
-        <value condition="!String.StartsWith(Skin.String(nc.shows.slot6.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),7)]">$INFO[Skin.String(nc.shows.slot6.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.shows.slot6.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),8)]">$INFO[Skin.String(nc.shows.slot6.path)]</value>
     </variable>
     <variable name="CustomPath_shows_7">
-        <value condition="!String.StartsWith(Skin.String(nc.shows.slot7.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),8)]">$INFO[Skin.String(nc.shows.slot7.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.shows.slot7.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),9)]">$INFO[Skin.String(nc.shows.slot7.path)]</value>
     </variable>
     <variable name="CustomPath_shows_8">
-        <value condition="!String.StartsWith(Skin.String(nc.shows.slot8.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),9)]">$INFO[Skin.String(nc.shows.slot8.path)]</value>
+        <value condition="!String.StartsWith(Skin.String(nc.shows.slot8.path),plugin://) | [String.IsEqual(Window(Home).Property(nc.page),shows) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_shows_page),10)]">$INFO[Skin.String(nc.shows.slot8.path)]</value>
     </variable>
     <!-- Skin settings onload: every slot gets its effective value, so moving and swapping
          copy real values (an empty Skin.String means the default only on Home) -->

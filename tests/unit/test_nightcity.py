@@ -3230,3 +3230,11 @@ def test_folder_pick_ends_without_a_pick_at_the_top():
 
 def test_builtin_arg_keeps_commas_and_quotes():
     assert nightcity._builtin_arg('a, "b"\\') == '"a, \\"b\\"\\\\"'
+
+
+def test_folder_pick_keeps_quotes_out():
+    files = [{'file': 'plugin://a/?q="x,y"', 'filetype': 'directory', 'label': 'Q'},
+             {'file': 'C:\\V\\', 'filetype': 'directory', 'label': 'V'}]
+    assert nightcity.folder_entries(files) == []
+    tree = {'library://video/': []}
+    assert _picker([1, 0], tree, name='My "best" \\ row')[0] == ('library://video/', 'My best  row')

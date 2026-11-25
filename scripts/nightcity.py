@@ -551,7 +551,9 @@ def folder_entries(files):
     out = []
     for item in files:
         path = item.get('file', '')
-        if path.startswith('addons://more/'):
+        # the settings' swap copies the path inside a quoted builtin parameter after Kodi expanded
+        # it: a quote or a trailing backslash would cut it (CUtil::SplitParams)
+        if path.startswith('addons://more/') or '"' in path or path.endswith('\\'):
             continue
         if item.get('filetype') == 'directory' or path.lower().endswith(('.xsp', '.m3u')):
             out.append((item.get('label') or path, path))
@@ -579,9 +581,14 @@ def folder_pick(files, select, ask_name, text):
         if chosen < 0:
             opened.pop()
         elif chosen == 0:
-            return path, ask_name(label) or label
+            return path, clean_name(ask_name(label)) or clean_name(label)
         else:
             opened.append(entries[chosen - 1])
+
+
+def clean_name(name):
+    """NAME without quotes and backslashes, which the settings' swap cannot carry."""
+    return (name or '').replace('"', '').replace('\\', '').strip()
 
 
 def _folder_files(path):
