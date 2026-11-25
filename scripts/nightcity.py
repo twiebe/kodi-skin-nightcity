@@ -560,11 +560,14 @@ def folder_entries(files):
     return out
 
 
+CANCELLED = -2  # what SELECT returns for the dialog's Cancel button
+
+
 def folder_pick(files, select, ask_name, text):
     """Walk from FOLDER_ROOTS down the folders: the first entry of a folder uses it, Back goes up
-    a level and at the top ends without a pick. Returns (path, row name) or None. FILES(path) lists
-    a directory, SELECT(heading, labels) returns the index picked or -1, ASK_NAME(default) the
-    name of the row, TEXT(id) a string."""
+    a level and at the top ends without a pick, Cancel ends at once. Returns (path, row name) or
+    None. FILES(path) lists a directory, SELECT(heading, labels) returns the index picked, -1 for
+    Back or CANCELLED, ASK_NAME(default) the name of the row, TEXT(id) a string."""
     opened = []  # (label, path) of the folders from the top down
     while True:
         if not opened:
@@ -578,6 +581,8 @@ def folder_pick(files, select, ask_name, text):
         entries = folder_entries(files(path))
         chosen = select(' / '.join(name for name, _ in opened),
                         ['{}: {}'.format(text(31705), label)] + [name for name, _ in entries])
+        if chosen == CANCELLED:
+            return None
         if chosen < 0:
             opened.pop()
         elif chosen == 0:
@@ -599,8 +604,19 @@ def _folder_files(path):
 
 
 def _select(heading, labels):
+    """A folder dialog: Left one level up, Right one down, Cancel below the list (DialogSelect.xml,
+    nc.select.ok = folder)."""
     import xbmcgui
-    return xbmcgui.Dialog().select(heading, labels)
+    home = _home()
+    home.setProperty('nc.select.ok', 'folder')
+    try:
+        chosen = xbmcgui.Dialog().select(heading, labels)
+    finally:
+        home.clearProperty('nc.select.ok')
+    if home.getProperty('nc.select.cancelled'):
+        home.clearProperty('nc.select.cancelled')
+        return CANCELLED
+    return chosen
 
 
 def _ask_name(default):

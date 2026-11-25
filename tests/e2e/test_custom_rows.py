@@ -136,9 +136,41 @@ def test_back_at_the_top_picks_nothing(clean):
     time.sleep(0.3)
     action('select', delay=0.5)
     select('Custom folder', 'Library')
+    # Right one folder down, Left one up
     wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Library)', timeout=15)
-    action('back', delay=1)
+    screenshot('cr-folder-dialog')
+    action('left', delay=1)
     wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Custom folder)', timeout=15)
-    action('back', delay=1)
+    action('right', delay=1)
+    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Video add-ons)', timeout=15)
+    action('left', delay=1)
+    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Custom folder)', timeout=15)
+    action('left', delay=1)
     wait_for('!Window.IsActive(selectdialog)', timeout=15)
     assert skin('nc.home.slot6') == 'none' and skin('nc.home.slot6.path') == ''
+
+
+def test_cancel_below_the_list_ends_the_pick(clean):
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('SetFocus(9002)')
+    wait_for('String.IsEqual(Window.Property(nc.hp.tab),home)')
+    builtin('SetFocus(226)')
+    wait_for('Control.HasFocus(226)')
+    action('select', delay=0.5)
+    wait_for('Window.IsActive(selectdialog)', timeout=15)
+    builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
+    time.sleep(0.3)
+    action('select', delay=0.5)
+    select('Custom folder', 'Library')
+    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Library)', timeout=15)
+    # Down past the last entry reaches Cancel, not Right
+    count = int(info('Container(3).NumItems')['Container(3).NumItems'])
+    builtin('SetFocus(3,{},absolute)'.format(count - 1))
+    time.sleep(0.3)
+    action('down')
+    wait_for('Control.HasFocus(15)')
+    action('select', delay=1)
+    wait_for('!Window.IsActive(selectdialog)', timeout=15)
+    assert skin('nc.home.slot6') == 'none'
+    assert cond("String.IsEmpty(Window(Home).Property(nc.select.cancelled))")["String.IsEmpty(Window(Home).Property(nc.select.cancelled))"]

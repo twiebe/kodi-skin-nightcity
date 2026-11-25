@@ -3238,3 +3238,9 @@ def test_folder_pick_keeps_quotes_out():
     assert nightcity.folder_entries(files) == []
     tree = {'library://video/': []}
     assert _picker([1, 0], tree, name='My "best" \\ row')[0] == ('library://video/', 'My best  row')
+
+
+def test_folder_pick_cancel_ends_at_once():
+    tree = {'library://video/': [('Movies', 'library://video/movies/')]}
+    result, asked = _picker([1, 1, nightcity.CANCELLED], tree)
+    assert result is None and len(asked) == 3

@@ -44,7 +44,9 @@
                     <onleft condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">SendClick(12000,5)</onleft>
                     <onleft condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)">Action(Back)</onleft>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">5</ondown>
-                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)">9</ondown>
+                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
+                    <!-- the folder dialogs of a custom row (scripts/nightcity.py folder_pick): Down past the end to Cancel -->
+                    <ondown condition="String.IsEqual(Window(Home).Property(nc.select.ok),folder)">15</ondown>
                     <param name="width" value="1040"/>
                     <param name="height" value="644"/>
                     <param name="left" value="30"/>
@@ -62,7 +64,9 @@
                     <onleft condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">SendClick(12000,5)</onleft>
                     <onleft condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)">Action(Back)</onleft>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">5</ondown>
-                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)">9</ondown>
+                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
+                    <!-- the folder dialogs of a custom row (scripts/nightcity.py folder_pick): Down past the end to Cancel -->
+                    <ondown condition="String.IsEqual(Window(Home).Property(nc.select.ok),folder)">15</ondown>
                     <param name="width" value="1040"/>
                     <param name="height" value="644"/>
                     <param name="label2" value="$INFO[ListItem.Label2]"/>
@@ -124,7 +128,16 @@
                         <param name="label" value="$LOCALIZE[186]"/>
                         <param name="width" value="260"/>
                         <param name="onclick" value="Action(Back)"/>
-                        <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)"/>
+                        <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)"/>
+                    </include>
+                    <!-- Cancel of the folder dialogs: Back alone goes one folder up, this ends the pick -->
+                    <include content="Button">
+                        <param name="id" value="15"/>
+                        <param name="label" value="$LOCALIZE[222]"/>
+                        <param name="width" value="260"/>
+                        <param name="onclick" value="SetProperty(nc.select.cancelled,1,home)"/>
+                        <param name="onclick2" value="Action(Back)"/>
+                        <param name="visible" value="String.IsEqual(Window(Home).Property(nc.select.ok),folder)"/>
                     </include>
                     <include content="Button">
                         <param name="id" value="7"/>

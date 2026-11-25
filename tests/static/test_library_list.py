@@ -213,6 +213,9 @@ def test_right_from_the_grid_goes_back_to_the_bars_last_button():
 SELECT_FLAG = 'Window(Home).Property(nc.select.ok)'
 
 
+FOLDER = 'String.IsEqual(Window(Home).Property(nc.select.ok),folder)'
+
+
 def test_marked_select_dialogs_have_one_ok_and_left_goes_up():
     """The filter dialogs (nc.select.ok): only OK, no Cancel; Left confirms one level up (a
     multi-select confirms, the list of groups closes), Right stays, Down past the end reaches OK."""
@@ -227,15 +230,23 @@ def test_marked_select_dialogs_have_one_ok_and_left_goes_up():
         assert ('onleft', '!String.IsEmpty({}) + !Control.IsVisible(5)'.format(SELECT_FLAG), 'Action(Back)') in moves
         # Down to OK, not to Clear left of it
         assert ('ondown', '!String.IsEmpty({}) + Control.IsVisible(5)'.format(SELECT_FLAG), '5') in moves
-        assert ('ondown', '!String.IsEmpty({}) + !Control.IsVisible(5)'.format(SELECT_FLAG), '9') in moves
+        assert ('ondown', '!String.IsEmpty({}) + !Control.IsVisible(5) + !{}'.format(SELECT_FLAG, FOLDER), '9') in moves
+        # the folder dialogs of a custom row: Down to their Cancel
+        assert ('ondown', FOLDER, '15') in moves
     cancel = next(i for i in dialog.iter('include') if i.find("param[@name='id']") is not None
                   and i.find("param[@name='id']").get('value') == '7')
     assert {p.get('name'): p.get('value') for p in cancel.findall('param')}['visible'] == 'String.IsEmpty({})'.format(SELECT_FLAG)
     ok = next(i for i in dialog.iter('include') if i.find("param[@name='id']") is not None
               and i.find("param[@name='id']").get('value') == '9')
     params = {p.get('name'): p.get('value') for p in ok.findall('param')}
-    assert params['visible'] == '!String.IsEmpty({}) + !Control.IsVisible(5)'.format(SELECT_FLAG)
+    assert params['visible'] == '!String.IsEmpty({}) + !Control.IsVisible(5) + !{}'.format(SELECT_FLAG, FOLDER)
     assert params['onclick'] == 'Action(Back)' and params['label'] == '$LOCALIZE[186]'
+    # Cancel of the folder dialogs ends the pick: Back alone goes one folder up
+    cancel = next(i for i in dialog.iter('include') if i.find("param[@name='id']") is not None
+                  and i.find("param[@name='id']").get('value') == '15')
+    params = {p.get('name'): p.get('value') for p in cancel.findall('param')}
+    assert params == {'id': '15', 'label': '$LOCALIZE[222]', 'width': '260', 'onclick': 'SetProperty(nc.select.cancelled,1,home)',
+                      'onclick2': 'Action(Back)', 'visible': FOLDER}
 
 
 CLEAR_FLAG = 'Window(Home).Property(nc.select.clear)'
