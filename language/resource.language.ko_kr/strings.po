@@ -680,8 +680,8 @@ msgid "Started movies and episodes, the last watched first."
 msgstr "시청을 시작한 영화와 에피소드, 마지막으로 본 항목부터."
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
-msgstr "보고 있는 TV 쇼. OK를 누르면 다음 에피소드가 열립니다."
+msgid "The shows you are watching."
+msgstr "보고 있는 TV 쇼."
 
 msgctxt "#31243"
 msgid "The movies added to the library last."
@@ -716,8 +716,8 @@ msgid "What played last, also what you watched to the end."
 msgstr "마지막으로 재생한 항목, 끝까지 본 항목도 포함."
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
-msgstr "라이브러리의 영화 세트. OK를 누르면 세트가 열립니다."
+msgid "The movie sets of your library."
+msgstr "라이브러리의 영화 세트."
 
 msgctxt "#31253"
 msgid "Episodes you started and did not finish."
@@ -1192,8 +1192,8 @@ msgid "On Deck"
 msgstr "On Deck"
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
-msgstr "시청을 시작한 작품, 그다음 보고 있는 TV 쇼. TV 쇼에서 OK를 누르면 다음 에피소드가 열립니다."
+msgid "What you started, then the shows you are watching."
+msgstr "시청을 시작한 작품, 그다음 보고 있는 TV 쇼."
 
 msgctxt "#31702"
 msgid "cast & crew"

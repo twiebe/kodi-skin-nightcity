@@ -680,8 +680,8 @@ msgid "Started movies and episodes, the last watched first."
 msgstr "Rozpozerané filmy a epizódy, naposledy pozerané prvé."
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
-msgstr "Seriály, ktoré pozeráte. OK otvorí ďalšiu epizódu."
+msgid "The shows you are watching."
+msgstr "Seriály, ktoré pozeráte."
 
 msgctxt "#31243"
 msgid "The movies added to the library last."
@@ -716,8 +716,8 @@ msgid "What played last, also what you watched to the end."
 msgstr "Čo sa prehrávalo naposledy, aj to, čo ste dopozerali."
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
-msgstr "Filmové kolekcie vašej knižnice. OK otvorí kolekciu."
+msgid "The movie sets of your library."
+msgstr "Filmové kolekcie vašej knižnice."
 
 msgctxt "#31253"
 msgid "Episodes you started and did not finish."
@@ -1192,8 +1192,8 @@ msgid "On Deck"
 msgstr "On Deck"
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
-msgstr "Čo ste začali, potom seriály, ktoré pozeráte. OK na seriáli otvorí ďalšiu epizódu."
+msgid "What you started, then the shows you are watching."
+msgstr "Čo ste začali, potom seriály, ktoré pozeráte."
 
 msgctxt "#31702"
 msgid "cast & crew"

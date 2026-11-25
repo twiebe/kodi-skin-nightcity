@@ -680,8 +680,8 @@ msgid "Started movies and episodes, the last watched first."
 msgstr "Alustatud filmid ja osad, viimati vaadatud eespool."
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
-msgstr "Sarjad, mida vaatad. OK avab järgmise osa."
+msgid "The shows you are watching."
+msgstr "Sarjad, mida vaatad."
 
 msgctxt "#31243"
 msgid "The movies added to the library last."
@@ -716,8 +716,8 @@ msgid "What played last, also what you watched to the end."
 msgstr "Mis viimati mängis, ka see, mida vaatasid lõpuni."
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
-msgstr "Sinu kogu filmikogumikud. OK avab kogumiku."
+msgid "The movie sets of your library."
+msgstr "Sinu kogu filmikogumikud."
 
 msgctxt "#31253"
 msgid "Episodes you started and did not finish."
@@ -1192,8 +1192,8 @@ msgid "On Deck"
 msgstr "On Deck"
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
-msgstr "Mida alustasid, siis sarjad, mida vaatad. OK sarjal avab järgmise osa."
+msgid "What you started, then the shows you are watching."
+msgstr "Mida alustasid, siis sarjad, mida vaatad."
 
 msgctxt "#31702"
 msgid "cast & crew"

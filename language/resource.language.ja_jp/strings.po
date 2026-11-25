@@ -680,8 +680,8 @@ msgid "Started movies and episodes, the last watched first."
 msgstr "視聴を始めたムービーとエピソードを、最近視聴した順に表示します。"
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
-msgstr "視聴中のテレビ番組を表示します。OKで次のエピソードを開きます。"
+msgid "The shows you are watching."
+msgstr "視聴中のテレビ番組を表示します。"
 
 msgctxt "#31243"
 msgid "The movies added to the library last."
@@ -716,8 +716,8 @@ msgid "What played last, also what you watched to the end."
 msgstr "最近再生した作品を表示します。最後まで視聴した作品も含みます。"
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
-msgstr "ライブラリのムービーセットを表示します。OKでセットを開きます。"
+msgid "The movie sets of your library."
+msgstr "ライブラリのムービーセットを表示します。"
 
 msgctxt "#31253"
 msgid "Episodes you started and did not finish."
@@ -1192,8 +1192,8 @@ msgid "On Deck"
 msgstr "On Deck"
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
-msgstr "視聴を始めたタイトルと、視聴中のテレビ番組を表示します。テレビ番組でOKを押すと次のエピソードを開きます。"
+msgid "What you started, then the shows you are watching."
+msgstr "視聴を始めたタイトルと、視聴中のテレビ番組を表示します。"
 
 msgctxt "#31702"
 msgid "cast & crew"

@@ -680,8 +680,8 @@ msgid "Started movies and episodes, the last watched first."
 msgstr "已開始的電影與集數，最後觀看的排最前面。"
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
-msgstr "你正在看的影集。按 OK 開啟下一集。"
+msgid "The shows you are watching."
+msgstr "你正在看的影集。"
 
 msgctxt "#31243"
 msgid "The movies added to the library last."
@@ -716,8 +716,8 @@ msgid "What played last, also what you watched to the end."
 msgstr "最近播放的內容，也包括已看完的。"
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
-msgstr "媒體櫃中的電影系列。按 OK 開啟系列。"
+msgid "The movie sets of your library."
+msgstr "媒體櫃中的電影系列。"
 
 msgctxt "#31253"
 msgid "Episodes you started and did not finish."
@@ -1192,8 +1192,8 @@ msgid "On Deck"
 msgstr "On Deck"
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
-msgstr "已開始的內容，接著是你正在看的影集。在影集上按 OK 開啟下一集。"
+msgid "What you started, then the shows you are watching."
+msgstr "已開始的內容，接著是你正在看的影集。"
 
 msgctxt "#31702"
 msgid "cast & crew"

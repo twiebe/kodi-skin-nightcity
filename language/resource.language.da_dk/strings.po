@@ -680,8 +680,8 @@ msgid "Started movies and episodes, the last watched first."
 msgstr "Påbegyndte film og afsnit, det senest sete først."
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
-msgstr "De serier, du følger. OK åbner næste afsnit."
+msgid "The shows you are watching."
+msgstr "De serier, du følger."
 
 msgctxt "#31243"
 msgid "The movies added to the library last."
@@ -716,8 +716,8 @@ msgid "What played last, also what you watched to the end."
 msgstr "Hvad der blev afspillet sidst, også det, du så til ende."
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
-msgstr "Filmsættene i dit bibliotek. OK åbner et sæt."
+msgid "The movie sets of your library."
+msgstr "Filmsættene i dit bibliotek."
 
 msgctxt "#31253"
 msgid "Episodes you started and did not finish."
@@ -1192,8 +1192,8 @@ msgid "On Deck"
 msgstr "On Deck"
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
-msgstr "Det, du har startet, og derefter de serier, du følger. OK på en serie åbner næste afsnit."
+msgid "What you started, then the shows you are watching."
+msgstr "Det, du har startet, og derefter de serier, du følger."
 
 msgctxt "#31702"
 msgid "cast & crew"

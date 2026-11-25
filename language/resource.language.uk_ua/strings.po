@@ -680,8 +680,8 @@ msgid "Started movies and episodes, the last watched first."
 msgstr "Розпочаті фільми й епізоди, спершу останні переглянуті."
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
-msgstr "Серіали, які ви дивитеся. OK відкриває наступний епізод."
+msgid "The shows you are watching."
+msgstr "Серіали, які ви дивитеся."
 
 msgctxt "#31243"
 msgid "The movies added to the library last."
@@ -716,8 +716,8 @@ msgid "What played last, also what you watched to the end."
 msgstr "Що відтворювалося останнім, зокрема переглянуте до кінця."
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
-msgstr "Кіноцикли вашої медіатеки. OK відкриває цикл."
+msgid "The movie sets of your library."
+msgstr "Кіноцикли вашої медіатеки."
 
 msgctxt "#31253"
 msgid "Episodes you started and did not finish."
@@ -1192,8 +1192,8 @@ msgid "On Deck"
 msgstr "On Deck"
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
-msgstr "Розпочате, потім серіали, які ви дивитеся. OK на серіалі відкриває наступний епізод."
+msgid "What you started, then the shows you are watching."
+msgstr "Розпочате, потім серіали, які ви дивитеся."
 
 msgctxt "#31702"
 msgid "cast & crew"

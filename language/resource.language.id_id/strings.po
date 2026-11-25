@@ -680,8 +680,8 @@ msgid "Started movies and episodes, the last watched first."
 msgstr "Film dan episode yang sudah dimulai, yang terakhir ditonton lebih dulu."
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
-msgstr "Acara TV yang sedang Anda tonton. OK membuka episode berikutnya."
+msgid "The shows you are watching."
+msgstr "Acara TV yang sedang Anda tonton."
 
 msgctxt "#31243"
 msgid "The movies added to the library last."
@@ -716,8 +716,8 @@ msgid "What played last, also what you watched to the end."
 msgstr "Yang terakhir diputar, termasuk yang Anda tonton sampai habis."
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
-msgstr "Set film di pustaka Anda. OK membuka sebuah set."
+msgid "The movie sets of your library."
+msgstr "Set film di pustaka Anda."
 
 msgctxt "#31253"
 msgid "Episodes you started and did not finish."
@@ -1192,8 +1192,8 @@ msgid "On Deck"
 msgstr "On Deck"
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
-msgstr "Yang sudah Anda mulai, lalu acara TV yang sedang Anda tonton. OK pada acara TV membuka episode berikutnya."
+msgid "What you started, then the shows you are watching."
+msgstr "Yang sudah Anda mulai, lalu acara TV yang sedang Anda tonton."
 
 msgctxt "#31702"
 msgid "cast & crew"

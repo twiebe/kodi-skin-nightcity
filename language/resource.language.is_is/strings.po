@@ -680,7 +680,7 @@ msgid "Started movies and episodes, the last watched first."
 msgstr "Byrjaðar kvikmyndir og þættir, síðast skoðað fyrst."
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
+msgid "The shows you are watching."
 msgstr "Þáttaraðirnar sem þú ert að horfa á. Í lagi opnar næsta þátt."
 
 msgctxt "#31243"
@@ -716,7 +716,7 @@ msgid "What played last, also what you watched to the end."
 msgstr "Hvað spilaðist síðast, líka það sem þú horfðir á til enda."
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
+msgid "The movie sets of your library."
 msgstr "Kvikmyndasettin í safninu þínu. Í lagi opnar sett."
 
 msgctxt "#31253"
@@ -1192,7 +1192,7 @@ msgid "On Deck"
 msgstr "On Deck"
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
+msgid "What you started, then the shows you are watching."
 msgstr "Það sem þú byrjaðir á, síðan þáttaraðirnar sem þú ert að horfa á. Í lagi á þáttaröð opnar næsta þátt."
 
 msgctxt "#31702"

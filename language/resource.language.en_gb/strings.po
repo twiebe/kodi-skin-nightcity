@@ -680,7 +680,7 @@ msgid "Started movies and episodes, the last watched first."
 msgstr ""
 
 msgctxt "#31242"
-msgid "The shows you are watching. OK opens the next episode."
+msgid "The shows you are watching."
 msgstr ""
 
 msgctxt "#31243"
@@ -716,7 +716,7 @@ msgid "What played last, also what you watched to the end."
 msgstr ""
 
 msgctxt "#31252"
-msgid "The movie sets of your library. OK opens a set."
+msgid "The movie sets of your library."
 msgstr ""
 
 msgctxt "#31253"
@@ -1194,7 +1194,7 @@ msgid "On Deck"
 msgstr ""
 
 msgctxt "#31701"
-msgid "What you started, then the shows you are watching. OK on a show opens the next episode."
+msgid "What you started, then the shows you are watching."
 msgstr ""
 
 msgctxt "#31702"
