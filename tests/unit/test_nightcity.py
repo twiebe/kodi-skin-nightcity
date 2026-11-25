@@ -566,9 +566,9 @@ def test_combo_keeps_an_unchanged_path(monkeypatch):
 
 def test_default_slots_are_todays_rows():
     """On Deck (continue watching and next up in one row) leads home and shows."""
-    assert nightcity.default_slots('home') == ['combo', 'newmovies', 'newepisodes'] + ['none'] * 5
-    assert nightcity.default_slots('movies') == ['newmovies', 'continue', 'genres'] + ['none'] * 5
-    assert nightcity.default_slots('shows') == ['combo', 'newepisodes'] + ['none'] * 6
+    assert nightcity.default_slots('home') == ['combo', 'newmovies', 'newepisodes'] + ['none'] * 9
+    assert nightcity.default_slots('movies') == ['newmovies', 'continue', 'genres'] + ['none'] * 9
+    assert nightcity.default_slots('shows') == ['combo', 'newepisodes'] + ['none'] * 10
 
 
 def test_slot_values_hide_the_old_unwatched_row():

@@ -4,7 +4,7 @@ pages settings window, built from the catalogue in scripts/nightcity.py.
 
     python tools/make_sections.py [--check]
 
-Home shows on each page (home, movies, shows) the 8 slots Skin.String(nc.<page>.slot<n>) with
+Home shows on each page (home, movies, shows) the 12 slots Skin.String(nc.<page>.slot<n>) with
 their option nc.<page>.slot<n>.opt. Every slot holds one conditional include per catalogue
 section and option; Kodi builds only the one whose condition holds and reloads Home when one of
 the conditions changes. An empty Skin.String stands for the slot's default (the rows the page
@@ -223,7 +223,7 @@ def loader_include(page):
 def slots_include(page):
     base, cap = BASE[page], page.capitalize()
     defaults = nightcity.default_slots(page)
-    out = ['    <!-- The 8 slots of the {} page; up: where the first row moves up to -->'.format(page),
+    out = ['    <!-- The 12 slots of the {} page; up: where the first row moves up to -->'.format(page),
            '    <include name="{}Slots">'.format(cap), '        <param name="up"/>', '        <definition>']
     for n in range(1, nightcity.SLOTS + 1):
         out.append('            <include content="{}Slot">'.format(cap))
@@ -236,7 +236,8 @@ def slots_include(page):
         if defaults[n - 1] != 'none':
             out.append('                ' + param('def_' + defaults[n - 1], 'true'))
         out.append('            </include>')
-    out += ['        </definition>', '    </include>', '    <include name="{}SlotLoaders">'.format(cap)]
+    out += ['        </definition>', '    </include>', '    <include name="{}SlotLoaders">'.format(cap),
+            '        <include>{}RowCounter</include>'.format(cap)]
     for n in range(1, nightcity.SLOTS + 1):
         out.append('        <include content="{}SlotLoader">'.format(cap))
         out.append('            ' + param('n', n))
@@ -252,14 +253,43 @@ def slots_include(page):
 MUSIC_ROWS = 5
 
 
+# a page's list of its shown rows, which numbers them (row_numbers)
+COUNTER = {'home': 9290, 'movies': 9490, 'shows': 9590}
+
+
+def counter_include(page):
+    """Off-screen list of the page's shown rows, top to bottom: a static item stays out of the list
+    while its visible condition fails (CStaticListProvider::Update), so the position of a row's item
+    is its number. A list item per row, unlike conditions counting the rows above, grows with the
+    rows and not with their combinations."""
+    out = ['    <include name="{}RowCounter">'.format(page.capitalize()),
+           '        <control type="list" id="{}">'.format(COUNTER[page]),
+           '            <left>-3000</left>', '            <top>0</top>', '            <width>10</width>', '            <height>10</height>',
+           '            <itemlayout width="1" height="1"/>', '            <focusedlayout width="1" height="1"/>', '            <content>']
+    for n in range(1, nightcity.SLOTS + 1):
+        out += ['                <item>', '                    <label>slot{}</label>'.format(n),
+                '                    <onclick>noop</onclick>',
+                '                    <visible>Control.IsVisible({}1{})</visible>'.format(BASE[page], n), '                </item>']
+    out += ['            </content>', '        </control>', '    </include>']
+    return out
+
+
 def row_numbers():
     """Number of each row of the pages of Home: 1 + the rows above it that are shown. A shown row
     is a visible row group (an empty slot is a hidden group, a row without items hides itself).
-    RowsShown_<page>_<n>_<k>: exactly k of the first n rows are shown."""
+    Home, Movies and Shows: the row's place in the page's counter list. Music (5 rows):
+    RowsShown_music_<n>_<k>, exactly k of the first n rows are shown."""
     out = ['    <!-- Row numbers (pink, in front of the headings): a row counts the shown rows above',
            '         it; the spotlight is 00 and has no heading, so the first shown row is 01 -->']
-    groups = {page: ['{}1{}'.format(BASE[page], n) for n in range(1, nightcity.SLOTS + 1)] for page in PAGES}
-    groups['music'] = ['981{}'.format(n) for n in range(1, MUSIC_ROWS + 1)]
+    for page in PAGES:
+        for n in range(1, nightcity.SLOTS + 1):
+            out.append('    <variable name="RowNumber_{}_{}">'.format(page, n))
+            for k in range(n - 1):
+                out.append('        <value condition="String.IsEqual(Container({}).ListItemAbsolute({}).Label,slot{})">{:02d}</value>'.format(
+                    COUNTER[page], k, n, k + 1))
+            out.append('        <value>{:02d}</value>'.format(n))
+            out.append('    </variable>')
+    groups = {'music': ['981{}'.format(n) for n in range(1, MUSIC_ROWS + 1)]}
     for page, ids in groups.items():
         for n, group in enumerate(ids[:-1], 1):
             for k in range(n + 1):
@@ -507,7 +537,7 @@ def settings_variables():
 # for ListItem, and copies of the variables and expressions it reads. The buttons act on that title
 # (PeekPlay, PeekInfo, PeekItemPath, PeekPlayLabel) and Down lands on it (PeekDown).
 
-PEEK_ID = {'home': 9360, 'movies': 9370, 'shows': 9380}  # + n: the hero group of slot n
+PEEK_ID = {'home': 93600, 'movies': 93700, 'shows': 93800}  # + n: the hero group of slot n
 TITLE_TYPES = ('movie', 'tvshow', 'episode', 'season')
 # a card the play button plays: (type, action with {item} for Container(row).ListItem)
 PLAYS = (('movie', 'NotifyAll(nightcity,play:movie:$INFO[{item}.DBID]:resume:home)'),
@@ -526,7 +556,7 @@ def titles(item):
 
 
 def rows(page):
-    return [BASE[page] + '0{}'.format(n) for n in range(1, 9)]
+    return [BASE[page] + '0{}'.format(n) for n in range(1, nightcity.SLOTS + 1)]
 
 
 def _definitions(tag):
@@ -706,7 +736,7 @@ def render():
            '        </definition>',
            '    </include>']
     for page in PAGES:
-        out += slot_include(page) + loader_include(page) + slots_include(page)
+        out += slot_include(page) + loader_include(page) + slots_include(page) + counter_include(page)
     out += row_numbers() + trending_variables() + custom_variables() + settings_defaults()
     for page in PAGES:
         out += settings_header(page) + settings_slots(page)

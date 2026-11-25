@@ -58,13 +58,14 @@ def test_defaults_are_todays_rows():
     assert rows('home') == [
         ('9201', [PL.format('WidgetInProgressMovies'), PL.format('WidgetInProgressEpisodes'), '$VAR[ComboNextUp]']),
         ('9202', [PL.format('WidgetNewMovies')]), ('9203', [PL.format('WidgetNewShows')]),
-        ('9214', None), ('9215', None), ('9216', None), ('9217', None), ('9218', None)]
+        ('9214', None), ('9215', None), ('9216', None), ('9217', None), ('9218', None), ('9219', None),
+        ('92110', None), ('92111', None), ('92112', None)]
     assert rows('movies')[:3] == [
         ('9401', [PL.format('WidgetNewMovies')]), ('9402', [PL.format('WidgetInProgressMovies')]),
         ('9403', [genre])]
     assert rows('shows')[:2] == [
         ('9501', [PL.format('WidgetInProgressEpisodes'), '$VAR[ComboNextUp]']), ('9502', [PL.format('WidgetNewShows')])]
-    assert [r[1] for r in rows('movies')[3:] + rows('shows')[2:]] == [None] * 11
+    assert [r[1] for r in rows('movies')[3:] + rows('shows')[2:]] == [None] * 19
 
 
 def variants():
@@ -126,8 +127,8 @@ def test_empty_slots_and_stray_values():
     found = rows('home', skin)
     assert found[0] == ('9211', None) and found[2] == ('9213', None)
     assert found[1][0] == '9202' and found[3] == ('9214', None)  # slot 4 has no default row
-    skin = {'nc.home.slot{}'.format(n): 'none' for n in range(1, 9)}
-    assert rows('home', skin) == [('92{}'.format(10 + n), None) for n in range(1, 9)]
+    skin = {'nc.home.slot{}'.format(n): 'none' for n in range(1, 13)}
+    assert rows('home', skin) == [('921{}'.format(n), None) for n in range(1, 13)]
 
 
 def test_the_dropped_unwatched_section_is_an_empty_slot():
@@ -383,7 +384,8 @@ def combos():
 
 
 LOADERS = {'9000', '9001', '9002', '9003', '9721', '9722', '9723', '9724', '9725', '9822'} | \
-          {'{}{}{}'.format(b, kind, n) for b in PAGES.values() for kind in (2, 7) for n in range(1, 9)}
+          {'{}{}{}'.format(b, kind, n) for b in PAGES.values() for kind in (2, 7) for n in range(1, 13)} | \
+          {'9290', '9490', '9590'}  # the row counters (row numbers)
 # reached by Back in the quick menu only, a numeric target that passes the focus on
 STAND_INS = {'9189'}
 
@@ -621,9 +623,9 @@ def test_move_carries_the_slot():
     target = run(slot_button('home', 2), 'onup', state)
     assert target == '221' and state['nc.home.slot1'] == 'combo'
     assert run(slot_button('home', 1), 'onup', state) == '221'  # stays at the top
-    state['Window.Property(nc.hp.grab)'] = 'home.8'
-    assert run(slot_button('home', 8), 'ondown', state) == '228'
-    run(slot_button('home', 8), 'onclick', state)
+    state['Window.Property(nc.hp.grab)'] = 'home.12'
+    assert run(slot_button('home', 12), 'ondown', state) == '232'  # stays at the bottom
+    run(slot_button('home', 12), 'onclick', state)
     assert state['Window.Property(nc.hp.grab)'] == ''
     before = dict(state)
     assert run(slot_button('home', 4), 'onup', state) == '223'

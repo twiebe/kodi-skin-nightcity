@@ -223,7 +223,7 @@ def remember(history, term, n=RECENT):
 # sections each page offers, in dialog order, with their options as (value, label id). Slot n of a
 # page is Skin.String(nc.<page>.slot<n>): a section key, none for an empty slot, empty for the
 # slot's default. Its option is nc.<page>.slot<n>.opt, empty for the first option.
-SLOTS = 8
+SLOTS = 12
 BOTH, MOVIES, SHOWS = ('both', 21475), ('movies', 342), ('shows', 20343)
 ALL, UNWATCHED = ('all', 593), ('unwatched', 16101)
 SECTIONS = {  # key: (name, description) string ids
@@ -2304,8 +2304,8 @@ HEROES = (('9000', '9304'), ('9003', '9305'), ('9001', '9306'))
 FOLLOW_GROUP = '9302'
 # a still spotlight shows the title of a row (Includes_Sections.xml PeekHeroes): the group of
 # slot n is base + n, its row list is the page's row id; the same ratings as a card
-PEEK_GROUPS = tuple((str(base + n), '{}0{}'.format(row, n)) for base, row in ((9360, 92), (9370, 94), (9380, 95))
-                    for n in range(1, 9))
+PEEK_GROUPS = tuple((str(base + n), '{}0{}'.format(row, n)) for base, row in ((93600, 92), (93700, 94), (93800, 95))
+                    for n in range(1, SLOTS + 1))
 PEEK_SHOWN = ' | '.join('Control.IsVisible({})'.format(group) for group, _ in PEEK_GROUPS)
 FOLLOW_KEPT = 'follow'
 FOLLOW_SETTLE = 1.5  # s the cursor stands on a card before TMDb Helper looks it up

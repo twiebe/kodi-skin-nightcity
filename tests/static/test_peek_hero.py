@@ -16,7 +16,7 @@ INTERVAL = {'home': 'SpotlightInterval', 'movies': 'nc.movies.interval', 'shows'
 STILL = {'SpotlightInterval': 'off', 'nc.movies.interval': 'off', 'nc.shows.interval': 'off'}
 # the hero's buttons per page: play, info, all movies or all shows
 BUTTONS = {'home': ('9010', '9011'), 'movies': ('9010', '9011', '9012'), 'shows': ('9551', '9552', '9553')}
-PEEK = {'home': 9360, 'movies': 9370, 'shows': 9380}
+PEEK = {'home': 93600, 'movies': 93700, 'shows': 93800}
 
 
 def expressions():
@@ -43,7 +43,7 @@ def atoms_for(page, titles, kept, follows=False, still=True, off=False, types=No
     a = {shown: True, 'String.IsEqual(Skin.String({}),off)'.format(SOURCE[page]): off,
          'String.IsEqual(Skin.String({}),off)'.format(INTERVAL[page]): still,
          'ControlGroup({}10).HasFocus()'.format(base): follows, 'String.IsEqual(ListItem.DBType,movie)': follows}
-    for n in range(1, 9):
+    for n in range(1, 13):
         row = '{}0{}'.format(base, n)
         has = n in titles
         kind = (types or {}).get(n, 'movie')
@@ -54,7 +54,7 @@ def atoms_for(page, titles, kept, follows=False, still=True, off=False, types=No
 
 
 def shown_rows(page, atoms, exps):
-    return [n for n in range(1, 9) if value('$EXP[PeekRow{}0{}]'.format(PAGES[page], n), atoms, exps)]
+    return [n for n in range(1, 13) if value('$EXP[PeekRow{}0{}]'.format(PAGES[page], n), atoms, exps)]
 
 
 def controls(skin):
@@ -161,23 +161,23 @@ def test_still_is_what_the_lists_and_the_includes_read():
 
 
 def test_built_only_for_a_still_page():
-    """The 24 copies cost: Home builds a page's only while it stands still, and no spotlight list
+    """The 36 copies cost: Home builds a page's only while it stands still, and no spotlight list
     for it."""
     turning = controls({})
-    assert not [i for i in turning if i[:3] in ('936', '937', '938')]
+    assert not [i for i in turning if i[:3] in ('936', '937', '938') and len(i) == 5]
     still = controls(STILL)
     for page in PAGES:
         assert str(PEEK[page] + 1) in still
     for gone in ('9000', '9001', '9003', '9304', '9305', '9306'):
         assert gone not in still
     only_home = controls({'SpotlightInterval': 'off', 'nc.movies.interval': '15', 'nc.shows.interval': '15'})
-    assert '9361' in only_home and '9371' not in only_home and '9381' not in only_home
+    assert '93601' in only_home and '93701' not in only_home and '93801' not in only_home
     assert '9003' in only_home and '9001' in only_home and '9000' not in only_home
     # the movies and shows pages follow home's interval while theirs is empty
     follow = controls({'SpotlightInterval': 'off'})
-    assert '9371' in follow and '9381' in follow
+    assert '93701' in follow and '93801' in follow
     off = controls(dict(STILL, SpotlightSource='off', **{'nc.movies.spotlight': 'off', 'nc.shows.spotlight': 'off'}))
-    assert not [i for i in off if i[:3] in ('936', '937', '938')]
+    assert not [i for i in off if i[:3] in ('936', '937', '938') and len(i) == 5]
 
 
 @pytest.mark.parametrize('page', PAGES)

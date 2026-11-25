@@ -2,8 +2,9 @@
 movies, shows and music pages starts with a two-digit pink number like the rail numbers of the
 settings. The spotlight counts as 00 and has no heading, so the first row shown is 01, also on a
 page without spotlight. The numbers count the rows that are shown: a hidden row (an empty slot, a
-row without items) takes no number. Each row's number is a variable whose values test, by
-Control.IsVisible, how many of the rows above it are shown (tools/make_sections.py)."""
+row without items) takes no number. Each row's number is a variable whose values look up the
+row's place in an off-screen list of the shown rows (Music: test, by Control.IsVisible, how many
+of the rows above it are shown; tools/make_sections.py)."""
 import itertools
 import re
 import xml.etree.ElementTree as ET
@@ -14,9 +15,9 @@ from conftest import ROOT, parse
 from navigation import load
 
 # page -> grouplist of its rows and the group ids of its rows, top to bottom
-PAGES = {'home': ('9210', ['921{}'.format(n) for n in range(1, 9)]),
-         'movies': ('9410', ['941{}'.format(n) for n in range(1, 9)]),
-         'shows': ('9510', ['951{}'.format(n) for n in range(1, 9)]),
+PAGES = {'home': ('9210', ['921{}'.format(n) for n in range(1, 13)]),
+         'movies': ('9410', ['941{}'.format(n) for n in range(1, 13)]),
+         'shows': ('9510', ['951{}'.format(n) for n in range(1, 13)]),
          'music': ('9810', ['981{}'.format(n) for n in range(1, 6)])}
 NUMBER = re.compile(r'^\[COLOR accent2\]\$VAR\[([^\]]+)\]\[/COLOR\](?:  \[UPPERCASE\].*\[/UPPERCASE\])?$')
 SPOTLIGHT_OFF = {'SpotlightSource': 'off', 'nc.movies.spotlight': 'off', 'nc.shows.spotlight': 'off'}
@@ -46,7 +47,17 @@ def flatten(condition):
     return condition
 
 
+# the off-screen list of a page's shown rows (make_sections.py COUNTER): item n stands for row n
+COUNTERS = {'9290': 'home', '9490': 'movies', '9590': 'shows'}
+COUNTED = re.compile(r'String\.IsEqual\(Container\((\d+)\)\.ListItemAbsolute\((\d+)\)\.Label,slot(\d+)\)')
+
+
 def holds(condition, shown):
+    m = COUNTED.fullmatch(condition)
+    if m:
+        listed = [str(n) for n, group in enumerate(PAGES[COUNTERS[m.group(1)]][1], 1) if group in shown]
+        k = int(m.group(2))
+        return k < len(listed) and listed[k] == m.group(3)
     text = re.sub(r'Control\.IsVisible\((\d+)\)', lambda m: ' {} '.format(m.group(1) in shown), flatten(condition))
     assert not re.search(r'[A-Za-z]+\.', text), text
     text = text.replace('[', '(').replace(']', ')').replace('+', ' and ').replace('|', ' or ').replace('!', ' not ')
@@ -124,3 +135,13 @@ def test_genre_row_puts_its_number_before_the_tabs():
         for c in tabs.findall('control'):
             if c.get('type') == 'togglebutton':
                 assert c.findtext('font') == 'font_caps_small', (page, c.get('id'))
+
+
+@pytest.mark.parametrize('page', ['home', 'movies', 'shows'])
+def test_counter_lists_the_rows_in_order(page):
+    """The counter of a page has an item per row, labelled with its slot and shown with its group."""
+    counter = next(i for i in parse(ROOT / '1080i' / 'Includes_Sections.xml')
+                   if i.get('name') == '{}RowCounter'.format(page.capitalize()))
+    items = counter.findall('control/content/item')
+    assert [(i.findtext('label'), i.findtext('visible')) for i in items] == \
+        [('slot{}'.format(n), 'Control.IsVisible({})'.format(g)) for n, g in enumerate(PAGES[page][1], 1)]

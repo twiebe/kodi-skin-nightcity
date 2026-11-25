@@ -11,7 +11,7 @@ from conftest import action, builtin, cond, info, rpc, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
-PEEK = {'home': (9360, 92), 'movies': (9370, 94)}
+PEEK = {'home': (93600, 92), 'movies': (93700, 94)}
 
 
 def true(condition):
