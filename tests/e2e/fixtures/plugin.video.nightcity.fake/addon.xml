@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A video add-on of fixed folders for the e2e tests of custom rows (tests/e2e/test_custom_rows.py) -->
+<addon id="plugin.video.nightcity.fake" name="Nightcity test videos" version="1.0.0" provider-name="Nightcity">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Fixed folders for the skin's tests</summary>
+        <platform>all</platform>
+    </extension>
+</addon>

@@ -9,7 +9,7 @@ pytestmark = pytest.mark.e2e
 
 PAGES = ('home', 'movies', 'shows')
 CATALOGUE_HOME = ['none', 'continue', 'nextup', 'combo', 'newmovies', 'newepisodes', 'genres', 'random',
-                  'toprated', 'favourites', 'trending', 'recent', 'move']
+                  'toprated', 'favourites', 'trending', 'recent', 'custom', 'move']
 
 
 def skin(name):

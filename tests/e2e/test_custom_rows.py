@@ -1,0 +1,141 @@
+"""Custom rows (a slot that shows a folder of the user's choice) end to end: picked through the
+folder dialogs from a video add-on (the fake one in fixtures/), named, then shown on Home; a
+library folder shows at once."""
+import pathlib
+import shutil
+import time
+
+import pytest
+
+from conftest import _data, action, builtin, builtins, cond, info, rpc, screenshot, wait_for
+
+pytestmark = pytest.mark.e2e
+
+ADDON = 'plugin.video.nightcity.fake'
+FIXTURE = pathlib.Path(__file__).parent / 'fixtures' / ADDON
+CUSTOM = 12  # index of the custom folder in the section dialog of a home slot
+
+
+def skin(name):
+    key = 'Skin.String({})'.format(name)
+    return info(key)[key]
+
+
+def installed():
+    try:
+        return rpc('Addons.GetAddonDetails', {'addonid': ADDON, 'properties': ['enabled']})['addon']
+    except RuntimeError:
+        return None
+
+
+def reset():
+    builtins(*('Skin.Reset(nc.home.slot{}{})'.format(n, o) for n in range(1, 9)
+               for o in ('', '.opt', '.path', '.label')))
+
+
+@pytest.fixture(scope='module')
+def addon():
+    target = _data() / 'kodi' / 'addons' / ADDON
+    shutil.copytree(FIXTURE, target, dirs_exist_ok=True)
+    builtin('UpdateLocalAddons')
+    end = time.time() + 20
+    while not installed() and time.time() < end:
+        time.sleep(0.5)
+    rpc('Addons.SetAddonEnabled', {'addonid': ADDON, 'enabled': True})
+    try:
+        yield
+    finally:
+        rpc('Addons.SetAddonEnabled', {'addonid': ADDON, 'enabled': False})
+        shutil.rmtree(target, ignore_errors=True)
+        builtin('UpdateLocalAddons')
+
+
+@pytest.fixture
+def clean(home):
+    reset()
+    yield
+    builtin('Dialog.Close(all,true)')
+    reset()
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+
+
+def select(heading, label):
+    """In the select dialog headed HEADING, the entry LABEL."""
+    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),{})'.format(heading), timeout=15)
+    # the folder dialogs are plain lists (3), the section dialog has details (6)
+    count = int(info('Container(3).NumItems')['Container(3).NumItems'])
+    labels = [info('Container(3).ListItemAbsolute({}).Label'.format(i))['Container(3).ListItemAbsolute({}).Label'.format(i)]
+              for i in range(count)]
+    assert label in labels, labels
+    builtin('SetFocus(3,{},absolute)'.format(labels.index(label)))
+    time.sleep(0.3)
+    action('select', delay=0.5)
+
+
+def test_pick_a_folder_of_an_add_on(addon, clean):
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('SetFocus(9002)')
+    wait_for('String.IsEqual(Window.Property(nc.hp.tab),home)')
+    builtin('SetFocus(225)')
+    wait_for('Control.HasFocus(225)')
+    action('select', delay=0.5)
+    wait_for('Window.IsActive(selectdialog)', timeout=15)
+    builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
+    time.sleep(0.3)
+    action('select', delay=0.5)
+    select('Custom folder', 'Video add-ons')
+    select('Video add-ons', 'Nightcity test videos')
+    select('Video add-ons / Nightcity test videos', 'Neon picks')
+    select('Video add-ons / Nightcity test videos / Neon picks', 'Use this folder: Neon picks')
+    wait_for('Window.IsActive(virtualkeyboard)', timeout=15)
+    rpc('Input.SendText', {'text': 'My picks', 'done': True})
+    wait_for('String.IsEqual(Skin.String(nc.home.slot5),custom)', timeout=15)
+    assert skin('nc.home.slot5.path') == 'plugin://{}/?folder=picks'.format(ADDON)
+    assert skin('nc.home.slot5.label') == 'My picks'
+    wait_for('String.Contains(Control.GetLabel(225),My picks)')
+    screenshot('cr-settings')
+    builtin('Dialog.Close(all,true)')
+    action('back', delay=1)
+    wait_for('Window.IsActive(home)')
+    # an add-on starts a few seconds after the page came up
+    wait_for('Integer.IsEqual(Container(9205).NumItems,5)', timeout=30)
+    assert info('Container(9205).ListItem(0).Label')['Container(9205).ListItem(0).Label'] == 'Neon pick 1'
+    builtin('SetFocus(9205)')
+    wait_for('Control.HasFocus(9205)')
+    time.sleep(1)
+    screenshot('cr-home')
+
+
+def test_library_folder_shows_at_once(clean):
+    builtins('Skin.SetString(nc.home.slot4,custom)', 'Skin.SetString(nc.home.slot4.path,videodb://movies/titles/)',
+             'Skin.SetString(nc.home.slot4.label,All films)')
+    # Home picks its slots' rows when it loads
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+    wait_for('Integer.IsGreater(Container(9204).NumItems,0)', timeout=5)
+    builtin('Dialog.Close(all,true)')
+
+
+def test_back_at_the_top_picks_nothing(clean):
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('SetFocus(9002)')
+    wait_for('String.IsEqual(Window.Property(nc.hp.tab),home)')
+    builtin('SetFocus(226)')
+    wait_for('Control.HasFocus(226)')
+    action('select', delay=0.5)
+    wait_for('Window.IsActive(selectdialog)', timeout=15)
+    builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
+    time.sleep(0.3)
+    action('select', delay=0.5)
+    select('Custom folder', 'Library')
+    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Library)', timeout=15)
+    action('back', delay=1)
+    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Custom folder)', timeout=15)
+    action('back', delay=1)
+    wait_for('!Window.IsActive(selectdialog)', timeout=15)
+    assert skin('nc.home.slot6') == 'none' and skin('nc.home.slot6.path') == ''
