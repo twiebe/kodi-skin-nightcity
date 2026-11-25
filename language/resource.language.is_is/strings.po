@@ -1198,3 +1198,19 @@ msgstr "Það sem þú byrjaðir á, síðan þáttaraðirnar sem þú ert að h
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "leikarar & tökulið"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Eigin mappa"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Mappa að eigin vali: úr myndbandsviðbót, safninu eða spilunarlista. OK velur aðra möppu."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Nota þessa möppu"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Heiti raðar"

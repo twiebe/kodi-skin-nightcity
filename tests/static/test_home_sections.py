@@ -427,10 +427,13 @@ def run(control, tag, state):
             target = target or action
             continue
         action = INFO.sub(value, action)
-        m = re.match(r'(Skin\.SetString|SetProperty|Skin\.Reset|ClearProperty)\(([^,)]+)(?:,([^,)]*))?', action)
+        # a quoted parameter keeps its commas; Kodi drops the quotes (CUtil::SplitParams)
+        m = re.match(r'(Skin\.SetString|SetProperty|Skin\.Reset|ClearProperty)\(([^,)]+)(?:,("(?:[^"\\]|\\.)*"|[^,)]*))?', action)
         if not m:
             continue
         name, key, arg = m.groups()
+        if arg and arg.startswith('"'):
+            arg = re.sub(r'\\(["\\])', r'\1', arg[1:-1])
         if name == 'Skin.SetString':
             state[key] = arg or ''
         elif name == 'Skin.Reset':
@@ -606,6 +609,15 @@ def test_move_carries_the_slot():
     assert state['nc.home.slot1'] == 'newmovies' and state['nc.home.slot2'] == 'combo'
     assert state['nc.home.slot2.opt'] == 'shows' and state['nc.home.slot1.opt'] == ''
     assert state['Window.Property(nc.hp.grab)'] == 'home.2'
+    # a custom row takes its folder and name along, commas and all
+    state.update({'nc.home.slot3': 'custom', 'nc.home.slot3.path': 'plugin://plugin.video.x/?a=1,2',
+                  'nc.home.slot3.label': 'Mine, all mine'})
+    state['Window.Property(nc.hp.grab)'] = 'home.3'
+    run(slot_button('home', 3), 'ondown', state)
+    assert (state['nc.home.slot4'], state['nc.home.slot4.path'], state['nc.home.slot4.label']) == \
+        ('custom', 'plugin://plugin.video.x/?a=1,2', 'Mine, all mine')
+    assert state['nc.home.slot3.path'] == '' and state['nc.home.slot3'] == 'none'
+    state['Window.Property(nc.hp.grab)'] = 'home.2'
     target = run(slot_button('home', 2), 'onup', state)
     assert target == '221' and state['nc.home.slot1'] == 'combo'
     assert run(slot_button('home', 1), 'onup', state) == '221'  # stays at the top

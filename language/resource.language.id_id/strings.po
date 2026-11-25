@@ -1198,3 +1198,19 @@ msgstr "Yang sudah Anda mulai, lalu acara TV yang sedang Anda tonton. OK pada ac
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "pemeran & kru"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Folder pilihan"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Folder pilihan Anda: dari add-on video, pustaka, atau daftar putar. OK memilih folder lain."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Gunakan folder ini"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Nama baris"

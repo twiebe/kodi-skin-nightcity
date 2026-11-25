@@ -1200,3 +1200,19 @@ msgstr ""
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr ""
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr ""
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr ""
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr ""
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr ""

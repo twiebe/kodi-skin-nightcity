@@ -1198,3 +1198,19 @@ msgstr "Što ste započeli, zatim serije koje gledate. OK na seriji otvara sljed
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "glumci & ekipa"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Vlastita mapa"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Mapa po vašem izboru: iz video dodatka, biblioteke ili popisa izvođenja. OK bira drugu mapu."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Koristi ovu mapu"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Naziv reda"

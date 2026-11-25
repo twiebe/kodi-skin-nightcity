@@ -1198,3 +1198,19 @@ msgstr "Co jste začali, potom seriály, které sledujete. OK na seriálu otevř
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "obsazení & štáb"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Vlastní složka"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Složka podle vašeho výběru: z video doplňku, knihovny nebo seznamu stop. OK vybere jinou složku."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Použít tuto složku"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Název řady"

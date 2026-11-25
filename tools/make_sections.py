@@ -86,6 +86,12 @@ def section(page, key, kind):
         return {'content': ['favourites://'], 'click': 'ProviderClick', 'art': '$VAR[FavouriteArt]'}
     if key == 'sets':
         return {'content': ['videodb://movies/sets/'], 'click': 'ProviderClick'}
+    if key == 'custom':
+        # a folder the user picked (section_pick): an add-on runs only once the page is up
+        # (CustomPath_<page>_<n>); Kodi's own click opens a folder and plays a title
+        return dict(loader, content=['$PARAM[custom]'],
+                    label='$INFO[Skin.String(nc.{}.slot$PARAM[n].label)]'.format(page),
+                    click='ProviderClick', art='$VAR[FavouriteArt]')
     if key == 'genres':
         db, prop, _, _ = GENRES[kind]
         return {'content': ['videodb://{}/genres/$INFO[Window(Home).Property(nc.{}.id)]/'.format(db, prop)],
@@ -95,6 +101,10 @@ def section(page, key, kind):
 
 def slot_string(page, n, opt=False):
     return 'Skin.String(nc.{}.slot{}{})'.format(page, n, '.opt' if opt else '')
+
+
+def slot_field(page, n, field):
+    return 'Skin.String(nc.{}.slot{}.{})'.format(page, n, field)
 
 
 def key_match(page, key, n='$PARAM[n]', default='$PARAM[def_{}]'):
@@ -131,7 +141,7 @@ def slot_include(page):
     out = ['    <!-- One slot of the {} page: the row of its section (n, num, up and down from {}Slots) -->'.format(page, page.capitalize()),
            '    <include name="{}Slot">'.format(page.capitalize()),
            '        <param name="n"/>', '        <param name="num"/>', '        <param name="up"/>',
-           '        <param name="down" default="noop"/>']
+           '        <param name="down" default="noop"/>', '        <param name="custom"/>']
     out += ['        <param name="def_{}" default="false"/>'.format(key) for key, _ in nightcity.CATALOGUE[page]]
     out.append('        <definition>')
     for key, kind, values, value in variants(page):
@@ -140,7 +150,7 @@ def slot_include(page):
         loader = base + '2$PARAM[n]' if row.get('wait') else base + '0$PARAM[n]'
         params = [param('id', base + '0$PARAM[n]'), param('group', base + '1$PARAM[n]'),
                   param('up', base + '30' if row.get('genres') else '$PARAM[up]'), param('down', '$PARAM[down]'),
-                  param('label', '$LOCALIZE[{}]'.format(nightcity.SECTIONS[key][0])),
+                  param('label', row.get('label') or '$LOCALIZE[{}]'.format(nightcity.SECTIONS[key][0])),
                   param('header', 'RowNumber' if row.get('genres') else 'NumberedRowHeader'),
                   param('num', '$PARAM[num]'),
                   param('content1', row['content'][0])]
@@ -187,7 +197,7 @@ def slot_include(page):
 def loader_include(page):
     base = BASE[page]
     out = ['    <!-- Off-screen loaders of the slots whose row can empty and fill again -->',
-           '    <include name="{}SlotLoader">'.format(page.capitalize()), '        <param name="n"/>']
+           '    <include name="{}SlotLoader">'.format(page.capitalize()), '        <param name="n"/>', '        <param name="custom"/>']
     out += ['        <param name="def_{}" default="false"/>'.format(key) for key, _ in nightcity.CATALOGUE[page]]
     out.append('        <definition>')
     for key, kind, values, value in variants(page):
@@ -220,6 +230,7 @@ def slots_include(page):
         out.append('                ' + param('n', n))
         out.append('                ' + param('num', '$VAR[RowNumber_{}_{}]'.format(page, n)))
         out.append('                ' + param('up', '$PARAM[up]' if n == 1 else '{}1{}'.format(base, n - 1)))
+        out.append('                ' + param('custom', '$VAR[CustomPath_{}_{}]'.format(page, n)))
         if n < nightcity.SLOTS:
             out.append('                ' + param('down', '{}1{}'.format(base, n + 1)))
         if defaults[n - 1] != 'none':
@@ -229,6 +240,7 @@ def slots_include(page):
     for n in range(1, nightcity.SLOTS + 1):
         out.append('        <include content="{}SlotLoader">'.format(cap))
         out.append('            ' + param('n', n))
+        out.append('            ' + param('custom', '$VAR[CustomPath_{}_{}]'.format(page, n)))
         if defaults[n - 1] != 'none':
             out.append('            ' + param('def_' + defaults[n - 1], 'true'))
         out.append('        </include>')
@@ -272,6 +284,19 @@ def row_numbers():
     return out
 
 
+def custom_variables():
+    out = ['    <!-- The folder of a custom row: a library path at once, an add-on only on its page, 2 s',
+           '         after it came up and one second apart per slot, so no two add-ons start together -->']
+    for page in PAGES:
+        for n in range(1, nightcity.SLOTS + 1):
+            path = slot_field(page, n, 'path')
+            out.append('    <variable name="CustomPath_{}_{}">'.format(page, n))
+            out.append('        <value condition="!String.StartsWith({},plugin://) | [{} + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_{}_page),{})]">$INFO[{}]</value>'.format(
+                path, PAGE_SHOWN[page], page, 1 + n, path))
+            out.append('    </variable>')
+    return out
+
+
 def trending_variables():
     out = ['    <!-- TMDb rows run a plugin: only on their page, 2 s after it came up (Timers.xml), so a',
            '         plugin never starts next to Home\'s script or another page\'s TMDb row -->']
@@ -308,15 +333,16 @@ def settings_defaults():
 
 
 def swap(page, n, m):
-    """Actions that swap slots n and m and move the grab to m."""
+    """Actions that swap slots n and m, with option and a custom row's folder and name, and move
+    the grab to m."""
     a, b = 'nc.{}.slot{}'.format(page, m), 'nc.{}.slot{}'.format(page, n)
-    return ['SetProperty(nc.hp.tmp,$INFO[Skin.String({})])'.format(a),
-            'SetProperty(nc.hp.tmpopt,$INFO[Skin.String({}.opt)])'.format(a),
-            'Skin.SetString({0},$INFO[Skin.String({1})])'.format(a, b),
-            'Skin.SetString({0}.opt,$INFO[Skin.String({1}.opt)])'.format(a, b),
-            'Skin.SetString({},$INFO[Window.Property(nc.hp.tmp)])'.format(b),
-            'Skin.SetString({}.opt,$INFO[Window.Property(nc.hp.tmpopt)])'.format(b),
-            'SetProperty(nc.hp.grab,{}.{})'.format(page, m)]
+    out = []
+    for suffix in ('', '.opt') + tuple('.' + field for field in nightcity.CUSTOM_FIELDS):
+        tmp = 'nc.hp.tmp' + suffix.replace('.', '')
+        out += ['SetProperty({},"$INFO[Skin.String({}{})]")'.format(tmp, a, suffix),
+                'Skin.SetString({0}{2},"$INFO[Skin.String({1}{2})]")'.format(a, b, suffix),
+                'Skin.SetString({}{},"$INFO[Window.Property({})]")'.format(b, suffix, tmp)]
+    return out + ['SetProperty(nc.hp.grab,{}.{})'.format(page, m)]
 
 
 def cycle(page, n, direction):
@@ -439,6 +465,10 @@ def settings_variables():
             s = slot_string(page, n)
             out.append('    <variable name="HomePagesName_{}_{}">'.format(page, n))
             for key, _ in nightcity.CATALOGUE[page]:
+                if key == 'custom':
+                    # the name the user gave the row
+                    out.append('        <value condition="String.IsEqual({},custom) + !String.IsEmpty({})">$INFO[{}]</value>'.format(
+                        s, slot_field(page, n, 'label'), slot_field(page, n, 'label')))
                 out.append('        <value condition="{}">$LOCALIZE[{}]</value>'.format(
                     key_match(page, key, n, 'true' if defaults[n - 1] == key else 'false'), nightcity.SECTIONS[key][0]))
             out.append('        <value>[COLOR text_mute]$LOCALIZE[504][/COLOR]</value>')
@@ -676,7 +706,7 @@ def render():
            '    </include>']
     for page in PAGES:
         out += slot_include(page) + loader_include(page) + slots_include(page)
-    out += row_numbers() + trending_variables() + settings_defaults()
+    out += row_numbers() + trending_variables() + custom_variables() + settings_defaults()
     for page in PAGES:
         out += settings_header(page) + settings_slots(page)
     out += settings_variables()

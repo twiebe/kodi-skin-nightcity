@@ -1198,3 +1198,19 @@ msgstr "Els títols començats i després les sèries que esteu veient. OK en un
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "repartiment & equip"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Carpeta pròpia"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Una carpeta a la teva elecció: d'un complement de vídeo, la biblioteca o una llista de reproducció. OK tria una altra carpeta."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Fes servir aquesta carpeta"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Nom de la fila"

@@ -1198,3 +1198,19 @@ msgstr "已開始的內容，接著是你正在看的影集。在影集上按 OK
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "演員 & 職員"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "自訂資料夾"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "你選擇的資料夾：來自影片附加元件、媒體庫或播放清單。按 OK 選擇其他資料夾。"
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "使用此資料夾"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "列名稱"

@@ -1198,3 +1198,19 @@ msgstr "Os títulos iniciados e depois as séries que você está assistindo. OK
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "elenco & equipe"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Pasta própria"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Uma pasta à sua escolha: de um add-on de vídeo, da biblioteca ou de uma playlist. OK escolhe outra pasta."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Usar esta pasta"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Nome da fileira"

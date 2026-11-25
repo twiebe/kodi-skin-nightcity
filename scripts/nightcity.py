@@ -231,18 +231,22 @@ SECTIONS = {  # key: (name, description) string ids
     'newepisodes': (31236, 31244), 'genres': (135, 31245), 'random': (31237, 31246),
     'toprated': (31238, 31248), 'favourites': (1036, 31249),
     'trending': (31239, 31250), 'recent': (31240, 31251), 'sets': (20434, 31252),
-    'inprogress': (575, 31253), 'combo': (31700, 31701),
+    'inprogress': (575, 31253), 'combo': (31700, 31701), 'custom': (31703, 31704),
 }
 CATALOGUE = {
     'home': [('continue', (BOTH, MOVIES, SHOWS)), ('nextup', ()), ('combo', (BOTH, SHOWS)), ('newmovies', (ALL, UNWATCHED)),
              ('newepisodes', (ALL, UNWATCHED)), ('genres', (MOVIES, SHOWS)), ('random', (ALL, UNWATCHED)),
              ('toprated', (MOVIES, SHOWS)), ('favourites', ()),
-             ('trending', (MOVIES, SHOWS)), ('recent', (BOTH, MOVIES, SHOWS))],
+             ('trending', (MOVIES, SHOWS)), ('recent', (BOTH, MOVIES, SHOWS)), ('custom', ())],
     'movies': [('continue', ()), ('newmovies', (ALL, UNWATCHED)), ('random', (ALL, UNWATCHED)),
-               ('toprated', ()), ('genres', ()), ('sets', ()), ('trending', ())],
+               ('toprated', ()), ('genres', ()), ('sets', ()), ('trending', ()), ('custom', ())],
     'shows': [('nextup', ()), ('combo', ()), ('newepisodes', (ALL, UNWATCHED)), ('inprogress', ()), ('genres', ()),
-              ('trending', ())],
+              ('trending', ()), ('custom', ())],
 }
+# sections a page can show on several slots: a pick of one never swaps
+MULTI = ('custom',)
+# a custom slot keeps its folder in nc.<page>.slot<n>.path and the row's name in .label
+CUSTOM_FIELDS = ('path', 'label')
 # the rows of a page that nobody changed: what an empty Skin.String stands for
 DEFAULTS = {'home': ('combo', 'newmovies', 'newepisodes'),
             'movies': ('newmovies', 'continue', 'genres'),
@@ -286,7 +290,7 @@ def unwatched_writes(page, raw):
 def section_rows(page, slots, n):
     """Entries of the dialog for slot n: (value, slot that already shows it or None), empty
     first and move last."""
-    used = {key: i for i, (key, _) in enumerate(slots, 1) if key != 'none'}
+    used = {key: i for i, (key, _) in enumerate(slots, 1) if key != 'none' and key not in MULTI}
     rows = [('none', None)]
     rows += [(key, used[key] if used.get(key, n) != n else None) for key, _ in CATALOGUE[page]]
     return rows + [('move', None)]
@@ -299,7 +303,7 @@ def apply_pick(slots, n, value):
     if value == current[0]:
         return {}
     for m, slot in enumerate(slots, 1):
-        if m != n and slot[0] == value and value != 'none':
+        if m != n and slot[0] == value and value != 'none' and value not in MULTI:
             return {n: slot, m: current}
     return {n: (value, '')}
 
@@ -493,6 +497,11 @@ def section_pick(page, n):
         if used:
             item.setLabel2('{} {}, {}'.format(text(31229), used, text(31263)))
         items.append(item)
+    fields = {i: {field: xbmc.getInfoLabel('Skin.String(nc.{}.slot{}.{})'.format(page, i, field))
+                  for field in CUSTOM_FIELDS} for i in range(1, SLOTS + 1)}
+    if slots[n - 1][0] == 'custom':
+        # the custom entry names the folder this slot shows
+        items[[key for key, _ in rows].index('custom')].setLabel2(fields[n]['label'])
     current = [key for key, _ in rows].index(slots[n - 1][0])
     chosen = xbmcgui.Dialog().select('{} {}'.format(text(31231), n), items, preselect=current, useDetails=True)
     if chosen < 0:
@@ -502,9 +511,92 @@ def section_pick(page, n):
         # the skin settings, back on top once the dialog closed
         xbmcgui.Window(xbmcgui.getCurrentWindowId()).setProperty('nc.hp.grab', '{}.{}'.format(page, n))
         return
-    for slot, (key, opt) in apply_pick(slots, n, value).items():
-        xbmc.executebuiltin('Skin.SetString(nc.{}.slot{},{})'.format(page, slot, key))
-        xbmc.executebuiltin('Skin.SetString(nc.{}.slot{}.opt,{})'.format(page, slot, opt))
+    if value == 'custom':
+        picked = folder_pick(_folder_files, _select, _ask_name, text)
+        if picked:
+            path, label = picked
+            _set_slot(page, n, 'custom', '', {'path': path, 'label': label})
+        return
+    writes = apply_pick(slots, n, value)
+    for slot, (key, opt) in writes.items():
+        # a custom slot that swaps places takes its folder along
+        source = n if slot != n and key == 'custom' else None
+        _set_slot(page, slot, key, opt, fields[source] if source else None)
+
+
+def _builtin_arg(value):
+    """VALUE as one quoted parameter of a builtin: commas and quotes stay in it."""
+    return '"{}"'.format(value.replace('\\', '\\\\').replace('"', '\\"'))
+
+
+def _set_slot(page, n, key, opt, fields=None):
+    import xbmc
+    xbmc.executebuiltin('Skin.SetString(nc.{}.slot{},{})'.format(page, n, key))
+    xbmc.executebuiltin('Skin.SetString(nc.{}.slot{}.opt,{})'.format(page, n, opt))
+    for field, value in (fields or {}).items():
+        xbmc.executebuiltin('Skin.SetString(nc.{}.slot{}.{},{})'.format(page, n, field, _builtin_arg(value)))
+
+
+# --- custom rows: the folder picker -----------------------------------------------------------
+# where the picker starts (string id, path): video add-ons, Kodi's library nodes, playlists
+FOLDER_ROOTS = ((1037, 'addons://sources/video/'), (14022, 'library://video/'), (136, 'special://videoplaylists/'))
+
+
+def folder_entries(files):
+    """(label, path) of what a custom row can show among the FILES of a directory (JSON-RPC
+    Files.GetDirectory): its folders and playlists, without Kodi's Get more... entry."""
+    out = []
+    for item in files:
+        path = item.get('file', '')
+        if path.startswith('addons://more/'):
+            continue
+        if item.get('filetype') == 'directory' or path.lower().endswith(('.xsp', '.m3u')):
+            out.append((item.get('label') or path, path))
+    return out
+
+
+def folder_pick(files, select, ask_name, text):
+    """Walk from FOLDER_ROOTS down the folders: the first entry of a folder uses it, Back goes up
+    a level and at the top ends without a pick. Returns (path, row name) or None. FILES(path) lists
+    a directory, SELECT(heading, labels) returns the index picked or -1, ASK_NAME(default) the
+    name of the row, TEXT(id) a string."""
+    opened = []  # (label, path) of the folders from the top down
+    while True:
+        if not opened:
+            roots = [(text(string_id), path) for string_id, path in FOLDER_ROOTS]
+            chosen = select(text(31703), [label for label, _ in roots])
+            if chosen < 0:
+                return None
+            opened.append(roots[chosen])
+            continue
+        label, path = opened[-1]
+        entries = folder_entries(files(path))
+        chosen = select(' / '.join(name for name, _ in opened),
+                        ['{}: {}'.format(text(31705), label)] + [name for name, _ in entries])
+        if chosen < 0:
+            opened.pop()
+        elif chosen == 0:
+            return path, ask_name(label) or label
+        else:
+            opened.append(entries[chosen - 1])
+
+
+def _folder_files(path):
+    try:
+        return _rpc('Files.GetDirectory', directory=path, media='video').get('files') or []
+    except RuntimeError:
+        return []
+
+
+def _select(heading, labels):
+    import xbmcgui
+    return xbmcgui.Dialog().select(heading, labels)
+
+
+def _ask_name(default):
+    import xbmc
+    import xbmcgui
+    return xbmcgui.Dialog().input(xbmc.getInfoLabel('$LOCALIZE[31706]'), defaultt=default)
 
 
 # set when Kodi announces its quit (System.OnQuit, heard by the service): Kodi sends no abort to a

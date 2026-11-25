@@ -1198,3 +1198,19 @@ msgstr "Розпочате, потім серіали, які ви дивите�
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "актори & знімальна група"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Своя тека"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Тека на ваш вибір: з відеододатка, медіатеки або списку відтворення. OK вибирає іншу теку."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Використати цю теку"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Назва ряду"

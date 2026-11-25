@@ -1198,3 +1198,19 @@ msgstr "Mida alustasid, siis sarjad, mida vaatad. OK sarjal avab järgmise osa."
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "osatäitjad & meeskond"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Oma kaust"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Sinu valitud kaust: videolisast, kogust või esitusloendist. OK valib teise kausta."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Kasuta seda kausta"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Rea nimi"

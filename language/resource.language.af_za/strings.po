@@ -1198,3 +1198,19 @@ msgstr "Wat jy begin het, dan die reekse wat jy kyk. OK op 'n reeks open die vol
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "rolverdeling & span"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Eie vouer"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Enige vouer van jou keuse: uit 'n video-byvoeging, die biblioteek of 'n snitlys. OK kies 'n ander vouer."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Gebruik hierdie vouer"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Naam van die ry"

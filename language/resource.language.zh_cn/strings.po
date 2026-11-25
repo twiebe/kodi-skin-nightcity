@@ -1198,3 +1198,19 @@ msgstr "已开始的内容，然后是你正在看的电视剧。在电视剧上
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "演员 & 职员"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "自定义文件夹"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "你选择的文件夹：来自视频附加组件、媒体库或播放列表。按 OK 选择其他文件夹。"
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "使用此文件夹"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "行名称"

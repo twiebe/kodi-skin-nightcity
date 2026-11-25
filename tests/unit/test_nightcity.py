@@ -496,9 +496,9 @@ def test_catalogue_per_page():
     keys = {page: [key for key, _ in sections] for page, sections in nightcity.CATALOGUE.items()}
     assert keys == {
         'home': ['continue', 'nextup', 'combo', 'newmovies', 'newepisodes', 'genres', 'random',
-                 'toprated', 'favourites', 'trending', 'recent'],
-        'movies': ['continue', 'newmovies', 'random', 'toprated', 'genres', 'sets', 'trending'],
-        'shows': ['nextup', 'combo', 'newepisodes', 'inprogress', 'genres', 'trending'],
+                 'toprated', 'favourites', 'trending', 'recent', 'custom'],
+        'movies': ['continue', 'newmovies', 'random', 'toprated', 'genres', 'sets', 'trending', 'custom'],
+        'shows': ['nextup', 'combo', 'newepisodes', 'inprogress', 'genres', 'trending', 'custom'],
     }
     assert 'unwatched' not in nightcity.SECTIONS  # new movies and new episodes have it as option
     options = {key: [value for value, _ in opts] for key, opts in nightcity.CATALOGUE['home']}
@@ -3176,3 +3176,57 @@ def test_start_next_after_a_skin_switch(monkeypatch, script, removed, started):
     nightcity._start_next(monitor, home)
     assert bool(gone) == removed
     assert bool(ran) == started
+
+
+def test_custom_rows_never_swap():
+    """A page can show several custom rows: picking one leaves the others where they are."""
+    slots = home_slots()
+    slots[3] = ('custom', '')
+    assert dict(nightcity.section_rows('home', slots, 1))['custom'] is None
+    assert nightcity.apply_pick(slots, 1, 'custom') == {1: ('custom', '')}
+
+
+def test_folder_entries_keep_folders_and_playlists():
+    files = [{'file': 'plugin://plugin.video.a/', 'filetype': 'directory', 'label': 'A'},
+             {'file': 'addons://more/video', 'filetype': 'directory', 'label': 'Get more...'},
+             {'file': 'special://videoplaylists/mine.xsp', 'filetype': 'file', 'label': 'Mine'},
+             {'file': 'plugin://plugin.video.a/play/1', 'filetype': 'file', 'label': 'A film'}]
+    assert nightcity.folder_entries(files) == [('A', 'plugin://plugin.video.a/'),
+                                               ('Mine', 'special://videoplaylists/mine.xsp')]
+
+
+def _picker(picks, tree, name=''):
+    """folder_pick with SELECT answering PICKS in turn; TREE maps a path to its folders."""
+    asked = []
+
+    def files(path):
+        return [{'file': p, 'filetype': 'directory', 'label': label} for label, p in tree.get(path, [])]
+
+    def select(heading, labels):
+        asked.append((heading, labels))
+        return picks.pop(0)
+    result = nightcity.folder_pick(files, select, lambda default: name, lambda i: 'T{}'.format(i))
+    return result, asked
+
+
+def test_folder_pick_uses_a_folder_of_an_add_on():
+    tree = {'addons://sources/video/': [('A', 'plugin://a/')], 'plugin://a/': [('New', 'plugin://a/new/')]}
+    result, asked = _picker([0, 1, 1, 0], tree, name='')
+    assert result == ('plugin://a/new/', 'New')
+    assert asked[0][1] == ['T1037', 'T14022', 'T136']
+    assert asked[-1] == ('T1037 / A / New', ['T31705: New'])
+
+
+def test_folder_pick_names_the_row_and_goes_back_up():
+    tree = {'library://video/': [('Movies', 'library://video/movies/')]}
+    # into the library, into movies, back up, back up, the library itself under a name
+    result, _ = _picker([1, 1, -1, -1, 1, 0], tree, name='My library')
+    assert result == ('library://video/', 'My library')
+
+
+def test_folder_pick_ends_without_a_pick_at_the_top():
+    assert _picker([-1], {})[0] is None
+
+
+def test_builtin_arg_keeps_commas_and_quotes():
+    assert nightcity._builtin_arg('a, "b"\\') == '"a, \\"b\\"\\\\"'

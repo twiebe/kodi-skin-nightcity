@@ -1198,3 +1198,19 @@ msgstr "Det du har påbörjat, sedan serierna du tittar på. OK på en serie öp
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "rollista & team"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Egen mapp"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "En mapp du väljer: från ett videotillägg, biblioteket eller en spellista. OK väljer en annan mapp."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Använd den här mappen"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Radens namn"

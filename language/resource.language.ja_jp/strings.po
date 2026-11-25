@@ -1198,3 +1198,19 @@ msgstr "視聴を始めたタイトルと、視聴中のテレビ番組を表示
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "キャスト & スタッフ"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "カスタムフォルダー"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "好きなフォルダー：ビデオアドオン、ライブラリ、プレイリストから。OK で別のフォルダーを選びます。"
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "このフォルダーを使う"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "列の名前"

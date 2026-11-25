@@ -1198,3 +1198,19 @@ msgstr "Amit elkezdtél, utána a sorozatok, amelyeket nézel. Az OK egy sorozat
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "szereplők & stáb"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Saját mappa"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Egy választott mappa: videó-kiegészítőből, a médiatárból vagy lejátszási listából. Az OK másik mappát választ."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Ennek a mappának a használata"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "A sor neve"

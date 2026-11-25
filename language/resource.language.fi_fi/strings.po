@@ -1198,3 +1198,19 @@ msgstr "Aloitetut, sitten sarjat, joita katsot. OK sarjan kohdalla avaa seuraava
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "näyttelijät & työryhmä"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Oma kansio"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Valitsemasi kansio: videolisäosasta, kirjastosta tai soittolistasta. OK valitsee toisen kansion."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Käytä tätä kansiota"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Rivin nimi"

@@ -1198,3 +1198,19 @@ msgstr "시청을 시작한 작품, 그다음 보고 있는 TV 쇼. TV 쇼에서
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "출연진 & 제작진"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "사용자 폴더"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "원하는 폴더: 비디오 애드온, 라이브러리 또는 재생목록에서. OK로 다른 폴더를 고릅니다."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "이 폴더 사용"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "줄 이름"

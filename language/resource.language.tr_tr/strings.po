@@ -1198,3 +1198,19 @@ msgstr "Başladıklarınız, ardından izlediğiniz diziler. Bir dizide OK sonra
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "oyuncular & ekip"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Özel klasör"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Seçtiğiniz bir klasör: bir video eklentisinden, kitaplıktan veya bir çalma listesinden. OK başka bir klasör seçer."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Bu klasörü kullan"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Sıranın adı"

@@ -1198,3 +1198,19 @@ msgstr "Ką pradėjote, tada serialai, kuriuos žiūrite. OK ant serialo atidaro
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "aktoriai & komanda"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Savas aplankas"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Jūsų pasirinktas aplankas: iš vaizdo priedo, bibliotekos ar grojaraščio. OK parenka kitą aplanką."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Naudoti šį aplanką"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Eilės pavadinimas"

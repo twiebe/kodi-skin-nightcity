@@ -1198,3 +1198,19 @@ msgstr "Wat je begon, daarna de series die je kijkt. OK op een serie opent de vo
 msgctxt "#31702"
 msgid "cast & crew"
 msgstr "cast & crew"
+
+msgctxt "#31703"
+msgid "Custom folder"
+msgstr "Eigen map"
+
+msgctxt "#31704"
+msgid "A folder of your choice: from a video add-on, the library or a playlist. OK picks another folder."
+msgstr "Een map naar keuze: uit een video-add-on, de bibliotheek of een afspeellijst. OK kiest een andere map."
+
+msgctxt "#31705"
+msgid "Use this folder"
+msgstr "Deze map gebruiken"
+
+msgctxt "#31706"
+msgid "Name of the row"
+msgstr "Naam van de rij"
