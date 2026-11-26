@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "正在載入…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "此資料夾中沒有內容。按 OK 選擇其他資料夾。"
+msgid "Nothing in this folder."
+msgstr "此資料夾中沒有內容。"

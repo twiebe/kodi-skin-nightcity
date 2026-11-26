@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "Laden…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "Niets in deze map. OK kiest een andere."
+msgid "Nothing in this folder."
+msgstr "Niets in deze map."

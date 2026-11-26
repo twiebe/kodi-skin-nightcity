@@ -178,7 +178,7 @@ def test_cancel_below_the_list_ends_the_pick(clean):
 
 def test_empty_folder_keeps_its_row(addon, clean):
     """A folder that gives nothing: the row stays with its heading, its card says loading, then
-    that nothing came; OK on the card opens the folder dialogs."""
+    that nothing came; OK on the card changes nothing."""
     builtins('Skin.SetString(nc.home.slot4,custom)',
              'Skin.SetString(nc.home.slot4.path,plugin://{}/?folder=empty)'.format(ADDON),
              'Skin.SetString(nc.home.slot4.label,Nothing here)')
@@ -196,8 +196,8 @@ def test_empty_folder_keeps_its_row(addon, clean):
     wait_for('Control.HasFocus(9284)')
     time.sleep(1)  # the page scrolls to the row
     screenshot('cr-empty')
-    action('select', delay=0.5)
-    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Custom folder)', timeout=15)
-    action('left', delay=1)
-    wait_for('!Window.IsActive(selectdialog)', timeout=15)
+    # OK changes nothing: the folder is changed in the skin settings only
+    action('select', delay=1)
+    assert cond('Window.IsActive(home)')['Window.IsActive(home)']
+    assert not cond('Window.IsActive(selectdialog)')['Window.IsActive(selectdialog)']
     assert skin('nc.home.slot4.path') == 'plugin://{}/?folder=empty'.format(ADDON)

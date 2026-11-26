@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "Laai tans…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "Niks in hierdie vouer nie. OK kies 'n ander een."
+msgid "Nothing in this folder."
+msgstr "Niks in hierdie vouer nie."

@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "S'està carregant…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "No hi ha res en aquesta carpeta. OK en tria una altra."
+msgid "Nothing in this folder."
+msgstr "No hi ha res en aquesta carpeta."

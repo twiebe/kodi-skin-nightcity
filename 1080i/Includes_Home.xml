@@ -1437,14 +1437,14 @@
 
     <!-- A custom row without items (RowBox nested, keep): one card in the place of the first
          that says it is loading (waiting: the add-on has not started yet) or that the folder
-         gave nothing; OK on it picks another folder (scripts/nightcity.py folder_pick_slot) -->
+         gave nothing. It takes the focus so the row stays reachable, but OK does nothing: the
+         folder is changed in the skin settings only, not by chance from the page -->
     <include name="CustomRowEmpty">
         <param name="id"/>
         <param name="loader"/>
         <param name="up"/>
         <param name="down"/>
         <param name="waiting"/>
-        <param name="onclick"/>
         <definition>
             <!-- the size of a card: the focus zoom centres on the group -->
             <control type="group">
@@ -1489,7 +1489,7 @@
                     <texturenofocus/>
                     <onup>$PARAM[up]</onup>
                     <ondown>$PARAM[down]</ondown>
-                    <onclick>$PARAM[onclick]</onclick>
+                    <onclick>noop</onclick>
                 </control>
             </control>
         </definition>

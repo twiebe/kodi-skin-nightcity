@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "Indlæser…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "Intet i denne mappe. OK vælger en anden."
+msgid "Nothing in this folder."
+msgstr "Intet i denne mappe."

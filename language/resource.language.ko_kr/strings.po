@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "불러오는 중…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "이 폴더에 아무것도 없습니다. OK로 다른 폴더를 고릅니다."
+msgid "Nothing in this folder."
+msgstr "이 폴더에 아무것도 없습니다."

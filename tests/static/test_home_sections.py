@@ -754,10 +754,10 @@ def test_section_dialog_has_a_help_line():
 
 def test_empty_custom_row_keeps_its_place():
     """A custom row shows without items too: its card says it is loading (the add-on still to
-    start, or at work) or that nothing came, and OK on it picks another folder."""
+    start, or at work) or that nothing came. OK on it changes nothing."""
     text = (ROOT / '1080i' / 'Includes_Sections.xml').read_text()
     assert '<param name="keep" value="true"/>' in text
-    assert 'NotifyAll(nightcity,folder_pick_slot:home:$PARAM[n])' in text
+    assert 'folder_pick_slot' not in text
     assert '<param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot6.path),plugin://) + ' \
         '!Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),8)"/>' in text
     card = next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include') if i.get('name') == 'CustomRowEmpty')

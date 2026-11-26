@@ -177,8 +177,7 @@ def slot_include(page):
             nested = ['<include content="CustomRowEmpty">',
                       '    ' + param('id', base + '8$PARAM[n]'), '    ' + param('loader', loader),
                       '    ' + param('up', '$PARAM[up]'), '    ' + param('down', '$PARAM[down]'),
-                      '    ' + param('waiting', '$PARAM[customwait]'),
-                      '    ' + param('onclick', 'NotifyAll(nightcity,folder_pick_slot:{}:$PARAM[n])'.format(page)), '</include>']
+                      '    ' + param('waiting', '$PARAM[customwait]'), '</include>']
         if row.get('genres'):
             db, prop, label, pick = GENRES[row['genres']]
             params += [param('sortby', 'dateadded'),

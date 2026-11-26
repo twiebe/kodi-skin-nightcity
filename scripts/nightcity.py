@@ -527,18 +527,6 @@ def section_pick(page, n):
         _set_slot(page, slot, key, opt, fields[source] if source else None)
 
 
-def folder_pick_slot(page, n):
-    """OK on the card of an empty custom row (Includes_Home.xml CustomRowEmpty): another folder
-    for slot n, under the name it has."""
-    import xbmc
-
-    def text(string_id):
-        return xbmc.getInfoLabel('$LOCALIZE[{}]'.format(string_id))
-    picked = folder_pick(_folder_files, _select, _ask_name, text)
-    if picked:
-        _set_slot(page, int(n), 'custom', '', dict(zip(CUSTOM_FIELDS, picked)))
-
-
 def _builtin_arg(value):
     """VALUE as one quoted parameter of a builtin: commas and quotes stay in it."""
     return '"{}"'.format(value.replace('\\', '\\\\').replace('"', '\\"'))
@@ -3305,7 +3293,7 @@ COMMANDS = {'lib_bar': lib_bar, 'music_bar': music_bar, 'next_episode': next_epi
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
             'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours,
-            'streams_watch': streams_watch, 'section_pick': section_pick, 'folder_pick_slot': folder_pick_slot,
+            'streams_watch': streams_watch, 'section_pick': section_pick,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,

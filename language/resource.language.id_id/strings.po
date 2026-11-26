@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "Memuat…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "Tidak ada apa pun di folder ini. OK memilih yang lain."
+msgid "Nothing in this folder."
+msgstr "Tidak ada apa pun di folder ini."

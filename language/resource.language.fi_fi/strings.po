@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "Ladataan…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "Tässä kansiossa ei ole mitään. OK valitsee toisen."
+msgid "Nothing in this folder."
+msgstr "Tässä kansiossa ei ole mitään."

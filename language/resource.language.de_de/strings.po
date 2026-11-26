@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "Lädt …"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "Nichts in diesem Ordner. OK wählt einen anderen."
+msgid "Nothing in this folder."
+msgstr "Nichts in diesem Ordner."

@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "Laadimine…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "Selles kaustas pole midagi. OK valib teise."
+msgid "Nothing in this folder."
+msgstr "Selles kaustas pole midagi."

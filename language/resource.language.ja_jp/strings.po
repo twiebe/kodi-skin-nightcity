@@ -1228,5 +1228,5 @@ msgid "Loading…"
 msgstr "読み込み中…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder. OK picks another one."
-msgstr "このフォルダーには何もありません。OK で別のフォルダーを選びます。"
+msgid "Nothing in this folder."
+msgstr "このフォルダーには何もありません。"
