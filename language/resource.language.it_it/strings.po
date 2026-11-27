@@ -1286,3 +1286,7 @@ msgstr "Tasti del lettore per telecomandi"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "Sul video Giù apre i controlli e OK mette in pausa; Su sui controlli di riproduzione li chiude. Su e Giù non saltano capitoli, i tasti dei canali e successivo e precedente sì."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "Il sistema operativo stesso: rete e Wi-Fi, Bluetooth, servizi, aggiornamenti."

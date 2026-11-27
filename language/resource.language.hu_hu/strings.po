@@ -1286,3 +1286,7 @@ msgstr "Lejátszógombok távirányítókhoz"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "A videó fölött a Le megnyitja a vezérlőket, az OK szüneteltet; a Fel a lejátszógombokon bezárja őket. A Fel és a Le nem ugrik fejezetet, a csatornagombok, a következő és az előző továbbra is igen."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "Maga az operációs rendszer: hálózat és Wi-Fi, Bluetooth, szolgáltatások, frissítések."

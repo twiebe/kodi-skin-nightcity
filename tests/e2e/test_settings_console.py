@@ -1,7 +1,11 @@
 """Settings console: group tiles on the system page, the rail, previews, levels 2 and 3, Back."""
+import pathlib
+import shutil
+import time
+
 import pytest
 
-from conftest import action, builtin, cond, info, screenshot, wait_for
+from conftest import _data, action, builtin, cond, info, rpc, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -177,28 +181,86 @@ def test_logging_link_lands_in_its_category(home):
 
 
 ELEC = 'service.coreelec.settings'
+ELEC_FIXTURE = pathlib.Path(__file__).parent / 'fixtures' / ELEC
 ELEC_WINDOW = 'Window.IsActive(service-CoreELEC-Settings-mainWindow.xml)'
+ELEC_ENTRY = 9243
 
 
 def _set_elec(enabled):
-    from conftest import rpc
     rpc('Addons.SetAddonEnabled', {'addonid': ELEC, 'enabled': enabled})
     wait_for(('' if enabled else '!') + 'System.AddonIsEnabled({})'.format(ELEC))
 
 
+def _elec_installed():
+    try:
+        return rpc('Addons.GetAddonDetails', {'addonid': ELEC, 'properties': ['enabled']})['addon']
+    except RuntimeError:
+        return None
+
+
+@pytest.fixture(scope='module')
+def elec_addon():
+    """kodi-dev runs no CoreELEC: the stand-in in fixtures/ (its id, its window's name) is put
+    into this Kodi for the module and taken out after it."""
+    target = _data() / 'kodi' / 'addons' / ELEC
+    shutil.copytree(ELEC_FIXTURE, target, dirs_exist_ok=True)
+    builtin('UpdateLocalAddons')
+    end = time.time() + 20
+    while not _elec_installed() and time.time() < end:
+        time.sleep(0.5)
+    try:
+        yield
+    finally:
+        rpc('Addons.SetAddonEnabled', {'addonid': ELEC, 'enabled': False})
+        shutil.rmtree(target, ignore_errors=True)
+        builtin('UpdateLocalAddons')
+
+
 @pytest.fixture
-def elec(home):
-    """kodi-dev has no CoreELEC: a stand-in add-on with its id (opening the real add-on's window
-    XML) must be installed in the instance, else skip."""
-    from conftest import rpc
-    addons = rpc('Addons.GetAddons', {'type': 'xbmc.python.script'})['addons']
-    if ELEC not in [a['addonid'] for a in addons]:
-        pytest.skip('no {} in this instance'.format(ELEC))
+def elec(elec_addon, home):
     _set_elec(True)
     yield
-    _set_elec(True)
     if cond(ELEC_WINDOW)[ELEC_WINDOW]:
         action('back', delay=0.5)
+    _set_elec(True)
+
+
+def rail_group(n):
+    """The console, opened from group tile n like a user does, on its first entry."""
+    system_tile(n)
+    action('select')
+    wait_for('Window.IsActive(settings) + Control.HasFocus({})'.format(FIRST_ENTRY[n]))
+
+
+def test_system_and_network_lists_the_os_settings_add_on(elec):
+    """With CoreELEC's Configuration: System, Services, CoreELEC under 04; OK runs the add-on,
+    Back returns to the entry."""
+    rail_group(4)
+    action('down')
+    wait_for('Control.HasFocus(9242)')
+    action('down')
+    wait_for('Control.HasFocus({})'.format(ELEC_ENTRY))
+    assert label('Control.GetLabel({})'.format(ELEC_ENTRY)) == 'CoreELEC'
+    time.sleep(0.5)  # the preview fades in with the focus
+    screenshot('settings-rail-coreelec')
+    action('select')
+    wait_for(ELEC_WINDOW, timeout=10)
+    action('back', delay=0.5)
+    wait_for('!' + ELEC_WINDOW + ' + Window.IsActive(settings) + Control.HasFocus({})'.format(ELEC_ENTRY))
+    action('down')
+    wait_for('Control.HasFocus(9251)')
+
+
+def test_system_and_network_without_the_add_on(elec):
+    """Without it (or disabled: RunAddon cannot start it) the group keeps System and Services
+    only, and Down from Services goes on to 05."""
+    _set_elec(False)
+    rail_group(4)
+    action('down')
+    wait_for('Control.HasFocus(9242)')
+    assert not cond('Control.IsVisible({})'.format(ELEC_ENTRY))['Control.IsVisible({})'.format(ELEC_ENTRY)]
+    action('down')
+    wait_for('Control.HasFocus(9251)')
 
 
 def test_os_settings_tile_runs_the_add_on(elec):

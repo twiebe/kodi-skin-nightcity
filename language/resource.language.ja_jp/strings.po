@@ -1286,3 +1286,7 @@ msgstr "リモコン用のプレーヤーキー"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "動画の上では下でコントロールを開き、OK で一時停止します。再生コントロールの上で上を押すと閉じます。上と下ではチャプターを移動しません。チャンネルキーと次・前は引き続き移動します。"
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "オペレーティングシステム自体: ネットワークとWi-Fi、Bluetooth、サービス、アップデート。"

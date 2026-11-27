@@ -63,6 +63,7 @@ def home_include(name):
     return next(i for i in root.iter('include') if i.get('name') == name)
 
 
+ELEC_ENTRY = '9243'
 ELEC = 'System.AddonIsEnabled(service.coreelec.settings) | System.AddonIsEnabled(service.libreelec.settings)'
 
 
@@ -137,8 +138,10 @@ def test_rail_lists_every_entry_under_its_group():
     assert headings == ['9201', '9202', '9203', '9204', '9205']
     order = [c.get('id') for c in children]
     assert order == ['9201', '9211', '9212', '9213', '9202', '9221', '9222', '9223', '9203', '9231',
-                     '9232', '9204', '9241', '9242', '9205', '9251', '9252']
+                     '9232', '9204', '9241', '9242', '9243', '9205', '9251', '9252']
     for button in rail_buttons():
+        if button.get('id') == ELEC_ENTRY:
+            continue
         label, window = RAIL[button.get('id')]
         assert button.findtext('label') == '$LOCALIZE[{}]'.format(label)
         assert 'ActivateWindow({})'.format(window) in clicks(button)
@@ -147,7 +150,27 @@ def test_rail_lists_every_entry_under_its_group():
 def test_live_tv_only_with_a_pvr_client():
     buttons = {b.get('id'): b for b in rail_buttons()}
     assert buttons['9213'].findtext('visible') == 'System.HasPVRAddon'
-    assert [b for b in buttons.values() if b.findtext('visible') not in (None, 'true')] == [buttons['9213']]
+    assert [b for b in buttons.values() if b.findtext('visible') not in (None, 'true')] == [
+        buttons['9213'], buttons[ELEC_ENTRY]]
+
+
+def test_system_and_network_runs_the_os_settings_add_on():
+    """Under 04 a third entry, after System and Services, runs CoreELEC's (or LibreELEC's)
+    Configuration add-on, shown only while one is installed and enabled and named after it, like
+    the tile on the system page. Its preview says what it holds, as its neighbours do."""
+    button = {b.get('id'): b for b in rail_buttons()}[ELEC_ENTRY]
+    assert button.findtext('visible') == '$EXP[ElecSettings]'
+    assert button.findtext('label') == '$VAR[ElecSettingsName]'
+    assert [(o.get('condition'), o.text) for o in button.findall('onclick') if o.text != 'noop'] == [
+        ('System.AddonIsEnabled(service.coreelec.settings)', 'RunAddon(service.coreelec.settings)'),
+        ('!System.AddonIsEnabled(service.coreelec.settings)', 'RunAddon(service.libreelec.settings)')]
+    previews = parse(ROOT / '1080i' / 'Includes_Settings.xml')
+    group = next(i for i in previews.iter('include') if i.get('name') == 'SettingsPreviewGroup4')
+    preview = [{q.get('name'): q.get('value') for q in c.findall('param')} for c in group.findall('include')
+               if c.get('content') == 'SettingsPreview']
+    assert [p['rail'] for p in preview] == ['9241', '9242', ELEC_ENTRY]
+    assert preview[2] == {'rail': ELEC_ENTRY, 'list': ELEC_ENTRY, 'num': '04', 'group': '$LOCALIZE[31162]',
+                          'title': '$VAR[ElecSettingsName]', 'desc': '$LOCALIZE[31725]'}
 
 
 def test_nothing_reachable_today_gets_lost():

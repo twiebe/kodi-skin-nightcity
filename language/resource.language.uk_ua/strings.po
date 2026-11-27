@@ -1286,3 +1286,7 @@ msgstr "Клавіші програвача для пультів"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "Над відео Вниз відкриває керування, а OK ставить на паузу; Вгору на кнопках відтворення закриває його. Вгору і Вниз не переходять розділами, кнопки каналів, наступний і попередній переходять, як і раніше."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "Сама операційна система: мережа і Wi-Fi, Bluetooth, служби, оновлення."

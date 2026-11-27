@@ -1681,7 +1681,8 @@
         <definition/>
     </include>
 
-    <!-- CoreELEC's or LibreELEC's Configuration add-on is installed and enabled: the system page shows its tile -->
+    <!-- CoreELEC's or LibreELEC's Configuration add-on is installed and enabled: the system page shows
+         its tile, the settings rail its entry under 04 -->
     <expression name="ElecSettings">System.AddonIsEnabled(service.coreelec.settings) | System.AddonIsEnabled(service.libreelec.settings)</expression>
 
     <!-- One tile of the system page (9601) in a slot `width` wide (tilewidth = width - 24,

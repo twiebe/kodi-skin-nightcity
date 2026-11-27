@@ -1286,3 +1286,7 @@ msgstr "Player-Tasten für Fernbedienungen"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "Über dem Video öffnet Runter die Steuerung und OK pausiert; Hoch auf den Wiedergabetasten schließt sie. Hoch und Runter springen kein Kapitel, die Kanaltasten und Weiter und Zurück schon."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "Das Betriebssystem selbst: Netzwerk und WLAN, Bluetooth, Dienste, Aktualisierungen."

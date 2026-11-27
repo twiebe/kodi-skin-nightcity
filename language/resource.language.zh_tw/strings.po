@@ -1286,3 +1286,7 @@ msgstr "遙控器播放按鍵"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "在影片上按下鍵開啟控制列，按 OK 暫停；在播放控制上按上鍵將其關閉。上下鍵不再跳轉章節，頻道鍵以及下一個和上一個仍可跳轉。"
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "作業系統本身：網路與 Wi-Fi、藍牙、服務、更新。"

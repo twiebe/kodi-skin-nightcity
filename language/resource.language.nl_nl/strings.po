@@ -1286,3 +1286,7 @@ msgstr "Spelertoetsen voor afstandsbedieningen"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "Boven de video opent Omlaag de bediening en pauzeert OK; Omhoog op de afspeelknoppen sluit ze. Omhoog en Omlaag springen geen hoofdstuk, de kanaaltoetsen en volgende en vorige nog wel."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "Het besturingssysteem zelf: netwerk en wifi, Bluetooth, diensten, updates."

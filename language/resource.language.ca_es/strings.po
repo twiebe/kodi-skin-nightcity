@@ -1286,3 +1286,7 @@ msgstr "Tecles del reproductor per a comandaments"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "Sobre el vídeo, Avall obre els controls i OK fa una pausa; Amunt als controls de reproducció els tanca. Amunt i Avall no salten capítols, les tecles de canal i següent i anterior sí."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "El sistema operatiu mateix: xarxa i Wi-Fi, Bluetooth, serveis, actualitzacions."

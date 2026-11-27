@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <controls>
+        <control type="label">
+            <left>200</left>
+            <top>200</top>
+            <width>1520</width>
+            <height>80</height>
+            <label>CoreELEC Configuration (test stand-in)</label>
+        </control>
+    </controls>
+</window>

@@ -428,6 +428,16 @@
             <param name="width" value="540"/>
             <param name="onclick" value="ActivateWindow(ServiceSettings)"/>
         </include>
+        <!-- CoreELEC's (or LibreELEC's) own Configuration add-on, where installed and enabled
+             (a disabled one RunAddon cannot start); last, so the group's entries keep their places -->
+        <include content="ListButton">
+            <param name="id" value="9243"/>
+            <param name="label" value="$VAR[ElecSettingsName]"/>
+            <param name="width" value="540"/>
+            <param name="visible" value="$EXP[ElecSettings]"/>
+            <onclick condition="System.AddonIsEnabled(service.coreelec.settings)">RunAddon(service.coreelec.settings)</onclick>
+            <onclick condition="!System.AddonIsEnabled(service.coreelec.settings)">RunAddon(service.libreelec.settings)</onclick>
+        </include>
     </include>
     <include name="SettingsPreviewGroup4">
         <include content="SettingsPreview">
@@ -531,6 +541,14 @@
                     </item>
                 </content>
             </include>
+        </include>
+        <include content="SettingsPreview">
+            <param name="rail" value="9243"/>
+            <param name="list" value="9243"/>
+            <param name="num" value="04"/>
+            <param name="group" value="$LOCALIZE[31162]"/>
+            <param name="title" value="$VAR[ElecSettingsName]"/>
+            <param name="desc" value="$LOCALIZE[31725]"/>
         </include>
     </include>
 

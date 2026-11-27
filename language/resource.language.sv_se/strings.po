@@ -1286,3 +1286,7 @@ msgstr "Spelarknappar för fjärrkontroller"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "Över videon öppnar Ned kontrollerna och OK pausar; Upp på uppspelningsknapparna stänger dem. Upp och Ned hoppar inga kapitel, kanalknapparna och nästa och föregående gör det fortfarande."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "Själva operativsystemet: nätverk och Wi-Fi, Bluetooth, tjänster, uppdateringar."

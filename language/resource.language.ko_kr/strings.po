@@ -1286,3 +1286,7 @@ msgstr "리모컨용 플레이어 키"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "동영상 위에서 아래는 컨트롤을 열고 OK는 일시정지합니다. 재생 컨트롤에서 위는 컨트롤을 닫습니다. 위와 아래로는 챕터를 건너뛰지 않으며, 채널 키와 다음·이전은 그대로 건너뜁니다."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "운영 체제 자체: 네트워크와 Wi-Fi, 블루투스, 서비스, 업데이트."

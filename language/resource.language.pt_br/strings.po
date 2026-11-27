@@ -1286,3 +1286,7 @@ msgstr "Teclas do player para controles remotos"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "Sobre o vídeo, Baixo abre os controles e OK pausa; Cima nos controles de reprodução os fecha. Cima e Baixo não pulam capítulos, as teclas de canal e próximo e anterior ainda pulam."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "O próprio sistema operacional: rede e Wi-Fi, Bluetooth, serviços, atualizações."

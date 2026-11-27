@@ -1286,3 +1286,7 @@ msgstr "Tipke reproduktora za daljinske upravljače"
 msgctxt "#31724"
 msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
 msgstr "Iznad videa Dolje otvara kontrole, a OK pauzira; Gore na kontrolama reprodukcije ih zatvara. Gore i Dolje ne preskaču poglavlja, tipke kanala te sljedeće i prethodno i dalje da."
+
+msgctxt "#31725"
+msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
+msgstr "Sam operativni sustav: mreža i Wi-Fi, Bluetooth, usluge, ažuriranja."
