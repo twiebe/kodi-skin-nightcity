@@ -1278,3 +1278,11 @@ msgstr "Koľko titulov rad ukáže najviac."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plagáty alebo široké karty pre videá a epizódy."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Klávesy prehrávača pre diaľkové ovládače"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Nad videom Dole otvorí ovládanie a OK pozastaví; Hore na ovládaní prehrávania ho zavrie. Hore a Dole nepreskakujú kapitoly, tlačidlá kanálov, ďalší a predchádzajúci áno."

@@ -1278,3 +1278,11 @@ msgstr "Wie viele Titel die Reihe höchstens zeigt."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Poster oder breite Karten für Videos und Episoden."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Player-Tasten für Fernbedienungen"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Über dem Video öffnet Runter die Steuerung und OK pausiert; Hoch auf den Wiedergabetasten schließt sie. Hoch und Runter springen kein Kapitel, die Kanaltasten und Weiter und Zurück schon."

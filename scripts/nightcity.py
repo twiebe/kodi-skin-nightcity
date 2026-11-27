@@ -1962,17 +1962,18 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
     </mouse>
   </music>
   <!-- over the bare video Back stops it (Kodi: Fullscreen, the video ran on behind the menus);
-       held it stops as in Kodi, escape too (Kodi: Back held, out of the video) -->
+       held it stops as in Kodi, escape too (Kodi: Back held, out of the video). With the player
+       keys switched on (PLAYER_KEYS) also Up, Down and OK -->
   <fullscreenvideo>
     <keyboard>
       <backspace>Stop</backspace>
       <browser_back>Stop</browser_back>
       <escape>Stop</escape>
       <escape mod="longpress">Stop</escape>
-    </keyboard>
+@@KEYBOARD@@    </keyboard>
     <remote>
       <back>Stop</back>
-    </remote>
+@@REMOTE@@    </remote>
   </fullscreenvideo>
 @@SETTINGS@@</keymap>
 """
@@ -1989,6 +1990,25 @@ BACK_KEYMAP = BACK_KEYMAP.replace('@@SETTINGS@@', ''.join(
     '      <browser_back mod="longpress">NotifyAll(nightcity,settings_return:browser_back)</browser_back>\n'
     '      <escape mod="longpress">NotifyAll(nightcity,settings_return:escape)</escape>\n'
     '    </keyboard>\n  </{0}>\n'.format(window) for window in SETTINGS_WINDOWS))
+
+# The player keys (skin setting nc.osd.keys, off by default): over the bare video Down opens the
+# OSD, OK pauses (which shows the OSD once) and Up does nothing; Up on the OSD's play controls
+# closes it again (VideoOSD.xml 600). Kodi skips a chapter with Up and Down, easily pressed by
+# mistake; the other chapter keys stay: Page up/down (a remote's channel keys), next and previous.
+# Held, Up and Down keep Kodi's audio and subtitle switch and OK its play/pause.
+PLAYER_KEYS = ('<up>noop</up>', '<down>OSD</down>', '<return>Pause</return>', '<enter>Pause</enter>')
+PLAYER_KEYS_REMOTE = ('<up>noop</up>', '<down>OSD</down>', '<select>Pause</select>')
+
+
+def back_keymap(player_keys=False):
+    """BACK_KEYMAP, with the player keys when PLAYER_KEYS is on."""
+    def lines(keys):
+        return ''.join('      {}\n'.format(key) for key in keys) if player_keys else ''
+    return BACK_KEYMAP_TEMPLATE.replace('@@KEYBOARD@@', lines(PLAYER_KEYS)).replace('@@REMOTE@@', lines(PLAYER_KEYS_REMOTE))
+
+
+BACK_KEYMAP_TEMPLATE = BACK_KEYMAP
+BACK_KEYMAP = back_keymap()
 
 # what Kodi's own keymap does with Back held (keyboard.xml), where the skin has no way back
 KODI_BACK_HELD = {'escape': 'Action(Back)', 'browser_back': 'ActivateWindow(Home)'}
@@ -2065,7 +2085,8 @@ def write_home_keymap(path, off):
 
 
 def home_keymap():
-    """Apply the skin setting nc.homekey.off to the keymap, write the back keymap and remove the
+    """Apply the skin setting nc.homekey.off to the keymap, write the back keymap (with the player
+    keys of nc.osd.keys) and remove the
     keymaps of skin.retrowave; Kodi reloads its keymaps on a change."""
     import os
     import xbmc
@@ -2073,7 +2094,8 @@ def home_keymap():
     folder = xbmcvfs.translatePath('special://profile/keymaps/')
     off = xbmc.getCondVisibility('Skin.HasSetting(nc.homekey.off)')
     changed = write_home_keymap(os.path.join(folder, HOME_KEYMAP_NAME), off)
-    changed = write_keymap(os.path.join(folder, BACK_KEYMAP_NAME), BACK_KEYMAP) or changed
+    keys = xbmc.getCondVisibility('Skin.HasSetting(nc.osd.keys)')
+    changed = write_keymap(os.path.join(folder, BACK_KEYMAP_NAME), back_keymap(keys)) or changed
     for name in OLD_KEYMAP_NAMES:
         changed = write_keymap(os.path.join(folder, name), None) or changed
     if changed:

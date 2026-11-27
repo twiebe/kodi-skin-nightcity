@@ -1026,7 +1026,7 @@ def test_back_held_on_another_page_of_home_is_kodis(monkeypatch, key, kodi):
 @pytest.mark.parametrize('off', [False, True])
 def test_back_keymap_is_written_whatever_the_home_key_setting(monkeypatch, tmp_path, off):
     import types
-    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: off, executebuiltin=lambda c: None)
+    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: off and 'homekey' in c, executebuiltin=lambda c: None)
     xbmcvfs = types.SimpleNamespace(translatePath=lambda p: str(tmp_path / p.split('//')[1]))
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', xbmc)
     monkeypatch.setitem(__import__('sys').modules, 'xbmcvfs', xbmcvfs)
@@ -1034,6 +1034,23 @@ def test_back_keymap_is_written_whatever_the_home_key_setting(monkeypatch, tmp_p
     keymaps = tmp_path / 'profile' / 'keymaps'
     assert (keymaps / nightcity.BACK_KEYMAP_NAME).read_text() == nightcity.BACK_KEYMAP
     assert (keymaps / nightcity.HOME_KEYMAP_NAME).exists() != off
+
+
+@pytest.mark.parametrize('keys', [False, True])
+def test_player_keys_follow_their_setting(monkeypatch, tmp_path, keys):
+    """nc.osd.keys on: over the bare video Up does nothing, Down opens the OSD and OK pauses; off
+    the video keeps Kodi's keys (Up and Down skip chapters)."""
+    import types
+    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: keys and 'nc.osd.keys' in c, executebuiltin=lambda c: None)
+    xbmcvfs = types.SimpleNamespace(translatePath=lambda p: str(tmp_path / p.split('//')[1]))
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', xbmc)
+    monkeypatch.setitem(__import__('sys').modules, 'xbmcvfs', xbmcvfs)
+    nightcity.home_keymap()
+    text = (tmp_path / 'profile' / 'keymaps' / nightcity.BACK_KEYMAP_NAME).read_text()
+    video = text[text.index('<fullscreenvideo>'):text.index('</fullscreenvideo>')]
+    for key in ('<up>noop</up>', '<down>OSD</down>', '<return>Pause</return>', '<select>Pause</select>'):
+        assert (key in video) == keys
+    assert '<pageup>' not in video and '<next_track>' not in video
 
 
 def test_video_start_waits_while_the_info_page_is_open():

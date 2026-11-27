@@ -1278,3 +1278,11 @@ msgstr "Hur många titlar raden visar som mest."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Affischer, eller breda kort för videor och avsnitt."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Spelarknappar för fjärrkontroller"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Över videon öppnar Ned kontrollerna och OK pausar; Upp på uppspelningsknapparna stänger dem. Upp och Ned hoppar inga kapitel, kanalknapparna och nästa och föregående gör det fortfarande."

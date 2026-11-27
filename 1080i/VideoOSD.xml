@@ -78,7 +78,11 @@
             <itemgap>-8</itemgap>
             <!-- from the other row always onto the neighbour: a group keeps its last focused child -->
             <defaultcontrol always="true">611</defaultcontrol>
-            <onup>noop</onup>
+            <!-- with the player keys (nc.osd.keys) Up closes the OSD, the way back of Down over
+                 the video (scripts/nightcity.py PLAYER_KEYS); the other row's buttons open their
+                 panels with it -->
+            <onup condition="Skin.HasSetting(nc.osd.keys)">Dialog.Close(videoosd)</onup>
+            <onup condition="!Skin.HasSetting(nc.osd.keys)">noop</onup>
             <!-- Down: the cast and crew row of a library title; the chapters are a button -->
             <ondown condition="VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)">ActivateWindow(1141)</ondown>
             <!-- the cast row replaces the controls; the chapter panel opens above them -->

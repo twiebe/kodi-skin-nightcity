@@ -1278,3 +1278,11 @@ msgstr "Hve marga titla röðin sýnir í mesta lagi."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Veggspjöld, eða breið spjöld fyrir myndskeið og þætti."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Spilarahnappar fyrir fjarstýringar"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Yfir myndskeiðinu opnar Niður stýringarnar og OK gerir hlé; Upp á spilunarhnöppunum lokar þeim. Upp og Niður hoppa ekki milli kafla, rásahnapparnir og næsta og fyrra gera það enn."

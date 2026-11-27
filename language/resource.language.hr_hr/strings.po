@@ -1278,3 +1278,11 @@ msgstr "Koliko naslova red prikazuje najviše."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plakati ili široke kartice za videozapise i epizode."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Tipke reproduktora za daljinske upravljače"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Iznad videa Dolje otvara kontrole, a OK pauzira; Gore na kontrolama reprodukcije ih zatvara. Gore i Dolje ne preskaču poglavlja, tipke kanala te sljedeće i prethodno i dalje da."

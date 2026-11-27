@@ -1278,3 +1278,11 @@ msgstr "Hoeveel titels de rij hoogstens toont."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Posters, of brede kaarten voor video's en afleveringen."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Spelertoetsen voor afstandsbedieningen"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Boven de video opent Omlaag de bediening en pauzeert OK; Omhoog op de afspeelknoppen sluit ze. Omhoog en Omlaag springen geen hoofdstuk, de kanaaltoetsen en volgende en vorige nog wel."

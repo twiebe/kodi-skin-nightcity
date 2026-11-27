@@ -1278,3 +1278,11 @@ msgstr "줄에 표시할 제목의 최대 개수."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "포스터, 또는 동영상과 에피소드용 와이드 카드."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "리모컨용 플레이어 키"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "동영상 위에서 아래는 컨트롤을 열고 OK는 일시정지합니다. 재생 컨트롤에서 위는 컨트롤을 닫습니다. 위와 아래로는 챕터를 건너뛰지 않으며, 채널 키와 다음·이전은 그대로 건너뜁니다."

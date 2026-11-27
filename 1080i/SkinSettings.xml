@@ -419,6 +419,14 @@
                     <param name="label" value="$LOCALIZE[31367]"/>
                     <param name="setting" value="nc.osd.stats"/>
                 </include>
+                <!-- the player keys: Down opens the controls, OK pauses, Up and Down skip no
+                     chapter (scripts/nightcity.py PLAYER_KEYS); the script writes the keymap anew -->
+                <include content="SkinSettingsToggleOptIn">
+                    <param name="id" value="715"/>
+                    <param name="label" value="$LOCALIZE[31723]"/>
+                    <param name="setting" value="nc.osd.keys"/>
+                    <param name="onclick" value="NotifyAll(nightcity,home_keymap)"/>
+                </include>
             </include>
             <!-- description of the focused entry -->
             <control type="label" id="6">

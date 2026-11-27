@@ -1278,3 +1278,11 @@ msgstr "Колькі назваў радок паказвае найбольш."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Постэры або шырокія карткі для відэа і эпізодаў."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Клавішы прайгравальніка для пультаў"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Над відэа Уніз адкрывае кіраванне, а OK ставіць на паўзу; Уверх на кнопках прайгравання зачыняе яго. Уверх і Уніз не пераходзяць па раздзелах, кнопкі каналаў, наступны і папярэдні па-ранейшаму пераходзяць."

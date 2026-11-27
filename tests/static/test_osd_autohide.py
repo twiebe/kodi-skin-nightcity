@@ -176,7 +176,7 @@ def test_stats_strings_in_every_language():
 
 def test_player_rows_in_order():
     area = controls(page())['700']
-    assert [k.get('id') for k in area.findall('control')] == ['711', '720', '713', '714']
+    assert [k.get('id') for k in area.findall('control')] == ['711', '720', '713', '714', '715']
 
 
 def test_plot_in_the_player_follows_its_switch():

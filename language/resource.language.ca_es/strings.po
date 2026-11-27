@@ -1278,3 +1278,11 @@ msgstr "Quants títols mostra la fila com a màxim."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Pòsters, o targetes amples per a vídeos i episodis."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Tecles del reproductor per a comandaments"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Sobre el vídeo, Avall obre els controls i OK fa una pausa; Amunt als controls de reproducció els tanca. Amunt i Avall no salten capítols, les tecles de canal i següent i anterior sí."

@@ -1278,3 +1278,11 @@ msgstr "Kuinka monta nimikettä rivi näyttää enintään."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Julisteet tai leveät kortit videoille ja jaksoille."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Soittimen näppäimet kaukosäätimille"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Videon päällä Alas avaa ohjaimet ja OK keskeyttää; Ylös toisto-ohjaimilla sulkee ne. Ylös ja Alas eivät siirry lukuihin, kanavanäppäimet sekä seuraava ja edellinen siirtyvät yhä."

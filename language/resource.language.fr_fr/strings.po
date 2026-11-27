@@ -1278,3 +1278,11 @@ msgstr "Combien de titres la rangée montre au plus."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Affiches, ou cartes larges pour les vidéos et les épisodes."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Touches du lecteur pour télécommandes"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Sur la vidéo, Bas ouvre les commandes et OK met en pause ; Haut sur les commandes de lecture les ferme. Haut et Bas ne sautent plus de chapitre, les touches de chaîne, suivant et précédent oui."

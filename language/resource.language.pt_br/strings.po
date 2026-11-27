@@ -1278,3 +1278,11 @@ msgstr "Quantos títulos a fileira mostra no máximo."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Pôsteres, ou cartões largos para vídeos e episódios."
+
+msgctxt "#31723"
+msgid "Player keys for remotes"
+msgstr "Teclas do player para controles remotos"
+
+msgctxt "#31724"
+msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
+msgstr "Sobre o vídeo, Baixo abre os controles e OK pausa; Cima nos controles de reprodução os fecha. Cima e Baixo não pulam capítulos, as teclas de canal e próximo e anterior ainda pulam."
