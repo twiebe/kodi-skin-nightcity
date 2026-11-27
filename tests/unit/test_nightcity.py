@@ -702,7 +702,7 @@ def test_next_episode_joins_a_running_chain(monkeypatch):
 def test_return_after_stop_leaves_a_running_chain_alone(monkeypatch):
     """After playback the script reopens the episode's info page, not while a chain runs."""
     window = ChainWindow(True)
-    fake = FakeXbmc({'Window.IsActive(home) | Window.IsActive(videos)'}, {})
+    fake = FakeXbmc({nightcity.RETURN_WINDOWS}, {})
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', fake)
     monkeypatch.setattr(nightcity, '_wait', lambda condition, timeout=5.0: True)
     opened = []
@@ -722,6 +722,15 @@ def test_return_after_stop_leaves_a_running_chain_alone(monkeypatch):
             return False
     assert not nightcity._follow(5, Monitor(), type('P', (), {'stopped': True})(), window)
     assert opened == []
+
+
+def test_return_after_stop_also_from_the_library_window():
+    """An episode picked in All shows (the library window 1110, a custom window) plays from the
+    info page above it: after the stop that window is in front, and the info page comes back
+    there as over Home or the video window."""
+    assert 'Window.IsActive({})'.format(nightcity.LIB_WINDOW) in nightcity.RETURN_WINDOWS
+    assert 'Window.IsActive(home)' in nightcity.RETURN_WINDOWS
+    assert 'Window.IsActive(videos)' in nightcity.RETURN_WINDOWS
 
 
 def test_play_ends_a_running_chain_first(monkeypatch):
@@ -1138,7 +1147,7 @@ def test_follower_steps_aside_after_the_wait_for_dialogs(monkeypatch):
     """A newer playback that starts while the old follower waits for dialogs after its stop
     takes over there too: the old one does not open the info page."""
     window = PropWindow({'nc.follow': 'older'})
-    fake = FakeXbmc({'Window.IsActive(home) | Window.IsActive(videos)'}, {})
+    fake = FakeXbmc({nightcity.RETURN_WINDOWS}, {})
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', fake)
 
     def wait(condition, timeout=5.0):

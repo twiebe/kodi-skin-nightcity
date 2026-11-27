@@ -1268,6 +1268,11 @@ def _return_to_episode(dbid):
         raise
 
 
+# the windows below the info page an episode plays from, in front again after the stop: Home,
+# the video window and the library window of All shows (LIB_WINDOW, a custom window)
+RETURN_WINDOWS = 'Window.IsActive(home) | Window.IsActive(videos) | Window.IsActive(1110)'
+
+
 def _follow(dbid, monitor, player, home, token=None):
     """The body of _return_to_episode; True once the info page is being opened, None when a
     newer playback took over (its follower owns nc.returning then), False otherwise."""
@@ -1318,7 +1323,7 @@ def _follow(dbid, monitor, player, home, token=None):
     if xbmc.getCondVisibility('Player.HasMedia'):
         _log('return: something plays again, not opening the info page')
         return False
-    if not xbmc.getCondVisibility('Window.IsActive(home) | Window.IsActive(videos)'):
+    if not xbmc.getCondVisibility(RETURN_WINDOWS):
         _log('return: window {} is in front, not opening the info page'.format(xbmc.getInfoLabel('System.CurrentWindow')))
         return False
     _log('return: opening the info page of episode {}'.format(follower.last))
