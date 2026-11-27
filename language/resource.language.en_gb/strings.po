@@ -1232,3 +1232,51 @@ msgstr ""
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr ""
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr ""
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr ""
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr ""
+
+msgctxt "#31714"
+msgid "Style"
+msgstr ""
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr ""
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr ""
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr ""
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr ""
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr ""
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr ""
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr ""
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr ""

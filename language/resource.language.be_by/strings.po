@@ -1230,3 +1230,51 @@ msgstr "Загрузка…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "У гэтай папцы нічога няма."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Сартаваць па"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Адваротны парадак"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Абмежаванне"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Стыль"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Постэры"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Шырокія"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Іншая папка для гэтага радка."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Назва над радком."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Парадак назваў. Па змаўчанні застаецца парадак папкі."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Ад апошняга да першага."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Колькі назваў радок паказвае найбольш."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Постэры або шырокія карткі для відэа і эпізодаў."

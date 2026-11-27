@@ -1230,3 +1230,51 @@ msgstr "Läser in…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Inget i den här mappen."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Sortera efter"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Omvänd ordning"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Gräns"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Stil"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Affischer"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Bred"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "En annan mapp för den här raden."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Namnet över raden."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Titlarnas ordning. Standard behåller mappens egen."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Från den sista till den första."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Hur många titlar raden visar som mest."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Affischer, eller breda kort för videor och avsnitt."

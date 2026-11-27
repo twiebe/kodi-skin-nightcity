@@ -364,7 +364,7 @@
                 <param name="peek" value="SetProperty(nc.peek.home,920$PARAM[n],home)"/>
                 <param name="wait" value="true"/>
             </include>
-            <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_custom]]]">
+            <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_custom]]] + !String.IsEqual(Skin.String(nc.home.slot$PARAM[n].style),wide)">
                 <param name="id" value="920$PARAM[n]"/>
                 <param name="group" value="921$PARAM[n]"/>
                 <param name="up" value="$PARAM[up]"/>
@@ -378,6 +378,37 @@
                 <param name="wait" value="true"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
+                <param name="sortby" value="$INFO[Skin.String(nc.home.slot$PARAM[n].sort)]"/>
+                <param name="sortorder" value="$INFO[Skin.String(nc.home.slot$PARAM[n].order)]"/>
+                <param name="limit" value="$INFO[Skin.String(nc.home.slot$PARAM[n].limit)]"/>
+                <param name="keep" value="true"/>
+                <include content="CustomRowEmpty">
+                    <param name="id" value="928$PARAM[n]"/>
+                    <param name="loader" value="922$PARAM[n]"/>
+                    <param name="up" value="$PARAM[up]"/>
+                    <param name="down" value="$PARAM[down]"/>
+                    <param name="waiting" value="$PARAM[customwait]"/>
+                </include>
+            </include>
+            <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_custom]]] + String.IsEqual(Skin.String(nc.home.slot$PARAM[n].style),wide)">
+                <param name="id" value="920$PARAM[n]"/>
+                <param name="group" value="921$PARAM[n]"/>
+                <param name="up" value="$PARAM[up]"/>
+                <param name="down" value="$PARAM[down]"/>
+                <param name="label" value="$INFO[Skin.String(nc.home.slot$PARAM[n].label)]"/>
+                <param name="header" value="NumberedRowHeader"/>
+                <param name="num" value="$PARAM[num]"/>
+                <param name="content1" value="$PARAM[custom]"/>
+                <param name="loader" value="922$PARAM[n]"/>
+                <param name="peek" value="SetProperty(nc.peek.home,920$PARAM[n],home)"/>
+                <param name="wait" value="true"/>
+                <param name="click" value="ProviderClick"/>
+                <param name="card" value="LookRowLandscapeCard"/>
+                <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+                <param name="art" value="$VAR[RowLandscapeArt]"/>
+                <param name="sortby" value="$INFO[Skin.String(nc.home.slot$PARAM[n].sort)]"/>
+                <param name="sortorder" value="$INFO[Skin.String(nc.home.slot$PARAM[n].order)]"/>
+                <param name="limit" value="$INFO[Skin.String(nc.home.slot$PARAM[n].limit)]"/>
                 <param name="keep" value="true"/>
                 <include content="CustomRowEmpty">
                     <param name="id" value="928$PARAM[n]"/>
@@ -848,7 +879,7 @@
                 <param name="peek" value="SetProperty(nc.peek.movies,940$PARAM[n],home)"/>
                 <param name="wait" value="true"/>
             </include>
-            <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_custom]]]">
+            <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_custom]]] + !String.IsEqual(Skin.String(nc.movies.slot$PARAM[n].style),wide)">
                 <param name="id" value="940$PARAM[n]"/>
                 <param name="group" value="941$PARAM[n]"/>
                 <param name="up" value="$PARAM[up]"/>
@@ -862,6 +893,37 @@
                 <param name="wait" value="true"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
+                <param name="sortby" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].sort)]"/>
+                <param name="sortorder" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].order)]"/>
+                <param name="limit" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].limit)]"/>
+                <param name="keep" value="true"/>
+                <include content="CustomRowEmpty">
+                    <param name="id" value="948$PARAM[n]"/>
+                    <param name="loader" value="942$PARAM[n]"/>
+                    <param name="up" value="$PARAM[up]"/>
+                    <param name="down" value="$PARAM[down]"/>
+                    <param name="waiting" value="$PARAM[customwait]"/>
+                </include>
+            </include>
+            <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_custom]]] + String.IsEqual(Skin.String(nc.movies.slot$PARAM[n].style),wide)">
+                <param name="id" value="940$PARAM[n]"/>
+                <param name="group" value="941$PARAM[n]"/>
+                <param name="up" value="$PARAM[up]"/>
+                <param name="down" value="$PARAM[down]"/>
+                <param name="label" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].label)]"/>
+                <param name="header" value="NumberedRowHeader"/>
+                <param name="num" value="$PARAM[num]"/>
+                <param name="content1" value="$PARAM[custom]"/>
+                <param name="loader" value="942$PARAM[n]"/>
+                <param name="peek" value="SetProperty(nc.peek.movies,940$PARAM[n],home)"/>
+                <param name="wait" value="true"/>
+                <param name="click" value="ProviderClick"/>
+                <param name="card" value="LookRowLandscapeCard"/>
+                <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+                <param name="art" value="$VAR[RowLandscapeArt]"/>
+                <param name="sortby" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].sort)]"/>
+                <param name="sortorder" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].order)]"/>
+                <param name="limit" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].limit)]"/>
                 <param name="keep" value="true"/>
                 <include content="CustomRowEmpty">
                     <param name="id" value="948$PARAM[n]"/>
@@ -1260,7 +1322,7 @@
                 <param name="peek" value="SetProperty(nc.peek.shows,950$PARAM[n],home)"/>
                 <param name="wait" value="true"/>
             </include>
-            <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_custom]]]">
+            <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_custom]]] + !String.IsEqual(Skin.String(nc.shows.slot$PARAM[n].style),wide)">
                 <param name="id" value="950$PARAM[n]"/>
                 <param name="group" value="951$PARAM[n]"/>
                 <param name="up" value="$PARAM[up]"/>
@@ -1274,6 +1336,37 @@
                 <param name="wait" value="true"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
+                <param name="sortby" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].sort)]"/>
+                <param name="sortorder" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].order)]"/>
+                <param name="limit" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].limit)]"/>
+                <param name="keep" value="true"/>
+                <include content="CustomRowEmpty">
+                    <param name="id" value="958$PARAM[n]"/>
+                    <param name="loader" value="952$PARAM[n]"/>
+                    <param name="up" value="$PARAM[up]"/>
+                    <param name="down" value="$PARAM[down]"/>
+                    <param name="waiting" value="$PARAM[customwait]"/>
+                </include>
+            </include>
+            <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_custom]]] + String.IsEqual(Skin.String(nc.shows.slot$PARAM[n].style),wide)">
+                <param name="id" value="950$PARAM[n]"/>
+                <param name="group" value="951$PARAM[n]"/>
+                <param name="up" value="$PARAM[up]"/>
+                <param name="down" value="$PARAM[down]"/>
+                <param name="label" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].label)]"/>
+                <param name="header" value="NumberedRowHeader"/>
+                <param name="num" value="$PARAM[num]"/>
+                <param name="content1" value="$PARAM[custom]"/>
+                <param name="loader" value="952$PARAM[n]"/>
+                <param name="peek" value="SetProperty(nc.peek.shows,950$PARAM[n],home)"/>
+                <param name="wait" value="true"/>
+                <param name="click" value="ProviderClick"/>
+                <param name="card" value="LookRowLandscapeCard"/>
+                <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+                <param name="art" value="$VAR[RowLandscapeArt]"/>
+                <param name="sortby" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].sort)]"/>
+                <param name="sortorder" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].order)]"/>
+                <param name="limit" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].limit)]"/>
                 <param name="keep" value="true"/>
                 <include content="CustomRowEmpty">
                     <param name="id" value="958$PARAM[n]"/>
@@ -2163,6 +2256,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot2.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot2.label,"$INFO[Skin.String(nc.home.slot1.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot1.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot2.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot2.sort,"$INFO[Skin.String(nc.home.slot1.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot1.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot2.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot2.order,"$INFO[Skin.String(nc.home.slot1.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot1.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot2.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot2.limit,"$INFO[Skin.String(nc.home.slot1.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot1.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot2.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot2.style,"$INFO[Skin.String(nc.home.slot1.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">Skin.SetString(nc.home.slot1.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">SetProperty(nc.hp.grab,home.2)</ondown>
                 <ondown>222</ondown>
             </control>
@@ -2208,6 +2313,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot1.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot1.label,"$INFO[Skin.String(nc.home.slot2.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot1.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot1.sort,"$INFO[Skin.String(nc.home.slot2.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot1.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot1.order,"$INFO[Skin.String(nc.home.slot2.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot1.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot1.limit,"$INFO[Skin.String(nc.home.slot2.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot1.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot1.style,"$INFO[Skin.String(nc.home.slot2.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.grab,home.1)</onup>
                 <onup>221</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot3)]")</ondown>
@@ -2222,6 +2339,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot3.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot3.label,"$INFO[Skin.String(nc.home.slot2.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot3.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot3.sort,"$INFO[Skin.String(nc.home.slot2.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot3.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot3.order,"$INFO[Skin.String(nc.home.slot2.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot3.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot3.limit,"$INFO[Skin.String(nc.home.slot2.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot3.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot3.style,"$INFO[Skin.String(nc.home.slot2.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.grab,home.3)</ondown>
                 <ondown>223</ondown>
             </control>
@@ -2267,6 +2396,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot2.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot2.label,"$INFO[Skin.String(nc.home.slot3.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot2.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot2.sort,"$INFO[Skin.String(nc.home.slot3.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot2.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot2.order,"$INFO[Skin.String(nc.home.slot3.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot2.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot2.limit,"$INFO[Skin.String(nc.home.slot3.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot2.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot2.style,"$INFO[Skin.String(nc.home.slot3.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.grab,home.2)</onup>
                 <onup>222</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot4)]")</ondown>
@@ -2281,6 +2422,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot4.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot4.label,"$INFO[Skin.String(nc.home.slot3.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot4.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot4.sort,"$INFO[Skin.String(nc.home.slot3.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot4.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot4.order,"$INFO[Skin.String(nc.home.slot3.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot4.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot4.limit,"$INFO[Skin.String(nc.home.slot3.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot4.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot4.style,"$INFO[Skin.String(nc.home.slot3.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.grab,home.4)</ondown>
                 <ondown>224</ondown>
             </control>
@@ -2326,6 +2479,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot3.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot3.label,"$INFO[Skin.String(nc.home.slot4.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot3.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot3.sort,"$INFO[Skin.String(nc.home.slot4.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot3.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot3.order,"$INFO[Skin.String(nc.home.slot4.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot3.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot3.limit,"$INFO[Skin.String(nc.home.slot4.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot3.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot3.style,"$INFO[Skin.String(nc.home.slot4.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.grab,home.3)</onup>
                 <onup>223</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot5)]")</ondown>
@@ -2340,6 +2505,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot5.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot5.label,"$INFO[Skin.String(nc.home.slot4.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot5.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot5.sort,"$INFO[Skin.String(nc.home.slot4.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot5.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot5.order,"$INFO[Skin.String(nc.home.slot4.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot5.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot5.limit,"$INFO[Skin.String(nc.home.slot4.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot5.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot5.style,"$INFO[Skin.String(nc.home.slot4.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.grab,home.5)</ondown>
                 <ondown>225</ondown>
             </control>
@@ -2385,6 +2562,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot4.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot4.label,"$INFO[Skin.String(nc.home.slot5.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot4.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot4.sort,"$INFO[Skin.String(nc.home.slot5.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot4.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot4.order,"$INFO[Skin.String(nc.home.slot5.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot4.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot4.limit,"$INFO[Skin.String(nc.home.slot5.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot4.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot4.style,"$INFO[Skin.String(nc.home.slot5.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.grab,home.4)</onup>
                 <onup>224</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot6)]")</ondown>
@@ -2399,6 +2588,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot6.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot6.label,"$INFO[Skin.String(nc.home.slot5.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot6.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot6.sort,"$INFO[Skin.String(nc.home.slot5.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot6.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot6.order,"$INFO[Skin.String(nc.home.slot5.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot6.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot6.limit,"$INFO[Skin.String(nc.home.slot5.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot6.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot6.style,"$INFO[Skin.String(nc.home.slot5.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.grab,home.6)</ondown>
                 <ondown>226</ondown>
             </control>
@@ -2444,6 +2645,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot5.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot5.label,"$INFO[Skin.String(nc.home.slot6.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot5.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot5.sort,"$INFO[Skin.String(nc.home.slot6.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot5.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot5.order,"$INFO[Skin.String(nc.home.slot6.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot5.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot5.limit,"$INFO[Skin.String(nc.home.slot6.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot5.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot5.style,"$INFO[Skin.String(nc.home.slot6.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.grab,home.5)</onup>
                 <onup>225</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot7)]")</ondown>
@@ -2458,6 +2671,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot7.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot7.label,"$INFO[Skin.String(nc.home.slot6.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot7.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot7.sort,"$INFO[Skin.String(nc.home.slot6.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot7.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot7.order,"$INFO[Skin.String(nc.home.slot6.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot7.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot7.limit,"$INFO[Skin.String(nc.home.slot6.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot7.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot7.style,"$INFO[Skin.String(nc.home.slot6.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.grab,home.7)</ondown>
                 <ondown>227</ondown>
             </control>
@@ -2503,6 +2728,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot6.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot6.label,"$INFO[Skin.String(nc.home.slot7.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot6.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot6.sort,"$INFO[Skin.String(nc.home.slot7.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot6.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot6.order,"$INFO[Skin.String(nc.home.slot7.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot6.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot6.limit,"$INFO[Skin.String(nc.home.slot7.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot6.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot6.style,"$INFO[Skin.String(nc.home.slot7.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.grab,home.6)</onup>
                 <onup>226</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot8)]")</ondown>
@@ -2517,6 +2754,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot8.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot8.label,"$INFO[Skin.String(nc.home.slot7.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot8.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot8.sort,"$INFO[Skin.String(nc.home.slot7.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot8.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot8.order,"$INFO[Skin.String(nc.home.slot7.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot8.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot8.limit,"$INFO[Skin.String(nc.home.slot7.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot8.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot8.style,"$INFO[Skin.String(nc.home.slot7.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.grab,home.8)</ondown>
                 <ondown>228</ondown>
             </control>
@@ -2562,6 +2811,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot7.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot7.label,"$INFO[Skin.String(nc.home.slot8.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot7.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot7.sort,"$INFO[Skin.String(nc.home.slot8.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot7.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot7.order,"$INFO[Skin.String(nc.home.slot8.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot7.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot7.limit,"$INFO[Skin.String(nc.home.slot8.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot7.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot7.style,"$INFO[Skin.String(nc.home.slot8.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.grab,home.7)</onup>
                 <onup>227</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot9)]")</ondown>
@@ -2576,6 +2837,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot9.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot9.label,"$INFO[Skin.String(nc.home.slot8.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot9.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot9.sort,"$INFO[Skin.String(nc.home.slot8.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot9.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot9.order,"$INFO[Skin.String(nc.home.slot8.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot9.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot9.limit,"$INFO[Skin.String(nc.home.slot8.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot9.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot9.style,"$INFO[Skin.String(nc.home.slot8.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.grab,home.9)</ondown>
                 <ondown>229</ondown>
             </control>
@@ -2621,6 +2894,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot8.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot8.label,"$INFO[Skin.String(nc.home.slot9.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot8.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot8.sort,"$INFO[Skin.String(nc.home.slot9.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot8.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot8.order,"$INFO[Skin.String(nc.home.slot9.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot8.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot8.limit,"$INFO[Skin.String(nc.home.slot9.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot8.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot8.style,"$INFO[Skin.String(nc.home.slot9.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.grab,home.8)</onup>
                 <onup>228</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot10)]")</ondown>
@@ -2635,6 +2920,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot10.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot10.label,"$INFO[Skin.String(nc.home.slot9.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot10.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot10.sort,"$INFO[Skin.String(nc.home.slot9.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot10.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot10.order,"$INFO[Skin.String(nc.home.slot9.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot10.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot10.limit,"$INFO[Skin.String(nc.home.slot9.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot10.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot10.style,"$INFO[Skin.String(nc.home.slot9.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.grab,home.10)</ondown>
                 <ondown>230</ondown>
             </control>
@@ -2680,6 +2977,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot9.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot9.label,"$INFO[Skin.String(nc.home.slot10.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot9.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot9.sort,"$INFO[Skin.String(nc.home.slot10.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot9.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot9.order,"$INFO[Skin.String(nc.home.slot10.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot9.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot9.limit,"$INFO[Skin.String(nc.home.slot10.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot9.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot9.style,"$INFO[Skin.String(nc.home.slot10.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.grab,home.9)</onup>
                 <onup>229</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot11)]")</ondown>
@@ -2694,6 +3003,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot11.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot11.label,"$INFO[Skin.String(nc.home.slot10.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot11.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot11.sort,"$INFO[Skin.String(nc.home.slot10.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot11.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot11.order,"$INFO[Skin.String(nc.home.slot10.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot11.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot11.limit,"$INFO[Skin.String(nc.home.slot10.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot11.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot11.style,"$INFO[Skin.String(nc.home.slot10.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.grab,home.11)</ondown>
                 <ondown>231</ondown>
             </control>
@@ -2739,6 +3060,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot10.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot10.label,"$INFO[Skin.String(nc.home.slot11.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot10.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot10.sort,"$INFO[Skin.String(nc.home.slot11.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot10.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot10.order,"$INFO[Skin.String(nc.home.slot11.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot10.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot10.limit,"$INFO[Skin.String(nc.home.slot11.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot10.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot10.style,"$INFO[Skin.String(nc.home.slot11.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.grab,home.10)</onup>
                 <onup>230</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot12)]")</ondown>
@@ -2753,6 +3086,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot12.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot12.label,"$INFO[Skin.String(nc.home.slot11.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot12.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot12.sort,"$INFO[Skin.String(nc.home.slot11.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot12.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot12.order,"$INFO[Skin.String(nc.home.slot11.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot12.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot12.limit,"$INFO[Skin.String(nc.home.slot11.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot12.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot12.style,"$INFO[Skin.String(nc.home.slot11.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.grab,home.12)</ondown>
                 <ondown>232</ondown>
             </control>
@@ -2798,6 +3143,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.home.slot11.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot11.label,"$INFO[Skin.String(nc.home.slot12.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot12.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.home.slot11.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot11.sort,"$INFO[Skin.String(nc.home.slot12.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot12.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.home.slot11.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot11.order,"$INFO[Skin.String(nc.home.slot12.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot12.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.home.slot11.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot11.limit,"$INFO[Skin.String(nc.home.slot12.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot12.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.home.slot11.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot11.style,"$INFO[Skin.String(nc.home.slot12.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot12.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">SetProperty(nc.hp.grab,home.11)</onup>
                 <onup>231</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">232</ondown>
@@ -2879,6 +3236,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot2.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot2.label,"$INFO[Skin.String(nc.movies.slot1.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot1.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot2.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot2.sort,"$INFO[Skin.String(nc.movies.slot1.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot1.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot2.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot2.order,"$INFO[Skin.String(nc.movies.slot1.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot1.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot2.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot2.limit,"$INFO[Skin.String(nc.movies.slot1.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot1.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot2.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot2.style,"$INFO[Skin.String(nc.movies.slot1.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">Skin.SetString(nc.movies.slot1.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">SetProperty(nc.hp.grab,movies.2)</ondown>
                 <ondown>322</ondown>
             </control>
@@ -2908,6 +3277,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot1.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot1.label,"$INFO[Skin.String(nc.movies.slot2.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot1.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot1.sort,"$INFO[Skin.String(nc.movies.slot2.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot1.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot1.order,"$INFO[Skin.String(nc.movies.slot2.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot1.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot1.limit,"$INFO[Skin.String(nc.movies.slot2.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot1.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot1.style,"$INFO[Skin.String(nc.movies.slot2.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.grab,movies.1)</onup>
                 <onup>321</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot3)]")</ondown>
@@ -2922,6 +3303,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot3.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot3.label,"$INFO[Skin.String(nc.movies.slot2.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot3.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot3.sort,"$INFO[Skin.String(nc.movies.slot2.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot3.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot3.order,"$INFO[Skin.String(nc.movies.slot2.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot3.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot3.limit,"$INFO[Skin.String(nc.movies.slot2.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot3.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot3.style,"$INFO[Skin.String(nc.movies.slot2.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.grab,movies.3)</ondown>
                 <ondown>323</ondown>
             </control>
@@ -2951,6 +3344,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot2.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot2.label,"$INFO[Skin.String(nc.movies.slot3.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot2.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot2.sort,"$INFO[Skin.String(nc.movies.slot3.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot2.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot2.order,"$INFO[Skin.String(nc.movies.slot3.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot2.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot2.limit,"$INFO[Skin.String(nc.movies.slot3.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot2.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot2.style,"$INFO[Skin.String(nc.movies.slot3.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.grab,movies.2)</onup>
                 <onup>322</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot4)]")</ondown>
@@ -2965,6 +3370,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot4.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot4.label,"$INFO[Skin.String(nc.movies.slot3.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot4.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot4.sort,"$INFO[Skin.String(nc.movies.slot3.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot4.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot4.order,"$INFO[Skin.String(nc.movies.slot3.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot4.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot4.limit,"$INFO[Skin.String(nc.movies.slot3.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot4.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot4.style,"$INFO[Skin.String(nc.movies.slot3.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.grab,movies.4)</ondown>
                 <ondown>324</ondown>
             </control>
@@ -2994,6 +3411,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot3.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot3.label,"$INFO[Skin.String(nc.movies.slot4.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot3.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot3.sort,"$INFO[Skin.String(nc.movies.slot4.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot3.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot3.order,"$INFO[Skin.String(nc.movies.slot4.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot3.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot3.limit,"$INFO[Skin.String(nc.movies.slot4.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot3.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot3.style,"$INFO[Skin.String(nc.movies.slot4.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.grab,movies.3)</onup>
                 <onup>323</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot5)]")</ondown>
@@ -3008,6 +3437,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot5.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot5.label,"$INFO[Skin.String(nc.movies.slot4.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot5.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot5.sort,"$INFO[Skin.String(nc.movies.slot4.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot5.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot5.order,"$INFO[Skin.String(nc.movies.slot4.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot5.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot5.limit,"$INFO[Skin.String(nc.movies.slot4.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot5.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot5.style,"$INFO[Skin.String(nc.movies.slot4.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.grab,movies.5)</ondown>
                 <ondown>325</ondown>
             </control>
@@ -3037,6 +3478,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot4.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot4.label,"$INFO[Skin.String(nc.movies.slot5.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot4.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot4.sort,"$INFO[Skin.String(nc.movies.slot5.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot4.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot4.order,"$INFO[Skin.String(nc.movies.slot5.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot4.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot4.limit,"$INFO[Skin.String(nc.movies.slot5.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot4.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot4.style,"$INFO[Skin.String(nc.movies.slot5.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.grab,movies.4)</onup>
                 <onup>324</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot6)]")</ondown>
@@ -3051,6 +3504,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot6.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot6.label,"$INFO[Skin.String(nc.movies.slot5.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot6.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot6.sort,"$INFO[Skin.String(nc.movies.slot5.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot6.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot6.order,"$INFO[Skin.String(nc.movies.slot5.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot6.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot6.limit,"$INFO[Skin.String(nc.movies.slot5.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot6.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot6.style,"$INFO[Skin.String(nc.movies.slot5.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.grab,movies.6)</ondown>
                 <ondown>326</ondown>
             </control>
@@ -3080,6 +3545,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot5.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot5.label,"$INFO[Skin.String(nc.movies.slot6.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot5.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot5.sort,"$INFO[Skin.String(nc.movies.slot6.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot5.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot5.order,"$INFO[Skin.String(nc.movies.slot6.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot5.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot5.limit,"$INFO[Skin.String(nc.movies.slot6.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot5.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot5.style,"$INFO[Skin.String(nc.movies.slot6.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.grab,movies.5)</onup>
                 <onup>325</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot7)]")</ondown>
@@ -3094,6 +3571,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot7.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot7.label,"$INFO[Skin.String(nc.movies.slot6.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot7.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot7.sort,"$INFO[Skin.String(nc.movies.slot6.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot7.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot7.order,"$INFO[Skin.String(nc.movies.slot6.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot7.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot7.limit,"$INFO[Skin.String(nc.movies.slot6.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot7.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot7.style,"$INFO[Skin.String(nc.movies.slot6.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.grab,movies.7)</ondown>
                 <ondown>327</ondown>
             </control>
@@ -3123,6 +3612,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot6.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot6.label,"$INFO[Skin.String(nc.movies.slot7.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot6.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot6.sort,"$INFO[Skin.String(nc.movies.slot7.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot6.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot6.order,"$INFO[Skin.String(nc.movies.slot7.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot6.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot6.limit,"$INFO[Skin.String(nc.movies.slot7.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot6.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot6.style,"$INFO[Skin.String(nc.movies.slot7.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.grab,movies.6)</onup>
                 <onup>326</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot8)]")</ondown>
@@ -3137,6 +3638,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot8.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot8.label,"$INFO[Skin.String(nc.movies.slot7.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot8.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot8.sort,"$INFO[Skin.String(nc.movies.slot7.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot8.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot8.order,"$INFO[Skin.String(nc.movies.slot7.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot8.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot8.limit,"$INFO[Skin.String(nc.movies.slot7.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot8.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot8.style,"$INFO[Skin.String(nc.movies.slot7.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.grab,movies.8)</ondown>
                 <ondown>328</ondown>
             </control>
@@ -3166,6 +3679,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot7.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot7.label,"$INFO[Skin.String(nc.movies.slot8.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot7.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot7.sort,"$INFO[Skin.String(nc.movies.slot8.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot7.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot7.order,"$INFO[Skin.String(nc.movies.slot8.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot7.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot7.limit,"$INFO[Skin.String(nc.movies.slot8.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot7.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot7.style,"$INFO[Skin.String(nc.movies.slot8.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.grab,movies.7)</onup>
                 <onup>327</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot9)]")</ondown>
@@ -3180,6 +3705,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot9.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot9.label,"$INFO[Skin.String(nc.movies.slot8.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot9.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot9.sort,"$INFO[Skin.String(nc.movies.slot8.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot9.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot9.order,"$INFO[Skin.String(nc.movies.slot8.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot9.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot9.limit,"$INFO[Skin.String(nc.movies.slot8.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot9.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot9.style,"$INFO[Skin.String(nc.movies.slot8.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.grab,movies.9)</ondown>
                 <ondown>329</ondown>
             </control>
@@ -3209,6 +3746,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot8.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot8.label,"$INFO[Skin.String(nc.movies.slot9.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot8.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot8.sort,"$INFO[Skin.String(nc.movies.slot9.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot8.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot8.order,"$INFO[Skin.String(nc.movies.slot9.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot8.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot8.limit,"$INFO[Skin.String(nc.movies.slot9.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot8.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot8.style,"$INFO[Skin.String(nc.movies.slot9.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.grab,movies.8)</onup>
                 <onup>328</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot10)]")</ondown>
@@ -3223,6 +3772,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot10.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot10.label,"$INFO[Skin.String(nc.movies.slot9.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot10.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot10.sort,"$INFO[Skin.String(nc.movies.slot9.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot10.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot10.order,"$INFO[Skin.String(nc.movies.slot9.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot10.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot10.limit,"$INFO[Skin.String(nc.movies.slot9.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot10.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot10.style,"$INFO[Skin.String(nc.movies.slot9.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.grab,movies.10)</ondown>
                 <ondown>330</ondown>
             </control>
@@ -3252,6 +3813,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot9.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot9.label,"$INFO[Skin.String(nc.movies.slot10.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot9.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot9.sort,"$INFO[Skin.String(nc.movies.slot10.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot9.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot9.order,"$INFO[Skin.String(nc.movies.slot10.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot9.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot9.limit,"$INFO[Skin.String(nc.movies.slot10.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot9.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot9.style,"$INFO[Skin.String(nc.movies.slot10.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.grab,movies.9)</onup>
                 <onup>329</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot11)]")</ondown>
@@ -3266,6 +3839,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot11.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot11.label,"$INFO[Skin.String(nc.movies.slot10.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot11.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot11.sort,"$INFO[Skin.String(nc.movies.slot10.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot11.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot11.order,"$INFO[Skin.String(nc.movies.slot10.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot11.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot11.limit,"$INFO[Skin.String(nc.movies.slot10.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot11.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot11.style,"$INFO[Skin.String(nc.movies.slot10.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.grab,movies.11)</ondown>
                 <ondown>331</ondown>
             </control>
@@ -3295,6 +3880,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot10.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot10.label,"$INFO[Skin.String(nc.movies.slot11.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot10.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot10.sort,"$INFO[Skin.String(nc.movies.slot11.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot10.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot10.order,"$INFO[Skin.String(nc.movies.slot11.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot10.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot10.limit,"$INFO[Skin.String(nc.movies.slot11.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot10.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot10.style,"$INFO[Skin.String(nc.movies.slot11.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.grab,movies.10)</onup>
                 <onup>330</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot12)]")</ondown>
@@ -3309,6 +3906,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot12.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot12.label,"$INFO[Skin.String(nc.movies.slot11.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot12.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot12.sort,"$INFO[Skin.String(nc.movies.slot11.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot12.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot12.order,"$INFO[Skin.String(nc.movies.slot11.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot12.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot12.limit,"$INFO[Skin.String(nc.movies.slot11.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot12.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot12.style,"$INFO[Skin.String(nc.movies.slot11.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.grab,movies.12)</ondown>
                 <ondown>332</ondown>
             </control>
@@ -3338,6 +3947,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.movies.slot11.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot11.label,"$INFO[Skin.String(nc.movies.slot12.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot12.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.movies.slot11.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot11.sort,"$INFO[Skin.String(nc.movies.slot12.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot12.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.movies.slot11.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot11.order,"$INFO[Skin.String(nc.movies.slot12.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot12.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.movies.slot11.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot11.limit,"$INFO[Skin.String(nc.movies.slot12.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot12.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.movies.slot11.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot11.style,"$INFO[Skin.String(nc.movies.slot12.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot12.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">SetProperty(nc.hp.grab,movies.11)</onup>
                 <onup>331</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">332</ondown>
@@ -3417,6 +4038,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot2.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot2.label,"$INFO[Skin.String(nc.shows.slot1.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot1.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot2.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot2.sort,"$INFO[Skin.String(nc.shows.slot1.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot1.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot2.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot2.order,"$INFO[Skin.String(nc.shows.slot1.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot1.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot2.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot2.limit,"$INFO[Skin.String(nc.shows.slot1.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot1.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot2.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot2.style,"$INFO[Skin.String(nc.shows.slot1.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">Skin.SetString(nc.shows.slot1.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">SetProperty(nc.hp.grab,shows.2)</ondown>
                 <ondown>422</ondown>
             </control>
@@ -3444,6 +4077,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot1.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot1.label,"$INFO[Skin.String(nc.shows.slot2.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot1.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot1.sort,"$INFO[Skin.String(nc.shows.slot2.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot1.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot1.order,"$INFO[Skin.String(nc.shows.slot2.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot1.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot1.limit,"$INFO[Skin.String(nc.shows.slot2.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot1.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot1.style,"$INFO[Skin.String(nc.shows.slot2.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.grab,shows.1)</onup>
                 <onup>421</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot3)]")</ondown>
@@ -3458,6 +4103,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot3.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot3.label,"$INFO[Skin.String(nc.shows.slot2.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot3.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot3.sort,"$INFO[Skin.String(nc.shows.slot2.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot3.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot3.order,"$INFO[Skin.String(nc.shows.slot2.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot3.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot3.limit,"$INFO[Skin.String(nc.shows.slot2.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot3.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot3.style,"$INFO[Skin.String(nc.shows.slot2.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.grab,shows.3)</ondown>
                 <ondown>423</ondown>
             </control>
@@ -3485,6 +4142,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot2.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot2.label,"$INFO[Skin.String(nc.shows.slot3.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot2.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot2.sort,"$INFO[Skin.String(nc.shows.slot3.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot2.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot2.order,"$INFO[Skin.String(nc.shows.slot3.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot2.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot2.limit,"$INFO[Skin.String(nc.shows.slot3.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot2.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot2.style,"$INFO[Skin.String(nc.shows.slot3.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.grab,shows.2)</onup>
                 <onup>422</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot4)]")</ondown>
@@ -3499,6 +4168,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot4.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot4.label,"$INFO[Skin.String(nc.shows.slot3.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot4.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot4.sort,"$INFO[Skin.String(nc.shows.slot3.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot4.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot4.order,"$INFO[Skin.String(nc.shows.slot3.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot4.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot4.limit,"$INFO[Skin.String(nc.shows.slot3.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot4.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot4.style,"$INFO[Skin.String(nc.shows.slot3.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.grab,shows.4)</ondown>
                 <ondown>424</ondown>
             </control>
@@ -3526,6 +4207,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot3.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot3.label,"$INFO[Skin.String(nc.shows.slot4.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot3.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot3.sort,"$INFO[Skin.String(nc.shows.slot4.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot3.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot3.order,"$INFO[Skin.String(nc.shows.slot4.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot3.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot3.limit,"$INFO[Skin.String(nc.shows.slot4.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot3.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot3.style,"$INFO[Skin.String(nc.shows.slot4.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.grab,shows.3)</onup>
                 <onup>423</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot5)]")</ondown>
@@ -3540,6 +4233,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot5.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot5.label,"$INFO[Skin.String(nc.shows.slot4.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot5.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot5.sort,"$INFO[Skin.String(nc.shows.slot4.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot5.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot5.order,"$INFO[Skin.String(nc.shows.slot4.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot5.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot5.limit,"$INFO[Skin.String(nc.shows.slot4.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot5.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot5.style,"$INFO[Skin.String(nc.shows.slot4.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.grab,shows.5)</ondown>
                 <ondown>425</ondown>
             </control>
@@ -3567,6 +4272,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot4.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot4.label,"$INFO[Skin.String(nc.shows.slot5.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot4.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot4.sort,"$INFO[Skin.String(nc.shows.slot5.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot4.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot4.order,"$INFO[Skin.String(nc.shows.slot5.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot4.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot4.limit,"$INFO[Skin.String(nc.shows.slot5.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot4.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot4.style,"$INFO[Skin.String(nc.shows.slot5.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.grab,shows.4)</onup>
                 <onup>424</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot6)]")</ondown>
@@ -3581,6 +4298,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot6.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot6.label,"$INFO[Skin.String(nc.shows.slot5.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot6.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot6.sort,"$INFO[Skin.String(nc.shows.slot5.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot6.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot6.order,"$INFO[Skin.String(nc.shows.slot5.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot6.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot6.limit,"$INFO[Skin.String(nc.shows.slot5.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot6.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot6.style,"$INFO[Skin.String(nc.shows.slot5.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.grab,shows.6)</ondown>
                 <ondown>426</ondown>
             </control>
@@ -3608,6 +4337,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot5.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot5.label,"$INFO[Skin.String(nc.shows.slot6.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot5.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot5.sort,"$INFO[Skin.String(nc.shows.slot6.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot5.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot5.order,"$INFO[Skin.String(nc.shows.slot6.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot5.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot5.limit,"$INFO[Skin.String(nc.shows.slot6.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot5.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot5.style,"$INFO[Skin.String(nc.shows.slot6.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.grab,shows.5)</onup>
                 <onup>425</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot7)]")</ondown>
@@ -3622,6 +4363,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot7.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot7.label,"$INFO[Skin.String(nc.shows.slot6.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot7.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot7.sort,"$INFO[Skin.String(nc.shows.slot6.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot7.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot7.order,"$INFO[Skin.String(nc.shows.slot6.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot7.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot7.limit,"$INFO[Skin.String(nc.shows.slot6.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot7.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot7.style,"$INFO[Skin.String(nc.shows.slot6.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.grab,shows.7)</ondown>
                 <ondown>427</ondown>
             </control>
@@ -3649,6 +4402,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot6.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot6.label,"$INFO[Skin.String(nc.shows.slot7.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot6.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot6.sort,"$INFO[Skin.String(nc.shows.slot7.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot6.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot6.order,"$INFO[Skin.String(nc.shows.slot7.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot6.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot6.limit,"$INFO[Skin.String(nc.shows.slot7.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot6.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot6.style,"$INFO[Skin.String(nc.shows.slot7.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.grab,shows.6)</onup>
                 <onup>426</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot8)]")</ondown>
@@ -3663,6 +4428,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot8.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot8.label,"$INFO[Skin.String(nc.shows.slot7.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot8.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot8.sort,"$INFO[Skin.String(nc.shows.slot7.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot8.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot8.order,"$INFO[Skin.String(nc.shows.slot7.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot8.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot8.limit,"$INFO[Skin.String(nc.shows.slot7.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot8.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot8.style,"$INFO[Skin.String(nc.shows.slot7.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.grab,shows.8)</ondown>
                 <ondown>428</ondown>
             </control>
@@ -3690,6 +4467,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot7.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot7.label,"$INFO[Skin.String(nc.shows.slot8.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot7.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot7.sort,"$INFO[Skin.String(nc.shows.slot8.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot7.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot7.order,"$INFO[Skin.String(nc.shows.slot8.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot7.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot7.limit,"$INFO[Skin.String(nc.shows.slot8.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot7.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot7.style,"$INFO[Skin.String(nc.shows.slot8.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.grab,shows.7)</onup>
                 <onup>427</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot9)]")</ondown>
@@ -3704,6 +4493,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot9.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot9.label,"$INFO[Skin.String(nc.shows.slot8.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot9.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot9.sort,"$INFO[Skin.String(nc.shows.slot8.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot9.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot9.order,"$INFO[Skin.String(nc.shows.slot8.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot9.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot9.limit,"$INFO[Skin.String(nc.shows.slot8.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot9.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot9.style,"$INFO[Skin.String(nc.shows.slot8.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.grab,shows.9)</ondown>
                 <ondown>429</ondown>
             </control>
@@ -3731,6 +4532,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot8.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot8.label,"$INFO[Skin.String(nc.shows.slot9.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot8.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot8.sort,"$INFO[Skin.String(nc.shows.slot9.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot8.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot8.order,"$INFO[Skin.String(nc.shows.slot9.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot8.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot8.limit,"$INFO[Skin.String(nc.shows.slot9.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot8.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot8.style,"$INFO[Skin.String(nc.shows.slot9.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.grab,shows.8)</onup>
                 <onup>428</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot10)]")</ondown>
@@ -3745,6 +4558,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot10.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot10.label,"$INFO[Skin.String(nc.shows.slot9.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot10.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot10.sort,"$INFO[Skin.String(nc.shows.slot9.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot10.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot10.order,"$INFO[Skin.String(nc.shows.slot9.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot10.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot10.limit,"$INFO[Skin.String(nc.shows.slot9.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot10.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot10.style,"$INFO[Skin.String(nc.shows.slot9.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.grab,shows.10)</ondown>
                 <ondown>430</ondown>
             </control>
@@ -3772,6 +4597,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot9.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot9.label,"$INFO[Skin.String(nc.shows.slot10.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot9.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot9.sort,"$INFO[Skin.String(nc.shows.slot10.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot9.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot9.order,"$INFO[Skin.String(nc.shows.slot10.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot9.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot9.limit,"$INFO[Skin.String(nc.shows.slot10.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot9.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot9.style,"$INFO[Skin.String(nc.shows.slot10.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.grab,shows.9)</onup>
                 <onup>429</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot11)]")</ondown>
@@ -3786,6 +4623,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot11.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot11.label,"$INFO[Skin.String(nc.shows.slot10.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot11.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot11.sort,"$INFO[Skin.String(nc.shows.slot10.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot11.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot11.order,"$INFO[Skin.String(nc.shows.slot10.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot11.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot11.limit,"$INFO[Skin.String(nc.shows.slot10.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot11.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot11.style,"$INFO[Skin.String(nc.shows.slot10.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.grab,shows.11)</ondown>
                 <ondown>431</ondown>
             </control>
@@ -3813,6 +4662,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot10.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot10.label,"$INFO[Skin.String(nc.shows.slot11.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot10.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot10.sort,"$INFO[Skin.String(nc.shows.slot11.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot10.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot10.order,"$INFO[Skin.String(nc.shows.slot11.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot10.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot10.limit,"$INFO[Skin.String(nc.shows.slot11.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot10.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot10.style,"$INFO[Skin.String(nc.shows.slot11.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.grab,shows.10)</onup>
                 <onup>430</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot12)]")</ondown>
@@ -3827,6 +4688,18 @@
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot12.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot12.label,"$INFO[Skin.String(nc.shows.slot11.label)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot12.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot12.sort,"$INFO[Skin.String(nc.shows.slot11.sort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot12.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot12.order,"$INFO[Skin.String(nc.shows.slot11.order)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.order,"$INFO[Window.Property(nc.hp.tmporder)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot12.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot12.limit,"$INFO[Skin.String(nc.shows.slot11.limit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot12.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot12.style,"$INFO[Skin.String(nc.shows.slot11.style)]")</ondown>
+                <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.grab,shows.12)</ondown>
                 <ondown>432</ondown>
             </control>
@@ -3854,6 +4727,18 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">SetProperty(nc.hp.tmplabel,"$INFO[Skin.String(nc.shows.slot11.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot11.label,"$INFO[Skin.String(nc.shows.slot12.label)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot12.label,"$INFO[Window.Property(nc.hp.tmplabel)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">SetProperty(nc.hp.tmpsort,"$INFO[Skin.String(nc.shows.slot11.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot11.sort,"$INFO[Skin.String(nc.shows.slot12.sort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot12.sort,"$INFO[Window.Property(nc.hp.tmpsort)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">SetProperty(nc.hp.tmporder,"$INFO[Skin.String(nc.shows.slot11.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot11.order,"$INFO[Skin.String(nc.shows.slot12.order)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot12.order,"$INFO[Window.Property(nc.hp.tmporder)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">SetProperty(nc.hp.tmplimit,"$INFO[Skin.String(nc.shows.slot11.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot11.limit,"$INFO[Skin.String(nc.shows.slot12.limit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot12.limit,"$INFO[Window.Property(nc.hp.tmplimit)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">SetProperty(nc.hp.tmpstyle,"$INFO[Skin.String(nc.shows.slot11.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot11.style,"$INFO[Skin.String(nc.shows.slot12.style)]")</onup>
+                <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot12.style,"$INFO[Window.Property(nc.hp.tmpstyle)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">SetProperty(nc.hp.grab,shows.11)</onup>
                 <onup>431</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">432</ondown>

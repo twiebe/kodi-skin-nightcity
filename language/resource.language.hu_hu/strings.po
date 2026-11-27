@@ -1230,3 +1230,51 @@ msgstr "Betöltés…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Ebben a mappában nincs semmi."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Rendezés"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Fordított sorrend"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Korlát"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Stílus"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Plakátok"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Széles"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Másik mappa ehhez a sorhoz."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "A sor fölötti név."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "A címek sorrendje. Az alapértelmezett a mappa sajátja."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Az utolsótól az elsőig."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Legfeljebb hány címet mutat a sor."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Plakátok vagy széles kártyák videókhoz és epizódokhoz."

@@ -1230,3 +1230,51 @@ msgstr "読み込み中…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "このフォルダーには何もありません。"
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "並べ替え"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "逆順"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "上限"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "スタイル"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "ポスター"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "ワイド"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "この列に別のフォルダーを選びます。"
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "列の上に表示する名前。"
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "タイトルの順序。既定ではフォルダーの順序のままです。"
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "最後から最初へ。"
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "列に表示するタイトルの最大数。"
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "ポスター、または動画とエピソード向けのワイドカード。"

@@ -1230,3 +1230,51 @@ msgstr "Hleður…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Ekkert í þessari möppu."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Raða eftir"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Öfug röð"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Hámark"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Stíll"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Veggspjöld"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Breitt"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Önnur mappa fyrir þessa röð."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Nafnið yfir röðinni."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Röð titlanna. Sjálfgefið heldur röð möppunnar."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Frá þeim síðasta til þess fyrsta."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Hve marga titla röðin sýnir í mesta lagi."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Veggspjöld, eða breið spjöld fyrir myndskeið og þætti."

@@ -1230,3 +1230,51 @@ msgstr "正在載入…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "此資料夾中沒有內容。"
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "排序方式"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "倒序"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "上限"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "樣式"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "海報"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "寬幅"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "為此列換一個資料夾。"
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "顯示在列上方的名稱。"
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "標題的順序。預設保持資料夾本身的順序。"
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "從最後一個到第一個。"
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "此列最多顯示多少個標題。"
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "海報，或用於影片和劇集的寬幅卡片。"

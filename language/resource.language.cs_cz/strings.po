@@ -1230,3 +1230,51 @@ msgstr "Načítání…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "V této složce nic není."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Řadit podle"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Obrácené pořadí"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Limit"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Styl"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Plakáty"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Široké"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Jiná složka pro tuto řadu."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Název nad řadou."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Pořadí titulů. Výchozí ponechá pořadí složky."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Od posledního k prvnímu."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Kolik titulů řada ukáže nejvýše."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Plakáty, nebo široké karty pro videa a epizody."

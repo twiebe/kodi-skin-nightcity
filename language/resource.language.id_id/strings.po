@@ -1230,3 +1230,51 @@ msgstr "Memuat…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Tidak ada apa pun di folder ini."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Urutkan menurut"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Urutan terbalik"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Batas"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Gaya"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Poster"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Lebar"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Folder lain untuk baris ini."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Nama di atas baris."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Urutan judul. Bawaan mempertahankan urutan folder."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Dari yang terakhir ke yang pertama."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Berapa judul yang paling banyak ditampilkan baris."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Poster, atau kartu lebar untuk video dan episode."

@@ -1230,3 +1230,51 @@ msgstr "Laden…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Niets in deze map."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Sorteren op"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Omgekeerde volgorde"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Limiet"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Stijl"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Posters"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Breed"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Een andere map voor deze rij."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "De naam boven de rij."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "De volgorde van de titels. Standaard houdt die van de map."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Van de laatste naar de eerste."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Hoeveel titels de rij hoogstens toont."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Posters, of brede kaarten voor video's en afleveringen."

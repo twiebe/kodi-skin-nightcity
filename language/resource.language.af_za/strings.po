@@ -1230,3 +1230,51 @@ msgstr "Laai tans…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Niks in hierdie vouer nie."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Sorteer volgens"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Omgekeerde volgorde"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Limiet"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Styl"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Plakkate"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Breed"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Kies 'n ander vouer vir hierdie ry."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Die naam bo die ry."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Die volgorde van die titels. Verstek hou die vouer s'n."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Van die laaste na die eerste."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Hoeveel titels die ry hoogstens wys."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Plakkate, of breë kaarte vir video's en episodes."

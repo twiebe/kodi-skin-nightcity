@@ -1230,3 +1230,51 @@ msgstr "Načítava sa…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "V tomto priečinku nič nie je."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Zoradiť podľa"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Obrátené poradie"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Limit"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Štýl"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Plagáty"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Široké"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Iný priečinok pre tento rad."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Názov nad radom."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Poradie titulov. Predvolené ponechá poradie priečinka."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Od posledného po prvý."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Koľko titulov rad ukáže najviac."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Plagáty alebo široké karty pre videá a epizódy."

@@ -764,3 +764,19 @@ def test_empty_custom_row_keeps_its_place():
     labels = {c.findtext('label'): c.findtext('visible') for c in card.iter('control') if c.get('type') == 'textbox'}
     assert labels == {'$LOCALIZE[31709]': '[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating',
                       '$LOCALIZE[31710]': '![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating'}
+
+
+def test_custom_row_sorts_limits_and_has_two_styles():
+    """A custom row's content takes its sort, order and limit from the slot's skin strings, and it
+    has a poster and a wide variant (nc.<page>.slot<n>.style)."""
+    text = (ROOT / '1080i' / 'Includes_Sections.xml').read_text()
+    for page in ('home', 'movies', 'shows'):
+        for field, name in (('sort', 'sortby'), ('order', 'sortorder'), ('limit', 'limit')):
+            assert '<param name="{}" value="$INFO[Skin.String(nc.{}.slot$PARAM[n].{})]"/>'.format(name, page, field) in text
+        style = 'Skin.String(nc.{}.slot$PARAM[n].style)'.format(page)
+        assert '!String.IsEqual({},wide)"'.format(style) in text
+        assert 'String.IsEqual({},wide)"'.format(style) in text
+    assert text.count('<param name="card" value="LookRowLandscapeCard"/>') == 3
+    for look in (ROOT / '1080i' / 'Includes_Look.xml', ROOT / 'skins' / 'confuse' / '1080i' / 'Includes_Look.xml'):
+        names = {i.get('name') for i in parse(look).iter('include')} | {c.get('name') for c in parse(look).iter('constant')}
+        assert {'LookRowLandscapeCard', 'LookRowLandscapeItemWidth'} <= names

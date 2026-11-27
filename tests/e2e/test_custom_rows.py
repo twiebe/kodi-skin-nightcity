@@ -29,8 +29,8 @@ def installed():
 
 
 def reset():
-    builtins(*('Skin.Reset(nc.home.slot{}{})'.format(n, o) for n in range(1, 9)
-               for o in ('', '.opt', '.path', '.label')))
+    builtins(*('Skin.Reset(nc.home.slot{}{})'.format(n, o) for n in range(1, 13)
+               for o in ('', '.opt', '.path', '.label', '.sort', '.order', '.limit', '.style')))
 
 
 @pytest.fixture(scope='module')
@@ -201,3 +201,57 @@ def test_empty_folder_keeps_its_row(addon, clean):
     assert cond('Window.IsActive(home)')['Window.IsActive(home)']
     assert not cond('Window.IsActive(selectdialog)')['Window.IsActive(selectdialog)']
     assert skin('nc.home.slot4.path') == 'plugin://{}/?folder=empty'.format(ADDON)
+
+
+def pick_detail(heading, label):
+    """In the select dialog with details headed HEADING, the entry LABEL."""
+    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),{})'.format(heading), timeout=15)
+    count = int(info('Container(6).NumItems')['Container(6).NumItems'])
+    labels = [info('Container(6).ListItemAbsolute({}).Label'.format(i))['Container(6).ListItemAbsolute({}).Label'.format(i)]
+              for i in range(count)]
+    assert label in labels, labels
+    builtin('SetFocus(6,{},absolute)'.format(labels.index(label)))
+    time.sleep(0.3)
+    action('select', delay=0.5)
+
+
+def test_options_of_a_custom_row(addon, clean):
+    """Custom folder on a custom slot opens its settings: sorted by name the other way round, three
+    titles and More..., wide cards."""
+    builtins('Skin.SetString(nc.home.slot5,custom)',
+             'Skin.SetString(nc.home.slot5.path,plugin://{}/?folder=picks)'.format(ADDON),
+             'Skin.SetString(nc.home.slot5.label,My picks)')
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('SetFocus(9002)')
+    wait_for('String.IsEqual(Window.Property(nc.hp.tab),home)')
+    builtin('SetFocus(225)')
+    wait_for('Control.HasFocus(225)')
+    action('select', delay=0.5)
+    wait_for('Window.IsActive(selectdialog)', timeout=15)
+    builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
+    time.sleep(0.3)
+    action('select', delay=0.5)
+    pick_detail('My picks', 'Sort by')
+    pick_detail('Sort by', 'Name')
+    pick_detail('My picks', 'Reverse order')
+    wait_for('String.IsEqual(Container(6).ListItem.Label2,On)')
+    pick_detail('My picks', 'Limit')
+    wait_for('Window.IsActive(numericinput)', timeout=15)
+    rpc('Input.SendText', {'text': '3', 'done': True})
+    pick_detail('My picks', 'Style')
+    wait_for('String.StartsWith(Control.GetLabel(9060),Posters) + String.IsEqual(Container(6).ListItem.Label2,Wide)')
+    screenshot('cr-options')
+    action('back', delay=1)
+    wait_for('String.IsEqual(Skin.String(nc.home.slot5.style),wide)', timeout=15)
+    assert [skin('nc.home.slot5.' + f) for f in ('sort', 'order', 'limit')] == ['label', 'descending', '3']
+    builtin('Dialog.Close(all,true)')
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+    # three titles and Kodi's More... for the rest
+    wait_for('Integer.IsEqual(Container(9205).NumItems,4)', timeout=30)
+    assert info('Container(9205).ListItem(0).Label')['Container(9205).ListItem(0).Label'] == 'Neon pick 5'
+    builtin('SetFocus(9205)')
+    wait_for('Control.HasFocus(9205)')
+    time.sleep(1)
+    screenshot('cr-wide')

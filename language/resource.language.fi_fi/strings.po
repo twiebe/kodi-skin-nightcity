@@ -1230,3 +1230,51 @@ msgstr "Ladataan…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Tässä kansiossa ei ole mitään."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Lajittele"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Käänteinen järjestys"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Raja"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Tyyli"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Julisteet"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Leveä"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Toinen kansio tälle riville."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Nimi rivin yllä."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Nimikkeiden järjestys. Oletus pitää kansion oman."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Viimeisestä ensimmäiseen."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Kuinka monta nimikettä rivi näyttää enintään."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Julisteet tai leveät kortit videoille ja jaksoille."

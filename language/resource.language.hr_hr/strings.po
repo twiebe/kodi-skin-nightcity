@@ -1230,3 +1230,51 @@ msgstr "Učitavanje…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "U ovoj mapi nema ničega."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Poredaj po"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Obrnuti redoslijed"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Ograničenje"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Stil"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Plakati"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Široko"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Druga mapa za ovaj red."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Naziv iznad reda."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Redoslijed naslova. Zadano zadržava redoslijed mape."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Od posljednjeg prema prvom."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Koliko naslova red prikazuje najviše."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Plakati ili široke kartice za videozapise i epizode."

@@ -1230,3 +1230,51 @@ msgstr "불러오는 중…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "이 폴더에 아무것도 없습니다."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "정렬 기준"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "역순"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "제한"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "스타일"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "포스터"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "와이드"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "이 줄에 쓸 다른 폴더."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "줄 위에 표시되는 이름."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "제목의 순서. 기본값은 폴더의 순서를 유지합니다."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "마지막부터 처음까지."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "줄에 표시할 제목의 최대 개수."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "포스터, 또는 동영상과 에피소드용 와이드 카드."

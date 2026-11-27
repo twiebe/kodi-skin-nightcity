@@ -3244,3 +3244,47 @@ def test_folder_pick_cancel_ends_at_once():
     tree = {'library://video/': [('Movies', 'library://video/movies/')]}
     result, asked = _picker([1, 1, nightcity.CANCELLED], tree)
     assert result is None and len(asked) == 3
+
+
+def run_options(fields, picks, folder=None, name='', number=''):
+    """custom_options with SELECT answering PICKS in turn (then Back); the headings and rows shown."""
+    shown = []
+
+    def select(heading, rows, preselect):
+        shown.append((heading, [row[0] for row in rows], preselect))
+        return picks.pop(0) if picks else -1
+    result = nightcity.custom_options(fields, select, lambda: folder, lambda default: name,
+                                      lambda default: number, lambda i: 'T{}'.format(i))
+    return result, shown
+
+
+def test_custom_options_without_a_change_change_nothing():
+    result, shown = run_options({'path': 'plugin://a/', 'label': 'A'}, [])
+    assert result is None
+    # no order for the folder's own order
+    assert shown == [('A', ['folder', 'label', 'sort', 'limit', 'style'], 0)]
+
+
+def test_custom_options_sort_reverse_limit_and_style():
+    # sort -> date added, then reverse it, a limit of 20, the wide style
+    result, shown = run_options({'path': 'plugin://a/', 'label': 'A'}, [2, 2, 3, 4, 5], number='20')
+    assert result == {'path': 'plugin://a/', 'label': 'A', 'sort': 'dateadded', 'order': 'descending',
+                      'limit': '20', 'style': 'wide'}
+    assert shown[1] == ('T31711', [v for v, _ in nightcity.CUSTOM_SORTS], 0)
+    assert shown[2][1] == ['folder', 'label', 'sort', 'order', 'limit', 'style']
+
+
+def test_custom_options_toggle_back_and_clear_the_limit():
+    fields = {'path': 'p', 'label': 'A', 'sort': 'label', 'order': 'descending', 'limit': '5', 'style': 'wide'}
+    result, _ = run_options(fields, [3, 4, 5], number='0')
+    assert result == dict(fields, order='', limit='', style='')
+
+
+def test_custom_options_no_order_for_random():
+    _, shown = run_options({'path': 'p', 'label': 'A', 'sort': 'random'}, [])
+    assert 'order' not in shown[0][1]
+
+
+def test_custom_options_new_folder_and_name():
+    result, _ = run_options({'path': 'p', 'label': 'A', 'limit': '3'}, [0, 1], folder=('q', 'B'), name='C "x"')
+    assert result == {'path': 'q', 'label': 'C x', 'sort': '', 'order': '', 'limit': '3', 'style': ''}

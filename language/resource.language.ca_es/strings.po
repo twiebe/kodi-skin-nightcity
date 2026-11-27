@@ -1230,3 +1230,51 @@ msgstr "S'està carregant…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "No hi ha res en aquesta carpeta."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Ordena per"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Ordre invers"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Límit"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Estil"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Pòsters"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Ample"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Una altra carpeta per a aquesta fila."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "El nom damunt de la fila."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "L'ordre dels títols. Per defecte es manté el de la carpeta."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "De l'últim al primer."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Quants títols mostra la fila com a màxim."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Pòsters, o targetes amples per a vídeos i episodis."

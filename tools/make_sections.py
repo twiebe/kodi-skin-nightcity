@@ -89,9 +89,11 @@ def section(page, key, kind):
     if key == 'custom':
         # a folder the user picked (section_pick): an add-on runs only once the page is up
         # (CustomPath_<page>_<n>); Kodi's own click opens a folder and plays a title
-        return dict(loader, content=['$PARAM[custom]'],
-                    label='$INFO[Skin.String(nc.{}.slot$PARAM[n].label)]'.format(page),
-                    click='ProviderClick', art='$VAR[FavouriteArt]', keep=True)
+        # sort, order and limit are info labels of the content: they apply without a reload
+        field = '$INFO[Skin.String(nc.{}.slot$PARAM[n].{{}})]'.format(page).format
+        return dict(loader, content=['$PARAM[custom]'], label=field('label'),
+                    click='ProviderClick', art='$VAR[FavouriteArt]', keep=True,
+                    sort=(field('sort'), field('order'), field('limit')), styles=('', 'wide'))
     if key == 'genres':
         db, prop, _, _ = GENRES[kind]
         return {'content': ['videodb://{}/genres/$INFO[Window(Home).Property(nc.{}.id)]/'.format(db, prop)],
@@ -132,6 +134,19 @@ def variants(page):
 WIDE = ('continue', 'nextup', 'combo')
 
 
+def slot_variants(page):
+    """variants() with the card style of a row that has one (a custom row: posters or wide),
+    None for the others."""
+    for key, kind, values, value in variants(page):
+        for style in section(page, key, kind).get('styles') or (None,):
+            yield key, kind, values, value, style
+
+
+def style_match(page, style, n='$PARAM[n]'):
+    s = slot_field(page, n, 'style')
+    return 'String.IsEqual({},{})'.format(s, style) if style else '!String.IsEqual({},wide)'.format(s)
+
+
 def param(name, value):
     return '<param name="{}" value="{}"/>'.format(name, value)
 
@@ -144,9 +159,10 @@ def slot_include(page):
            '        <param name="down" default="noop"/>', '        <param name="custom"/>', '        <param name="customwait"/>']
     out += ['        <param name="def_{}" default="false"/>'.format(key) for key, _ in nightcity.CATALOGUE[page]]
     out.append('        <definition>')
-    for key, kind, values, value in variants(page):
+    for key, kind, values, value, style in slot_variants(page):
         row = section(page, key, kind)
-        cond = ' + '.join(c for c in (key_match(page, key), opt_match(page, values, value) if values else '') if c)
+        cond = ' + '.join(c for c in (key_match(page, key), opt_match(page, values, value) if values else '',
+                                      style_match(page, style) if style is not None else '') if c)
         loader = base + '2$PARAM[n]' if row.get('wait') else base + '0$PARAM[n]'
         params = [param('id', base + '0$PARAM[n]'), param('group', base + '1$PARAM[n]'),
                   param('up', base + '30' if row.get('genres') else '$PARAM[up]'), param('down', '$PARAM[down]'),
@@ -170,6 +186,13 @@ def slot_include(page):
         if key in WIDE:
             params += [param('card', 'LookRowWideCard'), param('itemwidth', 'LookRowWideItemWidth'),
                        param('art', '$VAR[LookRowWideArt]')]
+        if style == 'wide':
+            # 16:9 cards with the title under them, the still of a video first (LookRowLandscapeCard)
+            params = [p for p in params if not p.startswith('<param name="art"')]
+            params += [param('card', 'LookRowLandscapeCard'), param('itemwidth', 'LookRowLandscapeItemWidth'),
+                       param('art', '$VAR[RowLandscapeArt]')]
+        if row.get('sort'):
+            params += [param(name, value) for name, value in zip(('sortby', 'sortorder', 'limit'), row['sort'])]
         nested = []
         if row.get('keep'):
             # shown without items too, with a card that says why

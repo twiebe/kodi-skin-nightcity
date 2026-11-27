@@ -1230,3 +1230,51 @@ msgstr "Wczytywanie…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "W tym folderze nic nie ma."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Sortuj według"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Odwrotna kolejność"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Limit"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Styl"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Plakaty"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Szerokie"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Inny folder dla tego rzędu."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Nazwa nad rzędem."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Kolejność tytułów. Domyślna zachowuje kolejność folderu."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Od ostatniego do pierwszego."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Ile tytułów rząd pokazuje najwyżej."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Plakaty albo szerokie karty dla filmów wideo i odcinków."

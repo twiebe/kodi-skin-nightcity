@@ -1230,3 +1230,51 @@ msgstr "Laadimine…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Selles kaustas pole midagi."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Sordi"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Vastupidine järjestus"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Piirang"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Stiil"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Plakatid"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Lai"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Teine kaust selle rea jaoks."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Nimi rea kohal."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Pealkirjade järjestus. Vaikimisi jääb kausta oma."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Viimasest esimeseni."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Mitu pealkirja rida kõige rohkem näitab."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Plakatid või laiad kaardid videote ja osade jaoks."

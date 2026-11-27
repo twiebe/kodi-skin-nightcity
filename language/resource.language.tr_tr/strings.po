@@ -1230,3 +1230,51 @@ msgstr "Yükleniyor…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Bu klasörde hiçbir şey yok."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Sıralama ölçütü"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Ters sıra"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Sınır"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Stil"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Afişler"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Geniş"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Bu sıra için başka bir klasör."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Sıranın üstündeki ad."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Başlıkların sırası. Varsayılan, klasörün kendi sırasını korur."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Sondan başa."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Sıranın en fazla kaç başlık gösterdiği."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Afişler ya da videolar ve bölümler için geniş kartlar."

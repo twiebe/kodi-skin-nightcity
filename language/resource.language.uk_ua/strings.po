@@ -1230,3 +1230,51 @@ msgstr "Завантаження…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "У цій теці нічого немає."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Сортувати за"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Зворотний порядок"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Обмеження"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Стиль"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Постери"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Широкі"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "Інша тека для цього ряду."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Назва над рядом."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Порядок назв. Типово лишається порядок теки."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Від останнього до першого."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Скільки назв ряд показує щонайбільше."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Постери або широкі картки для відео та епізодів."

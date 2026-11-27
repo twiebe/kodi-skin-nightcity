@@ -231,6 +231,41 @@
         </definition>
     </include>
 
+    <!-- A card of a custom row in the wide style: 16:9 with the title under it, for videos of an
+         add-on (their still) and episodes -->
+    <constant name="LookRowLandscapeItemWidth">444</constant>
+    <include name="LookRowLandscapeCard">
+        <param name="image"/>
+        <param name="dim" default="false"/>
+        <param name="focused" default="false"/>
+        <definition>
+            <include content="CutCard">
+                <param name="width" value="400"/>
+                <param name="height" value="225"/>
+                <param name="mask" value="ui/mask_400x225.png"/>
+                <param name="glowwidth" value="448"/>
+                <param name="glowheight" value="273"/>
+                <param name="image" value="$PARAM[image]"/>
+                <param name="dim" value="$PARAM[dim]"/>
+                <param name="focused" value="$PARAM[focused]"/>
+                <include content="CardExtras">
+                    <param name="textwidth" value="368"/>
+                    <param name="textheight" value="193"/>
+                    <param name="linetop" value="209"/>
+                    <param name="linewidth" value="376"/>
+                </include>
+                <control type="label">
+                    <top>236</top>
+                    <width>400</width>
+                    <height>34</height>
+                    <font>font_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </include>
+        </definition>
+    </include>
+
     <!-- The split of a combo row, drawn by the first card of next up (RowBox split): a thin rule
          in the middle of the 44 px gap before the card, from the top of a small heading over the
          card down to the card's label, quiet like any separator. Relative to the card -->

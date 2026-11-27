@@ -1230,3 +1230,51 @@ msgstr "Indlæser…"
 msgctxt "#31710"
 msgid "Nothing in this folder."
 msgstr "Intet i denne mappe."
+
+msgctxt "#31711"
+msgid "Sort by"
+msgstr "Sortér efter"
+
+msgctxt "#31712"
+msgid "Reverse order"
+msgstr "Omvendt rækkefølge"
+
+msgctxt "#31713"
+msgid "Limit"
+msgstr "Grænse"
+
+msgctxt "#31714"
+msgid "Style"
+msgstr "Stil"
+
+msgctxt "#31715"
+msgid "Posters"
+msgstr "Plakater"
+
+msgctxt "#31716"
+msgid "Wide"
+msgstr "Bred"
+
+msgctxt "#31717"
+msgid "Another folder for this row."
+msgstr "En anden mappe til denne række."
+
+msgctxt "#31718"
+msgid "The name over the row."
+msgstr "Navnet over rækken."
+
+msgctxt "#31719"
+msgid "The order of the titles. Default keeps the folder's own."
+msgstr "Titlernes rækkefølge. Standard beholder mappens egen."
+
+msgctxt "#31720"
+msgid "From the last to the first."
+msgstr "Fra den sidste til den første."
+
+msgctxt "#31721"
+msgid "How many titles the row shows at most."
+msgstr "Hvor mange titler rækken højst viser."
+
+msgctxt "#31722"
+msgid "Posters, or wide cards for videos and episodes."
+msgstr "Plakater, eller brede kort til videoer og afsnit."

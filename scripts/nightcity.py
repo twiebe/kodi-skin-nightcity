@@ -245,8 +245,15 @@ CATALOGUE = {
 }
 # sections a page can show on several slots: a pick of one never swaps
 MULTI = ('custom',)
-# a custom slot keeps its folder in nc.<page>.slot<n>.path and the row's name in .label
-CUSTOM_FIELDS = ('path', 'label')
+# a custom slot keeps its folder in nc.<page>.slot<n>.path, the row's name in .label, how its
+# titles are sorted in .sort and .order (Kodi's sortby and sortorder of the row's content), at most
+# how many it shows in .limit and its cards in .style (wide: 16:9)
+CUSTOM_FIELDS = ('path', 'label', 'sort', 'order', 'limit', 'style')
+# (sortby, string id) a custom row can sort by: empty keeps the folder's own order
+CUSTOM_SORTS = (('', 571), ('label', 551), ('dateadded', 570), ('lastplayed', 568), ('playcount', 567),
+                ('year', 562), ('rating', 563), ('random', 590))
+# (style, string id) of the cards of a custom row
+CUSTOM_STYLES = (('', 31715), ('wide', 31716))
 # the rows of a page that nobody changed: what an empty Skin.String stands for
 DEFAULTS = {'home': ('combo', 'newmovies', 'newepisodes'),
             'movies': ('newmovies', 'continue', 'genres'),
@@ -514,17 +521,90 @@ def section_pick(page, n):
         # the skin settings, back on top once the dialog closed
         xbmcgui.Window(xbmcgui.getCurrentWindowId()).setProperty('nc.hp.grab', '{}.{}'.format(page, n))
         return
+    if value == 'custom' and slots[n - 1][0] == 'custom':
+        # a custom slot again: its settings, the folder among them
+        changed = custom_options(fields[n], _options_select, lambda: folder_pick(_folder_files, _select, _ask_name, text),
+                                 _ask_name, _ask_number, text)
+        if changed:
+            _set_slot(page, n, 'custom', '', changed)
+        return
     if value == 'custom':
         picked = folder_pick(_folder_files, _select, _ask_name, text)
         if picked:
-            path, label = picked
-            _set_slot(page, n, 'custom', '', {'path': path, 'label': label})
+            # a new folder starts with the folder's own order, all its titles and posters
+            _set_slot(page, n, 'custom', '', dict(dict.fromkeys(CUSTOM_FIELDS, ''), **dict(zip(('path', 'label'), picked))))
         return
     writes = apply_pick(slots, n, value)
     for slot, (key, opt) in writes.items():
         # a custom slot that swaps places takes its folder along
         source = n if slot != n and key == 'custom' else None
         _set_slot(page, slot, key, opt, fields[source] if source else None)
+
+
+def custom_option_rows(fields, text):
+    """Entries of the settings of a custom row with FIELDS: (key, label, value, help line). Reverse
+    order only for a sort that has an order."""
+    sorts, styles = dict(CUSTOM_SORTS), dict(CUSTOM_STYLES)
+    rows = [('folder', text(31703), fields.get('label') or fields.get('path', ''), text(31717)),
+            ('label', text(31706), fields.get('label', ''), text(31718)),
+            ('sort', text(31711), text(sorts.get(fields.get('sort', ''), 571)), text(31719))]
+    if fields.get('sort') in sorts and fields.get('sort') not in ('', 'random'):
+        rows.append(('order', text(31712), text(16041 if fields.get('order') == 'descending' else 16039), text(31720)))
+    rows += [('limit', text(31713), fields.get('limit') or text(593), text(31721)),
+             ('style', text(31714), text(styles.get(fields.get('style', ''), 31715)), text(31722))]
+    return rows
+
+
+def custom_options(fields, select, pick_folder, ask_name, ask_number, text):
+    """The settings of a custom row with FIELDS until Back: SELECT(heading, rows, preselect) the
+    index picked or -1, PICK_FOLDER() (path, name) or None, ASK_NAME(default) and
+    ASK_NUMBER(default) what was typed. Returns the changed fields or None."""
+    fields = dict(dict.fromkeys(CUSTOM_FIELDS, ''), **fields)
+    start = dict(fields)
+    chosen = 0
+    while True:
+        rows = custom_option_rows(fields, text)
+        chosen = select(fields.get('label') or text(31703), rows, min(chosen, len(rows) - 1))
+        if chosen < 0:
+            return fields if fields != start else None
+        key = rows[chosen][0]
+        if key == 'folder':
+            picked = pick_folder()
+            if picked:
+                fields['path'], fields['label'] = picked
+        elif key == 'label':
+            fields['label'] = clean_name(ask_name(fields['label'])) or fields['label']
+        elif key == 'sort':
+            values = [value for value, _ in CUSTOM_SORTS]
+            current = values.index(fields['sort']) if fields['sort'] in values else 0
+            picked = select(text(31711), [(value, text(string_id), '', '') for value, string_id in CUSTOM_SORTS], current)
+            if picked >= 0:
+                fields['sort'] = values[picked]
+        elif key == 'order':
+            fields['order'] = '' if fields['order'] == 'descending' else 'descending'
+        elif key == 'limit':
+            typed = (ask_number(fields['limit']) or '').strip()
+            fields['limit'] = typed if typed.isdigit() and int(typed) > 0 else ''
+        elif key == 'style':
+            fields['style'] = '' if fields['style'] == 'wide' else 'wide'
+
+
+def _options_select(heading, rows, preselect):
+    """The settings dialog of a custom row: label and value of each entry, the help line under the
+    list (DialogSelect.xml nc.desc)."""
+    import xbmcgui
+    items = []
+    for _, label, value, desc in rows:
+        item = xbmcgui.ListItem(label, value)
+        item.setProperty('nc.desc', desc)
+        items.append(item)
+    return xbmcgui.Dialog().select(heading, items, preselect=preselect, useDetails=True)
+
+
+def _ask_number(default):
+    import xbmc
+    import xbmcgui
+    return xbmcgui.Dialog().numeric(0, xbmc.getInfoLabel('$LOCALIZE[31713]'), default or '')
 
 
 def _builtin_arg(value):
@@ -537,7 +617,9 @@ def _set_slot(page, n, key, opt, fields=None):
     xbmc.executebuiltin('Skin.SetString(nc.{}.slot{},{})'.format(page, n, key))
     xbmc.executebuiltin('Skin.SetString(nc.{}.slot{}.opt,{})'.format(page, n, opt))
     for field, value in (fields or {}).items():
-        xbmc.executebuiltin('Skin.SetString(nc.{}.slot{}.{},{})'.format(page, n, field, _builtin_arg(value)))
+        name = 'nc.{}.slot{}.{}'.format(page, n, field)
+        # Skin.SetString without a value would open the keyboard
+        xbmc.executebuiltin('Skin.SetString({},{})'.format(name, _builtin_arg(value)) if value else 'Skin.Reset({})'.format(name))
 
 
 # --- custom rows: the folder picker -----------------------------------------------------------
