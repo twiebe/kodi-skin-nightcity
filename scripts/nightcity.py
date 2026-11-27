@@ -591,14 +591,20 @@ def custom_options(fields, select, pick_folder, ask_name, ask_number, text):
 
 def _options_select(heading, rows, preselect):
     """The settings dialog of a custom row: label and value of each entry, the help line under the
-    list (DialogSelect.xml nc.desc)."""
+    list (DialogSelect.xml nc.desc). Like the filter dialogs (nc.select.ok): OK instead of Cancel,
+    since Back keeps the changes, Left goes back up, Right opens the entry."""
     import xbmcgui
     items = []
     for _, label, value, desc in rows:
         item = xbmcgui.ListItem(label, value)
         item.setProperty('nc.desc', desc)
         items.append(item)
-    return xbmcgui.Dialog().select(heading, items, preselect=preselect, useDetails=True)
+    home = _home()
+    home.setProperty('nc.select.ok', 'options')
+    try:
+        return xbmcgui.Dialog().select(heading, items, preselect=preselect, useDetails=True)
+    finally:
+        home.clearProperty('nc.select.ok')
 
 
 def _ask_number(default):

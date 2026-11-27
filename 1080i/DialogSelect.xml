@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Select dialog. Kodi ids: 1 heading, 2 item count, 3 simple list, 6 detailed list, 5/8 extra buttons
      (5: OK of a multi-select), 7 cancel. The skin's filter dialogs (Window(Home).Property(nc.select.ok),
-     scripts/nightcity.py lib_filter, lib_details, music_filter) have one OK and no Cancel: a multi-select Kodi's own, a list
+     scripts/nightcity.py lib_filter, lib_details, music_filter, the settings of a custom row) have one OK and no Cancel: a multi-select Kodi's own, a list
      of choices 9, which closes it; Back still cancels. -->
 <window>
     <depth>DepthDialog</depth>

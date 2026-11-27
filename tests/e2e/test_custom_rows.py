@@ -232,6 +232,16 @@ def test_options_of_a_custom_row(addon, clean):
     builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
     time.sleep(0.3)
     action('select', delay=0.5)
+    # OK instead of Cancel (Back keeps the changes), the hints at the sides
+    wait_for('String.IsEqual(Control.GetLabel(1),My picks) + Control.IsVisible(9) + !Control.IsVisible(7)'
+             ' + Control.IsVisible(9058) + Control.IsVisible(9059)', timeout=15)
+    # Right opens the folder dialogs, which go up with Left, and up again from the top
+    builtin('SetFocus(6,0,absolute)')
+    time.sleep(0.3)
+    action('right', delay=0.5)
+    wait_for('String.IsEqual(Control.GetLabel(1),Custom folder) + Control.IsVisible(15) + Control.IsVisible(9059)', timeout=15)
+    action('left', delay=0.5)
+    wait_for('String.IsEqual(Control.GetLabel(1),My picks)', timeout=15)
     pick_detail('My picks', 'Sort by')
     pick_detail('Sort by', 'Name')
     pick_detail('My picks', 'Reverse order')
