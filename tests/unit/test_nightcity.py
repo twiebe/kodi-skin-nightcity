@@ -3238,7 +3238,7 @@ def test_folder_pick_cancel_ends_at_once():
     assert result is None and len(asked) == 3
 
 
-def run_options(fields, picks, folder=None, name='', number=''):
+def run_options(fields, picks, folder=None, name='', number='', at=None):
     """custom_options with SELECT answering PICKS in turn (then Back); the headings and rows shown."""
     shown = []
 
@@ -3246,7 +3246,7 @@ def run_options(fields, picks, folder=None, name='', number=''):
         shown.append((heading, [row[0] for row in rows], preselect))
         return picks.pop(0) if picks else -1
     result = nightcity.custom_options(fields, select, lambda: folder, lambda default: name,
-                                      lambda default: number, lambda i: 'T{}'.format(i))
+                                      lambda default: number, lambda i: 'T{}'.format(i), at=at)
     return result, shown
 
 
@@ -3275,6 +3275,13 @@ def test_custom_options_toggle_back_and_clear_the_limit():
 def test_custom_options_no_order_for_random():
     _, shown = run_options({'path': 'p', 'label': 'A', 'sort': 'random'}, [])
     assert 'order' not in shown[0][1]
+
+
+def test_custom_options_start_on_sort_after_a_new_pick():
+    """A folder just picked and named: its settings open on Sort by."""
+    result, shown = run_options({'path': 'p', 'label': 'A'}, [], at='sort')
+    assert result is None
+    assert shown == [('A', ['folder', 'label', 'sort', 'limit', 'style'], 2)]
 
 
 def test_custom_options_new_folder_and_name():

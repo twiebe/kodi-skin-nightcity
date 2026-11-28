@@ -531,8 +531,14 @@ def section_pick(page, n):
     if value == 'custom':
         picked = folder_pick(_folder_files, _select, _ask_name, text)
         if picked:
-            # a new folder starts with the folder's own order, all its titles and posters
-            _set_slot(page, n, 'custom', '', dict(dict.fromkeys(CUSTOM_FIELDS, ''), **dict(zip(('path', 'label'), picked))))
+            # a new folder starts with the folder's own order, all its titles and posters; its
+            # settings follow at once, on Sort by, so they are part of setting it up
+            new = dict(dict.fromkeys(CUSTOM_FIELDS, ''), **dict(zip(('path', 'label'), picked)))
+            _set_slot(page, n, 'custom', '', new)
+            changed = custom_options(new, _options_select, lambda: folder_pick(_folder_files, _select, _ask_name, text),
+                                     _ask_name, _ask_number, text, at='sort')
+            if changed:
+                _set_slot(page, n, 'custom', '', changed)
         return
     writes = apply_pick(slots, n, value)
     for slot, (key, opt) in writes.items():
@@ -555,13 +561,15 @@ def custom_option_rows(fields, text):
     return rows
 
 
-def custom_options(fields, select, pick_folder, ask_name, ask_number, text):
+def custom_options(fields, select, pick_folder, ask_name, ask_number, text, at=None):
     """The settings of a custom row with FIELDS until Back: SELECT(heading, rows, preselect) the
     index picked or -1, PICK_FOLDER() (path, name) or None, ASK_NAME(default) and
-    ASK_NUMBER(default) what was typed. Returns the changed fields or None."""
+    ASK_NUMBER(default) what was typed. AT: the entry the focus starts on. Returns the changed
+    fields or None."""
     fields = dict(dict.fromkeys(CUSTOM_FIELDS, ''), **fields)
     start = dict(fields)
-    chosen = 0
+    keys = [row[0] for row in custom_option_rows(fields, text)]
+    chosen = keys.index(at) if at in keys else 0
     while True:
         rows = custom_option_rows(fields, text)
         chosen = select(fields.get('label') or text(31703), rows, min(chosen, len(rows) - 1))

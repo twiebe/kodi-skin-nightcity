@@ -95,6 +95,12 @@ def test_pick_a_folder_of_an_add_on(addon, clean):
     wait_for('Window.IsActive(virtualkeyboard)', timeout=15)
     rpc('Input.SendText', {'text': 'My picks', 'done': True})
     wait_for('String.IsEqual(Skin.String(nc.home.slot5),custom)', timeout=15)
+    # its settings follow, on Sort by; Back leaves them as they are
+    wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),My picks)', timeout=15)
+    wait_for('Integer.IsEqual(Container(6).CurrentItem,3)')
+    screenshot('cr-options-after-pick')
+    action('back', delay=0.5)
+    wait_for('!Window.IsActive(selectdialog)')
     assert skin('nc.home.slot5.path') == 'plugin://{}/?folder=picks'.format(ADDON)
     assert skin('nc.home.slot5.label') == 'My picks'
     wait_for('String.Contains(Control.GetLabel(225),My picks)')
