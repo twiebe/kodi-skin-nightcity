@@ -395,6 +395,22 @@ def circle(size):
     return _supersampled(size, size, lambda d, s: d.ellipse((0, 0, size * s - 1, size * s - 1), fill=255))
 
 
+def more_dots(pad=24, dot=24, gap=12, blur=0):
+    """Three white dots in a row with PAD of room around them: the card of Kodi's More... at the
+    end of a row with a limit, coloured in the scheme's accent; BLUR makes the glow under them."""
+    width, height = 3 * dot + 2 * gap + 2 * pad, dot + 2 * pad
+
+    def draw(d, s):
+        for i in range(3):
+            x = (pad + i * (dot + gap)) * s
+            d.ellipse((x, pad * s, x + dot * s - 1, (pad + dot) * s - 1), fill=255)
+    image = _supersampled(width, height, draw)
+    if blur:
+        alpha = image.getchannel('A').filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(blur))
+        image.putalpha(alpha)
+    return image
+
+
 # the three looks as the tour's last page shows them (Custom_1120_Onboarding.xml): the look's
 # own background, its name and its two accents, coloured here as they are in the other looks
 def main():
@@ -471,6 +487,8 @@ def main():
     # height and moves it down by half of it; white.png's size, so the fill is scaled like it
     Image.new('RGBA', (8, 8), (255, 255, 255, 0)).save(UI / 'clear.png')
     circle(64).save(UI / 'circle.png')
+    more_dots().save(UI / 'more_dots.png')
+    more_dots(blur=8).save(UI / 'more_dots_glow.png')
 
 
 if __name__ == '__main__':

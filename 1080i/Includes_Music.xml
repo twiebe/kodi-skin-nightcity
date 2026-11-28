@@ -29,8 +29,12 @@
                         <font>font_label</font>
                         <textcolor>text_mute</textcolor>
                         <label>$INFO[ListItem.Label]</label>
-                        <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+                        <visible>String.IsEmpty(ListItem.Art(thumb)) + !String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
                     </control>
+                    <include content="MoreDots">
+                        <param name="left" value="28"/>
+                        <param name="top" value="64"/>
+                    </include>
                 </include>
                 <control type="label">
                     <top>214</top>

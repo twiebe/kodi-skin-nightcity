@@ -116,6 +116,8 @@
                     <param name="textheight" value="193"/>
                     <param name="linetop" value="209"/>
                     <param name="linewidth" value="376"/>
+                    <param name="dotsleft" value="128"/>
+                    <param name="dotstop" value="76"/>
                 </include>
                 <control type="label">
                     <top>236</top>

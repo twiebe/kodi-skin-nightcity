@@ -291,3 +291,23 @@ def test_options_of_a_custom_row(addon, clean):
     wait_for('Control.HasFocus(9205)')
     time.sleep(1)
     screenshot('cr-wide')
+
+
+@pytest.mark.parametrize('style', ['', 'wide'])
+def test_more_card_shows_three_dots(clean, style):
+    """A row with a limit ends with Kodi's More... (node.type target_folder): three dots in the
+    accent on it, not an empty card."""
+    builtins('Skin.SetString(nc.home.slot4,custom)', 'Skin.SetString(nc.home.slot4.path,videodb://movies/titles/)',
+             'Skin.SetString(nc.home.slot4.label,All films)', 'Skin.SetString(nc.home.slot4.limit,2)',
+             'Skin.SetString(nc.home.slot4.style,{})'.format(style) if style else 'Skin.Reset(nc.home.slot4.style)')
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+    wait_for('Integer.IsEqual(Container(9204).NumItems,3)', timeout=15)
+    assert info('Container(9204).ListItem(2).Property(node.type)') == {
+        'Container(9204).ListItem(2).Property(node.type)': 'target_folder'}
+    builtin('SetFocus(9204,2,absolute)')
+    wait_for('Control.HasFocus(9204) + String.IsEqual(Container(9204).ListItem.Property(node.type),target_folder)')
+    time.sleep(1)
+    screenshot('cr-more' + ('-' + style if style else ''))
