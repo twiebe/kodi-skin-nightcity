@@ -132,6 +132,13 @@
             <param name="width" value="1920"/>
             <param name="align" value="center"/>
         </include>
+        <!-- Down on the bottom row of people or titles opens the focused one, as OK: the footer
+             names what, while the row has the focus (DESIGN.md Key hints) -->
+        <include content="LevelHint">
+            <param name="id" value="9057"/>
+            <param name="label" value="$VAR[HintDownOpen]"/>
+            <param name="visible" value="[Control.HasFocus(5500) + !String.IsEqual(ListItem.DBType,movie)] | Control.HasFocus(5510) | Control.HasFocus(5300)"/>
+        </include>
 
         <!-- head: episode (follows the episode list), cast on the right -->
         <control type="group">
@@ -772,8 +779,11 @@
                     <onup condition="String.IsEqual(Window(Home).Property(nc.info.tab),crew)">5522</onup>
                     <onup>5521</onup>
                     <ondown condition="$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
-                    <ondown condition="![$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)]">SetProperty(nc.info.enter,5300,home)</ondown>
-                    <ondown condition="![$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)]">SetProperty(nc.info.enter.from,$INFO[System.CurrentControlId],home)</ondown>
+                    <ondown condition="String.IsEqual(ListItem.DBType,movie) + ![$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)]">SetProperty(nc.info.enter,5300,home)</ondown>
+                    <ondown condition="String.IsEqual(ListItem.DBType,movie) + ![$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)]">SetProperty(nc.info.enter.from,$INFO[System.CurrentControlId],home)</ondown>
+                    <!-- only a movie page has similar movies below (InfoSimilarPath): on a show or
+                         an episode Down opens the person as OK does -->
+                    <ondown condition="!String.IsEqual(ListItem.DBType,movie)">Action(Select)</ondown>
                     <!-- the way back into this page: Back in the chain reopens it (scripts/nightcity.py
                          info_leave, info_back) -->
                     <onclick>NotifyAll(nightcity,info_leave:5500:$INFO[Container(5500).CurrentItem]:$INFO[Window(Home).Property(nc.info.tab)]:$INFO[Window(Home).Property(TMDbHelper.Position)]:$INFO[Window(Home).Property(nc.chain.origin.id)]:$VAR[ChainOriginDBID])</onclick>
@@ -812,7 +822,8 @@
                     <onup condition="String.IsEqual(Window(Home).Property(nc.info.tab),tv)">5524</onup>
                     <onup condition="String.IsEqual(Window(Home).Property(nc.info.tab),crew)">5525</onup>
                     <onup>5523</onup>
-                    <ondown>noop</ondown>
+                    <!-- the bottom row: Down opens the title as OK does -->
+                    <ondown>Action(Select)</ondown>
                     <onclick>NotifyAll(nightcity,info_leave:5510:$INFO[Container(5510).CurrentItem]:$INFO[Window(Home).Property(nc.info.tab)]:$INFO[Window(Home).Property(TMDbHelper.Position)]:$INFO[Window(Home).Property(nc.chain.origin.id)]:$VAR[ChainOriginDBID])</onclick>
                     <include content="ChainClick">
                         <param name="condition" value="!Container(5510).IsUpdating"/>
@@ -910,7 +921,8 @@
                     <onup condition="Control.IsVisible(50)">50</onup>
                     <onup condition="Control.IsVisible(5403)">5520</onup>
                     <onup>50</onup>
-                    <ondown>noop</ondown>
+                    <!-- the bottom row: Down opens the movie as OK does -->
+                    <ondown>Action(Select)</ondown>
                     <!-- its info page in the chain, like every TMDb card; a list that loads still
                          shows the items of the page before, so a click waits until it is loaded -->
                     <onclick>NotifyAll(nightcity,info_leave:5300:$INFO[Container(5300).CurrentItem]:$INFO[Window(Home).Property(nc.info.tab)]:$INFO[Window(Home).Property(TMDbHelper.Position)]:$INFO[Window(Home).Property(nc.chain.origin.id)]:$VAR[ChainOriginDBID])</onclick>

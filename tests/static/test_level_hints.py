@@ -7,8 +7,9 @@ may stand together.
 
 A hint belongs to its page, not to the focused element: it says where its key leads from the
 page's outermost element towards its edge, wherever the focus is, and an edge whose outermost
-element does nothing with that key has none. The one exception is the episodes' footer, which
-shows the keys of the focused row.
+element does nothing with that key has none. The exceptions show the keys of the focused row:
+the episodes' footer, and ↓ on a bottom row of people or titles, where Down opens the focused
+item as OK does and the hint names what it opens.
 
 Player levels: the seek bar over the bare video (OK opens the controls; Up and Down skip
 chapters there), the controls (Down: the chapter row), a panel above a button (Down: back to
@@ -200,7 +201,9 @@ FOCUSED_ROW = {('DialogVideoInfo.xml', '5190'),
                # the OSD's footer names OK on subtitles, audio and video, the full settings
                ('VideoOSD.xml', '690'), ('VideoOSD.xml', '691'), ('VideoOSD.xml', '692'),
                # Right into the next column, while the focus is in the column it leads from
-               ('SettingsCategory.xml', '9058'), ('SkinSettings.xml', '9058'), ('DialogAddonSettings.xml', '9058')}
+               ('SettingsCategory.xml', '9058'), ('SkinSettings.xml', '9058'), ('DialogAddonSettings.xml', '9058'),
+               # Down on a bottom row opens its focused item: the hint names the item
+               ('Custom_1141_OSDCast.xml', '6591'), ('DialogVideoInfo.xml', '9057')}
 
 
 def test_a_hint_does_not_follow_the_focus():
@@ -370,12 +373,53 @@ def test_osd_hint_on_subtitles_audio_and_video():
 
 
 def test_cast_row_hint():
-    """The cast row: Up from the tabs goes back to the controls; nothing lies below."""
+    """The cast row: Up from the tabs goes back to the controls; nothing lies below, so Down on a
+    person opens the person's page as OK does (the row's own click), and the footer says so
+    while the row has the focus."""
     key, label, top, visible = _hint('Custom_1141_OSDCast.xml', '6590')
     assert (key, label, top, visible) == ('↑', CONTROLS, TOP, 'true')
     controls = _controls('Custom_1141_OSDCast.xml')
     assert controls['6520'].findtext('onup') == 'Dialog.Close(1141)'
-    assert controls['6501'].findtext('ondown') == 'noop'
+    assert _actions(controls['6501'], 'ondown') == [('', 'Action(Select)')]
+    key, label, top, visible = _hint('Custom_1141_OSDCast.xml', '6591')
+    assert (key, label, top, visible) == ('↓', '$LOCALIZE[31302]', BOTTOM, 'Control.HasFocus(6501)')
+    assert _string('31302') == 'person'
+
+
+NOT_MOVIE = '!String.IsEqual(ListItem.DBType,movie)'
+
+
+def test_info_page_down_opens_on_the_bottom_row():
+    """An info page's bottom row of people or titles: Down opens the focused item as OK does (the
+    list's own click, ChainClick), where nothing lies below. The cast and crew of a title go on
+    to the similar movies of a movie page; on a show or an episode they are the bottom row. A
+    person's films, shows and crew jobs and the similar movies always are."""
+    controls = _controls('DialogVideoInfo.xml')
+    for cid in ('5510', '5300'):
+        assert _actions(controls[cid], 'ondown') == [('', 'Action(Select)')], cid
+    downs = _actions(controls['5500'], 'ondown')
+    assert downs[-1] == (NOT_MOVIE, 'Action(Select)')
+    # the wait for the similar movies only where a movie page has them
+    waits = [c for c, a in downs if a.startswith('SetProperty(nc.info.enter')]
+    assert len(waits) == 2 and all(c.startswith('String.IsEqual(ListItem.DBType,movie) + ') for c in waits), waits
+    # Kodi's own cast (no TMDb) opens Kodi's search for the actor on OK, not a level deeper: left alone
+    assert 'Action(Select)' not in [a for _, a in _actions(controls['50'], 'ondown')]
+
+
+def test_info_page_down_hint_names_the_item():
+    """↓ in the footer while such a row has the focus, named after what it opens: a person, a
+    movie, a TV show (Kodi's own words), a title where TMDb gives no kind."""
+    key, label, top, visible = _hint('DialogVideoInfo.xml', '9057')
+    assert (key, label, top) == ('↓', '$VAR[HintDownOpen]', BOTTOM)
+    assert visible == '[Control.HasFocus(5500) + {}] | Control.HasFocus(5510) | Control.HasFocus(5300)'.format(NOT_MOVIE)
+    kind = 'String.IsEqual(Container(5510).ListItem.Property(tmdb_type),{})'
+    assert _variable('HintDownOpen') == [
+        ('Control.HasFocus(5500)', '$LOCALIZE[31302]'),
+        ('Control.HasFocus(5300)', '$LOCALIZE[20338]'),
+        (kind.format('movie'), '$LOCALIZE[20338]'),
+        (kind.format('tv'), '$LOCALIZE[20364]'),
+        (None, '$LOCALIZE[31118]')]
+    assert _string('31118') == 'title'
 
 
 INFO_PAGES = ('DialogVideoInfo.xml', 'DialogMusicInfo.xml')

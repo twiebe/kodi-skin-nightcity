@@ -153,6 +153,15 @@
     <variable name="HintEpisodeDown">
         <value condition="Control.IsVisible(5403) | Control.IsVisible(5401)">   [COLOR state_text]↓[/COLOR] $LOCALIZE[31124]</value>
     </variable>
+    <!-- Down on an info page's bottom row (DialogVideoInfo.xml 9057): what it opens, a person,
+         a movie or a TV show (Kodi's 20338, 20364), a title where TMDb gives no kind -->
+    <variable name="HintDownOpen">
+        <value condition="Control.HasFocus(5500)">$LOCALIZE[31302]</value>
+        <value condition="Control.HasFocus(5300)">$LOCALIZE[20338]</value>
+        <value condition="String.IsEqual(Container(5510).ListItem.Property(tmdb_type),movie)">$LOCALIZE[20338]</value>
+        <value condition="String.IsEqual(Container(5510).ListItem.Property(tmdb_type),tv)">$LOCALIZE[20364]</value>
+        <value>$LOCALIZE[31118]</value>
+    </variable>
     <!-- The OSD's footer of a library title while subtitles, audio or video has the focus
          (VideoOSD.xml 691, key ↓): Down to the cast row, and right of it OK to the full settings -->
     <variable name="HintTrackSettings">

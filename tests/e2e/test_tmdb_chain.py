@@ -46,18 +46,18 @@ def _page(position):
     time.sleep(1.5)  # the page settles: its scripts park the focus on reopening (info_back)
 
 
-def _click_opens(cid, position):
-    """OK on the focused item of list CID opens the chain's page POSITION. The list may just
+def _click_opens(cid, position, key='select'):
+    """OK (or KEY) on the focused item of list CID opens the chain's page POSITION. The list may just
     be loading again: a library scan makes Kodi reload every list with video items, and the
     Jellyfin add-on starts one when playback changes its user data (about 2 s after, see
     docs/e2e-speed-notes.md). The skin ignores a click on a loading list (ChainClick): then
     once more, as a user would."""
-    action('select', delay=0)
+    action(key, delay=0)
     try:
         wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),{})'.format(position), timeout=5)
     except AssertionError:
         wait_for('!Container({}).IsUpdating'.format(cid), timeout=30)
-        action('select', delay=0)
+        action(key, delay=0)
 
 
 PYTHON_RUN = re.compile(r'CPythonInvoker\((\d+), ([^)]*)\): start processing|onExecutionDone\((\d+), ')
@@ -277,6 +277,43 @@ def test_osd_cast_row_click_while_the_biography_loads(matrix):
     _page(1)
     assert info('ListItem.Label')['ListItem.Label'] == person
     assert not _true('Window.IsActive(1141)')
+
+
+def test_osd_cast_row_down_opens_the_person(matrix):
+    """Nothing lies below the cast row: Down on a person opens their page as OK does, the video
+    still playing."""
+    _play(matrix)
+    _open_cast_row()
+    wait_for('String.IsEqual(Container(6599).ListItem.Property(tmdb_id),Container(6501).ListItem.Property(tmdb_id))', timeout=20)
+    time.sleep(0.5)  # the hint fades in
+    screenshot('tmdb-osd-cast-down')
+    person = info('Container(6501).ListItem.Label')['Container(6501).ListItem.Label']
+    action('down')
+    _page(1)
+    assert info('ListItem.Label')['ListItem.Label'] == person
+    assert info('ListItem.Property(tmdb_type)')['ListItem.Property(tmdb_type)'] == 'person'
+    assert not _true('Window.IsActive(videoosd) | Window.IsActive(1141)')
+    assert _true('Player.Playing')
+
+
+def test_down_on_the_similar_movies_opens_one(matrix):
+    """A movie's cast goes on Down to its similar movies, the bottom row: Down there opens the
+    movie as OK does."""
+    builtin('NotifyAll(nightcity,info:movie:{})'.format(matrix))
+    wait_for('Window.IsActive(movieinformation)', timeout=20)
+    _list_in('5500')
+    builtin('SetFocus(5500)')
+    wait_for('Control.HasFocus(5500)')
+    _list_in('5300')
+    action('down', delay=0.6)
+    wait_for('Control.HasFocus(5300)', timeout=10)
+    time.sleep(0.5)  # the hint fades in
+    screenshot('tmdb-similar-down')
+    title = info('Container(5300).ListItem.Label')['Container(5300).ListItem.Label']
+    _click_opens(5300, 2, key='down')
+    _page(2)
+    assert info('ListItem.Property(tmdb_type)')['ListItem.Property(tmdb_type)'] == 'movie'
+    assert info('ListItem.Label')['ListItem.Label'] in title  # unreleased titles come coloured
 
 
 def _info_and_person(matrix, crew_index=None):

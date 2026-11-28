@@ -3,7 +3,8 @@
      from the tabs or Back returns to the controls. Tabs cast | crew switch on focus (CreditsTab). The
      focused person's name, role and short biography sit above the row; the biography loads in
      the hidden list 6599 once the focus rested (nc_osd_bio, Timers.xml). OK on a person closes
-     the OSD and opens the person's page in TMDb Helper's window manager over the running video;
+     the OSD and opens the person's page in TMDb Helper's window manager over the running video,
+     and so does Down, for nothing lies below the row;
      "close all" or Back past the first page returns to this row, on that person. Playback keeps
      running. -->
 <window type="dialog" id="1141">
@@ -113,7 +114,8 @@
             <scrolltime tween="quadratic">200</scrolltime>
             <preloaditems>2</preloaditems>
             <onup>6520</onup>
-            <ondown>noop</ondown>
+            <!-- nothing below: Down opens the person as OK does -->
+            <ondown>Action(Select)</ondown>
             <onleft>noop</onleft>
             <onright>noop</onright>
             <!-- the chain starts first, then the OSD closes; never while a list loads (never two
@@ -160,6 +162,13 @@
             <param name="left" value="0"/>
             <param name="width" value="1920"/>
             <param name="align" value="center"/>
+        </include>
+
+        <!-- Down on a person: its page (the row's click), while the row has the focus -->
+        <include content="LevelHint">
+            <param name="id" value="6591"/>
+            <param name="label" value="$LOCALIZE[31302]"/>
+            <param name="visible" value="Control.HasFocus(6501)"/>
         </include>
 
         <!-- biography source: off screen but visible, a hidden list never loads -->

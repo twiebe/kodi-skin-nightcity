@@ -9,6 +9,11 @@ The remote moves through levels, not through confirmations.
 - **Up and Left go one level up, Down and Right one level down.** Up on the top row of a page
   leaves it (Back). Left on a settings page goes back to its categories, Right enters them.
 - **No dead ends.** Every control a remote can reach has a way back to where the window started.
+- **Down on a bottom row opens, as OK.** Where a row of people or titles is the lowest of its
+  page and nothing lies below, Down goes one level deeper like OK and opens the focused item:
+  the player's cast row, a person's films, shows and crew jobs, the similar movies, the cast and
+  crew of a show or an episode (a movie's go on to its similar movies). It runs the row's own
+  click (`Action(Select)`), so both keys open the same page.
 - **Back returns where you left.** Back (or Up at the top) from a page opened by OK lands on the
   element that opened it: the same item, the same tab. A TMDb chain reopens the page before as a
   new page, so the click keeps the way back (`info_leave`, `info_back`, `osd_back` in
@@ -66,7 +71,9 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
   the focus, see below); the footer of the episodes on an info page (←→ episode,
   ↑ season, ↓ cast, OK select) shows the keys of the focused row while it has the focus; the
   skin settings' slot footer (OK choose, → option; ↑↓ move, OK drop) shows on the slot rows,
-  for its keys act on the slot. The player's footer adds OK all settings while subtitles, audio
+  for its keys act on the slot. A bottom row where Down opens the focused item (Navigation
+  above) shows ↓ and what it opens while the row has the focus: person, movie, TV show (Kodi's
+  own words), title where TMDb names no kind. The player's footer adds OK all settings while subtitles, audio
   or video has the focus (↓ cast & crew   OK all settings). The console's footer (OK open) does
   not depend on the focus. Home's footer names, while the focus is in the top line, where Down
   leads into the shown page (↓ spotlight, ↓ rows where the spotlight is off, ↓ search for a
