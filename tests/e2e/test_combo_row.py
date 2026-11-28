@@ -220,7 +220,7 @@ def test_still_spotlight_shows_the_combo_row(combo_first_still_spotlight):
     builtin('SetFocus(9101)')
     wait_for('Control.HasFocus(9101)')
     wait_for('Integer.IsGreater(Container(9201).NumItems,2)', timeout=20)
-    wait_for('Control.IsVisible(9361) + Integer.IsEqual(Container(9201).Position,0)')
+    wait_for('Control.IsVisible(93601) + Integer.IsEqual(Container(9201).Position,0)')
     rpc('Input.Down')
     wait_for('Control.HasFocus(9010)')
     rpc('Input.Down')
@@ -229,5 +229,5 @@ def test_still_spotlight_shows_the_combo_row(combo_first_still_spotlight):
     wait_for('Integer.IsEqual(Container(9201).CurrentItem,3)')
     assert label('ListItem.DBType') == 'tvshow'
     rpc('Input.Up')
-    wait_for('Control.HasFocus(9010) + Control.IsVisible(9361)')
+    wait_for('Control.HasFocus(9010) + Control.IsVisible(93601)')
     assert label('Container(9201).ListItem.DBType') == 'tvshow'  # the title the cursor left

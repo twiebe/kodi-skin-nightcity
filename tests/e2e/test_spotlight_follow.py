@@ -242,7 +242,7 @@ def test_no_spotlight_nothing_to_follow(home):
         wait_for('Control.HasFocus(9202)')
         assert label('ListItem.DBType') == 'movie'
         time.sleep(0.5)
-        assert not true(FOLLOWS) and not true('Control.IsVisible(9362)') and not true('Control.IsVisible(9300)')
+        assert not true(FOLLOWS) and not true('Control.IsVisible(93602)') and not true('Control.IsVisible(9300)')
         screenshot('follow-spotlight-off')
     finally:
         builtin('Skin.Reset(SpotlightSource)')
@@ -259,7 +259,7 @@ def test_still_spotlight_shows_the_card(home):
         builtin('SetFocus(9202)')
         wait_for('Control.HasFocus(9202)')
         assert label('ListItem.DBType') == 'movie'
-        wait_for('Control.IsVisible(9362) + !' + FOLLOWS)
+        wait_for('Control.IsVisible(93602) + !' + FOLLOWS)
         screenshot('follow-spotlight-still')
     finally:
         builtin('Skin.Reset(SpotlightInterval)')
