@@ -10,6 +10,8 @@
      only shows when TMDb has no cast.
      There is no control 5, so Kodi leaves the visibility of 4 and 50 to the skin. -->
 <window>
+    <!-- the item of this page, for the way back from the settings opened over it (SettingsFromInfo) -->
+    <onload>SetProperty(nc.info.item,"$INFO[ListItem.DBType]|$INFO[ListItem.DBID]",home)</onload>
     <!-- the button row: its first visible button (a person page has no play button) -->
     <defaultcontrol always="true">9000</defaultcontrol>
     <!-- cleared first, so play cannot read a stale signal from the previous info page -->

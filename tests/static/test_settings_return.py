@@ -22,9 +22,21 @@ def _settings_link():
 
 def test_the_settings_link_keeps_where_it_was_chosen():
     """First thing, before the menu closes: the window under it still answers."""
-    clicks = [o.text for o in _settings_link().findall('onclick')]
-    assert clicks[0] == 'SetProperty(nc.settings.from,"$VAR[SettingsFrom]",home)'
-    assert clicks[1:] == ['Dialog.Close(1170,true)', 'SetProperty(nc.go,system,home)', 'ActivateWindow(1160)']
+    clicks = [(o.get('condition') or '', o.text) for o in _settings_link().findall('onclick')]
+    service = 'String.IsEmpty(Window(Home).Property(nc.service))'
+    # the info page under the menu, then the service notes the way and opens the settings page
+    # (scripts/nightcity.py settings_open): it can read Home's focus under an info page
+    assert clicks == [('', 'SetProperty(nc.settings.info,"$VAR[SettingsFromInfo]",home)'),
+                      ('!' + service, 'NotifyAll(nightcity,settings_open)'),
+                      (service, 'SetProperty(nc.settings.from,"$VAR[SettingsFrom]",home)'),
+                      (service, 'Dialog.Close(1170,true)'), (service, 'SetProperty(nc.go,system,home)'),
+                      (service, 'ActivateWindow(1160)')]
+
+
+def test_the_info_pages_note_their_item_for_the_way_back():
+    for name in ('DialogMusicInfo.xml', 'DialogVideoInfo.xml'):
+        loads = [o.text for o in parse(ROOT / '1080i' / name).findall('onload')]
+        assert 'SetProperty(nc.info.item,"$INFO[ListItem.DBType]|$INFO[ListItem.DBID]",home)' in loads, name
 
 
 def test_where_it_was_chosen_in_the_form_the_script_reads():

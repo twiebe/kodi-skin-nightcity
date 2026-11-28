@@ -98,9 +98,8 @@ def test_links_to_settings_and_files():
     # through the Home key window: it closes an info page, the OSD or a TMDb chain first, the
     # link alone would open its window under a dialog
     # the settings link keeps where it was chosen first (tests/static/test_settings_return.py)
-    assert clicks == [['SetProperty(nc.settings.from,"$VAR[SettingsFrom]",home)'] * (go == 'system')
-                      + ['Dialog.Close(1170,true)', 'SetProperty(nc.go,{},home)'.format(go), 'ActivateWindow(1160)']
-                      for go in ('system', 'files')]
+    assert clicks[1] == ['Dialog.Close(1170,true)', 'SetProperty(nc.go,files,home)', 'ActivateWindow(1160)']
+    assert clicks[0][-3:] == ['Dialog.Close(1170,true)', 'SetProperty(nc.go,system,home)', 'ActivateWindow(1160)']
     assert (items[0].findtext('label'), items[0].findtext('icon')) == ('$LOCALIZE[5]', 'ui/qm_settings.png')
     assert (items[1].findtext('label'), items[1].findtext('icon')) == ('$LOCALIZE[744]', 'ui/qm_files.png')
     assert (ROOT / 'media' / 'ui' / 'qm_files.png').exists()
@@ -410,9 +409,10 @@ def test_ok_on_the_icon_opens_the_settings():
     returns to where the focus came onto the icon from (settings_return), else to the icon."""
     home = controls(load('Home.xml'))
     link = next(i for i in home['1230'].iter('item') if i.findtext('icon') == 'ui/qm_settings.png')
-    assert [a.text for a in link.findall('onclick')][2:] == ['SetProperty(nc.go,system,home)', 'ActivateWindow(1160)']
+    assert [a.text for a in link.findall('onclick')][-2:] == ['SetProperty(nc.go,system,home)', 'ActivateWindow(1160)']
     quick = 'String.IsEmpty(Window(Home).Property(nc.quick.from))'
     assert actions(home['9109']) == [
+        ('', 'ClearProperty(nc.settings.info,home)'),
         ('!' + quick, 'SetProperty(nc.settings.from,"$VAR[SettingsFrom]",home)'),
         (quick, 'SetProperty(nc.settings.from,"home|$INFO[Window(Home).Property(nc.page)]|9109",home)'),
         ('', 'SetProperty(nc.go,system,home)'),

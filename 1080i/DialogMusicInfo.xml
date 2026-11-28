@@ -9,6 +9,8 @@
      click them. A click in 5050 plays the album from that track (scripts/nightcity.py
      music_play). A click on a card of 5301 opens that album's page (music_info). -->
 <window>
+    <!-- the item of this page, for the way back from the settings opened over it (SettingsFromInfo) -->
+    <onload>SetProperty(nc.info.item,"$INFO[ListItem.DBType]|$INFO[ListItem.DBID]",home)</onload>
     <defaultcontrol always="true">9000</defaultcontrol>
     <!-- the album a track click plays (5050's onclick) -->
     <onload condition="String.IsEqual(ListItem.DBType,album)">SetProperty(nc.music.album,$INFO[ListItem.DBID],home)</onload>

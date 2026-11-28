@@ -446,6 +446,11 @@
         <value condition="Window.IsActive(music)">music|$INFO[Container.FolderPath]</value>
         <value condition="Window.IsActive(home)">home|$INFO[Window(Home).Property(nc.page)]|$INFO[Window(Home).Property(nc.quick.from)]</value>
     </variable>
+    <!-- the info page under the quick menu, as the info dialogs note it when they open: the
+         settings open it again on the way back (scripts/nightcity.py settings_return_info) -->
+    <variable name="SettingsFromInfo">
+        <value condition="Window.IsActive(musicinformation) | Window.IsActive(movieinformation)">$INFO[Window(Home).Property(nc.info.item)]</value>
+    </variable>
     <!-- the focused title's poster beside the library list (LibraryTitle) -->
     <variable name="LibraryTitlePoster">
         <value condition="!String.IsEmpty(Container(5000).ListItem.Art(poster))">$INFO[Container(5000).ListItem.Art(poster)]</value>
