@@ -290,4 +290,9 @@ def test_os_settings_add_on_unnamed_without_it(elec):
     _set_elec(False)
     system_tile(4)
     wait_for('Integer.IsEqual(Container(9601).NumItems,5) + Integer.IsEqual(Container(9601).CurrentItem,4)')
+    # the tile's text is that of the frame drawn last, a slow frame later under load
+    try:
+        wait_for('!String.Contains(Container(9601).ListItem.Label2,ELEC)', timeout=3)
+    except AssertionError:
+        pass
     assert 'ELEC' not in label('Container(9601).ListItem.Label2')
