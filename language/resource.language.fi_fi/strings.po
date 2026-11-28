@@ -963,10 +963,6 @@ msgctxt "#31414"
 msgid "repeat one"
 msgstr "toista yksi uudelleen"
 
-msgctxt "#31420"
-msgid "Network, Bluetooth, updates"
-msgstr "Verkko, Bluetooth, päivitykset"
-
 msgctxt "#31440"
 msgid "audience"
 msgstr "yleisö"

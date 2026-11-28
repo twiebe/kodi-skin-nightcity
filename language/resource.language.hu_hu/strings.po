@@ -963,10 +963,6 @@ msgctxt "#31414"
 msgid "repeat one"
 msgstr "egy ismétlése"
 
-msgctxt "#31420"
-msgid "Network, Bluetooth, updates"
-msgstr "Hálózat, Bluetooth, frissítések"
-
 msgctxt "#31440"
 msgid "audience"
 msgstr "közönség"

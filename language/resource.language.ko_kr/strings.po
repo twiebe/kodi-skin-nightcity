@@ -963,10 +963,6 @@ msgctxt "#31414"
 msgid "repeat one"
 msgstr "한 곡 반복"
 
-msgctxt "#31420"
-msgid "Network, Bluetooth, updates"
-msgstr "네트워크, 블루투스, 업데이트"
-
 msgctxt "#31440"
 msgid "audience"
 msgstr "관객"
