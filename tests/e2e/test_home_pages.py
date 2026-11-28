@@ -2,7 +2,7 @@ import time
 
 import pytest
 
-from conftest import action, builtin, cond, info, rpc, screenshot, wait_for
+from conftest import action, builtin, builtins, cond, info, rpc, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -136,7 +136,9 @@ def _recount_genres():
 
 @pytest.fixture
 def genres(home_page):
-    """The seeded movies have no genres: give them three and have the service count them."""
+    """The seeded movies have no genres: give them three and have the service count them. The
+    movies page gets its default rows, genres third (an old seed's Unwatched slot leaves it empty)."""
+    builtins(*('Skin.Reset(nc.movies.slot{}{})'.format(n, o) for n in range(1, 9) for o in ('', '.opt')))
     movies = rpc('VideoLibrary.GetMovies')['movies']
     for movie, genre in zip(movies, ('Action', 'Comedy', 'Drama')):
         rpc('VideoLibrary.SetMovieDetails', {'movieid': movie['movieid'], 'genre': [genre]})

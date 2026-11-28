@@ -45,6 +45,8 @@ def reopen_home():
 def still(home):
     builtin('Skin.SetString(SpotlightInterval,off)')
     builtin('Skin.SetString(nc.movies.interval,off)')
+    for page in ('home', 'movies'):  # a row an earlier test left keeps its hero
+        builtin('ClearProperty(nc.peek.{},home)'.format(page))
     reopen_home()
     try:
         yield
