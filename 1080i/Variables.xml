@@ -294,7 +294,7 @@
     </variable>
     <variable name="FavouriteArt">
         <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
-        <value>$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEqual(ListItem.Art(thumb),thumb://None)">$INFO[ListItem.Art(thumb)]</value>
     </variable>
     <!-- Info page of an album, artist or song (DialogMusicInfo.xml) -->
     <variable name="MusicInfoPath">

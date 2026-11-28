@@ -297,7 +297,7 @@
                 <param name="peek" value="SetProperty(nc.peek.home,920$PARAM[n],home)"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
-                <param name="noart" value="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))"/>
+                <param name="noart" value="String.IsEmpty(ListItem.Art(poster)) + [String.IsEmpty(ListItem.Art(thumb)) | String.IsEqual(ListItem.Art(thumb),thumb://None)]"/>
             </include>
             <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),trending) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_trending]]] + ![String.IsEqual(Skin.String(nc.home.slot$PARAM[n].opt),shows)]">
                 <param name="id" value="920$PARAM[n]"/>
@@ -379,7 +379,7 @@
                 <param name="wait" value="true"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
-                <param name="noart" value="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))"/>
+                <param name="noart" value="String.IsEmpty(ListItem.Art(poster)) + [String.IsEmpty(ListItem.Art(thumb)) | String.IsEqual(ListItem.Art(thumb),thumb://None)]"/>
                 <param name="sortby" value="$INFO[Skin.String(nc.home.slot$PARAM[n].sort)]"/>
                 <param name="sortorder" value="$INFO[Skin.String(nc.home.slot$PARAM[n].order)]"/>
                 <param name="limit" value="$INFO[Skin.String(nc.home.slot$PARAM[n].limit)]"/>
@@ -896,7 +896,7 @@
                 <param name="wait" value="true"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
-                <param name="noart" value="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))"/>
+                <param name="noart" value="String.IsEmpty(ListItem.Art(poster)) + [String.IsEmpty(ListItem.Art(thumb)) | String.IsEqual(ListItem.Art(thumb),thumb://None)]"/>
                 <param name="sortby" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].sort)]"/>
                 <param name="sortorder" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].order)]"/>
                 <param name="limit" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].limit)]"/>
@@ -1341,7 +1341,7 @@
                 <param name="wait" value="true"/>
                 <param name="click" value="ProviderClick"/>
                 <param name="art" value="$VAR[FavouriteArt]"/>
-                <param name="noart" value="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))"/>
+                <param name="noart" value="String.IsEmpty(ListItem.Art(poster)) + [String.IsEmpty(ListItem.Art(thumb)) | String.IsEqual(ListItem.Art(thumb),thumb://None)]"/>
                 <param name="sortby" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].sort)]"/>
                 <param name="sortorder" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].order)]"/>
                 <param name="limit" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].limit)]"/>

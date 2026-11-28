@@ -11,6 +11,9 @@ pytestmark = pytest.mark.e2e
 FAVOURITES = (
     {'title': 'Neon folder', 'type': 'window', 'window': 'videos', 'windowparameter': 'videodb://movies/titles/'},
     {'title': 'Neon script', 'type': 'script', 'path': 'script.nightcity.none'},
+    # Choose thumbnail > No thumb stores this (FavouritesUtils.cpp)
+    {'title': 'Neon none', 'type': 'window', 'window': 'videos', 'windowparameter': 'videodb://tvshows/titles/',
+     'thumbnail': 'thumb://None'},
 )
 
 
@@ -61,3 +64,9 @@ def test_favourites_without_a_thumbnail_show_a_symbol_and_their_name(favourites)
     builtin('SetFocus(9204,{},absolute)'.format(labels.index('Neon script')))
     wait_for('String.IsEqual(Container(9204).ListItem.Label,Neon script)')
     assert not item(labels.index('Neon script'), 'FolderPath').startswith('favourites://ActivateWindow')
+    none = labels.index('Neon none')
+    assert item(none, 'Art(thumb)') == 'thumb://None'
+    builtin('SetFocus(9204,{},absolute)'.format(none))
+    wait_for('String.IsEqual(Container(9204).ListItem.Label,Neon none)')
+    time.sleep(1)
+    screenshot('noart-favourites-none')

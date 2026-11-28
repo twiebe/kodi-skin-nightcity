@@ -417,10 +417,13 @@ def icon_play():
     return _outline([(20 * s, 12 * s), (52 * s, 32 * s), (20 * s, 52 * s)], w)
 
 
-def icon_glow(icon, blur=6):
-    """The soft glow under ICON, on a canvas of the same size."""
-    image = icon.copy()
-    image.putalpha(icon.getchannel('A').filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(blur)))
+def icon_glow(icon, blur=6, pad=16):
+    """The soft glow under ICON, with PAD of room on each side so it fades out before the edge."""
+    w, h = icon.size
+    alpha = Image.new('L', (w + 2 * pad, h + 2 * pad), 0)
+    alpha.paste(icon.getchannel('A'), (pad, pad))
+    image = Image.new('RGBA', alpha.size, (255, 255, 255, 0))
+    image.putalpha(alpha.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(blur)))
     return image
 
 

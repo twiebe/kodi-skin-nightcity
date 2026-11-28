@@ -1384,9 +1384,12 @@
                 <control type="group">
                     <left>$PARAM[iconleft]</left>
                     <top>$PARAM[icontop]</top>
+                    <!-- 96 px with 16 of room on each side, shown at 72 / 64 -->
                     <control type="image">
-                        <width>72</width>
-                        <height>72</height>
+                        <left>-18</left>
+                        <top>-18</top>
+                        <width>108</width>
+                        <height>108</height>
                         <aspectratio>keep</aspectratio>
                         <texture colordiffuse="glow">$VAR[NoArtGlow]</texture>
                     </control>

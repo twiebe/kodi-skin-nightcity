@@ -48,7 +48,9 @@ GENRES = {'movies': ('movies', 'genre', 'GenrePickLabel', 'genre_pick'),
 
 # when a card of a row has no picture (CardExtras draws a symbol): what FavouriteArt and
 # RowLandscapeArt show is empty
-NOART_FAVOURITE = 'String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))'
+# (a favourite's No thumb is stored as thumb://None, FavouritesUtils.cpp)
+NOART_FAVOURITE = ('String.IsEmpty(ListItem.Art(poster))'
+                   ' + [String.IsEmpty(ListItem.Art(thumb)) | String.IsEqual(ListItem.Art(thumb),thumb://None)]')
 NOART_LANDSCAPE = ('String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))'
                    ' + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(tvshow.landscape)) + String.IsEmpty(ListItem.Art(tvshow.fanart))')
 
