@@ -58,7 +58,10 @@ def test_every_spotlight_button_row_ends_with_the_arrow():
         root = ET.parse(SKIN / name).getroot()
         rows += [c for c in root.iter('control') if c.get('type') == 'grouplist'
                  and (c.findtext('left'), c.findtext('top')) in (('LookHeroPillsLeft', 'LookHeroPillsTop'), ('374', '480'))]  # padded, test_glow.py
-    assert len(rows) == 3, len(rows)
+    # the fills over the plates (SpotlightPills) draw no chevrons of their own
+    fills = [r for r in rows if any(p.get('value') == 'SpotlightPillFill' for p in r.iter('param'))]
+    rows = [r for r in rows if r not in fills]
+    assert len(fills) == 1 and len(rows) == 2, (len(fills), len(rows))
     for row in rows:
         last = [c for c in row if c.tag in ('include', 'control')][-1]
         assert last.tag == 'include' and 'SpotlightMore' in (last.text, last.get('content')), ET.tostring(last)[:80]
