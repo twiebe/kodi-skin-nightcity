@@ -263,23 +263,17 @@ def test_system_and_network_without_the_add_on(elec):
     wait_for('Control.HasFocus(9251)')
 
 
-def test_os_settings_tile_runs_the_add_on(elec):
-    """The sixth tile, named after the installed add-on, opens its Configuration; Back returns to
-    the tile."""
-    system_tile(6)
-    wait_for('Integer.IsEqual(Container(9601).CurrentItem,6) + Integer.IsEqual(Container(9601).NumItems,6)')
-    assert label('Container(9601).ListItem.Label') == 'CoreELEC'
-    screenshot('settings-coreelec-tile')
-    action('select')
-    wait_for(ELEC_WINDOW, timeout=10)
-    screenshot('coreelec-configuration')
-    action('back', delay=0.5)
-    wait_for('!' + ELEC_WINDOW + ' + Control.HasFocus(9601) + Integer.IsEqual(Container(9601).CurrentItem,6)')
+def test_os_settings_add_on_is_named_on_the_tile_of_04(elec):
+    """No tile of its own: it is an entry of 04, so the system page names it on the tile of 04
+    (five tiles either way)."""
+    system_tile(4)
+    wait_for('Integer.IsEqual(Container(9601).NumItems,5) + Integer.IsEqual(Container(9601).CurrentItem,4)')
+    assert label('Container(9601).ListItem.Label2').endswith(', CoreELEC')
+    screenshot('settings-coreelec-on-04')
 
 
-def test_os_settings_tile_only_with_the_add_on(elec):
+def test_os_settings_add_on_unnamed_without_it(elec):
     _set_elec(False)
-    system_tile(5)
-    wait_for('Integer.IsEqual(Container(9601).NumItems,5) + Integer.IsEqual(Container(9601).CurrentItem,5)')
-    assert label('Container(9601).ListItem.Label') != 'CoreELEC'
-    screenshot('settings-without-coreelec')
+    system_tile(4)
+    wait_for('Integer.IsEqual(Container(9601).NumItems,5) + Integer.IsEqual(Container(9601).CurrentItem,4)')
+    assert 'ELEC' not in label('Container(9601).ListItem.Label2')

@@ -77,46 +77,42 @@ def test_system_page_has_five_group_tiles():
         assert item.find('visible') is None  # a static list clicks by position
 
 
-def test_system_page_runs_the_os_settings_add_on():
-    """A sixth tile, last so the groups keep their places, runs CoreELEC's or LibreELEC's
-    Configuration add-on, shown and named by which one is installed."""
+def test_system_page_names_the_os_settings_add_on_on_04():
+    """No tile of its own (it is an entry of 04 in the settings, so a sixth tile numbered 06 did
+    not match): the tile of 04 names CoreELEC's or LibreELEC's Configuration where installed."""
     tiles = home_include('SystemWidgets').find(".//control[@id='9601']")
     items = tiles.find('content').findall('item')
-    assert len(items) == 6
-    item = items[5]
-    assert item.findtext('visible') == '$EXP[ElecSettings]'
-    assert item.findtext('label') == '$VAR[ElecSettingsName]'
-    assert [(o.get('condition'), o.text) for o in item.findall('onclick')] == [
-        ('System.AddonIsEnabled(service.coreelec.settings)', 'RunAddon(service.coreelec.settings)'),
-        ('!System.AddonIsEnabled(service.coreelec.settings)', 'RunAddon(service.libreelec.settings)')]
+    assert len(items) == 5
+    assert items[3].findtext('label2').endswith('$VAR[SystemTileElec]')
     variables = parse(ROOT / '1080i' / 'Variables.xml')
     home = parse(ROOT / '1080i' / 'Includes_Home.xml')
     expression = next(e for e in home.iter('expression') if e.get('name') == 'ElecSettings')
     assert expression.text == ELEC
+    tile = next(v for v in variables.iter('variable') if v.get('name') == 'SystemTileElec')
+    assert [(v.get('condition'), v.text) for v in tile.findall('value')] == [
+        ('$EXP[ElecSettings]', ', $VAR[ElecSettingsName]')]
     name = next(v for v in variables.iter('variable') if v.get('name') == 'ElecSettingsName')
     assert [(v.get('condition'), v.text) for v in name.findall('value')] == [
         ('System.AddonIsEnabled(service.coreelec.settings)', 'CoreELEC'), (None, 'LibreELEC')]
 
 
 def test_system_page_tiles_fit_the_row():
-    """Five tiles fill the row; with the sixth they narrow so all six still fit (no tile cut at
-    the right edge). Both forms the same tile, from one include."""
+    """Five tiles fill the row, both forms the same tile, from one include."""
     tiles = home_include('SystemWidgets').find(".//control[@id='9601']")
     width = int(tiles.findtext('width'))
     for tag in ('itemlayout', 'focusedlayout'):
         layouts = tiles.findall(tag)
-        assert [lay.get('condition') for lay in layouts] == ['$EXP[ElecSettings]', None], tag
-        six, five = (int(lay.get('width')) for lay in layouts)
-        assert 6 * six == 5 * five <= width, tag  # six end where five end
-        for lay in layouts:
-            # the tiles 10 px in: the list reaches past them for the glow (test_glow.py)
-            inset = lay.findall('control')
-            assert len(inset) == 1 and inset[0].findtext('left') == '10', tag
-            calls = inset[0].findall('include')
-            assert [c.get('content') for c in calls] == ['SystemTile'], tag
-            params = {q.get('name'): q.get('value') for q in calls[0].findall('param')}
-            assert params['width'] == lay.get('width'), tag
-            assert params['focused'] == str(tag == 'focusedlayout').lower(), tag
+        assert len(layouts) == 1 and layouts[0].get('condition') is None, tag
+        lay = layouts[0]
+        assert 5 * int(lay.get('width')) <= width, tag
+        # the tiles 10 px in: the list reaches past them for the glow (test_glow.py)
+        inset = lay.findall('control')
+        assert len(inset) == 1 and inset[0].findtext('left') == '10', tag
+        calls = inset[0].findall('include')
+        assert [c.get('content') for c in calls] == ['SystemTile'], tag
+        params = {q.get('name'): q.get('value') for q in calls[0].findall('param')}
+        assert params['width'] == lay.get('width'), tag
+        assert params['focused'] == str(tag == 'focusedlayout').lower(), tag
 
 
 def test_console_focuses_the_chosen_group():

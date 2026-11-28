@@ -1734,8 +1734,8 @@
         <definition/>
     </include>
 
-    <!-- CoreELEC's or LibreELEC's Configuration add-on is installed and enabled: the system page shows
-         its tile, the settings rail its entry under 04 -->
+    <!-- CoreELEC's or LibreELEC's Configuration add-on is installed and enabled: the settings rail
+         shows its entry under 04, and the system page names it on the tile of 04 -->
     <expression name="ElecSettings">System.AddonIsEnabled(service.coreelec.settings) | System.AddonIsEnabled(service.libreelec.settings)</expression>
 
     <!-- One tile of the system page (9601) in a slot `width` wide (tilewidth = width - 24,
@@ -1806,8 +1806,7 @@
         </definition>
     </include>
 
-    <!-- System page: one cut-corner tile per settings group (all five fit, six with the OS
-         settings tile). OK opens
+    <!-- System page: one cut-corner tile per settings group (all five fit). OK opens
          the settings console at the group's first entry (Settings.xml reads nc.settings.group). -->
     <include name="SystemWidgets">
         <control type="group" id="9621">
@@ -1832,22 +1831,6 @@
                 <height>260</height>
                 <orientation>horizontal</orientation>
                 <scrolltime tween="quadratic">200</scrolltime>
-                <!-- six tiles with the OS settings tile (the last), else five; both end at the same place -->
-                <itemlayout width="300" height="210" condition="$EXP[ElecSettings]">
-                    <!-- the item 10 px in: its glow reaches past it -->
-                    <control type="group">
-                        <left>10</left>
-                        <top>10</top>
-                        <include content="SystemTile">
-                            <param name="width" value="300"/>
-                            <param name="focused" value="false"/>
-                            <param name="tilewidth" value="276"/>
-                            <param name="glowwidth" value="296"/>
-                            <param name="textwidth" value="230"/>
-                            <param name="subwidth" value="236"/>
-                        </include>
-                    </control>
-                </itemlayout>
                 <itemlayout width="360" height="210">
                     <!-- the item 10 px in: its glow reaches past it -->
                     <control type="group">
@@ -1863,24 +1846,6 @@
                         </include>
                     </control>
                 </itemlayout>
-                <focusedlayout width="300" height="210" condition="$EXP[ElecSettings]">
-                    <!-- the item 10 px in: its glow reaches past it -->
-                    <control type="group">
-                        <left>10</left>
-                        <top>10</top>
-                        <include content="SystemTile">
-                            <param name="width" value="300"/>
-                            <param name="focused" value="true"/>
-                            <param name="tilewidth" value="276"/>
-                            <param name="glowwidth" value="296"/>
-                            <param name="textwidth" value="230"/>
-                            <param name="subwidth" value="236"/>
-                            <param name="numcolor" value="$VAR[SystemTileNumColor]"/>
-                            <param name="color" value="$VAR[SystemTileColor]"/>
-                            <param name="subcolor" value="$VAR[SystemTileSubColor]"/>
-                        </include>
-                    </control>
-                </focusedlayout>
                 <focusedlayout width="360" height="210">
                     <!-- the item 10 px in: its glow reaches past it -->
                     <control type="group">
@@ -1921,7 +1886,7 @@
                     </item>
                     <item>
                         <label>$LOCALIZE[31162]</label>
-                        <label2>$LOCALIZE[13000], $LOCALIZE[14036]</label2>
+                        <label2>$LOCALIZE[13000], $LOCALIZE[14036]$VAR[SystemTileElec]</label2>
                         <onclick>SetProperty(nc.settings.group,4,home)</onclick>
                         <onclick>ActivateWindow(settings)</onclick>
                     </item>
@@ -1930,15 +1895,6 @@
                         <label2>$LOCALIZE[10007], $LOCALIZE[14111]</label2>
                         <onclick>SetProperty(nc.settings.group,5,home)</onclick>
                         <onclick>ActivateWindow(settings)</onclick>
-                    </item>
-                    <!-- CoreELEC's (or LibreELEC's) own Configuration add-on, where installed; last,
-                         so the groups keep their places -->
-                    <item>
-                        <label>$VAR[ElecSettingsName]</label>
-                        <label2>$LOCALIZE[31420]</label2>
-                        <onclick condition="System.AddonIsEnabled(service.coreelec.settings)">RunAddon(service.coreelec.settings)</onclick>
-                        <onclick condition="!System.AddonIsEnabled(service.coreelec.settings)">RunAddon(service.libreelec.settings)</onclick>
-                        <visible>$EXP[ElecSettings]</visible>
                     </item>
                 </content>
             </control>

@@ -889,6 +889,10 @@
         <value condition="System.AddonIsEnabled(service.coreelec.settings)">CoreELEC</value>
         <value>LibreELEC</value>
     </variable>
+    <!-- the OS's Configuration add-on is an entry of 04 (System and network), named on its tile -->
+    <variable name="SystemTileElec">
+        <value condition="$EXP[ElecSettings]">, $VAR[ElecSettingsName]</value>
+    </variable>
     <!-- live TV only counts with a PVR client, like its rail entry -->
     <variable name="SystemTilePvr">
         <value condition="System.HasPVRAddon">, $LOCALIZE[14204]</value>
