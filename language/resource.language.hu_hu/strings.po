@@ -1263,6 +1263,38 @@ msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plakátok vagy széles kártyák videókhoz és epizódokhoz."
 
+msgctxt "#31790"
+msgid "Keep loaded"
+msgstr "Betöltve tartás"
+
+msgctxt "#31791"
+msgid "A cache for the row's titles: they stay after you leave its page, so it shows at once when you come back. Kodi loads them again by itself when its library changes or after playback. The time is the limit for add-ons that do not tell Kodi about new titles: once it is over, the row loads again the next time its page comes up."
+msgstr "Gyorsítótár a sor címeinek: megmaradnak, amikor elhagyod az oldalt, így visszatéréskor a sor azonnal látszik. A Kodi magától újratölti őket, ha változik a médiatára, vagy lejátszás után. Az idő a határ azoknak a kiegészítőknek, amelyek nem szólnak a Kodinak az új címekről: ha letelt, a sor újratöltődik, amikor az oldala legközelebb megjelenik."
+
+msgctxt "#31792"
+msgid "Until Kodi reloads it"
+msgstr "Amíg a Kodi újra nem tölti"
+
+msgctxt "#31793"
+msgid "24 hours"
+msgstr "24 óra"
+
+msgctxt "#31794"
+msgid "6 hours"
+msgstr "6 óra"
+
+msgctxt "#31795"
+msgid "1 hour"
+msgstr "1 óra"
+
+msgctxt "#31796"
+msgid "15 minutes"
+msgstr "15 perc"
+
+msgctxt "#31797"
+msgid "3 minutes"
+msgstr "3 perc"
+
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Maga az operációs rendszer: hálózat és Wi-Fi, Bluetooth, szolgáltatások, frissítések."

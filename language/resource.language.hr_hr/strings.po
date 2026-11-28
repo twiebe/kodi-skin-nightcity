@@ -1263,6 +1263,38 @@ msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plakati ili široke kartice za videozapise i epizode."
 
+msgctxt "#31790"
+msgid "Keep loaded"
+msgstr "Zadrži učitano"
+
+msgctxt "#31791"
+msgid "A cache for the row's titles: they stay after you leave its page, so it shows at once when you come back. Kodi loads them again by itself when its library changes or after playback. The time is the limit for add-ons that do not tell Kodi about new titles: once it is over, the row loads again the next time its page comes up."
+msgstr "Predmemorija za naslove retka: ostaju kad napustiš stranicu, pa se redak odmah pokaže kad se vratiš. Kodi ih sam ponovno učita kad se promijeni njegova zbirka ili nakon reprodukcije. Vrijeme je granica za dodatke koji Kodiju ne javljaju nove naslove: kad istekne, redak se ponovno učita sljedeći put kad se pojavi njegova stranica."
+
+msgctxt "#31792"
+msgid "Until Kodi reloads it"
+msgstr "Dok ga Kodi ne učita ponovno"
+
+msgctxt "#31793"
+msgid "24 hours"
+msgstr "24 sata"
+
+msgctxt "#31794"
+msgid "6 hours"
+msgstr "6 sati"
+
+msgctxt "#31795"
+msgid "1 hour"
+msgstr "1 sat"
+
+msgctxt "#31796"
+msgid "15 minutes"
+msgstr "15 minuta"
+
+msgctxt "#31797"
+msgid "3 minutes"
+msgstr "3 minute"
+
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Sam operativni sustav: mreža i Wi-Fi, Bluetooth, usluge, ažuriranja."

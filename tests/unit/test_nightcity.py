@@ -3337,22 +3337,22 @@ def test_custom_options_without_a_change_change_nothing():
     result, shown = run_options({'path': 'plugin://a/', 'label': 'A', 'limit': '25'}, [])
     assert result is None
     # no order for the folder's own order
-    assert shown == [('A', ['folder', 'label', 'sort', 'limit', 'style'], 0)]
+    assert shown == [('A', ['folder', 'label', 'sort', 'limit', 'style', 'keep'], 0)]
 
 
 def test_custom_options_sort_reverse_limit_and_style():
     # sort -> date added, then reverse it, a limit of 20, the wide style
     result, shown = run_options({'path': 'plugin://a/', 'label': 'A'}, [2, 2, 3, 4, 5], number='20')
     assert result == {'path': 'plugin://a/', 'label': 'A', 'sort': 'dateadded', 'order': 'descending',
-                      'limit': '20', 'style': 'wide'}
+                      'limit': '20', 'style': 'wide', 'keep': ''}
     assert shown[1] == ('T31711', [v for v, _ in nightcity.CUSTOM_SORTS], 0)
-    assert shown[2][1] == ['folder', 'label', 'sort', 'order', 'limit', 'style']
+    assert shown[2][1] == ['folder', 'label', 'sort', 'order', 'limit', 'style', 'keep']
 
 
 def test_custom_options_toggle_back_and_clear_the_limit_to_the_default():
     fields = {'path': 'p', 'label': 'A', 'sort': 'label', 'order': 'descending', 'limit': '5', 'style': 'wide'}
     result, _ = run_options(fields, [3, 4, 5], number='0')
-    assert result == dict(fields, order='', limit='25', style='')
+    assert result == dict(fields, order='', limit='25', style='', keep='')
 
 
 def test_custom_options_give_a_row_without_a_limit_the_default():
@@ -3371,6 +3371,21 @@ def test_startup_gives_old_custom_rows_the_default_limit():
     assert nightcity.custom_limits(lambda page, n, field: stored.get((page, n, field), '')) == [('home', 2)]
 
 
+def test_custom_options_keep_loaded_only_for_an_add_on():
+    """Keep loaded: only for an add-on's folder, an hour unless set; its choices in a list."""
+    _, shown = run_options({'path': 'videodb://movies/titles/', 'label': 'A', 'limit': '25'}, [])
+    assert 'keep' not in shown[0][1]
+    rows = nightcity.custom_option_rows({'path': 'plugin://a/', 'label': 'A'}, lambda i: 'T{}'.format(i))
+    assert rows[-1][:3] == ('keep', 'T31790', 'T31795')
+    # Keep loaded (the last entry) > 3 minutes
+    keep = len(rows) - 1
+    values = [v for v, _ in nightcity.CUSTOM_KEEPS]
+    result, shown = run_options({'path': 'plugin://a/', 'label': 'A', 'limit': '25'}, [keep, values.index('180')])
+    assert result['keep'] == '180'
+    assert shown[1] == ('T31790', values, values.index(''))
+    assert values == ['kodi', '86400', '21600', '', '900', '180', 'off']
+
+
 def test_custom_options_no_order_for_random():
     _, shown = run_options({'path': 'p', 'label': 'A', 'sort': 'random'}, [])
     assert 'order' not in shown[0][1]
@@ -3379,13 +3394,13 @@ def test_custom_options_no_order_for_random():
 def test_custom_options_start_on_sort_after_a_new_pick():
     """A folder just picked and named: its settings open on Sort by."""
     result, shown = run_options({'path': 'p', 'label': 'A'}, [], at='sort')
-    assert result == {'path': 'p', 'label': 'A', 'sort': '', 'order': '', 'limit': '25', 'style': ''}
+    assert result == {'path': 'p', 'label': 'A', 'sort': '', 'order': '', 'limit': '25', 'style': '', 'keep': ''}
     assert shown == [('A', ['folder', 'label', 'sort', 'limit', 'style'], 2)]
 
 
 def test_custom_options_new_folder_and_name():
     result, _ = run_options({'path': 'p', 'label': 'A', 'limit': '3'}, [0, 1], folder=('q', 'B'), name='C "x"')
-    assert result == {'path': 'q', 'label': 'C x', 'sort': '', 'order': '', 'limit': '3', 'style': ''}
+    assert result == {'path': 'q', 'label': 'C x', 'sort': '', 'order': '', 'limit': '3', 'style': '', 'keep': ''}
 
 
 NEWS = ('0.4.106 - New thing.[CR]Second paragraph.[CR]0.4.105 - Fix.[CR]0.4.104 - Older.'

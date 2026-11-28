@@ -245,6 +245,7 @@ def test_generated_includes_are_current():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     assert (ROOT / '1080i' / 'Includes_Sections.xml').read_text(encoding='utf-8') == module.render()
+    assert (ROOT / '1080i' / 'Timers.xml').read_text(encoding='utf-8') == module.render_timers()
 
 
 # --- spotlight per page ----------------------------------------------------------------------
@@ -761,11 +762,38 @@ def test_empty_custom_row_keeps_its_place():
     assert '<param name="keep" value="true"/>' in text
     assert 'folder_pick_slot' not in text
     assert '<param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot6.path),plugin://) + ' \
-        '!Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),8)"/>' in text
+        '!$EXP[CustomStart_home_6] + !$EXP[CustomKept_home_6]"/>' in text
     card = next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include') if i.get('name') == 'CustomRowEmpty')
     labels = {c.findtext('label'): c.findtext('visible') for c in card.iter('control') if c.get('type') == 'textbox'}
     assert labels == {'$LOCALIZE[31709]': '[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating',
                       '$LOCALIZE[31710]': '![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating'}
+
+
+def test_add_on_rows_start_by_order_and_keep_their_titles():
+    """An add-on's custom row starts a second after its page came up and a second after each
+    add-on row above it (their timers), not in the TMDb row's second; by order, not by slot. Its
+    timer notes the folder loaded, which Keep loaded keeps for its time after the page was left."""
+    spec = importlib.util.spec_from_file_location('make_sections', ROOT / 'tools' / 'make_sections.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    first, eighth = module.custom_start('home', 1), module.custom_start('home', 8)
+    assert 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),1)' in first
+    assert 'nc_home_cs' not in first and '!Integer.IsEqual(Skin.TimerElapsedSecs(nc_home_page),2)' in first
+    # slot 8 waits for the add-on rows of slots 1 to 7 only, each a second after it started
+    for m in range(1, 8):
+        assert 'Skin.TimerIsRunning(nc_home_cs{0}) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_cs{0}),1)'.format(m) in eighth
+    assert 'nc_home_cs8' not in eighth and 'Skin.TimerElapsedSecs(nc_home_page),8' not in eighth
+    kept = module.custom_kept('movies', 3)
+    assert 'Skin.TimerIsRunning(nc_movies_cs3)' in kept
+    assert 'String.IsEqual(Window(Home).Property(nc.movies.kept3),Skin.String(nc.movies.slot3.path))' in kept
+    assert 'Integer.IsLess(Skin.TimerElapsedSecs(nc_movies_cs3),3600)' in kept
+    timers = parse(ROOT / '1080i' / 'Timers.xml')
+    names = {t.findtext('name'): t for t in timers.iter('timer')}
+    for page in ('home', 'movies', 'shows'):
+        for n in range(1, 13):
+            timer = names['nc_{}_cs{}'.format(page, n)]
+            assert timer.findtext('onstart') == 'SetProperty(nc.{0}.kept{1},"$INFO[Skin.String(nc.{0}.slot{1}.path)]",home)'.format(page, n)
+            assert timer.find('start').get('reset') == 'true'
 
 
 def test_custom_row_sorts_limits_and_has_two_styles():

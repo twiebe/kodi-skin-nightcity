@@ -1263,6 +1263,38 @@ msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plagáty alebo široké karty pre videá a epizódy."
 
+msgctxt "#31790"
+msgid "Keep loaded"
+msgstr "Ponechať načítané"
+
+msgctxt "#31791"
+msgid "A cache for the row's titles: they stay after you leave its page, so it shows at once when you come back. Kodi loads them again by itself when its library changes or after playback. The time is the limit for add-ons that do not tell Kodi about new titles: once it is over, the row loads again the next time its page comes up."
+msgstr "Vyrovnávacia pamäť pre tituly riadka: zostanú, keď stránku opustíte, takže sa riadok po návrate ukáže hneď. Kodi ich sám načíta znova, keď sa zmení jeho knižnica alebo po prehrávaní. Čas je limit pre doplnky, ktoré Kodi o nových tituloch nepovedia: keď uplynie, riadok sa načíta znova, keď sa jeho stránka nabudúce zobrazí."
+
+msgctxt "#31792"
+msgid "Until Kodi reloads it"
+msgstr "Kým ho Kodi znova nenačíta"
+
+msgctxt "#31793"
+msgid "24 hours"
+msgstr "24 hodín"
+
+msgctxt "#31794"
+msgid "6 hours"
+msgstr "6 hodín"
+
+msgctxt "#31795"
+msgid "1 hour"
+msgstr "1 hodina"
+
+msgctxt "#31796"
+msgid "15 minutes"
+msgstr "15 minút"
+
+msgctxt "#31797"
+msgid "3 minutes"
+msgstr "3 minúty"
+
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Samotný operačný systém: sieť a Wi-Fi, Bluetooth, služby, aktualizácie."

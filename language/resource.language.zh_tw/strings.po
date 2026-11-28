@@ -1263,6 +1263,38 @@ msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "海報，或用於影片和劇集的寬幅卡片。"
 
+msgctxt "#31790"
+msgid "Keep loaded"
+msgstr "保持已載入"
+
+msgctxt "#31791"
+msgid "A cache for the row's titles: they stay after you leave its page, so it shows at once when you come back. Kodi loads them again by itself when its library changes or after playback. The time is the limit for add-ons that do not tell Kodi about new titles: once it is over, the row loads again the next time its page comes up."
+msgstr "這一列標題的快取：離開頁面後仍會保留，回來時這一列會立即顯示。媒體櫃變更或播放結束後，Kodi 會自動重新載入。這個時間是給不會通知 Kodi 有新標題的附加元件設的上限：時間一到，下次顯示該頁面時這一列會重新載入。"
+
+msgctxt "#31792"
+msgid "Until Kodi reloads it"
+msgstr "直到 Kodi 重新載入"
+
+msgctxt "#31793"
+msgid "24 hours"
+msgstr "24 小時"
+
+msgctxt "#31794"
+msgid "6 hours"
+msgstr "6 小時"
+
+msgctxt "#31795"
+msgid "1 hour"
+msgstr "1 小時"
+
+msgctxt "#31796"
+msgid "15 minutes"
+msgstr "15 分鐘"
+
+msgctxt "#31797"
+msgid "3 minutes"
+msgstr "3 分鐘"
+
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "作業系統本身：網路與 Wi-Fi、藍牙、服務、更新。"

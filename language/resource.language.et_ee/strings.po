@@ -1263,6 +1263,38 @@ msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plakatid või laiad kaardid videote ja osade jaoks."
 
+msgctxt "#31790"
+msgid "Keep loaded"
+msgstr "Hoia laaditud"
+
+msgctxt "#31791"
+msgid "A cache for the row's titles: they stay after you leave its page, so it shows at once when you come back. Kodi loads them again by itself when its library changes or after playback. The time is the limit for add-ons that do not tell Kodi about new titles: once it is over, the row loads again the next time its page comes up."
+msgstr "Vahemälu rea pealkirjadele: need jäävad alles, kui lehelt lahkud, nii on rida tagasi tulles kohe olemas. Kodi laadib need ise uuesti, kui tema kogu muutub või pärast esitust. Aeg on piir lisadele, mis Kodile uutest pealkirjadest ei teata: kui see on läbi, laaditakse rida uuesti, kui leht järgmine kord avaneb."
+
+msgctxt "#31792"
+msgid "Until Kodi reloads it"
+msgstr "Kuni Kodi selle uuesti laadib"
+
+msgctxt "#31793"
+msgid "24 hours"
+msgstr "24 tundi"
+
+msgctxt "#31794"
+msgid "6 hours"
+msgstr "6 tundi"
+
+msgctxt "#31795"
+msgid "1 hour"
+msgstr "1 tund"
+
+msgctxt "#31796"
+msgid "15 minutes"
+msgstr "15 minutit"
+
+msgctxt "#31797"
+msgid "3 minutes"
+msgstr "3 minutit"
+
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Operatsioonisüsteem ise: võrk ja Wi-Fi, Bluetooth, teenused, uuendused."

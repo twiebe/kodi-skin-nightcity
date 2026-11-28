@@ -30,7 +30,7 @@ def installed():
 
 def reset():
     builtins(*('Skin.Reset(nc.home.slot{}{})'.format(n, o) for n in range(1, 13)
-               for o in ('', '.opt', '.path', '.label', '.sort', '.order', '.limit', '.style')))
+               for o in ('', '.opt', '.path', '.label', '.sort', '.order', '.limit', '.style', '.keep')))
 
 
 @pytest.fixture(scope='module')
@@ -214,8 +214,9 @@ def test_empty_folder_keeps_its_row(addon, clean):
     wait_for('Window.IsActive(home)')
     wait_for('Control.IsVisible(9214)')
     wait_for('Control.IsVisible(9284)')
-    # the add-on of slot 4 starts 6 s after the page came up, then gives nothing
-    wait_for('Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_page),7) + !Container(9224).IsUpdating', timeout=20)
+    # the only add-on row starts a second after the page came up, then gives nothing
+    wait_for('Skin.TimerIsRunning(nc_home_cs4) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_cs4),1)'
+             ' + !Container(9224).IsUpdating', timeout=20)
     time.sleep(1)
     assert cond('Control.IsVisible(9214)')['Control.IsVisible(9214)']
     builtin('SetFocus(9214)')
@@ -311,3 +312,88 @@ def test_more_card_shows_three_dots(clean, style):
     wait_for('Control.HasFocus(9204) + String.IsEqual(Container(9204).ListItem.Property(node.type),target_folder)')
     time.sleep(1)
     screenshot('cr-more' + ('-' + style if style else ''))
+
+
+PICKS = 'plugin://{}/?folder=picks'.format(ADDON)
+
+
+def show_picks(slot, keep=None):
+    """The fake add-on's picks as the only add-on row, in SLOT of Home, with Keep loaded KEEP."""
+    builtins('Skin.SetString(nc.home.slot{},custom)'.format(slot),
+             'Skin.SetString(nc.home.slot{}.path,{})'.format(slot, PICKS),
+             'Skin.SetString(nc.home.slot{}.label,Picks)'.format(slot),
+             'Skin.SetString(nc.home.slot{}.keep,{})'.format(slot, keep) if keep else 'Skin.Reset(nc.home.slot{}.keep)'.format(slot))
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    started = time.time()
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+    wait_for('Integer.IsEqual(Container(920{}).NumItems,5)'.format(slot), timeout=30)
+    return time.time() - started
+
+
+def loaded(slot):
+    """When the add-on listed the first title the row shows (the fake add-on's loaded)."""
+    key = 'Container(920{}).ListItemAbsolute(0).Property(loaded)'.format(slot)
+    return info(key)[key]
+
+
+def leave_and_return(slot, away=1.0):
+    """To the movies page and back after AWAY seconds; whether the row kept its titles: always
+    shown, and not listed again within 3 s back (an add-on row starts 1 s after its page)."""
+    before = loaded(slot)
+    assert before
+    builtin('SetFocus(9102)')
+    wait_for('String.IsEqual(Window(Home).Property(nc.page),movies)')
+    time.sleep(away)
+    builtin('SetFocus(9101)')
+    wait_for('String.IsEqual(Window(Home).Property(nc.page),home)')
+    row = 'Integer.IsEqual(Container(920{}).NumItems,5)'.format(slot)
+    for _ in range(12):
+        # never empty: an emptied path leaves the items until the new ones are in
+        assert cond(row)[row]
+        time.sleep(0.25)
+    return loaded(slot) == before
+
+
+def test_only_add_on_row_starts_at_once_in_any_slot(addon, clean):
+    """By order among the add-on rows, not by slot: alone in slot 8 it starts a second after the
+    page came up (before: 10 s)."""
+    took = show_picks(8)
+    assert took < 6, took
+    assert cond('Skin.TimerIsRunning(nc_home_cs8)')['Skin.TimerIsRunning(nc_home_cs8)']
+
+
+def test_second_add_on_row_starts_a_second_after_the_first(addon, clean):
+    builtins('Skin.SetString(nc.home.slot4,custom)', 'Skin.SetString(nc.home.slot4.path,{})'.format(PICKS),
+             'Skin.SetString(nc.home.slot4.label,First)')
+    show_picks(9)
+    first = 'Skin.TimerElapsedSecs(nc_home_cs4)'
+    second = 'Skin.TimerElapsedSecs(nc_home_cs9)'
+    values = info(first, second)
+    assert float(values[first]) >= float(values[second]) + 0.9, values
+
+
+def test_kept_row_is_there_at_once_after_the_page_was_left(addon, clean):
+    show_picks(8)
+    assert leave_and_return(8)
+    # the titles loaded once: its timer ran on
+    assert cond('Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_cs8),2)')[
+        'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_cs8),2)']
+
+
+def test_row_without_keep_loads_again_on_each_visit(addon, clean):
+    show_picks(8, keep='off')
+    assert not leave_and_return(8)
+    wait_for('Integer.IsEqual(Container(9208).NumItems,5)', timeout=15)
+
+
+def test_kept_row_loads_again_once_its_time_is_over(addon, clean):
+    """Keep loaded is seconds: 3 minutes is 180; 3 s here. Over while away, the row loads again on
+    the next visit; never while its page is shown."""
+    show_picks(8, keep='3')
+    time.sleep(4)
+    # its page shown, the row stays though its time is over
+    assert cond('Integer.IsEqual(Container(9208).NumItems,5)')['Integer.IsEqual(Container(9208).NumItems,5)']
+    assert not leave_and_return(8)
+    wait_for('Integer.IsEqual(Container(9208).NumItems,5)', timeout=15)

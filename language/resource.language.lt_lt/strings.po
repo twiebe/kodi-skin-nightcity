@@ -1263,6 +1263,38 @@ msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plakatai arba plačios kortelės vaizdo įrašams ir epizodams."
 
+msgctxt "#31790"
+msgid "Keep loaded"
+msgstr "Laikyti įkeltą"
+
+msgctxt "#31791"
+msgid "A cache for the row's titles: they stay after you leave its page, so it shows at once when you come back. Kodi loads them again by itself when its library changes or after playback. The time is the limit for add-ons that do not tell Kodi about new titles: once it is over, the row loads again the next time its page comes up."
+msgstr "Eilutės pavadinimų podėlis: jie lieka, kai išeinate iš puslapio, todėl grįžus eilutė rodoma iš karto. Kodi pats juos įkelia iš naujo, kai pasikeičia jo biblioteka arba po atkūrimo. Laikas yra riba priedams, kurie nepraneša Kodi apie naujus pavadinimus: jam praėjus, eilutė įkeliama iš naujo, kai puslapis kitą kartą pasirodo."
+
+msgctxt "#31792"
+msgid "Until Kodi reloads it"
+msgstr "Kol Kodi jos neįkels iš naujo"
+
+msgctxt "#31793"
+msgid "24 hours"
+msgstr "24 valandos"
+
+msgctxt "#31794"
+msgid "6 hours"
+msgstr "6 valandos"
+
+msgctxt "#31795"
+msgid "1 hour"
+msgstr "1 valanda"
+
+msgctxt "#31796"
+msgid "15 minutes"
+msgstr "15 minučių"
+
+msgctxt "#31797"
+msgid "3 minutes"
+msgstr "3 minutės"
+
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Pati operacinė sistema: tinklas ir Wi-Fi, Bluetooth, paslaugos, naujinimai."

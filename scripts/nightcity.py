@@ -247,8 +247,14 @@ CATALOGUE = {
 MULTI = ('custom',)
 # a custom slot keeps its folder in nc.<page>.slot<n>.path, the row's name in .label, how its
 # titles are sorted in .sort and .order (Kodi's sortby and sortorder of the row's content), at most
-# how many it shows in .limit and its cards in .style (wide: 16:9)
-CUSTOM_FIELDS = ('path', 'label', 'sort', 'order', 'limit', 'style')
+# how many it shows in .limit, its cards in .style (wide: 16:9) and in .keep how long a row of an
+# add-on keeps its titles after they loaded (CUSTOM_KEEPS)
+CUSTOM_FIELDS = ('path', 'label', 'sort', 'order', 'limit', 'style', 'keep')
+# (value of .keep, string id) Keep loaded can be: until Kodi loads the row again by itself (a
+# library change, playback), a number of seconds after which the row loads again the next time it
+# is not shown (make_sections.py custom_kept), or off: again on every visit. Empty is an hour.
+CUSTOM_KEEPS = (('kodi', 31792), ('86400', 31793), ('21600', 31794), ('', 31795), ('900', 31796),
+                ('180', 31797), ('off', 16039))
 # titles a custom row shows when no limit is set: without one Kodi shows all a folder has, every
 # title of the library or of an add-on's list
 CUSTOM_LIMIT = '25'
@@ -551,7 +557,7 @@ def section_pick(page, n):
 
 def custom_option_rows(fields, text):
     """Entries of the settings of a custom row with FIELDS: (key, label, value, help line). Reverse
-    order only for a sort that has an order."""
+    order only for a sort that has an order, Keep loaded only for a folder of an add-on."""
     sorts, styles = dict(CUSTOM_SORTS), dict(CUSTOM_STYLES)
     rows = [('folder', text(31703), fields.get('label') or fields.get('path', ''), text(31717)),
             ('label', text(31706), fields.get('label', ''), text(31718)),
@@ -560,6 +566,10 @@ def custom_option_rows(fields, text):
         rows.append(('order', text(31712), text(16041 if fields.get('order') == 'descending' else 16039), text(31720)))
     rows += [('limit', text(31713), fields.get('limit') or CUSTOM_LIMIT, text(31721)),
              ('style', text(31714), text(styles.get(fields.get('style', ''), 31715)), text(31722))]
+    if fields.get('path', '').startswith('plugin://'):
+        # only an add-on's row loads late and again: a library folder is there at once
+        keeps = dict(CUSTOM_KEEPS)
+        rows.append(('keep', text(31790), text(keeps.get(fields.get('keep', ''), 31795)), text(31791)))
     return rows
 
 
@@ -597,6 +607,12 @@ def custom_options(fields, select, pick_folder, ask_name, ask_number, text, at=N
         elif key == 'limit':
             typed = (ask_number(fields['limit']) or '').strip()
             fields['limit'] = typed if typed.isdigit() and int(typed) > 0 else CUSTOM_LIMIT
+        elif key == 'keep':
+            values = [value for value, _ in CUSTOM_KEEPS]
+            current = values.index(fields['keep']) if fields['keep'] in values else values.index('')
+            picked = select(text(31790), [(value, text(string_id), '', '') for value, string_id in CUSTOM_KEEPS], current)
+            if picked >= 0:
+                fields['keep'] = values[picked]
         elif key == 'style':
             fields['style'] = '' if fields['style'] == 'wide' else 'wide'
 
