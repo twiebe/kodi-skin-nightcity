@@ -248,7 +248,7 @@
                 </control>
             </control>
         </control>
-        <!-- Everything with the arrows: the arrows, OK and Back lit, Back held -->
+        <!-- Everything with the arrows: the arrows, OK, Back and Home lit, both held -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,2)</visible>
             <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
@@ -392,18 +392,12 @@
                     <label>[UPPERCASE]$LOCALIZE[31779][/UPPERCASE]</label>
                 </control>
                 <control type="image">
-                    <left>144</left>
-                    <top>392</top>
-                    <width>100</width>
-                    <height>54</height>
-                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
-                </control>
-                <control type="image">
-                    <left>144</left>
-                    <top>392</top>
-                    <width>100</width>
-                    <height>54</height>
-                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                    <left>134</left>
+                    <top>382</top>
+                    <width>120</width>
+                    <height>74</height>
+                    <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+                    <animation effect="fade" start="100" end="55" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
                 </control>
                 <control type="label">
                     <left>144</left>
@@ -411,7 +405,7 @@
                     <width>100</width>
                     <height>54</height>
                     <font>font_tiny</font>
-                    <textcolor>text_mute</textcolor>
+                    <textcolor>focus_text</textcolor>
                     <align>center</align>
                     <aligny>center</aligny>
                     <label>[UPPERCASE]$LOCALIZE[31477][/UPPERCASE]</label>
@@ -451,6 +445,25 @@
                 </control>
                 <control type="label">
                     <left>16</left>
+                    <top>451</top>
+                    <width>120</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>accent2</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31778][/UPPERCASE]</label>
+                </control>
+                <control type="image">
+                    <left>136</left>
+                    <top>384</top>
+                    <width>116</width>
+                    <height>70</height>
+                    <texture border="16" colordiffuse="accent2">ui/cut.png</texture>
+                    <animation effect="fade" start="100" end="30" time="600" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <left>134</left>
                     <top>451</top>
                     <width>120</width>
                     <height>30</height>

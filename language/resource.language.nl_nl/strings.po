@@ -1451,6 +1451,10 @@ msgctxt "#31774"
 msgid "sits next to the clock."
 msgstr "staat naast de klok."
 
+msgctxt "#31775"
+msgid "Press it for the first page of Home. Hold it for the quick menu."
+msgstr "Druk voor de eerste pagina van Start. Houd ingedrukt voor het snelmenu."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "ingedrukt"

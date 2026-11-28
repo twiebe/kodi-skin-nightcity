@@ -27,7 +27,7 @@ def lab(label, text):
 # tour, 5 Settings, 166 Skin), so they read as the settings do
 BODY = {
     1: '$LOCALIZE[31756][CR][CR]$LOCALIZE[31757]' + TOUR,
-    2: '[CR][CR]'.join((lab(31758, 31759), lab(31760, 31761), lab(31762, 31763))),
+    2: '[CR][CR]'.join((lab(31758, 31759), lab(31760, 31761), lab(31762, 31763), lab(31477, 31775))),
     3: '[CR][CR]'.join((lab(31764, 31765), lab(31766, 31767))),
     4: '[CR][CR]'.join((lab(14200, 31768), lab(5, 31769) + ' › $LOCALIZE[5] › $LOCALIZE[166]. $LOCALIZE[31770]' + TOUR)),
 }

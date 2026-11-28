@@ -1451,6 +1451,10 @@ msgctxt "#31774"
 msgid "sits next to the clock."
 msgstr "在時鐘旁邊。"
 
+msgctxt "#31775"
+msgid "Press it for the first page of Home. Hold it for the quick menu."
+msgstr "按下前往首頁的第一頁，按住開啟快速選單。"
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "長按"

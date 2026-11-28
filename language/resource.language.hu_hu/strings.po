@@ -1451,6 +1451,10 @@ msgctxt "#31774"
 msgid "sits next to the clock."
 msgstr "az óra mellett van."
 
+msgctxt "#31775"
+msgid "Press it for the first page of Home. Hold it for the quick menu."
+msgstr "Nyomd meg a Kezdőlap első oldalához. Tartsd lenyomva a gyorsmenühöz."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "nyomva"

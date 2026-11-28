@@ -1451,6 +1451,10 @@ msgctxt "#31774"
 msgid "sits next to the clock."
 msgstr "시계 옆에 있습니다."
 
+msgctxt "#31775"
+msgid "Press it for the first page of Home. Hold it for the quick menu."
+msgstr "누르면 홈의 첫 페이지로 갑니다. 길게 누르면 빠른 메뉴가 열립니다."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "길게"
