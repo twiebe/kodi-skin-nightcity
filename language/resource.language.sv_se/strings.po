@@ -1302,3 +1302,195 @@ msgstr "spela"
 msgctxt "#31733"
 msgid "pause"
 msgstr "paus"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Visa rundturen"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Knapparna och sidorna som gör Nightcity annorlunda, på några sidor."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Välkommen till Nightcity"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Rundtur i Nightcity"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Påminn mig senare"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Hoppa över rundturen"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "nästa"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "klar"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "föregående sida"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "nästa sida"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Rundturen överhoppad"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Du kan starta rundturen när som helst i skalets inställningar: Nyheter, Visa rundturen."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Välkommen"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Rör dig i nivåer"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "Markören bestämmer"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Tips vid kanterna"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Tillbaka, och Tillbaka hållen"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "Hemknappen och snabbmenyn"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "Spelaren"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Hem, rader och biblioteket"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Sidor och TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Några val"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity är gjort för fjärrkontrollen. Pilarna, OK och Tillbaka når allt, med få tryck.[CR][CR]Vissa knappar fungerar annorlunda än i andra Kodi-skal. Den här rundturen visar dem på en minut.[CR][CR]Höger eller OK för nästa sida. Rundturen finns kvar i skalets inställningar."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Ned och Höger går en nivå djupare, Upp och Vänster en nivå tillbaka.[CR][CR]Upp på översta raden på en sida lämnar sidan.[CR][CR]Ned på sista raden av rollista eller titlar öppnar den du står på, som OK."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Flikar, säsonger och sidorna på Hem byts så fort markören landar på dem. Inget OK behövs.[CR][CR]OK är bara för det som lämnar skärmen: spela upp, öppna en sida, en dialog.[CR][CR]I spelaren öppnar markören på Undertexter, Ljud, Video eller Stats dess panel."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Diskreta tips visar vart en knapp leder: ↑ överst, ← och → längs sidorna, ↓ och OK nederst.[CR][CR]De säger var du hamnar: \"↓ rollista\", \"↑ filmer\".[CR][CR]Den här rundturen har dem också, vid sina kanter: föregående sida, nästa sida, OK nästa.[CR][CR]Inget tips för Tillbaka: den går alltid tillbaka."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Tillbaka går dit du kom ifrån, till samma objekt.[CR][CR]Håll Tillbaka för att gå direkt till där du började, hur djupt du än gått genom rollista och filmteam.[CR][CR]Över en video som spelas stoppar Tillbaka den."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Hem öppnar första sidan på Hem varifrån som helst. En video som spelas stoppas, musik spelar vidare.[CR][CR]Håll Hem för snabbmenyn: klocka, väder, ström och inställningarna.[CR][CR]Snabbmenyn finns också på Hem, på ikonen bredvid klockan."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Över videon öppnar Ned kontrollerna och OK pausar. Upp gör ingenting.[CR][CR]Upp och Ned hoppar inte längre över kapitel av misstag. Nästa och föregående gör det fortfarande.[CR][CR]Upp på uppspelningskontrollerna stänger dem igen."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Hem har sidor: hem, filmer, serier, musik, sök och system.[CR][CR]Varje sida har en spotlight och upp till 12 rader du väljer: fortsätt titta, nästa, genrer, TMDb-trender och mer.[CR][CR]Eller gör en egen rad av valfri mapp: en biblioteksvy, en spellista, ett tillägg. Namnge den, sortera den, välj dess utseende."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "OK på en titel öppnar dess sida. Spela upp och återuppta finns där.[CR][CR]Rollista, filmteam och betyg kommer från TMDb Helper. Från en person till dess filmer och tillbaka, så långt du vill.[CR][CR]Betyg från IMDb, Rotten Tomatoes och Metacritic kräver en gratis nyckel i inställningarna för TMDb Helper."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Välj ett utseende, och två saker du kan ändra när som helst i skalets inställningar.[CR][CR]Kontrollerna i spelaren döljs av sig själva efter 8 sekunder."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Varför: färre tryck, och du ser alltid vad du är på väg att välja."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Att hålla en knapp kräver en fjärrkontroll som skickar tangentbordsknappar. TV:ns egen fjärrkontroll (CEC) kan inte det."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "De här knapparna kommer från keymaps som skalet skriver i din profil. Dina egna keymaps vinner där de använder samma knapp."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "OK på Filmer, Serier eller Musik öppnar hela biblioteket, med sortering och filter. Rader och sidor: skalets inställningar."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Trailers kräver YouTube-tillägget. Trailerknappen erbjuder att installera det."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Visa handlingen i spelaren"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "håll"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "tillbaka"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "en nivå djupare"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "en nivå tillbaka"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "på översta raden: lämnar sidan"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "på sista raden av rollista eller titlar: öppnar den, som OK"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "in i panelen"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "över videon: ingenting"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "på kontrollerna: stänger dem"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "en egen rad"

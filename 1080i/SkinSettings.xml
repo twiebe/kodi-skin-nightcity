@@ -437,6 +437,13 @@
                     <label>$LOCALIZE[31730]</label>
                     <onclick>NotifyAll(nightcity,news)</onclick>
                 </control>
+                <!-- the tour of the first start, any time (Custom_1120_Onboarding.xml) -->
+                <control type="button" id="913">
+                    <width>1260</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[31740]</label>
+                    <onclick>NotifyAll(nightcity,onboard)</onclick>
+                </control>
             </include>
             <!-- description of the focused entry -->
             <control type="label" id="6">

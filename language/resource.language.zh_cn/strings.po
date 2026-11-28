@@ -1302,3 +1302,195 @@ msgstr "播放"
 msgctxt "#31733"
 msgid "pause"
 msgstr "暂停"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "显示导览"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "几页内容，介绍让 Nightcity 与众不同的按键和页面。"
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "欢迎使用 Nightcity"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Nightcity 导览"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "稍后提醒"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "跳过导览"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "下一步"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "完成"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "上一页"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "下一页"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "已跳过导览"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "你可以随时在皮肤设置中开始导览：新内容，显示导览。"
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "欢迎"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "按层级移动"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "光标说了算"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "边缘的提示"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "返回，以及长按返回"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "主页键和快捷菜单"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "播放器"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "主页、行和媒体库"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "页面和 TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "几个选择"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity 为遥控器而设计。方向键、OK 和返回只需几下就能到达任何地方。[CR][CR]有些按键的作用与其他 Kodi 皮肤不同。这个导览用一分钟展示它们。[CR][CR]按右或 OK 进入下一页。你可以在皮肤设置中再次打开这个导览。"
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "下和右进入下一层，上和左返回上一层。[CR][CR]在页面最上面一行按上会离开该页面。[CR][CR]在演职员或标题的最后一行按下，会像 OK 一样打开当前项。"
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "标签、季和主页的各个页面在光标落上时立即切换。无需 OK。[CR][CR]OK 只用于离开屏幕的操作：播放、打开页面、对话框。[CR][CR]在播放器中，光标停在字幕、音频、视频或 Stats 上会打开其面板。"
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "安静的提示显示按键通往何处：上方 ↑，两侧 ← 和 →，下方 ↓ 和 OK。[CR][CR]它们说明你会到达哪里：\"↓ 演员\"、\"↑ 电影\"。[CR][CR]这个导览的边缘也有：上一页、下一页、OK 下一步。[CR][CR]返回没有提示：它总是返回。"
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "返回会回到你来的地方，停在同一项上。[CR][CR]长按返回可直接回到起点，无论你在演职员之间走了多深。[CR][CR]在播放中的视频上，返回会停止播放。"
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "主页键在任何地方都会打开主页的第一页。正在播放的视频会停止，音乐继续播放。[CR][CR]长按主页键打开快捷菜单：时钟、天气、电源和设置。[CR][CR]快捷菜单也在主页时钟旁边的图标上。"
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "在视频上，下打开控制栏，OK 暂停。上不做任何事。[CR][CR]上和下不再误跳章节。下一个和上一个仍然会跳。[CR][CR]在播放控制上按上会再次关闭它。"
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "主页有多个页面：主页、电影、剧集、音乐、搜索和系统。[CR][CR]每个页面有一个聚光灯和最多 12 行由你选择：继续观看、下一集、类型、TMDb 热门等。[CR][CR]或者用任意文件夹做一行自己的：媒体库视图、播放列表、插件。为它命名、排序、选择外观。"
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "在标题上按 OK 打开其页面。播放和继续都在那里。[CR][CR]演职员和评分来自 TMDb Helper。从一个人到他的电影再回来，想走多远都行。[CR][CR]IMDb、Rotten Tomatoes 和 Metacritic 评分需要在 TMDb Helper 设置中填入免费密钥。"
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "选择一种外观，以及两项随时可在皮肤设置中更改的选项。[CR][CR]播放器中的控制栏会在 8 秒后自动隐藏。"
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "原因：按键更少，并且你总能看到即将选择的内容。"
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "长按需要能发送键盘按键的遥控器。电视自带的遥控器（CEC）做不到。"
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "这些按键来自皮肤写入你配置文件的键位映射。你自己的键位映射在设置了同一按键的地方优先。"
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "在电影、剧集或音乐上按 OK 会打开整个媒体库，带排序和筛选。行和页面：皮肤设置。"
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "预告片需要 YouTube 插件。预告片按钮会提示安装。"
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "在播放器中显示剧情"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "长按"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "返回"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "进入下一层"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "返回上一层"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "在最上面一行：离开页面"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "在演职员或标题的最后一行：像 OK 一样打开"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "进入面板"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "在视频上：无"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "在控制栏上：关闭"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "自己的一行"

@@ -1302,3 +1302,195 @@ msgstr "prehrať"
 msgctxt "#31733"
 msgid "pause"
 msgstr "pauza"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Zobraziť prehliadku"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Klávesy a stránky, ktoré robia Nightcity iným, na pár stránkach."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Vitajte v Nightcity"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Prehliadka Nightcity"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Pripomenúť neskôr"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Preskočiť prehliadku"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "ďalej"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "hotovo"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "predchádzajúca stránka"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "ďalšia stránka"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Prehliadka preskočená"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Prehliadku môžete kedykoľvek spustiť v nastaveniach vzhľadu: Novinky, Zobraziť prehliadku."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Vitajte"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Pohyb po úrovniach"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "Rozhoduje kurzor"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Nápovedy pri okrajoch"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Späť, a podržané Späť"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "Kláves Domov a rýchla ponuka"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "Prehrávač"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Domov, rady a knižnica"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Stránky a TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Pár volieb"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity je urobené pre diaľkový ovládač. Šípky, OK a Späť dosiahnu na všetko, niekoľkými stlačeniami.[CR][CR]Niektoré klávesy fungujú inak ako v iných vzhľadoch Kodi. Táto prehliadka ich ukáže za minútu.[CR][CR]Vpravo alebo OK pre ďalšiu stránku. K prehliadke sa vrátite v nastaveniach vzhľadu."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Dole a vpravo idú o úroveň hlbšie, hore a vľavo o úroveň späť.[CR][CR]Hore v hornom rade stránky stránku opustí.[CR][CR]Dole v poslednom rade obsadenia alebo titulov otvorí ten, na ktorom ste, ako OK."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Karty, série a stránky Domov sa prepnú, len čo na ne dopadne kurzor. OK nie je potrebné.[CR][CR]OK je len pre to, čo opúšťa obrazovku: prehrávanie, otvorenie stránky, dialóg.[CR][CR]V prehrávači kurzor na Titulky, Zvuk, Video alebo Stats otvorí jeho panel."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Tiché nápovedy ukazujú, kam kláves vedie: ↑ hore, ← a → po stranách, ↓ a OK dole.[CR][CR]Hovoria, kam sa dostanete: \"↓ obsadenie\", \"↑ filmy\".[CR][CR]Táto prehliadka ich má tiež, pri svojich okrajoch: predchádzajúca stránka, ďalšia stránka, OK ďalej.[CR][CR]Pre Späť žiadna nápoveda: vždy ide späť."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Späť vracia tam, odkiaľ ste prišli, na tú istú položku.[CR][CR]Podržte Späť a vrátite sa rovno na začiatok, nech ste prešli obsadením a štábom akokoľvek hlboko.[CR][CR]Nad prehrávaným videom ho Späť zastaví."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Domov odkiaľkoľvek otvorí prvú stránku Domov. Prehrávané video sa zastaví, hudba hrá ďalej.[CR][CR]Podržte Domov pre rýchlu ponuku: hodiny, počasie, napájanie a nastavenia.[CR][CR]Rýchla ponuka je aj na Domov, na ikone vedľa hodín."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Nad videom Dole otvorí ovládanie a OK pozastaví. Hore nerobí nič.[CR][CR]Hore a Dole už omylom nepreskakujú kapitoly. Ďalšia a predchádzajúca stále áno.[CR][CR]Hore na ovládaní prehrávania ho znova zatvorí."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Domov má stránky: domov, filmy, seriály, hudba, hľadanie a systém.[CR][CR]Každá stránka má spotlight a až 12 radov podľa vášho výberu: pokračovať v pozeraní, ďalší diel, žánre, trendy TMDb a ďalšie.[CR][CR]Alebo si urobte vlastný rad z ľubovoľného priečinka: zobrazenie knižnice, playlist, doplnok. Pomenujte ho, zoraďte ho, vyberte jeho vzhľad."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "OK na titule otvorí jeho stránku. Prehrať a pokračovať sú tam.[CR][CR]Obsadenie, štáb a hodnotenia pochádzajú z TMDb Helper. Od osoby k jej filmom a späť, ako ďaleko chcete.[CR][CR]Hodnotenia IMDb, Rotten Tomatoes a Metacritic potrebujú bezplatný kľúč v nastaveniach TMDb Helper."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Vyberte vzhľad a dve veci, ktoré môžete kedykoľvek zmeniť v nastaveniach vzhľadu.[CR][CR]Ovládanie v prehrávači sa samo skryje po 8 sekundách."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Prečo: menej stlačení a vždy vidíte, čo sa chystáte vybrať."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Podržanie klávesu vyžaduje ovládač, ktorý posiela klávesy klávesnice. Ovládač televízora (CEC) to nevie."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "Tieto klávesy pochádzajú z keymap, ktoré vzhľad zapisuje do vášho profilu. Vaše vlastné keymapy vyhrávajú tam, kde používajú rovnaký kláves."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "OK na Filmy, Seriály alebo Hudba otvorí celú knižnicu, s triedením a filtrom. Rady a stránky: nastavenia vzhľadu."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Trailery potrebujú doplnok YouTube. Tlačidlo traileru ponúkne jeho inštaláciu."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Zobraziť dej v prehrávači"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "podržať"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "späť"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "o úroveň hlbšie"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "o úroveň späť"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "v hornom rade: opustí stránku"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "v poslednom rade obsadenia alebo titulov: otvorí ho, ako OK"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "do panela"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "nad videom: nič"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "na ovládaní: zatvorí ho"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "vlastný rad"

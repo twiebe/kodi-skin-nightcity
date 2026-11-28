@@ -1302,3 +1302,195 @@ msgstr "oynat"
 msgctxt "#31733"
 msgid "pause"
 msgstr "duraklat"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Turu göster"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Nightcity'yi farklı kılan tuşlar ve sayfalar, birkaç sayfada."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Nightcity'ye hoş geldiniz"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Nightcity turu"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Daha sonra hatırlat"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Turu atla"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "ileri"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "bitti"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "önceki sayfa"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "sonraki sayfa"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Tur atlandı"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Turu istediğiniz zaman tema ayarlarından başlatabilirsiniz: Yenilikler, Turu göster."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Hoş geldiniz"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Seviyelerle hareket"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "İmleç karar verir"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Kenarlardaki ipuçları"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Geri, ve basılı tutulan Geri"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "Ana sayfa tuşu ve hızlı menü"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "Oynatıcı"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Ana sayfa, satırlar ve kitaplık"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Sayfalar ve TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Birkaç seçim"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity uzaktan kumanda için yapıldı. Oklar, OK ve Geri her şeye az basışla ulaşır.[CR][CR]Bazı tuşlar diğer Kodi temalarından farklı çalışır. Bu tur onları bir dakikada gösterir.[CR][CR]Sonraki sayfa için Sağ veya OK. Bu tura tema ayarlarından geri dönebilirsiniz."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Aşağı ve Sağ bir seviye derine, Yukarı ve Sol bir seviye geri gider.[CR][CR]Bir sayfanın en üst satırında Yukarı sayfadan çıkar.[CR][CR]Oyuncu kadrosu veya başlıkların son satırında Aşağı, üzerinde olduğunuzu OK gibi açar."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Sekmeler, sezonlar ve Ana sayfanın sayfaları imleç üzerlerine gelir gelmez değişir. OK gerekmez.[CR][CR]OK yalnızca ekranı terk eden şeyler içindir: oynatma, sayfa açma, bir iletişim kutusu.[CR][CR]Oynatıcıda imleç Altyazılar, Ses, Video veya Stats üzerindeyken paneli açılır."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Sessiz ipuçları bir tuşun nereye götürdüğünü gösterir: üstte ↑, yanlarda ← ve →, altta ↓ ve OK.[CR][CR]Nereye vardığınızı söylerler: \"↓ oyuncular\", \"↑ filmler\".[CR][CR]Bu turda da kenarlarında var: önceki sayfa, sonraki sayfa, OK ileri.[CR][CR]Geri için ipucu yok: her zaman geri gider."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Geri, geldiğiniz yere, aynı öğeye döner.[CR][CR]Oyuncular ve ekip arasında ne kadar derine giderseniz gidin, başladığınız yere doğrudan dönmek için Geri'yi basılı tutun.[CR][CR]Oynayan bir videonun üzerinde Geri onu durdurur."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Ana sayfa her yerden Ana sayfanın ilk sayfasını açar. Oynayan video durur, müzik çalmaya devam eder.[CR][CR]Hızlı menü için Ana sayfayı basılı tutun: saat, hava durumu, güç ve ayarlar.[CR][CR]Hızlı menü Ana sayfada saatin yanındaki simgede de var."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Videonun üzerinde Aşağı kontrolleri açar, OK duraklatır. Yukarı hiçbir şey yapmaz.[CR][CR]Yukarı ve Aşağı artık yanlışlıkla bölüm atlamaz. Sonraki ve önceki hâlâ atlar.[CR][CR]Oynatma kontrollerinde Yukarı onları tekrar kapatır."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Ana sayfanın sayfaları var: ana sayfa, filmler, diziler, müzik, arama ve sistem.[CR][CR]Her sayfada bir spotlight ve seçtiğiniz en fazla 12 satır: izlemeye devam, sıradaki, türler, TMDb trendleri ve daha fazlası.[CR][CR]Ya da herhangi bir klasörden kendi satırınızı yapın: bir kitaplık görünümü, bir çalma listesi, bir eklenti. Adlandırın, sıralayın, görünümünü seçin."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "Bir başlıkta OK onun sayfasını açar. Oynat ve devam et oradadır.[CR][CR]Oyuncular, ekip ve puanlar TMDb Helper'dan gelir. Bir kişiden filmlerine ve geri, istediğiniz kadar.[CR][CR]IMDb, Rotten Tomatoes ve Metacritic puanları TMDb Helper ayarlarında ücretsiz bir anahtar gerektirir."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Bir görünüm seçin ve tema ayarlarından istediğiniz zaman değiştirebileceğiniz iki şey.[CR][CR]Oynatıcıdaki kontroller 8 saniye sonra kendiliğinden gizlenir."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Neden: daha az basış, ve seçmek üzere olduğunuzu her zaman görürsünüz."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Tuşu basılı tutmak klavye tuşları gönderen bir kumanda gerektirir. Televizyonun kendi kumandası (CEC) bunu yapamaz."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "Bu tuşlar temanın profilinize yazdığı keymap'lerden gelir. Aynı tuşu kullandıkları yerde kendi keymap'leriniz kazanır."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "Filmler, Diziler veya Müzik üzerinde OK, sıralama ve filtreyle tüm kitaplığı açar. Satırlar ve sayfalar: tema ayarları."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Fragmanlar YouTube eklentisini gerektirir. Fragman düğmesi onu kurmayı önerir."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Oynatıcıda konuyu göster"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "basılı tut"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "geri"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "bir seviye derine"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "bir seviye geri"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "en üst satırda: sayfadan çıkar"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "oyuncu veya başlıkların son satırında: OK gibi açar"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "panele"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "videonun üzerinde: hiçbir şey"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "kontrollerde: kapatır"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "kendi satırınız"

@@ -1302,3 +1302,195 @@ msgstr "spila"
 msgctxt "#31733"
 msgid "pause"
 msgstr "hlé"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Sýna kynninguna"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Lyklarnir og síðurnar sem gera Nightcity öðruvísi, á fáeinum síðum."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Velkomin í Nightcity"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Kynning á Nightcity"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Minna mig á seinna"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Sleppa kynningunni"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "áfram"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "lokið"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "fyrri síða"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "næsta síða"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Kynningu sleppt"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Þú getur hafið kynninguna hvenær sem er í stillingum skinnsins: Nýjungar, Sýna kynninguna."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Velkomin"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Hreyfing eftir stigum"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "Bendillinn ræður"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Vísbendingar við jaðrana"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Til baka, og Til baka haldið"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "Heimalykillinn og flýtivalmyndin"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "Spilarinn"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Heim, raðir og safnið"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Síður og TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Nokkrir valkostir"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity er gert fyrir fjarstýringuna. Örvarnar, OK og Til baka ná í allt, með fáum ýtingum.[CR][CR]Sumir lyklar virka öðruvísi en í öðrum Kodi skinnum. Þessi kynning sýnir þá á einni mínútu.[CR][CR]Hægri eða OK fyrir næstu síðu. Þú finnur kynninguna aftur í stillingum skinnsins."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Niður og Hægri fara einu stigi dýpra, Upp og Vinstri einu stigi til baka.[CR][CR]Upp í efstu röð síðu yfirgefur síðuna.[CR][CR]Niður í síðustu röð leikara eða titla opnar þann sem þú ert á, eins og OK."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Flipar, þáttaraðir og síður Heim skipta um leið og bendillinn lendir á þeim. Ekkert OK þarf.[CR][CR]OK er aðeins fyrir það sem yfirgefur skjáinn: spilun, að opna síðu, glugga.[CR][CR]Í spilaranum opnar bendillinn á Skjátextum, Hljóði, Myndskeiði eða Stats spjaldið þess."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Hljóðlátar vísbendingar sýna hvert lykill leiðir: ↑ efst, ← og → á hliðunum, ↓ og OK neðst.[CR][CR]Þær nefna hvar þú lendir: \"↓ leikarar\", \"↑ kvikmyndir\".[CR][CR]Þessi kynning hefur þær líka, við jaðrana: fyrri síða, næsta síða, OK áfram.[CR][CR]Engin vísbending fyrir Til baka: það fer alltaf til baka."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Til baka fer þangað sem þú komst frá, á sama atriði.[CR][CR]Haltu Til baka inni til að fara beint á upphafsstaðinn, sama hversu djúpt þú fórst um leikara og starfslið.[CR][CR]Yfir myndskeiði í spilun stöðvar Til baka það."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Heim opnar fyrstu síðu Heim hvaðan sem er. Myndskeið í spilun stöðvast, tónlist heldur áfram.[CR][CR]Haltu Heim inni fyrir flýtivalmyndina: klukka, veður, afl og stillingar.[CR][CR]Flýtivalmyndin er líka á Heim, á tákninu við hlið klukkunnar."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Yfir myndskeiðinu opnar Niður stýringarnar og OK gerir hlé. Upp gerir ekkert.[CR][CR]Upp og Niður sleppa ekki lengur köflum fyrir slysni. Næsti og fyrri gera það enn.[CR][CR]Upp á spilunarstýringunum lokar þeim aftur."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Heim hefur síður: heim, kvikmyndir, þættir, tónlist, leit og kerfi.[CR][CR]Hver síða hefur spotlight og allt að 12 raðir að eigin vali: halda áfram, næst, tegundir, TMDb vinsælt og fleira.[CR][CR]Eða búðu til þína eigin röð úr hvaða möppu sem er: safnsýn, spilunarlista, viðbót. Gefðu henni nafn, raðaðu henni, veldu útlit hennar."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "OK á titli opnar síðu hans. Spila og halda áfram eru þar.[CR][CR]Leikarar, starfslið og einkunnir koma frá TMDb Helper. Frá manneskju til mynda hennar og til baka, eins langt og þú vilt.[CR][CR]Einkunnir IMDb, Rotten Tomatoes og Metacritic þurfa ókeypis lykil í stillingum TMDb Helper."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Veldu útlit, og tvennt sem þú getur breytt hvenær sem er í stillingum skinnsins.[CR][CR]Stýringarnar í spilaranum fela sig sjálfar eftir 8 sekúndur."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Af hverju: færri ýtingar, og þú sérð alltaf hvað þú ert að fara að velja."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Að halda lykli inni krefst fjarstýringar sem sendir lyklaborðslykla. Fjarstýring sjónvarpsins (CEC) getur það ekki."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "Þessir lyklar koma úr keymap skrám sem skinnið skrifar í prófílinn þinn. Þínar eigin keymap skrár vinna þar sem þær nota sama lykil."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "OK á Kvikmyndum, Þáttum eða Tónlist opnar allt safnið, með röðun og síu. Raðir og síður: stillingar skinnsins."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Stiklur þurfa YouTube viðbótina. Stiklu hnappurinn býðst til að setja hana upp."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Sýna söguþráð í spilaranum"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "halda"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "til baka"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "einu stigi dýpra"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "einu stigi til baka"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "í efstu röð: yfirgefur síðuna"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "í síðustu röð leikara eða titla: opnar hann, eins og OK"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "inn í spjaldið"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "yfir myndskeiðinu: ekkert"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "á stýringunum: lokar þeim"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "þín eigin röð"

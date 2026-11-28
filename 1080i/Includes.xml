@@ -10,6 +10,7 @@
     <include file="Includes_Info.xml"/>
     <include file="Includes_Settings.xml"/>
     <include file="Includes_Sections.xml"/>
+    <include file="Includes_Onboarding.xml"/>
     <include file="Includes_Tmdb.xml"/>
     <include file="Includes_Weather.xml"/>
     <include file="Includes_Music.xml"/>

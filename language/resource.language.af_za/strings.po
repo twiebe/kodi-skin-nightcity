@@ -1302,3 +1302,195 @@ msgstr "speel"
 msgctxt "#31733"
 msgid "pause"
 msgstr "pouse"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Wys die toer"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Die sleutels en bladsye wat Nightcity anders maak, op 'n paar bladsye."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Welkom by Nightcity"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Nightcity-toer"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Herinner my later"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Slaan die toer oor"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "volgende"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "klaar"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "vorige bladsy"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "volgende bladsy"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Toer oorgeslaan"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Jy kan die toer enige tyd in die skin-instellings begin: Nuus, Wys die toer."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Welkom"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Beweeg in vlakke"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "Die wyser besluit"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Wenke by die kante"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Terug, en Terug ingedruk gehou"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "Die Tuis-sleutel en die vinnige kieslys"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "Die speler"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Tuis, rye en die biblioteek"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Bladsye en TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Enkele keuses"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity is gemaak vir die afstandbeheer. Die pyle, OK en Terug bereik alles, met min drukke.[CR][CR]Sommige sleutels werk anders as in ander Kodi-skins. Hierdie toer wys hulle in 'n minuut.[CR][CR]Regs of OK vir die volgende bladsy. Jy kan na hierdie toer terugkeer in die skin-instellings."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Af en Regs gaan een vlak dieper, Op en Links een vlak terug.[CR][CR]Op in die boonste ry van 'n bladsy verlaat die bladsy.[CR][CR]Af in die laaste ry van rolverdeling of titels maak die een oop waarop jy is, soos OK."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Oortjies, seisoene en die bladsye van Tuis wissel sodra die wyser daarop land. Geen OK nodig nie.[CR][CR]OK is net vir wat die skerm verlaat: speel, 'n bladsy oopmaak, 'n dialoog.[CR][CR]In die speler maak die wyser op Onderskrifte, Klank, Video of Stats sy paneel oop."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Stil wenke wys waarheen 'n sleutel lei: ↑ bo, ← en → aan die kante, ↓ en OK onder.[CR][CR]Hulle noem waar jy beland: \"↓ rolverdeling\", \"↑ flieks\".[CR][CR]Hierdie toer het hulle ook, by sy kante: vorige bladsy, volgende bladsy, OK volgende.[CR][CR]Geen wenk vir Terug nie: dit gaan altyd terug."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Terug gaan terug na waar jy vandaan gekom het, op dieselfde item.[CR][CR]Hou Terug ingedruk om reguit terug te gaan na waar jy begin het, hoe diep jy ook al deur rolverdeling en span gegaan het.[CR][CR]Oor 'n video wat speel, stop Terug dit."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Tuis maak die eerste bladsy van Tuis van enige plek af oop. 'n Video wat speel stop, musiek speel aan.[CR][CR]Hou Tuis ingedruk vir die vinnige kieslys: horlosie, weer, krag en die instellings.[CR][CR]Die vinnige kieslys is ook op Tuis, op die ikoon langs die horlosie."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Oor die video maak Af die kontroles oop en OK laat wag. Op doen niks.[CR][CR]Op en Af slaan nie meer per ongeluk hoofstukke oor nie. Volgende en vorige doen dit steeds.[CR][CR]Op op die speelkontroles maak hulle weer toe."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Tuis het bladsye: tuis, flieks, reekse, musiek, soek en stelsel.[CR][CR]Elke bladsy het 'n spotlight en tot 12 rye wat jy kies: hou aan kyk, volgende, genres, TMDb-gewild en meer.[CR][CR]Of maak 'n eie ry uit enige vouer: 'n biblioteekaansig, 'n speellys, 'n byvoeging. Gee dit 'n naam, sorteer dit, kies sy voorkoms."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "OK op 'n titel maak sy bladsy oop. Speel en hervat is daar.[CR][CR]Rolverdeling, span en graderings kom van TMDb Helper. Van 'n persoon na hul flieks en terug, so ver as wat jy wil.[CR][CR]IMDb-, Rotten Tomatoes- en Metacritic-graderings het 'n gratis sleutel nodig in die instellings van TMDb Helper."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Kies 'n voorkoms, en twee dinge wat jy enige tyd in die skin-instellings kan verander.[CR][CR]Die kontroles in die speler versteek hulself na 8 sekondes."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Hoekom: minder drukke, en jy sien altyd wat jy op die punt is om te kies."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Om 'n sleutel ingedruk te hou, vra 'n afstandbeheer wat sleutelbordsleutels stuur. Die TV se eie afstandbeheer (CEC) kan nie."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "Hierdie sleutels kom uit keymaps wat die skin in jou profiel skryf. Jou eie keymaps wen waar hulle dieselfde sleutel gebruik."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "OK op Flieks, Reekse of Musiek maak die hele biblioteek oop, met sortering en filter. Rye en bladsye: skin-instellings."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Lokprente het die YouTube-byvoeging nodig. Die lokprent-knoppie bied aan om dit te installeer."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Wys die storielyn in die speler"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "hou in"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "terug"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "een vlak dieper"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "een vlak terug"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "op die boonste ry: verlaat die bladsy"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "op die laaste ry van rolverdeling of titels: maak dit oop, soos OK"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "in die paneel"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "oor die video: niks"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "op die kontroles: maak hulle toe"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "jou eie ry"

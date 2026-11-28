@@ -1302,3 +1302,195 @@ msgstr "esita"
 msgctxt "#31733"
 msgid "pause"
 msgstr "paus"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Näita tutvustust"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Klahvid ja lehed, mis teevad Nightcity teistsuguseks, mõnel lehel."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Tere tulemast Nightcitysse"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Nightcity tutvustus"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Tuleta hiljem meelde"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Jäta tutvustus vahele"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "edasi"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "valmis"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "eelmine leht"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "järgmine leht"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Tutvustus vahele jäetud"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Tutvustuse saad igal ajal käivitada kesta seadetes: Uudised, Näita tutvustust."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Tere tulemast"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Liikumine tasemete kaupa"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "Kursor otsustab"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Vihjed servades"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Tagasi, ja all hoitud Tagasi"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "Avaleheklahv ja kiirmenüü"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "Mängija"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Avaleht, read ja kogu"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Lehed ja TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Mõned valikud"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity on tehtud kaugjuhtimispuldi jaoks. Nooled, OK ja Tagasi jõuavad kõikjale, vähese vajutamisega.[CR][CR]Mõned klahvid töötavad teisiti kui teistes Kodi kestades. See tutvustus näitab neid minutiga.[CR][CR]Paremale või OK järgmisele lehele. Tutvustuse juurde saad naasta kesta seadetes."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Alla ja Paremale viivad taseme sügavamale, Üles ja Vasakule taseme tagasi.[CR][CR]Üles lehe ülemisel real lahkub lehelt.[CR][CR]Alla näitlejate või pealkirjade viimasel real avab selle, millel oled, nagu OK."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Vahekaardid, hooajad ja Avalehe lehed vahetuvad kohe, kui kursor neile jõuab. OK pole vaja.[CR][CR]OK on vaid sellele, mis lahkub ekraanilt: esitus, lehe avamine, dialoog.[CR][CR]Mängijas avab kursor Subtiitritel, Helil, Videol või Stats selle paneeli."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Vaiksed vihjed näitavad, kuhu klahv viib: ↑ üleval, ← ja → külgedel, ↓ ja OK all.[CR][CR]Need ütlevad, kuhu jõuad: \"↓ näitlejad\", \"↑ filmid\".[CR][CR]Ka sellel tutvustusel on need, selle servades: eelmine leht, järgmine leht, OK edasi.[CR][CR]Tagasi jaoks vihjet pole: see läheb alati tagasi."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Tagasi viib sinna, kust tulid, samale üksusele.[CR][CR]Hoia Tagasi all, et minna otse alguspunkti, ükskõik kui sügavale läksid näitlejate ja meeskonna kaudu.[CR][CR]Mängiva video kohal peatab Tagasi selle."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Avaleht avab kõikjalt Avalehe esimese lehe. Mängiv video peatub, muusika mängib edasi.[CR][CR]Hoia Avalehte all kiirmenüü jaoks: kell, ilm, toide ja seaded.[CR][CR]Kiirmenüü on ka Avalehel, kella kõrval oleval ikoonil."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Video kohal avab Alla juhtnupud ja OK peatab. Üles ei tee midagi.[CR][CR]Üles ja Alla ei jäta enam kogemata peatükke vahele. Järgmine ja eelmine teevad seda endiselt.[CR][CR]Üles esitusnuppudel sulgeb need uuesti."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Avalehel on lehed: avaleht, filmid, sarjad, muusika, otsing ja süsteem.[CR][CR]Igal lehel on spotlight ja kuni 12 valitud rida: jätka vaatamist, järgmine, žanrid, TMDb trendid ja muud.[CR][CR]Või tee oma rida mis tahes kaustast: kogu vaade, esitusloend, lisa. Anna sellele nimi, sorteeri, vali selle välimus."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "OK pealkirjal avab selle lehe. Esita ja jätka on seal.[CR][CR]Näitlejad, meeskond ja hinnangud tulevad TMDb Helperist. Inimeselt tema filmideni ja tagasi, nii kaugele kui soovid.[CR][CR]IMDb, Rotten Tomatoes ja Metacritic hinnangud vajavad tasuta võtit TMDb Helperi seadetes."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Vali välimus ja kaks asja, mida saad igal ajal kesta seadetes muuta.[CR][CR]Mängija juhtnupud peituvad 8 sekundi pärast ise."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Miks: vähem vajutusi, ja näed alati, mida kohe valid."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Klahvi all hoidmiseks on vaja pulti, mis saadab klaviatuuriklahve. Teleri enda pult (CEC) seda ei suuda."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "Need klahvid tulevad keymap failidest, mille kest sinu profiili kirjutab. Sinu enda keymapid võidavad seal, kus kasutavad sama klahvi."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "OK Filmidel, Sarjadel või Muusikal avab kogu kogu, sortimise ja filtriga. Read ja lehed: kesta seaded."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Treileriteks on vaja YouTube lisa. Treileri nupp pakub selle paigaldamist."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Näita sisukokkuvõtet mängijas"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "hoia"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "tagasi"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "tase sügavamale"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "tase tagasi"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "ülemisel real: lahkub lehelt"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "näitlejate või pealkirjade viimasel real: avab, nagu OK"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "paneeli"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "video kohal: mitte midagi"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "juhtnuppudel: sulgeb need"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "oma rida"

@@ -43,7 +43,9 @@ HINTS = ('LevelHint', 'LevelHintLeft', 'LevelHintRight')
 FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '395', 1156, 820),
                ('DialogSelect.xml', '9058'): ('832', '395', 1156, 820),
                ('DialogAddonSettings.xml', '9058'): ('1332', '455', 1656, 940),
-               ('DialogTextViewer.xml', '9059'): ('-276', '415', 1400, 860)}
+               ('DialogTextViewer.xml', '9059'): ('-276', '415', 1400, 860),
+               ('Custom_1120_Onboarding.xml', '1126'): ('-276', '435', 1460, 900),
+               ('Custom_1120_Onboarding.xml', '1127'): ('1136', '435', 1460, 900)}
 # the context menu has no fixed frame (Kodi sizes it to its entries): Left by its first entries
 # one per number of entries n, centred on the menu Kodi sizes to them (44 + 52 n high)
 MENU_HINTS = {('DialogContextMenu.xml', str(9100 + n)): ('-276', str(7 + 26 * n)) for n in range(1, 19)}
@@ -271,7 +273,8 @@ def test_glyphs_only_in_hints():
     """An arrow is a key hint (⏎ is no key any more): the key of a LevelHint, a coloured key in its label or in a
     Hint variable, or a footer string; never a loose label of its own."""
     for path in layout_files():
-        if path.name == 'Variables.xml':
+        # the tour's drawings show hints in small, they are none
+        if path.name in ('Variables.xml', 'Includes_Onboarding.xml'):
             continue
         root = parse(path)
         for el in root.iter():
