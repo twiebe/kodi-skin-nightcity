@@ -319,6 +319,12 @@ def test_player_keys_open_the_osd_and_pause(tracks):
         wait_for('Window.IsActive(videoosd)', timeout=5)
         assert info('Player.Chapter')['Player.Chapter'] == chapter
         focus(602)
+        # the hint names where Up leads: the clip is no library title, so the video
+        wait_for('Control.IsVisible(695)', timeout=5)
+        screenshot('osd-up-hint')
+        focus(605)
+        wait_for('!Control.IsVisible(695)', timeout=5)
+        focus(602)
         time.sleep(0.3)
         press('up')
         wait_for('!Window.IsVisible(videoosd)', timeout=5)

@@ -68,7 +68,8 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
   panel too), the cast row. A hint fades out and the next one in after it, never on top of it; a
   window's hint hides under a dialog, and like the pages it does not fade over a playing video.
 - **Exceptions, open for now:** the → of a settings page with categories (shown while they have
-  the focus, see below); the footer of the episodes on an info page (←→ episode,
+  the focus, see below); the player's ↑ on its play controls (↑ film, episode or video, with the
+  player keys; Up on subtitles, audio, video and chapters opens their panel instead); the footer of the episodes on an info page (←→ episode,
   ↑ season, ↓ cast, OK select) shows the keys of the focused row while it has the focus; the
   skin settings' slot footer (OK choose, → option; ↑↓ move, OK drop) shows on the slot rows,
   for its keys act on the slot. A bottom row where Down opens the focused item (Navigation

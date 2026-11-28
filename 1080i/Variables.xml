@@ -142,6 +142,12 @@
     </variable>
     <!-- Left in the skin's select dialogs (nc.select.ok): in a group of the library filter back
          to its list of groups (nc.select.groups), else the dialog closes onto the library -->
+    <!-- where Up leads from the OSD's play controls (VideoOSD.xml 695): what plays -->
+    <variable name="HintOsdUp">
+        <value condition="VideoPlayer.Content(movies)">$LOCALIZE[20338]</value>
+        <value condition="VideoPlayer.Content(episodes)">$LOCALIZE[20359]</value>
+        <value>$LOCALIZE[31055]</value>
+    </variable>
     <variable name="HintSelectBack">
         <value condition="Control.IsVisible(5) + !String.IsEmpty(Window(Home).Property(nc.select.groups))">$LOCALIZE[31502]</value>
         <value condition="Window.IsActive(1110)">$VAR[HintLibrary]</value>

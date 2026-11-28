@@ -222,6 +222,17 @@
             <onleft>602</onleft>
             <onright>602</onright>
         </control>
+        <!-- Up from the play controls closes the OSD with the player keys (VideoOSD 600): back to
+             the playing film, episode or video, at the player's top edge. Not on subtitles, audio,
+             video and chapters, where Up opens their panel -->
+        <include content="LevelHint">
+            <param name="id" value="695"/>
+            <param name="key" value="↑"/>
+            <param name="label" value="$VAR[HintOsdUp]"/>
+            <param name="top" value="140"/>
+            <param name="align" value="center"/>
+            <param name="visible" value="!Skin.HasSetting(nc.osd.keys.off) + !Window.IsActive(1141) + !Window.IsVisible(videobookmarks) + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]"/>
+        </include>
         <!-- Down from the bar, the bottom of the controls: the cast row of a library title; also
              while a panel above a button is open (per page, not per element) -->
         <include content="LevelHint">

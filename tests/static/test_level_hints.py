@@ -203,7 +203,9 @@ FOCUSED_ROW = {('DialogVideoInfo.xml', '5190'),
                # Right into the next column, while the focus is in the column it leads from
                ('SettingsCategory.xml', '9058'), ('SkinSettings.xml', '9058'), ('DialogAddonSettings.xml', '9058'),
                # Down on a bottom row opens its focused item: the hint names the item
-               ('Custom_1141_OSDCast.xml', '6591'), ('DialogVideoInfo.xml', '9057')}
+               ('Custom_1141_OSDCast.xml', '6591'), ('DialogVideoInfo.xml', '9057'),
+               # Up closes the OSD from its play controls (player keys), not from the panel buttons
+               ('VideoOSD.xml', '695')}
 
 
 def test_a_hint_does_not_follow_the_focus():
@@ -684,3 +686,13 @@ def test_ok_on_music_opens_all_albums():
     assert [a.text for a in menu['9107'].findall('onclick')] == [want, 'noop']
     assert [a.text for a in menu['9107'].findall('altclick')] == [want, 'noop']
     assert [a.text for a in menu['9854'].findall('onclick')][0] == want
+
+
+def test_osd_up_hint_on_the_play_controls():
+    """With the player keys Up on the play controls closes the OSD: the hint at the player's top
+    edge names what plays; not on the buttons whose Up opens a panel, nor over the cast row."""
+    key, label, top, visible = _hint('VideoOSD.xml', '695')
+    assert (key, label, top) == ('↑', '$VAR[HintOsdUp]', '140')
+    assert visible == ('!Skin.HasSetting(nc.osd.keys.off) + !Window.IsActive(1141) + !Window.IsVisible(videobookmarks) + '
+                       '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]')
+    assert [v for _, v in _variable('HintOsdUp')] == ['$LOCALIZE[20338]', '$LOCALIZE[20359]', '$LOCALIZE[31055]']
