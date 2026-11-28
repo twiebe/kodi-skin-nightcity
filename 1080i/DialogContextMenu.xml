@@ -17,19 +17,20 @@
         <control type="image" id="999">
             <left>0</left>
             <top>0</top>
-            <width>680</width>
+            <width>708</width>
             <height>980</height>
             <texture colordiffuse="bg_alt">ui/white.png</texture>
         </control>
         <control type="image">
             <left>0</left>
             <top>0</top>
-            <width>680</width>
+            <width>708</width>
             <height>4</height>
             <texture colordiffuse="state">ui/white.png</texture>
         </control>
         <control type="grouplist" id="996">
-            <left>10</left>
+            <!-- 28 px in from the left: the strip of the Left hint -->
+            <left>38</left>
             <top>14</top>
             <width>660</width>
             <!-- 18 entries, then it scrolls; entries and grouplist are 20 px larger for the glow
@@ -44,12 +45,116 @@
                 <param name="width" value="660"/>
             </include>
         </control>
-        <!-- up the menu's left edge, by its first entries (Kodi sizes the menu to them) -->
+        <!-- up the menu's left inner edge, in its own strip, centred on the menu: Kodi sizes the
+             menu to its entries (999: 980 - 956 + 20 + 52 per entry), so one hint per number
+             of entries (ids 1001 on), the last for 18 and more, where the menu scrolls -->
         <include content="LevelHintLeft">
-            <param name="id" value="9059"/>
+            <param name="id" value="9101"/>
             <param name="label" value="$LOCALIZE[31470]"/>
-            <param name="left" value="-302"/>
-            <param name="top" value="60"/>
+            <param name="top" value="33"/>
+            <param name="visible" value="Control.IsVisible(1001) + !Control.IsVisible(1002)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9102"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="59"/>
+            <param name="visible" value="Control.IsVisible(1002) + !Control.IsVisible(1003)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9103"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="85"/>
+            <param name="visible" value="Control.IsVisible(1003) + !Control.IsVisible(1004)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9104"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="111"/>
+            <param name="visible" value="Control.IsVisible(1004) + !Control.IsVisible(1005)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9105"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="137"/>
+            <param name="visible" value="Control.IsVisible(1005) + !Control.IsVisible(1006)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9106"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="163"/>
+            <param name="visible" value="Control.IsVisible(1006) + !Control.IsVisible(1007)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9107"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="189"/>
+            <param name="visible" value="Control.IsVisible(1007) + !Control.IsVisible(1008)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9108"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="215"/>
+            <param name="visible" value="Control.IsVisible(1008) + !Control.IsVisible(1009)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9109"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="241"/>
+            <param name="visible" value="Control.IsVisible(1009) + !Control.IsVisible(1010)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9110"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="267"/>
+            <param name="visible" value="Control.IsVisible(1010) + !Control.IsVisible(1011)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9111"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="293"/>
+            <param name="visible" value="Control.IsVisible(1011) + !Control.IsVisible(1012)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9112"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="319"/>
+            <param name="visible" value="Control.IsVisible(1012) + !Control.IsVisible(1013)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9113"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="345"/>
+            <param name="visible" value="Control.IsVisible(1013) + !Control.IsVisible(1014)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9114"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="371"/>
+            <param name="visible" value="Control.IsVisible(1014) + !Control.IsVisible(1015)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9115"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="397"/>
+            <param name="visible" value="Control.IsVisible(1015) + !Control.IsVisible(1016)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9116"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="423"/>
+            <param name="visible" value="Control.IsVisible(1016) + !Control.IsVisible(1017)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9117"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="449"/>
+            <param name="visible" value="Control.IsVisible(1017) + !Control.IsVisible(1018)"/>
+        </include>
+        <include content="LevelHintLeft">
+            <param name="id" value="9118"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="top" value="475"/>
+            <param name="visible" value="Control.IsVisible(1018)"/>
         </include>
     </controls>
 </window>

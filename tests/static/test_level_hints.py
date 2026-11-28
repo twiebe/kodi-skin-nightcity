@@ -45,7 +45,8 @@ FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '395', 1156, 820),
                ('DialogAddonSettings.xml', '9058'): ('1332', '455', 1656, 940),
                ('DialogTextViewer.xml', '9059'): ('-276', '415', 1400, 860)}
 # the context menu has no fixed frame (Kodi sizes it to its entries): Left by its first entries
-MENU_HINTS = {('DialogContextMenu.xml', '9059'): ('-302', '60')}
+# one per number of entries n, centred on the menu Kodi sizes to them (44 + 52 n high)
+MENU_HINTS = {('DialogContextMenu.xml', str(9100 + n)): ('-276', str(7 + 26 * n)) for n in range(1, 19)}
 
 
 def _controls(name):
@@ -235,12 +236,12 @@ def test_no_hint_where_the_outermost_element_does_nothing():
 def test_where_a_hint_stands_follows_its_key():
     """Up at the top, centred; Left up the left edge (LevelHintLeft), never in a line of its own
     kind; Down and OK in the footer line, left at the margin, where the keys of the focused row
-    may stand together (the episodes: ←→ episode, ↑ season, ↓ cast, OK select)."""
+    may stand together."""
     for name, include, params in _all_hints():
         hid = params['id']
         key = params.get('key', '↓')
         if (name, hid) in MENU_HINTS:
-            assert (params.get('left'), params['top']) == MENU_HINTS[(name, hid)], (name, hid)
+            assert (params.get('left', LEFT_EDGE[0]), params['top']) == MENU_HINTS[(name, hid)], (name, hid)
             continue
         if (name, hid) in FRAME_HINTS:
             left, top, width, height = FRAME_HINTS[(name, hid)]
@@ -459,14 +460,11 @@ def test_info_page_hint_room():
 
 
 def test_episode_keys():
-    """The footer line while the episodes have the focus names the keys of the row: Left and
-    Right the episode, Up the season tabs, Down cast and crew (where the page has them), OK
-    selects."""
+    """The footer line while the episodes have the focus names only Down to cast and crew, where
+    the page has them: Left, Right, Up and OK go where they go everywhere."""
     key, label, top, visible = _hint('DialogVideoInfo.xml', '5190')
-    assert key == '←→'
-    assert label == '$LOCALIZE[31132]   {} $LOCALIZE[31131]$VAR[HintEpisodeDown]   {} $LOCALIZE[31135]'.format(
-        KEY.format('↑'), KEY.format(OK))
-    assert visible == 'Control.HasFocus(5100)'
+    assert (key, label) == ('↓', '$LOCALIZE[31124]')
+    assert visible == 'Control.HasFocus(5100) + [Control.IsVisible(5403) | Control.IsVisible(5401)]'
     assert int(top) + OFFSET[('DialogVideoInfo.xml', '5190')] == int(BOTTOM)
     assert _controls('DialogVideoInfo.xml')['5100'].findtext('onup') == '5200'
 
