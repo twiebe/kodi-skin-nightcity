@@ -507,6 +507,38 @@
         <value condition="!String.IsEmpty(VideoPlayer.HdrType)">$INFO[VideoPlayer.HdrType]</value>
         <value condition="!String.IsEmpty(VideoPlayer.VideoResolution)">SDR</value>
     </variable>
+    <!-- stats for nerds (DialogPlayerProcessInfo.xml): the source's HDR type, from CoreELEC's
+         Kodi where it names it, else Kodi 22's type with the Dolby Vision detail, else Kodi 21's -->
+    <variable name="StatsHdr">
+        <value condition="!String.IsEmpty(Player.Process(video.source.hdr.type))">$INFO[Player.Process(video.source.hdr.type)]</value>
+        <value condition="$EXP[KodiPiers]">$VAR[PlayerHdr]$INFO[VideoPlayer.HdrDetail,  profile ,]</value>
+        <value>$VAR[PlayerHdr]</value>
+    </variable>
+    <!-- the Dolby Vision profile with its compatibility and layer: 7.6 FEL, 8.1 -->
+    <variable name="StatsDovi">
+        <value>profile $INFO[Player.Process(video.source.dovi.profile)]$INFO[Player.Process(video.source.dovi.bl.signal.compatibility),.,]$VAR[StatsDoviLayer]</value>
+    </variable>
+    <variable name="StatsDoviLayer">
+        <value condition="String.IsEqual(Player.Process(video.source.dovi.el.type),full)"> FEL</value>
+        <value condition="String.IsEqual(Player.Process(video.source.dovi.el.type),minimum)"> MEL</value>
+    </variable>
+    <!-- the decoder hands Dolby Vision to the display untouched (VS10 mode IPT tunnel) -->
+    <variable name="StatsDvTunnel">
+        <value condition="String.IsEqual(Player.Process(amlogic.vs10.mode.raw),1)"> (DV tunnel)</value>
+    </variable>
+    <!-- the CPU's temperature where Kodi reads one (a container says "Not available") -->
+    <variable name="StatsCpuTemp">
+        <value condition="String.Contains(System.CPUTemperature,°)"> · $INFO[System.CPUTemperature]</value>
+    </variable>
+    <variable name="StatsDisplay">
+        <value condition="!String.IsEmpty(System.DisplayOutputMode)">$INFO[System.DisplayOutputMode]</value>
+        <value>$INFO[System.ScreenResolution]</value>
+    </variable>
+    <!-- what goes out over HDMI: chroma and depth where the fork names it, else depth and space -->
+    <variable name="StatsColour">
+        <value condition="!String.IsEmpty(Player.Process(video.hdmi.output))">$INFO[Player.Process(video.hdmi.output)]</value>
+        <value>$INFO[Player.Process(amlogic.pixformat)]</value>
+    </variable>
     <!-- the file of the chosen version or extra in its manager (DialogVideoManager.xml): Kodi 22's
          decoded path, Kodi 21's raw one -->
     <variable name="VideoManagerPath">

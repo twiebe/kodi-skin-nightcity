@@ -331,25 +331,51 @@ def test_back_from_a_chain_opens_the_cast_row():
         assert stand_in.findtext(move) == '602', move
 
 
-def _stats_lines():
+def _stats_columns():
+    """{column heading: {key: FactLine params}} of the stats for nerds."""
     tree = parse(ROOT / '1080i' / 'DialogPlayerProcessInfo.xml')
-    return {dict((p.get('name'), p.get('value')) for p in inc.iter('param'))['key']:
-            dict((p.get('name'), p.get('value')) for p in inc.iter('param'))
-            for inc in tree.iter('include') if inc.get('content') == 'FactLine'}
+    columns = {}
+    for group in tree.iter('control'):
+        if group.get('type') != 'grouplist':
+            continue
+        heading = group.find('control').find("include/param[@name='text']").get('value')
+        columns[heading] = {}
+        for inc in group.findall('include'):
+            params = {p.get('name'): p.get('value') for p in inc.iter('param')}
+            columns[heading][params['key']] = params
+    return columns
+
+
+def test_stats_show_source_playback_and_output():
+    """Three columns: what the file holds, how it plays, what goes out and the system."""
+    columns = _stats_columns()
+    assert list(columns) == ['source', 'playback', 'output']
+    assert list(columns['source']) == ['video', 'hdr', 'dv', 'dv meta', 'audio', 'language']
+    assert list(columns['playback']) == ['decoder', 'pixels', 'deinterlace', 'audio', 'vs10', 'dv backend', 'cache', 'speed']
+    assert list(columns['output']) == ['display', 'eotf', 'colour', 'aml fps', 'cpu clock', 'memory']
+
+
+def test_stats_lines_of_coreelec_go_without_a_value():
+    """CoreELEC's Kodi (and pannal's fork) name Dolby Vision, VS10, the kernel module and the
+    HDMI output; elsewhere those lines are gone, not empty."""
+    columns = _stats_columns()
+    for column, key, label in (('source', 'dv', 'video.source.dovi.profile'),
+                               ('source', 'dv meta', 'video.dovi.meta.version'),
+                               ('playback', 'vs10', 'amlogic.vs10.mode'),
+                               ('playback', 'dv backend', 'amlogic.dv.backend'),
+                               ('output', 'eotf', 'amlogic.eoft_gamut'),
+                               ('output', 'aml fps', 'amlogic.video.fps.info')):
+        line = columns[column][key]
+        assert line['visible'] == '!String.IsEmpty(Player.Process({}))'.format(label), key
+    assert columns['playback']['dv backend']['value'] == '$INFO[Player.Process(amlogic.dv.backend)]'
 
 
 def test_stats_name_the_dolby_vision_profile_on_kodi_22():
-    """Kodi 22's VideoPlayer.HdrDetail (DV profile and layer, 8.4, 7FEL) after the HDR type; only
-    there and only with HDR, Kodi 21 has no such label."""
-    hdr = _stats_lines()['hdr']
-    assert hdr['value'].startswith('$VAR[PlayerHdr]') and '$INFO[VideoPlayer.HdrDetail' in hdr['value']
-    assert hdr['visible'] == '$EXP[KodiPiers] + !String.IsEmpty(VideoPlayer.HdrType)'
-
-
-def test_the_stats_panel_grows_by_the_hdr_line_only():
-    """Kodi 21 and SDR keep the panel as it was: its back only grows with the hdr line."""
-    tree = parse(ROOT / '1080i' / 'DialogPlayerProcessInfo.xml')
-    backs = {img.findtext('visible'): img.findtext('height')
-             for img in tree.iter('control') if img.get('type') == 'image'}
-    hdr = _stats_lines()['hdr']['visible']
-    assert backs == {'![{}]'.format(hdr): '380', hdr: '432'}
+    """The source's HDR type: CoreELEC's own label where it has one, else Kodi 22's
+    VideoPlayer.HdrDetail (DV profile and layer, 8.4, 7FEL) after the type, else Kodi 21's type."""
+    assert _stats_columns()['source']['hdr']['value'] == '$VAR[StatsHdr]'
+    var = next(v for v in parse(ROOT / '1080i' / 'Variables.xml').iter('variable') if v.get('name') == 'StatsHdr')
+    assert [(v.get('condition'), v.text) for v in var] == [
+        ('!String.IsEmpty(Player.Process(video.source.hdr.type))', '$INFO[Player.Process(video.source.hdr.type)]'),
+        ('$EXP[KodiPiers]', '$VAR[PlayerHdr]$INFO[VideoPlayer.HdrDetail,  profile ,]'),
+        (None, '$VAR[PlayerHdr]')]
