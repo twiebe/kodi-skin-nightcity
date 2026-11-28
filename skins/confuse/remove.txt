@@ -4,3 +4,5 @@ fonts/Rajdhani-OFL.txt
 fonts/ShareTechMono-OFL.txt
 media/ui/petrol_glow.png
 media/ui/dogear.png
+colors/greenphosphor.xml
+colors/amberphosphor.xml

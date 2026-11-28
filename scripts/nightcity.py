@@ -1831,7 +1831,7 @@ def osd_hide(current, step):
 
 
 # names a scheme shows under, where its file name is not it (Variables.xml ColourSchemeLabel)
-COLOUR_NAMES = {'tokyonight': 'Tokyo Night'}
+COLOUR_NAMES = {'tokyonight': 'Tokyo Night', 'greenphosphor': 'Green Phosphor', 'amberphosphor': 'Amber Phosphor'}
 
 
 def colour_choices(files, current, default_name='Default'):
