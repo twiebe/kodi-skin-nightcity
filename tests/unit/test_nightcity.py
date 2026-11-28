@@ -1570,6 +1570,17 @@ def test_search_clear_forgets_the_terms(monkeypatch, tmp_path):
     assert all(not window.props.get('nc.search.recent.{}'.format(n)) for n in range(1, nightcity.RECENT + 1))
 
 
+def test_search_clear_from_the_search_page_puts_the_focus_on_the_field(monkeypatch, tmp_path):
+    """The Clear after the terms on the search page: its row hides, the focus goes to the field;
+    from the skin settings the focus stays where it is."""
+    window, path, _ = _search_env(monkeypatch, tmp_path)
+    fake = __import__('sys').modules['xbmc']
+    nightcity.search_clear()
+    assert fake.builtins == []
+    nightcity.search_clear('home')
+    assert fake.builtins == ['SetFocus(9750)']
+
+
 def test_switching_off_clears_the_terms(monkeypatch, tmp_path):
     _, path, _ = _search_env(monkeypatch, tmp_path, forget=True)
     nightcity.search_forget()

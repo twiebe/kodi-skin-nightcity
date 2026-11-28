@@ -1,7 +1,7 @@
 import time
 import pytest
 
-from conftest import action, builtin, cond, info, wait_for
+from conftest import action, builtin, cond, info, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -102,6 +102,25 @@ def test_search_recent_tab_searches_again(home):
     action('select')
     wait_for('String.IsEqual(Window(Home).Property(nc.search),Kdev)')
     wait_for('Integer.IsGreater(Container(9702).NumItems,0)', timeout=15)
+
+
+def test_clear_after_the_recent_terms_forgets_them(home):
+    """Right from the last term reaches Clear; OK forgets the terms, the row hides and the focus
+    goes to the search field."""
+    focus_tab('search')
+    builtin('NotifyAll(nightcity,search:Kdev)')
+    wait_for('String.IsEqual(Window(Home).Property(nc.search.recent.1),Kdev)')
+    builtin('NotifyAll(nightcity,search:Kdev Beta)')
+    wait_for('String.IsEqual(Window(Home).Property(nc.search.recent.2),Kdev)')
+    builtin('SetFocus(9772)')
+    wait_for('Control.HasFocus(9772)')
+    action('right')
+    wait_for('Control.HasFocus(9776)')
+    screenshot('search-clear-before')
+    action('select')
+    wait_for('String.IsEmpty(Window(Home).Property(nc.search.recent.1))')
+    wait_for('Control.HasFocus(9750) + !Control.IsVisible(9776) + !Control.IsVisible(9771)')
+    screenshot('search-clear-after')
 
 
 def test_settings_page_opens_settings(home):

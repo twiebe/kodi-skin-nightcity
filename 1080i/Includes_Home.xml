@@ -1118,6 +1118,14 @@
                     <param name="onclick" value="NotifyAll(nightcity,search_recent:5)"/>
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.5))"/>
                 </include>
+                <!-- after the terms, Right from the last: forgets them all, as the skin settings'
+                     Clear search history (Main menu); the row hides, the focus goes to the field -->
+                <include content="TabButton">
+                    <param name="id" value="9776"/>
+                    <param name="label" value="$LOCALIZE[192]"/>
+                    <param name="onclick" value="NotifyAll(nightcity,search_clear:home)"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))"/>
+                </include>
             </control>
         </control>
     </include>

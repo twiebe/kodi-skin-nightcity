@@ -1782,8 +1782,9 @@ def search(term=None):
     _show_search(home, term, history, stagger=True)
 
 
-def search_clear():
-    """Forget the remembered terms (skin settings, main menu)."""
+def search_clear(where=''):
+    """Forget the remembered terms (skin settings, main menu; WHERE home: the Clear after the terms
+    on the search page, whose row hides, so the focus goes to the search field)."""
     import os
     try:
         os.remove(_search_file())
@@ -1792,6 +1793,9 @@ def search_clear():
     home = _home()
     for n in range(1, RECENT + 1):
         home.setProperty('nc.search.recent.{}'.format(n), '')
+    if where == 'home':
+        import xbmc
+        xbmc.executebuiltin('SetFocus(9750)')
 
 
 def search_forget():
