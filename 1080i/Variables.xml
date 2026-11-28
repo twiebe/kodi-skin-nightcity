@@ -1217,9 +1217,11 @@
     <variable name="SearchPath_tmdb_tvshows">
         <value condition="String.IsEqual(Window(Home).Property(nc.page),search) + Skin.TimerIsRunning(nc_search_page) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_search_page),2)">$INFO[Window(Home).Property(nc.search.tmdb_tvshows)]</value>
     </variable>
-    <!-- the current colour scheme of the skin; Kodi names the default SKINDEFAULT -->
+    <!-- the current colour scheme of the skin by its name, as the tour's swatches name it; Kodi
+         names the default (colors/defaults.xml) SKINDEFAULT, its name is the look's -->
     <variable name="ColourSchemeLabel">
-        <value condition="String.IsEqual(Skin.CurrentColourTheme,SKINDEFAULT) | String.IsEmpty(Skin.CurrentColourTheme)">$LOCALIZE[571]</value>
+        <value condition="String.IsEqual(Skin.CurrentColourTheme,SKINDEFAULT) | String.IsEqual(Skin.CurrentColourTheme,defaults) | String.IsEmpty(Skin.CurrentColourTheme)">$VAR[DefaultColourName]</value>
+        <value condition="String.IsEqual(Skin.CurrentColourTheme,tokyonight)">Tokyo Night</value>
         <value>[CAPITALIZE]$INFO[Skin.CurrentColourTheme][/CAPITALIZE]</value>
     </variable>
     <!-- the tour (Custom_1120_Onboarding.xml): its kicker, the text of each page with its why

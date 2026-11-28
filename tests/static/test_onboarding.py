@@ -181,3 +181,18 @@ def test_the_text_shows_each_page_with_its_why():
         why = '[CR][CR][COLOR text_dim]$LOCALIZE[{}][/COLOR]'.format(WHY[page]) if page in WHY else ''
         expected.append((PAGE.format(page), '$LOCALIZE[{}]{}'.format(body, why)))
     assert values == expected
+
+
+def test_the_colours_are_named_as_the_swatches_name_them():
+    """Colours on the last page and in the skin settings name the look, as its swatch does: the
+    default is Netrunner in Nightcity, not Kodi's Default."""
+    import xml.etree.ElementTree as ET
+    root = ROOT
+    var = next(v for v in ET.parse(root / '1080i' / 'Variables.xml').getroot().iter('variable')
+               if v.get('name') == 'ColourSchemeLabel')
+    values = {v.get('condition', ''): v.text for v in var.findall('value')}
+    assert any('SKINDEFAULT' in c and t == '$VAR[DefaultColourName]' for c, t in values.items())
+    assert any('tokyonight' in c and t == 'Tokyo Night' for c, t in values.items())
+    look = next(v for v in ET.parse(root / '1080i' / 'Includes_Look.xml').getroot().iter('variable')
+                if v.get('name') == 'DefaultColourName')
+    assert look.findtext('value') == 'Netrunner'
