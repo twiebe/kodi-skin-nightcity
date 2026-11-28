@@ -34,15 +34,39 @@
                 <param name="rowwidth" value="1320"/>
                 <param name="inset" value="10"/>
             </include>
+            <!-- the thumbs view: Kodi shows it instead of 450 when a quarter of the items are
+                 files and it browses for images (Choose thumbnail: current, none, browse) -->
             <control type="panel" id="451">
-                <left>-4000</left>
-                <width>10</width>
-                <height>10</height>
-                <itemlayout width="10" height="10"/>
-                <focusedlayout width="10" height="10"/>
+                <left>16</left>
+                <top>130</top>
+                <width>1368</width>
+                <height>644</height>
+                <ondown>9000</ondown>
+                <scrolltime tween="quadratic">200</scrolltime>
+                <orientation>vertical</orientation>
+                <preloaditems>2</preloaditems>
+                <itemlayout width="264" height="322">
+                    <control type="group">
+                        <left>24</left>
+                        <top>24</top>
+                        <include content="ImageCard">
+                            <param name="dim" value="Control.HasFocus(451)"/>
+                        </include>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="264" height="322">
+                    <control type="group">
+                        <left>24</left>
+                        <top>24</top>
+                        <include content="ImageCard">
+                            <param name="focused" value="Control.HasFocus(451)"/>
+                        </include>
+                    </control>
+                </focusedlayout>
             </control>
             <control type="grouplist" id="9000">
-                <onup>450</onup>
+                <onup condition="Control.IsVisible(451)">451</onup>
+                <onup condition="!Control.IsVisible(451)">450</onup>
                 <left>30</left>
                 <top>810</top>
                 <width>1340</width>

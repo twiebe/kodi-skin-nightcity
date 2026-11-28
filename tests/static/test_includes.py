@@ -724,6 +724,29 @@ def test_file_browser_hides_disabled_buttons():
         assert visible == 'Control.IsEnabled({})'.format(bid), bid
 
 
+def test_file_browser_shows_thumbs_view():
+    """Choose thumbnail (a favourite, a library item) opens the browser in its thumbs view 451
+    (Kodi picks it when a quarter of the items are files): parked off screen, it took the focus
+    unseen and only the path line moved. It is a grid of cards in the frame, with the art Kodi
+    gives (current thumb) or the label, Down leads to the buttons and Up back to it."""
+    import xml.etree.ElementTree as ET
+    root = ET.parse(ROOT / '1080i' / 'FileBrowser.xml').getroot()
+    panel = next(c for c in root.iter('control') if c.get('id') == '451')
+    assert panel.get('type') == 'panel'
+    left, top = int(panel.findtext('left')), int(panel.findtext('top'))
+    width, height = int(panel.findtext('width')), int(panel.findtext('height'))
+    assert 0 <= left and left + width <= 1400 and 128 <= top and top + height <= 800
+    assert panel.findtext('ondown') == '9000'
+    for tag in ('itemlayout', 'focusedlayout'):
+        layout = panel.find(tag)
+        assert int(layout.get('width')) >= 200 and int(layout.get('height')) >= 200, tag
+        text = ET.tostring(layout, encoding='unicode')
+        assert 'ImageCard' in text, tag
+    buttons = next(c for c in root.iter('control') if c.get('id') == '9000')
+    ups = {u.get('condition'): u.text for u in buttons.findall('onup')}
+    assert ups == {'Control.IsVisible(451)': '451', '!Control.IsVisible(451)': '450'}
+
+
 def test_search_hint_dark_on_focus():
     """The hint in the empty search field takes the focus text colour like every other focused
     label; only without focus it is muted."""

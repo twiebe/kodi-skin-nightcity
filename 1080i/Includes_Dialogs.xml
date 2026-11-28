@@ -65,6 +65,53 @@
         </definition>
     </include>
 
+    <!-- A square card of an image dialog (the file browser's thumbs view): the image's thumb,
+         its name under it; without a thumb (Kodi's Default*.png icons are not in the skin) the
+         name in the card -->
+    <include name="ImageCard">
+        <param name="focused" default="false"/>
+        <param name="dim" default="false"/>
+        <definition>
+            <control type="group">
+                <include content="CutCard">
+                    <param name="width" value="200"/>
+                    <param name="height" value="200"/>
+                    <param name="mask" value="ui/mask_200x200.png"/>
+                    <param name="glowheight" value="248"/>
+                    <param name="image" value="$INFO[ListItem.Art(thumb)]"/>
+                    <param name="focused" value="$PARAM[focused]"/>
+                    <param name="dim" value="$PARAM[dim]"/>
+                    <!-- the faint frame of an unfocused card: the card's fill is the dialog's -->
+                    <control type="image">
+                        <width>200</width>
+                        <height>200</height>
+                        <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                    </control>
+                    <control type="textbox">
+                        <left>16</left>
+                        <top>16</top>
+                        <width>168</width>
+                        <height>168</height>
+                        <font>font_label</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+                    </control>
+                </include>
+                <control type="label">
+                    <top>214</top>
+                    <width>200</width>
+                    <height>30</height>
+                    <font>font_small</font>
+                    <textcolor>text_dim</textcolor>
+                    <selectedcolor>text_dim</selectedcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+                </control>
+            </control>
+        </definition>
+    </include>
+
     <!-- Vertical list with label and right-aligned label2, focused row a cyan cut fill, the current
          value (ListItem.IsSelected) in state_text with a slim dark blue bar at the row's left edge.
          Children of the include (static <content>, navigation) go into the list. -->
