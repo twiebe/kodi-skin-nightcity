@@ -1839,6 +1839,38 @@ def colours():
         _rpc('Settings.SetSettingValue', setting='lookandfeel.skincolors', value=values[chosen])
 
 
+FONT_ADDON = 'resource.font.nightcity'
+ALL_SCRIPTS = 'All scripts'  # the fontset of Font.xml whose fonts the font add-on brings
+
+
+def all_scripts():
+    """Turn the All scripts fontset on or off (skin settings, experimental). Its fonts come from
+    the font add-on: missing, Kodi offers to install it (InstallAddon asks and installs before it
+    returns); installed but disabled, it is enabled. Kodi keeps the fontset under Interface."""
+    import xbmc
+    import xbmcgui
+    if _rpc('Settings.GetSettingValue', setting='lookandfeel.font')['value'] == ALL_SCRIPTS:
+        _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value='Default')
+        return
+    if not _font_addon_ready():
+        xbmcgui.Dialog().notification(xbmc.getLocalizedString(31776), xbmc.getLocalizedString(31777),
+                                      xbmcgui.NOTIFICATION_WARNING)
+        return
+    _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=ALL_SCRIPTS)
+
+
+def _font_addon_ready():
+    import xbmc
+    try:
+        details = _rpc('Addons.GetAddonDetails', addonid=FONT_ADDON, properties=['enabled'])
+    except RuntimeError:  # not installed
+        xbmc.executebuiltin('InstallAddon({})'.format(FONT_ADDON), True)
+        return xbmc.getCondVisibility('System.HasAddon({})'.format(FONT_ADDON))
+    if not details['addon']['enabled']:
+        _rpc('Addons.SetAddonEnabled', addonid=FONT_ADDON, enabled=True)
+    return True
+
+
 def search_recent(n):
     """Search again for remembered term n (1 = latest)."""
     history = _search_history()
@@ -3631,7 +3663,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'back_to_start': back_to_start, 'settings_return': settings_return, 'trailer': trailer,
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
-            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours,
+            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts,
             'streams_watch': streams_watch, 'section_pick': section_pick,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,

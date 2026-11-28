@@ -1451,6 +1451,14 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Druk dit vir die eerste bladsy van Tuis. Hou dit in vir die kitskieslys."
 
+msgctxt "#31776"
+msgid "All scripts (experimental)"
+msgstr "Alle skrifte (eksperimenteel)"
+
+msgctxt "#31777"
+msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
+msgstr "Benodig die byvoeging Nightcity Hybrid Font, wat nie geïnstalleer is nie."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "hou in"

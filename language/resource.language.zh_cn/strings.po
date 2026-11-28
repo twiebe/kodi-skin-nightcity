@@ -1451,6 +1451,14 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "按下转到主页的第一页，按住打开快捷菜单。"
 
+msgctxt "#31776"
+msgid "All scripts (experimental)"
+msgstr "所有文字（实验性）"
+
+msgctxt "#31777"
+msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
+msgstr "需要附加组件 Nightcity Hybrid Font，但尚未安装。"
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "长按"

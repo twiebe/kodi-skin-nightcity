@@ -1451,6 +1451,14 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Stiskněte pro první stránku Domů. Podržte pro rychlou nabídku."
 
+msgctxt "#31776"
+msgid "All scripts (experimental)"
+msgstr "Všechna písma (experimentální)"
+
+msgctxt "#31777"
+msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
+msgstr "Vyžaduje doplněk Nightcity Hybrid Font, který není nainstalován."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "podržet"

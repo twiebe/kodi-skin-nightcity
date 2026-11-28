@@ -1451,6 +1451,14 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Premilo per la prima pagina di Home. Tienilo premuto per il menu rapido."
 
+msgctxt "#31776"
+msgid "All scripts (experimental)"
+msgstr "Tutte le scritture (sperimentale)"
+
+msgctxt "#31777"
+msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
+msgstr "Richiede l'add-on Nightcity Hybrid Font, che non è installato."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "tieni"

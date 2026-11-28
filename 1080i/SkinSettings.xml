@@ -179,13 +179,13 @@
                     <visible>!String.IsEmpty(Window(Home).Property(nc.search.recent.1))</visible>
                     <onclick>NotifyAll(nightcity,search_clear)</onclick>
                 </control>
-                <!-- the look: the colour scheme, no category of its own (the focus glow is always on). One group under a separator
+                <!-- the look: the colour scheme and the fonts, no category of its own (the focus glow is always on). One group under a separator
                      and a heading: a grouplist stops at a label, the group takes the focus and
                      hands it to the toggle. Like the padded rows in it the group is 10 px
                      larger on each side; what does not glow stands 10 px in. -->
                 <control type="group" id="600">
                     <width>1260</width>
-                    <height>125</height>
+                    <include>LookAppearanceRows</include>
                     <control type="image">
                         <left>10</left>
                         <top>10</top>
@@ -208,6 +208,23 @@
                         <onclick>NotifyAll(nightcity,colours)</onclick>
                         <onup condition="Control.IsVisible(515)">515</onup>
                         <onup condition="!Control.IsVisible(515)">514</onup>
+                        <ondown>604</ondown>
+                        <onleft>9005</onleft>
+                        <onright>noop</onright>
+                    </control>
+                    <!-- experimental: the All scripts fontset of Font.xml, whose fonts come from the
+                         add-on resource.font.nightcity; the script offers to install it. Kodi keeps
+                         the fontset under Interface, as the colour scheme. A look without the
+                         fontset (Confuse) has no row (LookAllScripts) -->
+                    <control type="radiobutton" id="604">
+                        <top>125</top>
+                        <width>1260</width>
+                        <include>SettingsToggleLook</include>
+                        <visible>$EXP[LookAllScripts]</visible>
+                        <label>$LOCALIZE[31776]</label>
+                        <selected>String.IsEqual(Skin.Font,All scripts)</selected>
+                        <onclick>NotifyAll(nightcity,all_scripts)</onclick>
+                        <onup>602</onup>
                         <ondown>noop</ondown>
                         <onleft>9005</onleft>
                         <onright>noop</onright>

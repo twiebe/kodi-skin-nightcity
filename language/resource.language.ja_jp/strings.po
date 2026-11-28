@@ -1451,6 +1451,14 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "押すとホームの最初のページへ。長押しでクイックメニューを開きます。"
 
+msgctxt "#31776"
+msgid "All scripts (experimental)"
+msgstr "すべての文字体系（実験的）"
+
+msgctxt "#31777"
+msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
+msgstr "アドオン Nightcity Hybrid Font が必要ですが、インストールされていません。"
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "長押し"

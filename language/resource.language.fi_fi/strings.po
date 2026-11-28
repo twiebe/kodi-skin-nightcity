@@ -1451,6 +1451,14 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Paina Kodin ensimmäiselle sivulle. Pidä painettuna pikavalikkoa varten."
 
+msgctxt "#31776"
+msgid "All scripts (experimental)"
+msgstr "Kaikki kirjoitusjärjestelmät (kokeellinen)"
+
+msgctxt "#31777"
+msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
+msgstr "Vaatii lisäosan Nightcity Hybrid Font, jota ei ole asennettu."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "pidä"

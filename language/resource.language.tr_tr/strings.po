@@ -1451,6 +1451,14 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Ana sayfanın ilk sayfası için bas. Hızlı menü için basılı tut."
 
+msgctxt "#31776"
+msgid "All scripts (experimental)"
+msgstr "Tüm yazı sistemleri (deneysel)"
+
+msgctxt "#31777"
+msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
+msgstr "Nightcity Hybrid Font eklentisi gerekiyor, ancak yüklü değil."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "basılı tut"

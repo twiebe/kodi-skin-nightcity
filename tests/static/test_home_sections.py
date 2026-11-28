@@ -517,7 +517,7 @@ def test_main_menu_category_holds_the_look_under_appearance():
     labels = [k.findtext('label') for k in area.iter('control') if k.get('type') == 'label']
     assert '$LOCALIZE[480]' in labels
     ids = [k.get('id') for k in area.iter('control') if k.get('id')]
-    assert ids[-1] == '602'
+    assert ids[-2:] == ['602', '604']
     assert '601' not in controls(page_window())
 
 
@@ -538,8 +538,19 @@ def test_main_menu_category_picks_the_colour_scheme():
     assert row.findtext('onclick') == 'NotifyAll(nightcity,colours)'
     assert row.findtext('label2') == '$VAR[ColourSchemeLabel]'
     assert [o.text for o in row.findall('onup')] == ['515', '514']
-    assert [row.findtext(d) for d in ('ondown', 'onleft')] == ['noop', '9005']
+    assert [row.findtext(d) for d in ('ondown', 'onleft')] == ['604', '9005']
     assert len(row.findall('ondown')) == 1
+
+
+def test_main_menu_category_toggles_all_scripts():
+    """Under the colour scheme: the All scripts fontset on or off (script all_scripts), shown on
+    while Kodi has it set. Confuse has no such fontset and hides the row."""
+    row = controls(page_window())['604']
+    assert row.get('type') == 'radiobutton'
+    assert row.findtext('onclick') == 'NotifyAll(nightcity,all_scripts)'
+    assert row.findtext('selected') == 'String.IsEqual(Skin.Font,All scripts)'
+    assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', 'noop', '9005']
+    assert 'All scripts' in {fs.get('id') for fs in parse(ROOT / '1080i' / 'Font.xml').iter('fontset')}
 
 
 def test_settings_page_fills_the_defaults_on_load():

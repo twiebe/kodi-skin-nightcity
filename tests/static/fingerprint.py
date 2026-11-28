@@ -7,7 +7,8 @@ adds defaultcontrol, menucontrol and on* tags. The window is built once with no 
 once more for each skin setting its include conditions ask for; what those add is marked "with
 <settings>: <line>".
 Controls without id and focus are look and stay out, as do the $VAR definitions of
-Includes_Look.xml (they are not part of a window)."""
+Includes_Look.xml (they are not part of a window). A $EXP[...] in a condition is written out: an
+expression a look defines differently changes what the window does."""
 import difflib
 import functools
 import hashlib
@@ -22,6 +23,7 @@ NOT_WINDOWS = {'Font.xml', 'Variables.xml'}
 DEVIATION = re.compile(r'^- `(.+?)`: (\S.*)$')
 LAYOUTS = ('itemlayout', 'focusedlayout')
 HAS_SETTING = re.compile(r'Skin\.HasSetting\(([^)]+)\)$')
+EXP = re.compile(r'\$EXP\[(\w+)\]')
 
 
 def _text(el):
@@ -37,6 +39,22 @@ def _tag(el):
     return el.tag + ''.join('[{}={}]'.format(k, v) for k, v in sorted(el.attrib.items()))
 
 
+def _expressions(layout):
+    """name: condition of every <expression> in the layout's files."""
+    found = {}
+    for path in sorted(layout.glob('*.xml')):
+        for el in ET.parse(path).getroot().iter('expression'):
+            found[el.get('name')] = ' '.join((el.text or '').split())
+    return found
+
+
+def _expand(text, expressions, depth=0):
+    """`text` with each $EXP[name] replaced by [its condition], nested ones too."""
+    if depth > 10 or '$EXP[' not in text:
+        return text
+    return _expand(EXP.sub(lambda m: '[{}]'.format(expressions.get(m.group(1), m.group(0))), text), expressions, depth + 1)
+
+
 def _line(control, chain):
     parts = [control.get('type', ''), control.get('id', '')]
     parts += ['{}={}'.format(_tag(c), _text(c)) for c in control if _is_action(c.tag) or c.tag == 'pagecontrol']
@@ -49,22 +67,22 @@ def _line(control, chain):
     return ' | '.join(parts)
 
 
-def _walk(parent, chain, out):
+def _walk(parent, chain, out, expressions):
     for control in parent.findall('control'):
-        here = chain + ['{}: {}'.format(_tag(c), _text(c)) for c in control if c.tag in ('visible', 'enable')]
+        here = chain + ['{}: {}'.format(_tag(c), _expand(_text(c), expressions)) for c in control if c.tag in ('visible', 'enable')]
         if control.get('id') or control.get('type') in navigation.FOCUSABLE:
             out.append(_line(control, here))
-        _walk(control, here, out)
+        _walk(control, here, out, expressions)
         for layout in LAYOUTS:
             for lay in control.findall(layout):
-                _walk(lay, here + [layout], out)
+                _walk(lay, here + [layout], out, expressions)
 
 
-def _lines(window):
+def _lines(window, expressions=None):
     out = ['window | {}={}'.format(_tag(c), _text(c)) for c in window if c.tag in ('defaultcontrol', 'menucontrol') or _is_action(c.tag)]
     controls = window.find('controls')
     if controls is not None:
-        _walk(controls, [], out)
+        _walk(controls, [], out, expressions or {})
     return out
 
 
@@ -135,8 +153,11 @@ def _sha(data):
 
 @functools.lru_cache(maxsize=None)
 def _definition_hashes(layout, stamp):
-    """Hash of each include definition of `layout` as text, by name."""
-    return {name: _sha(ET.tostring(el)) for name, el in navigation._definitions(layout).items()}
+    """Hash of each include definition of `layout` as text, by name, and of all its expressions
+    under $EXP: a build expands $EXP[...] in conditions (_expand), so they key it too."""
+    hashes = {name: _sha(ET.tostring(el)) for name, el in navigation._definitions(layout).items()}
+    hashes['$EXP'] = _sha(json.dumps(_expressions(layout), sort_keys=True).encode())
+    return hashes
 
 
 def _cache_file(layout, name):
@@ -191,7 +212,7 @@ def _fingerprint(layout, name, stamp):
         CACHE.mkdir(parents=True, exist_ok=True)
         path = _cache_file(layout, name)
         tmp = path.with_suffix('.{}'.format(id(lines)))
-        entry = {'used': {n: hashes[n] for n in sorted(used)}, 'lines': lines}
+        entry = {'used': {n: hashes[n] for n in sorted(used | {'$EXP'})}, 'lines': lines}
         tmp.write_text(json.dumps([entry] + _entries(layout, name)[:7]), encoding='utf-8')
         tmp.replace(path)
     except OSError:
@@ -203,8 +224,9 @@ def _build(layout, name):
     """Behaviour lines of window `name` in the 1080i folder `layout`; empty when it has no such file.
     First the window with no skin setting set, then, for each way an include condition of it can be
     made true by skin settings, the lines that setting adds, marked 'with <settings>: <line>'."""
+    expressions = _expressions(layout)
     window, conditions = _load_recording(name, layout, {})
-    out = _lines(window)
+    out = _lines(window, expressions)
     known = set(out)
     todo, done, asked = [({}, conditions)], set(), set(conditions)
     while todo:
@@ -216,7 +238,7 @@ def _build(layout, name):
                 done.add(key)
                 window, more = _load_recording(name, layout, found)
                 label = 'with ' + ', '.join('{}={}'.format(k, v) for k, v in key) + ': '
-                for line in _lines(window):
+                for line in _lines(window, expressions):
                     if line not in known:
                         known.add(line)
                         out.append(label + line)

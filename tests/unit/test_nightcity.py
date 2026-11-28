@@ -109,8 +109,11 @@ class FakeXbmc:
     def getInfoLabel(self, label):
         return self.labels.get(label, '')
 
-    def executebuiltin(self, command):
+    def executebuiltin(self, command, wait=False):
         self.builtins.append(command)
+
+    def getLocalizedString(self, id):
+        return '#{}'.format(id)
 
     class Monitor:
         def waitForAbort(self, timeout):
@@ -3536,3 +3539,71 @@ def test_service_notes_its_version_and_sees_an_update(monkeypatch, installed, pe
     nightcity.wait_for_commands()
     assert window.props['nc.service.version'] == '0.4.106'
     assert window.props.get('nc.update.pending') == pending
+
+
+class FakeFontKodi:
+    """Kodi for all_scripts: the font setting and the font add-on (None: not installed)."""
+
+    def __init__(self, font, addon, installable=True):
+        self.font, self.addon, self.installable, self.notes = font, addon, installable, []
+
+    def rpc(self, method, **params):
+        if method == 'Settings.GetSettingValue':
+            return {'value': self.font}
+        if method == 'Settings.SetSettingValue':
+            self.font = params['value']
+            return True
+        if method == 'Addons.GetAddonDetails':
+            if self.addon is None:
+                raise RuntimeError('Addons.GetAddonDetails: invalid params')
+            return {'addon': {'addonid': params['addonid'], 'enabled': self.addon == 'enabled'}}
+        if method == 'Addons.SetAddonEnabled':
+            self.addon = 'enabled' if params['enabled'] else 'disabled'
+            return 'OK'
+        raise AssertionError(method)
+
+    def install(self, fake):
+        """InstallAddon: Kodi asks, then installs before the builtin returns."""
+        def executebuiltin(command, wait=False):
+            fake.builtins.append(command)
+            if command == 'InstallAddon(resource.font.nightcity)' and self.installable:
+                self.addon = 'enabled'
+                fake.true.add('System.HasAddon(resource.font.nightcity)')
+        fake.executebuiltin = executebuiltin
+
+
+def _font_kodi(monkeypatch, font, addon, installable=True):
+    import types
+    kodi = FakeFontKodi(font, addon, installable)
+    fake = FakeXbmc({'System.HasAddon(resource.font.nightcity)'} if addon == 'enabled' else set(), {})
+    kodi.install(fake)
+    gui = types.SimpleNamespace(NOTIFICATION_WARNING='warning',
+                                Dialog=lambda: types.SimpleNamespace(notification=lambda *a: kodi.notes.append(a)))
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setitem(sys.modules, 'xbmcgui', gui)
+    monkeypatch.setattr(nightcity, '_rpc', kodi.rpc)
+    return kodi, fake
+
+
+@pytest.mark.parametrize('addon', ['enabled', 'disabled', None])
+def test_all_scripts_on_brings_the_font_addon(monkeypatch, addon):
+    kodi, fake = _font_kodi(monkeypatch, 'Default', addon)
+    nightcity.COMMANDS['all_scripts']()
+    assert kodi.font == 'All scripts' and kodi.addon == 'enabled'
+    assert fake.builtins == (['InstallAddon(resource.font.nightcity)'] if addon is None else [])
+    assert kodi.notes == []
+
+
+def test_all_scripts_without_the_addon_stays_off_and_says_why(monkeypatch):
+    """Declined in Kodi's dialog, or in no repository: the fontset would show arial.ttf."""
+    kodi, fake = _font_kodi(monkeypatch, 'Default', None, installable=False)
+    nightcity.COMMANDS['all_scripts']()
+    assert kodi.font == 'Default'
+    assert kodi.notes == [('#31776', '#31777', 'warning')]
+
+
+@pytest.mark.parametrize('addon', ['enabled', None])
+def test_all_scripts_off_goes_back_to_the_default_fontset(monkeypatch, addon):
+    kodi, fake = _font_kodi(monkeypatch, 'All scripts', addon)
+    nightcity.COMMANDS['all_scripts']()
+    assert kodi.font == 'Default' and fake.builtins == []

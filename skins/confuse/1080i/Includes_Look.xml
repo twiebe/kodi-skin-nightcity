@@ -772,4 +772,11 @@
         <param name="align"/>
         <definition/>
     </include>
+
+    <!-- The appearance group of the skin settings: the colour scheme only. Font.xml has no All
+         scripts fontset here, the hybrid font is drawn to sit with Rajdhani, not Manrope -->
+    <include name="LookAppearanceRows">
+        <height>125</height>
+    </include>
+    <expression name="LookAllScripts">false</expression>
 </includes>

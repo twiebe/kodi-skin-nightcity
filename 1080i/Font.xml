@@ -216,4 +216,108 @@
             <size>27</size>
         </font>
     </fontset>
+    <!-- every script in one font, whatever Kodi's language (skin settings, All scripts): the
+         fonts of the add-on resource.font.nightcity, RetroUI with Greek, Cyrillic, Vietnamese,
+         Japanese, Korean and Chinese added. Kodi finds a file it lacks in an installed font
+         add-on; without it a label falls back to arial.ttf. Two weights: SemiBold is Bold here,
+         the caps have no wide cut (no letter spacing). -->
+    <fontset id="All scripts" unicode="true">
+        <font>
+            <name>font_tiny</name>
+            <filename>NightcityHybrid-Medium.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font_small</name>
+            <filename>NightcityHybrid-Medium.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font_body</name>
+            <filename>NightcityHybrid-Medium.ttf</filename>
+            <size>30</size>
+        </font>
+        <font>
+            <name>font_label</name>
+            <filename>NightcityHybrid-Bold.ttf</filename>
+            <size>32</size>
+        </font>
+        <font>
+            <name>font_title</name>
+            <filename>NightcityHybrid-Bold.ttf</filename>
+            <size>44</size>
+        </font>
+        <font>
+            <name>font_hero</name>
+            <filename>NightcityHybrid-Bold.ttf</filename>
+            <size>76</size>
+        </font>
+        <font>
+            <name>font_wordmark</name>
+            <filename>NightcityHybrid-Bold.ttf</filename>
+            <size>128</size>
+        </font>
+        <font>
+            <name>font_caps</name>
+            <filename>NightcityHybrid-Bold.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font_caps_pill</name>
+            <filename>NightcityHybrid-Bold.ttf</filename>
+            <size>26</size>
+            <style>uppercase</style>
+        </font>
+        <!-- the underline: the add-on's line font for its Bold (build_fonts.py there) -->
+        <font>
+            <name>font_caps_line</name>
+            <filename>NightcityHybridLine-Bold.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font_caps_small</name>
+            <filename>NightcityHybrid-Bold.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font_num</name>
+            <filename>ShareTechMono-Regular.ttf</filename>
+            <size>28</size>
+        </font>
+        <font>
+            <name>font_num_small</name>
+            <filename>ShareTechMono-Regular.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font_clock</name>
+            <filename>ShareTechMono-Regular.ttf</filename>
+            <size>64</size>
+        </font>
+        <font>
+            <name>font_temp</name>
+            <filename>NightcityHybrid-Bold.ttf</filename>
+            <size>140</size>
+        </font>
+        <font>
+            <name>font10</name>
+            <filename>NightcityHybrid-Medium.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font12</name>
+            <filename>NightcityHybrid-Medium.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font13</name>
+            <filename>NightcityHybrid-Medium.ttf</filename>
+            <size>30</size>
+        </font>
+        <font>
+            <name>font14</name>
+            <filename>NightcityHybrid-Bold.ttf</filename>
+            <size>32</size>
+        </font>
+    </fontset>
 </fonts>

@@ -1451,6 +1451,14 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Nyomd meg a Kezdőlap első oldalához. Tartsd lenyomva a gyorsmenühöz."
 
+msgctxt "#31776"
+msgid "All scripts (experimental)"
+msgstr "Minden írásrendszer (kísérleti)"
+
+msgctxt "#31777"
+msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
+msgstr "A Nightcity Hybrid Font kiegészítő kell hozzá, de nincs telepítve."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "nyomva"

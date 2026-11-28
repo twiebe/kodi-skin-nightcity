@@ -1451,6 +1451,14 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Tekan untuk halaman pertama Beranda. Tahan untuk menu cepat."
 
+msgctxt "#31776"
+msgid "All scripts (experimental)"
+msgstr "Semua aksara (eksperimental)"
+
+msgctxt "#31777"
+msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
+msgstr "Memerlukan add-on Nightcity Hybrid Font, yang belum terpasang."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "tahan"

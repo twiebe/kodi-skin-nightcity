@@ -867,4 +867,12 @@
         </definition>
     </include>
 
+    <!-- The appearance group at the end of the skin settings' main menu category: the colour
+         scheme and the All scripts fontset of Font.xml -->
+    <include name="LookAppearanceRows">
+        <height>197</height>
+    </include>
+    <!-- the skin settings offer the All scripts fontset of Font.xml -->
+    <expression name="LookAllScripts">true</expression>
+
 </includes>
