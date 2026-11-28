@@ -44,10 +44,6 @@ def line_up():
     time.sleep(0.5)  # keys during the opening animation are lost
 
 
-OFF = pytest.mark.skip(reason='the tour is off for now (scripts/nightcity.py ONBOARD_ON)')
-
-
-@OFF
 @pytest.mark.skipif(not POOL, reason='restarts Kodi: on a pool only')
 def test_a_first_start_shows_the_tour_until_it_is_answered(clean):
     builtin('Skin.SetString(nc.onboard,)')
@@ -75,32 +71,27 @@ def test_the_pages_turn_and_done_ends_the_tour(clean):
     line_up()
     action('left')
     assert page() == '1'
-    for n in range(2, 11):
+    for n in range(2, 5):
         action('right')
         assert page() == str(n)
-        if n in (3, 4, 7, 8, 9):
-            time.sleep(0.5)
-            screenshot('onboarding-{}'.format(n))
+        time.sleep(0.6)
+        screenshot('onboarding-{}'.format(n))
     action('right')
-    assert page() == '10'
+    assert page() == '4'
     assert shows('Control.IsVisible(1126)') and not shows('Control.IsVisible(1127)')
     action('left')
-    assert page() == '9'
+    assert page() == '3'
+    # page 3 is about the hints: lit in pink
+    assert shows('Control.IsVisible(1136)') and not shows('Control.IsVisible(1126)')
     # OK goes on
     action('select')
-    assert page() == '10'
-    assert shows('Control.IsVisible(1129)') and shows('Control.IsVisible(1145)')
-    assert not shows('Control.IsVisible(1143)')
-    screenshot('onboarding-10')
-    # Down: the switches, then Done
-    action('down')
-    assert shows('Control.HasFocus(1130)')
-    action('down', 'down')
-    assert shows('Control.HasFocus(1132)')
+    assert page() == '4'
+    assert shows('Control.IsVisible(1145)') and not shows('Control.IsVisible(1143)')
+    # Down: straight to Done, no settings in the tour
     action('down')
     assert shows('Control.HasFocus(1145)')
     action('up')
-    assert shows('Control.HasFocus(1132)')
+    assert shows('Control.HasFocus(1121)')
     action('down', 'select', delay=0.5)
     wait_for('!Window.IsVisible(1120)')
     assert state() == 'done'
@@ -108,7 +99,7 @@ def test_the_pages_turn_and_done_ends_the_tour(clean):
 
 def test_ok_on_the_last_page_is_done(clean):
     line_up()
-    for _ in range(9):
+    for _ in range(3):
         action('right')
     action('select', delay=0.5)
     wait_for('!Window.IsVisible(1120)')
@@ -140,32 +131,6 @@ def test_skip_tour_ends_it_and_says_where_it_is(clean):
     screenshot('onboarding-skipped')
 
 
-def test_the_switches_of_the_last_page(clean):
-    plot = 'Skin.HasSetting(nc.osd.plot.off)'
-    forget = 'Skin.HasSetting(nc.search.forget)'
-    before = (shows(plot), shows(forget))
-    line_up()
-    for _ in range(9):
-        action('right')
-    action('down', 'down')
-    assert shows('Control.HasFocus(1131)')
-    action('select')
-    assert shows(plot) != before[0]
-    action('select')
-    assert shows(plot) == before[0]
-    action('down', 'select')
-    assert shows(forget) != before[1]
-    action('select')
-    assert shows(forget) == before[1]
-    # the colours: a choice dialog over the tour, Back keeps the tour
-    action('up', 'up', 'select')
-    wait_for('Window.IsVisible(selectdialog)')
-    action('back', delay=1)
-    wait_for('!Window.IsVisible(selectdialog)')
-    assert shows('Window.IsVisible(1120)') and shows('Control.HasFocus(1130)')
-
-
-@OFF
 def test_the_skin_settings_show_the_tour(clean):
     builtin('ActivateWindow(skinsettings)')
     wait_for('Window.IsActive(skinsettings)')
@@ -210,14 +175,3 @@ def test_the_news_of_the_same_start_wait_for_the_tour(clean):
         builtins('Skin.SetBool(nc.news.off)', 'Skin.SetString(nc.news.seen,{})'.format(seen),
                  'ClearProperty(nc.news.pending,home)')
 
-
-def test_off_the_skin_settings_offer_no_tour(home):
-    builtin('ActivateWindow(skinsettings)')
-    try:
-        wait_for('Window.IsActive(skinsettings)')
-        builtin('SetFocus(9008)')
-        wait_for('Control.IsVisible(900)')
-        assert not shows('Control.IsVisible(913)')
-    finally:
-        builtin('ReplaceWindow(Home)')
-        wait_for('Window.IsActive(home)')

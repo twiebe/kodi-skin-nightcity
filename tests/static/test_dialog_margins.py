@@ -37,7 +37,7 @@ DIALOGS = {
 SIDES = {
     'DialogSelect.xml': ('9001', '9001', GLOW),
     'DialogAddonSettings.xml': ('3', '5', GLOW),
-    'Custom_1120_Onboarding.xml': ('1129', '1140', GLOW),
+    'Custom_1120_Onboarding.xml': ('1140', '1140', GLOW),
     'DialogTextViewer.xml': ('5', '60', 0),
 }
 

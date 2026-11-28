@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The tour: ten pages on what Nightcity does differently, at the first start after an install
+<!-- The tour: four pages on what Nightcity does differently (a welcome, then three concepts), at the first start after an install
      or an update from a version without it (scripts/nightcity.py onboard_start, Timers.xml
      nc_onboard), and from the skin settings (onboard). Window(Home) property nc.onboard.mode:
      start (Remind me later, Skip tour) or settings (Close). Skin.String(nc.onboard) holds the
@@ -8,9 +8,9 @@
 
      The pages are the items of the list 1121, which holds the focus and draws nothing: Left and
      Right turn the pages (the page is the cursor), OK goes on, on the last page OK is Done. Down
-     leads to the switches of the last page, then to the buttons; Up comes back the same way and
-     does nothing on the pages, the top of the dialog. Each page has a drawing on the right
-     (Includes_Onboarding.xml). -->
+     leads to the buttons, Up comes back and does nothing on the pages, the top of the dialog. No
+     settings in the tour: it names where they are (a colour changed here would reload the skin and
+     close it). Each page has a drawing on the right (Includes_Onboarding.xml). -->
 <window type="dialog" id="1120" modality="modal">
     <depth>DepthDialog</depth>
     <defaultcontrol always="true">1121</defaultcontrol>
@@ -42,8 +42,7 @@
                 <orientation>horizontal</orientation>
                 <scrolltime>0</scrolltime>
                 <onup>noop</onup>
-                <ondown condition="Integer.IsEqual(Container(1121).CurrentItem,10)">1130</ondown>
-                <ondown condition="!Integer.IsEqual(Container(1121).CurrentItem,10)">1140</ondown>
+                <ondown>1140</ondown>
                 <onleft>noop</onleft>
                 <onright>noop</onright>
                 <itemlayout width="10" height="10"/>
@@ -52,16 +51,10 @@
                     <item><label>$LOCALIZE[31752]</label><onclick>Control.Move(1121,1)</onclick></item>
                     <item><label>$LOCALIZE[31753]</label><onclick>Control.Move(1121,1)</onclick></item>
                     <item><label>$LOCALIZE[31754]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31755]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31756]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31757]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31758]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31759]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31760]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31761]</label><onclick>Skin.SetString(nc.onboard,done)</onclick><onclick>Dialog.Close(1120)</onclick></item>
+                    <item><label>$LOCALIZE[31755]</label><onclick>Skin.SetString(nc.onboard,done)</onclick><onclick>Dialog.Close(1120)</onclick></item>
                 </content>
             </control>
-            <!-- the kicker and where in the tour: 3 / 10 -->
+            <!-- the kicker and where in the tour: 3 / 4 -->
             <include content="Kicker">
                 <param name="id" value="1124"/>
                 <param name="label" value="$VAR[OnboardKicker]   [COLOR state_text]$INFO[Container(1121).CurrentItem] / $INFO[Container(1121).NumItems][/COLOR]"/>
@@ -84,12 +77,6 @@
             <include content="OnboardDot"><param name="page" value="2"/><param name="left" value="98"/></include>
             <include content="OnboardDot"><param name="page" value="3"/><param name="left" value="132"/></include>
             <include content="OnboardDot"><param name="page" value="4"/><param name="left" value="166"/></include>
-            <include content="OnboardDot"><param name="page" value="5"/><param name="left" value="200"/></include>
-            <include content="OnboardDot"><param name="page" value="6"/><param name="left" value="234"/></include>
-            <include content="OnboardDot"><param name="page" value="7"/><param name="left" value="268"/></include>
-            <include content="OnboardDot"><param name="page" value="8"/><param name="left" value="302"/></include>
-            <include content="OnboardDot"><param name="page" value="9"/><param name="left" value="336"/></include>
-            <include content="OnboardDot"><param name="page" value="10"/><param name="left" value="370"/></include>
             <!-- the text of the page: it fits, no scrollbar (tests/static/test_onboarding.py) -->
             <control type="textbox" id="1123">
                 <left>64</left>
@@ -108,44 +95,6 @@
                 <height>560</height>
                 <include>OnboardDrawings</include>
             </control>
-            <!-- the last page: a few choices, at once -->
-            <control type="grouplist" id="1129">
-                <left>54</left>
-                <top>524</top>
-                <width>1030</width>
-                <height>216</height>
-                <orientation>vertical</orientation>
-                <itemgap>-6</itemgap>
-                <visible>Integer.IsEqual(Container(1121).CurrentItem,10)</visible>
-                <onup>1121</onup>
-                <!-- Done, not the first button: the grouplist's default (Next) is hidden here -->
-                <ondown>1145</ondown>
-                <onleft>noop</onleft>
-                <onright>noop</onright>
-                <control type="button" id="1130">
-                    <width>1030</width>
-                    <include>SettingsRowLook</include>
-                    <label>$LOCALIZE[14078]</label>
-                    <label2>$VAR[ColourSchemeLabel]</label2>
-                    <onclick>NotifyAll(nightcity,colours)</onclick>
-                </control>
-                <control type="radiobutton" id="1131">
-                    <width>1030</width>
-                    <include>SettingsToggleLook</include>
-                    <label>$LOCALIZE[31777]</label>
-                    <selected>!Skin.HasSetting(nc.osd.plot.off)</selected>
-                    <onclick>Skin.ToggleSetting(nc.osd.plot.off)</onclick>
-                </control>
-                <!-- off forgets the remembered terms, as in the skin settings (514) -->
-                <control type="radiobutton" id="1132">
-                    <width>1030</width>
-                    <include>SettingsToggleLook</include>
-                    <label>$LOCALIZE[31336]</label>
-                    <selected>!Skin.HasSetting(nc.search.forget)</selected>
-                    <onclick>Skin.ToggleSetting(nc.search.forget)</onclick>
-                    <onclick>NotifyAll(nightcity,search_forget)</onclick>
-                </control>
-            </control>
             <!-- at the start Remind me later, Skip tour and Next; from the skin settings Close and
                  Next. Next is Done on the last page. -->
             <control type="grouplist" id="1140">
@@ -157,8 +106,7 @@
                 <align>center</align>
                 <itemgap>4</itemgap>
                 <defaultcontrol always="true">1143</defaultcontrol>
-                <onup condition="Integer.IsEqual(Container(1121).CurrentItem,10)">1129</onup>
-                <onup condition="!Integer.IsEqual(Container(1121).CurrentItem,10)">1121</onup>
+                <onup>1121</onup>
                 <ondown>noop</ondown>
                 <onleft>noop</onleft>
                 <onright>noop</onright>
@@ -190,7 +138,7 @@
                     <param name="id" value="1143"/>
                     <param name="label" value="$LOCALIZE[31746]"/>
                     <param name="width" value="auto"/>
-                    <param name="visible" value="!Integer.IsEqual(Container(1121).CurrentItem,10)"/>
+                    <param name="visible" value="!Integer.IsEqual(Container(1121).CurrentItem,4)"/>
                     <param name="onclick" value="Control.Move(1121,1)"/>
                     <param name="onclick2" value="SetFocus(1121)"/>
                 </include>
@@ -198,7 +146,7 @@
                     <param name="id" value="1145"/>
                     <param name="label" value="$LOCALIZE[31747]"/>
                     <param name="width" value="auto"/>
-                    <param name="visible" value="Integer.IsEqual(Container(1121).CurrentItem,10)"/>
+                    <param name="visible" value="Integer.IsEqual(Container(1121).CurrentItem,4)"/>
                     <param name="onclick" value="Skin.SetString(nc.onboard,done)"/>
                     <param name="onclick2" value="Dialog.Close(1120)"/>
                 </include>
@@ -206,7 +154,7 @@
             <!-- the hints, while the pages have the focus: Left and Right inside the frame along
                  its edges, none at either end, OK at its bottom (DESIGN.md, Dialogs) -->
             <control type="group">
-                <visible>Control.HasFocus(1121) + !Integer.IsEqual(Container(1121).CurrentItem,4)</visible>
+                <visible>Control.HasFocus(1121) + !Integer.IsEqual(Container(1121).CurrentItem,3)</visible>
                 <include content="LevelHintLeft">
                     <param name="id" value="1126"/>
                     <param name="label" value="$LOCALIZE[31748]"/>
@@ -219,7 +167,7 @@
                     <param name="label" value="$LOCALIZE[31749]"/>
                     <param name="left" value="1156"/>
                     <param name="top" value="435"/>
-                    <param name="visible" value="!Integer.IsEqual(Container(1121).CurrentItem,10)"/>
+                    <param name="visible" value="!Integer.IsEqual(Container(1121).CurrentItem,4)"/>
                 </include>
                 <include content="LevelHint">
                     <param name="id" value="1128"/>
@@ -229,9 +177,9 @@
                     <param name="width" value="1480"/>
                 </include>
             </control>
-            <!-- page 4 is about them: lit in pink, breathing (DESIGN.md, What the colours say) -->
+            <!-- page 3 is about them: lit in pink, breathing (DESIGN.md, What the colours say) -->
             <control type="group">
-                <visible>Control.HasFocus(1121) + Integer.IsEqual(Container(1121).CurrentItem,4)</visible>
+                <visible>Control.HasFocus(1121) + Integer.IsEqual(Container(1121).CurrentItem,3)</visible>
                 <animation effect="fade" start="100" end="45" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
                 <include content="LevelHintLeft">
                     <param name="id" value="1136"/>

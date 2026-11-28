@@ -2265,9 +2265,9 @@ def news(mode='all'):
 # later (Remind me later, or closed without a choice), done (Done or Skip tour).
 
 ONBOARD_WINDOW = 1120
-# The tour is off for now: too much to take in, it comes back shorter. Off, the state is left
-# alone, so the next tour still shows to everyone who never saw one.
-ONBOARD_ON = False
+# The tour can be switched off here. Off, the state is left alone, so a tour switched on again
+# still shows to everyone who never saw one.
+ONBOARD_ON = True
 
 
 def onboard_at_start(state):
@@ -2308,7 +2308,9 @@ def onboard_skipped():
     """Skip tour: say where the tour is from now on."""
     import xbmc
     import xbmcgui
-    xbmcgui.Dialog().notification(xbmc.getInfoLabel('$LOCALIZE[31750]'), xbmc.getInfoLabel('$LOCALIZE[31751]'),
+    # the way there from the labels of the skin settings, as they read
+    where = xbmc.getInfoLabel('$LOCALIZE[31751] $LOCALIZE[31726] › $LOCALIZE[31740].')
+    xbmcgui.Dialog().notification(xbmc.getInfoLabel('$LOCALIZE[31750]'), where,
                                   xbmcgui.NOTIFICATION_INFO, 8000)
 
 

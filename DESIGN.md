@@ -296,9 +296,9 @@ inset (`MENU_HINTS`).
   muted (Key hints above).
 - The tour's drawings are an exception (`Includes_Onboarding.xml`): they are pictures of the
   skin in small, and pink there marks what the page points at, as the tour's draft does: the
-  remote's light, a held key's ring and its HOLD, the keys of the small hints, the page shown
-  in the small Home, a row of your own, the ratings and where OK leads from a person. Page 4,
-  about the hints, lights the tour's own hints in pink (`keycolor`). Nowhere else.
+  remote's light, a held key's ring and its HOLD, the keys of the small hints and the heading
+  of the way to the settings. Page 3, about the hints, lights the tour's own hints in pink
+  (`keycolor`). Nowhere else.
 - `state` is border_dim made opaque over the page, so a thin line looks the same on any
   background; text and small marks take `state_text`, the same hue just light enough to read
   (4.5:1).

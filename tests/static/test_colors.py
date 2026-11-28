@@ -170,9 +170,9 @@ def test_pink_is_order_and_identity():
                                 'DialogExtendedProgressBar.xml': 1, 'DialogKeyboard.xml': 1,
                                 'DialogSubtitles.xml': 1, 'DialogAddonInfo.xml': 1,
                                 'DialogNotification.xml': 1,
-                                # the tour's drawings and its lit hints on page 4 (DESIGN.md: the
+                                # the tour's drawings and its lit hints on page 3 (DESIGN.md: the
                                 # tour's drawings are an exception)
-                                'Includes_Onboarding.xml': 26, 'Custom_1120_Onboarding.xml': 6}
+                                'Includes_Onboarding.xml': 10, 'Custom_1120_Onboarding.xml': 6}
     assert 'accent2' not in (ROOT / 'language' / 'resource.language.en_gb' / 'strings.po').read_text(encoding='utf-8')
     assert _include('Includes_Base.xml', 'Kicker').find('.//textcolor').text == 'accent2'
     rail = _include('Includes_Settings.xml', 'SettingsRailHeading').find('.//label').text

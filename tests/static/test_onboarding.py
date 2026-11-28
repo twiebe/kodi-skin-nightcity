@@ -1,7 +1,7 @@
-"""The tour (Custom_1120_Onboarding.xml): ten pages, the items of an invisible list that holds the
-focus. Left and Right turn the pages, OK goes on, Down leads to the last page's switches and the
-buttons. At the start it offers Remind me later and Skip tour, from the skin settings Close; Done
-and Skip tour end it for good. Each page's text fits its box in every language."""
+"""The tour (Custom_1120_Onboarding.xml): four pages, the items of an invisible list that holds the
+focus. Left and Right turn the pages, OK goes on, Down leads to the buttons. At the start it offers
+Remind me later and Skip tour, from the skin settings Close; Done and Skip tour end it for good. No
+settings inside it. Each page's text fits its box in every language."""
 import re
 
 import pytest
@@ -13,13 +13,25 @@ from test_translations import LANGUAGES, entries
 
 WINDOW = ROOT / '1080i' / 'Custom_1120_Onboarding.xml'
 PAGE = 'Integer.IsEqual(Container(1121).CurrentItem,{})'
-LAST = PAGE.format(10)
+LAST = PAGE.format(4)
 SETTINGS = 'String.IsEqual(Window(Home).Property(nc.onboard.mode),settings)'
-BODY = {n: 31761 + n for n in range(1, 11)}
-WHY = {3: 31772, 5: 31773, 7: 31774, 8: 31775, 9: 31776}
+TOUR = ' $LOCALIZE[31726] › $LOCALIZE[31740].'
+
+
+def lab(label, text):
+    return '[COLOR accent][B]$LOCALIZE[{}]:[/B][/COLOR] $LOCALIZE[{}]'.format(label, text)
+
+
+# the text of each page: the welcome plain, each point after it with its label, as the news do;
+# the ways to the tour and to the settings from their own labels (31726 What's new, 31740 Show the
+# tour, 5 Settings, 166 Skin), so they read as the settings do
+BODY = {
+    1: '$LOCALIZE[31756][CR][CR]$LOCALIZE[31757]' + TOUR,
+    2: '[CR][CR]'.join((lab(31758, 31759), lab(31760, 31761), lab(31762, 31763))),
+    3: '[CR][CR]'.join((lab(31764, 31765), lab(31766, 31767))),
+    4: '[CR][CR]'.join((lab(14200, 31768), lab(5, 31769) + ' › $LOCALIZE[5] › $LOCALIZE[166]. $LOCALIZE[31770]' + TOUR)),
+}
 BOX = (980, 520)
-# the last page's switches start at 500, the text above them
-LAST_PAGE_HEIGHT = 500 - 190
 
 
 @pytest.fixture(scope='module')
@@ -52,10 +64,10 @@ def test_the_tour_is_a_modal_dialog_on_its_pages(window):
     assert window.findtext('onload') == 'SetFocus(1121,0,absolute)'
 
 
-def test_ten_pages_in_order_ok_goes_on_and_done_at_the_end(window):
+def test_four_pages_in_order_ok_goes_on_and_done_at_the_end(window):
     items = _control(window, '1121').find('content').findall('item')
-    assert len(items) == 10
-    assert [i.findtext('label') for i in items] == ['$LOCALIZE[{}]'.format(31752 + n) for n in range(10)]
+    assert len(items) == 4
+    assert [i.findtext('label') for i in items] == ['$LOCALIZE[{}]'.format(31752 + n) for n in range(4)]
     for item in items[:-1]:
         assert [a.text for a in item.findall('onclick')] == ['Control.Move(1121,1)']
     assert [a.text for a in items[-1].findall('onclick')] == ['Skin.SetString(nc.onboard,done)', 'Dialog.Close(1120)']
@@ -69,27 +81,21 @@ def test_the_pages_turn_with_left_and_right_and_stop_at_either_end(window):
     assert _actions(pages, 'onleft') == [('', 'noop')]
     assert _actions(pages, 'onright') == [('', 'noop')]
     assert _actions(pages, 'onup') == [('', 'noop')]
-    assert _actions(pages, 'ondown') == [(LAST, '1130'), ('!' + LAST, '1140')]
+    assert _actions(pages, 'ondown') == [('', '1140')]
 
 
-def test_the_switches_of_the_last_page(window):
-    switches = _control(window, '1129')
-    assert switches.findtext('visible') == LAST
-    assert (_actions(switches, 'onup'), _actions(switches, 'ondown')) == ([('', '1121')], [('', '1145')])
-    colours, plot, search = (_control(window, cid) for cid in ('1130', '1131', '1132'))
-    assert [a.text for a in colours.findall('onclick')] == ['NotifyAll(nightcity,colours)']
-    assert colours.findtext('label2') == '$VAR[ColourSchemeLabel]'
-    # both read the other way round: on is the setting off
-    assert plot.findtext('selected') == '!Skin.HasSetting(nc.osd.plot.off)'
-    assert [a.text for a in plot.findall('onclick')] == ['Skin.ToggleSetting(nc.osd.plot.off)']
-    assert search.findtext('selected') == '!Skin.HasSetting(nc.search.forget)'
-    assert [a.text for a in search.findall('onclick')] == ['Skin.ToggleSetting(nc.search.forget)',
-                                                           'NotifyAll(nightcity,search_forget)']
+def test_no_settings_inside_the_tour(window):
+    """A colour picked in the tour reloads the skin, which closed the tour and the news of that
+    start: the tour names where the settings are instead."""
+    ids = {c.get('id') for c in window.iter('control')}
+    assert not ids & {'1129', '1130', '1131', '1132'}
+    assert not [c for c in window.iter('control') if c.get('type') in ('radiobutton', 'grouplist')
+                and c.get('id') != '1140']
 
 
 def test_the_buttons_at_the_start_and_from_the_settings(window):
     buttons = _control(window, '1140')
-    assert _actions(buttons, 'onup') == [(LAST, '1129'), ('!' + LAST, '1121')]
+    assert _actions(buttons, 'onup') == [('', '1121')]
     assert buttons.find('defaultcontrol').text == '1143'
     later, skip, close, more, done = (_button(window, cid) for cid in ('1141', '1142', '1144', '1143', '1145'))
     assert later['visible'] == skip['visible'] == '!' + SETTINGS
@@ -114,14 +120,14 @@ def test_the_side_hints_name_the_pages_and_stop_at_either_end(window):
     assert hints == {'1126': ('LevelHintLeft', '$LOCALIZE[31748]', '!' + PAGE.format(1)),
                      '1127': ('LevelHintRight', '$LOCALIZE[31749]', '!' + LAST),
                      '1128': ('LevelHint', '$VAR[OnboardOkHint]', None),
-                     # page 4, which is about them, lights them in pink
+                     # page 3, which is about them, lights them in pink
                      '1136': ('LevelHintLeft', '[COLOR accent2]$LOCALIZE[31748][/COLOR]', None),
                      '1137': ('LevelHintRight', '[COLOR accent2]$LOCALIZE[31749][/COLOR]', None),
                      '1138': ('LevelHint', '[COLOR accent2]$VAR[OnboardOkHint][/COLOR]', None)}
     groups = {g.findtext('visible'): g for g in window.iter('control') if g.get('type') == 'group'
               and any(i.get('content', '').startswith('LevelHint') for i in g.findall('include'))}
-    assert set(groups) == {'Control.HasFocus(1121) + !' + PAGE.format(4), 'Control.HasFocus(1121) + ' + PAGE.format(4)}
-    pulse = groups['Control.HasFocus(1121) + ' + PAGE.format(4)].find('animation')
+    assert set(groups) == {'Control.HasFocus(1121) + !' + PAGE.format(3), 'Control.HasFocus(1121) + ' + PAGE.format(3)}
+    pulse = groups['Control.HasFocus(1121) + ' + PAGE.format(3)].find('animation')
     assert (pulse.get('effect'), pulse.get('pulse'), pulse.text) == ('fade', 'true', 'Conditional')
 
 
@@ -170,6 +176,14 @@ def _lines(text, font, width):
     return count
 
 
+def _resolve(text, strings, kodi):
+    """the page's text as it shows: the skin's strings, Kodi's in English (no translation here)"""
+    return re.sub(r'\$LOCALIZE\[(\d+)\]', lambda m: strings.get(int(m.group(1))) or kodi[int(m.group(1))], text)
+
+
+KODI = {5: 'Settings', 166: 'Skin', 14200: 'Player'}
+
+
 @pytest.mark.parametrize('lang', ('en_gb',) + LANGUAGES)
 def test_each_page_text_fits_its_box(lang):
     filename, size = font_defs(ROOT, fontset_of(lang))['font_body']
@@ -177,24 +191,24 @@ def test_each_page_text_fits_its_box(lang):
     ascent, descent = font.getmetrics()
     strings = {int(i): tr or en for i, en, tr in entries(lang)}
     for page, body in BODY.items():
-        text = strings[body] + ('[CR][CR]' + strings[WHY[page]] if page in WHY else '')
-        height = _lines(text, font, BOX[0]) * (ascent + descent)
-        assert height <= (LAST_PAGE_HEIGHT if page == 10 else BOX[1]), (lang, page, height)
+        height = _lines(_resolve(body, strings, KODI), font, BOX[0]) * (ascent + descent)
+        assert height <= BOX[1], (lang, page, height)
 
 
-def test_the_text_shows_each_page_with_its_why():
+def test_the_text_shows_each_page():
     variables = {v.get('name'): v for v in parse(ROOT / '1080i' / 'Variables.xml').iter('variable')}
     values = [(v.get('condition'), v.text) for v in variables['OnboardBody'].findall('value')]
-    expected = []
-    for page, body in BODY.items():
-        why = '[CR][CR][COLOR text_dim]$LOCALIZE[{}][/COLOR]'.format(WHY[page]) if page in WHY else ''
-        expected.append((PAGE.format(page), '$LOCALIZE[{}]{}'.format(body, why)))
-    assert values == expected
+    assert values == [(PAGE.format(page), body) for page, body in BODY.items()]
 
 
-def test_the_colours_are_named_as_the_swatches_name_them():
-    """Colours on the last page and in the skin settings name the look, as its swatch does: the
-    default is Netrunner in Nightcity, not Kodi's Default."""
+def test_the_skip_note_names_the_way_as_the_welcome_does():
+    script = (ROOT / 'scripts' / 'nightcity.py').read_text(encoding='utf-8')
+    assert "'$LOCALIZE[31751]" + TOUR + "'" in script
+
+
+def test_the_colours_are_named_by_their_look():
+    """Colours in the skin settings name the look: the default is Netrunner in Nightcity, not
+    Kodi's Default."""
     import xml.etree.ElementTree as ET
     root = ROOT
     var = next(v for v in ET.parse(root / '1080i' / 'Variables.xml').getroot().iter('variable')
@@ -221,5 +235,5 @@ def test_the_tour_comes_and_goes_as_a_page_does(window):
     drawings = next(i for i in parse(ROOT / '1080i' / 'Includes_Onboarding.xml').iter('include')
                     if i.get('name') == 'OnboardDrawings')
     pages = drawings.findall('control')
-    assert len(pages) == 10
+    assert len(pages) == 4
     assert all(p.find('animation').text == 'Visible' for p in pages)

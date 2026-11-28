@@ -1358,7 +1358,7 @@ msgid "Tour skipped"
 msgstr ""
 
 msgctxt "#31751"
-msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgid "You can start the tour any time in the skin settings:"
 msgstr ""
 
 msgctxt "#31752"
@@ -1366,103 +1366,91 @@ msgid "Welcome"
 msgstr ""
 
 msgctxt "#31753"
-msgid "Move by levels"
+msgid "Everything with the arrows"
 msgstr ""
 
 msgctxt "#31754"
-msgid "The cursor decides"
+msgid "The hints at the edges"
 msgstr ""
 
 msgctxt "#31755"
-msgid "Hints at the edges"
+msgid "Playing, and the rest"
 msgstr ""
 
 msgctxt "#31756"
-msgid "Back, and Back held"
+msgid "Nightcity is made for the remote: the arrows, OK and Back reach everything. Some keys work differently from other Kodi skins, and three short pages show how."
 msgstr ""
 
 msgctxt "#31757"
-msgid "The Home key and the quick menu"
+msgid "Skip it now if you like. The tour is always in the skin settings:"
 msgstr ""
 
 msgctxt "#31758"
-msgid "The player"
+msgid "Arrows"
 msgstr ""
 
 msgctxt "#31759"
-msgid "Home, rows and the library"
+msgid "The arrows, OK and Back reach everything in Nightcity."
 msgstr ""
 
 msgctxt "#31760"
-msgid "Pages and TMDb Helper"
+msgid "Cursor"
 msgstr ""
 
 msgctxt "#31761"
-msgid "A few choices"
+msgid "Where the cursor lands, the skin already shows more: a tab switches, a panel opens, the spotlight shows the title. OK is for playing and opening."
 msgstr ""
 
 msgctxt "#31762"
-msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgid "Back"
 msgstr ""
 
 msgctxt "#31763"
-msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgid "One step back. Hold Back to go all the way back."
 msgstr ""
 
 msgctxt "#31764"
-msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgid "Edges"
 msgstr ""
 
 msgctxt "#31765"
-msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgid "Where a key leads is written at that edge of the screen: ↑ at the top, ← and → at the sides, ↓ and OK at the bottom."
 msgstr ""
 
 msgctxt "#31766"
-msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgid "Lost?"
 msgstr ""
 
 msgctxt "#31767"
-msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgid "Look at the edges. This tour has them too, lit right now."
 msgstr ""
 
 msgctxt "#31768"
-msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgid "Over a playing video, Down opens the controls and OK pauses."
 msgstr ""
 
 msgctxt "#31769"
-msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgid "Colours, rows and pages: the quick menu next to the clock"
 msgstr ""
 
 msgctxt "#31770"
-msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgid "This tour:"
 msgstr ""
 
 msgctxt "#31771"
-msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgid "opens the controls"
 msgstr ""
 
 msgctxt "#31772"
-msgid "Why: fewer presses, and you always see what you are about to choose."
+msgid "pauses and plays"
 msgstr ""
 
 msgctxt "#31773"
-msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgid "Colours, rows, pages and this tour."
 msgstr ""
 
 msgctxt "#31774"
-msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
-msgstr ""
-
-msgctxt "#31775"
-msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
-msgstr ""
-
-msgctxt "#31776"
-msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
-msgstr ""
-
-msgctxt "#31777"
-msgid "Show the plot in the player"
+msgid "sits next to the clock."
 msgstr ""
 
 msgctxt "#31778"
@@ -1471,36 +1459,4 @@ msgstr ""
 
 msgctxt "#31779"
 msgid "back"
-msgstr ""
-
-msgctxt "#31780"
-msgid "one level deeper"
-msgstr ""
-
-msgctxt "#31781"
-msgid "one level back"
-msgstr ""
-
-msgctxt "#31782"
-msgid "on the top row: leaves the page"
-msgstr ""
-
-msgctxt "#31783"
-msgid "on the last row of cast or titles: opens it, like OK"
-msgstr ""
-
-msgctxt "#31784"
-msgid "into the panel"
-msgstr ""
-
-msgctxt "#31785"
-msgid "over the video: nothing"
-msgstr ""
-
-msgctxt "#31786"
-msgid "on the controls: closes them"
-msgstr ""
-
-msgctxt "#31787"
-msgid "a row of your own"
 msgstr ""

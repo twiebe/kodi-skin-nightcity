@@ -3376,8 +3376,8 @@ def test_the_tour_from_the_skin_settings_keeps_its_state(monkeypatch):
     assert fake.builtins == ['ActivateWindow(1120)']
 
 
-def test_the_tour_is_off_for_now():
-    assert nightcity.ONBOARD_ON is False
+def test_the_tour_is_on():
+    assert nightcity.ONBOARD_ON is True
 
 
 @pytest.mark.parametrize('state', ['', 'later', 'pending', 'done'])
