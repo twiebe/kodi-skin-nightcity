@@ -115,10 +115,6 @@
         <value condition="String.IsEqual(Container.FolderPath,addons://)">$VAR[HintWindowBack]</value>
         <value>$LOCALIZE[31480]</value>
     </variable>
-    <variable name="HintFilesBack">
-        <value condition="String.IsEqual(Control.GetLabel(101),$LOCALIZE[20108])">$VAR[HintWindowBack]</value>
-        <value>$LOCALIZE[31480]</value>
-    </variable>
     <!-- Up from the top of an info page: the page before in a TMDb chain, else the window
          under it -->
     <variable name="HintInfoBack">

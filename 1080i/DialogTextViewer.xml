@@ -56,6 +56,12 @@
                 <onleft>Action(Back)</onleft>
                 <onright>Action(Back)</onright>
             </control>
+            <!-- up the frame's left inner edge: Left closes it, back to the page below -->
+            <include content="LevelHintLeft">
+                <param name="id" value="9059"/>
+                <param name="label" value="$LOCALIZE[31470]"/>
+                <param name="top" value="415"/>
+            </include>
         </control>
     </controls>
 </window>

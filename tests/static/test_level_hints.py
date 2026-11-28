@@ -42,7 +42,10 @@ HINTS = ('LevelHint', 'LevelHintLeft', 'LevelHintRight')
 # (left, top) in the dialog's group, the frame's width and height
 FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '395', 1156, 820),
                ('DialogSelect.xml', '9058'): ('832', '395', 1156, 820),
-               ('DialogAddonSettings.xml', '9058'): ('1332', '455', 1656, 940)}
+               ('DialogAddonSettings.xml', '9058'): ('1332', '455', 1656, 940),
+               ('DialogTextViewer.xml', '9059'): ('-276', '415', 1400, 860)}
+# the context menu has no fixed frame (Kodi sizes it to its entries): Left by its first entries
+MENU_HINTS = {('DialogContextMenu.xml', '9059'): ('-302', '60')}
 
 
 def _controls(name):
@@ -236,6 +239,9 @@ def test_where_a_hint_stands_follows_its_key():
     for name, include, params in _all_hints():
         hid = params['id']
         key = params.get('key', '↓')
+        if (name, hid) in MENU_HINTS:
+            assert (params.get('left'), params['top']) == MENU_HINTS[(name, hid)], (name, hid)
+            continue
         if (name, hid) in FRAME_HINTS:
             left, top, width, height = FRAME_HINTS[(name, hid)]
             assert (params.get('left', LEFT_EDGE[0]), params['top']) == (left, top), (name, hid)
@@ -475,7 +481,7 @@ WINDOW_HINTS = {
     'SettingsProfile.xml': ('9059', '←', '$VAR[HintWindowBack]'),
     'EventLog.xml': ('9059', '←', '$VAR[HintWindowBack]'),
     'AddonBrowser.xml': ('9059', '←', '$VAR[HintAddonsBack]'),
-    'FileManager.xml': ('9059', '←', '$VAR[HintFilesBack]'),
+    'FileManager.xml': ('9059', '←', '$VAR[HintWindowBack]'),
     'SettingsSystemInfo.xml': ('9059', '←', '$VAR[HintWindowBack]'),
     'MyWeather.xml': ('9059', '↑', '$VAR[HintWindowBack]'),
 }
@@ -511,7 +517,7 @@ def test_the_keys_of_the_window_hints():
             ('SettingsProfile.xml', '2', 'onleft', 'Action(Back)'),
             ('EventLog.xml', '50', 'onleft', 'Action(Back)'),
             ('AddonBrowser.xml', '50', 'onleft', 'Action(Back)'),
-            ('FileManager.xml', '20', 'onleft', 'Action(Back)'),
+            ('FileManager.xml', '20', 'onleft', 'Action(PreviousMenu)'),
             ('SettingsSystemInfo.xml', '9000', 'onleft', 'Action(Back)'),
             ('MyWeather.xml', '500', 'onup', 'Action(Back)')):
         assert action in [a for _, a in _actions(_controls(name)[cid], tag)], (name, cid)
@@ -532,7 +538,8 @@ def test_dialog_hints():
     assert _turned(group) and (group.findtext('left'), group.findtext('top')) == ('-276', '395')
     key, label, top, visible = _hint('DialogSelect.xml', '9059')
     assert (key, label) == ('←', '$VAR[HintSelectBack]')
-    assert visible == '!String.IsEmpty(Window(Home).Property(nc.select.ok))'
+    # Left goes a level up in every select, Kodi's own too
+    assert visible == 'true'
     values = _variable('HintSelectBack')
     assert values[0] == ('Control.IsVisible(5) + !String.IsEmpty(Window(Home).Property(nc.select.groups))', '$LOCALIZE[31502]')
     assert ('Window.IsActive(1110)', '$VAR[HintLibrary]') in values
@@ -596,15 +603,14 @@ def test_footers_look_like_the_hints():
 
 
 def test_back_through_folders():
-    """Where Left is Kodi's Back through folders (the add-on browser's list, the file manager's
-    left pane) the hint names the folder above, "parent folder", since Kodi does not name it,
-    and at the top of the folders the window before, which Back goes to there: the add-on
-    browser's top is addons://, the file manager's pane shows "Root" (Kodi's 20108) over it."""
+    """Where Left is Kodi's Back through folders (the add-on browser's list) the hint names the
+    folder above, "parent folder", since Kodi does not name it, and at the top of the folders
+    the window before, which Back goes to there: the add-on browser's top is addons://. The file
+    manager's two panes keep their folders: Left leaves it from any folder."""
     assert _string('31480') == 'parent folder'
     assert _variable('HintAddonsBack') == [('String.IsEqual(Container.FolderPath,addons://)', '$VAR[HintWindowBack]'),
                                            (None, '$LOCALIZE[31480]')]
-    assert _variable('HintFilesBack') == [('String.IsEqual(Control.GetLabel(101),$LOCALIZE[20108])', '$VAR[HintWindowBack]'),
-                                          (None, '$LOCALIZE[31480]')]
+    assert 'HintFilesBack' not in (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
 
 
 def test_no_return_glyph_left():

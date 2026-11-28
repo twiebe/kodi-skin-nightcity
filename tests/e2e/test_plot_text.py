@@ -231,6 +231,8 @@ def test_ok_left_and_right_close_the_viewer(long_plot, key):
     _open_viewer()
     action('down', delay=0.6)
     wait_for('String.IsEqual({},2)'.format(VIEWER_PAGE), timeout=5)  # also from a later page
+    # Left names the way back
+    assert cond('Control.IsVisible(9059)')['Control.IsVisible(9059)']
     action(key)
     _closed_onto_the_button()
 

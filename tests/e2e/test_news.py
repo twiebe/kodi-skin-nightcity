@@ -89,5 +89,10 @@ def test_skin_settings_show_all_news(clean):
     assert cond('Container(1181).HasPrevious')['Container(1181).HasPrevious']
     assert cond('Control.HasFocus(1184)')['Control.HasFocus(1184)']
     screenshot('news-all')
+    # Up pages back and, on the first page, stays: only OK or Back close it
+    action('up', delay=0.5)
+    assert not cond('Container(1181).HasPrevious')['Container(1181).HasPrevious']
+    action('up', delay=0.5)
+    assert cond('Window.IsVisible(1180) + Control.HasFocus(1184)')['Window.IsVisible(1180) + Control.HasFocus(1184)']
     action('select', delay=0.5)
     wait_for('!Window.IsVisible(1180) + Window.IsActive(skinsettings)')

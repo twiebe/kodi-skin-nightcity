@@ -3,8 +3,9 @@
      at Kodi's start after an update only those since the version seen before (Timers.xml
      nc_news), from the skin settings all (news:all). Window(Home) properties: nc.news.kicker
      (name and version), nc.news.text, nc.news.mode (start or all). The focus stays on the
-     buttons: Up and Down page the text, Left and Right move between OK and, at the start,
-     Don't show again (nc.news.off, the skin settings switch it back on). -->
+     buttons: Up and Down page the text, so neither leaves it (it comes up by itself, OK or Back
+     closes it); Left and Right move between OK and, at the start, Don't show again
+     (nc.news.off, the skin settings switch it back on). -->
 <window type="dialog" id="1180" modality="modal">
     <depth>DepthDialog</depth>
     <defaultcontrol always="true">1184</defaultcontrol>

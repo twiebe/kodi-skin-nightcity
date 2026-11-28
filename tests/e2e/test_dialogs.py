@@ -38,7 +38,25 @@ def movie_list(home):
 def test_contextmenu(movie_list):
     action('contextmenu', delay=1)
     wait_for('Window.IsActive(contextmenu)')
+    assert cond('Control.IsVisible(9059)')['Control.IsVisible(9059)']
     screenshot('contextmenu')
+    # Left closes it, a level up
+    action('left', delay=0.8)
+    assert not active('contextmenu')
+    assert active('videos')
+
+
+def test_file_manager_left_moves_between_panes_and_leaves(home):
+    """Left and Right move between the two panes, keeping their folders; Left on the left pane
+    leaves the window."""
+    builtin('ActivateWindow(FileManager)')
+    wait_for('Window.IsActive(filemanager) + Control.HasFocus(20)')
+    action('right', delay=0.5)
+    assert cond('Control.HasFocus(21)')['Control.HasFocus(21)']
+    action('left', delay=0.5)
+    assert cond('Control.HasFocus(20) + Window.IsActive(filemanager)')['Control.HasFocus(20) + Window.IsActive(filemanager)']
+    action('left', delay=1)
+    wait_for('!Window.IsActive(filemanager)')
 
 
 def test_yesno(movie_list):
@@ -90,7 +108,12 @@ def test_settings_dropdown_marks_value(home):
         action('select', delay=1)
         wait_for('Window.IsActive(selectdialog)')
         wait_for('Container(3).ListItem.IsSelected')
+        # Left goes back in Kodi's own selects too, named
+        assert cond('Control.IsVisible(9059)')['Control.IsVisible(9059)']
         screenshot('select-current')
+        action('left', delay=0.8)
+        assert not active('selectdialog')
+        assert active('interfacesettings')
     finally:
         for _ in range(3):
             action('back', delay=0.8)

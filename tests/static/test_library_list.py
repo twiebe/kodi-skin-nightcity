@@ -226,8 +226,9 @@ def test_marked_select_dialogs_have_one_ok_and_left_goes_up():
                    and i.find("param[@name='id']").get('value') == lst)
         moves = {(m.tag, m.get('condition'), m.text) for m in inc if m.tag in ('onleft', 'onright', 'ondown')}
         assert ('onright', 'String.IsEmpty({})'.format(SELECT_FLAG), '9001') in moves
-        assert ('onleft', '!String.IsEmpty({}) + Control.IsVisible(5)'.format(SELECT_FLAG), 'SendClick(12000,5)') in moves
-        assert ('onleft', '!String.IsEmpty({}) + !Control.IsVisible(5)'.format(SELECT_FLAG), 'Action(Back)') in moves
+        # Left in every select, Kodi's own too
+        assert ('onleft', 'Control.IsVisible(5)', 'SendClick(12000,5)') in moves
+        assert ('onleft', '!Control.IsVisible(5)', 'Action(Back)') in moves
         # Down to OK, not to Clear left of it
         assert ('ondown', '!String.IsEmpty({}) + Control.IsVisible(5)'.format(SELECT_FLAG), '5') in moves
         assert ('ondown', '!String.IsEmpty({}) + !Control.IsVisible(5) + !{}'.format(SELECT_FLAG, FOLDER), '9') in moves

@@ -300,6 +300,8 @@ LEFT_COLUMN = {'SkinSettings.xml': '9000', 'AddonBrowser.xml': '50', 'FileManage
 def test_left_leaves_every_level_3_window():
     """Every page the console opens goes back one level with Left from its left column, as
     Kodi's settings pages do (in the add-on browser and the file manager that is one folder up,
-    and out at the top)."""
+    and out at the top; the file manager's two panes keep their folders, so there it leaves
+    from any folder)."""
     for name, cid in LEFT_COLUMN.items():
-        assert controls(load(name))[cid].findtext('onleft') == 'Action(Back)', name
+        back = 'Action(PreviousMenu)' if name == 'FileManager.xml' else 'Action(Back)'
+        assert controls(load(name))[cid].findtext('onleft') == back, name

@@ -36,11 +36,20 @@
                  of the focused entry (ListButton), so Kodi stretches 999 as before -->
             <height max="956">auto</height>
             <itemgap>-20</itemgap>
+            <!-- Left closes it, a level up -->
+            <onleft>Action(Back)</onleft>
             <include content="ListButton">
                 <param name="id" value="1000"/>
                 <param name="label" value=""/>
                 <param name="width" value="660"/>
             </include>
         </control>
+        <!-- up the menu's left edge, by its first entries (Kodi sizes the menu to them) -->
+        <include content="LevelHintLeft">
+            <param name="id" value="9059"/>
+            <param name="label" value="$LOCALIZE[31470]"/>
+            <param name="left" value="-302"/>
+            <param name="top" value="60"/>
+        </include>
     </controls>
 </window>

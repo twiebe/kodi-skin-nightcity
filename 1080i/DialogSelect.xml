@@ -36,13 +36,14 @@
                 </control>
                 <include content="DialogList">
                     <param name="id" value="3"/>
-                    <!-- the skin's filter dialogs (Window(Home).Property(nc.select.ok)): Left one level up, Right one
-                         down (a list of groups opens the group, a multi-select stays), Down past the end to their
-                         one OK below (not Clear left of it); other dialogs keep Right to the buttons -->
+                    <!-- Left one level up in every select (a multi-select takes its choice). The skin's filter
+                         dialogs (Window(Home).Property(nc.select.ok)): Right one down (a list of groups opens
+                         the group, a multi-select stays), Down past the end to their one OK below (not Clear
+                         left of it); Kodi's own selects keep Right to the buttons -->
                     <onright condition="String.IsEmpty(Window(Home).Property(nc.select.ok))">9001</onright>
                     <onright condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)">Action(Select)</onright>
-                    <onleft condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">SendClick(12000,5)</onleft>
-                    <onleft condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)">Action(Back)</onleft>
+                    <onleft condition="Control.IsVisible(5)">SendClick(12000,5)</onleft>
+                    <onleft condition="!Control.IsVisible(5)">Action(Back)</onleft>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">5</ondown>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
                     <!-- the folder dialogs of a custom row (scripts/nightcity.py folder_pick): Down past the end to Cancel -->
@@ -56,13 +57,14 @@
                 </include>
                 <include content="DialogList">
                     <param name="id" value="6"/>
-                    <!-- the skin's filter dialogs (Window(Home).Property(nc.select.ok)): Left one level up, Right one
-                         down (a list of groups opens the group, a multi-select stays), Down past the end to their
-                         one OK below (not Clear left of it); other dialogs keep Right to the buttons -->
+                    <!-- Left one level up in every select (a multi-select takes its choice). The skin's filter
+                         dialogs (Window(Home).Property(nc.select.ok)): Right one down (a list of groups opens
+                         the group, a multi-select stays), Down past the end to their one OK below (not Clear
+                         left of it); Kodi's own selects keep Right to the buttons -->
                     <onright condition="String.IsEmpty(Window(Home).Property(nc.select.ok))">9001</onright>
                     <onright condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)">Action(Select)</onright>
-                    <onleft condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">SendClick(12000,5)</onleft>
-                    <onleft condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)">Action(Back)</onleft>
+                    <onleft condition="Control.IsVisible(5)">SendClick(12000,5)</onleft>
+                    <onleft condition="!Control.IsVisible(5)">Action(Back)</onleft>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">5</ondown>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
                     <!-- the folder dialogs of a custom row (scripts/nightcity.py folder_pick): Down past the end to Cancel -->
@@ -147,12 +149,12 @@
                     </include>
                 </control>
             </control>
-            <!-- up the frame's left inner edge, centred on it: in the skin's filter dialogs Left on
-                 the list goes one level up; shown on the whole dialog -->
+            <!-- up the frame's left inner edge, centred on it: Left on the list goes one level up
+                 (Back; a multi-select takes its choice), in Kodi's own selects too; shown on the
+                 whole dialog -->
             <include content="LevelHintLeft">
                 <param name="id" value="9059"/>
                 <param name="label" value="$VAR[HintSelectBack]"/>
-                <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.select.ok))"/>
                 <param name="top" value="395"/>
             </include>
             <!-- down the frame's right inner edge: in the skin's filter dialogs Right on a list of
