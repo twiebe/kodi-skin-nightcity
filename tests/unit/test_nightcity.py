@@ -1026,7 +1026,7 @@ def test_back_held_on_another_page_of_home_is_kodis(monkeypatch, key, kodi):
 @pytest.mark.parametrize('off', [False, True])
 def test_back_keymap_is_written_whatever_the_home_key_setting(monkeypatch, tmp_path, off):
     import types
-    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: off and 'homekey' in c, executebuiltin=lambda c: None)
+    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: off and 'homekey' in c or 'nc.osd.keys.off' in c, executebuiltin=lambda c: None)
     xbmcvfs = types.SimpleNamespace(translatePath=lambda p: str(tmp_path / p.split('//')[1]))
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', xbmc)
     monkeypatch.setitem(__import__('sys').modules, 'xbmcvfs', xbmcvfs)
@@ -1038,10 +1038,10 @@ def test_back_keymap_is_written_whatever_the_home_key_setting(monkeypatch, tmp_p
 
 @pytest.mark.parametrize('keys', [False, True])
 def test_player_keys_follow_their_setting(monkeypatch, tmp_path, keys):
-    """nc.osd.keys on: over the bare video Up does nothing, Down opens the OSD and OK pauses; off
+    """Player keys on (no nc.osd.keys.off): over the bare video Up does nothing, Down opens the OSD and OK pauses; off
     the video keeps Kodi's keys (Up and Down skip chapters)."""
     import types
-    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: keys and 'nc.osd.keys' in c, executebuiltin=lambda c: None)
+    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: not keys and 'nc.osd.keys.off' in c, executebuiltin=lambda c: None)
     xbmcvfs = types.SimpleNamespace(translatePath=lambda p: str(tmp_path / p.split('//')[1]))
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', xbmc)
     monkeypatch.setitem(__import__('sys').modules, 'xbmcvfs', xbmcvfs)

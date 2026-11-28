@@ -348,11 +348,20 @@
             </include>
             <!-- the player: its controls hide by themselves after the delay of the slider below,
                  3 to 30 s (Timers.xml nc_osd_hide); the plot under the title. Both on by default,
-                 the skin bools store off. The stats button, off by default. -->
+                 the skin bools store off. The stats button, off by default. First the player keys. -->
             <include content="SkinSettingsArea">
                 <param name="id" value="700"/>
                 <param name="tab" value="player"/>
                 <param name="category" value="9006"/>
+                <!-- the player keys, on by default (the skin bool stores off): Down opens the
+                     controls, OK pauses, Up and Down skip no chapter (scripts/nightcity.py
+                     PLAYER_KEYS); the script writes the keymap anew -->
+                <include content="SkinSettingsToggle">
+                    <param name="id" value="715"/>
+                    <param name="label" value="$LOCALIZE[31723]"/>
+                    <param name="setting" value="nc.osd.keys.off"/>
+                    <param name="onclick" value="NotifyAll(nightcity,home_keymap)"/>
+                </include>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="711"/>
                     <param name="label" value="$LOCALIZE[31360]"/>
@@ -418,14 +427,6 @@
                     <param name="id" value="714"/>
                     <param name="label" value="$LOCALIZE[31367]"/>
                     <param name="setting" value="nc.osd.stats"/>
-                </include>
-                <!-- the player keys: Down opens the controls, OK pauses, Up and Down skip no
-                     chapter (scripts/nightcity.py PLAYER_KEYS); the script writes the keymap anew -->
-                <include content="SkinSettingsToggleOptIn">
-                    <param name="id" value="715"/>
-                    <param name="label" value="$LOCALIZE[31723]"/>
-                    <param name="setting" value="nc.osd.keys"/>
-                    <param name="onclick" value="NotifyAll(nightcity,home_keymap)"/>
                 </include>
             </include>
             <!-- description of the focused entry -->

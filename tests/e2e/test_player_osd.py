@@ -302,10 +302,10 @@ def test_back_over_the_bare_video_stops_it(tracks):
 
 
 def test_player_keys_open_the_osd_and_pause(tracks):
-    """With the player keys on (nc.osd.keys, PLAYER_KEYS) Down over the bare video opens the OSD,
+    """With the player keys on (the default, PLAYER_KEYS) Down over the bare video opens the OSD,
     Up does nothing and OK pauses; Up on the play controls closes the OSD. Page up still skips a
     chapter. Off, Up skips a chapter as in Kodi."""
-    builtin('Skin.SetBool(nc.osd.keys)')
+    builtin('Skin.Reset(nc.osd.keys.off)')
     try:
         builtin('NotifyAll(nightcity,home_keymap)')
         time.sleep(1)
@@ -330,7 +330,7 @@ def test_player_keys_open_the_osd_and_pause(tracks):
         builtin('PlayerControl(Play)')
         wait_for('!Player.Paused', timeout=5)
     finally:
-        builtin('Skin.Reset(nc.osd.keys)')
+        builtin('Skin.SetBool(nc.osd.keys.off)')
         builtin('NotifyAll(nightcity,home_keymap)')
         time.sleep(1)
     close_osd() if cond('Window.IsVisible(videoosd)')['Window.IsVisible(videoosd)'] else None
@@ -338,5 +338,9 @@ def test_player_keys_open_the_osd_and_pause(tracks):
     builtin('PlayerControl(Previous)')
     wait_for('Integer.IsLess(Player.Chapter,{})'.format(chapter), timeout=5)
     chapter = info('Player.Chapter')['Player.Chapter']
-    press('up')
-    wait_for('Integer.IsGreater(Player.Chapter,{})'.format(chapter), timeout=5)
+    try:
+        press('up')
+        wait_for('Integer.IsGreater(Player.Chapter,{})'.format(chapter), timeout=5)
+    finally:
+        builtin('Skin.Reset(nc.osd.keys.off)')
+        builtin('NotifyAll(nightcity,home_keymap)')

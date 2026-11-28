@@ -1991,7 +1991,7 @@ BACK_KEYMAP = BACK_KEYMAP.replace('@@SETTINGS@@', ''.join(
     '      <escape mod="longpress">NotifyAll(nightcity,settings_return:escape)</escape>\n'
     '    </keyboard>\n  </{0}>\n'.format(window) for window in SETTINGS_WINDOWS))
 
-# The player keys (skin setting nc.osd.keys, off by default): over the bare video Down opens the
+# The player keys (on unless the skin setting nc.osd.keys.off): over the bare video Down opens the
 # OSD, OK pauses (which shows the OSD once) and Up does nothing; Up on the OSD's play controls
 # closes it again (VideoOSD.xml 600). Kodi skips a chapter with Up and Down, easily pressed by
 # mistake; the other chapter keys stay: Page up/down (a remote's channel keys), next and previous.
@@ -2086,7 +2086,7 @@ def write_home_keymap(path, off):
 
 def home_keymap():
     """Apply the skin setting nc.homekey.off to the keymap, write the back keymap (with the player
-    keys of nc.osd.keys) and remove the
+    keys unless nc.osd.keys.off) and remove the
     keymaps of skin.retrowave; Kodi reloads its keymaps on a change."""
     import os
     import xbmc
@@ -2094,7 +2094,7 @@ def home_keymap():
     folder = xbmcvfs.translatePath('special://profile/keymaps/')
     off = xbmc.getCondVisibility('Skin.HasSetting(nc.homekey.off)')
     changed = write_home_keymap(os.path.join(folder, HOME_KEYMAP_NAME), off)
-    keys = xbmc.getCondVisibility('Skin.HasSetting(nc.osd.keys)')
+    keys = not xbmc.getCondVisibility('Skin.HasSetting(nc.osd.keys.off)')
     changed = write_keymap(os.path.join(folder, BACK_KEYMAP_NAME), back_keymap(keys)) or changed
     for name in OLD_KEYMAP_NAMES:
         changed = write_keymap(os.path.join(folder, name), None) or changed
