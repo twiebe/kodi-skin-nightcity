@@ -54,18 +54,18 @@
                 <visible>!Window.IsVisible(videoosd) + !Window.IsActive(fullscreeninfo)</visible>
             </control>
         </control>
-        <!-- over the bare video: with the player keys (on unless nc.osd.keys.off) "↓ controls
+        <!-- over the bare video: with the player keys (PlayerKeys) "↓ controls
              OK play" (or pause, HintSeekBar), without them OK opens the OSD -->
         <include content="LevelHint">
             <param name="id" value="490"/>
             <param name="key" value="OK"/>
             <param name="label" value="$LOCALIZE[31478]"/>
-            <param name="visible" value="Skin.HasSetting(nc.osd.keys.off) + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)"/>
+            <param name="visible" value="!$EXP[PlayerKeys] + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)"/>
         </include>
         <include content="LevelHint">
             <param name="id" value="491"/>
             <param name="label" value="$VAR[HintSeekBar]"/>
-            <param name="visible" value="!Skin.HasSetting(nc.osd.keys.off) + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)"/>
+            <param name="visible" value="$EXP[PlayerKeys] + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)"/>
         </include>
     </controls>
 </window>

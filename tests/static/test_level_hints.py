@@ -326,15 +326,16 @@ def test_the_player_controls_have_one_name():
 
 
 def test_seek_bar_hint():
-    """Over the bare video with the player keys (on unless nc.osd.keys.off) Down opens the
+    """Over the bare video with the player keys (PlayerKeys: on unless nc.osd.keys.off, and only with
+    the skin's keymaps, not nc.homekey.off) Down opens the
     controls and OK pauses, paused plays on: "↓ controls   OK play"; without them OK opens the
     controls. The OSD and the stats dialog bring their own keys."""
     key, label, top, visible = _hint('DialogSeekBar.xml', '490')
     assert (key, label, top) == (OK, CONTROLS, BOTTOM)
-    assert visible == 'Skin.HasSetting(nc.osd.keys.off) + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)'
+    assert visible == '!$EXP[PlayerKeys] + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)'
     key, label, top, visible = _hint('DialogSeekBar.xml', '491')
     assert (key, label, top) == ('↓', '$VAR[HintSeekBar]', BOTTOM)
-    assert visible == '!Skin.HasSetting(nc.osd.keys.off) + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)'
+    assert visible == '$EXP[PlayerKeys] + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)'
     variables = (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
     assert ('<value condition="Player.Paused">$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31732]</value>\n'
             '        <value>$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31733]</value>') in variables
@@ -694,6 +695,15 @@ def test_osd_up_hint_on_the_play_controls():
     edge names what plays; not on the buttons whose Up opens a panel, nor over the cast row."""
     key, label, top, visible = _hint('VideoOSD.xml', '695')
     assert (key, label, top) == ('↑', '$VAR[HintOsdUp]', '140')
-    assert visible == ('!Skin.HasSetting(nc.osd.keys.off) + !Window.IsActive(1141) + !Window.IsVisible(videobookmarks) + '
+    assert visible == ('$EXP[PlayerKeys] + !Window.IsActive(1141) + !Window.IsVisible(videobookmarks) + '
                        '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]')
     assert [v for _, v in _variable('HintOsdUp')] == ['$LOCALIZE[20338]', '$LOCALIZE[20359]', '$LOCALIZE[31055]']
+
+
+def test_player_keys_need_the_keymaps():
+    """The player keys live in the back keymap: with "Use Nightcity keymaps" off they are gone, so
+    no hint or key of the skin may count on them."""
+    base = (ROOT / '1080i' / 'Includes_Base.xml').read_text(encoding='utf-8')
+    assert '<expression name="PlayerKeys">!Skin.HasSetting(nc.osd.keys.off) + !Skin.HasSetting(nc.homekey.off)</expression>' in base
+    for name in ('VideoOSD.xml', 'DialogSeekBar.xml'):
+        assert 'Skin.HasSetting(nc.osd.keys.off)' not in (ROOT / '1080i' / name).read_text(encoding='utf-8'), name
