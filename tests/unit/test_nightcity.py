@@ -3334,7 +3334,7 @@ def run_options(fields, picks, folder=None, name='', number='', at=None):
 
 
 def test_custom_options_without_a_change_change_nothing():
-    result, shown = run_options({'path': 'plugin://a/', 'label': 'A'}, [])
+    result, shown = run_options({'path': 'plugin://a/', 'label': 'A', 'limit': '25'}, [])
     assert result is None
     # no order for the folder's own order
     assert shown == [('A', ['folder', 'label', 'sort', 'limit', 'style'], 0)]
@@ -3349,10 +3349,26 @@ def test_custom_options_sort_reverse_limit_and_style():
     assert shown[2][1] == ['folder', 'label', 'sort', 'order', 'limit', 'style']
 
 
-def test_custom_options_toggle_back_and_clear_the_limit():
+def test_custom_options_toggle_back_and_clear_the_limit_to_the_default():
     fields = {'path': 'p', 'label': 'A', 'sort': 'label', 'order': 'descending', 'limit': '5', 'style': 'wide'}
     result, _ = run_options(fields, [3, 4, 5], number='0')
-    assert result == dict(fields, order='', limit='', style='')
+    assert result == dict(fields, order='', limit='25', style='')
+
+
+def test_custom_options_give_a_row_without_a_limit_the_default():
+    """Without a limit Kodi shows every title of the folder: a new row, and an old one at its
+    next settings, get CUSTOM_LIMIT, also shown as its value."""
+    result, _ = run_options({'path': 'p', 'label': 'A'}, [])
+    assert result['limit'] == nightcity.CUSTOM_LIMIT == '25'
+    rows = nightcity.custom_option_rows({'path': 'p'}, lambda i: 'T{}'.format(i))
+    assert dict((r[0], r[2]) for r in rows)['limit'] == '25'
+
+
+def test_startup_gives_old_custom_rows_the_default_limit():
+    stored = {('home', 2, ''): 'custom', ('home', 2, '.path'): 'p', ('movies', 1, ''): 'custom',
+              ('movies', 1, '.path'): 'q', ('movies', 1, '.limit'): '40', ('shows', 3, ''): 'custom',
+              ('home', 4, ''): 'genres'}
+    assert nightcity.custom_limits(lambda page, n, field: stored.get((page, n, field), '')) == [('home', 2)]
 
 
 def test_custom_options_no_order_for_random():
@@ -3363,7 +3379,7 @@ def test_custom_options_no_order_for_random():
 def test_custom_options_start_on_sort_after_a_new_pick():
     """A folder just picked and named: its settings open on Sort by."""
     result, shown = run_options({'path': 'p', 'label': 'A'}, [], at='sort')
-    assert result is None
+    assert result == {'path': 'p', 'label': 'A', 'sort': '', 'order': '', 'limit': '25', 'style': ''}
     assert shown == [('A', ['folder', 'label', 'sort', 'limit', 'style'], 2)]
 
 

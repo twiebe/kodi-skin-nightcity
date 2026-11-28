@@ -249,6 +249,9 @@ MULTI = ('custom',)
 # titles are sorted in .sort and .order (Kodi's sortby and sortorder of the row's content), at most
 # how many it shows in .limit and its cards in .style (wide: 16:9)
 CUSTOM_FIELDS = ('path', 'label', 'sort', 'order', 'limit', 'style')
+# titles a custom row shows when no limit is set: without one Kodi shows all a folder has, every
+# title of the library or of an add-on's list
+CUSTOM_LIMIT = '25'
 # (sortby, string id) a custom row can sort by: empty keeps the folder's own order
 CUSTOM_SORTS = (('', 571), ('label', 551), ('dateadded', 570), ('lastplayed', 568), ('playcount', 567),
                 ('year', 562), ('rating', 563), ('random', 590))
@@ -555,7 +558,7 @@ def custom_option_rows(fields, text):
             ('sort', text(31711), text(sorts.get(fields.get('sort', ''), 571)), text(31719))]
     if fields.get('sort') in sorts and fields.get('sort') not in ('', 'random'):
         rows.append(('order', text(31712), text(16041 if fields.get('order') == 'descending' else 16039), text(31720)))
-    rows += [('limit', text(31713), fields.get('limit') or text(593), text(31721)),
+    rows += [('limit', text(31713), fields.get('limit') or CUSTOM_LIMIT, text(31721)),
              ('style', text(31714), text(styles.get(fields.get('style', ''), 31715)), text(31722))]
     return rows
 
@@ -567,6 +570,8 @@ def custom_options(fields, select, pick_folder, ask_name, ask_number, text, at=N
     fields or None."""
     fields = dict(dict.fromkeys(CUSTOM_FIELDS, ''), **fields)
     start = dict(fields)
+    # a row from before the default gets it stored with its next settings
+    fields['limit'] = fields['limit'] or CUSTOM_LIMIT
     keys = [row[0] for row in custom_option_rows(fields, text)]
     chosen = keys.index(at) if at in keys else 0
     while True:
@@ -591,7 +596,7 @@ def custom_options(fields, select, pick_folder, ask_name, ask_number, text, at=N
             fields['order'] = '' if fields['order'] == 'descending' else 'descending'
         elif key == 'limit':
             typed = (ask_number(fields['limit']) or '').strip()
-            fields['limit'] = typed if typed.isdigit() and int(typed) > 0 else ''
+            fields['limit'] = typed if typed.isdigit() and int(typed) > 0 else CUSTOM_LIMIT
         elif key == 'style':
             fields['style'] = '' if fields['style'] == 'wide' else 'wide'
 
@@ -623,6 +628,22 @@ def _ask_number(default):
 def _builtin_arg(value):
     """VALUE as one quoted parameter of a builtin: commas and quotes stay in it."""
     return '"{}"'.format(value.replace('\\', '\\\\').replace('"', '\\"'))
+
+
+def custom_limits(slot):
+    """(page, n) of the custom rows without a limit, SLOT(page, n, field) their stored strings:
+    rows made before CUSTOM_LIMIT, which show every title of their folder."""
+    return [(page, n) for page, sections in CATALOGUE.items() if any(key == 'custom' for key, _ in sections)
+            for n in range(1, SLOTS + 1)
+            if slot(page, n, '') == 'custom' and slot(page, n, '.path') and not slot(page, n, '.limit')]
+
+
+def custom_limit_defaults():
+    """Give the custom rows without a limit CUSTOM_LIMIT (startup)."""
+    import xbmc
+    for page, n in custom_limits(lambda page, n, field: xbmc.getInfoLabel(
+            'Skin.String(nc.{}.slot{}{})'.format(page, n, field))):
+        xbmc.executebuiltin('Skin.SetString(nc.{}.slot{}.limit,{})'.format(page, n, CUSTOM_LIMIT))
 
 
 def _set_slot(page, n, key, opt, fields=None):
@@ -2380,6 +2401,7 @@ def startup():
             xbmc.log('nightcity: news failed: {!r}'.format(e), xbmc.LOGERROR)
         take_old_settings()
         drop_unwatched()
+        custom_limit_defaults()
         for done, setting, value in ONE_OFF:
             if xbmc.getCondVisibility('Skin.HasSetting({})'.format(done)):
                 continue
