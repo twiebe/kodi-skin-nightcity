@@ -259,10 +259,12 @@ right now: the select dialogs keep 64 left and right in a select without a level
 | Dialog | Left / right | Top / bottom |
 | --- | --- | --- |
 | select dialogs, add-on settings, text viewer | 64 (← / →) | 40 |
+| tour | 64 (← / →) | 64 (OK at its bottom) |
 | confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news | 40 | 40 |
 
 `DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
-puts the kicker's caps there. The context menu has no frame of fixed size and keeps its own
+puts the kicker's caps there. The tour's OK hint stands inside its frame, centred on the bottom
+edge 24 in, as ← and → do on the sides; so the screen's footer line stays free under it. The context menu has no frame of fixed size and keeps its own
 inset (`MENU_HINTS`).
 
 ## What the colours say
@@ -288,6 +290,11 @@ inset (`MENU_HINTS`).
   `state_text`. An add-on's own icon keeps its colours.
 - The keys in a hint line (OK open, ← system) are hints: dimmed blue, the label after them
   muted (Key hints above).
+- The tour's drawings are an exception (`Includes_Onboarding.xml`): they are pictures of the
+  skin in small, and pink there marks what the page points at, as the tour's draft does: the
+  remote's light, a held key's ring and its HOLD, the keys of the small hints, the page shown
+  in the small Home, a row of your own, the ratings and where OK leads from a person. Page 4,
+  about the hints, lights the tour's own hints in pink (`keycolor`). Nowhere else.
 - `state` is border_dim made opaque over the page, so a thin line looks the same on any
   background; text and small marks take `state_text`, the same hue just light enough to read
   (4.5:1).

@@ -32,8 +32,10 @@ TEXTURE_TAGS = ('texture', 'texturefocus', 'texturenofocus', 'alttexturefocus', 
 BEFORE = {
     ('AddonBrowser.xml', '9000'): ('1440', '100', '400', '600', '0'),
     ('Custom_1110_Library.xml', '5100'): ('1431', '719', '439', '334', '16'),
-    ('Custom_1120_Onboarding.xml', '1129'): ('60', '510', '1010', '196', '14'),
-    ('Custom_1120_Onboarding.xml', '1140'): ('40', '736', '1380', '54', '24'),
+    ('Custom_1120_Onboarding.xml', '1129'): ('64', '534', '1010', '196', '14'),
+    # the player's panels in the tour's drawing of page 3
+    ('Includes_Onboarding.xml', '#1'): ('14', '240', '302', '42', '2'),
+    ('Custom_1120_Onboarding.xml', '1140'): ('64', '782', '1352', '54', '24'),
     ('Custom_1180_News.xml', '1183'): ('40', '838', '1320', '54', '24'),
     ('Custom_1151_NextEpisode.xml', '1153'): ('856', '952', '1000', '54', '12'),
     ('DialogAddonInfo.xml', '9000'): ('40', '760', '1520', '54', '16'),

@@ -169,7 +169,10 @@ def test_pink_is_order_and_identity():
                                 'Variables.xml': 1, 'DialogVideoManager.xml': 1, 'DialogSlider.xml': 1,
                                 'DialogExtendedProgressBar.xml': 1, 'DialogKeyboard.xml': 1,
                                 'DialogSubtitles.xml': 1, 'DialogAddonInfo.xml': 1,
-                                'DialogNotification.xml': 1}
+                                'DialogNotification.xml': 1,
+                                # the tour's drawings and its lit hints on page 4 (DESIGN.md: the
+                                # tour's drawings are an exception)
+                                'Includes_Onboarding.xml': 26, 'Custom_1120_Onboarding.xml': 6}
     assert 'accent2' not in (ROOT / 'language' / 'resource.language.en_gb' / 'strings.po').read_text(encoding='utf-8')
     assert _include('Includes_Base.xml', 'Kicker').find('.//textcolor').text == 'accent2'
     rail = _include('Includes_Settings.xml', 'SettingsRailHeading').find('.//label').text
@@ -242,7 +245,12 @@ def test_key_hints_are_state():
     assert '[COLOR accent]' not in text
     assert '[COLOR state_text]OK[/COLOR] open' in text
     hint = next(i for i in parse(ROOT / '1080i' / 'Includes_Base.xml').iter('include') if i.get('name') == 'LevelHint')
-    assert '[COLOR state_text]$PARAM[key][/COLOR]' in ET.tostring(hint, encoding='unicode')
+    assert '[COLOR $PARAM[keycolor]]$PARAM[key][/COLOR]' in ET.tostring(hint, encoding='unicode')
+    assert hint.find("param[@name='keycolor']").get('default') == 'state_text'
+    # only the tour's page on the hints lights them (test_pink_is_order_and_identity)
+    lit = [(path.name, p.get('value')) for path in layout_files() for inc in parse(path).iter('include')
+           for p in inc.findall('param') if p.get('name') == 'keycolor' and p.get('value')]
+    assert lit == [('Custom_1120_Onboarding.xml', 'accent2')] * 3
 
 
 def test_on_marks_and_shown_page_are_state():

@@ -113,7 +113,16 @@ def test_the_side_hints_name_the_pages_and_stop_at_either_end(window):
             hints[args['id']] = (inc.get('content'), args.get('label'), args.get('visible'))
     assert hints == {'1126': ('LevelHintLeft', '$LOCALIZE[31748]', '!' + PAGE.format(1)),
                      '1127': ('LevelHintRight', '$LOCALIZE[31749]', '!' + LAST),
-                     '1128': ('LevelHint', '$VAR[OnboardOkHint]', None)}
+                     '1128': ('LevelHint', '$VAR[OnboardOkHint]', None),
+                     # page 4, which is about them, lights them in pink
+                     '1136': ('LevelHintLeft', '[COLOR accent2]$LOCALIZE[31748][/COLOR]', None),
+                     '1137': ('LevelHintRight', '[COLOR accent2]$LOCALIZE[31749][/COLOR]', None),
+                     '1138': ('LevelHint', '[COLOR accent2]$VAR[OnboardOkHint][/COLOR]', None)}
+    groups = {g.findtext('visible'): g for g in window.iter('control') if g.get('type') == 'group'
+              and any(i.get('content', '').startswith('LevelHint') for i in g.findall('include'))}
+    assert set(groups) == {'Control.HasFocus(1121) + !' + PAGE.format(4), 'Control.HasFocus(1121) + ' + PAGE.format(4)}
+    pulse = groups['Control.HasFocus(1121) + ' + PAGE.format(4)].find('animation')
+    assert (pulse.get('effect'), pulse.get('pulse'), pulse.text) == ('fade', 'true', 'Conditional')
 
 
 def test_the_settings_row_opens_the_tour():

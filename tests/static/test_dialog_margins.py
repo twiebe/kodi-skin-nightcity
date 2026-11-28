@@ -10,11 +10,13 @@ from conftest import ROOT
 GLOW = 10
 MARGIN = 40
 HINTS = 64
+# the tour: hints on all four edges, OK at its bottom inside the frame
+BOTTOM = {'Custom_1120_Onboarding.xml': HINTS}
 # DialogHeading: group top 8, its label 22 further down, 52 high, the caps centred in it: what
 # you see starts 40 below the frame (measured)
 HEADING_TOP = 8
 # a kicker's caps sit about 10 below its group's top
-KICKER_TOP = {'Custom_1180_News.xml': 30}
+KICKER_TOP = {'Custom_1180_News.xml': 30, 'Custom_1120_Onboarding.xml': 54}
 
 # dialog: the bottom row of buttons
 DIALOGS = {
@@ -28,12 +30,14 @@ DIALOGS = {
     'DialogKeyboard.xml': '9006',
     'DialogSubtitles.xml': '9003',
     'Custom_1180_News.xml': '1183',
+    'Custom_1120_Onboarding.xml': '1140',
 }
 # dialog: (the control at the left edge, the one at the right edge, their glow); the dialogs
 # where ← or → can stand inside the frame
 SIDES = {
     'DialogSelect.xml': ('9001', '9001', GLOW),
     'DialogAddonSettings.xml': ('3', '5', GLOW),
+    'Custom_1120_Onboarding.xml': ('1129', '1140', GLOW),
     'DialogTextViewer.xml': ('5', '60', 0),
 }
 
@@ -72,7 +76,7 @@ def test_buttons_end_40_above_the_frame(name):
     cid = DIALOGS[name]
     trail = _path(frame, cid)
     bottom = _offset(trail, 'top') + int(trail[-1].findtext('height')) - GLOW
-    assert int(frame.findtext('height')) - bottom == MARGIN, name
+    assert int(frame.findtext('height')) - bottom == BOTTOM.get(name, MARGIN), name
 
 
 @pytest.mark.parametrize('name', sorted(SIDES))
@@ -93,8 +97,7 @@ def test_side_hints_stand_where_64_was_kept():
         text = path.read_text(encoding='utf-8')
         if 'DialogFrame' in text and ('LevelHintLeft' in text or 'LevelHintRight' in text) \
                 and path.name != 'DialogContextMenu.xml' and not path.name.startswith('Includes'):
-            # the tour follows with its own layout
-            assert path.name in SIDES or path.name == 'Custom_1120_Onboarding.xml', path.name
+            assert path.name in SIDES, path.name
 
 
 def test_dialog_heading_puts_the_caps_40_below_the_frame():
@@ -109,6 +112,12 @@ def test_the_kickers_of_the_own_dialogs_stand_40_below_the_frame():
     (group,) = [c for c in frame.findall('control') if c.get('type') == 'group'
                 and any(i.get('content') == 'Kicker' for i in c.findall('include'))]
     assert group.findtext('top') == str(KICKER_TOP['Custom_1180_News.xml'])
+    # the tour's kicker is the include itself; its caps 64 below the frame, as hints stand
+    # on all its edges
+    frame = _frame('Custom_1120_Onboarding.xml')
+    (kicker,) = [i for i in frame.findall('include') if i.get('content') == 'Kicker']
+    top = {p.get('name'): p.get('value') for p in kicker.findall('param')}['top']
+    assert top == str(KICKER_TOP['Custom_1120_Onboarding.xml'])
 
 
 def test_the_rule_is_written_down():

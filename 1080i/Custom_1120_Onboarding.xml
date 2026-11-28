@@ -17,10 +17,18 @@
     <!-- Kodi keeps a list's place while the window lives: each opening starts on the first page -->
     <onload>SetFocus(1121,0,absolute)</onload>
     <controls>
+        <!-- the window below dimmed, as under the update prompt -->
+        <control type="image">
+            <width>1920</width>
+            <height>1080</height>
+            <texture colordiffuse="dim">ui/white.png</texture>
+        </control>
+        <!-- DESIGN.md, Dialogs: hints can stand on all four edges, so the content keeps 64 to the
+             frame on both axes: 64 + 980 text + 42 + 330 drawing + 64 -->
         <control type="group">
-            <left>230</left>
+            <left>220</left>
             <top>90</top>
-            <width>1460</width>
+            <width>1480</width>
             <height>900</height>
             <include>DialogFrame</include>
             <!-- the pages: no wrap, a tour has an order -->
@@ -55,13 +63,13 @@
             <include content="Kicker">
                 <param name="id" value="1124"/>
                 <param name="label" value="$VAR[OnboardKicker]   [COLOR state_text]$INFO[Container(1121).CurrentItem] / $INFO[Container(1121).NumItems][/COLOR]"/>
-                <param name="left" value="68"/>
-                <param name="top" value="30"/>
+                <param name="left" value="62"/>
+                <param name="top" value="54"/>
                 <param name="width" value="1000"/>
             </include>
             <control type="label" id="1122">
-                <left>70</left>
-                <top>66</top>
+                <left>64</left>
+                <top>90</top>
                 <width>1000</width>
                 <height>60</height>
                 <aligny>center</aligny>
@@ -70,20 +78,20 @@
                 <label>$INFO[Container(1121).ListItem.Label]</label>
             </control>
             <!-- a mark per page, the page shown in cyan -->
-            <include content="OnboardDot"><param name="page" value="1"/><param name="left" value="70"/></include>
-            <include content="OnboardDot"><param name="page" value="2"/><param name="left" value="104"/></include>
-            <include content="OnboardDot"><param name="page" value="3"/><param name="left" value="138"/></include>
-            <include content="OnboardDot"><param name="page" value="4"/><param name="left" value="172"/></include>
-            <include content="OnboardDot"><param name="page" value="5"/><param name="left" value="206"/></include>
-            <include content="OnboardDot"><param name="page" value="6"/><param name="left" value="240"/></include>
-            <include content="OnboardDot"><param name="page" value="7"/><param name="left" value="274"/></include>
-            <include content="OnboardDot"><param name="page" value="8"/><param name="left" value="308"/></include>
-            <include content="OnboardDot"><param name="page" value="9"/><param name="left" value="342"/></include>
-            <include content="OnboardDot"><param name="page" value="10"/><param name="left" value="376"/></include>
+            <include content="OnboardDot"><param name="page" value="1"/><param name="left" value="64"/></include>
+            <include content="OnboardDot"><param name="page" value="2"/><param name="left" value="98"/></include>
+            <include content="OnboardDot"><param name="page" value="3"/><param name="left" value="132"/></include>
+            <include content="OnboardDot"><param name="page" value="4"/><param name="left" value="166"/></include>
+            <include content="OnboardDot"><param name="page" value="5"/><param name="left" value="200"/></include>
+            <include content="OnboardDot"><param name="page" value="6"/><param name="left" value="234"/></include>
+            <include content="OnboardDot"><param name="page" value="7"/><param name="left" value="268"/></include>
+            <include content="OnboardDot"><param name="page" value="8"/><param name="left" value="302"/></include>
+            <include content="OnboardDot"><param name="page" value="9"/><param name="left" value="336"/></include>
+            <include content="OnboardDot"><param name="page" value="10"/><param name="left" value="370"/></include>
             <!-- the text of the page: it fits, no scrollbar (tests/static/test_onboarding.py) -->
             <control type="textbox" id="1123">
-                <left>70</left>
-                <top>190</top>
+                <left>64</left>
+                <top>214</top>
                 <width>980</width>
                 <height>520</height>
                 <font>font_body</font>
@@ -92,16 +100,16 @@
             </control>
             <!-- the drawing of the page -->
             <control type="group">
-                <left>1080</left>
-                <top>150</top>
+                <left>1086</left>
+                <top>174</top>
                 <width>330</width>
                 <height>560</height>
                 <include>OnboardDrawings</include>
             </control>
             <!-- the last page: a few choices, at once -->
             <control type="grouplist" id="1129">
-                <left>50</left>
-                <top>500</top>
+                <left>54</left>
+                <top>524</top>
                 <width>1030</width>
                 <height>216</height>
                 <orientation>vertical</orientation>
@@ -139,9 +147,9 @@
             <!-- at the start Remind me later, Skip tour and Next; from the skin settings Close and
                  Next. Next is Done on the last page. -->
             <control type="grouplist" id="1140">
-                <left>30</left>
-                <top>726</top>
-                <width>1400</width>
+                <left>54</left>
+                <top>772</top>
+                <width>1372</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>
                 <align>center</align>
@@ -193,11 +201,10 @@
                     <param name="onclick2" value="Dialog.Close(1120)"/>
                 </include>
             </control>
-            <!-- the hints, while the pages have the focus: Left and Right inside the frame, none at
-                 either end. On page 4, which is about them, they pulse. -->
+            <!-- the hints, while the pages have the focus: Left and Right inside the frame along
+                 its edges, none at either end, OK at its bottom (DESIGN.md, Dialogs) -->
             <control type="group">
-                <visible>Control.HasFocus(1121)</visible>
-                <animation effect="fade" start="100" end="35" time="800" pulse="true" condition="Integer.IsEqual(Container(1121).CurrentItem,4)">Conditional</animation>
+                <visible>Control.HasFocus(1121) + !Integer.IsEqual(Container(1121).CurrentItem,4)</visible>
                 <include content="LevelHintLeft">
                     <param name="id" value="1126"/>
                     <param name="label" value="$LOCALIZE[31748]"/>
@@ -208,21 +215,45 @@
                 <include content="LevelHintRight">
                     <param name="id" value="1127"/>
                     <param name="label" value="$LOCALIZE[31749]"/>
-                    <param name="left" value="1136"/>
+                    <param name="left" value="1156"/>
                     <param name="top" value="435"/>
                     <param name="visible" value="!Integer.IsEqual(Container(1121).CurrentItem,10)"/>
                 </include>
+                <include content="LevelHint">
+                    <param name="id" value="1128"/>
+                    <param name="key" value="OK"/>
+                    <param name="label" value="$VAR[OnboardOkHint]"/>
+                    <param name="top" value="858"/>
+                    <param name="width" value="1480"/>
+                </include>
             </control>
-        </control>
-        <!-- OK in the footer line of the screen, as everywhere -->
-        <control type="group">
-            <visible>Control.HasFocus(1121)</visible>
-            <animation effect="fade" start="100" end="35" time="800" pulse="true" condition="Integer.IsEqual(Container(1121).CurrentItem,4)">Conditional</animation>
-            <include content="LevelHint">
-                <param name="id" value="1128"/>
-                <param name="key" value="OK"/>
-                <param name="label" value="$VAR[OnboardOkHint]"/>
-            </include>
+            <!-- page 4 is about them: lit in pink, breathing (DESIGN.md, What the colours say) -->
+            <control type="group">
+                <visible>Control.HasFocus(1121) + Integer.IsEqual(Container(1121).CurrentItem,4)</visible>
+                <animation effect="fade" start="100" end="45" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+                <include content="LevelHintLeft">
+                    <param name="id" value="1136"/>
+                    <param name="label" value="[COLOR accent2]$LOCALIZE[31748][/COLOR]"/>
+                    <param name="keycolor" value="accent2"/>
+                    <param name="left" value="-276"/>
+                    <param name="top" value="435"/>
+                </include>
+                <include content="LevelHintRight">
+                    <param name="id" value="1137"/>
+                    <param name="label" value="[COLOR accent2]$LOCALIZE[31749][/COLOR]"/>
+                    <param name="keycolor" value="accent2"/>
+                    <param name="left" value="1156"/>
+                    <param name="top" value="435"/>
+                </include>
+                <include content="LevelHint">
+                    <param name="id" value="1138"/>
+                    <param name="key" value="OK"/>
+                    <param name="label" value="[COLOR accent2]$VAR[OnboardOkHint][/COLOR]"/>
+                    <param name="keycolor" value="accent2"/>
+                    <param name="top" value="858"/>
+                    <param name="width" value="1480"/>
+                </include>
+            </control>
         </control>
     </controls>
 </window>

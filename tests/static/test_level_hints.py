@@ -30,6 +30,8 @@ OK = 'OK'
 KEYS = ('↑', '↓', '←', '→', OK, '↑↓', '←→')
 GLYPHS = re.compile('[↑↓←→⏎]')
 KEY = '[COLOR state_text]{}[/COLOR]'
+# the key of a LevelHint include: state_text unless a page lights it (keycolor)
+PARAM_KEY = '[COLOR $PARAM[keycolor]]{}[/COLOR]'
 COLOURED_KEY = re.compile(r'\[COLOR state_text\](?:[↑↓←→]+|OK)\[/COLOR\]')
 LABEL = re.compile(r'^\[UPPERCASE\]\[COLOR state_text\](\S+)\[/COLOR\] (.+)\[/UPPERCASE\]$')
 # a Left hint: the middle of the screen's left edge, in a dialog too (DESIGN.md: a hint stands at the
@@ -44,8 +46,15 @@ FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '402', 1148, 834),
                ('DialogSelect.xml', '9058'): ('824', '402', 1148, 834),
                ('DialogAddonSettings.xml', '9058'): ('1324', '462', 1648, 954),
                ('DialogTextViewer.xml', '9059'): ('-276', '417', 1448, 864),
-               ('Custom_1120_Onboarding.xml', '1126'): ('-276', '435', 1460, 900),
-               ('Custom_1120_Onboarding.xml', '1127'): ('1136', '435', 1460, 900)}
+               ('Custom_1120_Onboarding.xml', '1126'): ('-276', '435', 1480, 900),
+               ('Custom_1120_Onboarding.xml', '1127'): ('1156', '435', 1480, 900),
+               # page 4 of the tour, which is about them: the same, lit
+               ('Custom_1120_Onboarding.xml', '1136'): ('-276', '435', 1480, 900),
+               ('Custom_1120_Onboarding.xml', '1137'): ('1156', '435', 1480, 900)}
+# OK inside a dialog's frame, at its bottom: (top, frame width, frame height); its middle 24
+# above the frame's edge (DESIGN.md, Dialogs)
+FRAME_FOOT = {('Custom_1120_Onboarding.xml', '1128'): ('858', 1480, 900),
+              ('Custom_1120_Onboarding.xml', '1138'): ('858', 1480, 900)}
 # the context menu has no fixed frame (Kodi sizes it to its entries): Left by its first entries
 # one per number of entries n, centred on the menu Kodi sizes to them (44 + 52 n high)
 MENU_HINTS = {('DialogContextMenu.xml', str(9100 + n)): ('-276', str(7 + 26 * n)) for n in range(1, 19)}
@@ -127,7 +136,8 @@ def test_hint_look():
     assert (label.findtext('width'), label.findtext('align')) == ('$PARAM[width]', '$PARAM[align]')
     assert label.findtext('include') == 'LevelHintText'
     case = label.find("include[@content='LookLabelCase']/param")
-    assert case.get('value') == '{} $PARAM[label]'.format(KEY.format('$PARAM[key]'))
+    assert case.get('value') == '{} $PARAM[label]'.format(PARAM_KEY.format('$PARAM[key]'))
+    assert defaults['keycolor'] == 'state_text'
     assert not list(include.iter('texture')) and 'cut_btn' not in ET.tostring(include, encoding='unicode')
     text = _include('LevelHintText')
     assert [(c.tag, c.text) for c in text] == [('aligny', 'center'), ('font', 'font_caps_small'),
@@ -161,7 +171,7 @@ def test_left_hint_runs_up_the_edge():
     (label,) = group.findall('control')
     assert (label.findtext('width'), label.findtext('height'), label.findtext('align')) == ('600', '30', 'center')
     assert label.findtext('include') == 'LevelHintText'
-    assert label.find("include[@content='LookLabelCase']/param").get('value') == KEY.format('↑') + ' $PARAM[label]'
+    assert label.find("include[@content='LookLabelCase']/param").get('value') == PARAM_KEY.format('↑') + ' $PARAM[label]'
 
 
 def test_right_hint_runs_down_the_edge():
@@ -252,6 +262,11 @@ def test_where_a_hint_stands_follows_its_key():
             middle = int(left) + 300
             assert middle == (24 if include == 'LevelHintLeft' else width - 24), (name, hid)
             assert int(top) + 15 == height // 2, (name, hid)
+            continue
+        if (name, hid) in FRAME_FOOT:
+            top, width, height = FRAME_FOOT[(name, hid)]
+            assert (params['top'], params.get('left', '0'), params['width']) == (top, '0', str(width)), (name, hid)
+            assert int(top) + int(params.get('height', '36')) // 2 == height - 24, (name, hid)
             continue
         if include == 'LevelHintLeft':
             assert (params.get('left', LEFT_EDGE[0]), params.get('top', LEFT_EDGE[1])) == LEFT_EDGE, (name, hid)
