@@ -1,4 +1,4 @@
-"""Skin settings, All scripts (experimental): the fontset of a region, whose fonts come from the font
+"""Skin settings, Fonts for all languages (experimental): the fontset of a region, whose fonts come from the font
 add-on resource.font.nightcity.<region>.
 
 Needs the add-ons in the Kodi under test: build them (tools/build_fonts.py in kodi-font-nightcity)
@@ -43,12 +43,12 @@ def pick(index):
 def test_all_scripts_picks_a_region(font_addons):
     builtin('NotifyAll(nightcity,all_scripts)')
     wait_for('Window.IsVisible(selectdialog)')
-    assert [label(i) for i in range(4)] == ['Off', 'Japanese', 'Chinese (Simplified)', 'Chinese (Traditional)']
+    assert [label(i) for i in range(4)] == ['Off', 'Japanese forms', 'Simplified Chinese', 'Traditional Chinese']
     builtin('Dialog.Close(all,true)')
     wait_for('!Window.IsVisible(selectdialog)')
     for index, region in ((1, 'JP'), (2, 'SC'), (3, 'TC')):
         pick(index)
-        wait_for('String.IsEqual(Skin.Font,All scripts {})'.format(region), timeout=30)
+        wait_for('String.IsEqual(Skin.Font,Nightcity all languages {})'.format(region), timeout=30)
     builtin('ActivateWindow(skinsettings)')
     wait_for('Window.IsActive(skinsettings)')
     builtin('SetFocus(9005)')
@@ -64,5 +64,5 @@ def test_all_scripts_picks_a_region(font_addons):
 def test_all_scripts_enables_a_disabled_font_addon(font_addons):
     rpc('Addons.SetAddonEnabled', {'addonid': ADDON.format('jp'), 'enabled': False})
     pick(1)
-    wait_for('String.IsEqual(Skin.Font,All scripts JP)', timeout=30)
+    wait_for('String.IsEqual(Skin.Font,Nightcity all languages JP)', timeout=30)
     assert rpc('Addons.GetAddonDetails', {'addonid': ADDON.format('jp'), 'properties': ['enabled']})['addon']['enabled']

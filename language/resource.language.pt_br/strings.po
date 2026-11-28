@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Pressione para a primeira página do Início. Segure para o menu rápido."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Todas as escritas (experimental)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Fontes para todos os idiomas (experimental)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "voltar"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japonês"
+msgid "Japanese forms"
+msgstr "Formas japonesas"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Chinês (simplificado)"
+msgid "Simplified Chinese"
+msgstr "Chinês simplificado"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Chinês (tradicional)"
+msgid "Traditional Chinese"
+msgstr "Chinês tradicional"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Mostra texto em escritas que a fonte da skin não tem, como chinês, japonês, coreano e letras cirílicas mais raras, em vez de quadrados vazios. O texto latino continua igual. A escolha define a forma dos caracteres chineses. Requer um complemento de fonte de cerca de 40 MB, oferecido para instalação."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity todos os idiomas (japonês)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity todos os idiomas (chinês simplificado)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity todos os idiomas (chinês tradicional)"

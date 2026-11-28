@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Vajuta, et minna Avalehe esimesele lehele. Hoia all kiirmenüü jaoks."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Kõik kirjasüsteemid (katseline)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Fondid kõigile keeltele (katseline)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "tagasi"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Jaapani"
+msgid "Japanese forms"
+msgstr "Jaapani kujud"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Hiina (lihtsustatud)"
+msgid "Simplified Chinese"
+msgstr "Lihtsustatud hiina"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Hiina (traditsiooniline)"
+msgid "Traditional Chinese"
+msgstr "Traditsiooniline hiina"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Näitab teksti kirjasüsteemides, mida rüü fondis pole, näiteks hiina, jaapani, korea ja haruldasemaid kirillitsa tähti, tühjade kastide asemel. Ladina tekst näeb välja nagu varem. Valik määrab hiina märkide kuju. Vajab umbes 40 MB fondi lisandmoodulit, mida pakutakse paigaldamiseks."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity kõik keeled (jaapani)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity kõik keeled (lihtsustatud hiina)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity kõik keeled (traditsiooniline hiina)"

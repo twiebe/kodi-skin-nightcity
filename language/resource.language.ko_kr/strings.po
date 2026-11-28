@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "누르면 홈의 첫 페이지로 갑니다. 길게 누르면 빠른 메뉴가 열립니다."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "모든 문자 체계 (실험적)"
+msgid "Fonts for all languages (experimental)"
+msgstr "모든 언어용 글꼴 (실험적)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "뒤로"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "일본어"
+msgid "Japanese forms"
+msgstr "일본식 자형"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "중국어(간체)"
+msgid "Simplified Chinese"
+msgstr "중국어 간체"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "중국어(번체)"
+msgid "Traditional Chinese"
+msgstr "중국어 번체"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "스킨 글꼴에 없는 문자(중국어, 일본어, 한국어, 드문 키릴 문자 등)를 빈 네모 대신 보여 줍니다. 라틴 문자는 이전과 똑같이 보입니다. 선택에 따라 한자의 자형이 정해집니다. 약 40MB 크기의 글꼴 애드온이 필요하며, 설치를 안내합니다."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity 모든 언어 (일본어)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity 모든 언어 (중국어 간체)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity 모든 언어 (중국어 번체)"

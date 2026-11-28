@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Naciśnij, aby przejść na pierwszą stronę Start. Przytrzymaj, aby otworzyć szybkie menu."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Wszystkie pisma (eksperymentalne)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Czcionki dla wszystkich języków (eksperymentalne)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "wstecz"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japoński"
+msgid "Japanese forms"
+msgstr "Formy japońskie"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Chiński (uproszczony)"
+msgid "Simplified Chinese"
+msgstr "Chiński uproszczony"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Chiński (tradycyjny)"
+msgid "Traditional Chinese"
+msgstr "Chiński tradycyjny"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Pokazuje tekst w pismach, których brakuje czcionce skórki, np. chińskim, japońskim, koreańskim i rzadszych literach cyrylicy, zamiast pustych kwadratów. Tekst łaciński wygląda jak dotąd. Wybór ustala formę znaków chińskich. Wymaga dodatku czcionki o rozmiarze około 40 MB, proponowanego do instalacji."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity wszystkie języki (japoński)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity wszystkie języki (chiński uproszczony)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity wszystkie języki (chiński tradycyjny)"

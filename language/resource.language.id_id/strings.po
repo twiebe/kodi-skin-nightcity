@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Tekan untuk halaman pertama Beranda. Tahan untuk menu cepat."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Semua aksara (eksperimental)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Font untuk semua bahasa (eksperimental)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "kembali"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Jepang"
+msgid "Japanese forms"
+msgstr "Bentuk Jepang"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Tionghoa (Sederhana)"
+msgid "Simplified Chinese"
+msgstr "Tionghoa Sederhana"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Tionghoa (Tradisional)"
+msgid "Traditional Chinese"
+msgstr "Tionghoa Tradisional"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Menampilkan teks dalam aksara yang tidak dimiliki font skin, seperti Tionghoa, Jepang, Korea, dan huruf Sirilik yang lebih jarang, bukan kotak kosong. Teks Latin tetap seperti sebelumnya. Pilihan menentukan bentuk karakter Tionghoa. Memerlukan add-on font sekitar 40 MB, yang ditawarkan untuk dipasang."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity semua bahasa (Jepang)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity semua bahasa (Tionghoa Sederhana)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity semua bahasa (Tionghoa Tradisional)"

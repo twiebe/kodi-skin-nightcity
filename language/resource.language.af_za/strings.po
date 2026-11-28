@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Druk dit vir die eerste bladsy van Tuis. Hou dit in vir die kitskieslys."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Alle skrifte (eksperimenteel)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Lettertipes vir alle tale (eksperimenteel)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "terug"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japannees"
+msgid "Japanese forms"
+msgstr "Japannese vorme"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Chinees (Vereenvoudig)"
+msgid "Simplified Chinese"
+msgstr "Vereenvoudigde Chinees"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Chinees (Tradisioneel)"
+msgid "Traditional Chinese"
+msgstr "Tradisionele Chinees"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Wys teks in skrifte wat die vel se lettertipe nie het nie, soos Chinees, Japannees, Koreaans en skaarser Cirilliese letters, in plaas van leë blokkies. Latynse teks lyk soos voorheen. Die keuse bepaal die vorm van die Chinese karakters. Benodig ’n lettertipe-byvoeging van sowat 40 MB, wat aangebied word om te installeer."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity alle tale (Japannees)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity alle tale (Vereenvoudigde Chinees)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity alle tale (Tradisionele Chinees)"

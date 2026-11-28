@@ -1840,12 +1840,12 @@ def colours():
 
 
 FONT_ADDON = 'resource.font.nightcity.{}'
-ALL_SCRIPTS = 'All scripts {}'  # the fontsets of Font.xml whose fonts the font add-ons bring
+ALL_SCRIPTS = 'Nightcity all languages {}'  # the fontsets of Font.xml whose fonts the font add-ons bring
 FONT_REGIONS = [('jp', 31780), ('sc', 31781), ('tc', 31782)]  # the Han forms, and their names
 
 
 def all_scripts():
-    """Pick the All scripts fontset of a region, or none (skin settings, experimental). Its fonts
+    """Pick the Nightcity all languages fontset of a region of Han forms, or none (skin settings, experimental). Its fonts
     come from the region's font add-on: missing, Kodi offers to install it (InstallAddon asks and
     installs before it returns); installed but disabled, it is enabled. Off is the Default
     fontset. Kodi keeps the fontset under Interface."""

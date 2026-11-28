@@ -216,12 +216,13 @@
             <size>27</size>
         </font>
     </fontset>
-    <!-- every script, whatever Kodi's language (skin settings, All scripts): the Default fontset
+    <!-- every language, whatever Kodi's one (skin settings, Fonts for all languages): the Default fontset
          on the fonts of the add-on resource.font.nightcity.<region>, one per region of Han forms
          (jp, sc, tc). Each of its files is the skin font of the same place with the other scripts
          added, so Latin text looks as in Default. Kodi finds a file it lacks in an installed font
-         add-on; without it a label falls back to arial.ttf. -->
-    <fontset id="All scripts JP" unicode="true">
+         add-on; without it a label falls back to arial.ttf. Kodi lists them under Interface by
+         their idloc names, Nightcity all languages (Japanese) ... -->
+    <fontset id="Nightcity all languages JP" idloc="31784" unicode="true">
         <font>
             <name>font_tiny</name>
             <filename>NightcityHybridJP-Medium.ttf</filename>
@@ -319,7 +320,7 @@
             <size>32</size>
         </font>
     </fontset>
-    <fontset id="All scripts SC" unicode="true">
+    <fontset id="Nightcity all languages SC" idloc="31785" unicode="true">
         <font>
             <name>font_tiny</name>
             <filename>NightcityHybridSC-Medium.ttf</filename>
@@ -417,7 +418,7 @@
             <size>32</size>
         </font>
     </fontset>
-    <fontset id="All scripts TC" unicode="true">
+    <fontset id="Nightcity all languages TC" idloc="31786" unicode="true">
         <font>
             <name>font_tiny</name>
             <filename>NightcityHybridTC-Medium.ttf</filename>

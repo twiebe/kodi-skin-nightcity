@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Tryk for den første side af Hjem. Hold for hurtigmenuen."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Alle skriftsystemer (eksperimentel)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Skrifttyper til alle sprog (eksperimentel)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "tilbage"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japansk"
+msgid "Japanese forms"
+msgstr "Japanske former"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Kinesisk (forenklet)"
+msgid "Simplified Chinese"
+msgstr "Forenklet kinesisk"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Kinesisk (traditionel)"
+msgid "Traditional Chinese"
+msgstr "Traditionelt kinesisk"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Viser tekst i skriftsystemer, som skinnets skrifttype mangler, f.eks. kinesisk, japansk, koreansk og sjældnere kyrilliske bogstaver, i stedet for tomme firkanter. Latinsk tekst ser ud som før. Valget bestemmer formen på de kinesiske tegn. Kræver en skrifttype-tilføjelse på omkring 40 MB, som tilbydes til installation."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity alle sprog (japansk)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity alle sprog (forenklet kinesisk)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity alle sprog (traditionelt kinesisk)"

@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Nyomd meg a Kezdőlap első oldalához. Tartsd lenyomva a gyorsmenühöz."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Minden írásrendszer (kísérleti)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Betűtípusok minden nyelvhez (kísérleti)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "vissza"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japán"
+msgid "Japanese forms"
+msgstr "Japán írásformák"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Kínai (egyszerűsített)"
+msgid "Simplified Chinese"
+msgstr "Egyszerűsített kínai"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Kínai (hagyományos)"
+msgid "Traditional Chinese"
+msgstr "Hagyományos kínai"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Üres négyzetek helyett megjeleníti a felület betűtípusából hiányzó írásrendszereket, például a kínait, japánt, koreait és a ritkább cirill betűket. A latin betűs szöveg ugyanúgy néz ki, mint eddig. A választás a kínai írásjegyek formáját határozza meg. Egy kb. 40 MB-os betűtípus-kiegészítő kell hozzá, amelyet telepítésre felajánl."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity minden nyelv (japán)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity minden nyelv (egyszerűsített kínai)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity minden nyelv (hagyományos kínai)"

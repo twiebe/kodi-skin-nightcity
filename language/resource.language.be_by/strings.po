@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Націсніце, каб адкрыць першую старонку Галоўнай. Утрымлівайце для хуткага меню."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Усе пісьменнасці (эксперыментальна)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Шрыфты для ўсіх моў (эксперыментальна)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "назад"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Японская"
+msgid "Japanese forms"
+msgstr "Японскія формы"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Кітайская (спрошчаная)"
+msgid "Simplified Chinese"
+msgstr "Спрошчаная кітайская"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Кітайская (традыцыйная)"
+msgid "Traditional Chinese"
+msgstr "Традыцыйная кітайская"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Паказвае тэкст у пісьменнасцях, якіх няма ў шрыфце абалонкі, напрыклад кітайскай, японскай, карэйскай і рэдкіх кірылічных літарах, замест пустых квадратаў. Лацінскі тэкст выглядае як раней. Выбар задае форму кітайскіх іерогліфаў. Патрабуецца шрыфтавы дадатак каля 40 МБ, яго прапануецца ўсталяваць."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity усе мовы (японская)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity усе мовы (спрошчаная кітайская)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity усе мовы (традыцыйная кітайская)"

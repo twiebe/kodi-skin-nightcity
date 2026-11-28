@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Ýttu til að fara á fyrstu síðu Heim. Haltu inni fyrir flýtivalmyndina."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Öll ritkerfi (tilraun)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Letur fyrir öll tungumál (tilraun)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "til baka"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japanska"
+msgid "Japanese forms"
+msgstr "Japönsk form"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Kínverska (einfölduð)"
+msgid "Simplified Chinese"
+msgstr "Einfölduð kínverska"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Kínverska (hefðbundin)"
+msgid "Traditional Chinese"
+msgstr "Hefðbundin kínverska"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Sýnir texta í ritkerfum sem letur skinnsins vantar, t.d. kínversku, japönsku, kóresku og sjaldgæfari kyrillíska stafi, í stað tómra kassa. Latneskur texti lítur út eins og áður. Valið ræður formi kínversku táknanna. Þarf leturviðbót upp á um 40 MB, sem boðin er til uppsetningar."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity öll tungumál (japanska)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity öll tungumál (einfölduð kínverska)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity öll tungumál (hefðbundin kínverska)"

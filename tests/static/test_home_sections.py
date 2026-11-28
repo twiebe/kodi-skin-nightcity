@@ -543,7 +543,7 @@ def test_main_menu_category_picks_the_colour_scheme():
 
 
 def test_main_menu_category_picks_all_scripts():
-    """Under the colour scheme: the All scripts fontset of a region, or none (script all_scripts),
+    """Under the colour scheme: the Nightcity all languages fontset of a region, or none (script all_scripts),
     the current one shown. Confuse has no such fontsets and hides the row."""
     row = controls(page_window())['604']
     assert row.get('type') == 'button'
@@ -551,7 +551,7 @@ def test_main_menu_category_picks_all_scripts():
     assert row.findtext('label2') == '$VAR[AllScriptsLabel]'
     assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', 'noop', '9005']
     ids = {fs.get('id') for fs in parse(ROOT / '1080i' / 'Font.xml').iter('fontset')}
-    assert {'All scripts JP', 'All scripts SC', 'All scripts TC'} <= ids
+    assert {'Nightcity all languages JP', 'Nightcity all languages SC', 'Nightcity all languages TC'} <= ids
 
 
 def test_settings_page_fills_the_defaults_on_load():

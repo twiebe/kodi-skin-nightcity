@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Druk voor de eerste pagina van Start. Houd ingedrukt voor het snelmenu."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Alle schriften (experimenteel)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Lettertypen voor alle talen (experimenteel)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "terug"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japans"
+msgid "Japanese forms"
+msgstr "Japanse vormen"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Chinees (vereenvoudigd)"
+msgid "Simplified Chinese"
+msgstr "Vereenvoudigd Chinees"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Chinees (traditioneel)"
+msgid "Traditional Chinese"
+msgstr "Traditioneel Chinees"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Toont tekst in schriften die het lettertype van de skin mist, zoals Chinees, Japans, Koreaans en zeldzamere Cyrillische letters, in plaats van lege vakjes. Latijnse tekst ziet er uit als voorheen. De keuze bepaalt de vorm van de Chinese tekens. Vereist een lettertype-add-on van ongeveer 40 MB, die ter installatie wordt aangeboden."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity alle talen (Japans)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity alle talen (Vereenvoudigd Chinees)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity alle talen (Traditioneel Chinees)"

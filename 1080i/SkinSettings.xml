@@ -212,7 +212,7 @@
                         <onleft>9005</onleft>
                         <onright>noop</onright>
                     </control>
-                    <!-- experimental: the All scripts fontsets of Font.xml, one per region of Han
+                    <!-- experimental: the Nightcity all languages fontsets of Font.xml, one per region of Han
                          forms, whose fonts come from the add-ons resource.font.nightcity.<region>;
                          the script picks one and offers to install its add-on. Kodi keeps the
                          fontset under Interface, as the colour scheme. A look without the

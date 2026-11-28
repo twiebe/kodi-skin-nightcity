@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "按下前往首頁的第一頁，按住開啟快速選單。"
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "所有文字（實驗性）"
+msgid "Fonts for all languages (experimental)"
+msgstr "適用於所有語言的字型（實驗性）"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "返回"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "日文"
+msgid "Japanese forms"
+msgstr "日本字形"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "中文（簡體）"
+msgid "Simplified Chinese"
+msgstr "簡體中文"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "中文（繁體）"
+msgid "Traditional Chinese"
+msgstr "繁體中文"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "顯示面板字型缺少的文字，例如中文、日文、韓文和較少見的西里爾字母，而不是空白方框。拉丁文字維持原樣。所選項目決定漢字的字形。需要一個約 40 MB 的字型附加元件，會提示安裝。"
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity 所有語言 (日本)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity 所有語言 (簡體中文)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity 所有語言 (繁體中文)"

@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Ana sayfanın ilk sayfası için bas. Hızlı menü için basılı tut."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Tüm yazı sistemleri (deneysel)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Tüm diller için yazı tipleri (deneysel)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "geri"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japonca"
+msgid "Japanese forms"
+msgstr "Japon biçimleri"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Çince (Basitleştirilmiş)"
+msgid "Simplified Chinese"
+msgstr "Basitleştirilmiş Çince"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Çince (Geleneksel)"
+msgid "Traditional Chinese"
+msgstr "Geleneksel Çince"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Kaplama yazı tipinde olmayan yazı sistemlerini (Çince, Japonca, Korece ve daha nadir Kiril harfleri gibi) boş kutular yerine gösterir. Latin metin eskisi gibi görünür. Seçim, Çince karakterlerin biçimini belirler. Yaklaşık 40 MB’lık bir yazı tipi eklentisi gerekir; yüklenmesi önerilir."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity tüm diller (Japonca)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity tüm diller (Basitleştirilmiş Çince)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity tüm diller (Geleneksel Çince)"

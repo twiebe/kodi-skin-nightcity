@@ -24,7 +24,7 @@ def font_files_by_name():
 
 
 REGIONS = ('JP', 'SC', 'TC')
-ALL_SCRIPTS = ['All scripts {}'.format(r) for r in REGIONS]
+ALL_SCRIPTS = ['Nightcity all languages {}'.format(r) for r in REGIONS]
 
 
 def test_fontsets_same_names():
@@ -37,7 +37,7 @@ def test_fontsets_same_names():
 
 @pytest.mark.parametrize('region', REGIONS)
 def test_all_scripts_fontset_is_default_on_the_hybrid_twins(region):
-    """All scripts <region> is the Default fontset to the letter, each file swapped for its twin in
+    """Nightcity all languages <region> is the Default fontset to the letter, each file swapped for its twin in
     resource.font.nightcity.<region> (Kodi looks a file up in the installed font add-ons): the same
     font with the other scripts added, so Latin text looks as in Default."""
     twin = {'RetroUI-Medium.ttf': 'NightcityHybrid{}-Medium.ttf', 'RetroUI-SemiBold.ttf': 'NightcityHybrid{}-SemiBold.ttf',
@@ -50,7 +50,7 @@ def test_all_scripts_fontset_is_default_on_the_hybrid_twins(region):
         return [(f.findtext('name'), f.findtext('filename'), f.findtext('size'), f.findtext('style'), f.findtext('aspect'))
                 for f in fontsets()[fontset].iter('font')]
     expect = [(n, twin[f].format(region), size, style, aspect) for n, f, size, style, aspect in entries('Default')]
-    assert entries('All scripts ' + region) == expect
+    assert entries('Nightcity all languages ' + region) == expect
 
 
 def test_arial_fontset_is_kodis_own_font():

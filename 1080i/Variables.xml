@@ -200,6 +200,7 @@
         <value condition="Control.HasFocus(637)">$LOCALIZE[31466]</value>
         <value condition="Control.HasFocus(638)">$LOCALIZE[31467]</value>
         <value condition="Control.HasFocus(602)">$LOCALIZE[31340]</value>
+        <value condition="Control.HasFocus(604)">$LOCALIZE[31783]</value>
         <value condition="Control.HasFocus(9002)">$LOCALIZE[31265]</value>
         <value condition="Control.HasFocus(9003)">$LOCALIZE[31266]</value>
         <value condition="Control.HasFocus(9004)">$LOCALIZE[31267]</value>
@@ -1247,11 +1248,11 @@
         <value condition="String.IsEqual(Skin.CurrentColourTheme,tokyonight)">Tokyo Night</value>
         <value>[CAPITALIZE]$INFO[Skin.CurrentColourTheme][/CAPITALIZE]</value>
     </variable>
-    <!-- the region of the All scripts fontset Kodi has set (skin settings), else Off -->
+    <!-- the region of the Nightcity all languages fontset Kodi has set (skin settings), else Off -->
     <variable name="AllScriptsLabel">
-        <value condition="String.IsEqual(Skin.Font,All scripts JP)">$LOCALIZE[31780]</value>
-        <value condition="String.IsEqual(Skin.Font,All scripts SC)">$LOCALIZE[31781]</value>
-        <value condition="String.IsEqual(Skin.Font,All scripts TC)">$LOCALIZE[31782]</value>
+        <value condition="String.IsEqual(Skin.Font,Nightcity all languages JP)">$LOCALIZE[31780]</value>
+        <value condition="String.IsEqual(Skin.Font,Nightcity all languages SC)">$LOCALIZE[31781]</value>
+        <value condition="String.IsEqual(Skin.Font,Nightcity all languages TC)">$LOCALIZE[31782]</value>
         <value>$LOCALIZE[16039]</value>
     </variable>
     <!-- the tour (Custom_1120_Onboarding.xml): its kicker, the text of each page, and what OK

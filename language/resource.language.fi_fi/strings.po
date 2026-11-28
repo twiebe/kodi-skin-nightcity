@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Paina Kodin ensimmäiselle sivulle. Pidä painettuna pikavalikkoa varten."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Kaikki kirjoitusjärjestelmät (kokeellinen)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Fontit kaikille kielille (kokeellinen)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "takaisin"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japani"
+msgid "Japanese forms"
+msgstr "Japanilaiset muodot"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Kiina (yksinkertaistettu)"
+msgid "Simplified Chinese"
+msgstr "Yksinkertaistettu kiina"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Kiina (perinteinen)"
+msgid "Traditional Chinese"
+msgstr "Perinteinen kiina"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Näyttää tekstin kirjoitusjärjestelmissä, joita teeman fontista puuttuu, kuten kiina, japani, korea ja harvinaisemmat kyrilliset kirjaimet, tyhjien laatikoiden sijaan. Latinalainen teksti näyttää samalta kuin ennen. Valinta määrää kiinalaisten merkkien muodon. Vaatii noin 40 Mt:n fonttilisäosan, jota tarjotaan asennettavaksi."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity kaikki kielet (japani)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity kaikki kielet (yksinkertaistettu kiina)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity kaikki kielet (perinteinen kiina)"

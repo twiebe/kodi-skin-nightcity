@@ -3595,7 +3595,7 @@ def test_all_scripts_region_brings_its_font_addon(monkeypatch, state):
     kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {JP: state} if state else {}, 1, installable={JP})
     nightcity.COMMANDS['all_scripts']()
     assert picked == [(['#16039', '#31780', '#31781', '#31782'], 0)]
-    assert kodi.font == 'All scripts JP' and kodi.addons[JP] == 'enabled'
+    assert kodi.font == 'Nightcity all languages JP' and kodi.addons[JP] == 'enabled'
     assert fake.builtins == ([] if state else ['InstallAddon({})'.format(JP)])
     assert kodi.notes == []
 
@@ -3610,7 +3610,7 @@ def test_all_scripts_without_the_addon_stays_and_says_why(monkeypatch):
 
 
 def test_all_scripts_off_goes_back_to_the_default_fontset(monkeypatch):
-    kodi, fake, picked = _font_kodi(monkeypatch, 'All scripts TC', {JP: 'enabled'}, 0)
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages TC', {JP: 'enabled'}, 0)
     nightcity.COMMANDS['all_scripts']()
     assert picked[0][1] == 3
     assert kodi.font == 'Default' and fake.builtins == []
@@ -3618,6 +3618,6 @@ def test_all_scripts_off_goes_back_to_the_default_fontset(monkeypatch):
 
 @pytest.mark.parametrize('pick', [-1, 1])
 def test_all_scripts_cancel_or_same_changes_nothing(monkeypatch, pick):
-    kodi, fake, picked = _font_kodi(monkeypatch, 'All scripts JP', {}, pick)
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages JP', {}, pick)
     nightcity.COMMANDS['all_scripts']()
-    assert kodi.font == 'All scripts JP' and fake.builtins == [] and kodi.notes == []
+    assert kodi.font == 'Nightcity all languages JP' and fake.builtins == [] and kodi.notes == []

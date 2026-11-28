@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Prem-lo per anar a la primera pàgina d'Inici. Mantén-lo per al menú ràpid."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Tots els sistemes d'escriptura (experimental)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Tipus de lletra per a tots els idiomes (experimental)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "enrere"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japonès"
+msgid "Japanese forms"
+msgstr "Formes japoneses"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Xinès (simplificat)"
+msgid "Simplified Chinese"
+msgstr "Xinès simplificat"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Xinès (tradicional)"
+msgid "Traditional Chinese"
+msgstr "Xinès tradicional"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Mostra text en escriptures que el tipus de lletra de l’aparença no té, com el xinès, el japonès, el coreà i lletres ciríl·liques poc habituals, en lloc de quadres buits. El text llatí es veu com abans. L’elecció fixa la forma dels caràcters xinesos. Cal un complement de tipus de lletra d’uns 40 MB, que s’ofereix per instal·lar."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity tots els idiomes (japonès)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity tots els idiomes (xinès simplificat)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity tots els idiomes (xinès tradicional)"

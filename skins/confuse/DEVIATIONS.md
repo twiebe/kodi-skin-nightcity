@@ -18,5 +18,5 @@ must be listed too.
 
 ## SkinSettings.xml
 
-- `-button | 604 | onclick=NotifyAll(nightcity,all_scripts) | onup=602 | ondown=noop | onleft=9005 | onright=noop | when visible: String.IsEqual(Window.Property(nc.hp.tab),menu) > visible: [true]`: the All scripts fontsets are drawn to sit with Rajdhani; Confuse sets Manrope and has no such fontsets, so it has no row for them
+- `-button | 604 | onclick=NotifyAll(nightcity,all_scripts) | onup=602 | ondown=noop | onleft=9005 | onright=noop | when visible: String.IsEqual(Window.Property(nc.hp.tab),menu) > visible: [true]`: the Nightcity all languages fontsets are drawn to sit with Rajdhani; Confuse sets Manrope and has no such fontsets, so it has no row for them
 - `+button | 604 | onclick=NotifyAll(nightcity,all_scripts) | onup=602 | ondown=noop | onleft=9005 | onright=noop | when visible: String.IsEqual(Window.Property(nc.hp.tab),menu) > visible: [false]`: the same row, hidden

@@ -1452,8 +1452,8 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Tryck för första sidan av Hem. Håll för snabbmenyn."
 
 msgctxt "#31776"
-msgid "All scripts (experimental)"
-msgstr "Alla skriftsystem (experimentellt)"
+msgid "Fonts for all languages (experimental)"
+msgstr "Typsnitt för alla språk (experimentellt)"
 
 msgctxt "#31777"
 msgid "Needs the font add-on of this region, which is not installed."
@@ -1468,13 +1468,29 @@ msgid "back"
 msgstr "tillbaka"
 
 msgctxt "#31780"
-msgid "Japanese"
-msgstr "Japanska"
+msgid "Japanese forms"
+msgstr "Japanska former"
 
 msgctxt "#31781"
-msgid "Chinese (Simplified)"
-msgstr "Kinesiska (förenklad)"
+msgid "Simplified Chinese"
+msgstr "Förenklad kinesiska"
 
 msgctxt "#31782"
-msgid "Chinese (Traditional)"
-msgstr "Kinesiska (traditionell)"
+msgid "Traditional Chinese"
+msgstr "Traditionell kinesiska"
+
+msgctxt "#31783"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Visar text i skriftsystem som skalets typsnitt saknar, t.ex. kinesiska, japanska, koreanska och ovanligare kyrilliska bokstäver, i stället för tomma rutor. Latinsk text ser ut som förut. Valet bestämmer formen på de kinesiska tecknen. Kräver ett typsnittstillägg på cirka 40 MB, som erbjuds för installation."
+
+msgctxt "#31784"
+msgid "Nightcity all languages (Japanese)"
+msgstr "Nightcity alla språk (japanska)"
+
+msgctxt "#31785"
+msgid "Nightcity all languages (Simplified Chinese)"
+msgstr "Nightcity alla språk (förenklad kinesiska)"
+
+msgctxt "#31786"
+msgid "Nightcity all languages (Traditional Chinese)"
+msgstr "Nightcity alla språk (traditionell kinesiska)"
