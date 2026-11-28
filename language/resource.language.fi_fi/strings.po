@@ -1451,6 +1451,10 @@ msgctxt "#31774"
 msgid "sits next to the clock."
 msgstr "on kellon vieressä."
 
+msgctxt "#31775"
+msgid "Press it for the first page of Home. Hold it for the quick menu."
+msgstr "Paina Kodin ensimmäiselle sivulle. Pidä painettuna pikavalikkoa varten."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "pidä"

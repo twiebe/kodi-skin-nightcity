@@ -1451,6 +1451,10 @@ msgctxt "#31774"
 msgid "sits next to the clock."
 msgstr "ada di samping jam."
 
+msgctxt "#31775"
+msgid "Press it for the first page of Home. Hold it for the quick menu."
+msgstr "Tekan untuk halaman pertama Beranda. Tahan untuk menu cepat."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "tahan"

@@ -173,7 +173,7 @@ def play_and_settings():
 
 PAGES = {
     1: ('Welcome: Right and OK lit', [remote(('right', 'ok'))]),
-    2: ('Everything with the arrows: the arrows, OK and Back lit, Back held', [remote(('up', 'down', 'left', 'right', 'ok', 'back'), ('back',))]),
+    2: ('Everything with the arrows: the arrows, OK, Back and Home lit, both held', [remote(('up', 'down', 'left', 'right', 'ok', 'back', 'home'), ('back', 'home'))]),
     3: ('The hints at the edges: a screen in small with a hint at each edge, the keys pink as the tour\'s own', hints()),
     4: ('Playing, and the rest: the bare video, its two keys, the way to the settings', play_and_settings()),
 }

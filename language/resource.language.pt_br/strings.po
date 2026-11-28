@@ -1451,6 +1451,10 @@ msgctxt "#31774"
 msgid "sits next to the clock."
 msgstr "fica ao lado do relógio."
 
+msgctxt "#31775"
+msgid "Press it for the first page of Home. Hold it for the quick menu."
+msgstr "Pressione para a primeira página do Início. Segure para o menu rápido."
+
 msgctxt "#31778"
 msgid "hold"
 msgstr "segurar"
