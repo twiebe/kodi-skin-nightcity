@@ -109,7 +109,7 @@ RC = [('up', 100, 110, 70, 68, '▲', 'font_caps_small'), ('left', 18, 192, 70, 
       ('ok', 96, 188, 78, 84, 'OK', 'font_caps_small'), ('right', 182, 192, 70, 76, '▶', 'font_caps_small'),
       ('down', 100, 282, 70, 68, '▼', 'font_caps_small'),
       ('back', 26, 392, 100, 54, up(L(31779)), 'font_tiny'), ('home', 144, 392, 100, 54, up(L(31477)), 'font_tiny'),
-      ('play', 85, 470, 100, 50, '▶ ❙❙', 'font_tiny')]
+      ('play', 85, 492, 100, 50, '▶ ❙❙', 'font_tiny')]
 
 
 def remote(lit, hold=()):
@@ -126,7 +126,7 @@ def remote(lit, hold=()):
     for key, x, y, w, h, label, font in RC:
         if key in hold:
             out.append(image(x - 8, y - 8, w + 16, h + 16, 'ui/cut.png', 'accent2', 16, PULSE_RING))
-            out.append(text(x + w // 2, y + h + 26, 120, up(L(31778)), 'accent2', 'font_tiny', 'center'))
+            out.append(text(x + w // 2, y + h + 20, 120, up(L(31778)), 'accent2', 'font_tiny', 'center'))
     return group(*out, x=40)
 
 
