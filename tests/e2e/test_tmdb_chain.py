@@ -585,8 +585,9 @@ def test_walking_back_out_of_an_osd_chain_never_seeks(matrix):
         key('up')
         time.sleep(0.6)
     wait_for(IDLE, timeout=20)
-    # the chain ends on the cast row; an Up left over closes it onto the bar, where Up does nothing
-    wait_for('Window.IsActive(videoosd)', timeout=5)
+    # the chain ends on the cast row; an Up left over closes it onto the bar, where Up closes the
+    # OSD (the player keys, on by default), and over the bare video Up does nothing
+    wait_for('Window.IsActive(videoosd) | Window.IsActive(fullscreenvideo)', timeout=5)
     time.sleep(1)
     after = rpc('Player.GetProperties', {'playerid': 1, 'properties': ['time']})['time']
     seconds = lambda t: t['hours'] * 3600 + t['minutes'] * 60 + t['seconds']
