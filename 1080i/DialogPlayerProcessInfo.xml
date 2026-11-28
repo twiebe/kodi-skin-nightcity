@@ -15,7 +15,7 @@
                 <left>-24</left>
                 <top>-24</top>
                 <width>1808</width>
-                <height>492</height>
+                <height>536</height>
                 <texture colordiffuse="bg_alt">ui/white.png</texture>
             </control>
             <!-- source -->
@@ -172,16 +172,6 @@
                     <param name="visible" value="!String.IsEmpty(Player.Process(amlogic.dv.backend))"/>
                 </include>
                 <include content="FactLine">
-                    <param name="key" value="cache"/>
-                    <param name="value" value="$INFO[Player.CacheLevel,,%]"/>
-                    <param name="width" value="560"/>
-                    <param name="keywidth" value="150"/>
-                    <param name="height" value="44"/>
-                    <param name="font" value="font_small"/>
-                    <param name="color" value="text"/>
-                    <param name="visible" value="true"/>
-                </include>
-                <include content="FactLine">
                     <param name="key" value="speed"/>
                     <param name="value" value="$INFO[Player.PlaySpeed]"/>
                     <param name="width" value="560"/>
@@ -269,9 +259,108 @@
                     <param name="visible" value="true"/>
                 </include>
             </control>
+            <!-- how full the player's buffers are, as bars: the queues of CoreELEC's Kodi (pannal's
+                 fork), Kodi's cache everywhere -->
+            <control type="grouplist">
+                <top>404</top>
+                <width>1760</width>
+                <height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>32</itemgap>
+                <control type="group">
+                    <width>320</width>
+                    <height>44</height>
+                    <visible>!String.IsEmpty(Player.Process(video.queue.level))</visible>
+                    <control type="label">
+                        <width>150</width>
+                        <height>44</height>
+                        <font>font_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>video queue</label>
+                    </control>
+                    <include content="ProgressLine">
+                        <param name="left" value="150"/>
+                        <param name="top" value="20"/>
+                        <param name="width" value="160"/>
+                        <param name="info" value="Player.Process(video.queue.level)"/>
+                    </include>
+                </control>
+                <control type="group">
+                    <width>320</width>
+                    <height>44</height>
+                    <visible>!String.IsEmpty(Player.Process(video.queue.data.level))</visible>
+                    <control type="label">
+                        <width>150</width>
+                        <height>44</height>
+                        <font>font_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>video data</label>
+                    </control>
+                    <include content="ProgressLine">
+                        <param name="left" value="150"/>
+                        <param name="top" value="20"/>
+                        <param name="width" value="160"/>
+                        <param name="info" value="Player.Process(video.queue.data.level)"/>
+                    </include>
+                </control>
+                <control type="group">
+                    <width>320</width>
+                    <height>44</height>
+                    <visible>!String.IsEmpty(Player.Process(audio.queue.level))</visible>
+                    <control type="label">
+                        <width>150</width>
+                        <height>44</height>
+                        <font>font_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>audio queue</label>
+                    </control>
+                    <include content="ProgressLine">
+                        <param name="left" value="150"/>
+                        <param name="top" value="20"/>
+                        <param name="width" value="160"/>
+                        <param name="info" value="Player.Process(audio.queue.level)"/>
+                    </include>
+                </control>
+                <control type="group">
+                    <width>320</width>
+                    <height>44</height>
+                    <visible>!String.IsEmpty(Player.Process(audio.queue.data.level))</visible>
+                    <control type="label">
+                        <width>150</width>
+                        <height>44</height>
+                        <font>font_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>audio data</label>
+                    </control>
+                    <include content="ProgressLine">
+                        <param name="left" value="150"/>
+                        <param name="top" value="20"/>
+                        <param name="width" value="160"/>
+                        <param name="info" value="Player.Process(audio.queue.data.level)"/>
+                    </include>
+                </control>
+                <control type="group">
+                    <width>320</width>
+                    <height>44</height>
+                    <visible>true</visible>
+                    <control type="label">
+                        <width>150</width>
+                        <height>44</height>
+                        <font>font_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>cache</label>
+                    </control>
+                    <include content="ProgressLine">
+                        <param name="left" value="150"/>
+                        <param name="top" value="20"/>
+                        <param name="width" value="160"/>
+                        <param name="info" value="Player.CacheLevel"/>
+                    </include>
+                </control>
+            </control>
             <!-- the load of each core: too long for a column -->
             <control type="group">
-                <top>404</top>
+                <top>448</top>
                 <include content="FactLine">
                     <param name="key" value="cpu"/>
                     <param name="value" value="$INFO[System.CpuUsage]"/>

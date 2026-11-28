@@ -336,7 +336,7 @@ def _stats_columns():
     tree = parse(ROOT / '1080i' / 'DialogPlayerProcessInfo.xml')
     columns = {}
     for group in tree.iter('control'):
-        if group.get('type') != 'grouplist':
+        if group.get('type') != 'grouplist' or group.findtext('orientation') != 'vertical':
             continue
         heading = group.find('control').find("include/param[@name='text']").get('value')
         columns[heading] = {}
@@ -351,7 +351,7 @@ def test_stats_show_source_playback_and_output():
     columns = _stats_columns()
     assert list(columns) == ['source', 'playback', 'output']
     assert list(columns['source']) == ['video', 'hdr', 'dv', 'dv meta', 'audio', 'language']
-    assert list(columns['playback']) == ['decoder', 'pixels', 'deinterlace', 'audio', 'vs10', 'dv backend', 'cache', 'speed']
+    assert list(columns['playback']) == ['decoder', 'pixels', 'deinterlace', 'audio', 'vs10', 'dv backend', 'speed']
     assert list(columns['output']) == ['display', 'eotf', 'colour', 'aml fps', 'cpu clock', 'memory']
 
 
@@ -368,6 +368,16 @@ def test_stats_lines_of_coreelec_go_without_a_value():
         line = columns[column][key]
         assert line['visible'] == '!String.IsEmpty(Player.Process({}))'.format(label), key
     assert columns['playback']['dv backend']['value'] == '$INFO[Player.Process(amlogic.dv.backend)]'
+
+
+def test_stats_bars_of_the_buffers():
+    """The queues of CoreELEC's Kodi and the cache as bars under the columns; a queue this Kodi
+    does not report is gone."""
+    text = (ROOT / '1080i' / 'DialogPlayerProcessInfo.xml').read_text(encoding='utf-8')
+    for queue in ('video.queue.level', 'video.queue.data.level', 'audio.queue.level', 'audio.queue.data.level'):
+        assert '<param name="info" value="Player.Process({})"/>'.format(queue) in text
+        assert '<visible>!String.IsEmpty(Player.Process({}))</visible>'.format(queue) in text
+    assert '<param name="info" value="Player.CacheLevel"/>' in text
 
 
 def test_stats_name_the_dolby_vision_profile_on_kodi_22():
