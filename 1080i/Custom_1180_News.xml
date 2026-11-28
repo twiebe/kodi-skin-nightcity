@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What's new: the news of the skin's versions (scripts/nightcity.py news_text, newest first),
+     at Kodi's start after an update only those since the version seen before (Timers.xml
+     nc_news), from the skin settings all (news:all). Window(Home) properties: nc.news.kicker
+     (name and version), nc.news.text, nc.news.mode (start or all). The focus stays on the
+     buttons: Up and Down page the text, Left and Right move between OK and, at the start,
+     Don't show again (nc.news.off, the skin settings switch it back on). -->
+<window type="dialog" id="1180" modality="modal">
+    <depth>DepthDialog</depth>
+    <defaultcontrol always="true">1184</defaultcontrol>
+    <controls>
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>1400</width>
+            <height>900</height>
+            <include>DialogFrame</include>
+            <include content="DialogHeading">
+                <param name="label" value="$LOCALIZE[31726]"/>
+                <param name="kicker" value="$INFO[Window(Home).Property(nc.news.kicker)]"/>
+                <param name="width" value="1320"/>
+            </include>
+            <control type="textbox" id="1181">
+                <left>40</left>
+                <top>100</top>
+                <width>1290</width>
+                <height>680</height>
+                <font>font_small</font>
+                <textcolor>text</textcolor>
+                <pagecontrol>1182</pagecontrol>
+                <label>$INFO[Window(Home).Property(nc.news.text)]</label>
+            </control>
+            <control type="scrollbar" id="1182">
+                <left>1350</left>
+                <top>100</top>
+                <width>10</width>
+                <height>680</height>
+                <orientation>vertical</orientation>
+                <showonepage>false</showonepage>
+                <texturesliderbackground colordiffuse="surface_alt">ui/white.png</texturesliderbackground>
+                <texturesliderbar colordiffuse="accent">ui/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="focus">ui/white.png</texturesliderbarfocus>
+                <!-- the mouse can focus it; Up and Down page, Left and Right back to the buttons -->
+                <onleft>1183</onleft>
+                <onright>1183</onright>
+            </control>
+            <control type="grouplist" id="1183">
+                <left>30</left>
+                <top>806</top>
+                <width>1340</width>
+                <height>74</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>4</itemgap>
+                <onup>PageUp(1182)</onup>
+                <ondown>PageDown(1182)</ondown>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <include content="Button">
+                    <param name="id" value="1184"/>
+                    <param name="label" value="$LOCALIZE[186]"/>
+                    <param name="width" value="auto"/>
+                    <param name="onclick" value="Dialog.Close(1180)"/>
+                </include>
+                <include content="Button">
+                    <param name="id" value="1185"/>
+                    <param name="label" value="$LOCALIZE[31727]"/>
+                    <param name="width" value="auto"/>
+                    <param name="visible" value="String.IsEqual(Window(Home).Property(nc.news.mode),start)"/>
+                    <param name="onclick" value="Skin.SetBool(nc.news.off)"/>
+                    <param name="onclick2" value="Dialog.Close(1180)"/>
+                </include>
+            </control>
+        </control>
+    </controls>
+</window>

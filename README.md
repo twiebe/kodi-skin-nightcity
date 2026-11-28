@@ -51,6 +51,7 @@ Nightcity is made for a remote: the arrows, OK and Back reach everything. Where 
 - Back over the playing video stops it; Tab (Kodi's fullscreen toggle) leaves it playing behind the menus.
 - Back held on an info page goes back to where the browsing started; in the player's chapter panel and cast row to the player's controls; in the settings to where you opened them.
 - The Home key opens the first page of Home from anywhere, also over an info page, and stops a playing video (music plays on). Held, it opens the quick menu. The skin settings (Home key) switch this off and leave Kodi's own Home key.
+- What's new: the first start of Kodi after an update shows the news of every version since the one used before, newest first, a second after the Startup screen; an update from the add-on manager waits for the next start. The news ship with the skin (`<news>` in addon.xml), nothing is fetched. "Don't show again" in the dialog or the skin settings (What's new, the last category) switch it off; there all news can be read too.
 
 Long presses come only from keyboards and remotes that send keyboard keys (most IR and Bluetooth remotes). CEC and MCE remotes send none, so Back held and Home held do nothing there.
 

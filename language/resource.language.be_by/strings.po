@@ -1286,3 +1286,27 @@ msgstr "Над відэа Уніз адкрывае кіраванне, а OK с
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Сама аперацыйная сістэма: сетка і Wi-Fi, Bluetooth, службы, абнаўленні."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Што новага"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Больш не паказваць"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Паказваць новае пасля абнаўлення"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Пасля абнаўлення першы запуск Kodi паказвае, што змянілася з раней выкарыстанай версіі."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Паказаць усе змены"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Што змянілася ў кожнай версіі, спачатку новыя."

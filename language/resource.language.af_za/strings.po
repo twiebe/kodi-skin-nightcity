@@ -1286,3 +1286,27 @@ msgstr "Oor die video maak Af die kontroles oop en OK onderbreek; Op op die spee
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Die bedryfstelsel self: netwerk en Wi-Fi, Bluetooth, dienste, opdaterings."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Wat's nuut"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Moenie weer wys nie"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Wys nuus ná 'n opdatering"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Ná 'n opdatering wys Kodi se eerste begin wat verander het sedert die weergawe wat voorheen gebruik is."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Wys alle veranderinge"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Wat in elke weergawe verander het, nuutste eerste."

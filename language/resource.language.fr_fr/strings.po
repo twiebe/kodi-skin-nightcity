@@ -1286,3 +1286,27 @@ msgstr "Sur la vidéo, Bas ouvre les commandes et OK met en pause ; Haut sur les
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Le système d'exploitation lui-même : réseau et Wi-Fi, Bluetooth, services, mises à jour."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Nouveautés"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Ne plus afficher"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Afficher les nouveautés après une mise à jour"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Après une mise à jour, le premier démarrage de Kodi montre ce qui a changé depuis la version utilisée avant."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Afficher toutes les modifications"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Ce qui a changé dans chaque version, la plus récente en premier."

@@ -55,6 +55,17 @@
         <stop>!Window.IsActive(startup) | [!String.IsEmpty(Window(Home).Property(nc.startup.ready)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_startup),3)] | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_startup),10)</stop>
         <onstop condition="Window.IsActive(startup)">ReplaceWindow(Home)</onstop>
     </timer>
+    <!-- The news since the version seen before (scripts/nightcity.py news_at_start, at Kodi's
+         start only): a second after Home took over from the Startup screen. Home left before
+         keeps them pending until it is back. -->
+    <timer>
+        <name>nc_news</name>
+        <description>Show what is new a second after the start</description>
+        <start reset="true">Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(nc.news.pending))</start>
+        <stop>!Window.IsActive(home) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_news),1)</stop>
+        <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1180)">ClearProperty(nc.news.pending,home)</onstop>
+        <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1180)">ActivateWindow(1180)</onstop>
+    </timer>
     <!-- The Home key in a TMDb chain (Custom_1160_HomeKey.xml): Home, whose rows start plugins,
          a second after the manager ended -->
     <timer>

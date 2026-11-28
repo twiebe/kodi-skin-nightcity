@@ -1286,3 +1286,27 @@ msgstr "A videó fölött a Le megnyitja a vezérlőket, az OK szüneteltet; a F
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Maga az operációs rendszer: hálózat és Wi-Fi, Bluetooth, szolgáltatások, frissítések."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Újdonságok"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Ne mutasd többé"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Újdonságok megjelenítése frissítés után"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Frissítés után a Kodi első indítása megmutatja, mi változott a korábban használt verzió óta."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Összes változás megjelenítése"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Mi változott az egyes verziókban, a legújabb elöl."

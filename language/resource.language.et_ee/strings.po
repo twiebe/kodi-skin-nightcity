@@ -1286,3 +1286,27 @@ msgstr "Video kohal avab Alla juhtnupud ja OK peatab; Üles esitusnuppudel sulge
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Operatsioonisüsteem ise: võrk ja Wi-Fi, Bluetooth, teenused, uuendused."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Mis on uut"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Ära enam näita"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Näita uudiseid pärast uuendust"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Pärast uuendust näitab Kodi esimene käivitus, mis on muutunud varem kasutatud versioonist alates."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Näita kõiki muudatusi"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Mis igas versioonis muutus, uusim esimesena."

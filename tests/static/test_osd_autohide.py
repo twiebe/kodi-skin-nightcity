@@ -137,7 +137,7 @@ def test_player_category():
     assert cat.get('type') == 'togglebutton'
     assert cat.findtext('label') == '$LOCALIZE[14200]'
     assert cat.findtext('onfocus') == 'SetProperty(nc.hp.tab,player)'
-    assert [b.get('id') for b in c['9000'].findall('control')][-1] == '9006'
+    assert [b.get('id') for b in c['9000'].findall('control')][-2:] == ['9006', '9008']
     assert c['9000'].findall('onright')[-1].text == '500'
     rights = [(o.get('condition'), o.text) for o in c['9000'].findall('onright')]
     assert ('String.IsEqual(Window.Property(nc.hp.tab),player)', '700') in rights

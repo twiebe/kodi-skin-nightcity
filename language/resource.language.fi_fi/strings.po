@@ -1286,3 +1286,27 @@ msgstr "Videon päällä Alas avaa ohjaimet ja OK keskeyttää; Ylös toisto-ohj
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Itse käyttöjärjestelmä: verkko ja Wi-Fi, Bluetooth, palvelut, päivitykset."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Uutta"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Älä näytä uudelleen"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Näytä uutuudet päivityksen jälkeen"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Päivityksen jälkeen Kodin ensimmäinen käynnistys näyttää, mikä on muuttunut aiemmin käytetystä versiosta."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Näytä kaikki muutokset"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Mitä kussakin versiossa muuttui, uusin ensin."

@@ -780,6 +780,7 @@ def test_startup_switches_chapter_thumbnails_on_once(monkeypatch):
     monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append(params))
     monkeypatch.setattr(nightcity, 'home_keymap', lambda: None)
     monkeypatch.setattr(nightcity, 'take_old_settings', lambda: None)
+    monkeypatch.setattr(nightcity, 'news_at_start', lambda known: None)
     nightcity.startup()
     assert {'setting': 'myvideos.extractchapterthumbs', 'value': True} in calls
     assert 'Skin.SetBool(nc.chapterthumbs.done)' in fake.builtins
@@ -3279,3 +3280,46 @@ def test_custom_options_no_order_for_random():
 def test_custom_options_new_folder_and_name():
     result, _ = run_options({'path': 'p', 'label': 'A', 'limit': '3'}, [0, 1], folder=('q', 'B'), name='C "x"')
     assert result == {'path': 'q', 'label': 'C x', 'sort': '', 'order': '', 'limit': '3', 'style': ''}
+
+
+NEWS = ('0.4.106 - New thing.[CR]Second paragraph.[CR]0.4.105 - Fix.[CR]0.4.104 - Older.'
+        '[CR]0.4.49 - First public release.')
+
+
+def test_news_entries_split_by_version():
+    entries = nightcity.news_entries(NEWS)
+    assert [v for v, _ in entries] == ['0.4.106', '0.4.105', '0.4.104', '0.4.49']
+    assert entries[0][1] == ['New thing.', 'Second paragraph.']
+
+
+def test_news_since_the_version_seen():
+    entries = nightcity.news_entries(NEWS)
+    assert [v for v, _ in nightcity.news_since(entries, '0.4.104', '0.4.106')] == ['0.4.106', '0.4.105']
+    assert nightcity.news_since(entries, '0.4.106', '0.4.106') == []
+    # a downgrade shows nothing, a beta counts as its version
+    assert nightcity.news_since(entries, '0.4.106', '0.4.105') == []
+    assert [v for v, _ in nightcity.news_since(entries, '0.4.105', '0.4.106~beta3')] == ['0.4.106']
+    # without a version seen only the newest
+    assert [v for v, _ in nightcity.news_since(entries, '', '0.4.106')] == ['0.4.106']
+
+
+def test_version_key_compares_numbers():
+    assert nightcity.version_key('0.4.100') > nightcity.version_key('0.4.99')
+    assert nightcity.version_key('0.4.106~beta17') == (0, 4, 106)
+    assert nightcity.version_key('') == ()
+
+
+def test_news_text_marks_the_versions():
+    text = nightcity.news_text(nightcity.news_entries(NEWS)[:2])
+    assert text == ('[COLOR accent]0.4.106[/COLOR][CR]• New thing.[CR]• Second paragraph.'
+                    '[CR][CR][COLOR accent]0.4.105[/COLOR][CR]• Fix.')
+
+
+def test_news_of_the_skins_parse():
+    import xml.etree.ElementTree as ET
+    for path in (ROOT / 'addon.xml', ROOT / 'skins' / 'confuse' / 'addon.xml'):
+        root = ET.parse(path).getroot()
+        entries = nightcity.news_entries(root.find('.//news').text)
+        assert entries[0][0] == root.get('version'), path
+        keys = [nightcity.version_key(v) for v, _ in entries]
+        assert keys == sorted(keys, reverse=True) and len(set(keys)) == len(keys), path

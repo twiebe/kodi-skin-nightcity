@@ -1286,3 +1286,27 @@ msgstr "Over videoen åbner Ned betjeningen, og OK sætter på pause; Op på afs
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Selve styresystemet: netværk og Wi-Fi, Bluetooth, tjenester, opdateringer."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Nyheder"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Vis ikke igen"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Vis nyheder efter en opdatering"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Efter en opdatering viser Kodis første start, hvad der er ændret siden den version, der blev brugt før."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Vis alle ændringer"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Hvad der blev ændret i hver version, nyeste først."

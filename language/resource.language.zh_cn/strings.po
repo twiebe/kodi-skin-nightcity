@@ -1286,3 +1286,27 @@ msgstr "在视频上按下键打开控制栏，按 OK 暂停；在播放控制�
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "操作系统本身：网络和 Wi-Fi、蓝牙、服务、更新。"
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "新内容"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "不再显示"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "更新后显示新内容"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "更新后首次启动 Kodi 时，显示自之前所用版本以来的变化。"
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "显示所有更改"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "每个版本的更改，最新的在前。"

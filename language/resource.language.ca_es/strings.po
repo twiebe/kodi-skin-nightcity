@@ -1286,3 +1286,27 @@ msgstr "Sobre el vídeo, Avall obre els controls i OK fa una pausa; Amunt als co
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "El sistema operatiu mateix: xarxa i Wi-Fi, Bluetooth, serveis, actualitzacions."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Novetats"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "No ho tornis a mostrar"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Mostra les novetats després d'una actualització"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Després d'una actualització, el primer inici de Kodi mostra què ha canviat des de la versió usada abans."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Mostra tots els canvis"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Què ha canviat a cada versió, la més recent primer."

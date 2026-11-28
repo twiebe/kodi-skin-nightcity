@@ -1286,3 +1286,27 @@ msgstr "Nad videom Dole otvorí ovládanie a OK pozastaví; Hore na ovládaní p
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Samotný operačný systém: sieť a Wi-Fi, Bluetooth, služby, aktualizácie."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Novinky"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Už nezobrazovať"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Zobraziť novinky po aktualizácii"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Po aktualizácii prvé spustenie Kodi ukáže, čo sa zmenilo od predtým používanej verzie."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Zobraziť všetky zmeny"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Čo sa zmenilo v každej verzii, najnovšia prvá."

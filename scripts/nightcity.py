@@ -2150,11 +2150,114 @@ def drop_unwatched():
     xbmc.executebuiltin('Skin.SetBool(nc.migrated.unwatched)')
 
 
+# --- what's new -------------------------------------------------------------------------------
+# The first Kodi start after an update shows the news of the versions since the one last seen
+# (Custom_1180_News.xml), a second after the Startup screen handed over to Home (Timers.xml
+# nc_news). An update from the add-on manager reloads the skin without the Startup screen, so
+# its news wait for the next start. The skin settings show all news (news:all).
+
+NEWS_ENTRY = re.compile(r'^(\d+(?:\.\d+)+) - ')
+NEWS_WINDOW = 1180
+
+
+def version_key(version):
+    """(0, 4, 106) of 0.4.106, also of a beta such as 0.4.106~beta17."""
+    base = re.split(r'[~+-]', (version or '').strip(), maxsplit=1)[0]
+    try:
+        return tuple(int(part) for part in base.split('.'))
+    except ValueError:
+        return ()
+
+
+def news_entries(news):
+    """[(version, [paragraph, ...])] of an add-on's news: a version starts a line ("0.4.105 -
+    ..."), the lines after it without one are further paragraphs of it."""
+    entries = []
+    for line in news.replace('\r', '').replace('\n', '[CR]').split('[CR]'):
+        line = line.strip()
+        match = NEWS_ENTRY.match(line)
+        if match:
+            entries.append((match.group(1), [line[match.end():].strip()]))
+        elif line and entries:
+            entries[-1][1].append(line)
+    return entries
+
+
+def news_since(entries, seen, current):
+    """The entries after the version SEEN up to CURRENT, newest first: whoever skipped versions
+    gets them all. Without SEEN only the newest."""
+    now = version_key(current)
+    entries = sorted((e for e in entries if version_key(e[0]) <= now), key=lambda e: version_key(e[0]), reverse=True)
+    if not seen:
+        return entries[:1]
+    last = version_key(seen)
+    return [e for e in entries if version_key(e[0]) > last]
+
+
+def news_text(entries):
+    """The text of the news dialog: each version in pink, its paragraphs under it."""
+    return '[CR][CR]'.join('[COLOR accent]{}[/COLOR][CR]{}'.format(version, '[CR]'.join('• ' + p for p in paragraphs))
+                           for version, paragraphs in entries)
+
+
+def _skin_news():
+    """(name, version, news) of the active skin's addon.xml."""
+    import xbmcvfs
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.parse(xbmcvfs.translatePath('special://skin/addon.xml')).getroot()
+    except (OSError, ET.ParseError):
+        return '', '', ''
+    news = root.find('.//news')
+    return root.get('name', ''), root.get('version', ''), (news.text or '') if news is not None else ''
+
+
+def _news_show(name, version, entries, mode):
+    home = _home()
+    home.setProperty('nc.news.kicker', '{} {}'.format(name, version).strip())
+    home.setProperty('nc.news.text', news_text(entries))
+    home.setProperty('nc.news.mode', mode)
+
+
+def news_at_start(known):
+    """At Kodi's start: remember the version, and line up the news since the one seen before
+    (nc.news.pending, Timers.xml nc_news opens the dialog). KNOWN: the skin ran before, so a
+    first start without a version seen is an update from a version without news, not a new
+    install, and shows the newest news."""
+    import xbmc
+    name, version, news = _skin_news()
+    if not version:
+        return
+    seen = xbmc.getInfoLabel('Skin.String(nc.news.seen)')
+    if seen != version:
+        xbmc.executebuiltin('Skin.SetString(nc.news.seen,{})'.format(version))
+    if xbmc.getCondVisibility('Skin.HasSetting(nc.news.off)') or (not seen and not known):
+        return
+    entries = news_since(news_entries(news), seen, version)
+    if entries:
+        _news_show(name, version, entries, 'start')
+        _home().setProperty('nc.news.pending', '1')
+
+
+def news(mode='all'):
+    """All news, from the skin settings."""
+    import xbmc
+    name, version, text = _skin_news()
+    _news_show(name, version, news_entries(text), mode)
+    xbmc.executebuiltin('ActivateWindow({})'.format(NEWS_WINDOW))
+
+
 def startup():
     """One-off settings, then nc.startup.ready: the Startup screen hands over to Home once it is
     set (nc_startup timer). The service runs this first, then listens for the skin."""
     import xbmc
     try:
+        # before the one-offs: a skin that ran before has set them
+        known = xbmc.getCondVisibility('Skin.HasSetting(nc.migrated.unwatched)')
+        try:
+            news_at_start(known)
+        except Exception as e:  # the news must not hold up the start
+            xbmc.log('nightcity: news failed: {!r}'.format(e), xbmc.LOGERROR)
         take_old_settings()
         drop_unwatched()
         for done, setting, value in ONE_OFF:
@@ -3381,7 +3484,7 @@ def music_bar(action, *args):
         xbmc.executebuiltin('Action(PreviousMenu)')
 
 
-COMMANDS = {'lib_bar': lib_bar, 'music_bar': music_bar, 'next_episode': next_episode, 'startup': startup, 'genres': genres, 'genre_pick': genre_pick,
+COMMANDS = {'news': news, 'lib_bar': lib_bar, 'music_bar': music_bar, 'next_episode': next_episode, 'startup': startup, 'genres': genres, 'genre_pick': genre_pick,
             'info_select': info_select, 'info_leave': info_leave, 'info_back': info_back, 'info_forget': info_forget, 'info_origin': info_origin,
             'back_to_start': back_to_start, 'settings_return': settings_return, 'trailer': trailer,
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,

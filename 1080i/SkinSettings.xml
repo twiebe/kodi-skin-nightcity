@@ -6,7 +6,7 @@
      grabs the slot (dark blue), up/down carry it, OK drops it. Slot rows come from
      Includes_Sections.xml (tools/make_sections.py). Window properties: nc.hp.tab (category
      shown), nc.hp.grab (grabbed slot as page.n), nc.hp.slide (the delay slider of Player is
-     taken). Main menu comes first, the colour scheme at its end; Ratings and Player last. -->
+     taken). Main menu comes first, the colour scheme at its end; Ratings, Player and What's new last. -->
 <window>
     <defaultcontrol always="true">9000</defaultcontrol>
     <onload>SetProperty(nc.hp.tab,menu)</onload>
@@ -54,6 +54,7 @@
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),menu)">500</onright>
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),ratings)">800</onright>
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),player)">700</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.tab),news)">900</onright>
                 <onright>500</onright>
                 <onup>noop</onup>
                 <ondown>noop</ondown>
@@ -86,6 +87,11 @@
                     <param name="id" value="9006"/>
                     <param name="tab" value="player"/>
                     <param name="label" value="$LOCALIZE[14200]"/>
+                </include>
+                <include content="SkinSettingsCategory">
+                    <param name="id" value="9008"/>
+                    <param name="tab" value="news"/>
+                    <param name="label" value="$LOCALIZE[31726]"/>
                 </include>
             </control>
             <include content="SkinSettingsArea">
@@ -428,6 +434,24 @@
                     <param name="label" value="$LOCALIZE[31367]"/>
                     <param name="setting" value="nc.osd.stats"/>
                 </include>
+            </include>
+            <!-- what's new: the news after an update at Kodi's start (on by default, the skin bool
+                 stores off; Custom_1180_News.xml Don't show again sets it), and all news -->
+            <include content="SkinSettingsArea">
+                <param name="id" value="900"/>
+                <param name="tab" value="news"/>
+                <param name="category" value="9008"/>
+                <include content="SkinSettingsToggle">
+                    <param name="id" value="911"/>
+                    <param name="label" value="$LOCALIZE[31728]"/>
+                    <param name="setting" value="nc.news.off"/>
+                </include>
+                <control type="button" id="912">
+                    <width>1260</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[31730]</label>
+                    <onclick>NotifyAll(nightcity,news)</onclick>
+                </control>
             </include>
             <!-- description of the focused entry -->
             <control type="label" id="6">

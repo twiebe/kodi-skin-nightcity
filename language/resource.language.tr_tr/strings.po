@@ -1286,3 +1286,27 @@ msgstr "Videonun üzerinde Aşağı denetimleri açar, OK duraklatır; oynatma d
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "İşletim sisteminin kendisi: ağ ve Wi-Fi, Bluetooth, hizmetler, güncellemeler."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Yenilikler"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Bir daha gösterme"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Güncellemeden sonra yenilikleri göster"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Bir güncellemeden sonra Kodi'nin ilk açılışı, önceden kullanılan sürümden bu yana neyin değiştiğini gösterir."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Tüm değişiklikleri göster"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Her sürümde neyin değiştiği, en yenisi önce."

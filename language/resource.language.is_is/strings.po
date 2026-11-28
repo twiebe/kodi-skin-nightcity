@@ -1286,3 +1286,27 @@ msgstr "Yfir myndskeiðinu opnar Niður stýringarnar og OK gerir hlé; Upp á s
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Stýrikerfið sjálft: net og Wi-Fi, Bluetooth, þjónustur, uppfærslur."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Nýjungar"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Ekki sýna aftur"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Sýna nýjungar eftir uppfærslu"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Eftir uppfærslu sýnir fyrsta ræsing Kodi hvað hefur breyst síðan í útgáfunni sem var notuð áður."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Sýna allar breytingar"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Hvað breyttist í hverri útgáfu, nýjasta fyrst."

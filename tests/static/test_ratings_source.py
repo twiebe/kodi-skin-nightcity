@@ -117,8 +117,8 @@ def test_ratings_have_a_category_of_their_own():
     window = navigation.load('SkinSettings.xml')
     categories = [c for c in _control(window, '9000') if c.get('type') == 'togglebutton']
     ids = [c.get('id') for c in categories]
-    assert ids[-2:] == ['9007', '9006']
-    ratings = categories[-2]
+    assert ids[-3:] == ['9007', '9006', '9008']
+    ratings = categories[-3]
     assert ratings.findtext('label') == '$LOCALIZE[31445]'
     assert _string(31445) == 'Ratings'
     assert 'SetProperty(nc.hp.tab,ratings)' in [a.text for a in ratings.findall('onfocus')]

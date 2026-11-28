@@ -1286,3 +1286,27 @@ msgstr "動画の上では下でコントロールを開き、OK で一時停止
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "オペレーティングシステム自体: ネットワークとWi-Fi、Bluetooth、サービス、アップデート。"
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "新着情報"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "今後表示しない"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "アップデート後に新着情報を表示"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "アップデート後、Kodi の最初の起動時に、前に使っていたバージョンからの変更点を表示します。"
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "すべての変更を表示"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "各バージョンの変更点、新しい順。"

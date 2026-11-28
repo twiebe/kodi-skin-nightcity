@@ -1286,3 +1286,27 @@ msgstr "Boven de video opent Omlaag de bediening en pauzeert OK; Omhoog op de af
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Het besturingssysteem zelf: netwerk en wifi, Bluetooth, diensten, updates."
+
+msgctxt "#31726"
+msgid "What's new"
+msgstr "Wat is er nieuw"
+
+msgctxt "#31727"
+msgid "Don't show again"
+msgstr "Niet meer tonen"
+
+msgctxt "#31728"
+msgid "Show what's new after an update"
+msgstr "Nieuws tonen na een update"
+
+msgctxt "#31729"
+msgid "After an update, the first start of Kodi shows what changed since the version used before."
+msgstr "Na een update toont de eerste start van Kodi wat er is veranderd sinds de eerder gebruikte versie."
+
+msgctxt "#31730"
+msgid "Show all changes"
+msgstr "Alle wijzigingen tonen"
+
+msgctxt "#31731"
+msgid "What changed in each version, newest first."
+msgstr "Wat er in elke versie is veranderd, de nieuwste eerst."
