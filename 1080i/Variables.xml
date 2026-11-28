@@ -1229,19 +1229,19 @@
         <value>$LOCALIZE[31742]</value>
     </variable>
     <variable name="OnboardBody">
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),1)">$LOCALIZE[31762]</value>
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),2)">$LOCALIZE[31763]</value>
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),3)">$LOCALIZE[31764][CR][CR][COLOR text_dim]$LOCALIZE[31772][/COLOR]</value>
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),4)">$LOCALIZE[31765]</value>
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),5)">$LOCALIZE[31766][CR][CR][COLOR text_dim]$LOCALIZE[31773][/COLOR]</value>
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),6)">$LOCALIZE[31767]</value>
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),7)">$LOCALIZE[31768][CR][CR][COLOR text_dim]$LOCALIZE[31774][/COLOR]</value>
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),8)">$LOCALIZE[31769][CR][CR][COLOR text_dim]$LOCALIZE[31775][/COLOR]</value>
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),9)">$LOCALIZE[31770][CR][CR][COLOR text_dim]$LOCALIZE[31776][/COLOR]</value>
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),10)">$LOCALIZE[31771]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,1)">$LOCALIZE[31762]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,2)">$LOCALIZE[31763]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,3)">$LOCALIZE[31764][CR][CR][COLOR text_dim]$LOCALIZE[31772][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,4)">$LOCALIZE[31765]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,5)">$LOCALIZE[31766][CR][CR][COLOR text_dim]$LOCALIZE[31773][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,6)">$LOCALIZE[31767]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,7)">$LOCALIZE[31768][CR][CR][COLOR text_dim]$LOCALIZE[31774][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,8)">$LOCALIZE[31769][CR][CR][COLOR text_dim]$LOCALIZE[31775][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,9)">$LOCALIZE[31770][CR][CR][COLOR text_dim]$LOCALIZE[31776][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,10)">$LOCALIZE[31771]</value>
     </variable>
     <variable name="OnboardOkHint">
-        <value condition="String.IsEqual(Container(1121).ListItem.Property(page),10)">$LOCALIZE[31747]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,10)">$LOCALIZE[31747]</value>
         <value>$LOCALIZE[31746]</value>
     </variable>
 </includes>

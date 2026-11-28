@@ -12,7 +12,7 @@ from test_confuse_look import font_defs, font_file, fontset_of
 from test_translations import LANGUAGES, entries
 
 WINDOW = ROOT / '1080i' / 'Custom_1120_Onboarding.xml'
-PAGE = 'String.IsEqual(Container(1121).ListItem.Property(page),{})'
+PAGE = 'Integer.IsEqual(Container(1121).CurrentItem,{})'
 LAST = PAGE.format(10)
 SETTINGS = 'String.IsEqual(Window(Home).Property(nc.onboard.mode),settings)'
 BODY = {n: 31761 + n for n in range(1, 11)}
@@ -49,11 +49,12 @@ def test_the_tour_is_a_modal_dialog_on_its_pages(window):
     assert (window.get('type'), window.get('id'), window.get('modality')) == ('dialog', '1120', 'modal')
     assert window.find('defaultcontrol').text == '1121'
     assert window.find('defaultcontrol').get('always') == 'true'
+    assert window.findtext('onload') == 'SetFocus(1121,0,absolute)'
 
 
 def test_ten_pages_in_order_ok_goes_on_and_done_at_the_end(window):
     items = _control(window, '1121').find('content').findall('item')
-    assert [i.findtext("property[@name='page']") for i in items] == [str(n) for n in range(1, 11)]
+    assert len(items) == 10
     assert [i.findtext('label') for i in items] == ['$LOCALIZE[{}]'.format(31752 + n) for n in range(10)]
     for item in items[:-1]:
         assert [a.text for a in item.findall('onclick')] == ['Control.Move(1121,1)']
@@ -68,13 +69,13 @@ def test_the_pages_turn_with_left_and_right_and_stop_at_either_end(window):
     assert _actions(pages, 'onleft') == [('', 'noop')]
     assert _actions(pages, 'onright') == [('', 'noop')]
     assert _actions(pages, 'onup') == [('', 'noop')]
-    assert _actions(pages, 'ondown') == [(LAST, '1129'), ('!' + LAST, '1140')]
+    assert _actions(pages, 'ondown') == [(LAST, '1130'), ('!' + LAST, '1140')]
 
 
 def test_the_switches_of_the_last_page(window):
     switches = _control(window, '1129')
     assert switches.findtext('visible') == LAST
-    assert (_actions(switches, 'onup'), _actions(switches, 'ondown')) == ([('', '1121')], [('', '1140')])
+    assert (_actions(switches, 'onup'), _actions(switches, 'ondown')) == ([('', '1121')], [('', '1145')])
     colours, plot, search = (_control(window, cid) for cid in ('1130', '1131', '1132'))
     assert [a.text for a in colours.findall('onclick')] == ['NotifyAll(nightcity,colours)']
     assert colours.findtext('label2') == '$VAR[ColourSchemeLabel]'
@@ -94,8 +95,9 @@ def test_the_buttons_at_the_start_and_from_the_settings(window):
     assert later['visible'] == skip['visible'] == '!' + SETTINGS
     assert close['visible'] == SETTINGS
     assert (later['onclick'], later['onclick2']) == ('Skin.SetString(nc.onboard,later)', 'Dialog.Close(1120)')
-    assert (skip['onclick'], skip['onclick2']) == ('Skin.SetString(nc.onboard,done)', 'Dialog.Close(1120)')
-    assert skip['nested'] == ['NotifyAll(nightcity,onboard_skipped)']
+    # the toast before the close: actions after Dialog.Close are lost
+    assert (skip['onclick'], skip['onclick2']) == ('Skin.SetString(nc.onboard,done)', 'NotifyAll(nightcity,onboard_skipped)')
+    assert skip['nested'] == ['Dialog.Close(1120)']
     # from the settings the state stays as it is
     assert close['onclick'] == 'Dialog.Close(1120)' and 'onclick2' not in close
     assert (more['visible'], done['visible']) == ('!' + LAST, LAST)

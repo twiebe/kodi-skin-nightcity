@@ -21,14 +21,14 @@
                 <width>26</width>
                 <height>4</height>
                 <texture colordiffuse="accent">ui/white.png</texture>
-                <visible>String.IsEqual(Container(1121).ListItem.Property(page),$PARAM[page])</visible>
+                <visible>Integer.IsEqual(Container(1121).CurrentItem,$PARAM[page])</visible>
             </control>
         </definition>
     </include>
     <include name="OnboardDrawings">
         <!-- Welcome: Right and OK lit -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),1)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,1)</visible>
             <control type="image">
                 <left>40</left>
                 <top>0</top>
@@ -288,7 +288,7 @@
         </control>
         <!-- Move by levels: what the arrows do -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),2)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,2)</visible>
             <control type="image">
                 <left>105</left>
                 <top>20</top>
@@ -470,7 +470,7 @@
         </control>
         <!-- The cursor decides: the player in small, Subtitles opens its panel -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),3)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,3)</visible>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -576,31 +576,31 @@
                 <texture colordiffuse="accent">ui/white.png</texture>
             </control>
             <control type="image">
-                <left>14</left>
+                <left>10</left>
                 <top>240</top>
-                <width>70</width>
+                <width>96</width>
                 <height>42</height>
                 <texture border="12" colordiffuse="surface_alt">ui/cut_btn_fill.png</texture>
             </control>
             <control type="image">
-                <left>14</left>
+                <left>10</left>
                 <top>240</top>
-                <width>70</width>
+                <width>96</width>
                 <height>42</height>
                 <texture border="12" colordiffuse="border_dim">ui/cut_btn.png</texture>
             </control>
             <control type="image">
-                <left>4</left>
+                <left>0</left>
                 <top>230</top>
-                <width>90</width>
+                <width>116</width>
                 <height>62</height>
                 <texture border="22" colordiffuse="accent">ui/cut_btn_glow.png</texture>
                 <visible>true</visible>
             </control>
             <control type="label">
-                <left>14</left>
+                <left>10</left>
                 <top>240</top>
-                <width>70</width>
+                <width>96</width>
                 <height>42</height>
                 <font>font_tiny</font>
                 <textcolor>focus_text</textcolor>
@@ -610,9 +610,9 @@
                 <visible>true</visible>
             </control>
             <control type="label">
-                <left>14</left>
+                <left>10</left>
                 <top>240</top>
-                <width>70</width>
+                <width>96</width>
                 <height>42</height>
                 <font>font_tiny</font>
                 <textcolor>text</textcolor>
@@ -622,23 +622,23 @@
                 <visible>!true</visible>
             </control>
             <control type="image">
-                <left>90</left>
+                <left>110</left>
                 <top>240</top>
-                <width>70</width>
+                <width>68</width>
                 <height>42</height>
                 <texture border="12" colordiffuse="surface_alt">ui/cut_btn_fill.png</texture>
             </control>
             <control type="image">
-                <left>90</left>
+                <left>110</left>
                 <top>240</top>
-                <width>70</width>
+                <width>68</width>
                 <height>42</height>
                 <texture border="12" colordiffuse="border_dim">ui/cut_btn.png</texture>
             </control>
             <control type="label">
-                <left>90</left>
+                <left>110</left>
                 <top>240</top>
-                <width>70</width>
+                <width>68</width>
                 <height>42</height>
                 <font>font_tiny</font>
                 <textcolor>text</textcolor>
@@ -647,23 +647,23 @@
                 <label>$LOCALIZE[31054]</label>
             </control>
             <control type="image">
-                <left>166</left>
+                <left>182</left>
                 <top>240</top>
-                <width>70</width>
+                <width>68</width>
                 <height>42</height>
                 <texture border="12" colordiffuse="surface_alt">ui/cut_btn_fill.png</texture>
             </control>
             <control type="image">
-                <left>166</left>
+                <left>182</left>
                 <top>240</top>
-                <width>70</width>
+                <width>68</width>
                 <height>42</height>
                 <texture border="12" colordiffuse="border_dim">ui/cut_btn.png</texture>
             </control>
             <control type="label">
-                <left>166</left>
+                <left>182</left>
                 <top>240</top>
-                <width>70</width>
+                <width>68</width>
                 <height>42</height>
                 <font>font_tiny</font>
                 <textcolor>text</textcolor>
@@ -672,23 +672,23 @@
                 <label>$LOCALIZE[31055]</label>
             </control>
             <control type="image">
-                <left>242</left>
+                <left>254</left>
                 <top>240</top>
-                <width>70</width>
+                <width>68</width>
                 <height>42</height>
                 <texture border="12" colordiffuse="surface_alt">ui/cut_btn_fill.png</texture>
             </control>
             <control type="image">
-                <left>242</left>
+                <left>254</left>
                 <top>240</top>
-                <width>70</width>
+                <width>68</width>
                 <height>42</height>
                 <texture border="12" colordiffuse="border_dim">ui/cut_btn.png</texture>
             </control>
             <control type="label">
-                <left>242</left>
+                <left>254</left>
                 <top>240</top>
-                <width>70</width>
+                <width>68</width>
                 <height>42</height>
                 <font>font_tiny</font>
                 <textcolor>text</textcolor>
@@ -699,7 +699,7 @@
         </control>
         <!-- Hints at the edges: a page in small with its hints -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),4)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,4)</visible>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -863,7 +863,7 @@
         </control>
         <!-- Back, and Back held -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),5)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,5)</visible>
             <control type="image">
                 <left>40</left>
                 <top>0</top>
@@ -1121,7 +1121,7 @@
         </control>
         <!-- The Home key: held for the quick menu -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),6)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,6)</visible>
             <control type="image">
                 <left>40</left>
                 <top>0</top>
@@ -1379,7 +1379,7 @@
         </control>
         <!-- The player: what each key does over the video -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),7)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,7)</visible>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -1633,7 +1633,7 @@
         </control>
         <!-- Home, rows and the library: a page of Home in small -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),8)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,8)</visible>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -1971,7 +1971,7 @@
         </control>
         <!-- Pages and TMDb Helper: a title page, its cast, a person -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),9)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,9)</visible>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -2290,7 +2290,7 @@
         </control>
         <!-- A few choices: the three looks -->
         <control type="group">
-            <visible>String.IsEqual(Container(1121).ListItem.Property(page),10)</visible>
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,10)</visible>
             <control type="image">
                 <left>0</left>
                 <top>10</top>
