@@ -42,12 +42,14 @@
                     <include>SettingsRowLook</include>
                     <font>font_small</font>
                     <label>$LOCALIZE[20096]</label>
+                    <onright>Action(Select)</onright>
                 </control>
                 <control type="button" id="5">
                     <width>620</width>
                     <include>SettingsRowLook</include>
                     <font>font_small</font>
                     <label>$LOCALIZE[20457]</label>
+                    <onright>Action(Select)</onright>
                 </control>
             </control>
         </control>

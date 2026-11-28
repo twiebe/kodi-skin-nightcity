@@ -231,7 +231,7 @@ def test_ok_takes_the_slider_left_and_right_move_it():
     # Kodi runs the actions, then moves to the first id whose condition holds: taken, the row itself
     assert [(o.get('condition'), o.text) for o in button.findall('onleft')] == [
         (taken, step.format(-1)), (taken, '712'), (None, '9006')]
-    assert [(o.get('condition'), o.text) for o in button.findall('onright')] == [(taken, step.format(1)), (None, 'noop')]
+    assert [(o.get('condition'), o.text) for o in button.findall('onright')] == [(taken, step.format(1)), ('String.IsEmpty(Window.Property(nc.hp.slide))', 'Action(Select)')]
     assert button.findtext('onup') == '711'
     assert button.findtext('ondown') == '713'
     assert button.findtext('onunfocus') == 'ClearProperty(nc.hp.slide)'

@@ -697,6 +697,7 @@
                 <selected>!Skin.HasSetting($PARAM[setting])</selected>
                 <onclick condition="$PARAM[changeable]">Skin.ToggleSetting($PARAM[setting])</onclick>
                 <onclick>$PARAM[onclick]</onclick>
+                <onright>Action(Select)</onright>
             </control>
         </definition>
     </include>
@@ -714,6 +715,7 @@
                 <selected>Skin.HasSetting($PARAM[setting])</selected>
                 <onclick>Skin.ToggleSetting($PARAM[setting])</onclick>
                 <onclick>$PARAM[onclick]</onclick>
+                <onright>Action(Select)</onright>
             </control>
         </definition>
     </include>

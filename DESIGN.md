@@ -14,6 +14,12 @@ The remote moves through levels, not through confirmations.
   the player's cast row, a person's films, shows and crew jobs, the cast and crew of a movie, a
   show or an episode. It runs the row's own click (`Action(Select)`), so both keys open the same
   page.
+- **Right on a settings row opens, as OK.** In the last column of a settings page Right leads
+  nowhere, so a row that opens something or switches runs its own click (`Action(Select)`): the
+  skin settings (Colours, Fonts, the check boxes, the buttons, the delay slider, which it takes),
+  the profiles, and the rows Kodi clones for its own settings and an add-on's (button, check box,
+  colour). Rows whose value Left and Right change keep that: Kodi's spinner and slider, the slot
+  options, an edit row's cursor.
 - **Back returns where you left.** Back (or Up at the top) from a page opened by OK lands on the
   element that opened it: the same item, the same tab. A TMDb chain reopens the page before as a
   new page, so the click keeps the way back (`info_leave`, `info_back`, `osd_back` in
