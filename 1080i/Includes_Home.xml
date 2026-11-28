@@ -1769,6 +1769,9 @@
                      in the quick menu returns here -->
                 <onup>SetProperty(nc.quick.from,$INFO[System.CurrentControlId],home)</onup>
                 <onup>9109</onup>
+                <!-- Back goes back to where the settings were opened, as Back held does
+                     (scripts/nightcity.py settings_return) -->
+                <onback condition="!String.IsEmpty(Window(Home).Property(nc.settings.from))">NotifyAll(nightcity,settings_return:back)</onback>
                 <ondown>noop</ondown>
                 <left>30</left>
                 <top>34</top>

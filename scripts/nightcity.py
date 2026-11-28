@@ -2003,7 +2003,7 @@ SETTINGS_PAGE_SHOWN = 'String.IsEqual(Window(Home).Property(nc.page),system)'
 
 
 def settings_return(key):
-    """Back held in Kodi's settings or on Home's settings page: back to where the quick menu's
+    """Back held in Kodi's settings, or Back on Home's settings page: back to where the quick menu's
     settings link was chosen (nc.settings.from, the link sets it from SettingsFrom in
     Variables.xml): a page of Home and its focus, the library window, a folder of the video or
     music window, or the video playing. Kodi forgets its windows on the way there

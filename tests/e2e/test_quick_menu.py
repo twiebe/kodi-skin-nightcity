@@ -468,6 +468,22 @@ def test_back_held_on_the_settings_page_goes_back_too(quick):
     builtin('ActivateWindow(home)')
 
 
+def test_back_on_the_settings_page_goes_back_to_the_page_of_home(quick):
+    """Back on the settings page, the first level of the settings: back where they were opened,
+    one level at a time from deeper in."""
+    builtin('SetFocus(9102)')
+    wait_for('Control.HasFocus(9102) + String.IsEqual(Window(Home).Property(nc.page),movies)')
+    time.sleep(0.5)
+    open_menu()
+    _link_settings()
+    action('back')
+    wait_for('Window.IsActive(home) + String.IsEqual(Window(Home).Property(nc.page),system)', timeout=5)
+    time.sleep(0.5)
+    action('back')
+    wait_for('Window.IsActive(home) + String.IsEqual(Window(Home).Property(nc.page),movies)', timeout=5)
+    assert not info(FROM)[FROM]
+
+
 def test_back_held_in_the_settings_goes_back_to_the_video(quick):
     rpc('Player.Open', {'item': {'movieid': MOVIE_ID}})
     try:
