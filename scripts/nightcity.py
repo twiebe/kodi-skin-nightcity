@@ -2013,7 +2013,8 @@ def settings_return(key):
     """Back held in Kodi's settings, or Back on Home's settings page: back to where the quick menu's
     settings link was chosen (nc.settings.from, the link sets it from SettingsFrom in
     Variables.xml): a page of Home and its focus, the library window, a folder of the video or
-    music window, or the video playing. Kodi forgets its windows on the way there
+    music window, or the video playing, with the album, artist, movie or episode page that was
+    open over it (nc.settings.info). Kodi forgets its windows on the way there
     (Custom_1160_HomeKey.xml), so the skin keeps the way. Without one, and on Home's other pages,
     what Kodi does with KEY held."""
     import xbmc
@@ -2026,7 +2027,9 @@ def settings_return(key):
         elif key in KODI_BACK_HELD:
             xbmc.executebuiltin(KODI_BACK_HELD[key])
         return
+    item = home.getProperty('nc.settings.info')
     home.clearProperty('nc.settings.from')
+    home.clearProperty('nc.settings.info')
     kind, _, rest = origin.partition('|')
     xbmc.executebuiltin('Dialog.Close(all,true)')
     if kind == 'home':
@@ -2036,15 +2039,65 @@ def settings_return(key):
             xbmc.executebuiltin('SetProperty(nc.page,{},home)'.format(page))
         if focus:
             xbmc.executebuiltin('SetFocus({})'.format(focus))
+        ready = 'Window.IsActive(home)'
     elif kind == 'library':
         xbmc.executebuiltin('SetProperty(nc.library,{},home)'.format(rest or 'movies'))
         xbmc.executebuiltin('ActivateWindow(1110)')
+        ready = 'Window.IsActive(1110)'
     elif kind in ('videos', 'music'):
         xbmc.executebuiltin('ActivateWindow({},"{}",return)'.format(kind.capitalize(), rest))
+        ready = 'Window.IsActive({})'.format(kind)
     elif kind == 'player' and xbmc.getCondVisibility('Player.HasVideo'):
         xbmc.executebuiltin('ActivateWindow(fullscreenvideo)')
+        return
     else:
         xbmc.executebuiltin('ActivateWindow(home)')
+        return
+    settings_return_info(item, ready)
+
+
+# info pages the settings can go back to (nc.settings.info: "dbtype|dbid", DialogMusicInfo.xml and
+# DialogVideoInfo.xml note theirs as they open); a TMDb title or a chain has no way back to it
+SETTINGS_INFO = {'album': 'music', 'artist': 'music', 'movie': 'video', 'episode': 'video'}
+
+
+def settings_return_info(item, ready):
+    """The info page the settings were opened over, opened again once the window under it is
+    back (READY)."""
+    kind, _, dbid = item.partition('|')
+    if SETTINGS_INFO.get(kind) is None or not dbid.isdigit():
+        return
+    _wait(ready + ' + !Window.IsActive(1160) + !System.HasActiveModalDialog', 5.0)
+    if SETTINGS_INFO[kind] == 'music':
+        music_info(kind, dbid)
+    elif kind == 'movie':
+        info('movie', dbid)
+    else:
+        _episode_info(int(dbid))
+
+
+def settings_open():
+    """The quick menu's settings link (QuickMenuBody), which noted the info page under the menu
+    (nc.settings.info): note the way back while the window under the menu still answers
+    (SettingsFrom in Variables.xml), then the settings page of Home. The menu as a dialog over
+    Home (under an info page) takes Home's focus from the window itself: nc.quick.from is where
+    Home's own quick menu panel was entered from, not the focus of a page under a dialog, and
+    the settings page moves the focus away."""
+    import xbmc
+    import xbmcgui
+    home = _home()
+    origin = xbmc.getInfoLabel('$VAR[SettingsFrom]')
+    if origin.startswith('home|') and xbmc.getCondVisibility('Window.IsActive(1170)'):
+        page = origin.split('|')[1]
+        try:
+            focus = xbmcgui.Window(10000).getFocusId()
+        except Exception:  # no control of Home has the focus
+            focus = 0
+        origin = 'home|{}|{}'.format(page, focus or '')
+    home.setProperty('nc.settings.from', origin)
+    xbmc.executebuiltin('Dialog.Close(1170,true)')
+    xbmc.executebuiltin('SetProperty(nc.go,system,home)')
+    xbmc.executebuiltin('ActivateWindow(1160)')
 
 
 # The keymaps of skin.retrowave, the skin's name before 0.4.45
@@ -3559,7 +3612,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours,
             'streams_watch': streams_watch, 'section_pick': section_pick,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
-            'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info,
+            'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
             'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo}

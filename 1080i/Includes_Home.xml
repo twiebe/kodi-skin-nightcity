@@ -195,6 +195,7 @@
                          held there returns to where the focus came onto the icon from, as Back on
                          the icon does (nc.quick.from, scripts/nightcity.py settings_return), else
                          to the icon -->
+                    <onclick>ClearProperty(nc.settings.info,home)</onclick>
                     <onclick condition="!String.IsEmpty(Window(Home).Property(nc.quick.from))">SetProperty(nc.settings.from,"$VAR[SettingsFrom]",home)</onclick>
                     <onclick condition="String.IsEmpty(Window(Home).Property(nc.quick.from))">SetProperty(nc.settings.from,"home|$INFO[Window(Home).Property(nc.page)]|9109",home)</onclick>
                     <onclick>SetProperty(nc.go,system,home)</onclick>
@@ -2206,11 +2207,16 @@
                     <label>$LOCALIZE[5]</label>
                     <icon>ui/qm_settings.png</icon>
                     <!-- where it was chosen, while the window under the menu still answers: Back held
-                         in the settings goes back there (scripts/nightcity.py settings_return) -->
-                    <onclick>SetProperty(nc.settings.from,"$VAR[SettingsFrom]",home)</onclick>
-                    <onclick>Dialog.Close(1170,true)</onclick>
-                    <onclick>SetProperty(nc.go,system,home)</onclick>
-                    <onclick>ActivateWindow(1160)</onclick>
+                         in the settings goes back there (scripts/nightcity.py settings_return). The
+                         info page under the menu goes with it (SettingsFromInfo); the service notes
+                         the way, with Home's focus under an info page, then opens the settings page
+                         (settings_open); without the service, the way without that focus -->
+                    <onclick>SetProperty(nc.settings.info,"$VAR[SettingsFromInfo]",home)</onclick>
+                    <onclick condition="!String.IsEmpty(Window(Home).Property(nc.service))">NotifyAll(nightcity,settings_open)</onclick>
+                    <onclick condition="String.IsEmpty(Window(Home).Property(nc.service))">SetProperty(nc.settings.from,"$VAR[SettingsFrom]",home)</onclick>
+                    <onclick condition="String.IsEmpty(Window(Home).Property(nc.service))">Dialog.Close(1170,true)</onclick>
+                    <onclick condition="String.IsEmpty(Window(Home).Property(nc.service))">SetProperty(nc.go,system,home)</onclick>
+                    <onclick condition="String.IsEmpty(Window(Home).Property(nc.service))">ActivateWindow(1160)</onclick>
                 </item>
                 <item>
                     <!-- Files, the file manager: its own name does not fit the tile -->

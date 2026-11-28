@@ -513,3 +513,103 @@ def test_the_way_back_goes_once_the_settings_are_left(quick):
     wait_for('Window.IsActive(1110)')
     wait_for('String.IsEmpty({})'.format(FROM), timeout=5)
     builtin('ActivateWindow(home)')
+
+
+def _settings_page():
+    """The quick menu is open: its settings link, onto the settings page of Home."""
+    builtin('SetFocus(1230,0,absolute)')
+    wait_for('Control.HasFocus(1230) + Integer.IsEqual(Container(1230).CurrentItem,1)')
+    action('select')
+    closed()
+    wait_for('Window.IsActive(home) + String.IsEqual(Window(Home).Property(nc.page),system) + '
+             '!System.HasActiveModalDialog', timeout=5)
+    time.sleep(1.5)  # longer than the timer that forgets the way back outside the settings
+    assert info(FROM)[FROM]
+
+
+def _music():
+    if not cond('Library.HasContent(music)')['Library.HasContent(music)']:
+        pytest.skip('no music library in this Kodi')
+
+
+def test_back_on_the_settings_page_goes_back_to_an_album_page(quick):
+    """Seen on the box: Music, an album's page with its tracks, the quick menu, Settings, Back
+    landed on Search. Back goes to the album's page over the Music page again."""
+    _music()
+    builtin('SetFocus(9107)')
+    wait_for('String.IsEqual(Window(Home).Property(nc.page),music)')
+    wait_for('Integer.IsGreater(Container(9002).NumItems,0)')
+    album = info('Container(9002).ListItem.DBID')['Container(9002).ListItem.DBID']
+    builtin('SetFocus(9853)')
+    wait_for('Control.HasFocus(9853)')
+    action('select')
+    wait_for('Window.IsActive(musicinformation)')
+    wait_for('Integer.IsGreater(Container(5050).NumItems,0)')
+    time.sleep(0.5)
+    open_menu()
+    _settings_page()
+    action('back')
+    try:
+        wait_for('Window.IsActive(musicinformation) + String.IsEqual(ListItem.DBID,{})'.format(album), timeout=8)
+        wait_for('String.IsEqual(Window(Home).Property(nc.page),music)')
+        assert not info(FROM)[FROM]
+        # and Back from the album's page lands on the Music page
+        builtin('Dialog.Close(musicinformation)')
+        wait_for('!Window.IsActive(musicinformation) + Window.IsActive(home) + '
+                 'String.IsEqual(Window(Home).Property(nc.page),music)')
+    finally:
+        builtin('Dialog.Close(all,true)')
+        builtin('ActivateWindow(home)')
+
+
+def test_back_on_the_settings_page_goes_back_to_an_album_in_the_music_window(quick):
+    """An album's tracks in the music window: Back from the settings page opens them again."""
+    _music()
+    album = rpc('AudioLibrary.GetAlbums', {'limits': {'end': 1}})['albums'][0]['albumid']
+    builtin('ActivateWindow(Music,musicdb://albums/{}/,return)'.format(album))
+    wait_for('Window.IsActive(music) + String.Contains(Container.FolderPath,albumid={})'.format(album), timeout=10)
+    path = info('Container.FolderPath')['Container.FolderPath']  # Kodi's own form of the album's path
+    time.sleep(0.5)
+    open_menu()
+    _settings_page()
+    action('back')
+    try:
+        wait_for('Window.IsActive(music) + String.IsEqual(Container.FolderPath,{})'.format(path), timeout=8)
+        assert not info(FROM)[FROM]
+    finally:
+        builtin('ActivateWindow(home)')
+
+
+def test_back_on_the_settings_page_goes_back_to_the_library(quick):
+    builtin('SetProperty(nc.library,movies,home)')
+    builtin('ActivateWindow(1110)')
+    wait_for('Window.IsActive(1110)')
+    time.sleep(0.5)
+    open_menu()
+    _settings_page()
+    action('back')
+    try:
+        wait_for('Window.IsActive(1110) + String.IsEqual(Window(Home).Property(nc.library),movies)', timeout=8)
+        assert not info(FROM)[FROM]
+    finally:
+        builtin('ActivateWindow(home)')
+
+
+def test_back_on_the_settings_page_goes_back_to_a_movie_page_over_the_library(quick):
+    """A movie's page over all movies: Back from the settings page opens it again over them."""
+    builtin('SetProperty(nc.library,movies,home)')
+    builtin('ActivateWindow(1110)')
+    wait_for('Window.IsActive(1110)')
+    builtin('NotifyAll(nightcity,info:movie:{})'.format(MOVIE_ID))
+    wait_for('Window.IsActive(movieinformation) + String.IsEqual(ListItem.DBID,{})'.format(MOVIE_ID), timeout=10)
+    time.sleep(0.5)
+    open_menu()
+    _settings_page()
+    action('back')
+    try:
+        wait_for('Window.IsActive(movieinformation) + String.IsEqual(ListItem.DBID,{})'.format(MOVIE_ID), timeout=8)
+        assert cond('Window.IsActive(1110)')['Window.IsActive(1110)']
+        assert not info(FROM)[FROM]
+    finally:
+        builtin('Dialog.Close(all,true)')
+        builtin('ActivateWindow(home)')

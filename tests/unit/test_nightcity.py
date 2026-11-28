@@ -957,12 +957,19 @@ def test_back_held_in_the_settings_is_one_command(window):
     assert nightcity.COMMANDS['settings_return'] is nightcity.settings_return
 
 
-def _settings_return(monkeypatch, key, origin, true=()):
+def _settings_return(monkeypatch, key, origin, true=(), item='', reopened=None):
     fake = FakeXbmc(set(true), {})
     window = FakeWindow()
     window.clearProperty = lambda k: window.props.pop(k, None)
     if origin:
         window.props['nc.settings.from'] = origin
+    if item:
+        window.props['nc.settings.info'] = item
+    if reopened is not None:
+        monkeypatch.setattr(nightcity, '_wait', lambda condition, timeout=5.0: reopened.append(('wait', condition)))
+        monkeypatch.setattr(nightcity, 'music_info', lambda kind, dbid: reopened.append(('music_info', kind, dbid)))
+        monkeypatch.setattr(nightcity, 'info', lambda kind, dbid: reopened.append(('info', kind, dbid)))
+        monkeypatch.setattr(nightcity, '_episode_info', lambda dbid: reopened.append(('episode', dbid)))
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', fake)
     monkeypatch.setattr(nightcity, '_home', lambda: window)
     nightcity.settings_return(key)
@@ -982,6 +989,83 @@ def test_back_held_goes_back_to_the_home_page_and_focus_it_came_from(monkeypatch
 def test_back_held_on_the_settings_page_of_home_goes_back_too(monkeypatch):
     done, _ = _settings_return(monkeypatch, 'escape', 'home|movies|9102', ON_SETTINGS_PAGE)
     assert done[0] == 'Dialog.Close(all,true)' and 'SetFocus(9102)' in done
+
+
+def test_back_goes_back_to_the_album_page_over_the_music_page(monkeypatch):
+    """Seen on the box: an album's page over the Music page, the quick menu, Settings, Back."""
+    reopened = []
+    done, props = _settings_return(monkeypatch, 'back', 'home|music|9002', ON_SETTINGS_PAGE, 'album|7', reopened)
+    assert done == ['Dialog.Close(all,true)', 'ActivateWindow(home)', 'SetProperty(nc.page,music,home)',
+                    'SetFocus(9002)']
+    assert reopened[0][0] == 'wait' and 'Window.IsActive(home)' in reopened[0][1]
+    assert reopened[1:] == [('music_info', 'album', '7')]
+    assert 'nc.settings.from' not in props and 'nc.settings.info' not in props
+
+
+@pytest.mark.parametrize('item, call', [('movie|3', ('info', 'movie', '3')), ('episode|12', ('episode', 12)),
+                                        ('artist|2', ('music_info', 'artist', '2'))])
+def test_back_opens_the_info_page_again_over_the_window_under_it(monkeypatch, item, call):
+    reopened = []
+    _settings_return(monkeypatch, 'backspace', 'library|movies', (), item, reopened)
+    assert 'Window.IsActive(1110)' in reopened[0][1]
+    assert reopened[1:] == [call]
+
+
+@pytest.mark.parametrize('item', ['tvshow|4', 'album|', '|', 'movie|x'])
+def test_back_leaves_out_an_info_page_it_cannot_open_again(monkeypatch, item):
+    reopened = []
+    _settings_return(monkeypatch, 'backspace', 'music|musicdb://albums/', (), item, reopened)
+    assert reopened == []
+
+
+def test_back_to_the_video_opens_no_info_page(monkeypatch):
+    reopened = []
+    done, _ = _settings_return(monkeypatch, 'backspace', 'player', ['Player.HasVideo'], 'movie|3', reopened)
+    assert done[-1] == 'ActivateWindow(fullscreenvideo)' and reopened == []
+
+
+def _settings_open(monkeypatch, origin, true=(), focus=9853):
+    fake = FakeXbmc(set(true), {'$VAR[SettingsFrom]': origin})
+    window = FakeWindow()
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_home', lambda: window)
+
+    class HomeWindow:
+        def __init__(self, wid):
+            assert wid == 10000
+
+        def getFocusId(self):
+            if focus is None:
+                raise RuntimeError('No control in this window has focus')
+            return focus
+    gui = __import__('types').SimpleNamespace(Window=HomeWindow)
+    monkeypatch.setitem(__import__('sys').modules, 'xbmcgui', gui)
+    nightcity.settings_open()
+    return fake.builtins, window.props
+
+
+def test_settings_open_takes_homes_focus_under_the_menu_dialog(monkeypatch):
+    """The menu over an album's page on Home: nc.quick.from is stale there (it was Search's tab on
+    the box), Home's own focus is the way back."""
+    done, props = _settings_open(monkeypatch, 'home|music|9105', ['Window.IsActive(1170)'])
+    assert props['nc.settings.from'] == 'home|music|9853'
+    assert done == ['Dialog.Close(1170,true)', 'SetProperty(nc.go,system,home)', 'ActivateWindow(1160)']
+
+
+def test_settings_open_keeps_the_panels_way_back_on_home(monkeypatch):
+    """Home's own quick menu panel: no dialog, nc.quick.from is where the panel was entered from."""
+    _, props = _settings_open(monkeypatch, 'home|movies|9102')
+    assert props['nc.settings.from'] == 'home|movies|9102'
+
+
+def test_settings_open_without_a_focus_on_home(monkeypatch):
+    _, props = _settings_open(monkeypatch, 'home|music|9105', ['Window.IsActive(1170)'], None)
+    assert props['nc.settings.from'] == 'home|music|'
+
+
+def test_settings_open_keeps_other_windows_as_they_are(monkeypatch):
+    _, props = _settings_open(monkeypatch, 'music|musicdb://albums/1/', ['Window.IsActive(1170)'])
+    assert props['nc.settings.from'] == 'music|musicdb://albums/1/'
 
 
 def test_back_held_goes_back_to_the_library(monkeypatch):
