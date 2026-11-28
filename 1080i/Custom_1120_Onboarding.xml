@@ -42,7 +42,9 @@
                 <orientation>horizontal</orientation>
                 <scrolltime>0</scrolltime>
                 <onup>noop</onup>
-                <ondown>1140</ondown>
+                <!-- Next, or Done on the last page: the grouplist's default (Next) is hidden there -->
+                <ondown condition="Integer.IsEqual(Container(1121).CurrentItem,4)">1145</ondown>
+                <ondown condition="!Integer.IsEqual(Container(1121).CurrentItem,4)">1140</ondown>
                 <onleft>noop</onleft>
                 <onright>noop</onright>
                 <itemlayout width="10" height="10"/>

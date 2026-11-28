@@ -81,7 +81,7 @@ def test_the_pages_turn_with_left_and_right_and_stop_at_either_end(window):
     assert _actions(pages, 'onleft') == [('', 'noop')]
     assert _actions(pages, 'onright') == [('', 'noop')]
     assert _actions(pages, 'onup') == [('', 'noop')]
-    assert _actions(pages, 'ondown') == [('', '1140')]
+    assert _actions(pages, 'ondown') == [(LAST, '1145'), ('!' + LAST, '1140')]
 
 
 def test_no_settings_inside_the_tour(window):

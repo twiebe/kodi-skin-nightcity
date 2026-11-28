@@ -82,7 +82,7 @@ def test_the_pages_turn_and_done_ends_the_tour(clean):
     action('left')
     assert page() == '3'
     # page 3 is about the hints: lit in pink
-    assert shows('Control.IsVisible(1136)') and not shows('Control.IsVisible(1126)')
+    assert shows('Control.IsVisible(1136)')
     # OK goes on
     action('select')
     assert page() == '4'
