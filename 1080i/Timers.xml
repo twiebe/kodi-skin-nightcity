@@ -81,6 +81,18 @@
         <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1120)">SetProperty(nc.onboard.mode,start,home)</onstop>
         <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1120)">ActivateWindow(1120)</onstop>
     </timer>
+    <!-- Updated while Kodi runs (Custom_1181_Update.xml): the service, which keeps running the
+         old script, saw the skin's version change (nc.update.pending, scripts/nightcity.py
+         service), or it is a service from before it noted its version (no nc.service.version).
+         Three seconds, as a skin switch clears nc.service within one; it waits for other
+         dialogs, an install still running and the video. -->
+    <timer>
+        <name>nc_update</name>
+        <description>Ask for a restart after an update while Kodi runs</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.service)) + [!String.IsEmpty(Window(Home).Property(nc.update.pending)) | String.IsEmpty(Window(Home).Property(nc.service.version))] + !System.HasActiveModalDialog + !Window.IsVisible(extendedprogressdialog) + !Window.IsActive(fullscreenvideo)</start>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_update),3) | ![!String.IsEmpty(Window(Home).Property(nc.service)) + [!String.IsEmpty(Window(Home).Property(nc.update.pending)) | String.IsEmpty(Window(Home).Property(nc.service.version))] + !System.HasActiveModalDialog + !Window.IsVisible(extendedprogressdialog) + !Window.IsActive(fullscreenvideo)]</stop>
+        <onstop condition="!String.IsEmpty(Window(Home).Property(nc.service)) + [!String.IsEmpty(Window(Home).Property(nc.update.pending)) | String.IsEmpty(Window(Home).Property(nc.service.version))] + !System.HasActiveModalDialog + !Window.IsVisible(extendedprogressdialog) + !Window.IsActive(fullscreenvideo)">ActivateWindow(1181)</onstop>
+    </timer>
     <!-- The Home key in a TMDb chain (Custom_1160_HomeKey.xml): Home, whose rows start plugins,
          a second after the manager ended -->
     <timer>

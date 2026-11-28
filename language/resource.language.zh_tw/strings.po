@@ -1303,6 +1303,14 @@ msgctxt "#31733"
 msgid "pause"
 msgstr "暫停"
 
+msgctxt "#31734"
+msgid "was updated"
+msgstr "已更新"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "重新啟動 Kodi 以完成更新。在此之前，舊版本的部分內容仍在執行。"
+
 msgctxt "#31740"
 msgid "Show the tour"
 msgstr "顯示導覽"

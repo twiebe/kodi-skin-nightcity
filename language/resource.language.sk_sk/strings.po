@@ -1303,6 +1303,14 @@ msgctxt "#31733"
 msgid "pause"
 msgstr "pauza"
 
+msgctxt "#31734"
+msgid "was updated"
+msgstr "bol aktualizovaný"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "Reštartujte Kodi, aby ste aktualizáciu dokončili. Dovtedy bežia časti starej verzie ďalej."
+
 msgctxt "#31740"
 msgid "Show the tour"
 msgstr "Zobraziť prehliadku"

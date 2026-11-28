@@ -1303,6 +1303,14 @@ msgctxt "#31733"
 msgid "pause"
 msgstr "duraklat"
 
+msgctxt "#31734"
+msgid "was updated"
+msgstr "güncellendi"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "Güncellemeyi tamamlamak için Kodi'yi yeniden başlatın. O zamana kadar eski sürümün bazı kısımları çalışmaya devam eder."
+
 msgctxt "#31740"
 msgid "Show the tour"
 msgstr "Turu göster"

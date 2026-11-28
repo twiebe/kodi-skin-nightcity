@@ -1303,6 +1303,14 @@ msgctxt "#31733"
 msgid "pause"
 msgstr "пауза"
 
+msgctxt "#31734"
+msgid "was updated"
+msgstr "оновлено"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "Перезапустіть Kodi, щоб завершити оновлення. До того частини старої версії працюють далі."
+
 msgctxt "#31740"
 msgid "Show the tour"
 msgstr "Показати огляд"

@@ -1320,11 +1320,13 @@ class ServiceMonitor:
         return False
 
 
-def _service_env(monkeypatch, messages, skin='skin.nightcity', tmdb_helper=True):
+def _service_env(monkeypatch, messages, skin='skin.nightcity', tmdb_helper=True, installed='0.4.106'):
     import types
     ServiceMonitor.messages = messages
     xbmc = types.SimpleNamespace(executebuiltin=lambda _: None, Monitor=ServiceMonitor, getSkinDir=lambda: skin, log=lambda *a: None,
-                                 LOGERROR=4, getCondVisibility=lambda condition: tmdb_helper)
+                                 LOGERROR=4, getCondVisibility=lambda condition: tmdb_helper,
+                                 getInfoLabel=lambda label: installed if label == 'System.AddonVersion({})'.format(skin) else '')
+    monkeypatch.setattr(nightcity, 'service_version', lambda: '0.4.106')
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', xbmc)
     monkeypatch.setattr(nightcity, 'QUIT', __import__('threading').Event())
     window = FakeWindow()
@@ -3037,7 +3039,8 @@ def _switching_env(monkeypatch, script_exists=True):
     xbmc = __import__('sys').modules['xbmc']
     xbmc.getSkinDir = lambda: skins[0]
     started = []
-    xbmc.executebuiltin = started.append
+    # only the scripts it starts: the tour's state (onboard_start) is set on the way too
+    xbmc.executebuiltin = lambda b: started.append(b) if b.startswith('RunScript') else None
 
     def wait(self, timeout):
         self.waits += 1
@@ -3380,3 +3383,32 @@ def test_a_failing_tour_check_does_not_stop_the_service(monkeypatch):
     nightcity.service('startup')
     nightcity.wait_for_commands()
     assert ran == [('startup',)]
+
+
+@pytest.mark.parametrize('running, installed, asked, pending', [
+    ('0.4.106', '0.4.107', '', '0.4.107'),    # updated while Kodi runs
+    ('0.4.107', '0.4.106', '', '0.4.106'),    # a downgrade asks too
+    ('0.4.107', '0.4.107', '', ''),           # nothing changed
+    ('0.4.106', '0.4.107', '0.4.107', ''),    # asked for this version already
+    ('', '0.4.107', '', ''),                  # the version of the script unknown
+    ('0.4.106', '', '', ''),                  # the skin's version unreadable
+])
+def test_update_seen_once_per_version(running, installed, asked, pending):
+    window = FakeWindow()
+    if asked:
+        window.setProperty('nc.update.asked', asked)
+    nightcity.update_seen(window, running, installed)
+    assert window.getProperty('nc.update.pending') == pending
+    if pending:
+        assert window.getProperty('nc.update.asked') == installed
+
+
+@pytest.mark.parametrize('installed, pending', [('0.4.106', None), ('0.4.107', '0.4.107')])
+def test_service_notes_its_version_and_sees_an_update(monkeypatch, installed, pending):
+    """Before nc.service, so the skin never sees a service without its version; the skin's files
+    changing under the running script ask for a restart (Timers.xml nc_update)."""
+    window, _ = _service_env(monkeypatch, [('nightcity', 'Other.home')], installed=installed)
+    nightcity.service()
+    nightcity.wait_for_commands()
+    assert window.props['nc.service.version'] == '0.4.106'
+    assert window.props.get('nc.update.pending') == pending

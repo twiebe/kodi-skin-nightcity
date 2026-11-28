@@ -2190,8 +2190,8 @@
                     <label>$LOCALIZE[31147]</label>
                     <icon>ui/qm_restartapp.png</icon>
                     <property name="can">$VAR[QuickCanRestartApp]</property>
-                    <onclick condition="System.Platform.Windows | System.Platform.Linux">RestartApp</onclick>
-                    <onclick condition="![System.Platform.Windows | System.Platform.Linux]">Notification($LOCALIZE[31089],$LOCALIZE[31154])</onclick>
+                    <onclick condition="$EXP[CanRestartApp]">RestartApp</onclick>
+                    <onclick condition="!$EXP[CanRestartApp]">Notification($LOCALIZE[31089],$LOCALIZE[31154])</onclick>
                 </item>
                 <!-- shutdown timer: Kodi asks for the minutes; a running one shows what is
                      left and OK cancels it -->

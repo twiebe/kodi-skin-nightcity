@@ -260,7 +260,7 @@ right now: the select dialogs keep 64 left and right in a select without a level
 | --- | --- | --- |
 | select dialogs, add-on settings, text viewer | 64 (← / →) | 40 |
 | tour | 64 (← / →) | 64 (OK at its bottom) |
-| confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news | 40 | 40 |
+| confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news, update prompt | 40 | 40 |
 
 `DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
 puts the kicker's caps there. The tour's OK hint stands inside its frame, centred on the bottom

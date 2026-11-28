@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Updated while Kodi runs: the skin's files are new, its service still runs the old script
+     until Kodi starts again. Opened by Timers.xml nc_update once per version and session
+     (Window(Home) properties nc.update.pending, nc.service.version; scripts/nightcity.py
+     update_seen).
+     Restart, Exit and Reboot where the box can do them, else Cancel alone with Exit; Back is
+     Cancel. Left and Right move between the buttons, Up and Down stay. -->
+<window type="dialog" id="1181" modality="modal">
+    <depth>DepthDialog</depth>
+    <defaultcontrol always="true">1183</defaultcontrol>
+    <!-- asked: the service asks again only for another version; a service from before the
+         version was noted is marked so as not to ask twice -->
+    <onload>ClearProperty(nc.update.pending,home)</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(nc.service.version))">SetProperty(nc.service.version,old,home)</onload>
+    <controls>
+        <!-- dims the window below, so the prompt reads as the one thing to answer -->
+        <control type="image">
+            <width>100%</width>
+            <height>100%</height>
+            <texture colordiffuse="dim">ui/white.png</texture>
+        </control>
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>1100</width>
+            <!-- 40 inside the frame on every side (DESIGN.md, Dialogs) -->
+            <height>362</height>
+            <include>DialogFrame</include>
+            <control type="group">
+                <left>40</left>
+                <top>30</top>
+                <include content="Kicker">
+                    <param name="label" value="$VAR[SkinVersion]"/>
+                    <param name="left" value="-2"/>
+                    <param name="width" value="1020"/>
+                </include>
+                <control type="label">
+                    <top>36</top>
+                    <width>1020</width>
+                    <height>52</height>
+                    <aligny>center</aligny>
+                    <font>font_title</font>
+                    <textcolor>text</textcolor>
+                    <label>$VAR[SkinTitle] $LOCALIZE[31734]</label>
+                </control>
+            </control>
+            <control type="textbox">
+                <left>40</left>
+                <top>136</top>
+                <width>1020</width>
+                <height>90</height>
+                <font>font_small</font>
+                <textcolor>text</textcolor>
+                <label>$LOCALIZE[31735]</label>
+            </control>
+            <control type="grouplist" id="1183">
+                <left>30</left>
+                <top>258</top>
+                <width>1040</width>
+                <height>74</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>4</itemgap>
+                <onup>noop</onup>
+                <ondown>noop</ondown>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <include content="Button">
+                    <param name="id" value="1184"/>
+                    <param name="label" value="$LOCALIZE[31147]"/>
+                    <param name="width" value="auto"/>
+                    <param name="visible" value="$EXP[CanRestartApp]"/>
+                    <param name="onclick" value="RestartApp"/>
+                </include>
+                <include content="Button">
+                    <param name="id" value="1185"/>
+                    <param name="label" value="$LOCALIZE[31146]"/>
+                    <param name="width" value="auto"/>
+                    <param name="onclick" value="Quit"/>
+                </include>
+                <include content="Button">
+                    <param name="id" value="1186"/>
+                    <param name="label" value="$LOCALIZE[31144]"/>
+                    <param name="width" value="auto"/>
+                    <param name="visible" value="System.CanReboot"/>
+                    <param name="onclick" value="Reboot"/>
+                </include>
+                <include content="Button">
+                    <param name="id" value="1187"/>
+                    <param name="label" value="$LOCALIZE[222]"/>
+                    <param name="width" value="auto"/>
+                    <param name="onclick" value="Dialog.Close(1181)"/>
+                </include>
+            </control>
+        </control>
+    </controls>
+</window>
