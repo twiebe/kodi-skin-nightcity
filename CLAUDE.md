@@ -6,8 +6,10 @@ DESIGN.md (colour guide, tabs switch on focus, ...); the development setup is in
 ## Tests
 
 - Run pytest as `.venv/bin/python -m pytest`, not `.venv/bin/pytest`.
-- Unit and static, after every change:
-  `.venv/bin/python -m pytest tests/unit tests/static -q -p no:cacheprovider`
+- Unit and static, after every change, all of them (about 15 s; the first run after a change of
+  an include builds the fingerprints of the windows that use it again, kept in
+  `.pytest_cache/fingerprint`):
+  `.venv/bin/python -m pytest tests/unit tests/static -q -p no:cacheprovider -n 8`
 - Test first: write the failing test, watch it fail, then change the skin.
 
 ### When to run the e2e tests
