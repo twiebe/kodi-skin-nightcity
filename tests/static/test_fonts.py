@@ -33,12 +33,13 @@ def test_fontsets_same_names():
 def test_all_scripts_fontset_is_the_font_addons():
     """All scripts loads the fonts of resource.font.nightcity (Kodi looks a file up in the
     installed font add-ons), two weights: SemiBold is Bold there, the caps have no wide cut and
-    their underline its own line font. The numbers stay Share Tech Mono."""
+    their underline its own line font. The numbers are its Share Tech Mono with all scripts."""
     default = font_files_by_name()
     hybrid = {f.findtext('name'): f.findtext('filename') for f in fontsets()['All scripts'].iter('font')}
     expect = {'RetroUI-Medium.ttf': 'NightcityHybrid-Medium.ttf', 'RetroUI-SemiBold.ttf': 'NightcityHybrid-Bold.ttf',
               'RetroUI-Bold.ttf': 'NightcityHybrid-Bold.ttf', 'RetroUIWide-SemiBold.ttf': 'NightcityHybrid-Bold.ttf',
-              'RetroUIWide-Bold.ttf': 'NightcityHybrid-Bold.ttf', 'RetroUIWideLine-SemiBold.ttf': 'NightcityHybridLine-Bold.ttf'}
+              'RetroUIWide-Bold.ttf': 'NightcityHybrid-Bold.ttf', 'RetroUIWideLine-SemiBold.ttf': 'NightcityHybridLine-Bold.ttf',
+              'ShareTechMono-Regular.ttf': 'NightcityHybridMono-Regular.ttf'}
     for name, filename in default.items():
         assert hybrid[name] == expect.get(filename, filename), name
 

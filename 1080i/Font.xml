@@ -220,7 +220,8 @@
          fonts of the add-on resource.font.nightcity, RetroUI with Greek, Cyrillic, Vietnamese,
          Japanese, Korean and Chinese added. Kodi finds a file it lacks in an installed font
          add-on; without it a label falls back to arial.ttf. Two weights: SemiBold is Bold here,
-         the caps have no wide cut (no letter spacing). -->
+         the caps have no wide cut (no letter spacing). The numbers are Share Tech Mono with the
+         same scripts (a date or time in words: 11月28日, 午前). -->
     <fontset id="All scripts" unicode="true">
         <font>
             <name>font_tiny</name>
@@ -281,17 +282,17 @@
         </font>
         <font>
             <name>font_num</name>
-            <filename>ShareTechMono-Regular.ttf</filename>
+            <filename>NightcityHybridMono-Regular.ttf</filename>
             <size>28</size>
         </font>
         <font>
             <name>font_num_small</name>
-            <filename>ShareTechMono-Regular.ttf</filename>
+            <filename>NightcityHybridMono-Regular.ttf</filename>
             <size>24</size>
         </font>
         <font>
             <name>font_clock</name>
-            <filename>ShareTechMono-Regular.ttf</filename>
+            <filename>NightcityHybridMono-Regular.ttf</filename>
             <size>64</size>
         </font>
         <font>
