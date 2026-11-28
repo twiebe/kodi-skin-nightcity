@@ -245,6 +245,14 @@ the OSD close, TMDb Helper's window under the pages shows the video dimmed the s
 only the content changes, never the brightness of the video. Every other start of the player
 screen or the OSD is over the bare video.
 
+## Dialogs
+
+A dialog keeps 40 inside its frame on every side, measured to what you see: the left edge of its
+text, the top of the kicker's caps, the bottom of its buttons (without their glow). The bottom is
+the measure: a dialog is as tall as its content plus 40 below the buttons, and the kicker starts
+40 down. The update prompt (Custom_1181_Update.xml) keeps it; the dialogs built on
+`DialogHeading` still start their kicker 18 down and follow later.
+
 ## What the colours say
 
 | Colour | Role | Examples |
