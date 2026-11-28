@@ -843,11 +843,9 @@ def _select_episode():
 RETURN_FIELDS = ('list', 'index', 'tab', 'tmdb_id', 'dbid')
 INFO_STAND_IN = '9098'  # DialogVideoInfo.xml: the focus out of sight
 # the TMDb lists of a page have stopped loading: a tab may change what one of them shows (two
-# plugin lists at once crash Kodi; TmdbBusy in Includes_Tmdb.xml). The recommendations only
-# while shown: hidden (a show or person page) they keep the IsUpdating of the page before.
-INFO_LISTS_REST = {'5500': '!Container(5500).IsUpdating + ![Control.IsVisible(5402) + Container(5300).IsUpdating]',
-                   '5510': '!Container(5510).IsUpdating',
-                   '5300': '!Container(5500).IsUpdating + !Container(5300).IsUpdating'}
+# plugin lists at once crash Kodi; TmdbBusy in Includes_Tmdb.xml)
+INFO_LISTS_REST = {'5500': '!Container(5500).IsUpdating',
+                   '5510': '!Container(5510).IsUpdating'}
 
 
 def return_key(position):
@@ -1455,7 +1453,6 @@ def trailer():
     played = bool(path) and not offer and not xbmc.getCondVisibility('Player.HasVideo')
     if played and trailer_full_screen(_setting('videoplayer.adjustrefreshrate')):
         home.clearProperty('nc.trailer')
-        home.clearProperty('nc.trailer.lists')
         _focus('SetFocus(9008)')
         _trailer_full_screen(path)
         return
@@ -1471,16 +1468,12 @@ def trailer():
         home.clearProperty('nc.trailer')
         if xbmc.getCondVisibility('Control.HasFocus(9099)'):
             _focus('SetFocus(9008)')
-    try:
-        if not played:
-            return
-        # the page closed under it, or Back came while the plugin still resolved it: a trailer
-        # that plays (or starts late) without its page stops
-        if _wait(TRAILER_OURS, 0.1 if started else max(TRAILER_START - seconds, 0.1)):
-            xbmc.executebuiltin('PlayerControl(Stop)')
-        _trailer_lists_rest()
-    finally:
-        home.clearProperty('nc.trailer.lists')
+    if not played:
+        return
+    # the page closed under it, or Back came while the plugin still resolved it: a trailer
+    # that plays (or starts late) without its page stops
+    if _wait(TRAILER_OURS, 0.1 if started else max(TRAILER_START - seconds, 0.1)):
+        xbmc.executebuiltin('PlayerControl(Stop)')
 
 
 def _setting(name):
@@ -1522,20 +1515,6 @@ def _trailer_full_screen(path):
     else:
         xbmc.executebuiltin('RunScript(plugin.video.themoviedb.helper,add_tmdb={},tmdb_type=movie,call_auto=1190)'.format(ident))
         xbmc.executebuiltin('SetProperty(nc.chain.claim,1,home)')
-
-
-TRAILER_RELOAD = 0.5  # s for Kodi to start reloading the page's lists after the stop
-
-
-def _trailer_lists_rest():
-    """Wait until the player stopped and the cast list's reload is over. Kodi reloads every list
-    without a sort order when playback starts or stops (CDirectoryProvider::Announce): the button
-    held the recommendations (nc.trailer.lists, InfoSimilarPath) so the cast reloads alone, and
-    they load after it as when the page opens; two plugins starting at once crash Kodi."""
-    import time
-    _wait('!Player.HasMedia', 5.0)
-    time.sleep(TRAILER_RELOAD)
-    _wait('!Container(5500).IsUpdating', 30.0)
 
 
 def _trailer_follow(home):

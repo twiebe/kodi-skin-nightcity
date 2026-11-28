@@ -259,10 +259,6 @@ msgctxt "#31129"
 msgid "country"
 msgstr "ülke"
 
-msgctxt "#31130"
-msgid "similar"
-msgstr "benzerleri"
-
 msgctxt "#31131"
 msgid "season"
 msgstr "sezon"

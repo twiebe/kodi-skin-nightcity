@@ -259,10 +259,6 @@ msgctxt "#31129"
 msgid "country"
 msgstr "국가"
 
-msgctxt "#31130"
-msgid "similar"
-msgstr "비슷한 작품"
-
 msgctxt "#31131"
 msgid "season"
 msgstr "시즌"

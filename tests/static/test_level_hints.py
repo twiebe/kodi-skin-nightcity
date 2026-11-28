@@ -388,22 +388,13 @@ def test_cast_row_hint():
     assert _string('31302') == 'person'
 
 
-NOT_MOVIE = '!String.IsEqual(ListItem.DBType,movie)'
-
-
 def test_info_page_down_opens_on_the_bottom_row():
     """An info page's bottom row of people or titles: Down opens the focused item as OK does (the
-    list's own click, ChainClick), where nothing lies below. The cast and crew of a title go on
-    to the similar movies of a movie page; on a show or an episode they are the bottom row. A
-    person's films, shows and crew jobs and the similar movies always are."""
+    list's own click, ChainClick), where nothing lies below. The cast and crew of a movie, a show
+    or an episode and a person's films, shows and crew jobs always are the bottom row."""
     controls = _controls('DialogVideoInfo.xml')
-    for cid in ('5510', '5300'):
+    for cid in ('5500', '5510'):
         assert _actions(controls[cid], 'ondown') == [('', 'Action(Select)')], cid
-    downs = _actions(controls['5500'], 'ondown')
-    assert downs[-1] == (NOT_MOVIE, 'Action(Select)')
-    # the wait for the similar movies only where a movie page has them
-    waits = [c for c, a in downs if a.startswith('SetProperty(nc.info.enter')]
-    assert len(waits) == 2 and all(c.startswith('String.IsEqual(ListItem.DBType,movie) + ') for c in waits), waits
     # Kodi's own cast (no TMDb) opens Kodi's search for the actor on OK, not a level deeper: left alone
     assert 'Action(Select)' not in [a for _, a in _actions(controls['50'], 'ondown')]
 
@@ -413,11 +404,10 @@ def test_info_page_down_hint_names_the_item():
     movie, a TV show (Kodi's own words), a title where TMDb gives no kind."""
     key, label, top, visible = _hint('DialogVideoInfo.xml', '9057')
     assert (key, label, top) == ('↓', '$VAR[HintDownOpen]', BOTTOM)
-    assert visible == '[Control.HasFocus(5500) + {}] | Control.HasFocus(5510) | Control.HasFocus(5300)'.format(NOT_MOVIE)
+    assert visible == 'Control.HasFocus(5500) | Control.HasFocus(5510)'
     kind = 'String.IsEqual(Container(5510).ListItem.Property(tmdb_type),{})'
     assert _variable('HintDownOpen') == [
         ('Control.HasFocus(5500)', '$LOCALIZE[31302]'),
-        ('Control.HasFocus(5300)', '$LOCALIZE[20338]'),
         (kind.format('movie'), '$LOCALIZE[20338]'),
         (kind.format('tv'), '$LOCALIZE[20364]'),
         (None, '$LOCALIZE[31118]')]

@@ -259,10 +259,6 @@ msgctxt "#31129"
 msgid "country"
 msgstr "paese"
 
-msgctxt "#31130"
-msgid "similar"
-msgstr "simili"
-
 msgctxt "#31131"
 msgid "season"
 msgstr "stagione"

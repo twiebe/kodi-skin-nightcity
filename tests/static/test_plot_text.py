@@ -46,7 +46,7 @@ def _state(kind, text, chain=''):
     extra.update({'Container({}).HasNext'.format(box): text == 'long' for box, _, _ in PLOTS.values()})
     extra.update({'String.IsEmpty({}.Plot)'.format(item): text == 'empty' for _, item, _ in PLOTS.values()})
     containers = {'5500': 'items', '5510': 'items' if kind == 'person' else 'empty', '50': 'empty',
-                  '5300': 'empty', '5901': 'empty', '5100': 'items' if kind == 'episode' else 'empty',
+                  '5901': 'empty', '5100': 'items' if kind == 'episode' else 'empty',
                   '5200': 'items' if kind == 'episode' else 'empty'}
     props = {'TMDbHelper.Instance': chain or ('True' if kind == 'person' else ''),
              'nc.info.ep.query': 'season=1&episode=1' if kind == 'episode' else ''}

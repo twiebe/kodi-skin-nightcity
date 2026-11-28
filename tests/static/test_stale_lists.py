@@ -3,7 +3,7 @@
 The info page stays in memory between pages (CGUIDialogVideoInfo is KEEP_IN_MEMORY), so its
 lists keep their items when it closes and show them again when it opens for the next title,
 until their new content is loaded; an empty path does not clear them, and IsUpdating misses the
-time before a list starts loading (similar movies wait for the cast) and its last frame. Every
+time before a list starts loading and its last frame. Every
 TMDb item carries the request it came from (param.tmdb_id, param.query, param.info, ...): a list
 shows only while its first item's request matches the page (TmdbFresh<id>, Includes_Tmdb.xml)
 and fades out otherwise. It stays visible to Kodi, so it keeps loading."""
@@ -15,7 +15,7 @@ from conftest import ROOT, parse
 from navigation import load
 
 SKIN = ROOT / '1080i'
-LISTS = {'5500': 'DialogVideoInfo.xml', '5300': 'DialogVideoInfo.xml', '5510': 'DialogVideoInfo.xml',
+LISTS = {'5500': 'DialogVideoInfo.xml', '5510': 'DialogVideoInfo.xml',
          '6501': 'Custom_1141_OSDCast.xml'}
 
 
@@ -81,16 +81,6 @@ PERSON = {'ListItem.DBType': 'video', 'ListItem.Property(tmdb_type)': 'person', 
 ])
 def test_cast_row_fresh(page, items, fresh):
     assert _holds(_expression('TmdbFresh5500'), dict(page, **items)) is fresh
-
-
-@pytest.mark.parametrize('page,items,fresh', [
-    (TMDB_MOVIE, _item('5300', info='recommendations', tmdb_id='1401586'), True),
-    (TMDB_MOVIE, _item('5300', info='recommendations', tmdb_id='604'), False),
-    (LIBRARY_MOVIE, _item('5300', info='recommendations', imdb_id='tt0133093', query='The Matrix'), True),
-    (LIBRARY_MOVIE, _item('5300', info='recommendations', tmdb_id='1401586'), False),
-])
-def test_similar_row_fresh(page, items, fresh):
-    assert _holds(_expression('TmdbFresh5300'), dict(page, **items)) is fresh
 
 
 @pytest.mark.parametrize('page,items,fresh', [

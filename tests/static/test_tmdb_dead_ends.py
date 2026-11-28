@@ -49,16 +49,14 @@ def _info_states():
         chains = ('True',) if person else ('', 'True')
         # the credits list of the other kind of page is hidden but keeps the items of the page
         # before (a page opens in the same dialog): Container(5500).NumItems on a person page
-        for credits, other, kodi_cast, similar, tab, chain in itertools.product(
-                LOADS, ('stale', 'empty'), ('items', 'empty'), ('items', 'empty'), tabs, chains):
-            # similar movies load after the cast: before, their items belong to the page before
+        for credits, other, kodi_cast, tab, chain in itertools.product(
+                LOADS, ('stale', 'empty'), ('items', 'empty'), tabs, chains):
             containers = {'5510' if person else '5500': credits, '5500' if person else '5510': other,
-                          '50': kodi_cast, '5300': similar if credits == 'items' or similar == 'empty' else 'stale',
-                          '5901': 'empty', '5100': 'items' if episode else 'empty',
+                          '50': kodi_cast, '5901': 'empty', '5100': 'items' if episode else 'empty',
                           '5200': 'items' if episode else 'empty'}
             props = {'nc.info.tab': tab, 'TMDbHelper.Instance': chain,
                      'nc.info.ep.query': 'season=1&episode=1' if episode else ''}
-            yield '{} {} other {} {} {} {} {}'.format(kind, credits, other, kodi_cast, similar, tab or '-', chain or '-'), \
+            yield '{} {} other {} {} {} {}'.format(kind, credits, other, kodi_cast, tab or '-', chain or '-'), \
                 State(containers=containers, props=props, extra=EXTRA, **item)
 
 
@@ -109,7 +107,7 @@ def _playing_states():
         item = dict(item)
         copy = item.pop('copy')
         episode = item['dbtype'] == 'episode'
-        containers = {'5500': cast, '5510': 'empty', '50': 'empty', '5300': 'empty', '5901': copy,
+        containers = {'5500': cast, '5510': 'empty', '50': 'empty', '5901': copy,
                       '5100': 'items' if episode else 'empty', '5200': 'items' if episode else 'empty'}
         extra = dict(EXTRA, **{'InfoPlaying': True, 'Player.HasVideo': True, 'ListItem.IsResumable': resumable,
                                'Container(5901).ListItem.IsResumable': resumable,

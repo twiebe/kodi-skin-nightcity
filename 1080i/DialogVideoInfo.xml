@@ -2,8 +2,7 @@
 <!-- Info page. Every click on a library item lands here instead of starting playback.
      Episode: the head follows the episode list 5100 below; season tabs 5200 switch the list;
      scripts/nightcity.py info_select preselects the opened episode. Cast on the right.
-     Movie and show: poster, details on the right, cast with photos (Kodi fills list 50) and,
-     for movies, similar movies from TMDb Helper (5300, hidden while empty).
+     Movie and show: poster, details on the right, cast with photos (Kodi fills list 50).
      TMDb navigation (Includes_Tmdb.xml): movies and shows list their cast or crew from TMDb
      (5500, tabs 5520), a person page (TMDb Helper item with tmdb_type person) shows photo,
      biography and the person's films, shows or crew jobs (5510). A click on any of them opens
@@ -137,7 +136,7 @@
         <include content="LevelHint">
             <param name="id" value="9057"/>
             <param name="label" value="$VAR[HintDownOpen]"/>
-            <param name="visible" value="[Control.HasFocus(5500) + !String.IsEqual(ListItem.DBType,movie)] | Control.HasFocus(5510) | Control.HasFocus(5300)"/>
+            <param name="visible" value="Control.HasFocus(5500) | Control.HasFocus(5510)"/>
         </include>
 
         <!-- head: episode (follows the episode list), cast on the right -->
@@ -482,9 +481,6 @@
                 <param name="visible" value="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.Trailer) + [!Player.HasVideo | !String.IsEmpty(Window(Home).Property(nc.trailer)) | Control.HasFocus(9008)]"/>
                 <param name="onclick" value="SetProperty(nc.trailer,1,home)"/>
                 <param name="onclick2" value="SetFocus(9099)"/>
-                <!-- the recommendations wait until the trailer is over: Kodi reloads the page's
-                     lists when it starts and stops (InfoSimilarPath) -->
-                <onclick>SetProperty(nc.trailer.lists,1,home)</onclick>
                 <onclick>NotifyAll(nightcity,trailer)</onclick>
                 <include>ChainBackGuard</include>
             </include>
@@ -567,7 +563,7 @@
             <content target="videos">$VAR[InfoMorePath]</content>
         </control>
 
-        <!-- bottom: episodes, TMDb credits, cast and similar movies, one row at a time -->
+        <!-- bottom: episodes, TMDb credits and cast, one row at a time -->
         <control type="grouplist" id="5400">
             <left>0</left>
             <top>619</top>
@@ -778,12 +774,8 @@
                     <!-- up to the tab it shows: the tab row would focus the one focused last -->
                     <onup condition="String.IsEqual(Window(Home).Property(nc.info.tab),crew)">5522</onup>
                     <onup>5521</onup>
-                    <ondown condition="$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
-                    <ondown condition="String.IsEqual(ListItem.DBType,movie) + ![$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)]">SetProperty(nc.info.enter,5300,home)</ondown>
-                    <ondown condition="String.IsEqual(ListItem.DBType,movie) + ![$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)]">SetProperty(nc.info.enter.from,$INFO[System.CurrentControlId],home)</ondown>
-                    <!-- only a movie page has similar movies below (InfoSimilarPath): on a show or
-                         an episode Down opens the person as OK does -->
-                    <ondown condition="!String.IsEqual(ListItem.DBType,movie)">Action(Select)</ondown>
+                    <!-- the bottom row: Down opens the person as OK does -->
+                    <ondown>Action(Select)</ondown>
                     <!-- the way back into this page: Back in the chain reopens it (scripts/nightcity.py
                          info_leave, info_back) -->
                     <onclick>NotifyAll(nightcity,info_leave:5500:$INFO[Container(5500).CurrentItem]:$INFO[Window(Home).Property(nc.info.tab)]:$INFO[Window(Home).Property(TMDbHelper.Position)]:$INFO[Window(Home).Property(nc.chain.origin.id)]:$VAR[ChainOriginDBID])</onclick>
@@ -880,9 +872,7 @@
                     <onup condition="Control.IsVisible(5403)">5520</onup>
                     <onup condition="String.IsEqual(ListItem.DBType,episode)">5100</onup>
                     <onup>9000</onup>
-                    <ondown condition="$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
-<ondown condition="![$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)]">SetProperty(nc.info.enter,5300,home)</ondown>
-                    <ondown condition="![$EXP[TmdbFresh5300] + !Container(5300).IsUpdating + Integer.IsGreater(Container(5300).NumItems,0)]">SetProperty(nc.info.enter.from,$INFO[System.CurrentControlId],home)</ondown>
+                    <ondown>noop</ondown>
                     <itemlayout width="188" height="424">
                         <include content="CastCard">
                             <param name="dim" value="Control.HasFocus(50)"/>
@@ -893,69 +883,6 @@
                             <param name="focused" value="Control.HasFocus(50)"/>
                         </include>
                     </focusedlayout>
-                </control>
-            </control>
-            <control type="group" id="5402">
-                <height>468</height>
-                <!-- kept visible once the cast is in, so the list sees its path appear and loads
-                     (a hidden list does not update); empty, it stays below the screen -->
-                <visible>String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.Property(tmdb_type),person) + [Integer.IsGreater(Container(5300).NumItems,0) | Integer.IsGreater(Container(5500).NumItems,0)]</visible>
-                <include content="RowHeader">
-                    <param name="label" value="$LOCALIZE[31130]"/>
-                    <param name="left" value="64"/>
-                    <param name="top" value="6"/>
-                </include>
-                <control type="list" id="5300">
-                    <include content="TmdbStaleFade">
-                        <param name="list" value="5300"/>
-                    </include>
-                    <include>ChainBackGuard</include>
-                    <preloaditems>2</preloaditems>
-                    <left>40</left>
-                    <top>44</top>
-                    <width>1880</width>
-                    <height>424</height>
-                    <orientation>horizontal</orientation>
-                    <scrolltime tween="quadratic">200</scrolltime>
-                    <onup condition="$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
-                    <onup condition="Control.IsVisible(50)">50</onup>
-                    <onup condition="Control.IsVisible(5403)">5520</onup>
-                    <onup>50</onup>
-                    <!-- the bottom row: Down opens the movie as OK does -->
-                    <ondown>Action(Select)</ondown>
-                    <!-- its info page in the chain, like every TMDb card; a list that loads still
-                         shows the items of the page before, so a click waits until it is loaded -->
-                    <onclick>NotifyAll(nightcity,info_leave:5300:$INFO[Container(5300).CurrentItem]:$INFO[Window(Home).Property(nc.info.tab)]:$INFO[Window(Home).Property(TMDbHelper.Position)]:$INFO[Window(Home).Property(nc.chain.origin.id)]:$VAR[ChainOriginDBID])</onclick>
-                    <include content="ChainClick">
-                        <param name="condition" value="!Container(5500).IsUpdating + !Container(5300).IsUpdating"/>
-                        <param name="type" value="movie"/>
-                        <param name="id" value="$INFO[ListItem.Property(tmdb_id)]"/>
-                        <param name="origin" value=",origin_tmdb_type=$INFO[Window(Home).Property(nc.chain.origin.type)],origin_tmdb_id=$INFO[Window(Home).Property(nc.chain.origin.id)],origin_dbid=$VAR[ChainOriginDBID]"/>
-                    </include>
-                    <onclick>noop</onclick>
-                    <itemlayout width="228" height="424">
-                        <control type="group">
-                            <left>24</left>
-                            <top>34</top>
-                            <include content="CutCard">
-                                <param name="image" value="$VAR[CardArt]"/>
-                                <param name="dim" value="Control.HasFocus(5300)"/>
-                                <include>CardExtras</include>
-                            </include>
-                        </control>
-                    </itemlayout>
-                    <focusedlayout width="228" height="424">
-                        <control type="group">
-                            <left>24</left>
-                            <top>34</top>
-                            <include content="CutCard">
-                                <param name="image" value="$VAR[CardArt]"/>
-                                <param name="focused" value="Control.HasFocus(5300)"/>
-                                <include>CardExtras</include>
-                            </include>
-                        </control>
-                    </focusedlayout>
-                    <content target="videos">$VAR[InfoSimilarPath]</content>
                 </control>
             </control>
         </control>

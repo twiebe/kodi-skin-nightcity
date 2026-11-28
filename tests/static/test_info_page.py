@@ -4,16 +4,6 @@ from conftest import ROOT, parse
 SKIN = ROOT / '1080i'
 
 
-def control(path, cid):
-    found = parse(SKIN / path).find('.//control[@id="{}"]'.format(cid))
-    assert found is not None, cid
-    return found
-
-
-def onclicks(path, cid):
-    return [(o.get('condition') or '', o.text or '') for o in control(path, cid).iter('onclick')]
-
-
 def include_param(path, cid, name):
     for inc in parse(SKIN / path).iter('include'):
         params = {p.get('name'): p.get('value') for p in inc.findall('param')}
@@ -39,18 +29,6 @@ def test_play_falls_back_to_the_file():
     for cond, text in clicks:
         if 'NotifyAll(nightcity,' in text and 'Container(5901)' not in text:
             assert '!String.IsEmpty(ListItem.DBID)' in cond, text
-
-
-def test_similar_row_hidden_while_loading():
-    assert 'IsUpdating' not in control('DialogVideoInfo.xml', 5402).find('visible').text
-
-
-def test_similar_movie_opens_in_the_chain():
-    """Action(Info) would close the page; a similar movie opens its page in TMDb Helper's chain
-    (test_tmdb_navigation.py)."""
-    calls = [c for c in control('DialogVideoInfo.xml', 5300).iter('include') if c.get('content') == 'ChainClick']
-    assert len(calls) == 1
-    assert not any('Action(Info)' in text for _, text in onclicks('DialogVideoInfo.xml', 5300))
 
 
 def test_spotlight_play_resumes_through_script():

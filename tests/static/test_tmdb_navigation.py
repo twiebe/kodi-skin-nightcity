@@ -92,12 +92,11 @@ def _values(name):
 
 
 def test_info_rows_open_pages_in_the_chain():
-    """Cast and crew of a title, a person's films, shows and crew jobs, similar movies: every
+    """Cast and crew of a title, a person's films, shows and crew jobs: every
     click opens the item's full info page in the chain, no overlay. A click on the page's own
     list knows the page only through nc.chain.origin.*, set on load (ListItem in a list's
     onclick is the clicked item)."""
-    for cid, kind in (('5500', 'person'), ('5510', '$INFO[ListItem.Property(tmdb_type)]'),
-                      ('5300', 'movie')):
+    for cid, kind in (('5500', 'person'), ('5510', '$INFO[ListItem.Property(tmdb_type)]')):
         calls = _chain_calls(_info_control(cid))
         assert len(calls) == 1, cid
         assert calls[0]['type'] == kind and calls[0]['id'] == '$INFO[ListItem.Property(tmdb_id)]', cid
@@ -127,11 +126,9 @@ def test_info_tabs_load_one_list():
 
 
 # only the lists shown: a hidden list keeps the IsUpdating it had and never loads (the credits
-# list of the other kind of page; the recommendations after Back left a title page mid-load,
-# which held every tab on the person page until OK)
+# list of the other kind of page)
 PERSON_PAGE = 'String.IsEqual(ListItem.Property(tmdb_type),person)'
 BUSY = ('[!{0} + Container(5500).IsUpdating] | [{0} + Container(5510).IsUpdating] | '
-        '[Control.IsVisible(5402) + Container(5300).IsUpdating] | '
         'Container(6501).IsUpdating | Container(6599).IsUpdating').format(PERSON_PAGE)
 
 
@@ -172,14 +169,6 @@ def test_person_credits_skip_documentaries_news_and_talk():
         assert 'tmdb_id=$INFO[ListItem.Property(tmdb_id)]' in text
         # without cacheonly TMDb Helper pages by 20 even with nextpage=false
         assert '&limit=250&nextpage=false&cacheonly=true' in text
-
-
-def test_similar_row_waits_for_the_cast():
-    """Two plugin lists starting together start two interpreters at once: similar movies load
-    once the cast row has items."""
-    assert _info_control('5300').findtext('content') == '$VAR[InfoSimilarPath]'
-    for cond, _ in _values('InfoSimilarPath'):
-        assert 'Integer.IsGreater(Container(5500).NumItems,0)' in cond
 
 
 def test_back_button_leads_the_row():
@@ -523,18 +512,10 @@ def test_info_lists_start_once_per_page():
     assert 'ClearProperty(nc.info.live,home)' in [o.text for o in root.findall('onunload')]
 
 
-def test_similar_row_waits_for_the_cast_of_this_page():
-    """The cast list keeps the items of the page before until its own load is done, so 'has
-    items' alone started the similar movies together with the cast (two interpreters at once)."""
-    for cond, _ in _values('InfoSimilarPath'):
-        assert 'Integer.IsGreater(Container(5500).NumItems,0) + !Container(5500).IsUpdating' in cond
-
-
 def test_info_rows_do_not_open_the_items_of_the_page_before():
     """While a list loads it still shows the items of the page before: OK on one would open a
     person or title of another page, so it waits until the list is loaded."""
-    for cid, idle in (('5500', '!Container(5500).IsUpdating'), ('5510', '!Container(5510).IsUpdating'),
-                      ('5300', '!Container(5500).IsUpdating + !Container(5300).IsUpdating')):
+    for cid, idle in (('5500', '!Container(5500).IsUpdating'), ('5510', '!Container(5510).IsUpdating')):
         calls = _chain_calls(_info_control(cid))
         assert calls[0].get('condition') == idle, cid
 
@@ -571,7 +552,7 @@ LEAVE = ('NotifyAll(nightcity,info_leave:{0}:$INFO[Container({0}).CurrentItem]:$
 def test_a_click_into_the_chain_keeps_the_way_back():
     """Back in a chain reopens the page before as a new page: the click keeps its list, item and
     tab first (scripts/nightcity.py info_leave), so the page goes back there."""
-    for cid in ('5500', '5510', '5300'):
+    for cid in ('5500', '5510'):
         children = list(_control('DialogVideoInfo.xml', cid))
         leave = [i for i, c in enumerate(children) if c.tag == 'onclick' and c.text == LEAVE.format(cid)]
         chain = [i for i, c in enumerate(children) if c.tag == 'include' and c.get('content') == 'ChainClick']

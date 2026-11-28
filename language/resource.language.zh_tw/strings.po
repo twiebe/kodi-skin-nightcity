@@ -259,10 +259,6 @@ msgctxt "#31129"
 msgid "country"
 msgstr "國家"
 
-msgctxt "#31130"
-msgid "similar"
-msgstr "類似作品"
-
 msgctxt "#31131"
 msgid "season"
 msgstr "季"

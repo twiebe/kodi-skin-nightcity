@@ -296,24 +296,22 @@ def test_osd_cast_row_down_opens_the_person(matrix):
     assert _true('Player.Playing')
 
 
-def test_down_on_the_similar_movies_opens_one(matrix):
-    """A movie's cast goes on Down to its similar movies, the bottom row: Down there opens the
-    movie as OK does."""
+def test_movie_cast_down_opens_the_person(matrix):
+    """The cast is a movie page's bottom row too: Down on a person opens their page as OK does,
+    and the footer names the person."""
     builtin('NotifyAll(nightcity,info:movie:{})'.format(matrix))
     wait_for('Window.IsActive(movieinformation)', timeout=20)
     _list_in('5500')
     builtin('SetFocus(5500)')
     wait_for('Control.HasFocus(5500)')
-    _list_in('5300')
-    action('down', delay=0.6)
-    wait_for('Control.HasFocus(5300)', timeout=10)
     time.sleep(0.5)  # the hint fades in
-    screenshot('tmdb-similar-down')
-    title = info('Container(5300).ListItem.Label')['Container(5300).ListItem.Label']
-    _click_opens(5300, 2, key='down')
+    assert _true('Control.IsVisible(9057)')
+    screenshot('tmdb-movie-cast-down')
+    person = info('Container(5500).ListItem.Label')['Container(5500).ListItem.Label']
+    _click_opens(5500, 2, key='down')
     _page(2)
-    assert info('ListItem.Property(tmdb_type)')['ListItem.Property(tmdb_type)'] == 'movie'
-    assert info('ListItem.Label')['ListItem.Label'] in title  # unreleased titles come coloured
+    assert info('ListItem.Property(tmdb_type)')['ListItem.Property(tmdb_type)'] == 'person'
+    assert info('ListItem.Label')['ListItem.Label'] == person
 
 
 def _info_and_person(matrix, crew_index=None):
@@ -355,8 +353,8 @@ def test_credits_tab_applies_on_focus(matrix):
 
 
 def test_person_tabs_apply_on_focus_after_back_from_a_title(matrix):
-    """Back from a title page whose recommendations still loaded left them hidden and updating
-    on the person page; every tab then waited for them (TmdbBusy) and needed OK."""
+    """Back from a title page every tab of the person page still applies on focus: none waits
+    for a list of the page before (TmdbBusy) and needs OK."""
     _info_and_person(matrix)
     _list_in(5510)
     builtin('SetFocus(5510,0,absolute)')
@@ -490,25 +488,6 @@ def _plugin_starts():
         if m:
             starts.append((int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)), m.group(4)))
     return starts
-
-
-def test_title_page_starts_its_lists_one_after_another(matrix):
-    """A title page opened after another one: its cast list still held the cast of the page
-    before, so the similar movies started together with the cast, two interpreters at once."""
-    _info_and_person(matrix)
-    wait_for('Integer.IsGreater(Container(5510).NumItems,0)', timeout=15)
-    # kdev log shows the last matches only: compare times, not counts
-    before = max([t for t, _ in _plugin_starts()] or [0])
-    builtin('SetFocus(5510,0,absolute)')
-    _click_opens(5510, 3)
-    _page(3)
-    wait_for('Integer.IsGreater(Container(5300).NumItems,0) + !Container(5300).IsUpdating', timeout=15)
-    starts = [(t, name) for t, name in _plugin_starts() if t > before]
-    infos = [name for _, name in starts]
-    assert 'info=cast' in infos and 'info=recommendations' in infos, starts
-    times = [t for t, _ in starts]
-    # before, both started in the same millisecond
-    assert all(b - a > 0.05 for a, b in zip(times, times[1:])), starts
 
 
 def test_click_right_after_leaving_a_chain_opens_the_next(matrix):

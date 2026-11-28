@@ -1,5 +1,5 @@
 """The info page: season tabs and episode list with the opened episode preselected, play and
-resume buttons, cast, and for movies the cast and similar-movie rows.
+resume buttons, cast.
 
 Control.* booleans over JSON-RPC look at the window below a dialog, so these tests read
 Container(id).* and System.CurrentControlId, which find the topmost dialog.
@@ -296,15 +296,6 @@ def test_movie_info_rows(home):
         assert label('ListItem.DBType') == 'movie'
         title = label('ListItem.Title')
         wait_for('String.Contains(Control.GetLabel(9030),{})'.format(title))
-        # the similar movies come from TMDb: kodi-dev's own movies have no TMDb or IMDb id and
-        # get none, a movie TMDb knows (The Matrix, added for the chain tests) gets them
-        details = rpc('VideoLibrary.GetMovieDetails', {'movieid': int(label('ListItem.DBID')),
-                                                       'properties': ['uniqueid']})['moviedetails']
-        if {'tmdb', 'imdb'} & set(details.get('uniqueid') or {}):
-            wait_for('Integer.IsGreater(Container(5300).NumItems,0) + !Container(5300).IsUpdating', timeout=30)
-        else:
-            wait_for('!Container(5300).IsUpdating', timeout=15)
-            assert label('Container(5300).NumItems') in ('', '0')
         screenshot('info-movie')
     finally:
         builtin('Dialog.Close(all,true)')

@@ -12,7 +12,7 @@ from test_tmdb_chain import _click_opens, _page, _true, matrix  # noqa: F401 (fi
 
 pytestmark = pytest.mark.e2e
 
-INFO = {'5500': 'cast', '5300': 'recommendations', '5510': 'stars_in_movies'}
+INFO = {'5500': 'cast', '5510': 'stars_in_movies'}
 
 
 def _ready(cid):
@@ -60,8 +60,7 @@ def _third_page(matrix):
 
 
 def _on_the_credits(matrix):
-    """Down into the credits of a new page as soon as they take the focus: similar titles
-    load after them."""
+    """Down into the credits of a new page as soon as they take the focus."""
     _third_page(matrix)
     wait_for('ControlGroup(9000).HasFocus()', timeout=5)
     action('down', delay=0)
@@ -79,14 +78,12 @@ def test_fast_down_waits_for_the_credits_of_the_new_page(matrix):
     action('down', delay=0)
     # never in a list that is not ready
     for _ in range(40):
-        for cid in ('5500', '5300'):
-            if _true('Control.HasFocus({})'.format(cid)):
-                assert _ready(cid), cid
-        if _true('Control.HasFocus(5500) | Control.HasFocus(5300)'):
+        if _true('Control.HasFocus(5500)'):
+            assert _ready('5500')
             break
         action('noop', delay=0.1)
     _wait_ready('5500')
-    wait_for('Control.HasFocus(5500) | Control.HasFocus(5300)', timeout=3)
+    wait_for('Control.HasFocus(5500)', timeout=3)
 
 
 def test_moving_on_forgets_the_waiting_move(matrix):

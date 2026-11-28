@@ -1671,13 +1671,6 @@ def test_info_back_sets_the_tab_left_once_the_lists_rest(monkeypatch):
     assert home.props['nc.info.tab'] == 'crew'
 
 
-def test_info_lists_rest_skips_hidden_recommendations():
-    """Hidden (a show or person page) the recommendations keep the IsUpdating of the page
-    before and never load: waiting for them held the tab left until the timeout."""
-    assert nightcity.INFO_LISTS_REST['5500'] == (
-        '!Container(5500).IsUpdating + ![Control.IsVisible(5402) + Container(5300).IsUpdating]')
-
-
 def test_info_back_leaves_another_page_alone(monkeypatch):
     labels = {'Window(Home).Property(TMDbHelper.Position)': '2', 'ListItem.Property(tmdb_id)': '604'}
     true = {'Window.IsActive(movieinformation)', 'Control.HasFocus(5500)'}
@@ -2906,34 +2899,6 @@ def test_trailer_without_the_youtube_add_on_offers_it(monkeypatch, true, asked):
 ])
 def test_trailer_addon_builtin(path, installed, enabled, builtin):
     assert nightcity.trailer_addon_builtin(path, installed, enabled) == builtin
-
-
-def test_trailer_frees_the_lists_once_the_cast_list_rests(monkeypatch):
-    """Kodi reloads every list without a sort order when playback starts or stops
-    (CDirectoryProvider::Announce): the cast and the recommendations of the page under the trailer
-    loaded at once, and two plugins starting at once crash Kodi. The click holds the
-    recommendations (nc.trailer.lists); they come back only once the player stopped and the cast
-    list's reload is over, one after the other as when the page opens."""
-    fake = TrailerXbmc({'ListItem.Trailer': 'x'}, true={'!Player.HasMedia', '!Container(5500).IsUpdating'})
-    home = _trailer_env(monkeypatch, fake, {'nc.trailer': '1', 'nc.trailer.lists': '1'})
-    seen = []
-    original = fake.getCondVisibility
-
-    def visible(condition):
-        seen.append((condition, 'nc.trailer.lists' in home.props))
-        return original(condition)
-    fake.getCondVisibility = visible
-    nightcity.trailer()
-    assert 'nc.trailer.lists' not in home.props
-    waits = [c for c, held in seen if c in ('!Player.HasMedia', '!Container(5500).IsUpdating') and held]
-    assert waits[-2:] == ['!Player.HasMedia', '!Container(5500).IsUpdating']
-
-
-def test_trailer_offered_frees_the_lists_at_once(monkeypatch):
-    fake = TrailerXbmc({'ListItem.Trailer': 'plugin://plugin.video.youtube/play/?video_id=x'})
-    home = _trailer_env(monkeypatch, fake, {'nc.trailer': '1', 'nc.trailer.lists': '1'})
-    nightcity.trailer()
-    assert 'nc.trailer.lists' not in home.props
 
 
 SHOW = [{'episodeid': 20, 'season': 2, 'episode': 1}, {'episodeid': 1, 'season': 0, 'episode': 1},

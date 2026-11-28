@@ -1,8 +1,7 @@
 """TMDb lists never show the page before (test_stale_lists.py in static): Matrix, a person, a
-film, Back, another film. While the second film's lists still hold the first film's items, they
-are faded out (TmdbFresh<list> false); once loaded they show. The similar movies wait for the
-cast and stay on the first film for seconds: the test moves down to them at once, so the row is
-on screen, and checks the screen."""
+film, Back, another film. While the second film's cast still holds the first film's items, it
+is faded out (TmdbFresh<list> false); once loaded it shows. The test moves down to the cast at
+once, so the row is on screen, and checks the screen."""
 import pathlib
 import time
 import xml.etree.ElementTree as ET
@@ -16,7 +15,7 @@ from test_tmdb_chain import _click_opens, _leave_chain, _list_in, _page, matrix 
 pytestmark = pytest.mark.e2e
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LISTS = ('5500', '5300')
+LISTS = ('5500',)
 
 
 def fresh(cid):
@@ -72,37 +71,36 @@ def test_next_film_never_shows_the_film_before(matrix):
     # films TMDb Helper has not cached yet, or their lists load before anything can be seen
     pick = 5 + int(time.time()) % 30
     _to_film(pick)
-    # both lists loaded for the first film
-    wait_for('{} + {}'.format(fresh('5500'), fresh('5300')), timeout=15)
+    # the cast loaded for the first film
+    wait_for(fresh('5500'), timeout=15)
     first = info('ListItem.Label')['ListItem.Label']
     before = {c: content(c) for c in LISTS}
     action('back')
     _page(2)
     _to_film(pick + 1)
     wait_for('!String.IsEmpty(ListItem.Label) + !String.IsEqual(ListItem.Label,{})'.format(first))
-    if content('5300') != before['5300']:
-        # Kodi emptied the row with the page, so nothing stale can show this time
-        pytest.skip('the similar row did not hold the first film: nothing to test')
-    builtin('SetFocus(5300)')
-    wait_for('Control.HasFocus(5300)')
+    if content('5500') != before['5500']:
+        # Kodi emptied the row with the page, or it loaded already: nothing stale can show
+        pytest.skip('the cast row did not hold the first film: nothing to test')
+    builtin('SetFocus(5500)')
+    wait_for('Control.HasFocus(5500)')
     time.sleep(0.4)  # the rows scroll
     shot = screenshot('stale-loading')
     faded = None
-    if content('5300') == before['5300']:  # still the first film's similar movies on the shot
-        assert not shows_before('5300', before['5300'])
+    if content('5500') == before['5500']:  # still the first film's cast on the shot
+        assert not shows_before('5500', before['5500'])
         # the faded row leaves the backdrop: 10 to 27 measured, a bright backdrop passes 25
         # alone; a row with its posters is 50 to 107
         faded = row_brightness(shot)
         assert faded < 40, faded
-    # never the first film's items while shown, until both lists are in
+    # never the first film's items while shown, until the cast is in
     end = time.time() + 40
-    while time.time() < end and not (_true(fresh('5500')) and _true(fresh('5300'))):
+    while time.time() < end and not _true(fresh('5500')):
         for c in LISTS:
             assert not shows_before(c, before[c]), (c, before[c])
         time.sleep(0.03)
-    assert _true(fresh('5500')) and _true(fresh('5300')), 'the second film never showed its lists'
-    # its similar movies show, once their posters are in: on the same backdrop well above the
-    # faded row
+    assert _true(fresh('5500')), 'the second film never showed its cast'
+    # its cast shows, once the photos are in: on the same backdrop well above the faded row
     least = 25 if faded is None else faded + 25
     for _ in range(10):
         time.sleep(1.5)

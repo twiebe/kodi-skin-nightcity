@@ -170,7 +170,7 @@ def test_episode_person_click_returns_to_the_selected_episode():
          '$INFO[Window(Home).Property(nc.info.ep.id)]'),
         ('', '$INFO[Window(Home).Property(nc.chain.origin.dbid)]'),
     ]
-    for cid in ('5500', '5510', '5300'):
+    for cid in ('5500', '5510'):
         call = next(c for c in _control(cid).iter('include') if c.get('content') == 'ChainClick')
         origin = next(p.get('value') for p in call.findall('param') if p.get('name') == 'origin')
         assert 'origin_dbid=$VAR[ChainOriginDBID]' in origin, cid

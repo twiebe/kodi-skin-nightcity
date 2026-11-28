@@ -259,10 +259,6 @@ msgctxt "#31129"
 msgid "country"
 msgstr "maa"
 
-msgctxt "#31130"
-msgid "similar"
-msgstr "samankaltaiset"
-
 msgctxt "#31131"
 msgid "season"
 msgstr "tuotantokausi"

@@ -259,10 +259,6 @@ msgctxt "#31129"
 msgid "country"
 msgstr "ország"
 
-msgctxt "#31130"
-msgid "similar"
-msgstr "hasonlók"
-
 msgctxt "#31131"
 msgid "season"
 msgstr "évad"

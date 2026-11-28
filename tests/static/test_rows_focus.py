@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from conftest import ROOT, parse
 
 SKIN = ROOT / '1080i'
-LISTS = ('5500', '5510', '5300')
+LISTS = ('5500', '5510')
 
 
 def _ready(cid):
@@ -56,9 +56,9 @@ def test_moves_into_a_tmdb_list_wait_until_it_is_ready():
 
 
 def test_a_move_towards_a_list_that_is_not_ready_waits_for_it():
-    """Down from the tabs, from the credits row to similar titles, from Kodi's own cast."""
+    """Down from the tabs into the credits row."""
     controls = _info()
-    for source, target in (('5520', '5500'), ('5520', '5510'), ('5500', '5300'), ('50', '5300')):
+    for source, target in (('5520', '5500'), ('5520', '5510')):
         downs = _actions(controls[source], 'ondown')
         notes = [c for c, a in downs if a == 'SetProperty(nc.info.enter,{},home)'.format(target)]
         froms = [c for c, a in downs if a == 'SetProperty(nc.info.enter.from,$INFO[System.CurrentControlId],home)']

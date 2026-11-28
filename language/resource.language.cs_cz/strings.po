@@ -259,10 +259,6 @@ msgctxt "#31129"
 msgid "country"
 msgstr "země"
 
-msgctxt "#31130"
-msgid "similar"
-msgstr "podobné"
-
 msgctxt "#31131"
 msgid "season"
 msgstr "řada"

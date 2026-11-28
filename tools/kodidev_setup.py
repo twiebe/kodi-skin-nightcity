@@ -27,7 +27,7 @@ MOUNTS = ('{}:/home/kodi/.kodi/addons/skin.nightcity'.format(ROOT),
 GUISETTINGS = KODI_DEV / 'data' / 'kodi' / 'userdata' / 'guisettings.xml'
 
 
-# Titles TMDb Helper knows, so cast, crew and similar rows fill: name, year, folder, uniqueids
+# Titles TMDb Helper knows, so the cast and crew rows fill: name, year, folder, uniqueids
 MATRIX = ('The Matrix', 1999, 'A hacker learns what the Matrix is.',
           '<uniqueid type="imdb" default="true">tt0133093</uniqueid><uniqueid type="tmdb">603</uniqueid>')
 BREAKING_BAD = ('Breaking Bad', 2008, 'A chemistry teacher turns to making meth.',

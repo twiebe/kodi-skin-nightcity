@@ -11,9 +11,9 @@ The remote moves through levels, not through confirmations.
 - **No dead ends.** Every control a remote can reach has a way back to where the window started.
 - **Down on a bottom row opens, as OK.** Where a row of people or titles is the lowest of its
   page and nothing lies below, Down goes one level deeper like OK and opens the focused item:
-  the player's cast row, a person's films, shows and crew jobs, the similar movies, the cast and
-  crew of a show or an episode (a movie's go on to its similar movies). It runs the row's own
-  click (`Action(Select)`), so both keys open the same page.
+  the player's cast row, a person's films, shows and crew jobs, the cast and crew of a movie, a
+  show or an episode. It runs the row's own click (`Action(Select)`), so both keys open the same
+  page.
 - **Back returns where you left.** Back (or Up at the top) from a page opened by OK lands on the
   element that opened it: the same item, the same tab. A TMDb chain reopens the page before as a
   new page, so the click keeps the way back (`info_leave`, `info_back`, `osd_back` in
