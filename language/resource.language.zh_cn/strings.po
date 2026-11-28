@@ -1310,3 +1310,11 @@ msgstr "显示所有更改"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "每个版本的更改，最新的在前。"
+
+msgctxt "#31732"
+msgid "play"
+msgstr "播放"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "暂停"

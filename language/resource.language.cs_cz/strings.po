@@ -1310,3 +1310,11 @@ msgstr "Zobrazit všechny změny"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "Co se změnilo v každé verzi, nejnovější první."
+
+msgctxt "#31732"
+msgid "play"
+msgstr "přehrát"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "pauza"

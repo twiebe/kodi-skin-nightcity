@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from conftest import action, builtin, cond, screenshot, wait_for
+from conftest import action, builtin, cond, info, screenshot, wait_for
 from test_playback import playing, stop, tracks  # noqa: F401 (fixtures)
 
 pytestmark = pytest.mark.e2e
@@ -31,12 +31,31 @@ def shot(name):
     screenshot(name)
 
 
-def seek_hint_condition():
+def seek_hint_condition(cid='491'):
     """The seek bar's hint lives in a dialog without focus, which Control.IsVisible cannot see:
-    evaluate its own visible condition (and the dialog's)."""
+    evaluate its own visible condition (and the dialog's). 491 with the player keys, 490 without."""
     root = ET.parse(os.path.join(SKIN, 'DialogSeekBar.xml')).getroot()
-    hint = next(i for i in root.iter('include') if i.find("param[@name='id'][@value='490']") is not None)
+    hint = next(i for i in root.iter('include') if i.find("param[@name='id'][@value='{}']".format(cid)) is not None)
     return '{} + Window.IsVisible(seekbar)'.format(hint.find("param[@name='visible']").get('value'))
+
+
+def test_paused_over_the_bare_video(tracks):
+    """OK pauses and brings the controls; Up closes them: paused, the seek line alone, and the hint
+    "↓ controls   OK play"."""
+    action('back')
+    wait_for('!Window.IsVisible(videoosd)')
+    key('select')
+    wait_for('Player.Paused + Window.IsActive(videoosd)', timeout=10)
+    try:
+        key('up')
+        wait_for('!Window.IsVisible(videoosd)')
+        hint = seek_hint_condition()
+        wait_for(hint)
+        assert info('$VAR[HintSeekBar]')['$VAR[HintSeekBar]'].endswith(info('$LOCALIZE[31732]')['$LOCALIZE[31732]'])
+        shot('hint-paused')
+    finally:
+        if cond('Player.Paused')['Player.Paused']:
+            builtin('PlayerControl(Play)')
 
 
 def test_hints_lead_through_the_levels(tracks):
@@ -49,7 +68,7 @@ def test_hints_lead_through_the_levels(tracks):
     hint = seek_hint_condition()
     wait_for(hint)
     shot('hint-seekbar')
-    key('select')  # what the hint promises
+    key('down')  # what the hint promises
     wait_for('Window.IsActive(videoosd)')
     assert not cond(hint)[hint]
     assert not cond('Control.IsVisible(690)')['Control.IsVisible(690)']  # no cast row for the clip

@@ -1310,3 +1310,11 @@ msgstr "모든 변경 사항 보기"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "버전별 변경 사항, 최신순."
+
+msgctxt "#31732"
+msgid "play"
+msgstr "재생"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "일시 정지"

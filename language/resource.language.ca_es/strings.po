@@ -1310,3 +1310,11 @@ msgstr "Mostra tots els canvis"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "Què ha canviat a cada versió, la més recent primer."
+
+msgctxt "#31732"
+msgid "play"
+msgstr "reprodueix"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "pausa"

@@ -1310,3 +1310,11 @@ msgstr "Tampilkan semua perubahan"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "Apa yang berubah di setiap versi, terbaru lebih dulu."
+
+msgctxt "#31732"
+msgid "play"
+msgstr "putar"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "jeda"

@@ -1310,3 +1310,11 @@ msgstr "Rodyti visus pakeitimus"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "Kas pasikeitė kiekvienoje versijoje, naujausia pirma."
+
+msgctxt "#31732"
+msgid "play"
+msgstr "groti"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "pauzė"

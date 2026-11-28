@@ -326,11 +326,18 @@ def test_the_player_controls_have_one_name():
 
 
 def test_seek_bar_hint():
-    """Over the bare video Up and Down skip chapters (Kodi's keymap), OK opens the controls: the
-    seek bar shows that key. The OSD and the stats dialog bring their own keys."""
+    """Over the bare video with the player keys (on unless nc.osd.keys.off) Down opens the
+    controls and OK pauses, paused plays on: "↓ controls   OK play"; without them OK opens the
+    controls. The OSD and the stats dialog bring their own keys."""
     key, label, top, visible = _hint('DialogSeekBar.xml', '490')
     assert (key, label, top) == (OK, CONTROLS, BOTTOM)
-    assert visible == '!Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)'
+    assert visible == 'Skin.HasSetting(nc.osd.keys.off) + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)'
+    key, label, top, visible = _hint('DialogSeekBar.xml', '491')
+    assert (key, label, top) == ('↓', '$VAR[HintSeekBar]', BOTTOM)
+    assert visible == '!Skin.HasSetting(nc.osd.keys.off) + !Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)'
+    variables = (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
+    assert ('<value condition="Player.Paused">$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31732]</value>\n'
+            '        <value>$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31733]</value>') in variables
 
 
 def test_visualisation_hint():

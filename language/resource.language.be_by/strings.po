@@ -1310,3 +1310,11 @@ msgstr "Паказаць усе змены"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "Што змянілася ў кожнай версіі, спачатку новыя."
+
+msgctxt "#31732"
+msgid "play"
+msgstr "прайграць"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "паўза"

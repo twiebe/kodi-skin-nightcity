@@ -1310,3 +1310,11 @@ msgstr "Näytä kaikki muutokset"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "Mitä kussakin versiossa muuttui, uusin ensin."
+
+msgctxt "#31732"
+msgid "play"
+msgstr "toista"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "tauko"

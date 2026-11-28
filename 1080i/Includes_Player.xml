@@ -230,8 +230,10 @@
             <control type="group">
                 <left>64</left>
                 <top>572</top>
-                <!-- the OSD's chapter panel and cast row take this space -->
+                <!-- the OSD's chapter panel and cast row take this space; paused over the bare
+                     video (the OSD closed, no info asked for) the picture stays clear -->
                 <visible>!Window.IsActive(videobookmarks) + !Window.IsActive(1141)</visible>
+                <visible>![Player.Paused + !Window.IsVisible(videoosd) + !Player.ShowInfo + !Window.IsActive(fullscreeninfo) + !Window.IsActive(playerprocessinfo)]</visible>
                 <animation effect="slide" end="0,-130" time="150" condition="Window.IsVisible(videoosd)">Conditional</animation>
                 <!-- second step, after the controls and the seek line -->
                 <include content="PlayerFade"/>

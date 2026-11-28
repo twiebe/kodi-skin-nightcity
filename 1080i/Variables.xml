@@ -160,6 +160,12 @@
     </variable>
     <!-- The OSD's footer of a library title while subtitles, audio or video has the focus
          (VideoOSD.xml 691, key ↓): Down to the cast row, and right of it OK to the full settings -->
+    <!-- over the bare video with the player keys (DialogSeekBar.xml 491, after its ↓): Down opens
+         the controls, OK pauses or plays on -->
+    <variable name="HintSeekBar">
+        <value condition="Player.Paused">$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31732]</value>
+        <value>$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31733]</value>
+    </variable>
     <variable name="HintTrackSettings">
         <value>$LOCALIZE[31702]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31139]</value>
     </variable>

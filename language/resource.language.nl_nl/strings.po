@@ -1310,3 +1310,11 @@ msgstr "Alle wijzigingen tonen"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "Wat er in elke versie is veranderd, de nieuwste eerst."
+
+msgctxt "#31732"
+msgid "play"
+msgstr "afspelen"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "pauze"

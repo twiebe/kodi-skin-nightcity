@@ -1310,3 +1310,11 @@ msgstr "Sýna allar breytingar"
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr "Hvað breyttist í hverri útgáfu, nýjasta fyrst."
+
+msgctxt "#31732"
+msgid "play"
+msgstr "spila"
+
+msgctxt "#31733"
+msgid "pause"
+msgstr "hlé"

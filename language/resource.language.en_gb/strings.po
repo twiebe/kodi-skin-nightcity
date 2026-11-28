@@ -1312,3 +1312,11 @@ msgstr ""
 msgctxt "#31731"
 msgid "What changed in each version, newest first."
 msgstr ""
+
+msgctxt "#31732"
+msgid "play"
+msgstr ""
+
+msgctxt "#31733"
+msgid "pause"
+msgstr ""
