@@ -1839,35 +1839,40 @@ def colours():
         _rpc('Settings.SetSettingValue', setting='lookandfeel.skincolors', value=values[chosen])
 
 
-FONT_ADDON = 'resource.font.nightcity'
-ALL_SCRIPTS = 'All scripts'  # the fontset of Font.xml whose fonts the font add-on brings
+FONT_ADDON = 'resource.font.nightcity.{}'
+ALL_SCRIPTS = 'All scripts {}'  # the fontsets of Font.xml whose fonts the font add-ons bring
+FONT_REGIONS = [('jp', 31780), ('sc', 31781), ('tc', 31782)]  # the Han forms, and their names
 
 
 def all_scripts():
-    """Turn the All scripts fontset on or off (skin settings, experimental). Its fonts come from
-    the font add-on: missing, Kodi offers to install it (InstallAddon asks and installs before it
-    returns); installed but disabled, it is enabled. Kodi keeps the fontset under Interface."""
+    """Pick the All scripts fontset of a region, or none (skin settings, experimental). Its fonts
+    come from the region's font add-on: missing, Kodi offers to install it (InstallAddon asks and
+    installs before it returns); installed but disabled, it is enabled. Off is the Default
+    fontset. Kodi keeps the fontset under Interface."""
     import xbmc
     import xbmcgui
-    if _rpc('Settings.GetSettingValue', setting='lookandfeel.font')['value'] == ALL_SCRIPTS:
-        _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value='Default')
+    current = _rpc('Settings.GetSettingValue', setting='lookandfeel.font')['value']
+    values = ['Default'] + [ALL_SCRIPTS.format(r.upper()) for r, _ in FONT_REGIONS]
+    labels = [xbmc.getLocalizedString(16039)] + [xbmc.getLocalizedString(n) for _, n in FONT_REGIONS]
+    chosen = _select(xbmc.getLocalizedString(31776), labels, values.index(current) if current in values else 0)
+    if chosen < 0 or values[chosen] == current:
         return
-    if not _font_addon_ready():
+    if chosen and not _font_addon_ready(FONT_ADDON.format(FONT_REGIONS[chosen - 1][0])):
         xbmcgui.Dialog().notification(xbmc.getLocalizedString(31776), xbmc.getLocalizedString(31777),
                                       xbmcgui.NOTIFICATION_WARNING)
         return
-    _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=ALL_SCRIPTS)
+    _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=values[chosen])
 
 
-def _font_addon_ready():
+def _font_addon_ready(addon):
     import xbmc
     try:
-        details = _rpc('Addons.GetAddonDetails', addonid=FONT_ADDON, properties=['enabled'])
+        details = _rpc('Addons.GetAddonDetails', addonid=addon, properties=['enabled'])
     except RuntimeError:  # not installed
-        xbmc.executebuiltin('InstallAddon({})'.format(FONT_ADDON), True)
-        return xbmc.getCondVisibility('System.HasAddon({})'.format(FONT_ADDON))
+        xbmc.executebuiltin('InstallAddon({})'.format(addon), True)
+        return xbmc.getCondVisibility('System.HasAddon({})'.format(addon))
     if not details['addon']['enabled']:
-        _rpc('Addons.SetAddonEnabled', addonid=FONT_ADDON, enabled=True)
+        _rpc('Addons.SetAddonEnabled', addonid=addon, enabled=True)
     return True
 
 

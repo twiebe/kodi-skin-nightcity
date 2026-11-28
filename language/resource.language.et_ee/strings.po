@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Kõik kirjasüsteemid (katseline)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Vajab lisandmoodulit Nightcity Hybrid Font, mis pole paigaldatud."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Vajab selle piirkonna fondi lisandmoodulit, mis pole paigaldatud."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "hoia"
 msgctxt "#31779"
 msgid "back"
 msgstr "tagasi"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Jaapani"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Hiina (lihtsustatud)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Hiina (traditsiooniline)"

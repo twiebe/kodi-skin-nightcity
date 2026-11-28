@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Öll ritkerfi (tilraun)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Þarf viðbótina Nightcity Hybrid Font, sem er ekki uppsett."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Þarf leturviðbót þessa svæðis, sem er ekki uppsett."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "halda"
 msgctxt "#31779"
 msgid "back"
 msgstr "til baka"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Japanska"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Kínverska (einfölduð)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Kínverska (hefðbundin)"

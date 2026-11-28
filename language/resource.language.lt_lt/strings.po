@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Visos rašto sistemos (eksperimentinė)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Reikia priedo Nightcity Hybrid Font, kuris neįdiegtas."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Reikia šio regiono šrifto priedo, kuris neįdiegtas."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "laikyti"
 msgctxt "#31779"
 msgid "back"
 msgstr "atgal"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Japonų"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Kinų (supaprastinta)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Kinų (tradicinė)"

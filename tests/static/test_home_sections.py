@@ -542,15 +542,16 @@ def test_main_menu_category_picks_the_colour_scheme():
     assert len(row.findall('ondown')) == 1
 
 
-def test_main_menu_category_toggles_all_scripts():
-    """Under the colour scheme: the All scripts fontset on or off (script all_scripts), shown on
-    while Kodi has it set. Confuse has no such fontset and hides the row."""
+def test_main_menu_category_picks_all_scripts():
+    """Under the colour scheme: the All scripts fontset of a region, or none (script all_scripts),
+    the current one shown. Confuse has no such fontsets and hides the row."""
     row = controls(page_window())['604']
-    assert row.get('type') == 'radiobutton'
+    assert row.get('type') == 'button'
     assert row.findtext('onclick') == 'NotifyAll(nightcity,all_scripts)'
-    assert row.findtext('selected') == 'String.IsEqual(Skin.Font,All scripts)'
+    assert row.findtext('label2') == '$VAR[AllScriptsLabel]'
     assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', 'noop', '9005']
-    assert 'All scripts' in {fs.get('id') for fs in parse(ROOT / '1080i' / 'Font.xml').iter('fontset')}
+    ids = {fs.get('id') for fs in parse(ROOT / '1080i' / 'Font.xml').iter('fontset')}
+    assert {'All scripts JP', 'All scripts SC', 'All scripts TC'} <= ids
 
 
 def test_settings_page_fills_the_defaults_on_load():

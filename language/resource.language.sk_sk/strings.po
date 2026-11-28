@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Všetky písma (experimentálne)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Vyžaduje doplnok Nightcity Hybrid Font, ktorý nie je nainštalovaný."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Vyžaduje doplnok písma pre tento región, ktorý nie je nainštalovaný."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "podržať"
 msgctxt "#31779"
 msgid "back"
 msgstr "späť"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Japončina"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Čínština (zjednodušená)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Čínština (tradičná)"

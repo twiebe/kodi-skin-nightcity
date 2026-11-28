@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Kaikki kirjoitusjärjestelmät (kokeellinen)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Vaatii lisäosan Nightcity Hybrid Font, jota ei ole asennettu."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Vaatii tämän alueen fonttilisäosan, jota ei ole asennettu."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "pidä"
 msgctxt "#31779"
 msgid "back"
 msgstr "takaisin"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Japani"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Kiina (yksinkertaistettu)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Kiina (perinteinen)"

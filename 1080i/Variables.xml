@@ -1247,6 +1247,13 @@
         <value condition="String.IsEqual(Skin.CurrentColourTheme,tokyonight)">Tokyo Night</value>
         <value>[CAPITALIZE]$INFO[Skin.CurrentColourTheme][/CAPITALIZE]</value>
     </variable>
+    <!-- the region of the All scripts fontset Kodi has set (skin settings), else Off -->
+    <variable name="AllScriptsLabel">
+        <value condition="String.IsEqual(Skin.Font,All scripts JP)">$LOCALIZE[31780]</value>
+        <value condition="String.IsEqual(Skin.Font,All scripts SC)">$LOCALIZE[31781]</value>
+        <value condition="String.IsEqual(Skin.Font,All scripts TC)">$LOCALIZE[31782]</value>
+        <value>$LOCALIZE[16039]</value>
+    </variable>
     <!-- the tour (Custom_1120_Onboarding.xml): its kicker, the text of each page, and what OK
          does on the pages. Each point but the welcome's starts with its label, as the news do; the
          way to the tour and the settings is built from their own labels, so it reads as they do -->

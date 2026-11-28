@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Усі писемності (експериментально)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Потрібне доповнення Nightcity Hybrid Font, його не встановлено."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Потрібне шрифтове доповнення цього регіону, його не встановлено."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "утримувати"
 msgctxt "#31779"
 msgid "back"
 msgstr "назад"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Японська"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Китайська (спрощена)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Китайська (традиційна)"

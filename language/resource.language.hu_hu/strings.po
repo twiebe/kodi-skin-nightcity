@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Minden írásrendszer (kísérleti)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "A Nightcity Hybrid Font kiegészítő kell hozzá, de nincs telepítve."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Ennek a régiónak a betűtípus-kiegészítője kell hozzá, de nincs telepítve."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "nyomva"
 msgctxt "#31779"
 msgid "back"
 msgstr "vissza"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Japán"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Kínai (egyszerűsített)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Kínai (hagyományos)"

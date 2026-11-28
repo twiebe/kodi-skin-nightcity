@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Alle skrifte (eksperimenteel)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Benodig die byvoeging Nightcity Hybrid Font, wat nie geïnstalleer is nie."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Benodig die lettertipe-byvoeging van hierdie streek, wat nie geïnstalleer is nie."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "hou in"
 msgctxt "#31779"
 msgid "back"
 msgstr "terug"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Japannees"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Chinees (Vereenvoudig)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Chinees (Tradisioneel)"

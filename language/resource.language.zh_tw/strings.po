@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "所有文字（實驗性）"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "需要附加元件 Nightcity Hybrid Font，但尚未安裝。"
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "需要此地區的字型附加元件，但尚未安裝。"
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "長按"
 msgctxt "#31779"
 msgid "back"
 msgstr "返回"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "日文"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "中文（簡體）"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "中文（繁體）"

@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "모든 문자 체계 (실험적)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Nightcity Hybrid Font 애드온이 필요하지만 설치되어 있지 않습니다."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "이 지역의 글꼴 애드온이 필요하지만 설치되어 있지 않습니다."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "길게"
 msgctxt "#31779"
 msgid "back"
 msgstr "뒤로"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "일본어"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "중국어(간체)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "중국어(번체)"

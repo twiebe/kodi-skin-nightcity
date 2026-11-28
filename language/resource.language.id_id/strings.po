@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Semua aksara (eksperimental)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Memerlukan add-on Nightcity Hybrid Font, yang belum terpasang."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Memerlukan add-on font wilayah ini, yang belum terpasang."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "tahan"
 msgctxt "#31779"
 msgid "back"
 msgstr "kembali"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Jepang"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Tionghoa (Sederhana)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Tionghoa (Tradisional)"

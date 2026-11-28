@@ -1456,8 +1456,8 @@ msgid "All scripts (experimental)"
 msgstr "Tüm yazı sistemleri (deneysel)"
 
 msgctxt "#31777"
-msgid "Needs the add-on Nightcity Hybrid Font, which is not installed."
-msgstr "Nightcity Hybrid Font eklentisi gerekiyor, ancak yüklü değil."
+msgid "Needs the font add-on of this region, which is not installed."
+msgstr "Bu bölgenin yazı tipi eklentisi gerekiyor, ancak yüklü değil."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1466,3 +1466,15 @@ msgstr "basılı tut"
 msgctxt "#31779"
 msgid "back"
 msgstr "geri"
+
+msgctxt "#31780"
+msgid "Japanese"
+msgstr "Japonca"
+
+msgctxt "#31781"
+msgid "Chinese (Simplified)"
+msgstr "Çince (Basitleştirilmiş)"
+
+msgctxt "#31782"
+msgid "Chinese (Traditional)"
+msgstr "Çince (Geleneksel)"

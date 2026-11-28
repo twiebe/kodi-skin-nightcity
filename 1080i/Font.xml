@@ -216,108 +216,302 @@
             <size>27</size>
         </font>
     </fontset>
-    <!-- every script in one font, whatever Kodi's language (skin settings, All scripts): the
-         fonts of the add-on resource.font.nightcity, RetroUI with Greek, Cyrillic, Vietnamese,
-         Japanese, Korean and Chinese added. Kodi finds a file it lacks in an installed font
-         add-on; without it a label falls back to arial.ttf. Two weights: SemiBold is Bold here,
-         the caps have no wide cut (no letter spacing). The numbers are Share Tech Mono with the
-         same scripts (a date or time in words: 11月28日, 午前). -->
-    <fontset id="All scripts" unicode="true">
+    <!-- every script, whatever Kodi's language (skin settings, All scripts): the Default fontset
+         on the fonts of the add-on resource.font.nightcity.<region>, one per region of Han forms
+         (jp, sc, tc). Each of its files is the skin font of the same place with the other scripts
+         added, so Latin text looks as in Default. Kodi finds a file it lacks in an installed font
+         add-on; without it a label falls back to arial.ttf. -->
+    <fontset id="All scripts JP" unicode="true">
         <font>
             <name>font_tiny</name>
-            <filename>NightcityHybrid-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>24</size>
         </font>
         <font>
             <name>font_small</name>
-            <filename>NightcityHybrid-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>26</size>
         </font>
         <font>
             <name>font_body</name>
-            <filename>NightcityHybrid-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>30</size>
         </font>
         <font>
             <name>font_label</name>
-            <filename>NightcityHybrid-Bold.ttf</filename>
+            <filename>NightcityHybridJP-SemiBold.ttf</filename>
             <size>32</size>
         </font>
         <font>
             <name>font_title</name>
-            <filename>NightcityHybrid-Bold.ttf</filename>
+            <filename>NightcityHybridJP-Bold.ttf</filename>
             <size>44</size>
         </font>
         <font>
             <name>font_hero</name>
-            <filename>NightcityHybrid-Bold.ttf</filename>
+            <filename>NightcityHybridJP-Bold.ttf</filename>
             <size>76</size>
         </font>
         <font>
             <name>font_wordmark</name>
-            <filename>NightcityHybrid-Bold.ttf</filename>
+            <filename>NightcityHybridJPWide-Bold.ttf</filename>
             <size>128</size>
         </font>
         <font>
             <name>font_caps</name>
-            <filename>NightcityHybrid-Bold.ttf</filename>
+            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
             <size>26</size>
         </font>
         <font>
             <name>font_caps_pill</name>
-            <filename>NightcityHybrid-Bold.ttf</filename>
+            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
             <size>26</size>
             <style>uppercase</style>
         </font>
-        <!-- the underline: the add-on's line font for its Bold (build_fonts.py there) -->
         <font>
             <name>font_caps_line</name>
-            <filename>NightcityHybridLine-Bold.ttf</filename>
+            <filename>NightcityHybridJPWideLine-SemiBold.ttf</filename>
             <size>26</size>
         </font>
         <font>
             <name>font_caps_small</name>
-            <filename>NightcityHybrid-Bold.ttf</filename>
+            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
             <size>24</size>
         </font>
         <font>
             <name>font_num</name>
-            <filename>NightcityHybridMono-Regular.ttf</filename>
+            <filename>NightcityHybridJPMono-Regular.ttf</filename>
             <size>28</size>
         </font>
         <font>
             <name>font_num_small</name>
-            <filename>NightcityHybridMono-Regular.ttf</filename>
+            <filename>NightcityHybridJPMono-Regular.ttf</filename>
             <size>24</size>
         </font>
         <font>
             <name>font_clock</name>
-            <filename>NightcityHybridMono-Regular.ttf</filename>
+            <filename>NightcityHybridJPMono-Regular.ttf</filename>
             <size>64</size>
         </font>
         <font>
             <name>font_temp</name>
-            <filename>NightcityHybrid-Bold.ttf</filename>
+            <filename>NightcityHybridJP-Bold.ttf</filename>
             <size>140</size>
         </font>
         <font>
             <name>font10</name>
-            <filename>NightcityHybrid-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>24</size>
         </font>
         <font>
             <name>font12</name>
-            <filename>NightcityHybrid-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>26</size>
         </font>
         <font>
             <name>font13</name>
-            <filename>NightcityHybrid-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>30</size>
         </font>
         <font>
             <name>font14</name>
-            <filename>NightcityHybrid-Bold.ttf</filename>
+            <filename>NightcityHybridJP-SemiBold.ttf</filename>
+            <size>32</size>
+        </font>
+    </fontset>
+    <fontset id="All scripts SC" unicode="true">
+        <font>
+            <name>font_tiny</name>
+            <filename>NightcityHybridSC-Medium.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font_small</name>
+            <filename>NightcityHybridSC-Medium.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font_body</name>
+            <filename>NightcityHybridSC-Medium.ttf</filename>
+            <size>30</size>
+        </font>
+        <font>
+            <name>font_label</name>
+            <filename>NightcityHybridSC-SemiBold.ttf</filename>
+            <size>32</size>
+        </font>
+        <font>
+            <name>font_title</name>
+            <filename>NightcityHybridSC-Bold.ttf</filename>
+            <size>44</size>
+        </font>
+        <font>
+            <name>font_hero</name>
+            <filename>NightcityHybridSC-Bold.ttf</filename>
+            <size>76</size>
+        </font>
+        <font>
+            <name>font_wordmark</name>
+            <filename>NightcityHybridSCWide-Bold.ttf</filename>
+            <size>128</size>
+        </font>
+        <font>
+            <name>font_caps</name>
+            <filename>NightcityHybridSCWide-SemiBold.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font_caps_pill</name>
+            <filename>NightcityHybridSCWide-SemiBold.ttf</filename>
+            <size>26</size>
+            <style>uppercase</style>
+        </font>
+        <font>
+            <name>font_caps_line</name>
+            <filename>NightcityHybridSCWideLine-SemiBold.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font_caps_small</name>
+            <filename>NightcityHybridSCWide-SemiBold.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font_num</name>
+            <filename>NightcityHybridSCMono-Regular.ttf</filename>
+            <size>28</size>
+        </font>
+        <font>
+            <name>font_num_small</name>
+            <filename>NightcityHybridSCMono-Regular.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font_clock</name>
+            <filename>NightcityHybridSCMono-Regular.ttf</filename>
+            <size>64</size>
+        </font>
+        <font>
+            <name>font_temp</name>
+            <filename>NightcityHybridSC-Bold.ttf</filename>
+            <size>140</size>
+        </font>
+        <font>
+            <name>font10</name>
+            <filename>NightcityHybridSC-Medium.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font12</name>
+            <filename>NightcityHybridSC-Medium.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font13</name>
+            <filename>NightcityHybridSC-Medium.ttf</filename>
+            <size>30</size>
+        </font>
+        <font>
+            <name>font14</name>
+            <filename>NightcityHybridSC-SemiBold.ttf</filename>
+            <size>32</size>
+        </font>
+    </fontset>
+    <fontset id="All scripts TC" unicode="true">
+        <font>
+            <name>font_tiny</name>
+            <filename>NightcityHybridTC-Medium.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font_small</name>
+            <filename>NightcityHybridTC-Medium.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font_body</name>
+            <filename>NightcityHybridTC-Medium.ttf</filename>
+            <size>30</size>
+        </font>
+        <font>
+            <name>font_label</name>
+            <filename>NightcityHybridTC-SemiBold.ttf</filename>
+            <size>32</size>
+        </font>
+        <font>
+            <name>font_title</name>
+            <filename>NightcityHybridTC-Bold.ttf</filename>
+            <size>44</size>
+        </font>
+        <font>
+            <name>font_hero</name>
+            <filename>NightcityHybridTC-Bold.ttf</filename>
+            <size>76</size>
+        </font>
+        <font>
+            <name>font_wordmark</name>
+            <filename>NightcityHybridTCWide-Bold.ttf</filename>
+            <size>128</size>
+        </font>
+        <font>
+            <name>font_caps</name>
+            <filename>NightcityHybridTCWide-SemiBold.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font_caps_pill</name>
+            <filename>NightcityHybridTCWide-SemiBold.ttf</filename>
+            <size>26</size>
+            <style>uppercase</style>
+        </font>
+        <font>
+            <name>font_caps_line</name>
+            <filename>NightcityHybridTCWideLine-SemiBold.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font_caps_small</name>
+            <filename>NightcityHybridTCWide-SemiBold.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font_num</name>
+            <filename>NightcityHybridTCMono-Regular.ttf</filename>
+            <size>28</size>
+        </font>
+        <font>
+            <name>font_num_small</name>
+            <filename>NightcityHybridTCMono-Regular.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font_clock</name>
+            <filename>NightcityHybridTCMono-Regular.ttf</filename>
+            <size>64</size>
+        </font>
+        <font>
+            <name>font_temp</name>
+            <filename>NightcityHybridTC-Bold.ttf</filename>
+            <size>140</size>
+        </font>
+        <font>
+            <name>font10</name>
+            <filename>NightcityHybridTC-Medium.ttf</filename>
+            <size>24</size>
+        </font>
+        <font>
+            <name>font12</name>
+            <filename>NightcityHybridTC-Medium.ttf</filename>
+            <size>26</size>
+        </font>
+        <font>
+            <name>font13</name>
+            <filename>NightcityHybridTC-Medium.ttf</filename>
+            <size>30</size>
+        </font>
+        <font>
+            <name>font14</name>
+            <filename>NightcityHybridTC-SemiBold.ttf</filename>
             <size>32</size>
         </font>
     </fontset>

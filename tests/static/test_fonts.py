@@ -1,3 +1,4 @@
+import pytest
 import re
 
 from fontTools.ttLib import TTFont
@@ -22,26 +23,34 @@ def font_files_by_name():
     return {f.findtext('name'): f.findtext('filename') for f in fontsets()['Default'].iter('font')}
 
 
+REGIONS = ('JP', 'SC', 'TC')
+ALL_SCRIPTS = ['All scripts {}'.format(r) for r in REGIONS]
+
+
 def test_fontsets_same_names():
     sets = fontsets()
-    assert set(sets) == {'Default', 'Arial', 'All scripts'}
+    assert set(sets) == {'Default', 'Arial'} | set(ALL_SCRIPTS)
     assert set(font_files_by_name()) == NAMES
-    for fontset in ('Arial', 'All scripts'):
+    for fontset in ['Arial'] + ALL_SCRIPTS:
         assert {f.findtext('name') for f in sets[fontset].iter('font')} == NAMES
 
 
-def test_all_scripts_fontset_is_the_font_addons():
-    """All scripts loads the fonts of resource.font.nightcity (Kodi looks a file up in the
-    installed font add-ons), two weights: SemiBold is Bold there, the caps have no wide cut and
-    their underline its own line font. The numbers are its Share Tech Mono with all scripts."""
-    default = font_files_by_name()
-    hybrid = {f.findtext('name'): f.findtext('filename') for f in fontsets()['All scripts'].iter('font')}
-    expect = {'RetroUI-Medium.ttf': 'NightcityHybrid-Medium.ttf', 'RetroUI-SemiBold.ttf': 'NightcityHybrid-Bold.ttf',
-              'RetroUI-Bold.ttf': 'NightcityHybrid-Bold.ttf', 'RetroUIWide-SemiBold.ttf': 'NightcityHybrid-Bold.ttf',
-              'RetroUIWide-Bold.ttf': 'NightcityHybrid-Bold.ttf', 'RetroUIWideLine-SemiBold.ttf': 'NightcityHybridLine-Bold.ttf',
-              'ShareTechMono-Regular.ttf': 'NightcityHybridMono-Regular.ttf'}
-    for name, filename in default.items():
-        assert hybrid[name] == expect.get(filename, filename), name
+@pytest.mark.parametrize('region', REGIONS)
+def test_all_scripts_fontset_is_default_on_the_hybrid_twins(region):
+    """All scripts <region> is the Default fontset to the letter, each file swapped for its twin in
+    resource.font.nightcity.<region> (Kodi looks a file up in the installed font add-ons): the same
+    font with the other scripts added, so Latin text looks as in Default."""
+    twin = {'RetroUI-Medium.ttf': 'NightcityHybrid{}-Medium.ttf', 'RetroUI-SemiBold.ttf': 'NightcityHybrid{}-SemiBold.ttf',
+            'RetroUI-Bold.ttf': 'NightcityHybrid{}-Bold.ttf', 'RetroUIWide-SemiBold.ttf': 'NightcityHybrid{}Wide-SemiBold.ttf',
+            'RetroUIWide-Bold.ttf': 'NightcityHybrid{}Wide-Bold.ttf',
+            'RetroUIWideLine-SemiBold.ttf': 'NightcityHybrid{}WideLine-SemiBold.ttf',
+            'ShareTechMono-Regular.ttf': 'NightcityHybrid{}Mono-Regular.ttf'}
+
+    def entries(fontset):
+        return [(f.findtext('name'), f.findtext('filename'), f.findtext('size'), f.findtext('style'), f.findtext('aspect'))
+                for f in fontsets()[fontset].iter('font')]
+    expect = [(n, twin[f].format(region), size, style, aspect) for n, f, size, style, aspect in entries('Default')]
+    assert entries('All scripts ' + region) == expect
 
 
 def test_arial_fontset_is_kodis_own_font():
