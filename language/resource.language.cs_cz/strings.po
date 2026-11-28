@@ -1302,3 +1302,11 @@ msgstr "přehrát"
 msgctxt "#31733"
 msgid "pause"
 msgstr "pauza"
+
+msgctxt "#31734"
+msgid "was updated"
+msgstr "byl aktualizován"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "Restartujte Kodi, abyste aktualizaci dokončili. Do té doby běží části staré verze dál."

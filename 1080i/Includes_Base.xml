@@ -3,6 +3,9 @@
      state, pink for the kicker over a title, cut corners instead of rounded boxes, no labels in
      frame lines. -->
 <includes>
+    <!-- RestartApp starts Kodi again on Linux, CoreELEC and Flatpak; Windows, macOS and Android
+         only quit (System.Platform.Linux is true on Android too) -->
+    <expression name="CanRestartApp">System.Platform.Linux + !System.Platform.Android</expression>
     <!-- Kodi 22 (Piers) or later, for what only it has: the skin runs on 21 and 22, both take
          xbmc.gui 5.17.0. System.BuildVersion reads "21.2 (21.2.0) Git:..." on Omega -->
     <expression name="KodiPiers">!String.StartsWith(System.BuildVersion,21)</expression>

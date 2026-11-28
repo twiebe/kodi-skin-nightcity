@@ -1302,3 +1302,11 @@ msgstr "speel"
 msgctxt "#31733"
 msgid "pause"
 msgstr "pouse"
+
+msgctxt "#31734"
+msgid "was updated"
+msgstr "is opgedateer"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "Herbegin Kodi om die opdatering af te handel. Tot dan loop dele van die ou weergawe steeds."

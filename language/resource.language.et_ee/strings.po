@@ -1302,3 +1302,11 @@ msgstr "esita"
 msgctxt "#31733"
 msgid "pause"
 msgstr "paus"
+
+msgctxt "#31734"
+msgid "was updated"
+msgstr "on uuendatud"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "Uuenduse lõpetamiseks käivita Kodi uuesti. Seni töötavad vana versiooni osad edasi."

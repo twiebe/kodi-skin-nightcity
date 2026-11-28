@@ -3566,6 +3566,26 @@ def _start_next(monitor, home):
     xbmc.executebuiltin('RunScript(special://skin/scripts/nightcity.py,service,home)')
 
 
+def update_seen(home, running, installed):
+    """The skin's files changed while this script runs (an update from Kodi's add-on manager, a
+    zip installed by hand, a downgrade): RUNNING is the version this script came with, INSTALLED
+    the skin's version now. Once per version: nc.update.pending (Timers.xml nc_update opens the
+    restart prompt, Custom_1181_Update.xml), nc.update.asked."""
+    if not running or not installed or installed == running or installed == home.getProperty('nc.update.asked'):
+        return False
+    home.setProperty('nc.update.asked', installed)
+    home.setProperty('nc.update.pending', installed)
+    return True
+
+
+def service_version():
+    """The version of the skin this script belongs to, from its addon.xml; '' when unreadable."""
+    try:
+        return _skin_news()[1] or ''
+    except Exception:
+        return ''
+
+
 JELLYCON_SKIP_INFO_LOAD = 'JellyCon.SkipInfoLoad'
 
 
@@ -3618,6 +3638,9 @@ def service(*first):
         return
     started = skin_id()
     monitor = _monitor(Listener)
+    # the version this script came with, before nc.service: an update while Kodi runs leaves this
+    # script running and the skin compares (Timers.xml nc_update)
+    home.setProperty('nc.service.version', service_version())
     home.setProperty('nc.service', '1')
     jellycon_info_load(home, started, xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.themoviedb.helper)'))
     if first:
@@ -3626,12 +3649,15 @@ def service(*first):
     _run('home_keymap', [])
     run_command('combo', [])
     threading.Thread(target=hero_watch, args=(monitor, stop), daemon=True).start()
+    version = home.getProperty('nc.service.version')
     while not monitor.waitForAbort(1):
+        update_seen(home, version, xbmc.getInfoLabel('System.AddonVersion({})'.format(started)))
         if skin_id() != started:
             # another skin is active: leave, and start the service of the new skin (Home of the new
             # skin looked at nc.service too early to start it)
             stop.set()
             home.clearProperty('nc.service')
+            home.clearProperty('nc.service.version')
             _start_next(monitor, home)
             return
     stop.set()

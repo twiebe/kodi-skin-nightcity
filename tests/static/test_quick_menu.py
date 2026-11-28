@@ -10,7 +10,7 @@ from navigation import load
 
 WINDOW = 'Custom_1170_QuickMenu.xml'
 POWER = [('Powerdown', 'System.CanPowerDown'), ('Reboot', 'System.CanReboot'),
-         ('Suspend', 'System.CanSuspend'), ('RestartApp', 'System.Platform.Windows | System.Platform.Linux'),
+         ('Suspend', 'System.CanSuspend'), ('RestartApp', '$EXP[CanRestartApp]'),
          ('Quit', None)]
 
 

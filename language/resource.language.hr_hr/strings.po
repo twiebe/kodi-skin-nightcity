@@ -1302,3 +1302,11 @@ msgstr "reproduciraj"
 msgctxt "#31733"
 msgid "pause"
 msgstr "pauza"
+
+msgctxt "#31734"
+msgid "was updated"
+msgstr "je ažuriran"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "Ponovno pokreni Kodi da dovršiš ažuriranje. Do tada dijelovi stare verzije i dalje rade."

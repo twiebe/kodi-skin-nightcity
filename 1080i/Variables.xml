@@ -904,7 +904,7 @@
         <value condition="System.CanSuspend">1</value>
     </variable>
     <variable name="QuickCanRestartApp">
-        <value condition="System.Platform.Windows | System.Platform.Linux">1</value>
+        <value condition="$EXP[CanRestartApp]">1</value>
     </variable>
     <!-- the weather tile fills when focused -->
     <variable name="QuickWeatherText">

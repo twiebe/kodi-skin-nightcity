@@ -1304,3 +1304,11 @@ msgstr ""
 msgctxt "#31733"
 msgid "pause"
 msgstr ""
+
+msgctxt "#31734"
+msgid "was updated"
+msgstr ""
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr ""

@@ -1302,3 +1302,11 @@ msgstr "reprodueix"
 msgctxt "#31733"
 msgid "pause"
 msgstr "pausa"
+
+msgctxt "#31734"
+msgid "was updated"
+msgstr "s'ha actualitzat"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "Reinicia Kodi per acabar l'actualització. Fins aleshores, parts de la versió antiga continuen funcionant."

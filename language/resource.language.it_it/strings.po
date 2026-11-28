@@ -1302,3 +1302,11 @@ msgstr "riproduci"
 msgctxt "#31733"
 msgid "pause"
 msgstr "pausa"
+
+msgctxt "#31734"
+msgid "was updated"
+msgstr "è stato aggiornato"
+
+msgctxt "#31735"
+msgid "Restart Kodi to finish the update. Until then parts of the old version keep running."
+msgstr "Riavvia Kodi per completare l'aggiornamento. Fino ad allora parti della vecchia versione restano in esecuzione."
