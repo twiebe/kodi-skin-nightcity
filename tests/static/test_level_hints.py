@@ -604,7 +604,7 @@ def test_quick_menu_hint():
     panel, group = controls['1200'], controls['1290']
     assert group.findtext('left') == panel.findtext('left')
     assert int(top) + int(group.find('control').findtext('height')) <= int(panel.findtext('top'))
-    assert _actions(controls['1210'], 'onup')[0] == ('', 'Dialog.Close(1170,true)')
+    assert _actions(controls['1210'], 'onup')[0] == ('', 'Dialog.Close(1170)')
 
 
 def test_footers_look_like_the_hints():

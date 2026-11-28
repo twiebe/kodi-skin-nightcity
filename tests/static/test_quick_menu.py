@@ -119,7 +119,7 @@ def test_up_from_the_top_goes_to_the_hamburger():
     """Up on the top row leaves the menu (DESIGN.md), onto the icon it opens from when Home is
     behind it; over another window it just closes."""
     weather = controls(load(WINDOW))['1210']
-    assert actions(weather, 'onup') == [('', 'Dialog.Close(1170,true)'), ('Window.IsActive(home)', 'SetFocus(9109)')]
+    assert actions(weather, 'onup') == [('', 'Dialog.Close(1170)'), ('Window.IsActive(home)', 'SetFocus(9109)')]
 
 
 def test_kodis_power_menu_leads_here():
@@ -417,3 +417,11 @@ def test_ok_on_the_icon_opens_the_settings():
         (quick, 'SetProperty(nc.settings.from,"home|$INFO[Window(Home).Property(nc.page)]|9109",home)'),
         ('', 'SetProperty(nc.go,system,home)'),
         ('', 'ActivateWindow(1160)')]
+
+
+def test_up_closes_the_quick_menu_with_its_fade():
+    """Up from the top of the menu closes it as Back does: not forced, so its WindowClose fade
+    plays (a forced close skips it, the menu was just gone)."""
+    text = (ROOT / '1080i' / 'Includes_Home.xml').read_text(encoding='utf-8')
+    assert '<onup>Dialog.Close(1170)</onup>' in text
+    assert '<onup>Dialog.Close(1170,true)</onup>' not in text
