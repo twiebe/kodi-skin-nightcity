@@ -437,8 +437,10 @@
                     <label>$LOCALIZE[31730]</label>
                     <onclick>NotifyAll(nightcity,news)</onclick>
                 </control>
-                <!-- the tour of the first start, any time (Custom_1120_Onboarding.xml) -->
+                <!-- the tour of the first start, any time (Custom_1120_Onboarding.xml); hidden while
+                     the tour is off (scripts/nightcity.py ONBOARD_ON) -->
                 <control type="button" id="913">
+                    <visible>false</visible>
                     <width>1260</width>
                     <include>SettingsRowLook</include>
                     <label>$LOCALIZE[31740]</label>

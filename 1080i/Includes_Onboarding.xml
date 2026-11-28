@@ -223,21 +223,21 @@
                 </control>
                 <control type="image">
                     <left>85</left>
-                    <top>470</top>
+                    <top>492</top>
                     <width>100</width>
                     <height>50</height>
                     <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
                 </control>
                 <control type="image">
                     <left>85</left>
-                    <top>470</top>
+                    <top>492</top>
                     <width>100</width>
                     <height>50</height>
                     <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
                 </control>
                 <control type="label">
                     <left>85</left>
-                    <top>470</top>
+                    <top>492</top>
                     <width>100</width>
                     <height>50</height>
                     <font>font_tiny</font>
@@ -1042,21 +1042,21 @@
                 </control>
                 <control type="image">
                     <left>85</left>
-                    <top>470</top>
+                    <top>492</top>
                     <width>100</width>
                     <height>50</height>
                     <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
                 </control>
                 <control type="image">
                     <left>85</left>
-                    <top>470</top>
+                    <top>492</top>
                     <width>100</width>
                     <height>50</height>
                     <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
                 </control>
                 <control type="label">
                     <left>85</left>
-                    <top>470</top>
+                    <top>492</top>
                     <width>100</width>
                     <height>50</height>
                     <font>font_tiny</font>
@@ -1075,7 +1075,7 @@
                 </control>
                 <control type="label">
                     <left>16</left>
-                    <top>457</top>
+                    <top>451</top>
                     <width>120</width>
                     <height>30</height>
                     <font>font_tiny</font>
@@ -1286,21 +1286,21 @@
                 </control>
                 <control type="image">
                     <left>85</left>
-                    <top>470</top>
+                    <top>492</top>
                     <width>100</width>
                     <height>50</height>
                     <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
                 </control>
                 <control type="image">
                     <left>85</left>
-                    <top>470</top>
+                    <top>492</top>
                     <width>100</width>
                     <height>50</height>
                     <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
                 </control>
                 <control type="label">
                     <left>85</left>
-                    <top>470</top>
+                    <top>492</top>
                     <width>100</width>
                     <height>50</height>
                     <font>font_tiny</font>
@@ -1319,7 +1319,7 @@
                 </control>
                 <control type="label">
                     <left>134</left>
-                    <top>457</top>
+                    <top>451</top>
                     <width>120</width>
                     <height>30</height>
                     <font>font_tiny</font>

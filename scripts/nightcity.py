@@ -2258,6 +2258,9 @@ def news(mode='all'):
 # later (Remind me later, or closed without a choice), done (Done or Skip tour).
 
 ONBOARD_WINDOW = 1120
+# The tour is off for now: too much to take in, it comes back shorter. Off, the state is left
+# alone, so the next tour still shows to everyone who never saw one.
+ONBOARD_ON = False
 
 
 def onboard_at_start(state):
@@ -2274,6 +2277,8 @@ def onboard_start():
     while Kodi runs and runs no startup(). The state is stored at once, so a tour put off stays
     put off whatever startup() sets afterwards."""
     import xbmc
+    if not ONBOARD_ON:
+        return
     state = xbmc.getInfoLabel('Skin.String(nc.onboard)')
     after, show = onboard_at_start(state)
     if after != state:
@@ -2286,6 +2291,8 @@ def onboard():
     """The tour from the skin settings: Close in place of Remind me later and Skip tour, the
     state stays as it is."""
     import xbmc
+    if not ONBOARD_ON:
+        return
     _home().setProperty('nc.onboard.mode', 'settings')
     xbmc.executebuiltin('ActivateWindow({})'.format(ONBOARD_WINDOW))
 

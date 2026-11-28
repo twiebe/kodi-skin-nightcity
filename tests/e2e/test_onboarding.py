@@ -44,6 +44,10 @@ def line_up():
     time.sleep(0.5)  # keys during the opening animation are lost
 
 
+OFF = pytest.mark.skip(reason='the tour is off for now (scripts/nightcity.py ONBOARD_ON)')
+
+
+@OFF
 @pytest.mark.skipif(not POOL, reason='restarts Kodi: on a pool only')
 def test_a_first_start_shows_the_tour_until_it_is_answered(clean):
     builtin('Skin.SetString(nc.onboard,)')
@@ -161,6 +165,7 @@ def test_the_switches_of_the_last_page(clean):
     assert shows('Window.IsVisible(1120)') and shows('Control.HasFocus(1130)')
 
 
+@OFF
 def test_the_skin_settings_show_the_tour(clean):
     builtin('ActivateWindow(skinsettings)')
     wait_for('Window.IsActive(skinsettings)')
@@ -204,3 +209,15 @@ def test_the_news_of_the_same_start_wait_for_the_tour(clean):
         builtin('Dialog.Close(all,true)')
         builtins('Skin.SetBool(nc.news.off)', 'Skin.SetString(nc.news.seen,{})'.format(seen),
                  'ClearProperty(nc.news.pending,home)')
+
+
+def test_off_the_skin_settings_offer_no_tour(home):
+    builtin('ActivateWindow(skinsettings)')
+    try:
+        wait_for('Window.IsActive(skinsettings)')
+        builtin('SetFocus(9008)')
+        wait_for('Control.IsVisible(900)')
+        assert not shows('Control.IsVisible(913)')
+    finally:
+        builtin('ReplaceWindow(Home)')
+        wait_for('Window.IsActive(home)')
