@@ -1,6 +1,6 @@
 import pytest
 
-from conftest import action, builtin, cond, kodi_log, rpc, screenshot, wait_for
+from conftest import action, builtin, cond, info, kodi_log, rpc, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -119,3 +119,18 @@ def test_settings_dropdown_marks_value(home):
     finally:
         for _ in range(3):
             action('back', delay=0.8)
+
+
+def test_the_colour_picker_names_the_schemes_as_the_settings_do(home):
+    """Skin settings, Colours: the picker lists the schemes under the names the row shows,
+    Netrunner rather than Default, Tokyo Night rather than Tokyonight."""
+    builtin('NotifyAll(nightcity,colours)')
+    try:
+        wait_for('Window.IsVisible(selectdialog)')
+        labels = [info('Container(3).ListItemAbsolute({}).Label'.format(i))['Container(3).ListItemAbsolute({}).Label'.format(i)]
+                  for i in range(4)]
+        assert labels[0] == 'Netrunner'
+        assert 'Tokyo Night' in labels and 'Default' not in labels
+    finally:
+        builtin('Dialog.Close(all,true)')
+        wait_for('!Window.IsVisible(selectdialog)')

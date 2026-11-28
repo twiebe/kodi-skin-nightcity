@@ -1498,10 +1498,18 @@ def test_switching_on_keeps_the_file_alone(monkeypatch, tmp_path):
 def test_colour_choices_follow_the_colors_folder():
     """Kodi's lookandfeel.skincolors: SKINDEFAULT for defaults.xml, else the file name."""
     values, labels, current = nightcity.colour_choices(
-        ['tokyonight.xml', 'defaults.xml', 'catppuccin.xml', 'notes.txt'], 'tokyonight')
+        ['tokyonight.xml', 'defaults.xml', 'catppuccin.xml', 'notes.txt'], 'tokyonight', 'Netrunner')
     assert values == ['SKINDEFAULT', 'catppuccin', 'tokyonight']
-    assert labels == ['Default', 'Catppuccin', 'Tokyonight']
+    assert labels == ['Netrunner', 'Catppuccin', 'Tokyo Night']
     assert current == 2
+
+
+def test_colour_choices_name_each_scheme_as_the_settings_do():
+    """The picker's names match ColourSchemeLabel, which shows the current choice."""
+    import re
+    text = (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
+    for value, label in nightcity.COLOUR_NAMES.items():
+        assert re.search(r'Skin\.CurrentColourTheme,{}\)">{}<'.format(value, re.escape(label)), text)
 
 
 def test_colour_choices_unknown_current_marks_the_default():

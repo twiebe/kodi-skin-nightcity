@@ -1789,12 +1789,18 @@ def osd_hide(current, step):
         xbmc.executebuiltin('Skin.SetString(nc.osd.hide.{},{})'.format(name, value))
 
 
-def colour_choices(files, current):
+# names a scheme shows under, where its file name is not it (Variables.xml ColourSchemeLabel)
+COLOUR_NAMES = {'tokyonight': 'Tokyo Night'}
+
+
+def colour_choices(files, current, default_name='Default'):
     """(values, labels, index of current) of the colour schemes in the skin's colors folder, as
-    Kodi's lookandfeel.skincolors names them: SKINDEFAULT for defaults.xml, else the file name."""
+    Kodi's lookandfeel.skincolors names them: SKINDEFAULT for defaults.xml, else the file name.
+    The labels are the names the settings show (Variables.xml ColourSchemeLabel): defaults.xml
+    under the skin's own name for it (DefaultColourName, Netrunner in Nightcity)."""
     names = sorted(f[:-4] for f in files if f.endswith('.xml') and f != 'defaults.xml')
     values = ['SKINDEFAULT'] + names
-    labels = ['Default'] + [n.capitalize() for n in names]
+    labels = [default_name] + [COLOUR_NAMES.get(n, n.capitalize()) for n in names]
     return values, labels, values.index(current) if current in values else 0
 
 
@@ -1805,7 +1811,8 @@ def colours():
     import xbmcvfs
     files = os.listdir(xbmcvfs.translatePath('special://skin/colors'))
     current = _rpc('Settings.GetSettingValue', setting='lookandfeel.skincolors')['value']
-    values, labels, index = colour_choices(files, current)
+    default_name = xbmc.getInfoLabel('$VAR[DefaultColourName]') or 'Default'
+    values, labels, index = colour_choices(files, current, default_name)
     chosen = _select(xbmc.getLocalizedString(14078), labels, index)
     if chosen >= 0 and values[chosen] != current:
         _rpc('Settings.SetSettingValue', setting='lookandfeel.skincolors', value=values[chosen])
