@@ -14,13 +14,13 @@
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
             <width>1400</width>
-            <height>900</height>
+            <height>932</height>
             <include>DialogFrame</include>
             <!-- DialogHeading with more room under the kicker; the kicker's caps sit 2 px right of
                  their box, so it starts 2 px further left, flush with the heading -->
             <control type="group">
                 <left>40</left>
-                <top>8</top>
+                <top>30</top>
                 <include content="Kicker">
                     <param name="label" value="$INFO[Window(Home).Property(nc.news.kicker)]"/>
                     <param name="left" value="-2"/>
@@ -38,7 +38,7 @@
             </control>
             <control type="textbox" id="1181">
                 <left>40</left>
-                <top>114</top>
+                <top>136</top>
                 <width>1290</width>
                 <height>666</height>
                 <font>font_small</font>
@@ -48,7 +48,7 @@
             </control>
             <control type="scrollbar" id="1182">
                 <left>1350</left>
-                <top>114</top>
+                <top>136</top>
                 <width>10</width>
                 <height>666</height>
                 <orientation>vertical</orientation>
@@ -62,7 +62,7 @@
             </control>
             <control type="grouplist" id="1183">
                 <left>30</left>
-                <top>806</top>
+                <top>828</top>
                 <width>1340</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>

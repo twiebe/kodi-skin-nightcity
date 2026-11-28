@@ -245,6 +245,26 @@ the OSD close, TMDb Helper's window under the pages shows the video dimmed the s
 only the content changes, never the brightness of the video. Every other start of the player
 screen or the OSD is over the bare video.
 
+## Dialogs
+
+A dialog keeps 40 inside its frame to what you see: the left edge of its text, the top of the
+kicker's caps (or of the heading's, without a kicker), the bottom of its buttons without their
+glow. The glow may reach into those 40.
+
+On an axis where a key hint can stand inside the frame, both sides of that axis keep 64
+instead, so the content stays centred between the hints: left and right for ← and →, top and
+bottom for ↑, ↓ and OK. What counts is whether a hint can stand there, not whether it shows
+right now: the select dialogs keep 64 left and right in a select without a level above.
+
+| Dialog | Left / right | Top / bottom |
+| --- | --- | --- |
+| select dialogs, add-on settings, text viewer | 64 (← / →) | 40 |
+| confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news | 40 | 40 |
+
+`DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
+puts the kicker's caps there. The context menu has no frame of fixed size and keeps its own
+inset (`MENU_HINTS`).
+
 ## What the colours say
 
 | Colour | Role | Examples |

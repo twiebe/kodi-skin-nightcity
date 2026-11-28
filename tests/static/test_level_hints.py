@@ -40,10 +40,10 @@ RIGHT_EDGE = ('1596', '525')
 HINTS = ('LevelHint', 'LevelHintLeft', 'LevelHintRight')
 # in a dialog ← and → stand inside its frame, along its inner edges, centred on them: (file, id):
 # (left, top) in the dialog's group, the frame's width and height
-FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '395', 1156, 820),
-               ('DialogSelect.xml', '9058'): ('832', '395', 1156, 820),
-               ('DialogAddonSettings.xml', '9058'): ('1332', '455', 1656, 940),
-               ('DialogTextViewer.xml', '9059'): ('-276', '415', 1400, 860),
+FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '402', 1148, 834),
+               ('DialogSelect.xml', '9058'): ('824', '402', 1148, 834),
+               ('DialogAddonSettings.xml', '9058'): ('1324', '462', 1648, 954),
+               ('DialogTextViewer.xml', '9059'): ('-276', '417', 1448, 864),
                ('Custom_1120_Onboarding.xml', '1126'): ('-276', '435', 1460, 900),
                ('Custom_1120_Onboarding.xml', '1127'): ('1136', '435', 1460, 900)}
 # the context menu has no fixed frame (Kodi sizes it to its entries): Left by its first entries
@@ -534,12 +534,12 @@ def test_dialog_hints():
     else onto the library. The dialog is wider by the hints' room, its content in by as much,
     so neither hint stands on the list."""
     dialog = load('DialogSelect.xml').find('controls/control')
-    assert dialog.findtext('width') == '1156'
-    (inner,) = [c for c in dialog.findall('control') if c.get('type') == 'group' and c.findtext('left') == '28']
+    assert dialog.findtext('width') == '1148'
+    (inner,) = [c for c in dialog.findall('control') if c.get('type') == 'group' and c.findtext('left') == '24']
     assert inner.findtext('width') == '1100'
     assert {c.get('id') for c in dialog.findall('control')} >= {'9058', '9059'}
     group = _controls('DialogSelect.xml')['9059']
-    assert _turned(group) and (group.findtext('left'), group.findtext('top')) == ('-276', '395')
+    assert _turned(group) and (group.findtext('left'), group.findtext('top')) == ('-276', '402')
     key, label, top, visible = _hint('DialogSelect.xml', '9059')
     assert (key, label) == ('←', '$VAR[HintSelectBack]')
     # Left goes a level up in every select, Kodi's own too

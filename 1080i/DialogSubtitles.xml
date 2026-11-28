@@ -9,11 +9,11 @@
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
             <width>1600</width>
-            <height>800</height>
+            <height>826</height>
             <include>DialogFrame</include>
             <control type="label" id="100">
                 <left>40</left>
-                <top>16</top>
+                <top>38</top>
                 <width>1100</width>
                 <height>48</height>
                 <font>font_label</font>
@@ -21,7 +21,7 @@
             </control>
             <control type="label" id="140">
                 <left>1140</left>
-                <top>16</top>
+                <top>38</top>
                 <width>420</width>
                 <height>48</height>
                 <align>right</align>
@@ -36,7 +36,7 @@
             </control>
             <control type="list" id="150">
                 <left>30</left>
-                <top>74</top>
+                <top>96</top>
                 <width>440</width>
                 <height>620</height>
                 <scrolltime>200</scrolltime>
@@ -88,7 +88,7 @@
             </control>
             <control type="list" id="120">
                 <left>490</left>
-                <top>74</top>
+                <top>96</top>
                 <width>1080</width>
                 <height>700</height>
                 <scrolltime>200</scrolltime>
@@ -139,7 +139,7 @@
             </control>
             <control type="label" id="130">
                 <left>500</left>
-                <top>712</top>
+                <top>734</top>
                 <width>1060</width>
                 <height>52</height>
                 <font>font_small</font>
@@ -148,7 +148,7 @@
             </control>
             <control type="grouplist" id="9003">
                 <left>30</left>
-                <top>702</top>
+                <top>724</top>
                 <width>440</width>
                 <height>72</height>
                 <onup>150</onup>

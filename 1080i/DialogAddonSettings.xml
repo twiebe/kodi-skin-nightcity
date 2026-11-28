@@ -9,15 +9,15 @@
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
             <!-- 56 wider than its content on the right: the room of the → hint inside the frame -->
-            <width>1656</width>
-            <height>940</height>
+            <width>1648</width>
+            <height>954</height>
             <include>DialogFrame</include>
             <include content="DialogHeading">
                 <param name="id" value="2"/>
                 <param name="width" value="1520"/>
             </include>
             <control type="grouplist" id="3">
-                <left>30</left>
+                <left>54</left>
                 <top>74</top>
                 <width>420</width>
                 <height>740</height>
@@ -25,7 +25,7 @@
                 <onright>5</onright>
             </control>
             <control type="grouplist" id="5">
-                <left>470</left>
+                <left>494</left>
                 <top>74</top>
                 <width>1100</width>
                 <height>740</height>
@@ -34,7 +34,7 @@
                 <ondown>9002</ondown>
             </control>
             <control type="label" id="6">
-                <left>40</left>
+                <left>64</left>
                 <top>812</top>
                 <width>1520</width>
                 <height>40</height>
@@ -44,7 +44,7 @@
                 <label></label>
             </control>
             <control type="group">
-                <left>200</left>
+                <left>224</left>
                 <top>860</top>
                 <control type="grouplist" id="9002">
                     <onup>5</onup>
@@ -87,8 +87,8 @@
                 <param name="id" value="9058"/>
                 <param name="label" value="$LOCALIZE[31135]"/>
                 <param name="visible" value="ControlGroup(3).HasFocus() + !ControlGroup(5).HasFocus()"/>
-                <param name="left" value="1332"/>
-                <param name="top" value="455"/>
+                <param name="left" value="1324"/>
+                <param name="top" value="462"/>
             </include>
         </control>
     </controls>

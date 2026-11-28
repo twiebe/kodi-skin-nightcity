@@ -10,15 +10,15 @@
         <control type="group">
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
-            <width>1400</width>
-            <height>860</height>
+            <width>1448</width>
+            <height>864</height>
             <include>DialogFrame</include>
             <include content="DialogHeading">
                 <param name="id" value="1"/>
                 <param name="width" value="1320"/>
             </include>
             <control type="textbox" id="5">
-                <left>40</left>
+                <left>64</left>
                 <top>84</top>
                 <width>1290</width>
                 <height>740</height>
@@ -28,7 +28,7 @@
             </control>
             <!-- over the text: a click on it closes too -->
             <control type="button" id="61">
-                <left>40</left>
+                <left>64</left>
                 <top>84</top>
                 <width>1290</width>
                 <height>740</height>
@@ -42,7 +42,7 @@
                 <onright>Action(Back)</onright>
             </control>
             <control type="scrollbar" id="60">
-                <left>1350</left>
+                <left>1374</left>
                 <top>84</top>
                 <width>10</width>
                 <height>740</height>
@@ -60,7 +60,7 @@
             <include content="LevelHintLeft">
                 <param name="id" value="9059"/>
                 <param name="label" value="$LOCALIZE[31470]"/>
-                <param name="top" value="415"/>
+                <param name="top" value="417"/>
             </include>
         </control>
     </controls>

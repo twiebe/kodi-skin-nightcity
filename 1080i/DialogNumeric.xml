@@ -10,7 +10,7 @@
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
             <width>700</width>
-            <height>520</height>
+            <height>500</height>
             <include>DialogFrame</include>
             <include content="DialogHeading">
                 <param name="id" value="1"/>
