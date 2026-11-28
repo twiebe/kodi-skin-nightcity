@@ -220,6 +220,8 @@ FOCUSED_ROW = {('DialogVideoInfo.xml', '5190'),
                ('SettingsCategory.xml', '9058'), ('SkinSettings.xml', '9058'), ('DialogAddonSettings.xml', '9058'),
                # Down on a bottom row opens its focused item: the hint names the item
                ('Custom_1141_OSDCast.xml', '6591'), ('DialogVideoInfo.xml', '9057'),
+               # and the tiles of Home's settings page (9601)
+               ('Home.xml', '9196'),
                # Up closes the OSD from its play controls (player keys), not from the panel buttons
                ('VideoOSD.xml', '695')}
 

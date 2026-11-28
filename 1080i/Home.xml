@@ -229,6 +229,13 @@
             <param name="visible" value="ControlGroup(9100).HasFocus() | Control.HasFocus(9108) | Control.HasFocus(9109)"/>
             <param name="animate" value="!Player.HasVideo"/>
         </include>
+        <!-- on a tile of the settings page Down opens its group, as OK (Includes_Home.xml 9601) -->
+        <include content="LevelHint">
+            <param name="id" value="9196"/>
+            <param name="label" value="$INFO[Container(9601).ListItem.Label]"/>
+            <param name="visible" value="Control.HasFocus(9601)"/>
+            <param name="animate" value="!Player.HasVideo"/>
+        </include>
         <include>QuickMenuPanel</include>
         <!-- while the script follows an episode's playback and reopens its info page: only the
              backdrop once no video plays, so Home does not show in between -->

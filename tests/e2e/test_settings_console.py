@@ -48,6 +48,20 @@ def test_group_tile_opens_console_at_its_first_entry(home, group):
     wait_for('Control.HasFocus(9601)')
 
 
+def test_down_on_a_tile_opens_it_as_ok(home):
+    """Down on a tile of the settings page opens its group as OK does; the footer names it."""
+    system_tile(2)
+    wait_for('Control.IsVisible(9196)')
+    assert info('Control.GetLabel(9196)') != ''
+    screenshot('console-down-hint')
+    action('down')
+    wait_for('Window.IsActive(settings)')
+    wait_for('Control.HasFocus({})'.format(FIRST_ENTRY[2]))
+    action('back', delay=1)
+    wait_for('Window.IsActive(home)')
+    wait_for('Control.HasFocus(9601)')
+
+
 def test_levels_pick_on_the_left_only(home):
     """OK opens Kodi's page (level 3) with the cursor in its categories, on the first one. Back
     returns to the entry, Back to the system page."""

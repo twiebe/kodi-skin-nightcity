@@ -218,7 +218,8 @@
                          fontset under Interface, as the colour scheme. A look without the
                          fontsets (Confuse) has no row (LookAllScripts) -->
                     <control type="button" id="604">
-                        <top>125</top>
+                        <!-- 52 below the colours: the step of the grouplist rows (72, itemgap -20) -->
+                        <top>105</top>
                         <width>1260</width>
                         <include>SettingsRowLook</include>
                         <visible>$EXP[LookAllScripts]</visible>

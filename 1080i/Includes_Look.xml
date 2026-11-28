@@ -870,7 +870,7 @@
     <!-- The appearance group at the end of the skin settings' main menu category: the colour
          scheme and the Nightcity all languages fontsets of Font.xml -->
     <include name="LookAppearanceRows">
-        <height>197</height>
+        <height>177</height>
     </include>
     <!-- the skin settings offer the Nightcity all languages fontsets of Font.xml -->
     <expression name="LookAllScripts">true</expression>
