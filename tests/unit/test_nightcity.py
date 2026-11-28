@@ -3333,7 +3333,9 @@ def test_the_tour_shows_until_it_is_done(state, after, show):
     assert nightcity.onboard_at_start(state) == (after, show)
 
 
-def _onboard_env(monkeypatch, state):
+def _onboard_env(monkeypatch, state, on=True):
+    """on: the tour switched on (ONBOARD_ON), as it will be again"""
+    monkeypatch.setattr(nightcity, 'ONBOARD_ON', on)
     fake = FakeXbmc(set(), {'Skin.String(nc.onboard)': state})
     window = FakeWindow()
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', fake)
@@ -3361,6 +3363,20 @@ def test_the_tour_from_the_skin_settings_keeps_its_state(monkeypatch):
     nightcity.onboard()
     assert window.props['nc.onboard.mode'] == 'settings'
     assert fake.builtins == ['ActivateWindow(1120)']
+
+
+def test_the_tour_is_off_for_now():
+    assert nightcity.ONBOARD_ON is False
+
+
+@pytest.mark.parametrize('state', ['', 'later', 'pending', 'done'])
+def test_off_the_tour_neither_shows_nor_touches_its_state(monkeypatch, state):
+    """Left as it is, so the shorter tour still reaches everyone who never saw one."""
+    fake, window = _onboard_env(monkeypatch, state, on=False)
+    nightcity.onboard_start()
+    nightcity.onboard()
+    assert fake.builtins == []
+    assert window.props == {}
 
 
 @pytest.mark.parametrize('first', [('startup',), ('home',)])
