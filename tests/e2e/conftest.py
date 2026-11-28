@@ -259,9 +259,31 @@ def builtin(command):
     builtins(command)
 
 
+SKIN_RESET = re.compile(r'Skin\.Reset\(([^(),]+)\)$')
+
+
+def _unset(names):
+    """The skin settings among NAMES that hold nothing: an empty string and a false bool, which is
+    all a Skin.Reset leaves (the skin defines no defaults). Read with Settings.GetSkinSettings:
+    asking for Skin.String(name) would add a string of that name, and Skin.Reset of a name that is
+    a string and a bool clears only the string."""
+    held = {s['id'].lower() for s in rpc('Settings.GetSkinSettings')['settings'] if s['value'] not in ('', False)}
+    return {n for n in names if n.lower() not in held}
+
+
 def builtins(*commands):
     """Run several builtins in order and return once Kodi has run them all: one marker at the end,
-    so a long row of them takes no round trip each."""
+    so a long row of them takes no round trip each. A Skin.Reset of a setting that holds nothing
+    is left out: Kodi runs about one builtin a frame, and the resets of a whole page of slots
+    before and after each test took seconds."""
+    # a setting another command of the batch touches may hold something by the time its reset runs
+    others = ' '.join(c for c in commands if not SKIN_RESET.match(c))
+    resets = [m.group(1) for m in map(SKIN_RESET.match, commands) if m and m.group(1) not in others]
+    if resets:
+        unset = _unset(sorted(set(resets)))
+        commands = [c for c in commands if not (SKIN_RESET.match(c) and SKIN_RESET.match(c).group(1) in unset)]
+        if not commands:
+            return
     _sync[0] += 1
     marker = 'String.IsEqual(Window(Home).Property(nc.test.sync),{})'.format(_sync[0])
     _send_builtins(*commands, 'SetProperty(nc.test.sync,{},home)'.format(_sync[0]))
