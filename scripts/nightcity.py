@@ -2071,9 +2071,10 @@ def write_home_keymap(path, off):
 
 
 def home_keymap():
-    """Apply the skin setting nc.homekey.off to the keymap, write the back keymap (with the player
-    keys unless nc.osd.keys.off) and remove the
-    keymaps of skin.retrowave; Kodi reloads its keymaps on a change."""
+    """Write the skin's keymaps, the Home key's and the back keymap (with the player keys unless
+    nc.osd.keys.off), or remove both under nc.homekey.off ("Use Nightcity keymaps" off: the
+    setting began as the Home key's alone and keeps its name, so a choice made stays), and remove
+    the keymaps of skin.retrowave; Kodi reloads its keymaps on a change."""
     import os
     import xbmc
     import xbmcvfs
@@ -2081,7 +2082,8 @@ def home_keymap():
     off = xbmc.getCondVisibility('Skin.HasSetting(nc.homekey.off)')
     changed = write_home_keymap(os.path.join(folder, HOME_KEYMAP_NAME), off)
     keys = not xbmc.getCondVisibility('Skin.HasSetting(nc.osd.keys.off)')
-    changed = write_keymap(os.path.join(folder, BACK_KEYMAP_NAME), back_keymap(keys)) or changed
+    back = None if off else back_keymap(keys)
+    changed = write_keymap(os.path.join(folder, BACK_KEYMAP_NAME), back) or changed
     for name in OLD_KEYMAP_NAMES:
         changed = write_keymap(os.path.join(folder, name), None) or changed
     if changed:

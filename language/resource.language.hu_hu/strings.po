@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "vissza a médiatárhoz"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "A Home gomb a kezdőlapot nyitja meg"
+msgid "Use Nightcity keymaps"
+msgstr "Nightcity billentyűkiosztások használata"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "A távirányító Home gombja mindig a kezdőlapra visz, nyomva tartva a gyorsmenüt nyitja meg. Ehhez a felszín a profilban létrehozza a 0_skin.nightcity.xml keymapet; a saját keymapjeid továbbra is elsőbbséget élveznek."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "A felszín saját gombjai: a Kezdőlap mindig a kezdőoldalra visz, nyomva tartva megnyitja a gyorsmenüt, a Vissza a videó fölött leállítja, nyomva tartva oda tér vissza, ahonnan indultál, valamint a lejátszó gombjai. A felszín ehhez a profilba írja a 0_skin.nightcity.xml és 0_skin.nightcity.back.xml kiosztást; kikapcsolva a Kodi saját gombjai érvényesek. A saját kiosztásaid továbbra is elsőbbséget élveznek."
 
 msgctxt "#31300"
 msgid "crew"

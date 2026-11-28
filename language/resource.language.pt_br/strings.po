@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "voltar à biblioteca"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "Tecla Home abre a página inicial"
+msgid "Use Nightcity keymaps"
+msgstr "Usar keymaps do Nightcity"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "A tecla Home do controle remoto sempre leva à página inicial; mantida pressionada, abre o menu rápido. Para isso, a skin instala o keymap 0_skin.nightcity.xml no perfil; seus próprios keymaps continuam tendo prioridade."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "As teclas próprias da skin: Início leva sempre à página inicial e, pressionada, abre o menu rápido, Voltar sobre o vídeo o interrompe, Voltar pressionado volta ao ponto de partida, e as teclas do player. A skin grava os keymaps 0_skin.nightcity.xml e 0_skin.nightcity.back.xml no perfil; desativado, valem as teclas do Kodi. Seus próprios keymaps continuam com prioridade."
 
 msgctxt "#31300"
 msgid "crew"

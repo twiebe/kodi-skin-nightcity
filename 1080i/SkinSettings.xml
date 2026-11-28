@@ -179,7 +179,8 @@
                     <visible>!String.IsEmpty(Window(Home).Property(nc.search.recent.1))</visible>
                     <onclick>NotifyAll(nightcity,search_clear)</onclick>
                 </control>
-                <!-- the script writes or removes the Home key keymap right away -->
+                <!-- Use Nightcity keymaps, on by default: the script writes or removes the skin's keymaps
+                     (Home key, Back, player keys) right away -->
                 <include content="SkinSettingsToggle">
                     <param name="id" value="521"/>
                     <param name="label" value="$LOCALIZE[31310]"/>

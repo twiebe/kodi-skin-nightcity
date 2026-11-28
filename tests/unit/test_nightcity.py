@@ -1025,7 +1025,8 @@ def test_back_held_on_another_page_of_home_is_kodis(monkeypatch, key, kodi):
 
 
 @pytest.mark.parametrize('off', [False, True])
-def test_back_keymap_is_written_whatever_the_home_key_setting(monkeypatch, tmp_path, off):
+def test_keymaps_follow_the_setting(monkeypatch, tmp_path, off):
+    """Use Nightcity keymaps (nc.homekey.off unset): both keymaps; off, neither."""
     import types
     xbmc = types.SimpleNamespace(getCondVisibility=lambda c: off and 'homekey' in c or 'nc.osd.keys.off' in c, executebuiltin=lambda c: None)
     xbmcvfs = types.SimpleNamespace(translatePath=lambda p: str(tmp_path / p.split('//')[1]))
@@ -1033,8 +1034,10 @@ def test_back_keymap_is_written_whatever_the_home_key_setting(monkeypatch, tmp_p
     monkeypatch.setitem(__import__('sys').modules, 'xbmcvfs', xbmcvfs)
     nightcity.home_keymap()
     keymaps = tmp_path / 'profile' / 'keymaps'
-    assert (keymaps / nightcity.BACK_KEYMAP_NAME).read_text() == nightcity.BACK_KEYMAP
     assert (keymaps / nightcity.HOME_KEYMAP_NAME).exists() != off
+    assert (keymaps / nightcity.BACK_KEYMAP_NAME).exists() != off
+    if not off:
+        assert (keymaps / nightcity.BACK_KEYMAP_NAME).read_text() == nightcity.BACK_KEYMAP
 
 
 @pytest.mark.parametrize('keys', [False, True])

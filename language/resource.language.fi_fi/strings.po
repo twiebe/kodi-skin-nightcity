@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "kirjastoon"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "Koti-näppäin avaa kotisivun"
+msgid "Use Nightcity keymaps"
+msgstr "Käytä Nightcityn näppäinkarttoja"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "Kaukosäätimen Koti-näppäin vie aina kotisivulle, pohjaan painettuna se avaa pikavalikon. Ulkoasu asettaa tätä varten profiiliin näppäinkartan 0_skin.nightcity.xml; omat näppäinkarttasi menevät silti edelle."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "Ulkoasun omat näppäimet: Koti vie aina aloitussivulle ja pohjassa pidettynä avaa pikavalikon, Takaisin videon päällä pysäyttää sen, pohjassa pidetty Takaisin palaa aloituskohtaan, sekä soittimen näppäimet. Ulkoasu kirjoittaa näppäinkartat 0_skin.nightcity.xml ja 0_skin.nightcity.back.xml profiiliin; pois päältä käytetään Kodin omia näppäimiä. Omat näppäinkarttasi ovat yhä etusijalla."
 
 msgctxt "#31300"
 msgid "crew"

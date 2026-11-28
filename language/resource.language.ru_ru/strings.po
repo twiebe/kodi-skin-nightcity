@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "в медиатеку"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "Кнопка Home открывает главную"
+msgid "Use Nightcity keymaps"
+msgstr "Использовать раскладки Nightcity"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "Кнопка Home на пульте всегда ведёт на главную страницу, а при удержании открывает быстрое меню. Для этого обложка создаёт в профиле раскладку 0_skin.nightcity.xml; ваши собственные раскладки по-прежнему важнее."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "Собственные клавиши обложки: Домой всегда ведёт на главную страницу, а при удержании открывает быстрое меню, Назад над видео останавливает его, удержание Назад возвращает туда, откуда вы начали, а также клавиши плеера. Обложка записывает раскладки 0_skin.nightcity.xml и 0_skin.nightcity.back.xml в профиль; при выключении действуют клавиши Kodi. Ваши собственные раскладки по-прежнему важнее."
 
 msgctxt "#31300"
 msgid "crew"

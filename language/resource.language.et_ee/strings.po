@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "tagasi kogusse"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "Home-klahv avab avalehe"
+msgid "Use Nightcity keymaps"
+msgstr "Kasuta Nightcity klahvikaarte"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "Puldi Home-klahv viib alati avalehele, all hoides avab kiirmenüü. Rüü seab selleks profiilis üles klahvikaardi 0_skin.nightcity.xml; sinu enda klahvikaardid on endiselt eelistatud."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "Rüü enda klahvid: Avaleht viib alati avalehele ja all hoides avab kiirmenüü, Tagasi video kohal peatab selle, all hoitud Tagasi viib sinna, kust alustasid, ning mängija klahvid. Rüü kirjutab profiili klahvikaardid 0_skin.nightcity.xml ja 0_skin.nightcity.back.xml; väljas kehtivad Kodi enda klahvid. Sinu klahvikaardid on endiselt ülimuslikud."
 
 msgctxt "#31300"
 msgid "crew"

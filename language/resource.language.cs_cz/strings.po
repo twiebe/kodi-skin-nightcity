@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "zpět do knihovny"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "Tlačítko Home otevře domovskou stránku"
+msgid "Use Nightcity keymaps"
+msgstr "Používat keymapy Nightcity"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "Tlačítko Home na dálkovém ovladači vždy vede na domovskou stránku, podržené otevře rychlou nabídku. Vzhled k tomu v profilu vytvoří keymapu 0_skin.nightcity.xml; vaše vlastní keymapy mají dál přednost."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "Vlastní klávesy vzhledu: Domů vede vždy na domovskou stránku a podržená otevře rychlé menu, Zpět nad videem ho zastaví, podržené Zpět se vrátí tam, kde jste začali, a klávesy přehrávače. Vzhled zapisuje keymapy 0_skin.nightcity.xml a 0_skin.nightcity.back.xml do profilu; vypnuto platí klávesy Kodi. Vlastní keymapy mají stále přednost."
 
 msgctxt "#31300"
 msgid "crew"

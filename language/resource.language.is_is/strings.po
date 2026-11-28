@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "aftur í safn"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "Heim-hnappur opnar heimasíðuna"
+msgid "Use Nightcity keymaps"
+msgstr "Nota lyklakort Nightcity"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "Heim-hnappur fjarstýringarinnar leiðir alltaf á heimasíðuna, og sé honum haldið niðri opnar hann flýtivalmyndina. Skinnið setur upp lyklavörpunina 0_skin.nightcity.xml í notandasniðinu fyrir þetta; þínar eigin lyklavarpanir hafa samt forgang."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "Eigin lyklar skinnsins: Heim fer alltaf á upphafssíðuna og opnar flýtivalmyndina þegar honum er haldið niðri, Til baka yfir myndbandi stöðvar það, Til baka haldið niðri fer þangað sem þú byrjaðir, og lyklar spilarans. Skinnið skrifar lyklakortin 0_skin.nightcity.xml og 0_skin.nightcity.back.xml í prófílinn; slökkt gilda lyklar Kodi. Þín eigin lyklakort ganga enn fyrir."
 
 msgctxt "#31300"
 msgid "crew"

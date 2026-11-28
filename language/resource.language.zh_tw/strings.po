@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "返回媒體櫃"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "首頁鍵開啟首頁"
+msgid "Use Nightcity keymaps"
+msgstr "使用 Nightcity 按鍵對應"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "遙控器的首頁鍵一律回到首頁，長按則開啟快速選單。為此面板會在設定檔中建立按鍵對應 0_skin.nightcity.xml；你自己的按鍵對應仍然優先。"
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "面板自己的按鍵：首頁鍵一律前往首頁，長按開啟快捷選單；影片上的返回鍵停止播放，長按返回鍵回到開始的位置；以及播放器按鍵。面板為此在設定檔中寫入按鍵對應 0_skin.nightcity.xml 與 0_skin.nightcity.back.xml；關閉後使用 Kodi 自己的按鍵。你自己的按鍵對應仍然優先。"
 
 msgctxt "#31300"
 msgid "crew"

@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "kütüphaneye dön"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "Home tuşu ana sayfayı açar"
+msgid "Use Nightcity keymaps"
+msgstr "Nightcity tuş haritalarını kullan"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "Uzaktan kumandanın Home tuşu her zaman ana sayfaya götürür, basılı tutulursa hızlı menüyü açar. Bunun için dış görünüm profilde 0_skin.nightcity.xml tuş haritasını oluşturur; kendi tuş haritalarınız yine önceliklidir."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "Dış görünümün kendi tuşları: Ana sayfa her zaman ana sayfaya götürür, basılı tutulunca hızlı menüyü açar, video üzerinde Geri onu durdurur, basılı tutulan Geri başladığınız yere döner, ayrıca oynatıcı tuşları. Dış görünüm bunun için profile 0_skin.nightcity.xml ve 0_skin.nightcity.back.xml tuş haritalarını yazar; kapalıyken Kodi'nin kendi tuşları geçerlidir. Kendi tuş haritalarınız yine önceliklidir."
 
 msgctxt "#31300"
 msgid "crew"

@@ -810,11 +810,11 @@ msgid "back to library"
 msgstr ""
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
+msgid "Use Nightcity keymaps"
 msgstr ""
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
 msgstr ""
 
 msgctxt "#31300"

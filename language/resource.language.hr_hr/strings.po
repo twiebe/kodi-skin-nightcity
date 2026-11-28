@@ -808,12 +808,12 @@ msgid "back to library"
 msgstr "natrag na zbirku"
 
 msgctxt "#31310"
-msgid "Home key opens the home page"
-msgstr "Tipka Home otvara početnu stranicu"
+msgid "Use Nightcity keymaps"
+msgstr "Koristi Nightcity keymape"
 
 msgctxt "#31311"
-msgid "The Home key of the remote always leads to the home page, held down it opens the quick menu. The skin sets up the keymap 0_skin.nightcity.xml in the profile for it; your own keymaps still win."
-msgstr "Tipka Home na daljinskom upravljaču uvijek vodi na početnu stranicu, a kad se drži otvara brzi izbornik. Presvlaka za to u profilu postavlja keymap 0_skin.nightcity.xml; vaši vlastiti keymapovi i dalje imaju prednost."
+msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
+msgstr "Vlastite tipke presvlake: Početna uvijek vodi na početnu stranicu, a zadržana otvara brzi izbornik, Natrag iznad videa ga zaustavlja, zadržano Natrag vraća tamo gdje si počeo, te tipke reproduktora. Presvlaka u profil zapisuje keymape 0_skin.nightcity.xml i 0_skin.nightcity.back.xml; isključeno vrijede Kodijeve tipke. Tvoje keymape i dalje imaju prednost."
 
 msgctxt "#31300"
 msgid "crew"
