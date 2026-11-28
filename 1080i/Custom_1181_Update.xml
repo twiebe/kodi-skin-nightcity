@@ -13,6 +13,12 @@
     <onload>ClearProperty(nc.update.pending,home)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(nc.service.version))">SetProperty(nc.service.version,old,home)</onload>
     <controls>
+        <!-- dims the window below, so the prompt reads as the one thing to answer -->
+        <control type="image">
+            <width>100%</width>
+            <height>100%</height>
+            <texture colordiffuse="dim">ui/white.png</texture>
+        </control>
         <control type="group">
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
