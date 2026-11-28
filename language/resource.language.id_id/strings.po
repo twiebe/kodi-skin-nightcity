@@ -1263,6 +1263,38 @@ msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Poster, atau kartu lebar untuk video dan episode."
 
+msgctxt "#31790"
+msgid "Keep loaded"
+msgstr "Tetap dimuat"
+
+msgctxt "#31791"
+msgid "A cache for the row's titles: they stay after you leave its page, so it shows at once when you come back. Kodi loads them again by itself when its library changes or after playback. The time is the limit for add-ons that do not tell Kodi about new titles: once it is over, the row loads again the next time its page comes up."
+msgstr "Cache untuk judul baris: judul tetap ada saat Anda meninggalkan halaman, jadi baris langsung tampil saat Anda kembali. Kodi memuatnya ulang sendiri saat pustakanya berubah atau setelah pemutaran. Waktu ini adalah batas untuk add-on yang tidak memberi tahu Kodi tentang judul baru: setelah habis, baris dimuat ulang saat halamannya muncul berikutnya."
+
+msgctxt "#31792"
+msgid "Until Kodi reloads it"
+msgstr "Sampai Kodi memuatnya ulang"
+
+msgctxt "#31793"
+msgid "24 hours"
+msgstr "24 jam"
+
+msgctxt "#31794"
+msgid "6 hours"
+msgstr "6 jam"
+
+msgctxt "#31795"
+msgid "1 hour"
+msgstr "1 jam"
+
+msgctxt "#31796"
+msgid "15 minutes"
+msgstr "15 menit"
+
+msgctxt "#31797"
+msgid "3 minutes"
+msgstr "3 menit"
+
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Sistem operasinya sendiri: jaringan dan Wi-Fi, Bluetooth, layanan, pembaruan."

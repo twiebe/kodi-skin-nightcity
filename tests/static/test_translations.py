@@ -79,7 +79,8 @@ def test_confuse_capitalises_translations(confuse_root):
     for lang in LANGUAGES:
         for i, _, tr in entries(lang, confuse_root):
             first = next((c for c in re.sub(r'\[[^\]]*\]', '', tr) if c.isalpha()), '')
-            if i != '31012' and not tr.startswith('['):
+            # a unit after a number stays as it is (build.py _first_capital): 24 heures
+            if i != '31012' and not tr.startswith('[') and not tr[:1].isdigit():
                 assert not first.islower(), (lang, i, tr)
 
 

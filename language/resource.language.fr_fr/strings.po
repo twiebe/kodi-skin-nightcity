@@ -1263,6 +1263,38 @@ msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Affiches, ou cartes larges pour les vidéos et les épisodes."
 
+msgctxt "#31790"
+msgid "Keep loaded"
+msgstr "Garder chargée"
+
+msgctxt "#31791"
+msgid "A cache for the row's titles: they stay after you leave its page, so it shows at once when you come back. Kodi loads them again by itself when its library changes or after playback. The time is the limit for add-ons that do not tell Kodi about new titles: once it is over, the row loads again the next time its page comes up."
+msgstr "Un cache pour les titres de la rangée : ils restent quand vous quittez la page, la rangée s'affiche donc tout de suite à votre retour. Kodi les recharge de lui-même quand sa médiathèque change ou après une lecture. La durée est la limite pour les extensions qui ne signalent pas les nouveaux titres à Kodi : une fois écoulée, la rangée se recharge la prochaine fois que sa page s'affiche."
+
+msgctxt "#31792"
+msgid "Until Kodi reloads it"
+msgstr "Jusqu'à ce que Kodi la recharge"
+
+msgctxt "#31793"
+msgid "24 hours"
+msgstr "24 heures"
+
+msgctxt "#31794"
+msgid "6 hours"
+msgstr "6 heures"
+
+msgctxt "#31795"
+msgid "1 hour"
+msgstr "1 heure"
+
+msgctxt "#31796"
+msgid "15 minutes"
+msgstr "15 minutes"
+
+msgctxt "#31797"
+msgid "3 minutes"
+msgstr "3 minutes"
+
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."
 msgstr "Le système d'exploitation lui-même : réseau et Wi-Fi, Bluetooth, services, mises à jour."
