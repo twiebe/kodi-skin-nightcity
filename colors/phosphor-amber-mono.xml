@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+    <color name="bg">FF0A0602</color>
+    <color name="bg_alt">FF140D04</color>
+    <color name="petrol">FF2E1E06</color>
+    <color name="surface">E0150E05</color>
+    <color name="surface_alt">F0201508</color>
+    <color name="border">FFFFB000</color>
+    <color name="border_dim">40FFB000</color>
+    <color name="state">FF40290A</color>
+    <color name="state_text">FFA0700F</color>
+    <color name="state_fade">A0A0700F</color>
+    <color name="state_faint">50A0700F</color>
+    <color name="text">FFFFE6B3</color>
+    <color name="text_dim">FFE0B866</color>
+    <color name="text_mute">FFB88E3D</color>
+    <color name="accent">FFFFB000</color>
+    <color name="accent2">FFFFD27A</color>
+    <color name="accent3">FFFFC233</color>
+    <color name="focus">FFFFB000</color>
+    <color name="focus_text">FF0A0602</color>
+    <color name="glow">80FFB000</color>
+    <color name="glitch_a">88FFB000</color>
+    <color name="glitch_b">888F5F00</color>
+    <color name="fanart">38E0B866</color>
+    <color name="ok">FFFFB000</color>
+    <color name="warn">FFFFD27A</color>
+    <color name="error">FFFFF2D6</color>
+    <color name="scrim">E00A0602</color>
+    <color name="video_scrim">D80A0602</color>
+    <color name="dim">8C0A0602</color>
+</colors>
