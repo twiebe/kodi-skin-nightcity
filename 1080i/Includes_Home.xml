@@ -1064,7 +1064,28 @@
                 <ondown condition="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))">9770</ondown>
                 <ondown>9710</ondown>
                 <onleft>noop</onleft>
+                <onright condition="Control.IsVisible(9776)">9776</onright>
                 <onright>noop</onright>
+            </control>
+            <!-- right of the field, while terms are remembered: forgets them all, as the skin
+                 settings' Clear search history (Main menu); Right from the field, Left back to it.
+                 The terms' row hides, the focus goes to the field (search_clear home). 10 px
+                 larger on each side for the glow, centred on the field's line -->
+            <control type="group">
+                <left>1038</left>
+                <top>285</top>
+                <include content="PillButton">
+                    <param name="id" value="9776"/>
+                    <param name="label" value="$LOCALIZE[192]"/>
+                    <param name="onclick" value="NotifyAll(nightcity,search_clear:home)"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))"/>
+                    <onup>9100</onup>
+                    <ondown condition="[Control.IsVisible(9711) | Control.IsVisible(9712) | Control.IsVisible(9713) | Control.IsVisible(9714) | Control.IsVisible(9715)]">9710</ondown>
+                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))">9770</ondown>
+                    <ondown>9710</ondown>
+                    <onleft>9750</onleft>
+                    <onright>noop</onright>
+                </include>
             </control>
             <include content="RowHeader">
                 <param name="label" value="$LOCALIZE[31153]"/>
@@ -1117,14 +1138,6 @@
                     <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.5))"/>
                     <param name="onclick" value="NotifyAll(nightcity,search_recent:5)"/>
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.5))"/>
-                </include>
-                <!-- after the terms, Right from the last: forgets them all, as the skin settings'
-                     Clear search history (Main menu); the row hides, the focus goes to the field -->
-                <include content="TabButton">
-                    <param name="id" value="9776"/>
-                    <param name="label" value="$LOCALIZE[192]"/>
-                    <param name="onclick" value="NotifyAll(nightcity,search_clear:home)"/>
-                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))"/>
                 </include>
             </control>
         </control>

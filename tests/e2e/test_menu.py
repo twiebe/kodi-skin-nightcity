@@ -105,15 +105,19 @@ def test_search_recent_tab_searches_again(home):
 
 
 def test_clear_after_the_recent_terms_forgets_them(home):
-    """Right from the last term reaches Clear; OK forgets the terms, the row hides and the focus
-    goes to the search field."""
+    """Right from the search field reaches Clear; OK forgets the terms, the row and Clear hide and
+    the focus goes back to the field."""
     focus_tab('search')
     builtin('NotifyAll(nightcity,search:Kdev)')
     wait_for('String.IsEqual(Window(Home).Property(nc.search.recent.1),Kdev)')
     builtin('NotifyAll(nightcity,search:Kdev Beta)')
     wait_for('String.IsEqual(Window(Home).Property(nc.search.recent.2),Kdev)')
-    builtin('SetFocus(9772)')
-    wait_for('Control.HasFocus(9772)')
+    builtin('SetFocus(9750)')
+    wait_for('Control.HasFocus(9750)')
+    action('right')
+    wait_for('Control.HasFocus(9776)')
+    action('left')
+    wait_for('Control.HasFocus(9750)')
     action('right')
     wait_for('Control.HasFocus(9776)')
     screenshot('search-clear-before')
