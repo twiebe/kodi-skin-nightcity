@@ -1182,9 +1182,15 @@
         <!-- the item of the dog-ear: a card outside a list names its container, there a bare
              ListItem is whatever holds the focus -->
         <param name="item" default="ListItem"/>
+        <!-- what starts the zoom. Focus: a card of a list (its focused layout), which Kodi focuses
+             anew each time the list moves onto it. A Conditional zoom only runs when its condition
+             turns true: Control.HasFocus(list) stays true while the list moves, so a card the list
+             had been on before (its layout kept) came back at full size at once, its frame and
+             glow with it. Conditional for a card outside a list (CustomRowEmpty). -->
+        <param name="zoom" default="Focus"/>
         <definition>
             <control type="group">
-                <animation effect="zoom" end="LookCardFocusZoom" center="auto" time="LookCardFocusTime" condition="$PARAM[focused]">Conditional</animation>
+                <animation effect="zoom" end="LookCardFocusZoom" center="auto" time="LookCardFocusTime" condition="$PARAM[focused]">$PARAM[zoom]</animation>
                 <animation effect="fade" start="100" end="75" time="150" condition="$PARAM[dim]">Conditional</animation>
                 <include content="LookCardFocus">
                     <param name="glowwidth" value="$PARAM[glowwidth]"/>
@@ -1231,7 +1237,7 @@
             </control>
             <!-- beside the card, not inside it: the card's dimming must not reach the dog-ear -->
             <control type="group">
-                <animation effect="zoom" end="LookCardFocusZoom" center="auto" time="LookCardFocusTime" condition="$PARAM[focused]">Conditional</animation>
+                <animation effect="zoom" end="LookCardFocusZoom" center="auto" time="LookCardFocusTime" condition="$PARAM[focused]">$PARAM[zoom]</animation>
                 <!-- unwatched, never started: a cyan dog-ear (the focus colour) in the bottom right corner (no cut
                      there), bigger than the frame's cut so it reads from the sofa. A show: no episode
                      watched or started; its PlayCount stays 0 until all are watched. -->

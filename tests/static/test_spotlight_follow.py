@@ -92,8 +92,8 @@ def test_pills_chevrons_and_progress_hide_while_following():
     for hero in ('MovieHero', 'ShowHero'):
         body = _include(hero)
         assert re.search(r'<visible>!\$EXP\[HeroOnCard\]</visible>\s*<include>HeroSwapFade</include>\s*'
-                         r'<control type="grouplist">', body), hero
-    assert re.search(r'<include>HeroSwapFade</include>\s*<control type="grouplist">.*?'
+                         r'<include content="SpotlightPills">', body), hero
+    assert re.search(r'<include>HeroSwapFade</include>\s*<include content="SpotlightPills">.*?'
                      r'<param name="info" value="Container\(9000\)\.ListItem\.PercentPlayed"/>',
                      _include('MovieHero'), re.S)
     assert 'SpotlightFollows' not in re.search(r'<control type="group" id="9050">(.*?)</control>\s*<!-- they act', _include('MovieHero'), re.S).group(1)

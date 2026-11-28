@@ -473,38 +473,120 @@
         </definition>
     </include>
 
+    <!-- The spotlight buttons as they are drawn: Play, Info and All, then the chevrons. The
+         plates and over them the fills, each layer a grouplist of its own with the same pills, so
+         each fill stands on its plate (SpotlightPill) -->
+    <include name="SpotlightPills">
+        <param name="play"/>
+        <param name="info"/>
+        <param name="all"/>
+        <param name="playlabel"/>
+        <param name="alllabel"/>
+        <param name="allvisible"/>
+        <definition>
+            <control type="grouplist">
+                <left>LookHeroPillsLeft</left>
+                <top>LookHeroPillsTop</top>
+                <width>1420</width>
+                <height>74</height>
+                <orientation>horizontal</orientation>
+                <itemgap>-4</itemgap>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[play]"/>
+                    <param name="label" value="$PARAM[playlabel]"/>
+                    <param name="layer" value="SpotlightPillPlate"/>
+                    <param name="color" value="accent"/>
+                    <param name="textcolor" value="accent"/>
+                </include>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[info]"/>
+                    <param name="label" value="$LOCALIZE[31011]"/>
+                    <param name="layer" value="SpotlightPillPlate"/>
+                </include>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[all]"/>
+                    <param name="label" value="$PARAM[alllabel]"/>
+                    <param name="layer" value="SpotlightPillPlate"/>
+                    <param name="visible" value="$PARAM[allvisible]"/>
+                </include>
+                <include>SpotlightMore</include>
+            </control>
+            <control type="grouplist">
+                <left>LookHeroPillsLeft</left>
+                <top>LookHeroPillsTop</top>
+                <width>1420</width>
+                <height>74</height>
+                <orientation>horizontal</orientation>
+                <itemgap>-4</itemgap>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[play]"/>
+                    <param name="label" value="$PARAM[playlabel]"/>
+                    <param name="layer" value="SpotlightPillFill"/>
+                    <param name="textcolor" value="focus_text"/>
+                </include>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[info]"/>
+                    <param name="label" value="$LOCALIZE[31011]"/>
+                    <param name="layer" value="SpotlightPillFill"/>
+                    <param name="textcolor" value="focus_text"/>
+                </include>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[all]"/>
+                    <param name="label" value="$PARAM[alllabel]"/>
+                    <param name="layer" value="SpotlightPillFill"/>
+                    <param name="visible" value="$PARAM[allvisible]"/>
+                    <param name="textcolor" value="focus_text"/>
+                </include>
+            </control>
+        </definition>
+    </include>
     <!-- The pill of a spotlight button (PillButton without id), filled while that button has
          focus, padded for the glow like PillButton. A mouse click focuses the button and
-         selects it. -->
+         selects it. Two layers in two grouplists over each other (SpotlightPills): the plates,
+         and over them the fills. Both buttons of a pill stay visible to Kodi and a fade of 0 ms
+         hides the one that does not fit: Kodi lays out an auto-width button only while it is
+         visible, so a fill hidden by <visible> came up with the size and text place of the last
+         time it was shown (after a start: none) for a frame, before its glow (Play to Info) -->
     <include name="SpotlightPill">
         <param name="button"/>
         <param name="label"/>
+        <param name="layer"/>
         <param name="color" default="border_dim"/>
+        <!-- the fills pass focus_text -->
         <param name="textcolor" default="text"/>
         <param name="visible" default="true"/>
         <definition>
             <control type="button">
-                <visible>$PARAM[visible] + !Control.HasFocus($PARAM[button])</visible>
+                <visible>$PARAM[visible]</visible>
+                <include content="$PARAM[layer]">
+                    <param name="button" value="$PARAM[button]"/>
+                    <param name="color" value="$PARAM[color]"/>
+                </include>
                 <include content="SpotlightPillLook">
                     <param name="label" value="$PARAM[label]"/>
                     <param name="textcolor" value="$PARAM[textcolor]"/>
                 </include>
-                <include content="LookButtonOutline">
-                    <param name="color" value="$PARAM[color]"/>
-                </include>
                 <onclick>SetFocus($PARAM[button])</onclick>
                 <onclick>Action(Select)</onclick>
             </control>
-            <control type="button">
-                <visible>$PARAM[visible] + Control.HasFocus($PARAM[button])</visible>
-                <include content="SpotlightPillLook">
-                    <param name="label" value="$PARAM[label]"/>
-                    <param name="textcolor" value="focus_text"/>
-                </include>
-                <include>LookButtonFillNoFocus</include>
-                <onclick>SetFocus($PARAM[button])</onclick>
-                <onclick>Action(Select)</onclick>
-            </control>
+        </definition>
+    </include>
+    <include name="SpotlightPillPlate">
+        <param name="button"/>
+        <param name="color"/>
+        <definition>
+            <animation effect="fade" start="100" end="0" time="0" condition="Control.HasFocus($PARAM[button])">Conditional</animation>
+            <include content="LookButtonOutline">
+                <param name="color" value="$PARAM[color]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="SpotlightPillFill">
+        <param name="button"/>
+        <param name="color"/>
+        <definition>
+            <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
+            <include>LookButtonFillNoFocus</include>
         </definition>
     </include>
     <!-- Three small chevrons after the spotlight buttons, a step darker each to the right, like
@@ -631,30 +713,14 @@
             <control type="group">
                 <visible>!$EXP[HeroOnCard]</visible>
                 <include>HeroSwapFade</include>
-                <control type="grouplist">
-                    <left>LookHeroPillsLeft</left>
-                    <top>LookHeroPillsTop</top>
-                    <width>1420</width>
-                    <height>74</height>
-                    <orientation>horizontal</orientation>
-                    <itemgap>-4</itemgap>
-                    <include content="SpotlightPill">
-                        <param name="button" value="9010"/>
-                        <param name="label" value="$VAR[SpotlightPlayLabel]"/>
-                        <param name="color" value="accent"/>
-                        <param name="textcolor" value="accent"/>
-                    </include>
-                    <include content="SpotlightPill">
-                        <param name="button" value="9011"/>
-                        <param name="label" value="$LOCALIZE[31011]"/>
-                    </include>
-                    <include content="SpotlightPill">
-                        <param name="button" value="9012"/>
-                        <param name="label" value="$LOCALIZE[31101] »"/>
-                        <param name="visible" value="String.IsEqual(Window(Home).Property(nc.page),movies)"/>
-                    </include>
-                    <include>SpotlightMore</include>
-                </control>
+                <include content="SpotlightPills">
+                    <param name="play" value="9010"/>
+                    <param name="info" value="9011"/>
+                    <param name="all" value="9012"/>
+                    <param name="playlabel" value="$VAR[SpotlightPlayLabel]"/>
+                    <param name="alllabel" value="$LOCALIZE[31101] »"/>
+                    <param name="allvisible" value="String.IsEqual(Window(Home).Property(nc.page),movies)"/>
+                </include>
                 <include content="ProgressLine">
                     <param name="left" value="LookHeroLeft"/>
                     <param name="top" value="LookHeroProgressTop"/>
@@ -781,29 +847,14 @@
             <control type="group">
                 <visible>!$EXP[HeroOnCard]</visible>
                 <include>HeroSwapFade</include>
-                <control type="grouplist">
-                    <left>LookHeroPillsLeft</left>
-                    <top>LookHeroPillsTop</top>
-                    <width>1420</width>
-                    <height>74</height>
-                    <orientation>horizontal</orientation>
-                    <itemgap>-4</itemgap>
-                    <include content="SpotlightPill">
-                        <param name="button" value="9551"/>
-                        <param name="label" value="$VAR[ShowSpotlightPlayLabel]"/>
-                        <param name="color" value="accent"/>
-                        <param name="textcolor" value="accent"/>
-                    </include>
-                    <include content="SpotlightPill">
-                        <param name="button" value="9552"/>
-                        <param name="label" value="$LOCALIZE[31011]"/>
-                    </include>
-                    <include content="SpotlightPill">
-                        <param name="button" value="9553"/>
-                        <param name="label" value="$LOCALIZE[31102] »"/>
-                    </include>
-                    <include>SpotlightMore</include>
-                </control>
+                <include content="SpotlightPills">
+                    <param name="play" value="9551"/>
+                    <param name="info" value="9552"/>
+                    <param name="all" value="9553"/>
+                    <param name="playlabel" value="$VAR[ShowSpotlightPlayLabel]"/>
+                    <param name="alllabel" value="$LOCALIZE[31102] »"/>
+                    <param name="allvisible" value="true"/>
+                </include>
             </control>
         </control>
     </include>
@@ -1456,6 +1507,8 @@
                 <include content="CutCard">
                     <param name="image" value=""/>
                     <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                    <!-- a group, not a list: Kodi focuses no layout here -->
+                    <param name="zoom" value="Conditional"/>
                     <control type="textbox">
                         <left>16</left>
                         <top>16</top>
