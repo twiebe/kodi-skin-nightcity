@@ -264,7 +264,11 @@ right now: the select dialogs keep 64 left and right in a select without a level
 
 `DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
 puts the kicker's caps there. The tour's OK hint stands inside its frame, centred on the bottom
-edge 24 in, as ← and → do on the sides; so the screen's footer line stays free under it. The context menu has no frame of fixed size and keeps its own
+edge 24 in, as ← and → do on the sides; so the screen's footer line stays free under it.
+
+A dialog of the skin's own (the tour) fades in and rises 10 as a page does, and goes the same
+way back (`DialogFade`); the dim under it only fades (`DialogDimFade`). Kodi's own dialogs open
+without one: they are often opened from one another. The context menu has no frame of fixed size and keeps its own
 inset (`MENU_HINTS`).
 
 ## What the colours say

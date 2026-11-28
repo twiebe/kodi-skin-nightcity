@@ -32,6 +32,7 @@
         <!-- Welcome: Right and OK lit -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,1)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="group">
                 <left>40</left>
                 <top>0</top>
@@ -250,6 +251,7 @@
         <!-- Move by levels: deeper filled, back outlined -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,2)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="image">
                 <left>105</left>
                 <top>20</top>
@@ -455,6 +457,7 @@
         <!-- The cursor decides: the player in small, the cursor on Subtitles, its panel open -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,3)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -644,6 +647,7 @@
         <!-- Hints at the edges: a screen in small with a hint at each edge, the keys pink as the tour's own -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,4)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -841,6 +845,7 @@
         <!-- Back, and Back held -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,5)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="group">
                 <left>40</left>
                 <top>0</top>
@@ -1084,6 +1089,7 @@
         <!-- The Home key and the quick menu: Home, held -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,6)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="group">
                 <left>40</left>
                 <top>0</top>
@@ -1327,6 +1333,7 @@
         <!-- The player: the bare video, what each key does there -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,7)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -1540,6 +1547,7 @@
         <!-- Home, rows and the library -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,8)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -1894,6 +1902,7 @@
         <!-- Pages and TMDb Helper -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,9)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="image">
                 <left>0</left>
                 <top>0</top>
@@ -2186,6 +2195,7 @@
         <!-- A few choices: the looks -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,10)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
             <control type="image">
                 <left>0</left>
                 <top>10</top>

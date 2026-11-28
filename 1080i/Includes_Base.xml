@@ -1282,6 +1282,23 @@
         </definition>
     </include>
 
+    <!-- A dialog of the skin's own coming and going, as a page comes (PageFade): it fades in and
+         rises 10, closing it fades out and drops 10; the dim under it only fades (DialogDimFade) -->
+    <include name="DialogFade">
+        <animation type="WindowOpen">
+            <effect type="fade" start="0" end="100" time="FadeTime"/>
+            <effect type="slide" start="0,10" end="0,0" time="FadeTime" tween="cubic" easing="out"/>
+        </animation>
+        <animation type="WindowClose">
+            <effect type="fade" start="100" end="0" time="FadeTime"/>
+            <effect type="slide" start="0,0" end="0,10" time="FadeTime" tween="cubic" easing="in"/>
+        </animation>
+    </include>
+    <include name="DialogDimFade">
+        <animation effect="fade" start="0" end="100" time="FadeTime">WindowOpen</animation>
+        <animation effect="fade" start="100" end="0" time="FadeTime">WindowClose</animation>
+    </include>
+
     <!-- Dialog panel: cut-corner surface with a thin outline, sized by the parent group -->
     <include name="DialogFrame">
         <include>LookPanel</include>

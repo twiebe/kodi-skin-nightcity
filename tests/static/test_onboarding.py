@@ -205,3 +205,21 @@ def test_the_colours_are_named_as_the_swatches_name_them():
     look = next(v for v in ET.parse(root / '1080i' / 'Includes_Look.xml').getroot().iter('variable')
                 if v.get('name') == 'DefaultColourName')
     assert look.findtext('value') == 'Netrunner'
+
+
+def test_the_tour_comes_and_goes_as_a_page_does(window):
+    """It fades in and rises, and goes the same way back; the dim under it only fades; the
+    drawing of the next page fades in as the pages turn (DESIGN.md, Dialogs)."""
+    controls = window.find('controls')
+    dim, frame = controls.findall('control')[:2]
+    assert [i.text for i in dim.findall('include')] == ['DialogDimFade']
+    assert [i.text for i in frame.findall('include')][:2] == ['DialogFade', 'DialogFrame']
+    base = {i.get('name'): i for i in parse(ROOT / '1080i' / 'Includes_Base.xml').iter('include') if i.get('name')}
+    fade = base['DialogFade']
+    assert {a.get('type') for a in fade.findall('animation')} == {'WindowOpen', 'WindowClose'}
+    assert {a.text for a in base['DialogDimFade'].findall('animation')} == {'WindowOpen', 'WindowClose'}
+    drawings = next(i for i in parse(ROOT / '1080i' / 'Includes_Onboarding.xml').iter('include')
+                    if i.get('name') == 'OnboardDrawings')
+    pages = drawings.findall('control')
+    assert len(pages) == 10
+    assert all(p.find('animation').text == 'Visible' for p in pages)

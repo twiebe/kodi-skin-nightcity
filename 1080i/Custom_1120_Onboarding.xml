@@ -22,6 +22,7 @@
             <width>1920</width>
             <height>1080</height>
             <texture colordiffuse="dim">ui/white.png</texture>
+            <include>DialogDimFade</include>
         </control>
         <!-- DESIGN.md, Dialogs: hints can stand on all four edges, so the content keeps 64 to the
              frame on both axes: 64 + 980 text + 42 + 330 drawing + 64 -->
@@ -30,6 +31,7 @@
             <top>90</top>
             <width>1480</width>
             <height>900</height>
+            <include>DialogFade</include>
             <include>DialogFrame</include>
             <!-- the pages: no wrap, a tour has an order -->
             <control type="list" id="1121">

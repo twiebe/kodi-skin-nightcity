@@ -339,7 +339,9 @@ def main():
              '<includes>', DOT.rstrip('\n'), '    <include name="OnboardDrawings">']
     for page, (comment, parts) in PAGES.items():
         lines.append('        <!-- {} -->'.format(esc(comment)))
-        body = ['<control type="group">', tag('visible', PAGE.format(page))] + list(flatten(parts)) + ['</control>']
+        # the next page's drawing fades in as the page turns
+        body = ['<control type="group">', tag('visible', PAGE.format(page)),
+                '<animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>'] + list(flatten(parts)) + ['</control>']
         lines += indent(body, 2)
     lines += ['    </include>', '</includes>', '']
     OUT.write_text('\n'.join(lines), encoding='utf-8')
