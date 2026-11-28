@@ -2011,8 +2011,9 @@
             <!-- Back on Home closes the menu (9189, QuickMenuPanel); in the dialog Kodi's own
                  Back closes it -->
             <onback condition="!Window.IsActive(1170)">9189</onback>
-            <!-- up leaves the menu, onto the icon next to the clock when Home is behind -->
-            <onup>Dialog.Close(1170,true)</onup>
+            <!-- up leaves the menu, onto the icon next to the clock when Home is behind; not
+                 forced, so it fades out as with Back -->
+            <onup>Dialog.Close(1170)</onup>
             <onup condition="Window.IsActive(home)">SetFocus(9109)</onup>
             <onleft>noop</onleft>
             <onright>noop</onright>
