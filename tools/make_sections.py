@@ -46,6 +46,12 @@ GENRES = {'movies': ('movies', 'genre', 'GenrePickLabel', 'genre_pick'),
           'shows': ('tvshows', 'tvgenre', 'ShowGenrePickLabel', 'genre_pick:tvshow')}
 
 
+# when a card of a row has no picture (CardExtras draws a symbol): what FavouriteArt and
+# RowLandscapeArt show is empty
+NOART_FAVOURITE = 'String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))'
+NOART_LANDSCAPE = ('String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))'
+                   ' + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(tvshow.landscape)) + String.IsEmpty(ListItem.Art(tvshow.fanart))')
+
 def pl(name):
     return 'special://skin/playlists/{}.xsp'.format(name)
 
@@ -83,7 +89,8 @@ def section(page, key, kind):
     if key == 'toprated':
         return {'content': [pl('WidgetTopRated' + kind.capitalize())]}
     if key == 'favourites':
-        return {'content': ['favourites://'], 'click': 'ProviderClick', 'art': '$VAR[FavouriteArt]'}
+        return {'content': ['favourites://'], 'click': 'ProviderClick', 'art': '$VAR[FavouriteArt]',
+                'noart': NOART_FAVOURITE}
     if key == 'sets':
         return {'content': ['videodb://movies/sets/'], 'click': 'ProviderClick'}
     if key == 'custom':
@@ -92,7 +99,7 @@ def section(page, key, kind):
         # sort, order and limit are info labels of the content: they apply without a reload
         field = '$INFO[Skin.String(nc.{}.slot$PARAM[n].{{}})]'.format(page).format
         return dict(loader, content=['$PARAM[custom]'], label=field('label'),
-                    click='ProviderClick', art='$VAR[FavouriteArt]', keep=True,
+                    click='ProviderClick', art='$VAR[FavouriteArt]', noart=NOART_FAVOURITE, keep=True,
                     sort=(field('sort'), field('order'), field('limit')), styles=('', 'wide'))
     if key == 'genres':
         db, prop, _, _ = GENRES[kind]
@@ -177,7 +184,7 @@ def slot_include(page):
         params.append(param('peek', 'SetProperty(nc.peek.{},{}0$PARAM[n],home)'.format(page, base)))
         if row.get('wait'):
             params.append(param('wait', 'true'))
-        for extra in ('click', 'art'):
+        for extra in ('click', 'art', 'noart'):
             if extra in row:
                 params.append(param(extra, row[extra]))
         if row.get('split'):
@@ -188,9 +195,9 @@ def slot_include(page):
                        param('art', '$VAR[LookRowWideArt]')]
         if style == 'wide':
             # 16:9 cards with the title under them, the still of a video first (LookRowLandscapeCard)
-            params = [p for p in params if not p.startswith('<param name="art"')]
+            params = [p for p in params if not p.startswith(('<param name="art"', '<param name="noart"'))]
             params += [param('card', 'LookRowLandscapeCard'), param('itemwidth', 'LookRowLandscapeItemWidth'),
-                       param('art', '$VAR[RowLandscapeArt]')]
+                       param('art', '$VAR[RowLandscapeArt]'), param('noart', NOART_LANDSCAPE)]
         if row.get('sort'):
             params += [param(name, value) for name, value in zip(('sortby', 'sortorder', 'limit'), row['sort'])]
         nested = []

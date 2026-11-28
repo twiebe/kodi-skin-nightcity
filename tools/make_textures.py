@@ -395,6 +395,35 @@ def circle(size):
     return _supersampled(size, size, lambda d, s: d.ellipse((0, 0, size * s - 1, size * s - 1), fill=255))
 
 
+def _outline(points, w):
+    """A closed outline through POINTS with round joints, drawn at SCALE on an icon canvas."""
+    big, d = _icon_canvas()
+    d.line(points + points[:2], fill=255, width=w, joint='curve')
+    for x, y in points:
+        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=255)
+    return _icon_done(big)
+
+
+def icon_folder():
+    """A folder: its tab top left, its slope steep (not a cut corner of 45 degrees). The symbol of a card without a picture that opens a folder."""
+    s, w = SCALE, round(ICON_STROKE * SCALE)
+    return _outline([(10 * s, 16 * s), (28 * s, 16 * s), (31 * s, 22 * s), (54 * s, 22 * s),
+                     (54 * s, 50 * s), (10 * s, 50 * s)], w)
+
+
+def icon_play():
+    """A play triangle: the symbol of a card without a picture that plays or runs something."""
+    s, w = SCALE, round(ICON_STROKE * SCALE)
+    return _outline([(20 * s, 12 * s), (52 * s, 32 * s), (20 * s, 52 * s)], w)
+
+
+def icon_glow(icon, blur=6):
+    """The soft glow under ICON, on a canvas of the same size."""
+    image = icon.copy()
+    image.putalpha(icon.getchannel('A').filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(blur)))
+    return image
+
+
 def more_dots(pad=24, dot=24, gap=12, blur=0):
     """Three white dots in a row with PAD of room around them: the card of Kodi's More... at the
     end of a row with a limit, coloured in the scheme's accent; BLUR makes the glow under them."""
@@ -489,6 +518,9 @@ def main():
     circle(64).save(UI / 'circle.png')
     more_dots().save(UI / 'more_dots.png')
     more_dots(blur=8).save(UI / 'more_dots_glow.png')
+    for name, icon in (('folder', icon_folder()), ('play', icon_play())):
+        icon.save(UI / 'noart_{}.png'.format(name))
+        icon_glow(icon).save(UI / 'noart_{}_glow.png'.format(name))
 
 
 if __name__ == '__main__':

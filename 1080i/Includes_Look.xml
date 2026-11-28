@@ -84,12 +84,15 @@
         <param name="image"/>
         <param name="dim" default="false"/>
         <param name="focused" default="false"/>
+        <param name="noart" default="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster))"/>
         <definition>
             <include content="CutCard">
                 <param name="image" value="$PARAM[image]"/>
                 <param name="dim" value="$PARAM[dim]"/>
                 <param name="focused" value="$PARAM[focused]"/>
-                <include>CardExtras</include>
+                <include content="CardExtras">
+                    <param name="noart" value="$PARAM[noart]"/>
+                </include>
             </include>
         </definition>
     </include>
@@ -101,6 +104,7 @@
         <param name="image"/>
         <param name="dim" default="false"/>
         <param name="focused" default="false"/>
+        <param name="noart" default="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster))"/>
         <definition>
             <include content="CutCard">
                 <param name="width" value="400"/>
@@ -118,6 +122,10 @@
                     <param name="linewidth" value="376"/>
                     <param name="dotsleft" value="128"/>
                     <param name="dotstop" value="76"/>
+                    <param name="noart" value="$PARAM[noart]"/>
+                    <param name="iconleft" value="164"/>
+                    <param name="icontop" value="76"/>
+                    <param name="label" value="false"/>
                 </include>
                 <control type="label">
                     <top>236</top>
@@ -193,12 +201,15 @@
         <param name="image"/>
         <param name="dim" default="false"/>
         <param name="focused" default="false"/>
+        <param name="noart" default="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster))"/>
         <definition>
             <include content="CutCard">
                 <param name="image" value="$PARAM[image]"/>
                 <param name="dim" value="$PARAM[dim]"/>
                 <param name="focused" value="$PARAM[focused]"/>
-                <include>CardExtras</include>
+                <include content="CardExtras">
+                    <param name="noart" value="$PARAM[noart]"/>
+                </include>
             </include>
         </definition>
     </include>

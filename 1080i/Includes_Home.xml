@@ -1358,9 +1358,11 @@
         </definition>
     </include>
 
-    <!-- Layers on a row card: the title while there is no poster, a progress line for started
-         items, three dots in the accent on Kodi's More... at the end of a row with a limit
-         (node.type target_folder), centred on the card by dotsleft and dotstop -->
+    <!-- Layers on a row card: while it has no picture (noart: what its row shows is empty) a
+         symbol in the accent, a folder or play, and its name under it (label: false where the card
+         names it under itself); a progress line for started items; three dots in the accent on
+         Kodi's More... at the end of a row with a limit (node.type target_folder), centred on the
+         card by dotsleft and dotstop -->
     <include name="CardExtras">
         <param name="textwidth" default="168"/>
         <param name="textheight" default="250"/>
@@ -1368,20 +1370,44 @@
         <param name="linewidth" default="176"/>
         <param name="dotsleft" default="28"/>
         <param name="dotstop" default="114"/>
+        <param name="noart" default="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster))"/>
+        <param name="iconleft" default="64"/>
+        <param name="icontop" default="76"/>
+        <param name="label" default="true"/>
         <definition>
             <include content="MoreDots">
                 <param name="left" value="$PARAM[dotsleft]"/>
                 <param name="top" value="$PARAM[dotstop]"/>
             </include>
-            <control type="textbox">
-                <left>16</left>
-                <top>16</top>
-                <width>$PARAM[textwidth]</width>
-                <height>$PARAM[textheight]</height>
-                <font>font_small</font>
-                <textcolor>text_mute</textcolor>
-                <label>$INFO[ListItem.TVShowTitle,,[CR]]$INFO[ListItem.Title]</label>
-                <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + !String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
+            <control type="group">
+                <visible>$PARAM[noart] + !String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
+                <control type="group">
+                    <left>$PARAM[iconleft]</left>
+                    <top>$PARAM[icontop]</top>
+                    <control type="image">
+                        <width>72</width>
+                        <height>72</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="glow">$VAR[NoArtGlow]</texture>
+                    </control>
+                    <control type="image">
+                        <width>72</width>
+                        <height>72</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="accent">$VAR[NoArtIcon]</texture>
+                    </control>
+                </control>
+                <control type="textbox">
+                    <left>16</left>
+                    <top>168</top>
+                    <width>$PARAM[textwidth]</width>
+                    <height>116</height>
+                    <font>font_small</font>
+                    <align>center</align>
+                    <textcolor>text_dim</textcolor>
+                    <label>$VAR[NoArtName]</label>
+                    <visible>$PARAM[label]</visible>
+                </control>
             </control>
             <include content="ProgressLine">
                 <param name="left" value="12"/>
@@ -1426,6 +1452,8 @@
         <!-- card: the look include of a card, itemwidth the room of one in the row: what plays
              on (continue, next up) can be wide in a look -->
         <param name="card" default="LookRowCard"/>
+        <!-- noart: true while a card has nothing to show from art (CardExtras draws a symbol) -->
+        <param name="noart" default="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster))"/>
         <param name="itemwidth" default="LookRowItemWidth"/>
         <!-- on a title: names the row as the one whose title a still spotlight shows (PeekHeroes) -->
         <param name="peek" default="noop"/>
@@ -1490,6 +1518,7 @@
                             <top>LookRowItemTop</top>
                             <include content="$PARAM[card]">
                                 <param name="image" value="$PARAM[art]"/>
+                                <param name="noart" value="$PARAM[noart]"/>
                                 <param name="dim" value="Control.HasFocus($PARAM[id])"/>
                             </include>
                             <include content="$PARAM[split]">
@@ -1503,6 +1532,7 @@
                             <top>LookRowItemTop</top>
                             <include content="$PARAM[card]">
                                 <param name="image" value="$PARAM[art]"/>
+                                <param name="noart" value="$PARAM[noart]"/>
                                 <param name="focused" value="Control.HasFocus($PARAM[id])"/>
                             </include>
                             <include content="$PARAM[split]">
