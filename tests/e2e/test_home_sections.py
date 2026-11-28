@@ -48,17 +48,17 @@ def open_category(cid, tab):
 
 def back_home():
     builtin('Dialog.Close(all,true)')
-    action('back', delay=1)
+    action('back')
     wait_for('Window.IsActive(home)')
 
 
 def pick(slot_id, value):
     builtin('SetFocus({})'.format(slot_id))
     wait_for('Control.HasFocus({})'.format(slot_id))
-    action('select', delay=0.5)
+    action('select')
     wait_for('Window.IsActive(selectdialog)', timeout=15)
     builtin('SetFocus(6,{},absolute)'.format(CATALOGUE_HOME.index(value)))
-    action('select', delay=0.5)
+    action('select')
     wait_for('!Window.IsActive(selectdialog)')
 
 
@@ -263,7 +263,7 @@ def test_the_last_page_shown_cannot_be_hidden(settings):
         action('select', delay=0.5)
         assert not true('Skin.HasSetting(nc.menu.hide.movies)')
         builtin('Skin.Reset(nc.menu.hide.home)')
-        action('select', delay=0.5)
+        action('select')
         wait_for('Skin.HasSetting(nc.menu.hide.movies)')
         builtin('Skin.Reset(nc.menu.hide.movies)')
     finally:

@@ -130,7 +130,7 @@ def test_back_goes_back_where_the_key_came_from(quick):
 
 def _settings_page():
     open_menu()
-    action('down', 'down', delay=0.3)
+    action('down', 'down')
     wait_for('Integer.IsEqual(Container(1230).CurrentItem,1)')
     action('select')
     closed()
@@ -239,7 +239,7 @@ def test_weather_tile_on_home_comes_back_to_the_icon(quick):
     action('select')
     wait_for('Window.IsActive(weather) | Window.IsActive(servicesettings)')
     time.sleep(0.5)
-    action('back', delay=1)
+    action('back')
     wait_for('Window.IsActive(home) + Control.HasFocus(9109) + ' + PANEL)
     action('back')  # where the menu was opened from before
     wait_for(closed_on(9101))
@@ -266,7 +266,7 @@ def test_page_stays_dimmed_after_the_weather(quick):
     action('select')
     wait_for('Window.IsActive(weather) | Window.IsActive(servicesettings)')
     time.sleep(0.5)
-    action('back', delay=1)
+    action('back')
     wait_for(on_panel(9109))
     time.sleep(1)
     after = content_brightest(screenshot('quick-dim-after-weather'))
@@ -294,7 +294,7 @@ def test_power_off_unavailable_says_so(quick):
     if cond('System.CanPowerDown')['System.CanPowerDown']:
         pytest.skip('this Kodi can power off')
     open_menu()
-    action('select', delay=1)
+    action('select')
     wait_for('Window.IsActive(notification)')
     assert not cond('Window.IsActive(yesnodialog)')['Window.IsActive(yesnodialog)']
     screenshot('quick-cannot')
@@ -302,11 +302,11 @@ def test_power_off_unavailable_says_so(quick):
 
 def test_timer_sets_and_cancels(quick):
     open_menu()
-    action('right', 'right', 'down', delay=0.3)
+    action('right', 'right', 'down')
     wait_for('Integer.IsEqual(Container(1220).CurrentItem,6)')
     action('select')
     wait_for('Window.IsActive(numericinput)')
-    action('back', delay=0.5)  # no minutes: no timer
+    action('back')  # no minutes: no timer
     wait_for(OPEN)
     builtin('AlarmClock(shutdowntimer,Shutdown(),30,silent)')
     try:
@@ -348,7 +348,7 @@ def test_up_from_the_top_to_the_icon(quick):
 def test_settings_link(quick):
     """The settings page, on its first settings group; Up goes to the quick menu icon."""
     open_menu()
-    action('down', 'down', delay=0.3)
+    action('down', 'down')
     wait_for('Integer.IsEqual(Container(1230).CurrentItem,1)')
     action('select')
     closed()

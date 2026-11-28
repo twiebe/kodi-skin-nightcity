@@ -71,7 +71,7 @@ def choose_thumbnail():
         action('down', delay=0.3)
     else:
         pytest.fail('no Choose thumbnail in the context menu: {}'.format(seen))
-    action('select', delay=0.5)
+    action('select')
     wait_for('Window.IsActive(filebrowser)')
 
 
@@ -88,11 +88,11 @@ def test_choose_thumbnail_shows_the_choices(favourite_row):
     action('right', delay=0.5)
     assert info('Container(451).CurrentItem')['Container(451).CurrentItem'] != first
     assert true('Control.HasFocus(451)')
-    action('down', delay=0.5)
+    action('down')
     wait_for('ControlGroup(9000).HasFocus')
-    action('up', delay=0.5)
+    action('up')
     wait_for('Control.HasFocus(451)')
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(filebrowser)')
 
 
@@ -107,11 +107,11 @@ def test_folder_browsing_keeps_the_list(home):
                 break
         else:
             pytest.fail('no Add videos... in the sources')
-        action('select', delay=1)
+        action('select')
         wait_for('Window.IsActive(mediasource)')
         builtin('SetFocus(11)')
         wait_for('Control.HasFocus(11)')
-        action('select', delay=1)
+        action('select')
         wait_for('Window.IsActive(filebrowser)')
         wait_for('Control.HasFocus(450) + Control.IsVisible(450)')
         assert not true('Control.IsVisible(451)')

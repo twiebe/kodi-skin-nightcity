@@ -359,6 +359,7 @@ def test_ratings_of_a_card_without_a_library_id(trending_row):
     # by position: a title of TMDb Helper can carry formatting ([COLOR=...][I]), whose brackets
     # a condition takes for its own
     card = int(label('Container(9201).CurrentItem'))
-    action('right')
+    # 0.3 s: the service clears the ratings of the card left from its own thread, a few frames on
+    action('right', delay=0.3)
     wait_for('Integer.IsEqual(Container(9201).CurrentItem,{})'.format(card + 1))
     assert not true('Control.IsVisible(9324)')  # not those of the card before

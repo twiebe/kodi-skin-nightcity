@@ -84,7 +84,7 @@ def _to_bar():
     builtin('SetFocus(5101)')
     _focus_is(5101)
     wait_for(READY, timeout=10)
-    action('right', delay=0.2)
+    action('right')
     _focus_is(BAR)
 
 
@@ -171,16 +171,16 @@ def _on_top_row():
 def test_a_later_group_lands_on_the_top_row(big_library):
     _to_bar()
     _label_is('A')
-    action('down', delay=0.3)
+    action('down')
     _label_is('B')
     _grid_on(2)
     _on_top_row()
-    action('down', delay=0.3)
+    action('down')
     _label_is('C')
     _grid_on(22)
     _on_top_row()
     screenshot('library-bar-top-row')
-    action('down', delay=0.3)
+    action('down')
     _label_is('D')
     _grid_on(42)
     _on_top_row()
@@ -191,11 +191,11 @@ def test_an_earlier_group_lands_on_the_top_row(big_library):
     _grid_on(62)
     _to_bar()
     _label_is('M')
-    action('up', delay=0.3)
+    action('up')
     _label_is('D')
     _grid_on(42)
     _on_top_row()
-    action('up', delay=0.3)
+    action('up')
     _label_is('C')
     _grid_on(22)
     _on_top_row()
@@ -203,9 +203,9 @@ def test_an_earlier_group_lands_on_the_top_row(big_library):
 
 def test_ok_right_after_a_press_lands_on_the_top_row(big_library):
     _to_bar()
-    action('down', 'down', delay=0.05)
+    action('down', 'down')
     _label_is('C')
-    action('select', delay=0.3)
+    action('select')
     _focus_is(GRID)
     _grid_on(22)
     _on_top_row()
@@ -215,7 +215,7 @@ def test_the_end_of_the_list_cannot_scroll_further(big_library):
     """Z has no page after it: it stays where the last page shows it."""
     _to_bar()
     for label in ('B', 'C', 'D', 'M', 'Z'):
-        action('down', delay=0.3)
+        action('down')
         _label_is(label)
     _grid_on(63)
     assert _position() >= 6
@@ -227,10 +227,10 @@ def test_right_goes_along_the_cards_then_menu_then_bar(library):
     _grid_on(2)
     action('right', delay=0.2)
     _grid_on(3)
-    action('right', delay=0.2)
+    action('right')
     _focus_is(5101)
     wait_for(READY, timeout=10)
-    action('right', delay=0.2)
+    action('right')
     _focus_is(BAR)
     _label_is('Z')
     screenshot('library-bar-last-card')
@@ -250,27 +250,27 @@ def test_a_quick_right_right_reaches_the_bar(library):
     builtin('SetFocus({},2,absolute)'.format(GRID))
     _grid_on(3)
     action('right', delay=0)
-    action('right', delay=0)
+    action('right')
     _focus_is(BAR)
 
 
 def test_down_moves_a_group_and_the_grid_follows_without_the_focus(library):
     _open()
     _to_bar()
-    action('down', delay=0.2)
+    action('down')
     _label_is('M')
     _grid_on(2)
     _focus_is(BAR)
     assert _label('Container({}).ListItem.SortLetter'.format(GRID)) == 'M'
     screenshot('library-bar-middle')
-    action('down', delay=0.2)
+    action('down')
     _label_is('Z')
     _grid_on(3)
     screenshot('library-bar-last')
     # the ends stop it
-    action('down', delay=0.4)
+    action('down')
     _label_is('Z')
-    action('up', delay=0.2)
+    action('up')
     _label_is('M')
     _grid_on(2)
 
@@ -278,7 +278,7 @@ def test_down_moves_a_group_and_the_grid_follows_without_the_focus(library):
 def test_a_burst_of_presses_ends_on_the_last(library):
     _open()
     _to_bar()
-    action('down', 'down', 'up', delay=0)
+    action('down', 'down', 'up')
     _label_is('M')
     _grid_on(2)
 
@@ -286,7 +286,7 @@ def test_a_burst_of_presses_ends_on_the_last(library):
 def test_ok_goes_to_the_groups_first_title(library):
     _open()
     _to_bar()
-    action('down', delay=0.3)
+    action('down')
     _label_is('M')
     action('select')
     _focus_is(GRID)
@@ -296,9 +296,9 @@ def test_ok_goes_to_the_groups_first_title(library):
 def test_ok_right_after_the_press_lands_there(library):
     _open()
     _to_bar()
-    action('down', delay=0)
+    action('down')
     _label_is('M')
-    action('select', delay=0)
+    action('select')
     _focus_is(GRID)
     _grid_on(2)
 
@@ -309,10 +309,10 @@ def test_back_returns_to_the_card_it_came_from(library):
     _grid_on(2)
     _to_bar()
     _label_is('M')
-    action('down', delay=0.2)
+    action('down')
     _label_is('Z')
     _grid_on(3)
-    action('back', delay=0.3)
+    action('back')
     _focus_is(GRID)
     _grid_on(2)
     assert cond('Window.IsActive(1110)')['Window.IsActive(1110)']
@@ -322,7 +322,7 @@ def test_escape_on_the_bar_is_back_too(library):
     """Esc on a keyboard, and Back on many remotes, is PreviousMenu."""
     _open()
     _to_bar()
-    action('down', delay=0.2)
+    action('down')
     _label_is('M')
     rpc('Input.ButtonEvent', {'button': 'escape', 'keymap': 'KB'})
     _focus_is(GRID)
@@ -332,16 +332,16 @@ def test_escape_on_the_bar_is_back_too(library):
 
 def test_back_on_the_grid_still_leaves_the_window(library):
     _open()
-    action('back', delay=0.5)
+    action('back')
     wait_for('!Window.IsActive(1110)', timeout=5)
 
 
 def test_back_right_after_a_press_is_not_undone_by_the_grid_following(library):
     _open()
     _to_bar()
-    action('down', delay=0)
+    action('down')
     _label_is('M')
-    action('back', delay=0)
+    action('back')
     _focus_is(GRID)
     _grid_on(1)
     time.sleep(0.5)
@@ -351,12 +351,12 @@ def test_back_right_after_a_press_is_not_undone_by_the_grid_following(library):
 def test_left_stays_there_by_way_of_the_menu(library):
     _open()
     _to_bar()
-    action('down', delay=0.2)
+    action('down')
     _label_is('M')
-    action('left', delay=0.2)
+    action('left')
     _focus_is(5101)
     _grid_on(2)
-    action('left', delay=0.2)
+    action('left')
     _focus_is(GRID)
     _grid_on(2)
 
@@ -374,7 +374,7 @@ def test_the_cursor_leaves_nothing_behind(library, key):
     """Without the focus the bar shows nothing: a colour of 0 made Kodi draw it as a white frame."""
     _open()
     _to_bar()
-    action('down', delay=0.3)
+    action('down')
     _label_is('M')
     assert _bright_beside_the_rail(screenshot('library-bar-on')) > 0  # the strip does see the cursor
     action(key, delay=0.6)
@@ -397,14 +397,14 @@ def test_the_menu_is_narrow_only_while_the_bar_has_the_focus(library):
     time.sleep(0.3)
     grid = _edges_at_the_column_end(screenshot('library-bar-menu-wide'))
     _to_bar()
-    action('down', delay=0.2)
+    action('down')
     _label_is('M')
     time.sleep(0.5)
     bar = _edges_at_the_column_end(screenshot('library-bar-menu-narrow'))
     assert bar < grid / 2, (grid, bar)
-    action('left', delay=0.3)
+    action('left')
     _focus_is(5101)
-    action('left', delay=0.3)
+    action('left')
     _focus_is(GRID)
     time.sleep(0.3)
     back = _edges_at_the_column_end(screenshot('library-bar-menu-back'))
@@ -478,7 +478,7 @@ def test_descending_starts_at_the_end_of_the_alphabet(library):
     _open()
     _to_bar()
     _label_is('Z')
-    action('down', delay=0.2)
+    action('down')
     _label_is('M')
     _grid_on(2)
 
@@ -487,13 +487,13 @@ def test_changing_the_sort_makes_a_new_table(library):
     _open()
     _to_bar()
     _label_is('A')
-    action('left', delay=0.3)
+    action('left')
     _focus_is(5101)
-    action('select', delay=0.3)  # title to year
+    action('select')  # title to year
     wait_for('String.IsEqual(Skin.String(nc.sort),year)', timeout=5)
     time.sleep(1)
     wait_for(READY, timeout=10)
-    action('right', delay=0.2)
+    action('right')
     _focus_is(BAR)
     _label_is('1994')
 
@@ -507,5 +507,5 @@ def test_too_few_groups_leave_the_bar_out(library):
     builtin('SetFocus(5101)')
     _focus_is(5101)
     time.sleep(1.5)
-    action('right', delay=1)
+    action('right')
     _focus_is(5101)

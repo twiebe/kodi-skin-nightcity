@@ -60,7 +60,7 @@ def _filter(*genres):
         builtin('SetFocus(3,{},absolute)'.format(index))
         wait_for('Integer.IsEqual(Container(3).CurrentItem,{})'.format(index + 1))
         action('select')
-    action('left', delay=1)
+    action('left')
     wait_for('!Window.IsActive(selectdialog)')
 
 
@@ -100,7 +100,7 @@ def test_back_on_the_dialog_keeps_the_list(music):
     action('select')
     wait_for('Window.IsActive(selectdialog) + Control.IsVisible(5)', timeout=10)
     action('select')  # Ambient
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
     assert _holds('String.IsEqual(Container.FolderPath,musicdb://albums/)')
     _count_is(7)

@@ -57,7 +57,7 @@ def test_a_first_start_shows_the_tour_until_it_is_answered(clean):
     assert shows('String.IsEqual(Window(Home).Property(nc.onboard.mode),start)')
     assert not shows('Control.IsVisible(1126)') and shows('Control.IsVisible(1127)')
     screenshot('onboarding-1')
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsVisible(1120)')
     assert state() == 'later'
     # the next start shows it again
@@ -92,7 +92,7 @@ def test_the_pages_turn_and_done_ends_the_tour(clean):
     assert shows('Control.HasFocus(1145)')
     action('up')
     assert shows('Control.HasFocus(1121)')
-    action('down', 'select', delay=0.5)
+    action('down', 'select')
     wait_for('!Window.IsVisible(1120)')
     assert state() == 'done'
 
@@ -101,7 +101,7 @@ def test_ok_on_the_last_page_is_done(clean):
     line_up()
     for _ in range(3):
         action('right')
-    action('select', delay=0.5)
+    action('select')
     wait_for('!Window.IsVisible(1120)')
     assert state() == 'done'
 
@@ -114,7 +114,7 @@ def test_remind_me_later(clean):
     assert page() == '2' and shows('Control.HasFocus(1121)')
     action('down', 'left', 'left')
     assert shows('Control.HasFocus(1141)')
-    action('select', delay=0.5)
+    action('select')
     wait_for('!Window.IsVisible(1120)')
     assert state() == 'later'
     assert shows('String.IsEmpty(Window(Home).Property(nc.onboard.pending))')
@@ -124,7 +124,7 @@ def test_skip_tour_ends_it_and_says_where_it_is(clean):
     line_up()
     action('down', 'left')
     assert shows('Control.HasFocus(1142)')
-    action('select', delay=0.5)
+    action('select')
     wait_for('!Window.IsVisible(1120)')
     assert state() == 'done'
     wait_for('Window.IsVisible(notification)')
@@ -147,7 +147,7 @@ def test_the_skin_settings_show_the_tour(clean):
     screenshot('onboarding-settings')
     action('down', 'left')
     assert shows('Control.HasFocus(1144)')
-    action('select', delay=0.5)
+    action('select')
     wait_for('!Window.IsVisible(1120)')
     # from the settings the state stays
     assert state() == 'done'
@@ -167,7 +167,7 @@ def test_the_news_of_the_same_start_wait_for_the_tour(clean):
         wait_for('Window.IsVisible(1120)', timeout=15)
         time.sleep(2)
         assert not shows('Window.IsVisible(1180)')
-        action('down', 'left', 'left', 'select', delay=0.5)
+        action('down', 'left', 'left', 'select')
         wait_for('!Window.IsVisible(1120)')
         wait_for('Window.IsVisible(1180)', timeout=10)
     finally:

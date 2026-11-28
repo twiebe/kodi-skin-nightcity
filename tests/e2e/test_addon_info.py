@@ -22,7 +22,7 @@ def skin_info(home):
             break
         action('down')
     assert info(ADDON_ID)[ADDON_ID] == 'skin.nightcity'
-    action('select', delay=1)
+    action('select')
     wait_for('Window.IsActive(addoninformation)')
     yield
     for _ in range(3):

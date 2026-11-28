@@ -80,7 +80,7 @@ def test_pick_a_folder_of_an_add_on(addon, clean):
     wait_for('String.IsEqual(Window.Property(nc.hp.tab),home)')
     builtin('SetFocus(225)')
     wait_for('Control.HasFocus(225)')
-    action('select', delay=0.5)
+    action('select')
     wait_for('Window.IsActive(selectdialog)', timeout=15)
     builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
     # the help line describes the focused choice
@@ -99,14 +99,14 @@ def test_pick_a_folder_of_an_add_on(addon, clean):
     wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),My picks)', timeout=15)
     wait_for('Integer.IsEqual(Container(6).CurrentItem,3)')
     screenshot('cr-options-after-pick')
-    action('back', delay=0.5)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
     assert skin('nc.home.slot5.path') == 'plugin://{}/?folder=picks'.format(ADDON)
     assert skin('nc.home.slot5.label') == 'My picks'
     wait_for('String.Contains(Control.GetLabel(225),My picks)')
     screenshot('cr-settings')
     builtin('Dialog.Close(all,true)')
-    action('back', delay=1)
+    action('back')
     wait_for('Window.IsActive(home)')
     # an add-on starts a few seconds after the page came up
     wait_for('Integer.IsEqual(Container(9205).NumItems,5)', timeout=30)
@@ -127,12 +127,12 @@ def test_left_leaves_the_section_dialog(clean):
     builtin('SetFocus(225)')
     wait_for('Control.HasFocus(225)')
     before = skin('nc.home.slot5')
-    action('select', delay=0.5)
+    action('select')
     wait_for('Window.IsActive(selectdialog) + Control.HasFocus(6)', timeout=15)
     assert cond('Control.IsVisible(9059)')['Control.IsVisible(9059)']
     assert cond('Control.IsVisible(9058)')['Control.IsVisible(9058)']
     screenshot('cr-section-hints')
-    action('left', delay=0.5)
+    action('left')
     wait_for('!Window.IsActive(selectdialog) + Window.IsActive(skinsettings)')
     assert skin('nc.home.slot5') == before
 
@@ -156,7 +156,7 @@ def test_back_at_the_top_picks_nothing(clean):
     wait_for('String.IsEqual(Window.Property(nc.hp.tab),home)')
     builtin('SetFocus(226)')
     wait_for('Control.HasFocus(226)')
-    action('select', delay=0.5)
+    action('select')
     wait_for('Window.IsActive(selectdialog)', timeout=15)
     builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
     time.sleep(0.3)
@@ -165,13 +165,13 @@ def test_back_at_the_top_picks_nothing(clean):
     # Right one folder down, Left one up
     wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Library)', timeout=15)
     screenshot('cr-folder-dialog')
-    action('left', delay=1)
+    action('left')
     wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Custom folder)', timeout=15)
-    action('right', delay=1)
+    action('right')
     wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Video add-ons)', timeout=15)
-    action('left', delay=1)
+    action('left')
     wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),Custom folder)', timeout=15)
-    action('left', delay=1)
+    action('left')
     wait_for('!Window.IsActive(selectdialog)', timeout=15)
     assert skin('nc.home.slot6') == 'none' and skin('nc.home.slot6.path') == ''
 
@@ -183,7 +183,7 @@ def test_cancel_below_the_list_ends_the_pick(clean):
     wait_for('String.IsEqual(Window.Property(nc.hp.tab),home)')
     builtin('SetFocus(226)')
     wait_for('Control.HasFocus(226)')
-    action('select', delay=0.5)
+    action('select')
     wait_for('Window.IsActive(selectdialog)', timeout=15)
     builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
     time.sleep(0.3)
@@ -196,7 +196,7 @@ def test_cancel_below_the_list_ends_the_pick(clean):
     time.sleep(0.3)
     action('down')
     wait_for('Control.HasFocus(15)')
-    action('select', delay=1)
+    action('select')
     wait_for('!Window.IsActive(selectdialog)', timeout=15)
     assert skin('nc.home.slot6') == 'none'
     assert cond("String.IsEmpty(Window(Home).Property(nc.select.cancelled))")["String.IsEmpty(Window(Home).Property(nc.select.cancelled))"]
@@ -254,20 +254,20 @@ def test_options_of_a_custom_row(addon, clean):
     wait_for('String.IsEqual(Window.Property(nc.hp.tab),home)')
     builtin('SetFocus(225)')
     wait_for('Control.HasFocus(225)')
-    action('select', delay=0.5)
+    action('select')
     wait_for('Window.IsActive(selectdialog)', timeout=15)
     builtin('SetFocus(6,{},absolute)'.format(CUSTOM))
     time.sleep(0.3)
-    action('select', delay=0.5)
+    action('select')
     # OK instead of Cancel (Back keeps the changes), the hints at the sides
     wait_for('String.IsEqual(Control.GetLabel(1),My picks) + Control.IsVisible(9) + !Control.IsVisible(7)'
              ' + Control.IsVisible(9058) + Control.IsVisible(9059)', timeout=15)
     # Right opens the folder dialogs, which go up with Left, and up again from the top
     builtin('SetFocus(6,0,absolute)')
     time.sleep(0.3)
-    action('right', delay=0.5)
+    action('right')
     wait_for('String.IsEqual(Control.GetLabel(1),Custom folder) + Control.IsVisible(15) + Control.IsVisible(9059)', timeout=15)
-    action('left', delay=0.5)
+    action('left')
     wait_for('String.IsEqual(Control.GetLabel(1),My picks)', timeout=15)
     pick_detail('My picks', 'Sort by')
     pick_detail('Sort by', 'Name')
@@ -279,7 +279,7 @@ def test_options_of_a_custom_row(addon, clean):
     pick_detail('My picks', 'Style')
     wait_for('String.StartsWith(Control.GetLabel(9060),Posters) + String.IsEqual(Container(6).ListItem.Label2,Wide)')
     screenshot('cr-options')
-    action('back', delay=1)
+    action('back')
     wait_for('String.IsEqual(Skin.String(nc.home.slot5.style),wide)', timeout=15)
     assert [skin('nc.home.slot5.' + f) for f in ('sort', 'order', 'limit')] == ['label', 'descending', '3']
     builtin('Dialog.Close(all,true)')

@@ -113,7 +113,7 @@ def tracks(home):
     rpc('Player.Open', {'item': {'file': '/home/kodi/.kodi/media/nc-tracks.mkv'}})
     wait_for('Player.HasVideo', timeout=20)
     wait_for('Window.IsActive(fullscreenvideo)')
-    action('osd', delay=1)
+    action('osd')
     wait_for('Window.IsActive(VideoOSD.xml)')
     yield
     stop()

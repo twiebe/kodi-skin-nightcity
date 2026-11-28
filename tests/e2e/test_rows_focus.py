@@ -63,11 +63,11 @@ def _on_the_credits(matrix):
     """Down into the credits of a new page as soon as they take the focus."""
     _third_page(matrix)
     wait_for('ControlGroup(9000).HasFocus()', timeout=5)
-    action('down', delay=0)
+    action('down')
     # the tabs while the credits load
     wait_for('ControlGroup(5520).HasFocus() | Control.HasFocus(5500)', timeout=5)
     if _true('ControlGroup(5520).HasFocus()'):
-        action('down', delay=0)
+        action('down')
     wait_for('Control.HasFocus(5500)', timeout=30)
 
 
@@ -94,7 +94,7 @@ def test_moving_on_forgets_the_waiting_move(matrix):
     builtin('SetFocus(5522)')
     wait_for('Control.HasFocus(5522)')
     action('select', delay=0)
-    action('left', delay=0)
+    action('left')
     wait_for('String.IsEmpty(Window(Home).Property(nc.info.enter))', timeout=3)
     wait_for('String.IsEqual(Container(5500).ListItem(0).Property(param.info),cast) + !Container(5500).IsUpdating', timeout=15)
     assert _true('Control.HasFocus(5521)')

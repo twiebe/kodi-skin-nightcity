@@ -69,7 +69,7 @@ def _play(path):
     rpc('Player.Open', {'item': {'file': path}})
     wait_for('Player.HasVideo', timeout=15)
     wait_for('Window.IsActive(fullscreenvideo)')
-    action('osd', delay=1)
+    action('osd')
     wait_for('Window.IsActive(VideoOSD.xml)')
     wait_for('!String.IsEmpty(Window(Home).Property(nc.chapters.file))')
 

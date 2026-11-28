@@ -26,7 +26,7 @@ def close_osd():
 def test_skip_forward_goes_to_the_next_chapter(tracks):
     chapter = int(info('Player.Chapter')['Player.Chapter'])
     focus(611)
-    action('select', delay=1)
+    action('select')
     wait_for('Integer.IsGreater(Player.Chapter,{})'.format(chapter))
 
 

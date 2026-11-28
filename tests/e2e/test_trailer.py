@@ -56,7 +56,7 @@ def _open(movieid):
 
 def test_trailer_plays_over_the_page_and_back_ends_it_on_its_button(trailer):
     _open(trailer)
-    action('select', delay=0)
+    action('select')
     wait_for('Player.HasVideo + ' + OVER_THE_PAGE, timeout=20)
     assert info('System.CurrentControlId')['System.CurrentControlId'] == '9099'
     time.sleep(1)
@@ -73,7 +73,7 @@ def test_trailer_plays_over_the_page_and_back_ends_it_on_its_button(trailer):
 
 def test_trailer_that_ends_hands_the_page_back(trailer):
     _open(trailer)
-    action('select', delay=0)
+    action('select')
     wait_for('Player.HasVideo + ' + OVER_THE_PAGE, timeout=20)
     # the stop key, or the end of the trailer: the same for the page
     rpc('Player.Stop', {'playerid': 1})
@@ -94,7 +94,7 @@ def test_trailer_in_a_chain_keeps_the_chain(trailer):
     wait_for('Control.IsVisible(9008)', timeout=20)
     builtin('SetFocus(9008)')
     wait_for('Control.HasFocus(9008)')
-    action('select', delay=0)
+    action('select')
     wait_for('Player.HasVideo + ' + OVER_THE_PAGE, timeout=20)
     action('back')
     wait_for('!Player.HasVideo', timeout=10)
@@ -113,7 +113,7 @@ def test_trailer_plays_in_the_player_when_the_refresh_rate_follows_the_video(tra
     """Kodi switches the display to the trailer's frame rate only in its player window: there it
     plays, and the page opens again after it, on the trailer button."""
     _open(trailer)
-    action('select', delay=0)
+    action('select')
     wait_for('Player.HasVideo + Window.IsActive(fullscreenvideo) + !Window.IsActive(movieinformation)', timeout=20)
     action('stop')
     wait_for('!Player.HasMedia', timeout=10)
@@ -128,7 +128,7 @@ def test_back_on_the_trailer_in_the_player_stops_it(trailer, refresh_rate_follow
     builtin('NotifyAll(nightcity,home_keymap)')
     time.sleep(1)
     _open(trailer)
-    action('select', delay=0)
+    action('select')
     wait_for('Player.HasVideo + Window.IsActive(fullscreenvideo) + !Window.IsActive(movieinformation)', timeout=20)
     time.sleep(1)
     rpc('Input.ButtonEvent', {'button': 'backspace', 'keymap': 'KB'})

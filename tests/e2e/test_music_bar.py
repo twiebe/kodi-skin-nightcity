@@ -76,10 +76,10 @@ def music(home):
 
 
 def _to_bar(view=50):
-    action('right', delay=0.2)
+    action('right')
     _focus_is(2)
     wait_for(READY, timeout=10)
-    action('right', delay=0.2)
+    action('right')
     _focus_is(BAR)
 
 
@@ -103,22 +103,22 @@ def test_right_goes_list_menu_bar_and_the_parent_folder_is_no_group(music):
 def test_down_moves_a_group_and_the_list_follows(music):
     letters = _artists()
     _to_bar()
-    action('down', delay=0.2)
+    action('down')
     _label_is(letters[1])
     _current_is(2)
     _focus_is(BAR)
     for i in range(2, len(letters)):
-        action('down', delay=0.2)
+        action('down')
         _label_is(letters[i])
         _current_is(i + 1)
-    action('down', delay=0.3)  # the end stops it
+    action('down')  # the end stops it
     _label_is(letters[-1])
 
 
 def test_ok_goes_to_the_first_title_of_the_group(music):
     letters = _artists()
     _to_bar()
-    action('down', delay=0.2)
+    action('down')
     _label_is(letters[1])
     action('select')
     _focus_is(50)
@@ -128,12 +128,12 @@ def test_ok_goes_to_the_first_title_of_the_group(music):
 def test_left_stays_there_by_way_of_the_menu(music):
     letters = _artists()
     _to_bar()
-    action('down', delay=0.2)
+    action('down')
     _label_is(letters[1])
-    action('left', delay=0.2)
+    action('left')
     _focus_is(2)
     _current_is(2)
-    action('left', delay=0.2)
+    action('left')
     _focus_is(50)
     _current_is(2)
 
@@ -144,10 +144,10 @@ def test_back_returns_to_where_it_came_from_in_the_same_folder(music):
     _current_is(1)
     _to_bar()
     _label_is(letters[0])
-    action('down', delay=0.2)
+    action('down')
     _label_is(letters[1])
     _current_is(2)
-    action('back', delay=0.3)
+    action('back')
     _focus_is(50)
     _current_is(1)
     assert _holds('String.IsEqual(Container.FolderPath,musicdb://artists/)')
@@ -156,7 +156,7 @@ def test_back_returns_to_where_it_came_from_in_the_same_folder(music):
 def test_escape_on_the_bar_is_back_and_on_the_list_leaves_the_window(music):
     letters = _artists()
     _to_bar()
-    action('down', delay=0.2)
+    action('down')
     _label_is(letters[1])
     rpc('Input.ButtonEvent', {'button': 'escape', 'keymap': 'KB'})
     _focus_is(50)
@@ -220,16 +220,17 @@ def test_a_later_group_lands_on_the_top_of_a_long_list(many_albums):
 def test_a_list_of_songs_has_no_bar(music):
     """It would read every song of the library, for a list nobody jumps through."""
     _open('musicdb://songs/', TITLE)
-    action('right', delay=0.2)
+    action('right')
     _focus_is(2)
     time.sleep(1)
-    action('right', delay=0.5)
+    action('right')
     _focus_is(2)
 
 
 def test_year_sort_names_years(music):
     _open('musicdb://albums/', YEAR)
     _to_bar()
+    wait_for('!String.IsEmpty({})'.format(LABEL))  # the bar names its group a frame after the focus
     label = info(LABEL)[LABEL]
     assert label.isdigit() and len(label) == 4, label
     screenshot('music-bar-years')
@@ -238,10 +239,10 @@ def test_year_sort_names_years(music):
 def test_a_sort_without_groups_leaves_the_bar_out(music):
     """An album's tracks: Right stays on the menu."""
     _open('musicdb://albums/1/', TRACK)
-    action('right', delay=0.2)
+    action('right')
     _focus_is(2)
     time.sleep(1)
-    action('right', delay=0.5)
+    action('right')
     _focus_is(2)
 
 
@@ -251,10 +252,10 @@ def test_the_wall_of_cards_has_the_bar_too(music):
     _current_is(5, view=51)
     _to_bar()
     first = info(LABEL)[LABEL]
-    action('up', delay=0.2)
+    action('up')
     wait_for('!String.IsEqual({},{})'.format(LABEL, first), timeout=5)
     wait_for('!Integer.IsEqual(Container(51).CurrentItem,5)', timeout=5)
     screenshot('music-bar-wall')
-    action('back', delay=0.3)
+    action('back')
     _focus_is(51)
     _current_is(5, view=51)

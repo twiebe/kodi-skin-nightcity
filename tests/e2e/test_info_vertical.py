@@ -36,12 +36,12 @@ def _focus_is(cid, timeout=10):
 
 
 def _up(cid, timeout=10):
-    action('up', delay=0.6)
+    action('up')
     _focus_is(cid, timeout)
 
 
 def _down(cid, timeout=10):
-    action('down', delay=0.6)
+    action('down')
     _focus_is(cid, timeout)
 
 
@@ -149,7 +149,7 @@ def test_episode_walk_down_to_the_credits_and_up_to_the_menu(breaking_bad):
     _up(5200)
     _up(9001)
     screenshot('vertical-4-back-at-the-top')
-    action('up', delay=1)
+    action('up')
     wait_for('!Window.IsActive(movieinformation)', timeout=10)
     _focus_is(row)
     assert _label('Container({}).ListItem.Label'.format(row)) == SHOW
@@ -158,7 +158,7 @@ def test_episode_walk_down_to_the_credits_and_up_to_the_menu(breaking_bad):
     for _ in range(6):
         if _label('System.CurrentControlId') == '9551':
             break
-        action('up', delay=0.8)
+        action('up')
     _focus_is(9551)
     screenshot('vertical-6-spotlight')
     _up(9103)
@@ -187,7 +187,7 @@ def test_episode_credits_follow_the_selected_episode(breaking_bad):
     # crew tab: up to the tabs, right loads the episode's crew, OK goes down once it is in
     _up(5521)  # the cast tab of the tab row 5520
     action('right', delay=0.4)
-    action('select', delay=0.5)
+    action('select')
     wait_for('String.IsEqual(Window(Home).Property(nc.info.tab),crew)')
     wait_for('!Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0)', timeout=15)
     _focus_is(5500)
@@ -237,7 +237,7 @@ def _down_opens(cid, position):
         wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),{})'.format(position), timeout=8)
     except AssertionError:
         wait_for('!Container({}).IsUpdating'.format(cid), timeout=30)
-        action('down', delay=0)
+        action('down')
         wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),{})'.format(position), timeout=15)
 
 
@@ -283,7 +283,7 @@ def test_movie_up_from_the_top_goes_back(matrix):
     _down(5500)
     _up(5521)  # the cast tab of the tab row 5520
     _up(9001)
-    action('up', delay=1)
+    action('up')
     wait_for('!Window.IsActive(movieinformation)', timeout=10)
     assert _true('Window.IsActive(home)')
 

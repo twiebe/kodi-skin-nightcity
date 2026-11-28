@@ -70,7 +70,7 @@ def test_stop_after_an_episode_from_all_shows_brings_back_its_info_page(kdev_sho
     wait_for('!String.IsEmpty(Window(Home).Property(nc.info.ready))', timeout=15)
     assert _label('Container(5100).ListItem.Episode') == str(second['episode'])
     # Back from it is the library window again, on the show
-    action('back', delay=1)
+    action('back')
     wait_for('Window.IsActive(1110) + !Window.IsVisible(movieinformation)')
     assert _label('Container({}).ListItem.DBID'.format(GRID)) == str(tvshowid)
 

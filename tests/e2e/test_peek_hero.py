@@ -80,7 +80,6 @@ def test_the_hero_shows_where_down_lands(still):
         if true('Control.HasFocus(9010)'):
             break
         rpc('Input.Up')
-        time.sleep(0.3)
     wait_for('Control.HasFocus(9010) + Control.IsVisible({})'.format(group))
     # the hero shows the title the cursor left, not the first one
     assert label('Container({}).ListItem.Label'.format(row)) == title
@@ -114,7 +113,7 @@ def test_left_and_right_only_move_between_the_buttons(still):
     title = label('Container({}).ListItem.Label'.format(row))
     action('left', delay=0.5)
     assert true('Control.HasFocus(9010)')
-    action('right', delay=0.5)
+    action('right')
     wait_for('Control.HasFocus(9011)')
     action('right', delay=0.5)
     assert true('Control.HasFocus(9011) + Control.IsVisible({})'.format(group))

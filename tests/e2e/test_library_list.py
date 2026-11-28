@@ -201,7 +201,7 @@ def test_the_filter_dialog_narrows_the_grid_and_the_header_says_so(library):
     action('select')
     _select_dialog()
     _group(2)  # resolution, after the watched state and the genre
-    action('select', delay=1)
+    action('select')
     wait_for('Window.IsActive(selectdialog) + Integer.IsEqual(Container(3).NumItems,4)')
     action('select')  # 4K
     builtin('SetFocus(5)')  # OK of the multi-select
@@ -209,7 +209,7 @@ def test_the_filter_dialog_narrows_the_grid_and_the_header_says_so(library):
     action('select', delay=1)
     _select_dialog()  # the groups again, the choice made
     wait_for('!String.IsEmpty(Window(Home).Property(nc.libfilter.movies.path))')
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
     _count_is(1)  # Container(5000) answers for the window on top: only now
     assert _titles() == [ALPHA]
@@ -228,10 +228,10 @@ def test_the_filter_dialog_narrows_the_grid_and_the_header_says_so(library):
     wait_for('Control.HasFocus(14)')
     # Kodi writes its yes/no labels into 10 to 12 of every dialog box (GUIDialogBoxBase): not there
     wait_for('!String.IsEmpty(Control.GetLabel(14))')
-    action('select', delay=1)
+    action('select')
     wait_for('String.IsEmpty(Window(Home).Property(nc.libfilter.movies.path))')
     _select('Window.IsActive(selectdialog) + Control.IsVisible(6) + !Control.IsVisible(14)')  # the groups again
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
     _count_is(3)
     assert '4K' not in _header()
@@ -268,7 +268,7 @@ def test_shows_filter_by_genre_and_studio(library):
     _select_dialog()
     wait_for('Integer.IsEqual(Container(6).NumItems,3) + !Control.IsVisible(14)')  # watched state, genre and studio, nothing chosen yet: no Clear
     _group(2)
-    action('select', delay=1)
+    action('select')
     wait_for('Window.IsActive(selectdialog) + Integer.IsEqual(Container(3).NumItems,1)')
     action('select')
     builtin('SetFocus(5)')
@@ -276,7 +276,7 @@ def test_shows_filter_by_genre_and_studio(library):
     action('select', delay=1)
     _select_dialog()
     wait_for('!String.IsEmpty(Window(Home).Property(nc.libfilter.tvshows.path))')
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
     _count_is(1)
     assert 'Kdev Network' in _header() or 'KDEV NETWORK' in _header(), _header()
@@ -313,7 +313,7 @@ def test_left_takes_the_filter_dialogs_up_a_level_with_the_choice(library):
     _select_dialog()
     wait_for('Control.IsVisible(9) + !Control.IsVisible(7)')  # the groups: their OK only
     _group(2)
-    action('select', delay=1)  # resolution
+    action('select')  # resolution
     wait_for('Window.IsActive(selectdialog) + Integer.IsEqual(Container(3).NumItems,4)')
     wait_for('Control.IsVisible(5) + !Control.IsVisible(7) + !Control.IsVisible(9)')  # Kodi's OK only
     action('select')  # 4K
@@ -323,7 +323,7 @@ def test_left_takes_the_filter_dialogs_up_a_level_with_the_choice(library):
     _select_dialog()
     wait_for('Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(14)')  # the groups again, the choice taken
     wait_for('!String.IsEmpty(Window(Home).Property(nc.libfilter.movies.path))')
-    action('left', delay=1)
+    action('left')
     wait_for('!Window.IsActive(selectdialog) + String.IsEmpty(Window(Home).Property(nc.select.ok))')
     _count_is(1)
     assert _titles() == [ALPHA]
@@ -366,7 +366,7 @@ def test_the_genre_group_lists_the_librarys_genres(library):
     action('left', delay=1)  # confirms, back to the groups
     _select('Window.IsActive(selectdialog) + !Control.IsVisible(5)')
     wait_for('!String.IsEmpty(Window(Home).Property(nc.libfilter.movies.path))')
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
     _count_is(2)
     assert _titles() == [ALPHA, BETA]
@@ -389,7 +389,7 @@ def test_right_enters_the_group_of_the_filters_list(library):
     assert true('Control.HasFocus(3) + Control.IsVisible(5)')
     action('back', delay=1)
     _select('Window.IsActive(selectdialog) + !Control.IsVisible(5)')
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
 
 
@@ -405,7 +405,7 @@ def test_up_from_the_button_goes_back_to_the_list(library):
     wait_for('Control.HasFocus(9)')
     action('up')
     wait_for('Control.HasFocus(6)')
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
 
 
@@ -419,7 +419,7 @@ def test_up_from_the_buttons_of_any_select_dialog(home):
     wait_for('ControlGroup(9001).HasFocus()')
     action('up')
     wait_for('Control.HasFocus({})'.format(shown))
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
     builtin('Skin.Reset(nc.test.a)')
     builtin('Skin.Reset(nc.test.b)')
@@ -433,7 +433,7 @@ def test_movies_sort_by_runtime(library):
     _open()
     builtin('SetFocus({})'.format(SORT))
     wait_for('Control.HasFocus({})'.format(SORT))
-    action('select', delay=1)
+    action('select')
     wait_for('String.IsEqual(Skin.String(nc.sort),time)')
     _count_is(3)
     wait_for('String.IsEqual(Container({}).ListItemAbsolute(0).Label,{})'.format(GRID, BETA))
@@ -454,7 +454,7 @@ def test_shows_take_a_sort_by_runtime_for_the_title(library):
     assert 'runtime' not in label.lower(), label
     builtin('SetFocus({})'.format(SORT))
     wait_for('Control.HasFocus({})'.format(SORT))
-    action('select', delay=1)
+    action('select')
     wait_for('String.IsEqual(Skin.String(nc.sort),year)')
 
 
@@ -496,7 +496,7 @@ def test_the_details_dialog_chooses_what_a_row_shows(library):
     builtin('SetFocus(3,2,absolute)')  # rating
     wait_for('Integer.IsEqual(Container(3).CurrentItem,3)')
     action('select')
-    action('left', delay=1)
+    action('left')
     wait_for('!Window.IsActive(selectdialog) + String.IsEqual(Skin.String(nc.libdetails.movies),runtime.rating.res.channels)')
     label = info('Control.GetLabel({})'.format(DETAILS))['Control.GetLabel({})'.format(DETAILS)].lower()
     assert 'rating' in label, label
@@ -505,7 +505,7 @@ def test_the_details_dialog_chooses_what_a_row_shows(library):
     _details_dialog()
     assert _ticked(7) == [1, 2, 3, 6]
     action('select')  # year on
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
     wait_for('!Window.IsActive(selectdialog) + String.IsEqual(Skin.String(nc.libdetails.movies),runtime.rating.res.channels)')
 
@@ -520,7 +520,7 @@ def test_every_detail_and_none(library):
         action('select')
     builtin('SetFocus(5)')
     wait_for('Control.HasFocus(5)')
-    action('select', delay=1)
+    action('select')
     wait_for('!Window.IsActive(selectdialog) + String.IsEqual(Skin.String(nc.libdetails.movies),year.runtime.rating.res.hdr.audio.channels)')
     builtin('SetFocus({},0,absolute)'.format(GRID))
     wait_for('Control.HasFocus({})'.format(GRID))
@@ -531,7 +531,7 @@ def test_every_detail_and_none(library):
         builtin('SetFocus(3,{},absolute)'.format(i))
         wait_for('Integer.IsEqual(Container(3).CurrentItem,{})'.format(i + 1))
         action('select')
-    action('left', delay=1)
+    action('left')
     wait_for('!Window.IsActive(selectdialog) + String.IsEqual(Skin.String(nc.libdetails.movies),none)')
     label = info('Control.GetLabel({})'.format(DETAILS))['Control.GetLabel({})'.format(DETAILS)].lower()
     assert 'none' in label, label
@@ -548,7 +548,7 @@ def test_shows_have_their_own_details(library):
     builtin('SetFocus(3,2,absolute)')  # seasons
     wait_for('Integer.IsEqual(Container(3).CurrentItem,3)')
     action('select')
-    action('left', delay=1)
+    action('left')
     wait_for('!Window.IsActive(selectdialog) + String.IsEqual(Skin.String(nc.libdetails.tvshows),year.seasons.episodes)')
     assert true('String.IsEmpty(Skin.String(nc.libdetails.movies))')
     screenshot('library-details-shows')
@@ -666,7 +666,7 @@ def test_the_watched_group_comes_first_and_filters_the_grid(watched):
     action('left', delay=1)  # confirms, back to the groups
     _select('Window.IsActive(selectdialog) + !Control.IsVisible(5)')
     wait_for('!String.IsEmpty(Window(Home).Property(nc.libfilter.movies.path))')
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(selectdialog)')
     _count_is(2)
     assert _titles() == [BETA, MATRIX]

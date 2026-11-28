@@ -43,7 +43,7 @@ def test_osd_hides_while_playing_stays_while_paused(autohide, tracks):
     assert not cond('Window.IsActive(videobookmarks)')['Window.IsActive(videobookmarks)']
     # paused, the OSD stays (an OSD key during its close animation would close it again)
     time.sleep(0.5)
-    action('osd', delay=1)
+    action('osd')
     wait_for('Window.IsActive(videoosd)')
     action('pause')
     wait_for('Player.Paused')
@@ -120,6 +120,7 @@ def test_delay_slider(home):
         assert skin_string('nc.osd.hide.secs') == '8'
         action('select')
         wait_for('!String.IsEmpty(Window.Property(nc.hp.slide))')
+        # 0.6 s: the slider writes its value through the skin's script, a right before it did is lost
         for _ in range(2):
             action('right', delay=0.6)
         wait_for('String.IsEqual(Skin.String(nc.osd.hide.secs),10)')
@@ -178,7 +179,7 @@ def test_osd_stays_in_the_chapter_panel(autohide, tracks):
 
 
 def test_osd_stays_in_the_cast_row(autohide, playing):
-    action('osd', delay=1)
+    action('osd')
     wait_for('Window.IsActive(videoosd)')
     action('down')
     wait_for('Window.IsActive(1141)')

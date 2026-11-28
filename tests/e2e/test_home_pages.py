@@ -46,7 +46,7 @@ def test_fast_switching(home_page):
     focus(9101)
     # Movies, Shows, Music (only with music in the library), Search
     tabs = [9102, 9103] + ([9107] if visible(9107) else []) + [9104]
-    action(*['right'] * len(tabs), delay=0.15)
+    action(*['right'] * len(tabs))
     wait_for('Control.HasFocus(9104)')
     assert page() == 'search'
     assert visible(9710)

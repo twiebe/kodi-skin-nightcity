@@ -36,7 +36,7 @@ def movie_list(home):
 
 
 def test_contextmenu(movie_list):
-    action('contextmenu', delay=1)
+    action('contextmenu')
     wait_for('Window.IsActive(contextmenu)')
     # one Left hint, the one of its number of entries
     shown = [n for n in range(1, 19) if cond('Control.IsVisible({})'.format(9100 + n))['Control.IsVisible({})'.format(9100 + n)]]
@@ -57,12 +57,12 @@ def test_file_manager_left_moves_between_panes_and_leaves(home):
     assert cond('Control.HasFocus(21)')['Control.HasFocus(21)']
     action('left', delay=0.5)
     assert cond('Control.HasFocus(20) + Window.IsActive(filemanager)')['Control.HasFocus(20) + Window.IsActive(filemanager)']
-    action('left', delay=1)
+    action('left')
     wait_for('!Window.IsActive(filemanager)')
 
 
 def test_yesno(movie_list):
-    action('delete', delay=1)
+    action('delete')
     wait_for('Window.IsActive(yesnodialog)')
     screenshot('yesno')
     action('back', delay=1)
@@ -107,7 +107,7 @@ def test_settings_dropdown_marks_value(home):
             action('down', delay=0.4)
         else:
             raise AssertionError('no Colours setting')
-        action('select', delay=1)
+        action('select')
         wait_for('Window.IsActive(selectdialog)')
         wait_for('Container(3).ListItem.IsSelected')
         # Left goes back in Kodi's own selects too, named

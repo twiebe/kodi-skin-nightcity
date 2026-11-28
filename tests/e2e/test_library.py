@@ -59,7 +59,7 @@ def test_info_dialog(movies):
 
 def test_play_from_info(movies):
     focus_first_movie()
-    action('info', delay=1)
+    action('info')
     wait_for('Window.IsActive(DialogVideoInfo.xml)')
     # Control.* booleans over JSON-RPC look at the window below the dialog, so rely on the
     # dialog's default control (8, play) instead of checking focus.
@@ -84,9 +84,9 @@ def test_view_button_switches_to_wall(movies):
     action('down')
     action('down')
     assert info('System.CurrentControlId')['System.CurrentControlId'] == '9073'
-    action('select', delay=1)
+    action('select')
     wait_for('Control.IsVisible({}) + Control.HasFocus(2)'.format(WALL))
-    action('select', delay=1)
+    action('select')
     wait_for('Control.IsVisible({}) + Control.HasFocus(9073)'.format(LIST))
     action('left')
     wait_for('Control.HasFocus({})'.format(LIST))

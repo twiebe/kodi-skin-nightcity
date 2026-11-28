@@ -142,7 +142,7 @@ def seconds(text):
 def close_returned_info():
     """Playback started from an info page brings it back after the stop: close it again."""
     wait_for('Window.IsActive(movieinformation)', timeout=5)
-    action('back', delay=1)
+    action('back')
     wait_for('!Window.IsActive(movieinformation)')
 
 

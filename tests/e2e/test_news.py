@@ -53,7 +53,7 @@ def test_start_shows_the_news_since_the_version_seen(clean):
     # Don't show again: closes and switches the news off
     action('right')
     assert cond('Control.HasFocus(1185)')['Control.HasFocus(1185)']
-    action('select', delay=0.5)
+    action('select')
     wait_for('!Window.IsVisible(1180)')
     assert cond('Skin.HasSetting(nc.news.off)')['Skin.HasSetting(nc.news.off)']
     # switched off, the next start shows nothing
@@ -79,7 +79,7 @@ def test_skin_settings_show_all_news(clean):
     wait_for('Control.IsVisible(900)')
     builtin('SetFocus(912)')
     time.sleep(0.3)
-    action('select', delay=0.5)
+    action('select')
     wait_for('Window.IsVisible(1180)', timeout=15)
     shown = text()
     assert '0.4.49' in shown and '0.4.105' in shown
@@ -94,5 +94,5 @@ def test_skin_settings_show_all_news(clean):
     assert not cond('Container(1181).HasPrevious')['Container(1181).HasPrevious']
     action('up', delay=0.5)
     assert cond('Window.IsVisible(1180) + Control.HasFocus(1184)')['Window.IsVisible(1180) + Control.HasFocus(1184)']
-    action('select', delay=0.5)
+    action('select')
     wait_for('!Window.IsVisible(1180) + Window.IsActive(skinsettings)')

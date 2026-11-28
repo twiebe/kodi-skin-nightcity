@@ -53,7 +53,7 @@ def test_an_update_asks_for_a_restart(noted):
     screenshot('update-prompt')
     action('up', delay=0.5)  # Up does not close it
     assert cond('Window.IsVisible(1181) + Control.HasFocus(1184)')['Window.IsVisible(1181) + Control.HasFocus(1184)']
-    action('back', delay=0.5)  # Back is Cancel
+    action('back')  # Back is Cancel
     wait_for('!Window.IsVisible(1181)')
     time.sleep(4)  # longer than the timer: asked once
     assert not cond('Window.IsVisible(1181)')['Window.IsVisible(1181)']
@@ -64,7 +64,7 @@ def test_a_service_from_before_the_version_asks_once(noted):
     wait_for('Window.IsVisible(1181)', timeout=15)
     assert prop('nc.service.version') == 'old'
     builtin('SetFocus(1187)')
-    action('select', delay=0.5)
+    action('select')
     wait_for('!Window.IsVisible(1181)')
     time.sleep(4)
     assert not cond('Window.IsVisible(1181)')['Window.IsVisible(1181)']

@@ -193,10 +193,34 @@ def cond(*conditions):
     return rpc('XBMC.GetInfoBooleans', {'booleans': list(conditions)})
 
 
-def action(*names, delay=0.3):
+# Kodi drops every action while the topmost modal dialog plays its close animation
+# (CGUIWindowManager::OnAction, "ignoring action"): a visible modal dialog that is not active
+# is closing (HasActiveModalDialog ignores closing ones, HasVisibleModalDialog does not)
+SETTLED = '!System.HasVisibleModalDialog | System.HasActiveModalDialog'
+
+
+# two frames at kodi-dev's 30 a second (KODI_FPS_CAP): Control.IsVisible and the labels a
+# control draws are those of the frame drawn last, so what an action changed shows a frame later
+FRAMES = 0.07
+
+
+def settle():
+    """Return once Kodi has handled what was sent before, no dialog is closing and a frame with
+    it was drawn. The info booleans are read on Kodi's main thread through its message queue
+    (TMSG_GUI_INFOBOOL), behind the actions Input.ExecuteAction posted there: the answer comes
+    after they ran."""
+    wait_for(SETTLED)
+    time.sleep(FRAMES)
+
+
+def action(*names, delay=0):
+    """Send each action once Kodi handled the one before and no dialog is closing (settle).
+    DELAY: a pause after each, for what Kodi does later on its own (a timer, a script)."""
     for name in names:
         rpc('Input.ExecuteAction', {'action': name})
-        time.sleep(delay)
+        settle()
+        if delay:
+            time.sleep(delay)
 
 
 def kdev(*args):
@@ -746,12 +770,16 @@ def home():
     for _ in range(5):
         if not cond('System.HasActiveModalDialog')['System.HasActiveModalDialog']:
             break
-        action('back', delay=1)
+        action('back')
+        try:  # a dialog takes a moment to close; a page or a dialog under it answers back too
+            wait_for('!System.HasActiveModalDialog', timeout=1)
+        except AssertionError:
+            pass
     players = rpc('Player.GetActivePlayers')
     for player in players:  # video 1, music 0
         rpc('Player.Stop', {'playerid': player['playerid']})
     if players:
-        time.sleep(1)
+        wait_for('!Player.HasMedia', timeout=15)
     builtin('ReplaceWindow(Home)')
     wait_for('Window.IsActive(home)')
     # nc.page outlives the window, so a test that ends on another page would hide the home rows

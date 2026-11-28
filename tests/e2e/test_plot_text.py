@@ -110,7 +110,7 @@ def test_a_long_biography_opens_in_the_viewer(matrix):
 
 def test_up_from_the_buttons_steps_back_in_the_chain(matrix):
     _person_page(matrix)
-    action('up', delay=1)
+    action('up')
     wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),1)', timeout=15)
     wait_for('Window.IsActive(movieinformation) + String.IsEqual(ListItem.DBID,{})'.format(matrix), timeout=20)
 
@@ -118,7 +118,7 @@ def test_up_from_the_buttons_steps_back_in_the_chain(matrix):
 def test_up_from_the_text_button_leaves_too(matrix):
     _person_page(matrix)
     _to_button()
-    action('up', delay=1)
+    action('up')
     wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),1)', timeout=15)
 
 
@@ -134,7 +134,7 @@ def test_a_short_plot_has_the_button_and_up_leaves(matrix):
     action('back')
     wait_for('!Window.IsActive(textviewer)', timeout=10)
     _focus_is(BUTTON)
-    action('up', delay=1)
+    action('up')
     wait_for('!Window.IsActive(movieinformation)', timeout=10)
     assert cond('Window.IsActive(home)')['Window.IsActive(home)']
 
@@ -143,7 +143,7 @@ def test_the_next_page_opens_on_play_after_leaving_by_the_button(matrix):
     """The row keeps its last focused button over closing the page unless told otherwise."""
     _matrix_page(matrix)
     _to_button()
-    action('up', delay=1)
+    action('up')
     wait_for('!Window.IsActive(movieinformation)', timeout=10)
     _matrix_page(matrix)  # asserts the focus on play
 
@@ -166,7 +166,7 @@ def test_no_plot_has_no_button(matrix):
     assert _label('ListItem.Plot') == ''
     assert not cond('Control.IsVisible({})'.format(BUTTON))['Control.IsVisible({})'.format(BUTTON)]
     screenshot('plot-movie-empty')
-    action('up', delay=1)
+    action('up')
     wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),2)', timeout=15)
 
 
@@ -203,7 +203,7 @@ def test_the_viewer_pages_and_up_on_the_first_page_closes_it(long_plot):
     pages = int(_label('Container(5).NumPages'))
     assert pages >= 3
     assert _label(VIEWER_PAGE) == '1'
-    action('down', delay=0.6)
+    action('down')
     wait_for('String.IsEqual({},2)'.format(VIEWER_PAGE), timeout=5)
     # Down at the end does nothing
     for _ in range(pages):
@@ -216,7 +216,7 @@ def test_the_viewer_pages_and_up_on_the_first_page_closes_it(long_plot):
         if not cond('Container(5).HasPrevious')['Container(5).HasPrevious']:
             break
         before = _label(VIEWER_PAGE)
-        action('up', delay=0.6)
+        action('up')
         wait_for('Integer.IsLess({},{})'.format(VIEWER_PAGE, before), timeout=5)
         assert cond(VIEWER)[VIEWER]
     assert _label(VIEWER_PAGE) == '1'
@@ -229,7 +229,7 @@ def test_the_viewer_pages_and_up_on_the_first_page_closes_it(long_plot):
 def test_ok_left_and_right_close_the_viewer(long_plot, key):
     _matrix_page(long_plot)
     _open_viewer()
-    action('down', delay=0.6)
+    action('down')
     wait_for('String.IsEqual({},2)'.format(VIEWER_PAGE), timeout=5)  # also from a later page
     # Left names the way back
     assert cond('Control.IsVisible(9059)')['Control.IsVisible(9059)']

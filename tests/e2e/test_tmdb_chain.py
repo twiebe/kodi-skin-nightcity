@@ -176,7 +176,7 @@ def test_the_manager_says_when_it_saw_the_page(matrix):
     after Back, and nothing once the chain ended."""
     _info_and_person(matrix)
     assert info('Window(Home).Property(TMDbHelper.Position.Seen)')['Window(Home).Property(TMDbHelper.Position.Seen)'] == '2'
-    action('back', delay=0)
+    action('back')
     wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),1)', timeout=10)
     wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position.Seen),1)', timeout=10)
     builtin('SetProperty(TMDbHelper.Command,exit,home)')
@@ -211,7 +211,7 @@ def test_info_cast_opens_person_then_movie_and_back(matrix):
 def _open_cast_row():
     action('osd', delay=1.5)
     assert _true('Window.IsActive(videoosd)')
-    action('down', delay=1)  # straight to cast & crew
+    action('down')  # straight to cast & crew
     wait_for('Window.IsActive(1141)')
     wait_for('Integer.IsGreater(Container(6501).NumItems,0)', timeout=15)
 
@@ -240,7 +240,7 @@ def test_osd_cast_row_to_person_and_up_returns_to_the_row(matrix):
     assert not _true('Control.IsVisible(9004) + Control.IsVisible(9063)')
     time.sleep(1.5)  # TMDb Helper polls for the page every half second
     screenshot('tmdb-osd-person')
-    action('up', delay=1)
+    action('up')
     wait_for(IDLE, timeout=20)
     wait_for('Window.IsActive(1141) + Control.HasFocus(6501)', timeout=10)
     assert info('Container(6501).ListItem.Label')['Container(6501).ListItem.Label'] == person
@@ -326,7 +326,7 @@ def _info_and_person(matrix, crew_index=None):
     wait_for(loaded.format('cast'), timeout=15)
     if crew_index is not None:
         builtin('SetFocus(5522)')
-        action('select', delay=0.5)
+        action('select')
         wait_for('String.IsEqual(Window(Home).Property(nc.info.tab),crew) + ' + loaded.format('crew'), timeout=15)
     builtin('SetFocus(5500,{},absolute)'.format(crew_index or 0))
     action('select')
@@ -344,10 +344,10 @@ def test_credits_tab_applies_on_focus(matrix):
     wait_for(loaded.format('cast'), timeout=15)
     builtin('SetFocus(5521)')
     wait_for('Control.HasFocus(5521)')
-    action('right', delay=0)
+    action('right')
     wait_for('String.IsEqual(Window(Home).Property(nc.info.tab),crew) + ' + loaded.format('crew'), timeout=15)
     screenshot('tmdb-crew-on-focus')
-    action('left', delay=0)
+    action('left')
     wait_for('String.IsEqual(Window(Home).Property(nc.info.tab),cast) + ' + loaded.format('cast'), timeout=15)
     assert _true('Control.HasFocus(5521)')
 
@@ -360,12 +360,12 @@ def test_person_tabs_apply_on_focus_after_back_from_a_title(matrix):
     builtin('SetFocus(5510,0,absolute)')
     _click_opens(5510, 3)
     _page(3)
-    action('back', delay=0)
+    action('back')
     wait_for('Window.IsActive(movieinformation) + String.IsEqual(ListItem.Property(tmdb_type),person)', timeout=15)
     _back_in(5510)
     builtin('SetFocus(5523)')
     wait_for('Control.HasFocus(5523)')
-    action('right', delay=0)
+    action('right')
     wait_for('String.IsEqual(Window(Home).Property(nc.info.tab),tv) + '
              'String.IsEqual(Container(5510).ListItem(0).Property(param.info),stars_in_tvshows)', timeout=30)
 
@@ -500,7 +500,7 @@ def test_click_right_after_leaving_a_chain_opens_the_next(matrix):
     builtin('NotifyAll(nightcity,info:movie:{})'.format(matrix))
     wait_for('Window.IsActive(movieinformation) + Integer.IsGreater(Container(5500).NumItems,0) + !Container(5500).IsUpdating', timeout=20)
     builtin('SetFocus(5500,0,absolute)')
-    action('select', delay=0)
+    action('select')
     wait_for(RUNNING, timeout=10)  # a short chain: page, then close all
     _page(2)
     builtin('SetProperty(TMDbHelper.Command,exit,home)')
@@ -541,7 +541,7 @@ def test_up_steps_back_through_the_chain(matrix):
     time.sleep(1.5)
     builtin('SetFocus(9000)')
     wait_for('ControlGroup(9000).HasFocus()', timeout=10)
-    action('up', delay=1)
+    action('up')
     wait_for(IDLE, timeout=20)
     wait_for('Window.IsActive(home) + String.IsEqual(Window(Home).Property(nc.page),movies)', timeout=10)
 
@@ -718,7 +718,7 @@ def test_after_an_osd_chain_up_from_the_cast_row_lands_on_the_controls(matrix, l
     if leave == 'up':
         _up_past_the_text()
     else:
-        action('back', delay=1)
+        action('back')
     wait_for(IDLE, timeout=20)
     # on the second person: the row is back and the script set the focus (osd_back)
     wait_for('Window.IsActive(1141) + Control.HasFocus(6501) + Integer.IsEqual(Container(6501).CurrentItem,2)', timeout=20)
@@ -733,10 +733,10 @@ def test_up_right_after_an_osd_chain_stays_on_the_tabs(matrix):
     focus on the person left (osd_back). An Up in that moment moves on to the tabs and stays there:
     the script used to pull the focus back down to the list."""
     _osd_chain_from_the_second_person(matrix)
-    action('up', delay=0)  # off the page
+    action('up')  # off the page
     wait_for('Window.IsActive(1141) + Control.HasFocus(6501)', timeout=20)
     assert not _true('String.IsEmpty(Window(Home).Property(nc.osd.chain))'), 'the list reloaded already'
-    action('up', delay=0)
+    action('up')
     wait_for('Control.HasFocus(6521)', timeout=5)
     # the list reloads once the chain is gone; the script waits for that, then sets the focus
     wait_for('String.IsEmpty(Window(Home).Property(nc.osd.chain)) + !Container(6501).IsUpdating + '

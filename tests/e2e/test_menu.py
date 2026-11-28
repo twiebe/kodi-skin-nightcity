@@ -111,7 +111,7 @@ def test_settings_page_opens_settings(home):
     wait_for('Control.HasFocus(9601)')
     action('select')
     wait_for('Window.IsActive(settings) | Window.IsActive(playersettings)')
-    action('back', delay=1)
+    action('back')
     wait_for('Window.IsActive(home)')
     assert page() == 'system'
 
