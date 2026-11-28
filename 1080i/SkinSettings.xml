@@ -227,6 +227,22 @@
                         <label2>$VAR[AllScriptsLabel]</label2>
                         <onclick>NotifyAll(nightcity,all_scripts)</onclick>
                         <onup>602</onup>
+                        <ondown>606</ondown>
+                        <onleft>9005</onleft>
+                        <onright>noop</onright>
+                    </control>
+                    <!-- draft: the phosphor schemes can tint the artwork (Variables.xml ArtTint);
+                         the other schemes show the row disabled -->
+                    <control type="button" id="606">
+                        <top>157</top>
+                        <width>1260</width>
+                        <include>SettingsRowLook</include>
+                        <visible>$EXP[LookAllScripts]</visible>
+                        <enable>$EXP[ArtTintable]</enable>
+                        <label>$LOCALIZE[31787]</label>
+                        <label2>$VAR[ArtTintLabel]</label2>
+                        <onclick>NotifyAll(nightcity,tint_art)</onclick>
+                        <onup>604</onup>
                         <ondown>noop</ondown>
                         <onleft>9005</onleft>
                         <onright>noop</onright>

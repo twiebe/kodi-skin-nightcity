@@ -288,7 +288,7 @@
         <definition>
             <aspectratio scalediffuse="false">scale</aspectratio>
             <fadetime>$PARAM[fadetime]</fadetime>
-            <texture diffuse="$PARAM[mask]" background="true" mipmap="true">$PARAM[image]</texture>
+            <texture diffuse="$PARAM[mask]" colordiffuse="$VAR[ArtTint]" background="true" mipmap="true">$PARAM[image]</texture>
         </definition>
     </include>
 
@@ -301,7 +301,7 @@
         <definition>
             <aspectratio scalediffuse="false">scale</aspectratio>
             <fadetime>$PARAM[fadetime]</fadetime>
-            <texture diffuse="$PARAM[mask]" background="true" mipmap="true">$PARAM[image]</texture>
+            <texture diffuse="$PARAM[mask]" colordiffuse="$VAR[ArtTint]" background="true" mipmap="true">$PARAM[image]</texture>
         </definition>
     </include>
 
@@ -870,8 +870,10 @@
     <!-- The appearance group at the end of the skin settings' main menu category: the colour
          scheme and the Nightcity all languages fontsets of Font.xml -->
     <include name="LookAppearanceRows">
-        <height>177</height>
+        <height>229</height>
     </include>
+    <!-- the colour schemes that can tint the artwork (Variables.xml ArtTint) -->
+    <expression name="ArtTintable">String.IsEqual(Skin.CurrentColourTheme,amberphosphor) | String.IsEqual(Skin.CurrentColourTheme,greenphosphor)</expression>
     <!-- the skin settings offer the Nightcity all languages fontsets of Font.xml -->
     <expression name="LookAllScripts">true</expression>
 

@@ -1859,6 +1859,27 @@ def colours():
         _rpc('Settings.SetSettingValue', setting='lookandfeel.skincolors', value=values[chosen])
 
 
+TINT_ART = ['', 'soft', 'full']  # Skin.String(nc.look.tintart): off, soft, full (Variables.xml ArtTint)
+
+
+def tint_art():
+    """Pick how much the phosphor schemes tint the artwork (skin settings): off, soft or full."""
+    import xbmc
+    current = xbmc.getInfoLabel('Skin.String(nc.look.tintart)')
+    labels = [xbmc.getLocalizedString(n) for n in (16039, 31789, 31788)]
+    chosen = _select(xbmc.getLocalizedString(31787), labels, TINT_ART.index(current) if current in TINT_ART else 0)
+    if chosen < 0:
+        return
+    if TINT_ART[chosen] == current:
+        return
+    if TINT_ART[chosen]:
+        xbmc.executebuiltin('Skin.SetString(nc.look.tintart,{})'.format(TINT_ART[chosen]))
+    else:
+        xbmc.executebuiltin('Skin.Reset(nc.look.tintart)')
+    # the cards of lists keep the colour of their layout until the skin loads anew
+    xbmc.executebuiltin('ReloadSkin()')
+
+
 FONT_ADDON = 'resource.font.nightcity.{}'
 ALL_SCRIPTS = 'Nightcity all languages {}'  # the fontsets of Font.xml whose fonts the font add-ons bring
 FONT_REGIONS = [('jp', 31780), ('sc', 31781), ('tc', 31782)]  # the Han forms, and their names
@@ -3688,7 +3709,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'back_to_start': back_to_start, 'settings_return': settings_return, 'trailer': trailer,
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
-            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts,
+            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'tint_art': tint_art,
             'streams_watch': streams_watch, 'section_pick': section_pick,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,

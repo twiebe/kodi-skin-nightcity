@@ -1526,3 +1526,15 @@ msgstr "Nightcity semua bahasa (Tionghoa Sederhana)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity semua bahasa (Tionghoa Tradisional)"
+
+msgctxt "#31787"
+msgid "Tint artwork"
+msgstr "Warnai gambar"
+
+msgctxt "#31788"
+msgid "Full"
+msgstr "Penuh"
+
+msgctxt "#31789"
+msgid "Soft"
+msgstr "Lembut"

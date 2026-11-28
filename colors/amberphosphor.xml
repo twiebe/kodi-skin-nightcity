@@ -29,4 +29,8 @@
     <color name="scrim">E00A0602</color>
     <color name="video_scrim">D80A0602</color>
     <color name="dim">8C0A0602</color>
+    <!-- artwork under Tint artwork (nc.look.tintart): plain, full and soft; white in schemes without it -->
+    <color name="art_plain">FFFFFFFF</color>
+    <color name="art_tint">FFFFB000</color>
+    <color name="art_soft">FFFFD48A</color>
 </colors>
