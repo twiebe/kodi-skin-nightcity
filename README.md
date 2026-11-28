@@ -59,7 +59,7 @@ The skin keeps these keys in two keymaps in `userdata/keymaps/`, `0_skin.nightci
 
 ## Confuse
 
-This repository also holds Confuse, an experiment: the same skin in a quieter look, with a centred spotlight, calm poster rows, a soft focus glow, colour themes and rounded buttons, inspired by media players on the Apple TV. Confuse is far less mature than Nightcity, and it is not decided yet whether it goes on.
+This repository also holds Confuse, an experiment: the same skin in a quieter look, with a centred spotlight, calm poster rows, a soft focus glow, colour themes and rounded buttons, inspired by media players on the Apple TV. Confuse is paused: it gets no more updates for now, and Kodi marks it as deprecated. It may come back later.
 
 Under the look it is Nightcity: `skins/confuse/` holds only what differs (windows, colours, fonts, images, texts), and the build lays it over Nightcity (`python tools/build.py --skin confuse`). Keys, pages and add-ons work the same, and a test compares what every window does in both skins; `skins/confuse/DEVIATIONS.md` lists where Confuse behaves differently, with the reason. Confuse comes from the twiebe repository too (Look and feel > Skin > Confuse) and needs the same TMDb Helper fork.
 
