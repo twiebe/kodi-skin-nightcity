@@ -65,6 +65,8 @@ def test_timer_does_not_run_in_the_rows_below_the_controls(row):
     PLAYING | {'Control.HasFocus(651)'},
     PLAYING | {'Control.HasFocus(652)'},
     PLAYING | {'Control.HasFocus(653)'},
+    # on Stats (609): its stats for nerds show only while it has the focus
+    PLAYING | {'Control.HasFocus(609)'},
 ])
 def test_timer_does_not_run(change):
     assert not truth(timer().find('start').text, change)
