@@ -1456,6 +1456,8 @@
                 <include content="CutCard">
                     <param name="image" value=""/>
                     <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                    <!-- a group, not a list: Kodi focuses no layout here -->
+                    <param name="zoom" value="Conditional"/>
                     <control type="textbox">
                         <left>16</left>
                         <top>16</top>
