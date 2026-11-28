@@ -117,6 +117,26 @@ def test_pick_a_folder_of_an_add_on(addon, clean):
     screenshot('cr-home')
 
 
+def test_left_leaves_the_section_dialog(clean):
+    """The section dialog of a slot is a level of the skin settings: Left goes back to them, with
+    its hint; Right picks."""
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('SetFocus(9002)')
+    wait_for('String.IsEqual(Window.Property(nc.hp.tab),home)')
+    builtin('SetFocus(225)')
+    wait_for('Control.HasFocus(225)')
+    before = skin('nc.home.slot5')
+    action('select', delay=0.5)
+    wait_for('Window.IsActive(selectdialog) + Control.HasFocus(6)', timeout=15)
+    assert cond('Control.IsVisible(9059)')['Control.IsVisible(9059)']
+    assert cond('Control.IsVisible(9058)')['Control.IsVisible(9058)']
+    screenshot('cr-section-hints')
+    action('left', delay=0.5)
+    wait_for('!Window.IsActive(selectdialog) + Window.IsActive(skinsettings)')
+    assert skin('nc.home.slot5') == before
+
+
 def test_library_folder_shows_at_once(clean):
     builtins('Skin.SetString(nc.home.slot4,custom)', 'Skin.SetString(nc.home.slot4.path,videodb://movies/titles/)',
              'Skin.SetString(nc.home.slot4.label,All films)')

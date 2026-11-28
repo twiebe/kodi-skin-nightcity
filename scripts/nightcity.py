@@ -472,13 +472,12 @@ def genres():
 def genre_pick(kind='movie'):
     """Offer every genre of movies or shows; the chosen one fills the genre row."""
     import xbmc
-    import xbmcgui
     home = _home()
     ranked = sorted(_genres(kind).items(), key=lambda kv: kv[0].lower())
     current = home.getProperty(GENRE_KINDS[kind][2] + '.id')
     preselect = index_of([{'id': str(genreid)} for _, (genreid, _) in ranked], 'id', current)
     labels = ['{}  ({})'.format(label, n) for label, (_, n) in ranked]
-    chosen = xbmcgui.Dialog().select(xbmc.getInfoLabel('$LOCALIZE[31105]'), labels, preselect=preselect)
+    chosen = _select(xbmc.getInfoLabel('$LOCALIZE[31105]'), labels, preselect)
     if chosen >= 0:
         label, (genreid, _) = ranked[chosen]
         _set_genre(home, genreid, label, kind)
@@ -513,7 +512,7 @@ def section_pick(page, n):
         # the custom entry names the folder this slot shows
         items[[key for key, _ in rows].index('custom')].setLabel2(fields[n]['label'])
     current = [key for key, _ in rows].index(slots[n - 1][0])
-    chosen = xbmcgui.Dialog().select('{} {}'.format(text(31231), n), items, preselect=current, useDetails=True)
+    chosen = _select('{} {}'.format(text(31231), n), items, current, details=True)
     if chosen < 0:
         return
     value = rows[chosen][0]
@@ -699,14 +698,15 @@ def _folder_files(path):
         return []
 
 
-def _select(heading, labels):
+def _select(heading, labels, preselect=-1, details=False):
     """A folder dialog: Left one level up, Right one down, Cancel below the list (DialogSelect.xml,
-    nc.select.ok = folder)."""
+    nc.select.ok = folder). The skin's other picks (section, genre, colours) use it too: there Left
+    closes, the level above."""
     import xbmcgui
     home = _home()
     home.setProperty('nc.select.ok', 'folder')
     try:
-        chosen = xbmcgui.Dialog().select(heading, labels)
+        chosen = xbmcgui.Dialog().select(heading, labels, preselect=preselect, useDetails=details)
     finally:
         home.clearProperty('nc.select.ok')
     if home.getProperty('nc.select.cancelled'):
@@ -1802,12 +1802,11 @@ def colours():
     """Pick the colour scheme from the skin settings: Kodi keeps the choice under Interface."""
     import os
     import xbmc
-    import xbmcgui
     import xbmcvfs
     files = os.listdir(xbmcvfs.translatePath('special://skin/colors'))
     current = _rpc('Settings.GetSettingValue', setting='lookandfeel.skincolors')['value']
     values, labels, index = colour_choices(files, current)
-    chosen = xbmcgui.Dialog().select(xbmc.getLocalizedString(14078), labels, preselect=index)
+    chosen = _select(xbmc.getLocalizedString(14078), labels, index)
     if chosen >= 0 and values[chosen] != current:
         _rpc('Settings.SetSettingValue', setting='lookandfeel.skincolors', value=values[chosen])
 
