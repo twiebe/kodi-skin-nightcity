@@ -15,16 +15,31 @@
             <width>1400</width>
             <height>900</height>
             <include>DialogFrame</include>
-            <include content="DialogHeading">
-                <param name="label" value="$LOCALIZE[31726]"/>
-                <param name="kicker" value="$INFO[Window(Home).Property(nc.news.kicker)]"/>
-                <param name="width" value="1320"/>
-            </include>
+            <!-- DialogHeading with more room under the kicker; the kicker's caps sit 2 px right of
+                 their box, so it starts 2 px further left, flush with the heading -->
+            <control type="group">
+                <left>40</left>
+                <top>8</top>
+                <include content="Kicker">
+                    <param name="label" value="$INFO[Window(Home).Property(nc.news.kicker)]"/>
+                    <param name="left" value="-2"/>
+                    <param name="width" value="1320"/>
+                </include>
+                <control type="label">
+                    <top>36</top>
+                    <width>1320</width>
+                    <height>52</height>
+                    <aligny>center</aligny>
+                    <font>font_title</font>
+                    <textcolor>text</textcolor>
+                    <label>$LOCALIZE[31726]</label>
+                </control>
+            </control>
             <control type="textbox" id="1181">
                 <left>40</left>
-                <top>100</top>
+                <top>114</top>
                 <width>1290</width>
-                <height>680</height>
+                <height>666</height>
                 <font>font_small</font>
                 <textcolor>text</textcolor>
                 <pagecontrol>1182</pagecontrol>
@@ -32,9 +47,9 @@
             </control>
             <control type="scrollbar" id="1182">
                 <left>1350</left>
-                <top>100</top>
+                <top>114</top>
                 <width>10</width>
-                <height>680</height>
+                <height>666</height>
                 <orientation>vertical</orientation>
                 <showonepage>false</showonepage>
                 <texturesliderbackground colordiffuse="surface_alt">ui/white.png</texturesliderbackground>
