@@ -187,6 +187,7 @@
         <value condition="Control.HasFocus(714)">$LOCALIZE[31368]</value>
         <value condition="Control.HasFocus(911) | Control.HasFocus(9008)">$LOCALIZE[31729]</value>
         <value condition="Control.HasFocus(912)">$LOCALIZE[31731]</value>
+        <value condition="Control.HasFocus(913)">$LOCALIZE[31741]</value>
         <value condition="Control.HasFocus(621)">$LOCALIZE[31442]</value>
         <value condition="Control.HasFocus(622)">$LOCALIZE[31444]</value>
         <value condition="Control.HasFocus(9007)">$LOCALIZE[31447]</value>
@@ -1216,9 +1217,33 @@
     <variable name="SearchPath_tmdb_tvshows">
         <value condition="String.IsEqual(Window(Home).Property(nc.page),search) + Skin.TimerIsRunning(nc_search_page) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_search_page),2)">$INFO[Window(Home).Property(nc.search.tmdb_tvshows)]</value>
     </variable>
-    <!-- the current colour scheme of the skin; Kodi names the default SKINDEFAULT -->
+    <!-- the current colour scheme of the skin by its name, as the tour's swatches name it; Kodi
+         names the default (colors/defaults.xml) SKINDEFAULT, its name is the look's -->
     <variable name="ColourSchemeLabel">
-        <value condition="String.IsEqual(Skin.CurrentColourTheme,SKINDEFAULT) | String.IsEmpty(Skin.CurrentColourTheme)">$LOCALIZE[571]</value>
+        <value condition="String.IsEqual(Skin.CurrentColourTheme,SKINDEFAULT) | String.IsEqual(Skin.CurrentColourTheme,defaults) | String.IsEmpty(Skin.CurrentColourTheme)">$VAR[DefaultColourName]</value>
+        <value condition="String.IsEqual(Skin.CurrentColourTheme,tokyonight)">Tokyo Night</value>
         <value>[CAPITALIZE]$INFO[Skin.CurrentColourTheme][/CAPITALIZE]</value>
+    </variable>
+    <!-- the tour (Custom_1120_Onboarding.xml): its kicker, the text of each page with its why
+         dimmed, and what OK does on the pages -->
+    <variable name="OnboardKicker">
+        <value condition="String.IsEqual(Window(Home).Property(nc.onboard.mode),settings)">$LOCALIZE[31743]</value>
+        <value>$LOCALIZE[31742]</value>
+    </variable>
+    <variable name="OnboardBody">
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,1)">$LOCALIZE[31762]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,2)">$LOCALIZE[31763]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,3)">$LOCALIZE[31764][CR][CR][COLOR text_dim]$LOCALIZE[31772][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,4)">$LOCALIZE[31765]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,5)">$LOCALIZE[31766][CR][CR][COLOR text_dim]$LOCALIZE[31773][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,6)">$LOCALIZE[31767]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,7)">$LOCALIZE[31768][CR][CR][COLOR text_dim]$LOCALIZE[31774][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,8)">$LOCALIZE[31769][CR][CR][COLOR text_dim]$LOCALIZE[31775][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,9)">$LOCALIZE[31770][CR][CR][COLOR text_dim]$LOCALIZE[31776][/COLOR]</value>
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,10)">$LOCALIZE[31771]</value>
+    </variable>
+    <variable name="OnboardOkHint">
+        <value condition="Integer.IsEqual(Container(1121).CurrentItem,10)">$LOCALIZE[31747]</value>
+        <value>$LOCALIZE[31746]</value>
     </variable>
 </includes>

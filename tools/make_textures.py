@@ -390,6 +390,37 @@ def cal_reset(size=100):
     return icon_restart_app().resize((size, size), Image.LANCZOS)
 
 
+def circle(size):
+    """A white disc (the tour's drawings: the remote's light, the faces of the cast)."""
+    return _supersampled(size, size, lambda d, s: d.ellipse((0, 0, size * s - 1, size * s - 1), fill=255))
+
+
+# the three looks as the tour's last page shows them (Custom_1120_Onboarding.xml): the look's
+# own background, its name and its two accents, coloured here as they are in the other looks
+LOOKS = (('netrunner', 'NETRUNNER', '#05080C', '#5FD8E8', '#FF2A6D'),
+         ('tokyonight', 'TOKYO NIGHT', '#1A1B26', '#7AA2F7', '#F7768E'),
+         ('catppuccin', 'CATPPUCCIN', '#1E1E2E', '#CBA6F7', '#F38BA8'))
+
+
+def look_card(name, bg, a1, a2, width=330, height=96):
+    from PIL import ImageFont
+    s = 4
+    big = Image.new('RGBA', (width * s, height * s), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(big)
+    draw.rectangle((0, 0, width * s - 1, height * s - 1), fill=bg)
+    font = ImageFont.truetype(str(UI.parents[1] / 'fonts' / 'RetroUIWide-SemiBold.ttf'), 18 * s)
+    x = 20 * s
+    for ch in name:
+        draw.text((x, 30 * s), ch, font=font, fill=a1, anchor='lm')
+        x += font.getlength(ch) + 0.14 * 18 * s
+    draw.polygon([(p[0] + 20 * s, p[1] + 52 * s) for p in cut_points(120 * s, 28 * s, 6 * s, ('tr', 'bl'))], fill=a1)
+    draw.rectangle((152 * s, 52 * s, 180 * s - 1, 80 * s - 1), fill=a2)
+    faint = tuple(int(a1[i:i + 2], 16) for i in (1, 3, 5))
+    draw.rectangle((190 * s, 60 * s, 300 * s - 1, 64 * s - 1), fill=faint + (128,))
+    draw.rectangle((190 * s, 70 * s, 260 * s - 1, 74 * s - 1), fill=faint + (77,))
+    return big.resize((width, height), Image.LANCZOS)
+
+
 def main():
     cut(64, 14, line=2).save(UI / 'cut.png')
     icon_power().save(UI / 'qm_power.png')
@@ -463,6 +494,9 @@ def main():
     # invisible track of the played part: without one Kodi draws the fill at its texture's own
     # height and moves it down by half of it; white.png's size, so the fill is scaled like it
     Image.new('RGBA', (8, 8), (255, 255, 255, 0)).save(UI / 'clear.png')
+    circle(64).save(UI / 'circle.png')
+    for name, title, bg, a1, a2 in LOOKS:
+        look_card(title, bg, a1, a2).save(UI / 'look_{}.png'.format(name))
 
 
 if __name__ == '__main__':

@@ -1302,3 +1302,195 @@ msgstr "reproducir"
 msgctxt "#31733"
 msgid "pause"
 msgstr "pausa"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Ver el recorrido"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Las teclas y páginas que hacen distinto a Nightcity, en pocas páginas."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Bienvenido a Nightcity"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Recorrido por Nightcity"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Recordármelo más tarde"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Saltar el recorrido"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "siguiente"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "hecho"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "página anterior"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "página siguiente"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Recorrido omitido"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Puedes iniciar el recorrido cuando quieras en los ajustes del skin: Novedades, Ver el recorrido."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Bienvenido"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Moverse por niveles"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "El cursor decide"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Indicaciones en los bordes"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Atrás, y Atrás mantenido"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "La tecla Inicio y el menú rápido"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "El reproductor"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Inicio, filas y la biblioteca"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Páginas y TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Algunas opciones"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity está hecho para el mando. Las flechas, OK y Atrás llegan a todo, con pocas pulsaciones.[CR][CR]Algunas teclas funcionan distinto que en otros skins de Kodi. Este recorrido las muestra en un minuto.[CR][CR]Derecha u OK para la página siguiente. Puedes volver a este recorrido en los ajustes del skin."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Abajo y Derecha bajan un nivel, Arriba e Izquierda suben un nivel.[CR][CR]Arriba en la fila superior de una página sale de la página.[CR][CR]Abajo en la última fila del reparto o de los títulos abre el que tienes, como OK."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Las pestañas, las temporadas y las páginas de Inicio cambian en cuanto el cursor llega a ellas. No hace falta OK.[CR][CR]OK es solo para lo que sale de la pantalla: reproducir, abrir una página, un diálogo.[CR][CR]En el reproductor, el cursor sobre Subtítulos, Audio, Vídeo o Stats abre su panel."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Discretas indicaciones muestran adónde lleva una tecla: ↑ arriba, ← y → a los lados, ↓ y OK abajo.[CR][CR]Nombran dónde llegas: \"↓ reparto\", \"↑ películas\".[CR][CR]Este recorrido también las tiene, en sus bordes: página anterior, página siguiente, OK siguiente.[CR][CR]Ninguna indicación para Atrás: siempre vuelve atrás."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Atrás vuelve a donde venías, sobre el mismo elemento.[CR][CR]Mantén Atrás para volver directo al punto de partida, por muy lejos que hayas ido por reparto y equipo.[CR][CR]Sobre un vídeo en marcha, Atrás lo detiene."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Inicio abre la primera página de Inicio desde cualquier sitio. Un vídeo en marcha se detiene, la música sigue.[CR][CR]Mantén Inicio para el menú rápido: reloj, tiempo, energía y los ajustes.[CR][CR]El menú rápido también está en Inicio, en el icono junto al reloj."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Sobre el vídeo, Abajo abre los controles y OK pausa. Arriba no hace nada.[CR][CR]Arriba y Abajo ya no saltan capítulos por error. Siguiente y anterior sí lo hacen.[CR][CR]Arriba sobre los controles de reproducción los cierra."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Inicio tiene páginas: inicio, películas, series, música, búsqueda y sistema.[CR][CR]Cada página tiene un spotlight y hasta 12 filas a tu elección: seguir viendo, a continuación, géneros, tendencias de TMDb y más.[CR][CR]O crea una fila propia desde cualquier carpeta: una vista de la biblioteca, una lista, un add-on. Ponle nombre, ordénala, elige su aspecto."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "OK sobre un título abre su página. Reproducir y reanudar están ahí.[CR][CR]El reparto, el equipo y las valoraciones vienen de TMDb Helper. De una persona a sus películas y vuelta, tan lejos como quieras.[CR][CR]Las valoraciones de IMDb, Rotten Tomatoes y Metacritic necesitan una clave gratuita en los ajustes de TMDb Helper."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Elige un aspecto, y dos cosas que puedes cambiar cuando quieras en los ajustes del skin.[CR][CR]Los controles del reproductor se ocultan solos tras 8 segundos."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Por qué: menos pulsaciones, y siempre ves lo que vas a elegir."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Mantener una tecla requiere un mando que envíe teclas de teclado. El mando del televisor (CEC) no puede."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "Estas teclas vienen de keymaps que el skin escribe en tu perfil. Tus propios keymaps ganan donde asignan la misma tecla."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "OK sobre Películas, Series o Música abre toda la biblioteca, con orden y filtro. Filas y páginas: ajustes del skin."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Los tráileres necesitan el add-on de YouTube. El botón de tráiler ofrece instalarlo."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Mostrar el argumento en el reproductor"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "mantener"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "atrás"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "un nivel más abajo"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "un nivel más arriba"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "en la fila superior: sale de la página"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "en la última fila del reparto o de los títulos: lo abre, como OK"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "al panel"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "sobre el vídeo: nada"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "sobre los controles: los cierra"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "una fila propia"

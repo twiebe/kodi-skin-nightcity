@@ -61,10 +61,25 @@
     <timer>
         <name>nc_news</name>
         <description>Show what is new a second after the start</description>
-        <start reset="true">Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(nc.news.pending))</start>
+        <start reset="true">Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(nc.news.pending)) + String.IsEmpty(Window(Home).Property(nc.onboard.pending)) + !Window.IsActive(1120)</start>
         <stop>!Window.IsActive(home) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_news),1)</stop>
         <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1180)">ClearProperty(nc.news.pending,home)</onstop>
         <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1180)">ActivateWindow(1180)</onstop>
+    </timer>
+    <!-- The tour (scripts/nightcity.py onboard_start): a second after Home, once no dialog is up
+         (Kodi's "keep this skin?" after an install, TMDb Helper's install dialogs); while one is,
+         the timer starts again. The state becomes later before the tour opens, so a close without
+         a choice (Back, the Home key, a crash) brings it back at the next start. The news of the
+         same start wait for it (nc_news). -->
+    <timer>
+        <name>nc_onboard</name>
+        <description>Show the tour a second after Home</description>
+        <start reset="true">Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(nc.onboard.pending))</start>
+        <stop>!Window.IsActive(home) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_onboard),1)</stop>
+        <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1120)">ClearProperty(nc.onboard.pending,home)</onstop>
+        <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1120)">Skin.SetString(nc.onboard,later)</onstop>
+        <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1120)">SetProperty(nc.onboard.mode,start,home)</onstop>
+        <onstop condition="Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(1120)">ActivateWindow(1120)</onstop>
     </timer>
     <!-- The Home key in a TMDb chain (Custom_1160_HomeKey.xml): Home, whose rows start plugins,
          a second after the manager ended -->

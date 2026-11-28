@@ -3318,3 +3318,65 @@ def test_news_of_the_skins_parse():
         assert entries[0][0] == root.get('version'), path
         keys = [nightcity.version_key(v) for v, _ in entries]
         assert keys == sorted(keys, reverse=True) and len(set(keys)) == len(keys), path
+
+
+# --- the tour (Custom_1120_Onboarding.xml) ---------------------------------------------------
+
+@pytest.mark.parametrize('state, after, show', [
+    ('', 'pending', True),  # a new install, a new profile, or an update from a version without the tour
+    ('later', 'pending', True),  # Remind me later, or closed without a choice
+    ('pending', 'pending', True),  # opened but never answered (a crash, a power cut)
+    ('done', 'done', False),  # Done or Skip tour
+    ('junk', 'pending', True),
+])
+def test_the_tour_shows_until_it_is_done(state, after, show):
+    assert nightcity.onboard_at_start(state) == (after, show)
+
+
+def _onboard_env(monkeypatch, state):
+    fake = FakeXbmc(set(), {'Skin.String(nc.onboard)': state})
+    window = FakeWindow()
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_home', lambda: window)
+    return fake, window
+
+
+def test_a_first_start_lines_up_the_tour_and_stores_it(monkeypatch):
+    """Stored at first sight: a tour put off survives the markers startup() sets afterwards."""
+    fake, window = _onboard_env(monkeypatch, '')
+    nightcity.onboard_start()
+    assert fake.builtins == ['Skin.SetString(nc.onboard,pending)']
+    assert window.props['nc.onboard.pending'] == '1'
+
+
+def test_a_tour_done_stays_away(monkeypatch):
+    fake, window = _onboard_env(monkeypatch, 'done')
+    nightcity.onboard_start()
+    assert fake.builtins == []
+    assert 'nc.onboard.pending' not in window.props
+
+
+def test_the_tour_from_the_skin_settings_keeps_its_state(monkeypatch):
+    fake, window = _onboard_env(monkeypatch, 'done')
+    nightcity.onboard()
+    assert window.props['nc.onboard.mode'] == 'settings'
+    assert fake.builtins == ['ActivateWindow(1120)']
+
+
+@pytest.mark.parametrize('first', [('startup',), ('home',)])
+def test_service_lines_up_the_tour_before_its_first_command(monkeypatch, first):
+    """Both ways the skin starts: Kodi's start (startup) and a new install from the add-on
+    manager, which switches the skin while Kodi runs (home) and runs no startup()."""
+    _, ran = _service_env(monkeypatch, [])
+    monkeypatch.setattr(nightcity, 'onboard_start', lambda: ran.append(('onboard_start',)))
+    nightcity.service(*first)
+    nightcity.wait_for_commands()
+    assert ran[:2] == [('onboard_start',), first]
+
+
+def test_a_failing_tour_check_does_not_stop_the_service(monkeypatch):
+    _, ran = _service_env(monkeypatch, [])
+    monkeypatch.setattr(nightcity, 'onboard_start', lambda: 1 / 0)
+    nightcity.service('startup')
+    nightcity.wait_for_commands()
+    assert ran == [('startup',)]

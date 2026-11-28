@@ -4,6 +4,10 @@
     <variable name="SkinTitle">
         <value>Confuse</value>
     </variable>
+    <!-- the name of colors/defaults.xml (ColourSchemeLabel): Confuse's has none -->
+    <variable name="DefaultColourName">
+        <value>$LOCALIZE[571]</value>
+    </variable>
     <variable name="SkinVersion">
         <value>confuse $INFO[System.AddonVersion(skin.confuse)]</value>
     </variable>

@@ -8,7 +8,7 @@
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
             <width>1000</width>
-            <height>460</height>
+            <height>454</height>
             <include>DialogFrame</include>
             <include content="DialogHeading">
                 <param name="label" value="$LOCALIZE[21420]"/>

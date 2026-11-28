@@ -10,11 +10,11 @@
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
             <width>1080</width>
-            <height>540</height>
+            <height>576</height>
             <include>DialogFrame</include>
             <control type="label" id="311">
                 <left>40</left>
-                <top>16</top>
+                <top>38</top>
                 <width>1000</width>
                 <height>48</height>
                 <font>font_label</font>
@@ -23,7 +23,7 @@
             </control>
             <control type="edit" id="312">
                 <left>40</left>
-                <top>76</top>
+                <top>98</top>
                 <width>1000</width>
                 <height>56</height>
                 <font>font_body</font>
@@ -67,7 +67,7 @@
                 <onup>312</onup>
                 <ondown>9002</ondown>
                 <left>30</left>
-                <top>140</top>
+                <top>162</top>
                 <width>1020</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>
@@ -209,7 +209,7 @@
                 <onup>9001</onup>
                 <ondown>9003</ondown>
                 <left>30</left>
-                <top>200</top>
+                <top>222</top>
                 <width>1020</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>
@@ -351,7 +351,7 @@
                 <onup>9002</onup>
                 <ondown>9004</ondown>
                 <left>30</left>
-                <top>260</top>
+                <top>282</top>
                 <width>1020</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>
@@ -467,7 +467,7 @@
                 <onup>9003</onup>
                 <ondown>9005</ondown>
                 <left>30</left>
-                <top>320</top>
+                <top>342</top>
                 <width>1020</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>
@@ -555,7 +555,7 @@
                 <onup>9004</onup>
                 <ondown>9006</ondown>
                 <left>30</left>
-                <top>380</top>
+                <top>402</top>
                 <width>1020</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>
@@ -600,7 +600,7 @@
                 <onup>9005</onup>
                 <ondown>noop</ondown>
                 <left>30</left>
-                <top>450</top>
+                <top>472</top>
                 <width>1020</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>

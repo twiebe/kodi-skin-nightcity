@@ -1,0 +1,2438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by tools/make_onboarding.py: change it there. The drawings of the tour
+     (Custom_1120_Onboarding.xml), one per page, drawn as the tour's draft draws them,
+     from the skin's own plates and colours so they follow the look. Each is a 330 x 560
+     box right of the page's text. Pink stands here for what the tour points at (DESIGN.md,
+     What the colours say: the tour's drawings). -->
+<includes>
+    <!-- the mark of a page in the row under the title: the page shown cyan, glowing while the
+         pages have the focus -->
+    <include name="OnboardDot">
+        <param name="page"/>
+        <param name="left"/>
+        <definition>
+            <control type="image">
+                <left>$PARAM[left]</left>
+                <top>176</top>
+                <width>26</width>
+                <height>4</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>$PARAM[left]</left>
+                <top>176</top>
+                <width>26</width>
+                <height>4</height>
+                <texture colordiffuse="accent">ui/white.png</texture>
+                <visible>Integer.IsEqual(Container(1121).CurrentItem,$PARAM[page])</visible>
+            </control>
+        </definition>
+    </include>
+    <include name="OnboardDrawings">
+        <!-- Welcome: Right and OK lit -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,1)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="group">
+                <left>40</left>
+                <top>0</top>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>270</width>
+                    <height>560</height>
+                    <texture border="16" colordiffuse="bg_alt">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>270</width>
+                    <height>560</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="image">
+                    <left>128</left>
+                    <top>39</top>
+                    <width>14</width>
+                    <height>14</height>
+                    <texture colordiffuse="accent2">ui/circle.png</texture>
+                    <aspectratio>keep</aspectratio>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>110</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>110</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>100</left>
+                    <top>110</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▲</label>
+                </control>
+                <control type="image">
+                    <left>18</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>18</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>18</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>◀</label>
+                </control>
+                <control type="image">
+                    <left>86</left>
+                    <top>178</top>
+                    <width>98</width>
+                    <height>104</height>
+                    <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+                    <animation effect="fade" start="100" end="55" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <left>96</left>
+                    <top>188</top>
+                    <width>78</width>
+                    <height>84</height>
+                    <font>font_caps_small</font>
+                    <textcolor>focus_text</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>OK</label>
+                </control>
+                <control type="image">
+                    <left>172</left>
+                    <top>182</top>
+                    <width>90</width>
+                    <height>96</height>
+                    <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+                    <animation effect="fade" start="100" end="55" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <left>182</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <font>font_caps_small</font>
+                    <textcolor>focus_text</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▶</label>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>282</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>282</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>100</left>
+                    <top>282</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▼</label>
+                </control>
+                <control type="image">
+                    <left>26</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>26</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>26</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31779][/UPPERCASE]</label>
+                </control>
+                <control type="image">
+                    <left>144</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>144</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>144</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31477][/UPPERCASE]</label>
+                </control>
+                <control type="image">
+                    <left>85</left>
+                    <top>470</top>
+                    <width>100</width>
+                    <height>50</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>85</left>
+                    <top>470</top>
+                    <width>100</width>
+                    <height>50</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>85</left>
+                    <top>470</top>
+                    <width>100</width>
+                    <height>50</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▶ ❙❙</label>
+                </control>
+            </control>
+        </control>
+        <!-- Move by levels: deeper filled, back outlined -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,2)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="image">
+                <left>105</left>
+                <top>20</top>
+                <width>60</width>
+                <height>56</height>
+                <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>105</left>
+                <top>20</top>
+                <width>60</width>
+                <height>56</height>
+                <texture border="16" colordiffuse="focus">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>105</left>
+                <top>20</top>
+                <width>60</width>
+                <height>56</height>
+                <font>font_caps_small</font>
+                <textcolor>text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>▲</label>
+            </control>
+            <control type="image">
+                <left>35</left>
+                <top>82</top>
+                <width>60</width>
+                <height>56</height>
+                <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>35</left>
+                <top>82</top>
+                <width>60</width>
+                <height>56</height>
+                <texture border="16" colordiffuse="focus">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>35</left>
+                <top>82</top>
+                <width>60</width>
+                <height>56</height>
+                <font>font_caps_small</font>
+                <textcolor>text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>◀</label>
+            </control>
+            <control type="image">
+                <left>165</left>
+                <top>72</top>
+                <width>80</width>
+                <height>76</height>
+                <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+            </control>
+            <control type="label">
+                <left>175</left>
+                <top>82</top>
+                <width>60</width>
+                <height>56</height>
+                <font>font_caps_small</font>
+                <textcolor>focus_text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>▶</label>
+            </control>
+            <control type="image">
+                <left>95</left>
+                <top>134</top>
+                <width>80</width>
+                <height>76</height>
+                <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+            </control>
+            <control type="label">
+                <left>105</left>
+                <top>144</top>
+                <width>60</width>
+                <height>56</height>
+                <font>font_caps_small</font>
+                <textcolor>focus_text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>▼</label>
+            </control>
+            <control type="image">
+                <left>105</left>
+                <top>82</top>
+                <width>60</width>
+                <height>56</height>
+                <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>105</left>
+                <top>82</top>
+                <width>60</width>
+                <height>56</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>105</left>
+                <top>82</top>
+                <width>60</width>
+                <height>56</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>OK</label>
+            </control>
+            <control type="image">
+                <left>-10</left>
+                <top>226</top>
+                <width>50</width>
+                <height>46</height>
+                <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+            </control>
+            <control type="label">
+                <left>44</left>
+                <top>234</top>
+                <width>286</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[31780]</label>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>278</top>
+                <width>30</width>
+                <height>26</height>
+                <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>278</top>
+                <width>30</width>
+                <height>26</height>
+                <texture border="16" colordiffuse="focus">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>44</left>
+                <top>276</top>
+                <width>286</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[31781]</label>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>329</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>345</top>
+                <width>30</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>accent2</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>▲</label>
+            </control>
+            <control type="textbox">
+                <left>26</left>
+                <top>346</top>
+                <width>304</width>
+                <height>64</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <label>$LOCALIZE[31782]</label>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>413</top>
+                <width>30</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>accent2</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>▼</label>
+            </control>
+            <control type="textbox">
+                <left>26</left>
+                <top>414</top>
+                <width>304</width>
+                <height>96</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <label>$LOCALIZE[31783]</label>
+            </control>
+        </control>
+        <!-- The cursor decides: the player in small, the cursor on Subtitles, its panel open -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,3)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>300</height>
+                <texture colordiffuse="bg">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>298</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>2</width>
+                <height>300</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>328</left>
+                <top>0</top>
+                <width>2</width>
+                <height>300</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>16</top>
+                <width>176</width>
+                <height>172</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>16</top>
+                <width>176</width>
+                <height>172</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>28</left>
+                <top>23</top>
+                <width>150</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>[UPPERCASE]$LOCALIZE[31053][/UPPERCASE]</label>
+            </control>
+            <control type="label">
+                <left>36</left>
+                <top>60</top>
+                <width>140</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_mute</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[351]</label>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>88</top>
+                <width>176</width>
+                <height>54</height>
+                <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+            </control>
+            <control type="label">
+                <left>36</left>
+                <top>100</top>
+                <width>140</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>focus_text</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>EN</label>
+            </control>
+            <control type="label">
+                <left>36</left>
+                <top>140</top>
+                <width>140</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_mute</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>DE</label>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>221</top>
+                <width>302</width>
+                <height>3</height>
+                <texture colordiffuse="text_mute">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>221</top>
+                <width>106</width>
+                <height>3</height>
+                <texture colordiffuse="focus">ui/white.png</texture>
+            </control>
+            <control type="label">
+                <left>40</left>
+                <top>190</top>
+                <width>280</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>accent2</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>[COLOR accent2]▲[/COLOR] [UPPERCASE]$LOCALIZE[31784][/UPPERCASE]</label>
+            </control>
+            <control type="grouplist">
+                <left>4</left>
+                <top>230</top>
+                <width>322</width>
+                <height>62</height>
+                <orientation>horizontal</orientation>
+                <itemgap>-18</itemgap>
+                <control type="button">
+                    <width>auto</width>
+                    <height>62</height>
+                    <enable>false</enable>
+                    <font>font_tiny</font>
+                    <textoffsetx>16</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <disabledcolor>focus_text</disabledcolor>
+                    <texturenofocus border="26" colordiffuse="focus">ui/cut_fill_glow.png</texturenofocus>
+                    <texturefocus border="26" colordiffuse="focus">ui/cut_fill_glow.png</texturefocus>
+                    <label>$LOCALIZE[31053]</label>
+                </control>
+                <control type="button">
+                    <width>auto</width>
+                    <height>62</height>
+                    <enable>false</enable>
+                    <font>font_tiny</font>
+                    <textoffsetx>16</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <disabledcolor>text_mute</disabledcolor>
+                    <texturenofocus border="26" colordiffuse="petrol">ui/cut_fill_pad.png</texturenofocus>
+                    <texturefocus border="26" colordiffuse="petrol">ui/cut_fill_pad.png</texturefocus>
+                    <label>$LOCALIZE[31054]</label>
+                </control>
+                <control type="button">
+                    <width>auto</width>
+                    <height>62</height>
+                    <enable>false</enable>
+                    <font>font_tiny</font>
+                    <textoffsetx>16</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <disabledcolor>text_mute</disabledcolor>
+                    <texturenofocus border="26" colordiffuse="petrol">ui/cut_fill_pad.png</texturenofocus>
+                    <texturefocus border="26" colordiffuse="petrol">ui/cut_fill_pad.png</texturefocus>
+                    <label>$LOCALIZE[31055]</label>
+                </control>
+                <control type="button">
+                    <width>auto</width>
+                    <height>62</height>
+                    <enable>false</enable>
+                    <font>font_tiny</font>
+                    <textoffsetx>16</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <disabledcolor>text_mute</disabledcolor>
+                    <texturenofocus border="26" colordiffuse="petrol">ui/cut_fill_pad.png</texturenofocus>
+                    <texturefocus border="26" colordiffuse="petrol">ui/cut_fill_pad.png</texturefocus>
+                    <label>$LOCALIZE[31155]</label>
+                </control>
+            </control>
+        </control>
+        <!-- Hints at the edges: a screen in small with a hint at each edge, the keys pink as the tour's own -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,4)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>330</height>
+                <texture colordiffuse="bg">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>328</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>2</width>
+                <height>330</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>328</left>
+                <top>0</top>
+                <width>2</width>
+                <height>330</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="group">
+                <left>15</left>
+                <top>7</top>
+                <width>300</width>
+                <height>30</height>
+                <control type="label">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>300</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE][COLOR accent2]↑[/COLOR] $LOCALIZE[342][/UPPERCASE]</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>-130</left>
+                <top>150</top>
+                <width>300</width>
+                <height>30</height>
+                <animation effect="rotate" end="90" center="auto" time="0" condition="true">Conditional</animation>
+                <control type="label">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>300</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE][COLOR accent2]↑[/COLOR] [CAPITALIZE]$LOCALIZE[31131][/CAPITALIZE] 1[/UPPERCASE]</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>160</left>
+                <top>150</top>
+                <width>300</width>
+                <height>30</height>
+                <animation effect="rotate" end="-90" center="auto" time="0" condition="true">Conditional</animation>
+                <control type="label">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>300</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE][COLOR accent2]↑[/COLOR] [CAPITALIZE]$LOCALIZE[31131][/CAPITALIZE] 3[/UPPERCASE]</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>15</left>
+                <top>293</top>
+                <width>300</width>
+                <height>30</height>
+                <control type="label">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>300</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE][COLOR accent2]↓[/COLOR] $LOCALIZE[31702]   [COLOR accent2]OK[/COLOR] $LOCALIZE[31010][/UPPERCASE]</label>
+                </control>
+            </control>
+            <control type="image">
+                <left>44</left>
+                <top>44</top>
+                <width>72</width>
+                <height>106</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>44</left>
+                <top>44</top>
+                <width>72</width>
+                <height>106</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>128</left>
+                <top>45</top>
+                <width>190</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>[CAPITALIZE]$LOCALIZE[31131][/CAPITALIZE] 2</label>
+            </control>
+            <control type="image">
+                <left>128</left>
+                <top>84</top>
+                <width>120</width>
+                <height>4</height>
+                <texture colordiffuse="text_mute">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>128</left>
+                <top>96</top>
+                <width>80</width>
+                <height>4</height>
+                <texture colordiffuse="state_text">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>34</left>
+                <top>166</top>
+                <width>94</width>
+                <height>72</height>
+                <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+            </control>
+            <control type="image">
+                <left>126</left>
+                <top>176</top>
+                <width>74</width>
+                <height>52</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>126</left>
+                <top>176</top>
+                <width>74</width>
+                <height>52</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>208</left>
+                <top>176</top>
+                <width>74</width>
+                <height>52</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>208</left>
+                <top>176</top>
+                <width>74</width>
+                <height>52</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>44</left>
+                <top>246</top>
+                <width>240</width>
+                <height>4</height>
+                <texture colordiffuse="state_fade">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>44</left>
+                <top>258</top>
+                <width>170</width>
+                <height>4</height>
+                <texture colordiffuse="state_faint">ui/white.png</texture>
+            </control>
+        </control>
+        <!-- Back, and Back held -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,5)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="group">
+                <left>40</left>
+                <top>0</top>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>270</width>
+                    <height>560</height>
+                    <texture border="16" colordiffuse="bg_alt">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>270</width>
+                    <height>560</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="image">
+                    <left>128</left>
+                    <top>39</top>
+                    <width>14</width>
+                    <height>14</height>
+                    <texture colordiffuse="accent2">ui/circle.png</texture>
+                    <aspectratio>keep</aspectratio>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>110</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>110</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>100</left>
+                    <top>110</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▲</label>
+                </control>
+                <control type="image">
+                    <left>18</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>18</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>18</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>◀</label>
+                </control>
+                <control type="image">
+                    <left>96</left>
+                    <top>188</top>
+                    <width>78</width>
+                    <height>84</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>96</left>
+                    <top>188</top>
+                    <width>78</width>
+                    <height>84</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>96</left>
+                    <top>188</top>
+                    <width>78</width>
+                    <height>84</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>OK</label>
+                </control>
+                <control type="image">
+                    <left>182</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>182</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>182</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▶</label>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>282</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>282</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>100</left>
+                    <top>282</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▼</label>
+                </control>
+                <control type="image">
+                    <left>16</left>
+                    <top>382</top>
+                    <width>120</width>
+                    <height>74</height>
+                    <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+                    <animation effect="fade" start="100" end="55" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <left>26</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <font>font_tiny</font>
+                    <textcolor>focus_text</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31779][/UPPERCASE]</label>
+                </control>
+                <control type="image">
+                    <left>144</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>144</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>144</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31477][/UPPERCASE]</label>
+                </control>
+                <control type="image">
+                    <left>85</left>
+                    <top>470</top>
+                    <width>100</width>
+                    <height>50</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>85</left>
+                    <top>470</top>
+                    <width>100</width>
+                    <height>50</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>85</left>
+                    <top>470</top>
+                    <width>100</width>
+                    <height>50</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▶ ❙❙</label>
+                </control>
+                <control type="image">
+                    <left>18</left>
+                    <top>384</top>
+                    <width>116</width>
+                    <height>70</height>
+                    <texture border="16" colordiffuse="accent2">ui/cut.png</texture>
+                    <animation effect="fade" start="100" end="30" time="600" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <left>16</left>
+                    <top>457</top>
+                    <width>120</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>accent2</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31778][/UPPERCASE]</label>
+                </control>
+            </control>
+        </control>
+        <!-- The Home key and the quick menu: Home, held -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,6)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="group">
+                <left>40</left>
+                <top>0</top>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>270</width>
+                    <height>560</height>
+                    <texture border="16" colordiffuse="bg_alt">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>270</width>
+                    <height>560</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="image">
+                    <left>128</left>
+                    <top>39</top>
+                    <width>14</width>
+                    <height>14</height>
+                    <texture colordiffuse="accent2">ui/circle.png</texture>
+                    <aspectratio>keep</aspectratio>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>110</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>110</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>100</left>
+                    <top>110</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▲</label>
+                </control>
+                <control type="image">
+                    <left>18</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>18</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>18</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>◀</label>
+                </control>
+                <control type="image">
+                    <left>96</left>
+                    <top>188</top>
+                    <width>78</width>
+                    <height>84</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>96</left>
+                    <top>188</top>
+                    <width>78</width>
+                    <height>84</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>96</left>
+                    <top>188</top>
+                    <width>78</width>
+                    <height>84</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>OK</label>
+                </control>
+                <control type="image">
+                    <left>182</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>182</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>182</left>
+                    <top>192</top>
+                    <width>70</width>
+                    <height>76</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▶</label>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>282</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>100</left>
+                    <top>282</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>100</left>
+                    <top>282</top>
+                    <width>70</width>
+                    <height>68</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▼</label>
+                </control>
+                <control type="image">
+                    <left>26</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>26</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>26</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31779][/UPPERCASE]</label>
+                </control>
+                <control type="image">
+                    <left>134</left>
+                    <top>382</top>
+                    <width>120</width>
+                    <height>74</height>
+                    <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+                    <animation effect="fade" start="100" end="55" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <left>144</left>
+                    <top>392</top>
+                    <width>100</width>
+                    <height>54</height>
+                    <font>font_tiny</font>
+                    <textcolor>focus_text</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31477][/UPPERCASE]</label>
+                </control>
+                <control type="image">
+                    <left>85</left>
+                    <top>470</top>
+                    <width>100</width>
+                    <height>50</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>85</left>
+                    <top>470</top>
+                    <width>100</width>
+                    <height>50</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+                </control>
+                <control type="label">
+                    <left>85</left>
+                    <top>470</top>
+                    <width>100</width>
+                    <height>50</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>▶ ❙❙</label>
+                </control>
+                <control type="image">
+                    <left>136</left>
+                    <top>384</top>
+                    <width>116</width>
+                    <height>70</height>
+                    <texture border="16" colordiffuse="accent2">ui/cut.png</texture>
+                    <animation effect="fade" start="100" end="30" time="600" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <left>134</left>
+                    <top>457</top>
+                    <width>120</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>accent2</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31778][/UPPERCASE]</label>
+                </control>
+            </control>
+        </control>
+        <!-- The player: the bare video, what each key does there -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,7)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>186</height>
+                <texture colordiffuse="petrol">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>184</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>2</width>
+                <height>186</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>328</left>
+                <top>0</top>
+                <width>2</width>
+                <height>186</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>148</left>
+                <top>66</top>
+                <width>10</width>
+                <height>34</height>
+                <texture colordiffuse="text">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>66</top>
+                <width>10</width>
+                <height>34</height>
+                <texture colordiffuse="text">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>147</top>
+                <width>302</width>
+                <height>3</height>
+                <texture colordiffuse="text_mute">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>147</top>
+                <width>126</width>
+                <height>3</height>
+                <texture colordiffuse="focus">ui/white.png</texture>
+            </control>
+            <control type="label">
+                <left>5</left>
+                <top>155</top>
+                <width>320</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_mute</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>[UPPERCASE][COLOR state_text]↓[/COLOR] $LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31010][/UPPERCASE]</label>
+            </control>
+            <control type="image">
+                <left>-10</left>
+                <top>196</top>
+                <width>72</width>
+                <height>54</height>
+                <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>206</top>
+                <width>52</width>
+                <height>34</height>
+                <font>font_tiny</font>
+                <textcolor>focus_text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>▼</label>
+            </control>
+            <control type="label">
+                <left>66</left>
+                <top>208</top>
+                <width>264</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>[CAPITALIZE]$LOCALIZE[31478][/CAPITALIZE]</label>
+            </control>
+            <control type="image">
+                <left>-10</left>
+                <top>240</top>
+                <width>72</width>
+                <height>54</height>
+                <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>250</top>
+                <width>52</width>
+                <height>34</height>
+                <font>font_tiny</font>
+                <textcolor>focus_text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>OK</label>
+            </control>
+            <control type="label">
+                <left>66</left>
+                <top>252</top>
+                <width>264</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>[CAPITALIZE]$LOCALIZE[31733][/CAPITALIZE]</label>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>294</top>
+                <width>52</width>
+                <height>34</height>
+                <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>294</top>
+                <width>52</width>
+                <height>34</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>294</top>
+                <width>52</width>
+                <height>34</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>▲</label>
+            </control>
+            <control type="label">
+                <left>66</left>
+                <top>296</top>
+                <width>264</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[31785]</label>
+            </control>
+            <control type="image">
+                <left>8</left>
+                <top>310</top>
+                <width>36</width>
+                <height>3</height>
+                <texture colordiffuse="accent2">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>338</top>
+                <width>52</width>
+                <height>34</height>
+                <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>338</top>
+                <width>52</width>
+                <height>34</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>338</top>
+                <width>52</width>
+                <height>34</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>▲</label>
+            </control>
+            <control type="textbox">
+                <left>66</left>
+                <top>340</top>
+                <width>264</width>
+                <height>60</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <label>$LOCALIZE[31786]</label>
+            </control>
+        </control>
+        <!-- Home, rows and the library -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,8)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>410</height>
+                <texture colordiffuse="bg">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>408</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>2</width>
+                <height>410</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>328</left>
+                <top>0</top>
+                <width>2</width>
+                <height>410</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="grouplist">
+                <left>14</left>
+                <top>10</top>
+                <width>302</width>
+                <height>30</height>
+                <orientation>horizontal</orientation>
+                <itemgap>14</itemgap>
+                <control type="label">
+                    <width>auto</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>accent2</textcolor>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[31477][/UPPERCASE]</label>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]$LOCALIZE[342][/UPPERCASE]</label>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>30</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <aligny>center</aligny>
+                    <label>[UPPERCASE]…[/UPPERCASE]</label>
+                </control>
+            </control>
+            <control type="label">
+                <left>14</left>
+                <top>39</top>
+                <width>300</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>accent2</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>[UPPERCASE]$LOCALIZE[31225][/UPPERCASE]</label>
+            </control>
+            <control type="label">
+                <left>14</left>
+                <top>65</top>
+                <width>310</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>Blade Runner 2049</label>
+            </control>
+            <control type="label">
+                <left>14</left>
+                <top>99</top>
+                <width>310</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[31233]</label>
+            </control>
+            <control type="image">
+                <left>4</left>
+                <top>120</top>
+                <width>90</width>
+                <height>56</height>
+                <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>130</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>130</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>130</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>130</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>130</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>130</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>14</left>
+                <top>171</top>
+                <width>310</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[31234]</label>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>202</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>202</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>202</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>202</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>202</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>202</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>202</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>202</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>14</left>
+                <top>243</top>
+                <width>310</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[31239]</label>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>274</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>274</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>274</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>274</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>274</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>274</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>274</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>274</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>14</left>
+                <top>315</top>
+                <width>310</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>accent2</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[31787]</label>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>346</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>346</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="accent2">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>346</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>346</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="accent2">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>346</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>346</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="accent2">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>346</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>346</top>
+                <width>70</width>
+                <height>36</height>
+                <texture border="16" colordiffuse="accent2">ui/cut.png</texture>
+            </control>
+        </control>
+        <!-- Pages and TMDb Helper -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,9)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>410</height>
+                <texture colordiffuse="bg">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>408</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>2</width>
+                <height>410</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>328</left>
+                <top>0</top>
+                <width>2</width>
+                <height>410</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>16</top>
+                <width>92</width>
+                <height>136</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>16</top>
+                <width>92</width>
+                <height>136</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="textbox">
+                <left>120</left>
+                <top>16</top>
+                <width>200</width>
+                <height>60</height>
+                <font>font_tiny</font>
+                <textcolor>text</textcolor>
+                <label>Blade Runner 2049</label>
+            </control>
+            <control type="label">
+                <left>120</left>
+                <top>65</top>
+                <width>200</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>2017 · 164 min</label>
+            </control>
+            <control type="label">
+                <left>120</left>
+                <top>89</top>
+                <width>200</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>accent2</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>IMDb 8.0   RT 88%</label>
+            </control>
+            <control type="image">
+                <left>110</left>
+                <top>110</top>
+                <width>108</width>
+                <height>52</height>
+                <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
+            </control>
+            <control type="label">
+                <left>120</left>
+                <top>120</top>
+                <width>88</width>
+                <height>32</height>
+                <font>font_tiny</font>
+                <textcolor>focus_text</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>[UPPERCASE]$LOCALIZE[31010][/UPPERCASE]</label>
+            </control>
+            <control type="image">
+                <left>214</left>
+                <top>120</top>
+                <width>100</width>
+                <height>32</height>
+                <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>214</left>
+                <top>120</top>
+                <width>100</width>
+                <height>32</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="label">
+                <left>214</left>
+                <top>120</top>
+                <width>100</width>
+                <height>32</height>
+                <font>font_tiny</font>
+                <textcolor>text_mute</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>[UPPERCASE]$LOCALIZE[31041][/UPPERCASE]</label>
+            </control>
+            <control type="label">
+                <left>14</left>
+                <top>165</top>
+                <width>300</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>[CAPITALIZE]$LOCALIZE[31702][/CAPITALIZE]</label>
+            </control>
+            <control type="image">
+                <left>22</left>
+                <top>196</top>
+                <width>52</width>
+                <height>52</height>
+                <texture colordiffuse="accent">ui/circle.png</texture>
+                <aspectratio>keep</aspectratio>
+            </control>
+            <control type="label">
+                <left>9</left>
+                <top>251</top>
+                <width>78</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_mute</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>Gosling</label>
+            </control>
+            <control type="image">
+                <left>100</left>
+                <top>196</top>
+                <width>52</width>
+                <height>52</height>
+                <texture colordiffuse="petrol">ui/circle.png</texture>
+                <aspectratio>keep</aspectratio>
+            </control>
+            <control type="label">
+                <left>87</left>
+                <top>251</top>
+                <width>78</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_mute</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>Ford</label>
+            </control>
+            <control type="image">
+                <left>178</left>
+                <top>196</top>
+                <width>52</width>
+                <height>52</height>
+                <texture colordiffuse="petrol">ui/circle.png</texture>
+                <aspectratio>keep</aspectratio>
+            </control>
+            <control type="label">
+                <left>165</left>
+                <top>251</top>
+                <width>78</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_mute</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>Armas</label>
+            </control>
+            <control type="image">
+                <left>256</left>
+                <top>196</top>
+                <width>52</width>
+                <height>52</height>
+                <texture colordiffuse="petrol">ui/circle.png</texture>
+                <aspectratio>keep</aspectratio>
+            </control>
+            <control type="label">
+                <left>243</left>
+                <top>251</top>
+                <width>78</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_mute</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>Leto</label>
+            </control>
+            <control type="label">
+                <left>14</left>
+                <top>285</top>
+                <width>300</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>accent2</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>[UPPERCASE]▼ OK: Ryan Gosling[/UPPERCASE]</label>
+            </control>
+            <control type="label">
+                <left>14</left>
+                <top>311</top>
+                <width>300</width>
+                <height>30</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>[CAPITALIZE]$LOCALIZE[342][/CAPITALIZE]</label>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>342</top>
+                <width>70</width>
+                <height>54</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>14</left>
+                <top>342</top>
+                <width>70</width>
+                <height>54</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>342</top>
+                <width>70</width>
+                <height>54</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>92</left>
+                <top>342</top>
+                <width>70</width>
+                <height>54</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>342</top>
+                <width>70</width>
+                <height>54</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>170</left>
+                <top>342</top>
+                <width>70</width>
+                <height>54</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>342</top>
+                <width>70</width>
+                <height>54</height>
+                <texture border="16" colordiffuse="petrol">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>248</left>
+                <top>342</top>
+                <width>70</width>
+                <height>54</height>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+        </control>
+        <!-- A few choices: the looks -->
+        <control type="group">
+            <visible>Integer.IsEqual(Container(1121).CurrentItem,10)</visible>
+            <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
+            <control type="image">
+                <left>0</left>
+                <top>10</top>
+                <width>330</width>
+                <height>96</height>
+                <texture>ui/look_netrunner.png</texture>
+                <aspectratio>keep</aspectratio>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>10</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>104</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>10</top>
+                <width>2</width>
+                <height>96</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>328</left>
+                <top>10</top>
+                <width>2</width>
+                <height>96</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="group">
+                <visible>String.IsEmpty(Skin.CurrentColourTheme) | String.IsEqual(Skin.CurrentColourTheme,SKINDEFAULT) | String.IsEqual(Skin.CurrentColourTheme,defaults)</visible>
+                <control type="image">
+                    <left>0</left>
+                    <top>10</top>
+                    <width>330</width>
+                    <height>4</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>102</top>
+                    <width>330</width>
+                    <height>4</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>10</top>
+                    <width>4</width>
+                    <height>96</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>326</left>
+                    <top>10</top>
+                    <width>4</width>
+                    <height>96</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+            </control>
+            <control type="label">
+                <left>230</left>
+                <top>24</top>
+                <width>80</width>
+                <height>32</height>
+                <font>font_caps_small</font>
+                <textcolor>focus</textcolor>
+                <align>right</align>
+                <aligny>center</aligny>
+                <label>✓</label>
+                <visible>String.IsEmpty(Skin.CurrentColourTheme) | String.IsEqual(Skin.CurrentColourTheme,SKINDEFAULT) | String.IsEqual(Skin.CurrentColourTheme,defaults)</visible>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>122</top>
+                <width>330</width>
+                <height>96</height>
+                <texture>ui/look_tokyonight.png</texture>
+                <aspectratio>keep</aspectratio>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>122</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>216</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>122</top>
+                <width>2</width>
+                <height>96</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>328</left>
+                <top>122</top>
+                <width>2</width>
+                <height>96</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Skin.CurrentColourTheme,tokyonight)</visible>
+                <control type="image">
+                    <left>0</left>
+                    <top>122</top>
+                    <width>330</width>
+                    <height>4</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>214</top>
+                    <width>330</width>
+                    <height>4</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>122</top>
+                    <width>4</width>
+                    <height>96</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>326</left>
+                    <top>122</top>
+                    <width>4</width>
+                    <height>96</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+            </control>
+            <control type="label">
+                <left>230</left>
+                <top>136</top>
+                <width>80</width>
+                <height>32</height>
+                <font>font_caps_small</font>
+                <textcolor>focus</textcolor>
+                <align>right</align>
+                <aligny>center</aligny>
+                <label>✓</label>
+                <visible>String.IsEqual(Skin.CurrentColourTheme,tokyonight)</visible>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>234</top>
+                <width>330</width>
+                <height>96</height>
+                <texture>ui/look_catppuccin.png</texture>
+                <aspectratio>keep</aspectratio>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>234</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>328</top>
+                <width>330</width>
+                <height>2</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>234</top>
+                <width>2</width>
+                <height>96</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <left>328</left>
+                <top>234</top>
+                <width>2</width>
+                <height>96</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Skin.CurrentColourTheme,catppuccin)</visible>
+                <control type="image">
+                    <left>0</left>
+                    <top>234</top>
+                    <width>330</width>
+                    <height>4</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>326</top>
+                    <width>330</width>
+                    <height>4</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>234</top>
+                    <width>4</width>
+                    <height>96</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>326</left>
+                    <top>234</top>
+                    <width>4</width>
+                    <height>96</height>
+                    <texture colordiffuse="accent">ui/white.png</texture>
+                </control>
+            </control>
+            <control type="label">
+                <left>230</left>
+                <top>248</top>
+                <width>80</width>
+                <height>32</height>
+                <font>font_caps_small</font>
+                <textcolor>focus</textcolor>
+                <align>right</align>
+                <aligny>center</aligny>
+                <label>✓</label>
+                <visible>String.IsEqual(Skin.CurrentColourTheme,catppuccin)</visible>
+            </control>
+        </control>
+    </include>
+</includes>

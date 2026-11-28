@@ -2253,6 +2253,51 @@ def news(mode='all'):
     xbmc.executebuiltin('ActivateWindow({})'.format(NEWS_WINDOW))
 
 
+# --- the tour (Custom_1120_Onboarding.xml) ------------------------------------------------------
+# Skin.String(nc.onboard): empty (never seen), pending (lined up, or opened and never answered),
+# later (Remind me later, or closed without a choice), done (Done or Skip tour).
+
+ONBOARD_WINDOW = 1120
+
+
+def onboard_at_start(state):
+    """(state, show) at the start of the service: the tour shows until it is done. An empty state
+    is a new install, a new profile, or an update from a version without the tour: all get it."""
+    if state == 'done':
+        return 'done', False
+    return 'pending', True
+
+
+def onboard_start():
+    """Line up the tour (nc.onboard.pending, Timers.xml nc_onboard opens it a second after Home).
+    In the service, not in startup(): a new install from the add-on manager switches the skin
+    while Kodi runs and runs no startup(). The state is stored at once, so a tour put off stays
+    put off whatever startup() sets afterwards."""
+    import xbmc
+    state = xbmc.getInfoLabel('Skin.String(nc.onboard)')
+    after, show = onboard_at_start(state)
+    if after != state:
+        xbmc.executebuiltin('Skin.SetString(nc.onboard,{})'.format(after))
+    if show:
+        _home().setProperty('nc.onboard.pending', '1')
+
+
+def onboard():
+    """The tour from the skin settings: Close in place of Remind me later and Skip tour, the
+    state stays as it is."""
+    import xbmc
+    _home().setProperty('nc.onboard.mode', 'settings')
+    xbmc.executebuiltin('ActivateWindow({})'.format(ONBOARD_WINDOW))
+
+
+def onboard_skipped():
+    """Skip tour: say where the tour is from now on."""
+    import xbmc
+    import xbmcgui
+    xbmcgui.Dialog().notification(xbmc.getInfoLabel('$LOCALIZE[31750]'), xbmc.getInfoLabel('$LOCALIZE[31751]'),
+                                  xbmcgui.NOTIFICATION_INFO, 8000)
+
+
 def startup():
     """One-off settings, then nc.startup.ready: the Startup screen hands over to Home once it is
     set (nc_startup timer). The service runs this first, then listens for the skin."""
@@ -3490,7 +3535,7 @@ def music_bar(action, *args):
         xbmc.executebuiltin('Action(PreviousMenu)')
 
 
-COMMANDS = {'news': news, 'lib_bar': lib_bar, 'music_bar': music_bar, 'next_episode': next_episode, 'startup': startup, 'genres': genres, 'genre_pick': genre_pick,
+COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped, 'lib_bar': lib_bar, 'music_bar': music_bar, 'next_episode': next_episode, 'startup': startup, 'genres': genres, 'genre_pick': genre_pick,
             'info_select': info_select, 'info_leave': info_leave, 'info_back': info_back, 'info_forget': info_forget, 'info_origin': info_origin,
             'back_to_start': back_to_start, 'settings_return': settings_return, 'trailer': trailer,
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
@@ -3620,6 +3665,10 @@ def service(*first):
     monitor = _monitor(Listener)
     home.setProperty('nc.service', '1')
     jellycon_info_load(home, started, xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.themoviedb.helper)'))
+    try:
+        onboard_start()
+    except Exception as e:  # the tour must not hold up the start
+        xbmc.log('nightcity: tour failed: {!r}'.format(e), xbmc.LOGERROR)
     if first:
         _run(first[0], list(first[1:]))
     # after a skin switch nothing runs startup, and each skin has its own Home key setting

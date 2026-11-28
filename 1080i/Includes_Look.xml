@@ -5,6 +5,10 @@
     <variable name="SkinTitle">
         <value>Nightcity</value>
     </variable>
+    <!-- the name of colors/defaults.xml (ColourSchemeLabel) -->
+    <variable name="DefaultColourName">
+        <value>Netrunner</value>
+    </variable>
     <variable name="SkinVersion">
         <value>nightcity $INFO[System.AddonVersion(skin.nightcity)]</value>
     </variable>

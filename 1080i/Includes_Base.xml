@@ -326,6 +326,7 @@
          video. It fades with its window and its condition (LevelHintFade). -->
     <include name="LevelHint">
         <param name="id"/>
+        <param name="keycolor" default="state_text"/>
         <param name="key" default="↓"/>
         <param name="label"/>
         <param name="top" default="1030"/>
@@ -349,7 +350,7 @@
                     <align>$PARAM[align]</align>
                     <include>LevelHintText</include>
                     <include content="LookLabelCase">
-                        <param name="text" value="[COLOR state_text]$PARAM[key][/COLOR] $PARAM[label]"/>
+                        <param name="text" value="[COLOR $PARAM[keycolor]]$PARAM[key][/COLOR] $PARAM[label]"/>
                     </include>
                 </control>
             </control>
@@ -362,6 +363,7 @@
          group needs its size: without one Kodi turns it about its corner, off the screen. -->
     <include name="LevelHintLeft">
         <param name="id"/>
+        <param name="keycolor" default="state_text"/>
         <param name="label"/>
         <param name="left" default="-276"/>
         <param name="top" default="525"/>
@@ -384,7 +386,7 @@
                     <align>center</align>
                     <include>LevelHintText</include>
                     <include content="LookLabelCase">
-                        <param name="text" value="[COLOR state_text]↑[/COLOR] $PARAM[label]"/>
+                        <param name="text" value="[COLOR $PARAM[keycolor]]↑[/COLOR] $PARAM[label]"/>
                     </include>
                 </control>
             </control>
@@ -397,6 +399,7 @@
          groups or categories), shown while the focus is in the column it leads from. -->
     <include name="LevelHintRight">
         <param name="id"/>
+        <param name="keycolor" default="state_text"/>
         <param name="label"/>
         <param name="left" default="1596"/>
         <param name="top" default="525"/>
@@ -419,7 +422,7 @@
                     <align>center</align>
                     <include>LevelHintText</include>
                     <include content="LookLabelCase">
-                        <param name="text" value="[COLOR state_text]↑[/COLOR] $PARAM[label]"/>
+                        <param name="text" value="[COLOR $PARAM[keycolor]]↑[/COLOR] $PARAM[label]"/>
                     </include>
                 </control>
             </control>
@@ -1277,6 +1280,23 @@
                 </control>
             </control>
         </definition>
+    </include>
+
+    <!-- A dialog of the skin's own coming and going, as a page comes (PageFade): it fades in and
+         rises 10, closing it fades out and drops 10; the dim under it only fades (DialogDimFade) -->
+    <include name="DialogFade">
+        <animation type="WindowOpen">
+            <effect type="fade" start="0" end="100" time="FadeTime"/>
+            <effect type="slide" start="0,10" end="0,0" time="FadeTime" tween="cubic" easing="out"/>
+        </animation>
+        <animation type="WindowClose">
+            <effect type="fade" start="100" end="0" time="FadeTime"/>
+            <effect type="slide" start="0,0" end="0,10" time="FadeTime" tween="cubic" easing="in"/>
+        </animation>
+    </include>
+    <include name="DialogDimFade">
+        <animation effect="fade" start="0" end="100" time="FadeTime">WindowOpen</animation>
+        <animation effect="fade" start="100" end="0" time="FadeTime">WindowClose</animation>
     </include>
 
     <!-- Dialog panel: cut-corner surface with a thin outline, sized by the parent group -->

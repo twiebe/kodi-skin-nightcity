@@ -245,6 +245,32 @@ the OSD close, TMDb Helper's window under the pages shows the video dimmed the s
 only the content changes, never the brightness of the video. Every other start of the player
 screen or the OSD is over the bare video.
 
+## Dialogs
+
+A dialog keeps 40 inside its frame to what you see: the left edge of its text, the top of the
+kicker's caps (or of the heading's, without a kicker), the bottom of its buttons without their
+glow. The glow may reach into those 40.
+
+On an axis where a key hint can stand inside the frame, both sides of that axis keep 64
+instead, so the content stays centred between the hints: left and right for ← and →, top and
+bottom for ↑, ↓ and OK. What counts is whether a hint can stand there, not whether it shows
+right now: the select dialogs keep 64 left and right in a select without a level above.
+
+| Dialog | Left / right | Top / bottom |
+| --- | --- | --- |
+| select dialogs, add-on settings, text viewer | 64 (← / →) | 40 |
+| tour | 64 (← / →) | 64 (OK at its bottom) |
+| confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news | 40 | 40 |
+
+`DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
+puts the kicker's caps there. The tour's OK hint stands inside its frame, centred on the bottom
+edge 24 in, as ← and → do on the sides; so the screen's footer line stays free under it.
+
+A dialog of the skin's own (the tour) fades in and rises 10 as a page does, and goes the same
+way back (`DialogFade`); the dim under it only fades (`DialogDimFade`). Kodi's own dialogs open
+without one: they are often opened from one another. The context menu has no frame of fixed size and keeps its own
+inset (`MENU_HINTS`).
+
 ## What the colours say
 
 | Colour | Role | Examples |
@@ -268,6 +294,11 @@ screen or the OSD is over the bare video.
   `state_text`. An add-on's own icon keeps its colours.
 - The keys in a hint line (OK open, ← system) are hints: dimmed blue, the label after them
   muted (Key hints above).
+- The tour's drawings are an exception (`Includes_Onboarding.xml`): they are pictures of the
+  skin in small, and pink there marks what the page points at, as the tour's draft does: the
+  remote's light, a held key's ring and its HOLD, the keys of the small hints, the page shown
+  in the small Home, a row of your own, the ratings and where OK leads from a person. Page 4,
+  about the hints, lights the tour's own hints in pink (`keycolor`). Nowhere else.
 - `state` is border_dim made opaque over the page, so a thin line looks the same on any
   background; text and small marks take `state_text`, the same hue just light enough to read
   (4.5:1).

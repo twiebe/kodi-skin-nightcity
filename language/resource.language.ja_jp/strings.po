@@ -1302,3 +1302,195 @@ msgstr "再生"
 msgctxt "#31733"
 msgid "pause"
 msgstr "一時停止"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "ツアーを表示"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Nightcity ならではのキーとページを、数ページで紹介します。"
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Nightcity へようこそ"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Nightcity ツアー"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "あとで通知"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "ツアーをスキップ"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "次へ"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "完了"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "前のページ"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "次のページ"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "ツアーをスキップしました"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "ツアーはスキン設定からいつでも開始できます: 新着情報、ツアーを表示。"
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "ようこそ"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "階層で移動"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "カーソルが決める"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "端のヒント"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "戻る、と長押しの戻る"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "ホームキーとクイックメニュー"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "プレーヤー"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "ホーム、行、ライブラリ"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "ページと TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "いくつかの選択"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity はリモコンのために作られています。矢印、OK、戻るで、少ない操作ですべてに届きます。[CR][CR]一部のキーは他の Kodi スキンと動きが違います。このツアーで1分で紹介します。[CR][CR]右または OK で次のページへ。このツアーはスキン設定からいつでも見られます。"
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "下と右で一つ下の階層へ、上と左で一つ戻ります。[CR][CR]ページの一番上の行で上を押すと、そのページを離れます。[CR][CR]キャストやタイトルの最後の行で下を押すと、OK と同じく今の項目を開きます。"
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "タブ、シーズン、ホームのページは、カーソルが乗るとすぐに切り替わります。OK は不要です。[CR][CR]OK は画面を離れる操作だけに使います: 再生、ページを開く、ダイアログ。[CR][CR]プレーヤーでは、字幕、音声、映像、Stats にカーソルを置くとそのパネルが開きます。"
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "控えめなヒントが、キーの行き先を示します: 上は ↑、両側に ← と →、下に ↓ と OK。[CR][CR]行き先の名前も出ます: \"↓ キャスト\"、\"↑ 映画\"。[CR][CR]このツアーにも端にあります: 前のページ、次のページ、OK 次へ。[CR][CR]戻るにはヒントがありません: いつも戻るだけです。"
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "戻るは、来た場所の同じ項目に戻ります。[CR][CR]戻るを長押しすると、キャストやスタッフをどれだけ深くたどっても、始めた場所へ一気に戻ります。[CR][CR]再生中の映像の上では、戻るで停止します。"
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "ホームはどこからでもホームの最初のページを開きます。再生中の映像は止まり、音楽は続きます。[CR][CR]ホームを長押しするとクイックメニュー: 時計、天気、電源、設定。[CR][CR]クイックメニューはホームの時計の横のアイコンにもあります。"
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "映像の上で、下はコントロールを開き、OK は一時停止します。上は何もしません。[CR][CR]上と下で誤ってチャプターを飛ばすことはもうありません。次と前は今も飛ばします。[CR][CR]再生コントロールで上を押すと、また閉じます。"
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "ホームにはページがあります: ホーム、映画、番組、音楽、検索、システム。[CR][CR]各ページにスポットライトと、選べる最大12行: 続きを見る、次のエピソード、ジャンル、TMDb トレンドなど。[CR][CR]または任意のフォルダから自分の行を作れます: ライブラリ表示、プレイリスト、アドオン。名前、並び順、見た目を選べます。"
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "タイトルで OK を押すとそのページが開きます。再生と再開はそこにあります。[CR][CR]キャスト、スタッフ、評価は TMDb Helper から。人物からその作品へ、そして戻る、好きなだけ。[CR][CR]IMDb、Rotten Tomatoes、Metacritic の評価には、TMDb Helper の設定で無料のキーが必要です。"
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "見た目と、スキン設定でいつでも変えられる2つの項目を選んでください。[CR][CR]プレーヤーのコントロールは8秒後に自動で隠れます。"
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "理由: 操作が少なく、これから選ぶものがいつも見えるからです。"
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "長押しには、キーボードのキーを送るリモコンが必要です。テレビのリモコン (CEC) ではできません。"
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "これらのキーは、スキンがプロファイルに書き込むキーマップによるものです。同じキーを割り当てた自分のキーマップが優先されます。"
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "映画、番組、音楽で OK を押すと、並べ替えとフィルター付きでライブラリ全体が開きます。行とページ: スキン設定。"
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "予告編には YouTube アドオンが必要です。予告編ボタンからインストールできます。"
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "プレーヤーであらすじを表示"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "長押し"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "戻る"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "一つ下の階層"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "一つ上の階層"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "一番上の行で: ページを離れる"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "キャストやタイトルの最後の行で: OK と同じく開く"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "パネルへ"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "映像の上で: 何もしない"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "コントロールで: 閉じる"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "自分の行"

@@ -1302,3 +1302,195 @@ msgstr "reproduciraj"
 msgctxt "#31733"
 msgid "pause"
 msgstr "pauza"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Prikaži obilazak"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Tipke i stranice po kojima je Nightcity drukčiji, na nekoliko stranica."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Dobro došli u Nightcity"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Obilazak Nightcityja"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Podsjeti me kasnije"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Preskoči obilazak"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "dalje"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "gotovo"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "prethodna stranica"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "sljedeća stranica"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Obilazak preskočen"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Obilazak možete pokrenuti bilo kada u postavkama presvlake: Novosti, Prikaži obilazak."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Dobro došli"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Kretanje po razinama"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "Pokazivač odlučuje"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Savjeti uz rubove"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Natrag, i zadržano Natrag"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "Tipka Početna i brzi izbornik"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "Reproduktor"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Početna, redovi i zbirka"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Stranice i TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Nekoliko izbora"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity je napravljen za daljinski upravljač. Strelice, OK i Natrag dosežu sve, s malo pritisaka.[CR][CR]Neke tipke rade drukčije nego u drugim Kodi presvlakama. Ovaj obilazak pokazuje ih u minuti.[CR][CR]Desno ili OK za sljedeću stranicu. Obilazak ćete pronaći i u postavkama presvlake."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Dolje i Desno idu razinu dublje, Gore i Lijevo razinu natrag.[CR][CR]Gore u gornjem redu stranice napušta stranicu.[CR][CR]Dolje u zadnjem redu glumaca ili naslova otvara onaj na kojem ste, kao OK."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Kartice, sezone i stranice Početne mijenjaju se čim pokazivač stane na njih. OK nije potreban.[CR][CR]OK je samo za ono što napušta zaslon: reprodukciju, otvaranje stranice, dijalog.[CR][CR]U reproduktoru pokazivač na Podnapisima, Zvuku, Videu ili Stats otvara njegovu ploču."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Tihi savjeti pokazuju kamo tipka vodi: ↑ gore, ← i → sa strane, ↓ i OK dolje.[CR][CR]Kažu gdje stižete: \"↓ glumci\", \"↑ filmovi\".[CR][CR]I ovaj ih obilazak ima, uz svoje rubove: prethodna stranica, sljedeća stranica, OK dalje.[CR][CR]Za Natrag nema savjeta: uvijek ide natrag."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Natrag vraća onamo odakle ste došli, na istu stavku.[CR][CR]Zadržite Natrag da se vratite ravno na početak, koliko god duboko otišli kroz glumce i ekipu.[CR][CR]Iznad videa koji se reproducira Natrag ga zaustavlja."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Početna otvara prvu stranicu Početne odasvud. Video koji se reproducira staje, glazba svira dalje.[CR][CR]Zadržite Početnu za brzi izbornik: sat, vrijeme, napajanje i postavke.[CR][CR]Brzi izbornik je i na Početnoj, na ikoni pokraj sata."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Iznad videa Dolje otvara upravljanje, a OK pauzira. Gore ne radi ništa.[CR][CR]Gore i Dolje više ne preskaču poglavlja slučajno. Sljedeće i prethodno još uvijek preskaču.[CR][CR]Gore na upravljanju reprodukcijom ponovno ga zatvara."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Početna ima stranice: početna, filmovi, serije, glazba, pretraga i sustav.[CR][CR]Svaka stranica ima spotlight i do 12 redova po izboru: nastavi gledati, sljedeće, žanrovi, TMDb trendovi i više.[CR][CR]Ili napravite vlastiti red iz bilo koje mape: prikaz zbirke, popis za reprodukciju, dodatak. Imenujte ga, poredajte ga, odaberite mu izgled."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "OK na naslovu otvara njegovu stranicu. Reprodukcija i nastavak su tamo.[CR][CR]Glumci, ekipa i ocjene dolaze iz TMDb Helpera. Od osobe do njezinih filmova i natrag, koliko god želite.[CR][CR]Ocjene IMDb, Rotten Tomatoes i Metacritic trebaju besplatan ključ u postavkama TMDb Helpera."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Odaberite izgled i dvije stvari koje uvijek možete promijeniti u postavkama presvlake.[CR][CR]Upravljanje u reproduktoru samo se sakrije nakon 8 sekundi."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Zašto: manje pritisaka, i uvijek vidite što ćete odabrati."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Zadržavanje tipke traži daljinski koji šalje tipke tipkovnice. Daljinski televizora (CEC) to ne može."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "Ove tipke dolaze iz keymapa koje presvlaka zapisuje u vaš profil. Vaši vlastiti keymapi pobjeđuju gdje koriste istu tipku."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "OK na Filmovima, Serijama ili Glazbi otvara cijelu zbirku, s razvrstavanjem i filtrom. Redovi i stranice: postavke presvlake."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Najave trebaju YouTube dodatak. Gumb za najavu nudi njegovu instalaciju."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Prikaži radnju u reproduktoru"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "zadrži"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "natrag"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "razinu dublje"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "razinu natrag"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "u gornjem redu: napušta stranicu"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "u zadnjem redu glumaca ili naslova: otvara ga, kao OK"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "u ploču"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "iznad videa: ništa"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "na upravljanju: zatvara ga"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "vlastiti red"

@@ -1302,3 +1302,195 @@ msgstr "відтворити"
 msgctxt "#31733"
 msgid "pause"
 msgstr "пауза"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Показати огляд"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Кнопки та сторінки, якими Nightcity відрізняється, на кількох сторінках."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Ласкаво просимо до Nightcity"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Огляд Nightcity"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Нагадати пізніше"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Пропустити огляд"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "далі"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "готово"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "попередня сторінка"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "наступна сторінка"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Огляд пропущено"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Огляд можна запустити будь-коли в налаштуваннях оболонки: Нове, Показати огляд."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Ласкаво просимо"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Рух за рівнями"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "Вирішує курсор"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Підказки біля країв"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Назад, і утримання Назад"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "Кнопка Додому та швидке меню"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "Плеєр"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Головна, ряди та медіатека"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Сторінки та TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Кілька налаштувань"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity зроблено для пульта. Стрілки, OK і Назад дістають до всього за кілька натискань.[CR][CR]Деякі кнопки працюють інакше, ніж в інших оболонках Kodi. Цей огляд покаже їх за хвилину.[CR][CR]Праворуч або OK для наступної сторінки. Повернутися до огляду можна в налаштуваннях оболонки."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Вниз і Праворуч ведуть на рівень глибше, Вгору і Ліворуч на рівень назад.[CR][CR]Вгору у верхньому ряду сторінки залишає сторінку.[CR][CR]Вниз в останньому ряду акторів або назв відкриває поточний елемент, як OK."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Вкладки, сезони та сторінки Головної перемикаються, щойно на них потрапляє курсор. OK не потрібен.[CR][CR]OK потрібен лише для того, що залишає екран: відтворення, відкриття сторінки, діалог.[CR][CR]У плеєрі курсор на Субтитрах, Аудіо, Відео або Stats відкриває їхню панель."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Тихі підказки показують, куди веде кнопка: ↑ вгорі, ← і → з боків, ↓ і OK внизу.[CR][CR]Вони називають, куди ви потрапите: \"↓ актори\", \"↑ фільми\".[CR][CR]Цей огляд теж їх має, біля своїх країв: попередня сторінка, наступна сторінка, OK далі.[CR][CR]Для Назад підказки немає: вона завжди веде назад."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Назад повертає туди, звідки ви прийшли, на той самий елемент.[CR][CR]Утримуйте Назад, щоб одразу повернутися до початку, хоч як глибоко ви зайшли акторами та знімальною групою.[CR][CR]Над відео, що грає, Назад його зупиняє."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Додому відкриває першу сторінку Головної звідусіль. Відео, що грає, зупиняється, музика грає далі.[CR][CR]Утримуйте Додому для швидкого меню: годинник, погода, живлення та налаштування.[CR][CR]Швидке меню є і на Головній, на значку поруч із годинником."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Над відео Вниз відкриває керування, а OK ставить на паузу. Вгору нічого не робить.[CR][CR]Вгору і Вниз більше не перескакують розділи випадково. Наступний і попередній досі перескакують.[CR][CR]Вгору на кнопках відтворення знову їх закриває."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Головна має сторінки: головна, фільми, серіали, музика, пошук і система.[CR][CR]Кожна сторінка має spotlight і до 12 рядів на ваш вибір: продовжити перегляд, наступні, жанри, тренди TMDb та інше.[CR][CR]Або створіть власний ряд з будь-якої теки: вигляд медіатеки, плейлист, доповнення. Назвіть його, відсортуйте, виберіть його вигляд."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "OK на назві відкриває її сторінку. Відтворення та продовження там.[CR][CR]Актори, знімальна група та рейтинги беруться з TMDb Helper. Від людини до її фільмів і назад, скільки завгодно.[CR][CR]Рейтингам IMDb, Rotten Tomatoes і Metacritic потрібен безкоштовний ключ у налаштуваннях TMDb Helper."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Виберіть вигляд і дві речі, які можна змінити будь-коли в налаштуваннях оболонки.[CR][CR]Керування в плеєрі саме ховається через 8 секунд."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Чому: менше натискань, і ви завжди бачите, що збираєтеся вибрати."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Утримання кнопки потребує пульта, що надсилає клавіші клавіатури. Пульт телевізора (CEC) так не вміє."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "Ці кнопки беруться з keymap, які оболонка записує у ваш профіль. Ваші власні keymap перемагають там, де призначають ту саму кнопку."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "OK на Фільмах, Серіалах або Музиці відкриває всю медіатеку, із сортуванням і фільтром. Ряди та сторінки: налаштування оболонки."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Трейлерам потрібне доповнення YouTube. Кнопка трейлера запропонує його встановити."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Показувати сюжет у плеєрі"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "утримувати"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "назад"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "на рівень глибше"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "на рівень назад"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "у верхньому ряду: залишає сторінку"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "в останньому ряду акторів або назв: відкриває, як OK"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "у панель"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "над відео: нічого"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "на керуванні: закриває його"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "власний ряд"

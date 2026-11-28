@@ -1302,3 +1302,195 @@ msgstr "toista"
 msgctxt "#31733"
 msgid "pause"
 msgstr "tauko"
+
+msgctxt "#31740"
+msgid "Show the tour"
+msgstr "Näytä esittely"
+
+msgctxt "#31741"
+msgid "The keys and pages that make Nightcity different, in a few pages."
+msgstr "Näppäimet ja sivut, jotka tekevät Nightcitystä erilaisen, muutamalla sivulla."
+
+msgctxt "#31742"
+msgid "Welcome to Nightcity"
+msgstr "Tervetuloa Nightcityyn"
+
+msgctxt "#31743"
+msgid "Nightcity tour"
+msgstr "Nightcityn esittely"
+
+msgctxt "#31744"
+msgid "Remind me later"
+msgstr "Muistuta myöhemmin"
+
+msgctxt "#31745"
+msgid "Skip tour"
+msgstr "Ohita esittely"
+
+msgctxt "#31746"
+msgid "next"
+msgstr "seuraava"
+
+msgctxt "#31747"
+msgid "done"
+msgstr "valmis"
+
+msgctxt "#31748"
+msgid "previous page"
+msgstr "edellinen sivu"
+
+msgctxt "#31749"
+msgid "next page"
+msgstr "seuraava sivu"
+
+msgctxt "#31750"
+msgid "Tour skipped"
+msgstr "Esittely ohitettu"
+
+msgctxt "#31751"
+msgid "You can start the tour any time in the skin settings: What's new, Show the tour."
+msgstr "Voit aloittaa esittelyn milloin tahansa teeman asetuksista: Uutta, Näytä esittely."
+
+msgctxt "#31752"
+msgid "Welcome"
+msgstr "Tervetuloa"
+
+msgctxt "#31753"
+msgid "Move by levels"
+msgstr "Liiku tasoittain"
+
+msgctxt "#31754"
+msgid "The cursor decides"
+msgstr "Kohdistin päättää"
+
+msgctxt "#31755"
+msgid "Hints at the edges"
+msgstr "Vihjeet reunoilla"
+
+msgctxt "#31756"
+msgid "Back, and Back held"
+msgstr "Takaisin, ja pidetty Takaisin"
+
+msgctxt "#31757"
+msgid "The Home key and the quick menu"
+msgstr "Koti-näppäin ja pikavalikko"
+
+msgctxt "#31758"
+msgid "The player"
+msgstr "Soitin"
+
+msgctxt "#31759"
+msgid "Home, rows and the library"
+msgstr "Koti, rivit ja kirjasto"
+
+msgctxt "#31760"
+msgid "Pages and TMDb Helper"
+msgstr "Sivut ja TMDb Helper"
+
+msgctxt "#31761"
+msgid "A few choices"
+msgstr "Muutama valinta"
+
+msgctxt "#31762"
+msgid "Nightcity is made for the remote. The arrows, OK and Back reach everything, with few presses.[CR][CR]Some keys work differently from other Kodi skins. This tour shows them in a minute.[CR][CR]Press Right or OK for the next page. You can come back to this tour in the skin settings."
+msgstr "Nightcity on tehty kaukosäätimelle. Nuolet, OK ja Takaisin yltävät kaikkeen, vähin painalluksin.[CR][CR]Jotkin näppäimet toimivat toisin kuin muissa Kodi-teemoissa. Tämä esittely näyttää ne minuutissa.[CR][CR]Oikea tai OK seuraavalle sivulle. Esittelyyn voi palata teeman asetuksista."
+
+msgctxt "#31763"
+msgid "Down and Right go one level deeper, Up and Left one level back.[CR][CR]Up on the top row of a page leaves the page.[CR][CR]Down on the last row of cast or titles opens the one you are on, like OK."
+msgstr "Alas ja Oikea vievät tason syvemmälle, Ylös ja Vasen tason takaisin.[CR][CR]Ylös sivun ylimmällä rivillä poistuu sivulta.[CR][CR]Alas näyttelijöiden tai nimikkeiden viimeisellä rivillä avaa sen, jonka kohdalla olet, kuten OK."
+
+msgctxt "#31764"
+msgid "Tabs, seasons and the pages of Home switch as soon as the cursor lands on them. No OK needed.[CR][CR]OK is only for what leaves the screen: playing, opening a page, a dialog.[CR][CR]In the player, the cursor on Subtitles, Audio, Video or Stats opens its panel."
+msgstr "Välilehdet, kaudet ja Kodin sivut vaihtuvat heti, kun kohdistin osuu niihin. OK:ta ei tarvita.[CR][CR]OK on vain sille, mikä poistuu näytöltä: toisto, sivun avaaminen, valintaikkuna.[CR][CR]Soittimessa kohdistin kohdassa Tekstitys, Ääni, Video tai Stats avaa sen paneelin."
+
+msgctxt "#31765"
+msgid "Quiet hints show where a key leads: ↑ at the top, ← and → along the sides, ↓ and OK at the bottom.[CR][CR]They name where you land: \"↓ cast\", \"↑ movies\".[CR][CR]This tour has them too, at its edges: previous page, next page, OK next.[CR][CR]No hint for Back: it always goes back."
+msgstr "Hiljaiset vihjeet näyttävät, minne näppäin vie: ↑ ylhäällä, ← ja → sivuilla, ↓ ja OK alhaalla.[CR][CR]Ne kertovat, minne päädyt: \"↓ näyttelijät\", \"↑ elokuvat\".[CR][CR]Tässä esittelyssäkin niitä on, sen reunoilla: edellinen sivu, seuraava sivu, OK seuraava.[CR][CR]Takaisin-näppäimelle ei ole vihjettä: se palaa aina takaisin."
+
+msgctxt "#31766"
+msgid "Back returns to where you came from, on the same item.[CR][CR]Hold Back to go straight back to where you started, however deep you went through cast and crew.[CR][CR]Over a playing video Back stops it."
+msgstr "Takaisin palaa sinne, mistä tulit, samaan kohteeseen.[CR][CR]Pidä Takaisin pohjassa palataksesi suoraan lähtöpisteeseen, kuinka syvälle tahansa menit näyttelijöissä ja tekijöissä.[CR][CR]Toistuvan videon päällä Takaisin pysäyttää sen."
+
+msgctxt "#31767"
+msgid "Home opens the first page of Home from anywhere. A playing video stops, music plays on.[CR][CR]Hold Home for the quick menu: clock, weather, power, and the settings.[CR][CR]The quick menu is also on Home, on the icon next to the clock."
+msgstr "Koti avaa Kodin ensimmäisen sivun mistä tahansa. Toistuva video pysähtyy, musiikki jatkuu.[CR][CR]Pidä Koti pohjassa pikavalikkoa varten: kello, sää, virta ja asetukset.[CR][CR]Pikavalikko on myös Kodissa, kellon vieressä olevassa kuvakkeessa."
+
+msgctxt "#31768"
+msgid "Over the video Down opens the controls and OK pauses. Up does nothing.[CR][CR]Up and Down no longer skip chapters by mistake. Next and previous still do.[CR][CR]Up on the play controls closes them again."
+msgstr "Videon päällä Alas avaa ohjaimet ja OK keskeyttää. Ylös ei tee mitään.[CR][CR]Ylös ja Alas eivät enää ohita lukuja vahingossa. Seuraava ja edellinen ohittavat yhä.[CR][CR]Ylös toisto-ohjaimilla sulkee ne taas."
+
+msgctxt "#31769"
+msgid "Home has pages: home, movies, shows, music, search and system.[CR][CR]Each page has a spotlight and up to 12 rows you pick: continue watching, next up, genres, TMDb trending and more.[CR][CR]Or make a row of your own from any folder: a library view, a playlist, an add-on. Name it, sort it, pick its look."
+msgstr "Kodissa on sivuja: koti, elokuvat, sarjat, musiikki, haku ja järjestelmä.[CR][CR]Jokaisella sivulla on spotlight ja enintään 12 valitsemaasi riviä: jatka katselua, seuraavaksi, lajityypit, TMDb-trendit ja muuta.[CR][CR]Tai tee oma rivi mistä tahansa kansiosta: kirjastonäkymä, soittolista, lisäosa. Nimeä se, järjestä se, valitse sen ulkoasu."
+
+msgctxt "#31770"
+msgid "OK on a title opens its page. Play and resume are there.[CR][CR]Cast, crew and ratings come from TMDb Helper. From a person to their films and back, as far as you like.[CR][CR]IMDb, Rotten Tomatoes and Metacritic ratings need a free key in TMDb Helper's settings."
+msgstr "OK nimikkeen kohdalla avaa sen sivun. Toisto ja jatkaminen ovat siellä.[CR][CR]Näyttelijät, tekijät ja arviot tulevat TMDb Helperista. Henkilöstä hänen elokuviinsa ja takaisin, niin pitkälle kuin haluat.[CR][CR]IMDb-, Rotten Tomatoes- ja Metacritic-arviot tarvitsevat ilmaisen avaimen TMDb Helperin asetuksissa."
+
+msgctxt "#31771"
+msgid "Pick a look, and two things you can change any time in the skin settings.[CR][CR]The controls in the player hide by themselves after 8 seconds."
+msgstr "Valitse ulkoasu ja kaksi asiaa, joita voit muuttaa milloin tahansa teeman asetuksista.[CR][CR]Soittimen ohjaimet piiloutuvat itsestään 8 sekunnin jälkeen."
+
+msgctxt "#31772"
+msgid "Why: fewer presses, and you always see what you are about to choose."
+msgstr "Miksi: vähemmän painalluksia, ja näet aina, mitä olet valitsemassa."
+
+msgctxt "#31773"
+msgid "Holding a key needs a remote that sends keyboard keys. The TV's own remote (CEC) cannot."
+msgstr "Näppäimen pitäminen vaatii kaukosäätimen, joka lähettää näppäimistön näppäimiä. Television oma kaukosäädin (CEC) ei pysty siihen."
+
+msgctxt "#31774"
+msgid "These keys come from keymaps the skin writes into your profile. Your own keymaps still win where they map the same key."
+msgstr "Nämä näppäimet tulevat keymap-tiedostoista, jotka teema kirjoittaa profiiliisi. Omat keymap-tiedostosi voittavat, kun ne käyttävät samaa näppäintä."
+
+msgctxt "#31775"
+msgid "OK on Movies, Shows or Music opens the whole library, with sort and filter. Rows and pages: skin settings."
+msgstr "OK kohdassa Elokuvat, Sarjat tai Musiikki avaa koko kirjaston, lajittelun ja suodattimen kanssa. Rivit ja sivut: teeman asetukset."
+
+msgctxt "#31776"
+msgid "Trailers need the YouTube add-on. The trailer button offers to install it."
+msgstr "Trailerit tarvitsevat YouTube-lisäosan. Traileripainike tarjoutuu asentamaan sen."
+
+msgctxt "#31777"
+msgid "Show the plot in the player"
+msgstr "Näytä juoni soittimessa"
+
+msgctxt "#31778"
+msgid "hold"
+msgstr "pidä"
+
+msgctxt "#31779"
+msgid "back"
+msgstr "takaisin"
+
+msgctxt "#31780"
+msgid "one level deeper"
+msgstr "taso syvemmälle"
+
+msgctxt "#31781"
+msgid "one level back"
+msgstr "taso takaisin"
+
+msgctxt "#31782"
+msgid "on the top row: leaves the page"
+msgstr "ylimmällä rivillä: poistuu sivulta"
+
+msgctxt "#31783"
+msgid "on the last row of cast or titles: opens it, like OK"
+msgstr "näyttelijöiden tai nimikkeiden viimeisellä rivillä: avaa sen, kuten OK"
+
+msgctxt "#31784"
+msgid "into the panel"
+msgstr "paneeliin"
+
+msgctxt "#31785"
+msgid "over the video: nothing"
+msgstr "videon päällä: ei mitään"
+
+msgctxt "#31786"
+msgid "on the controls: closes them"
+msgstr "ohjaimilla: sulkee ne"
+
+msgctxt "#31787"
+msgid "a row of your own"
+msgstr "oma rivi"

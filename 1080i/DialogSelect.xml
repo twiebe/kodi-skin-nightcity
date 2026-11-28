@@ -10,15 +10,15 @@
         <control type="group">
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
-            <!-- the room of the key hints inside the frame, 28 each side (DESIGN.md: in a dialog ←
-                 and → stand inside its frame, along its inner edges) -->
-            <width>1156</width>
-            <height>820</height>
+            <!-- the room of the key hints inside the frame: the content 64 in on both sides (DESIGN.md,
+                 Dialogs: in a dialog ← and → stand inside its frame, along its inner edges) -->
+            <width>1148</width>
+            <height>834</height>
             <include>DialogFrame</include>
             <control type="group">
-                <left>28</left>
+                <left>24</left>
                 <width>1100</width>
-                <height>820</height>
+                <height>834</height>
                 <include content="DialogHeading">
                     <param name="id" value="1"/>
                     <param name="width" value="760"/>
@@ -155,7 +155,7 @@
             <include content="LevelHintLeft">
                 <param name="id" value="9059"/>
                 <param name="label" value="$VAR[HintSelectBack]"/>
-                <param name="top" value="395"/>
+                <param name="top" value="402"/>
             </include>
             <!-- down the frame's right inner edge: in the skin's filter dialogs Right on a list of
                  choices takes the focused one, as OK (a list of groups opens the group); none in a
@@ -164,8 +164,8 @@
                 <param name="id" value="9058"/>
                 <param name="label" value="$LOCALIZE[31135]"/>
                 <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)"/>
-                <param name="left" value="832"/>
-                <param name="top" value="395"/>
+                <param name="left" value="824"/>
+                <param name="top" value="402"/>
             </include>
         </control>
     </controls>
