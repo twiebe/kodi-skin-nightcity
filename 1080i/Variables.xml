@@ -1246,6 +1246,8 @@
     <variable name="ColourSchemeLabel">
         <value condition="String.IsEqual(Skin.CurrentColourTheme,SKINDEFAULT) | String.IsEqual(Skin.CurrentColourTheme,defaults) | String.IsEmpty(Skin.CurrentColourTheme)">$VAR[DefaultColourName]</value>
         <value condition="String.IsEqual(Skin.CurrentColourTheme,tokyonight)">Tokyo Night</value>
+        <value condition="String.IsEqual(Skin.CurrentColourTheme,greenphosphor)">Green Phosphor</value>
+        <value condition="String.IsEqual(Skin.CurrentColourTheme,amberphosphor)">Amber Phosphor</value>
         <value>[CAPITALIZE]$INFO[Skin.CurrentColourTheme][/CAPITALIZE]</value>
     </variable>
     <!-- the region of the Nightcity all languages fontset Kodi has set (skin settings), else Off -->
