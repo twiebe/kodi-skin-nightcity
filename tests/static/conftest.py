@@ -1,3 +1,4 @@
+import functools
 import pathlib
 import sys
 import xml.etree.ElementTree as ET
@@ -12,6 +13,19 @@ sys.path.insert(0, str(ROOT / 'tools'))
 
 
 def parse(path):
+    return ET.parse(path).getroot()
+
+
+def parse_shared(path):
+    """parse() for a caller that only reads the tree: one tree per state of the file, shared by every
+    caller of the test process (helpers that look up constants or expressions do it thousands of
+    times). Never change what it returns."""
+    stat = pathlib.Path(path).stat()
+    return _parse_shared(str(path), stat.st_mtime_ns, stat.st_size)
+
+
+@functools.lru_cache(maxsize=None)
+def _parse_shared(path, mtime, size):
     return ET.parse(path).getroot()
 
 

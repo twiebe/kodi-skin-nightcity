@@ -7,7 +7,7 @@ import re
 
 import pytest
 
-from conftest import ROOT, parse
+from conftest import ROOT, parse, parse_shared
 from navigation import evaluate
 
 PAGES = ('home', 'movies', 'shows', 'music', 'search')  # in the order of the menu
@@ -18,7 +18,7 @@ TOGGLES = {'home': '510', 'movies': '511', 'shows': '512', 'music': '516', 'sear
 def expressions():
     out = {}
     for path in (ROOT / '1080i').glob('Includes*.xml'):
-        for el in parse(path).iter('expression'):
+        for el in parse_shared(path).iter('expression'):
             out[el.get('name')] = el.text
     return out
 

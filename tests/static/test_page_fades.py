@@ -3,7 +3,7 @@ first, the rows last), the settings windows fade their content in when they open
 few pixels of slide only, short, and in one place to tune (constants in the includes)."""
 import pytest
 
-from conftest import ROOT, layout_files, parse
+from conftest import ROOT, layout_files, parse, parse_shared
 from navigation import load
 
 PAGES = ('home', 'movies', 'shows', 'system', 'search', 'music')
@@ -15,7 +15,7 @@ SPOTLIGHT_STILL = {'SpotlightInterval': 'off', 'nc.movies.interval': 'off', 'nc.
 
 
 def constants():
-    return {el.get('name'): el.text.strip() for p in layout_files() for el in parse(p).iter('constant')}
+    return {el.get('name'): el.text.strip() for p in layout_files() for el in parse_shared(p).iter('constant')}
 
 
 def ms(value):

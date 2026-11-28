@@ -7,7 +7,7 @@ import itertools
 import re
 import xml.etree.ElementTree as ET
 
-from conftest import ROOT, parse
+from conftest import ROOT, parse, parse_shared
 from navigation import _evaluate
 
 WINDOW = 'Custom_1110_Library.xml'
@@ -38,7 +38,7 @@ def _params(call):
 def _expressions():
     found = {}
     for path in (ROOT / '1080i').glob('Includes*.xml'):
-        for e in parse(path).iter('expression'):
+        for e in parse_shared(path).iter('expression'):
             found[e.get('name')] = e.text.strip()
     return found
 

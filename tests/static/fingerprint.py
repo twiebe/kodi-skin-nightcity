@@ -10,7 +10,11 @@ Controls without id and focus are look and stay out, as do the $VAR definitions 
 Includes_Look.xml (they are not part of a window)."""
 import difflib
 import functools
+import hashlib
+import json
+import pathlib
 import re
+import xml.etree.ElementTree as ET
 
 import navigation
 
@@ -116,13 +120,89 @@ def fingerprint(layout, name):
     return list(_fingerprint(layout, name, _stamp(layout)))
 
 
+# _fingerprint's lines of a window kept on disk, between test runs and xdist workers: valid while the
+# window file and every include definition its builds looked up are as they were (a copy of the skin
+# with one include changed builds only the windows that use it again). The code of this module and of
+# navigation is part of the key.
+CACHE = pathlib.Path(__file__).resolve().parents[2] / '.pytest_cache' / 'fingerprint'
+_CODE = hashlib.sha256(b''.join(pathlib.Path(__file__).with_name(n).read_bytes()
+                                for n in ('fingerprint.py', 'navigation.py'))).hexdigest()
+
+
+def _sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+@functools.lru_cache(maxsize=None)
+def _definition_hashes(layout, stamp):
+    """Hash of each include definition of `layout` as text, by name."""
+    return {name: _sha(ET.tostring(el)) for name, el in navigation._definitions(layout).items()}
+
+
+def _cache_file(layout, name):
+    return CACHE / _sha('{}|{}|{}'.format(_CODE, name, _sha((layout / name).read_bytes())).encode())
+
+
+def _cached(layout, name, stamp):
+    hashes = _definition_hashes(layout, stamp)
+    for entry in _entries(layout, name):
+        if all(hashes.get(n) == h for n, h in entry['used'].items()):
+            return tuple(entry['lines'])
+    return None
+
+
+def _entries(layout, name):
+    """The cached builds of a window file: several, as Confuse shares Nightcity's windows with other
+    Look includes."""
+    try:
+        return json.loads(_cache_file(layout, name).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+
+
+class _Recorder(dict):
+    """Include definitions that remember which names a build looked up."""
+
+    def __init__(self, defs, used):
+        super().__init__(defs)
+        self.used = used
+
+    def __getitem__(self, key):
+        self.used.add(key)
+        return dict.__getitem__(self, key)
+
+
 @functools.lru_cache(maxsize=None)
 def _fingerprint(layout, name, stamp):
+    """_build, from the disk cache while its window and the includes it used are unchanged."""
+    if not (layout / name).exists():
+        return ()
+    lines = _cached(layout, name, stamp)
+    if lines is not None:
+        return lines
+    used, real = set(), navigation._definitions
+    navigation._definitions = lambda folder=navigation.LAYOUT: _Recorder(real(folder), used)
+    try:
+        lines = _build(layout, name)
+    finally:
+        navigation._definitions = real
+    hashes = _definition_hashes(layout, stamp)
+    try:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        path = _cache_file(layout, name)
+        tmp = path.with_suffix('.{}'.format(id(lines)))
+        entry = {'used': {n: hashes[n] for n in sorted(used)}, 'lines': lines}
+        tmp.write_text(json.dumps([entry] + _entries(layout, name)[:7]), encoding='utf-8')
+        tmp.replace(path)
+    except OSError:
+        pass
+    return lines
+
+
+def _build(layout, name):
     """Behaviour lines of window `name` in the 1080i folder `layout`; empty when it has no such file.
     First the window with no skin setting set, then, for each way an include condition of it can be
     made true by skin settings, the lines that setting adds, marked 'with <settings>: <line>'."""
-    if not (layout / name).exists():
-        return ()
     window, conditions = _load_recording(name, layout, {})
     out = _lines(window)
     known = set(out)
