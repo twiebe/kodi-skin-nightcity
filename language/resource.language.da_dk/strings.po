@@ -807,14 +807,6 @@ msgctxt "#31335"
 msgid "back to library"
 msgstr "tilbage til bibliotek"
 
-msgctxt "#31310"
-msgid "Use Nightcity keymaps"
-msgstr "Brug Nightcitys keymaps"
-
-msgctxt "#31311"
-msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
-msgstr "Skinnets egne taster: Hjem fører altid til startsiden og åbner hurtigmenuen, når den holdes nede, Tilbage over videoen stopper den, Tilbage holdt nede går tilbage til, hvor du startede, og afspillerens taster. Skinnet skriver keymaps 0_skin.nightcity.xml og 0_skin.nightcity.back.xml i profilen; slået fra gælder Kodis egne taster. Dine egne keymaps har stadig forrang."
-
 msgctxt "#31300"
 msgid "crew"
 msgstr "crew"
@@ -1274,14 +1266,6 @@ msgstr "Hvor mange titler rækken højst viser."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plakater, eller brede kort til videoer og afsnit."
-
-msgctxt "#31723"
-msgid "Player keys for remotes"
-msgstr "Afspillertaster til fjernbetjeninger"
-
-msgctxt "#31724"
-msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
-msgstr "Over videoen åbner Ned betjeningen, og OK sætter på pause; Op på afspilningsknapperne lukker den. Op og Ned springer ikke kapitler over, kanaltasterne og næste og forrige gør stadig."
 
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."

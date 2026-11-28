@@ -179,14 +179,6 @@
                     <visible>!String.IsEmpty(Window(Home).Property(nc.search.recent.1))</visible>
                     <onclick>NotifyAll(nightcity,search_clear)</onclick>
                 </control>
-                <!-- Use Nightcity keymaps, on by default: the script writes or removes the skin's keymaps
-                     (Home key, Back, player keys) right away -->
-                <include content="SkinSettingsToggle">
-                    <param name="id" value="521"/>
-                    <param name="label" value="$LOCALIZE[31310]"/>
-                    <param name="setting" value="nc.homekey.off"/>
-                    <param name="onclick" value="NotifyAll(nightcity,home_keymap)"/>
-                </include>
                 <!-- the look: the colour scheme, no category of its own (the focus glow is always on). One group under a separator
                      and a heading: a grouplist stops at a label, the group takes the focus and
                      hands it to the toggle. Like the padded rows in it the group is 10 px
@@ -214,7 +206,8 @@
                         <label>$LOCALIZE[14078]</label>
                         <label2>$VAR[ColourSchemeLabel]</label2>
                         <onclick>NotifyAll(nightcity,colours)</onclick>
-                        <onup>521</onup>
+                        <onup condition="Control.IsVisible(515)">515</onup>
+                        <onup condition="!Control.IsVisible(515)">514</onup>
                         <ondown>noop</ondown>
                         <onleft>9005</onleft>
                         <onright>noop</onright>
@@ -360,15 +353,6 @@
                 <param name="id" value="700"/>
                 <param name="tab" value="player"/>
                 <param name="category" value="9006"/>
-                <!-- the player keys, on by default (the skin bool stores off): Down opens the
-                     controls, OK pauses, Up and Down skip no chapter (scripts/nightcity.py
-                     PLAYER_KEYS); the script writes the keymap anew -->
-                <include content="SkinSettingsToggle">
-                    <param name="id" value="715"/>
-                    <param name="label" value="$LOCALIZE[31723]"/>
-                    <param name="setting" value="nc.osd.keys.off"/>
-                    <param name="onclick" value="NotifyAll(nightcity,home_keymap)"/>
-                </include>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="711"/>
                     <param name="label" value="$LOCALIZE[31360]"/>

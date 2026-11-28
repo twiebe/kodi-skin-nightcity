@@ -31,14 +31,12 @@ def shot(name):
     screenshot(name)
 
 
-def seek_hint_condition(cid='491'):
+def seek_hint_condition(cid='490'):
     """The seek bar's hint lives in a dialog without focus, which Control.IsVisible cannot see:
-    evaluate its own visible condition (and the dialog's). 491 with the player keys, 490 without."""
+    evaluate its own visible condition (and the dialog's)."""
     root = ET.parse(os.path.join(SKIN, 'DialogSeekBar.xml')).getroot()
     hint = next(i for i in root.iter('include') if i.find("param[@name='id'][@value='{}']".format(cid)) is not None)
     visible = hint.find("param[@name='visible']").get('value')
-    # JSON-RPC knows no $EXP: the player keys' expression (Includes_Base.xml) spelt out
-    visible = visible.replace('$EXP[PlayerKeys]', '[!Skin.HasSetting(nc.osd.keys.off) + !Skin.HasSetting(nc.homekey.off)]')
     return '{} + Window.IsVisible(seekbar)'.format(visible)
 
 

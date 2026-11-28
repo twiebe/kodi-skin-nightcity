@@ -807,14 +807,6 @@ msgctxt "#31335"
 msgid "back to library"
 msgstr "ライブラリに戻る"
 
-msgctxt "#31310"
-msgid "Use Nightcity keymaps"
-msgstr "Nightcity のキーマップを使う"
-
-msgctxt "#31311"
-msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
-msgstr "スキン独自のキー: ホームは常にホームページへ、長押しでクイックメニュー、動画上の戻るで停止、長押しの戻るで開始位置へ、そしてプレーヤーのキー。スキンはプロファイルにキーマップ 0_skin.nightcity.xml と 0_skin.nightcity.back.xml を書き込みます。オフでは Kodi 標準のキーになります。独自のキーマップが優先されます。"
-
 msgctxt "#31300"
 msgid "crew"
 msgstr "スタッフ"
@@ -1274,14 +1266,6 @@ msgstr "列に表示するタイトルの最大数。"
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "ポスター、または動画とエピソード向けのワイドカード。"
-
-msgctxt "#31723"
-msgid "Player keys for remotes"
-msgstr "リモコン用のプレーヤーキー"
-
-msgctxt "#31724"
-msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
-msgstr "動画の上では下でコントロールを開き、OK で一時停止します。再生コントロールの上で上を押すと閉じます。上と下ではチャプターを移動しません。チャンネルキーと次・前は引き続き移動します。"
 
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."

@@ -14,7 +14,6 @@ pytestmark = pytest.mark.e2e
 SERVICE = 'Window(Home).Property(nc.service)'
 HOME_KEYMAP = '0_skin.nightcity.xml'
 BACK_KEYMAP = '0_skin.nightcity.back.xml'
-HOME_KEY_OFF = 'nc.homekey.off'
 
 
 def keymap(name):
@@ -90,20 +89,9 @@ def test_switching_skins_leaves_a_working_service(on_own_skin):
         service_answers()
 
 
-def test_home_key_follows_the_setting_of_the_new_skin(on_own_skin):
-    """Skin settings are per skin, so the keymap has to change with the skin, without a click."""
-    switch_to(OTHER_SKIN)
-    builtin('Skin.SetBool({})'.format(HOME_KEY_OFF))
-    builtin('NotifyAll(nightcity,home_keymap)')
-    wait_for_file(keymap(HOME_KEYMAP), False)
-    try:
-        switch_to(SKIN_ID)
+def test_keymaps_stay_with_either_skin(on_own_skin):
+    """No setting switches the keymaps off: both skins write them, whichever is loaded."""
+    for skin in (OTHER_SKIN, SKIN_ID):
+        switch_to(skin)
         wait_for_file(keymap(HOME_KEYMAP), True)
-        switch_to(OTHER_SKIN)
-        wait_for_file(keymap(HOME_KEYMAP), False)
-    finally:
-        if loaded_skin() != OTHER_SKIN:
-            switch_to(OTHER_SKIN)
-        builtin('Skin.Reset({})'.format(HOME_KEY_OFF))
-        switch_to(SKIN_ID)
-    wait_for_file(keymap(HOME_KEYMAP), True)
+        wait_for_file(keymap(BACK_KEYMAP), True)

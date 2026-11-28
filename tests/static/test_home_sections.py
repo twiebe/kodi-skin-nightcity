@@ -537,7 +537,8 @@ def test_main_menu_category_picks_the_colour_scheme():
     row = c['602']
     assert row.findtext('onclick') == 'NotifyAll(nightcity,colours)'
     assert row.findtext('label2') == '$VAR[ColourSchemeLabel]'
-    assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['521', 'noop', '9005']
+    assert [o.text for o in row.findall('onup')] == ['515', '514']
+    assert [row.findtext(d) for d in ('ondown', 'onleft')] == ['noop', '9005']
     assert len(row.findall('ondown')) == 1
 
 

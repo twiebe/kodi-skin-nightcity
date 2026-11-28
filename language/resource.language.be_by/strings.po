@@ -807,14 +807,6 @@ msgctxt "#31335"
 msgid "back to library"
 msgstr "у бібліятэку"
 
-msgctxt "#31310"
-msgid "Use Nightcity keymaps"
-msgstr "Выкарыстоўваць раскладкі Nightcity"
-
-msgctxt "#31311"
-msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
-msgstr "Уласныя клавішы абалонкі: Дадому заўсёды вядзе на галоўную старонку, а пры ўтрыманні адкрывае хуткае меню, Назад над відэа спыняе яго, утрыманне Назад вяртае туды, адкуль вы пачалі, а таксама клавішы плэера. Абалонка запісвае раскладкі 0_skin.nightcity.xml і 0_skin.nightcity.back.xml у профіль; калі выключана, дзейнічаюць клавішы Kodi. Вашы ўласныя раскладкі па-ранейшаму важнейшыя."
-
 msgctxt "#31300"
 msgid "crew"
 msgstr "здымачная група"
@@ -1274,14 +1266,6 @@ msgstr "Колькі назваў радок паказвае найбольш."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Постэры або шырокія карткі для відэа і эпізодаў."
-
-msgctxt "#31723"
-msgid "Player keys for remotes"
-msgstr "Клавішы прайгравальніка для пультаў"
-
-msgctxt "#31724"
-msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
-msgstr "Над відэа Уніз адкрывае кіраванне, а OK ставіць на паўзу; Уверх на кнопках прайгравання зачыняе яго. Уверх і Уніз не пераходзяць па раздзелах, кнопкі каналаў, наступны і папярэдні па-ранейшаму пераходзяць."
 
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."

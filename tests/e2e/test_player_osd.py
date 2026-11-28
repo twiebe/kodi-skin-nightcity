@@ -302,51 +302,32 @@ def test_back_over_the_bare_video_stops_it(tracks):
 
 
 def test_player_keys_open_the_osd_and_pause(tracks):
-    """With the player keys on (the default, PLAYER_KEYS) Down over the bare video opens the OSD,
-    Up does nothing and OK pauses; Up on the play controls closes the OSD. Page up still skips a
-    chapter. Off, Up skips a chapter as in Kodi."""
-    builtin('Skin.Reset(nc.osd.keys.off)')
-    try:
-        builtin('NotifyAll(nightcity,home_keymap)')
-        time.sleep(1)
-        close_osd()
-        chapter = info('Player.Chapter')['Player.Chapter']
-        press('up')
-        time.sleep(1)
-        assert info('Player.Chapter')['Player.Chapter'] == chapter
-        assert not cond('Window.IsVisible(videoosd)')['Window.IsVisible(videoosd)']
-        press('down')
-        wait_for('Window.IsActive(videoosd)', timeout=5)
-        assert info('Player.Chapter')['Player.Chapter'] == chapter
-        focus(602)
-        # the hint names where Up leads: the clip is no library title, so the video
-        wait_for('Control.IsVisible(695)', timeout=5)
-        screenshot('osd-up-hint')
-        focus(605)
-        wait_for('!Control.IsVisible(695)', timeout=5)
-        focus(602)
-        time.sleep(0.3)
-        press('up')
-        wait_for('!Window.IsVisible(videoosd)', timeout=5)
-        press('pageup')
-        wait_for('Integer.IsGreater(Player.Chapter,{})'.format(chapter), timeout=5)
-        time.sleep(0.5)
-        press('return')
-        wait_for('Player.Paused', timeout=5)
-        builtin('PlayerControl(Play)')
-        wait_for('!Player.Paused', timeout=5)
-    finally:
-        builtin('Skin.SetBool(nc.osd.keys.off)')
-        builtin('NotifyAll(nightcity,home_keymap)')
-        time.sleep(1)
-    close_osd() if cond('Window.IsVisible(videoosd)')['Window.IsVisible(videoosd)'] else None
+    """The player keys (always on, PLAYER_KEYS): Down over the bare video opens the OSD, Up does
+    nothing and OK pauses; Up on the play controls closes the OSD. Page up still skips a chapter."""
+    close_osd()
     chapter = info('Player.Chapter')['Player.Chapter']
-    builtin('PlayerControl(Previous)')
-    wait_for('Integer.IsLess(Player.Chapter,{})'.format(chapter), timeout=5)
-    chapter = info('Player.Chapter')['Player.Chapter']
-    try:
-        press('up')
-        wait_for('Integer.IsGreater(Player.Chapter,{})'.format(chapter), timeout=5)
-    finally:
-        builtin('Skin.Reset(nc.osd.keys.off)')
-        builtin('NotifyAll(nightcity,home_keymap)')
+    press('up')
+    time.sleep(1)
+    assert info('Player.Chapter')['Player.Chapter'] == chapter
+    assert not cond('Window.IsVisible(videoosd)')['Window.IsVisible(videoosd)']
+    press('down')
+    wait_for('Window.IsActive(videoosd)', timeout=5)
+    assert info('Player.Chapter')['Player.Chapter'] == chapter
+    focus(602)
+    # the hint names where Up leads: the clip is no library title, so the video
+    wait_for('Control.IsVisible(695)', timeout=5)
+    screenshot('osd-up-hint')
+    focus(605)
+    wait_for('!Control.IsVisible(695)', timeout=5)
+    focus(602)
+    time.sleep(0.3)
+    press('up')
+    wait_for('!Window.IsVisible(videoosd)', timeout=5)
+    press('pageup')
+    wait_for('Integer.IsGreater(Player.Chapter,{})'.format(chapter), timeout=5)
+    time.sleep(0.5)
+    press('return')
+    wait_for('Player.Paused', timeout=5)
+    builtin('PlayerControl(Play)')
+    wait_for('!Player.Paused', timeout=5)
+

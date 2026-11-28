@@ -807,14 +807,6 @@ msgctxt "#31335"
 msgid "back to library"
 msgstr "tillbaka till bibliotek"
 
-msgctxt "#31310"
-msgid "Use Nightcity keymaps"
-msgstr "Använd Nightcitys keymaps"
-
-msgctxt "#31311"
-msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
-msgstr "Skalets egna tangenter: Hem leder alltid till startsidan och öppnar snabbmenyn när den hålls in, Tillbaka över videon stoppar den, Tillbaka intryckt går tillbaka dit du började, och spelarens tangenter. Skalet skriver keymaps 0_skin.nightcity.xml och 0_skin.nightcity.back.xml i profilen; av gäller Kodis egna tangenter. Dina egna keymaps har fortfarande företräde."
-
 msgctxt "#31300"
 msgid "crew"
 msgstr "filmteam"
@@ -1274,14 +1266,6 @@ msgstr "Hur många titlar raden visar som mest."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Affischer, eller breda kort för videor och avsnitt."
-
-msgctxt "#31723"
-msgid "Player keys for remotes"
-msgstr "Spelarknappar för fjärrkontroller"
-
-msgctxt "#31724"
-msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
-msgstr "Över videon öppnar Ned kontrollerna och OK pausar; Upp på uppspelningsknapparna stänger dem. Upp och Ned hoppar inga kapitel, kanalknapparna och nästa och föregående gör det fortfarande."
 
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."

@@ -807,14 +807,6 @@ msgctxt "#31335"
 msgid "back to library"
 msgstr "kirjastoon"
 
-msgctxt "#31310"
-msgid "Use Nightcity keymaps"
-msgstr "Käytä Nightcityn näppäinkarttoja"
-
-msgctxt "#31311"
-msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
-msgstr "Ulkoasun omat näppäimet: Koti vie aina aloitussivulle ja pohjassa pidettynä avaa pikavalikon, Takaisin videon päällä pysäyttää sen, pohjassa pidetty Takaisin palaa aloituskohtaan, sekä soittimen näppäimet. Ulkoasu kirjoittaa näppäinkartat 0_skin.nightcity.xml ja 0_skin.nightcity.back.xml profiiliin; pois päältä käytetään Kodin omia näppäimiä. Omat näppäinkarttasi ovat yhä etusijalla."
-
 msgctxt "#31300"
 msgid "crew"
 msgstr "työryhmä"
@@ -1274,14 +1266,6 @@ msgstr "Kuinka monta nimikettä rivi näyttää enintään."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Julisteet tai leveät kortit videoille ja jaksoille."
-
-msgctxt "#31723"
-msgid "Player keys for remotes"
-msgstr "Soittimen näppäimet kaukosäätimille"
-
-msgctxt "#31724"
-msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
-msgstr "Videon päällä Alas avaa ohjaimet ja OK keskeyttää; Ylös toisto-ohjaimilla sulkee ne. Ylös ja Alas eivät siirry lukuihin, kanavanäppäimet sekä seuraava ja edellinen siirtyvät yhä."
 
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."

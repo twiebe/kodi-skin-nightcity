@@ -807,14 +807,6 @@ msgctxt "#31335"
 msgid "back to library"
 msgstr "atgal į biblioteką"
 
-msgctxt "#31310"
-msgid "Use Nightcity keymaps"
-msgstr "Naudoti Nightcity klavišų schemas"
-
-msgctxt "#31311"
-msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
-msgstr "Apvalkalo klavišai: Pradžia visada veda į pradinį puslapį, o laikoma atveria greitąjį meniu, Atgal virš vaizdo jį sustabdo, laikomas Atgal grąžina ten, kur pradėjote, ir grotuvo klavišai. Apvalkalas profilyje įrašo schemas 0_skin.nightcity.xml ir 0_skin.nightcity.back.xml; išjungus galioja Kodi klavišai. Jūsų schemos vis tiek turi pirmenybę."
-
 msgctxt "#31300"
 msgid "crew"
 msgstr "komanda"
@@ -1274,14 +1266,6 @@ msgstr "Kiek daugiausia pavadinimų rodo eilė."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plakatai arba plačios kortelės vaizdo įrašams ir epizodams."
-
-msgctxt "#31723"
-msgid "Player keys for remotes"
-msgstr "Grotuvo klavišai pulteliams"
-
-msgctxt "#31724"
-msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
-msgstr "Virš vaizdo Žemyn atveria valdiklius, o OK pristabdo; Aukštyn ant grojimo valdiklių juos uždaro. Aukštyn ir Žemyn nešokinėja per skyrius, kanalų klavišai, kitas ir ankstesnis tebešokinėja."
 
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."

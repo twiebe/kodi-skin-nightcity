@@ -1024,36 +1024,21 @@ def test_back_held_on_another_page_of_home_is_kodis(monkeypatch, key, kodi):
     assert props['nc.settings.from'] == 'library|movies'
 
 
-@pytest.mark.parametrize('off', [False, True])
-def test_keymaps_follow_the_setting(monkeypatch, tmp_path, off):
-    """Use Nightcity keymaps (nc.homekey.off unset): both keymaps; off, neither."""
+def test_keymaps_are_always_written(monkeypatch, tmp_path):
+    """No setting switches them off: the Home key's keymap and the back keymap with the player keys
+    (over the bare video Up does nothing, Down opens the OSD, OK pauses)."""
     import types
-    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: off and 'homekey' in c or 'nc.osd.keys.off' in c, executebuiltin=lambda c: None)
+    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: True, executebuiltin=lambda c: None)
     xbmcvfs = types.SimpleNamespace(translatePath=lambda p: str(tmp_path / p.split('//')[1]))
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', xbmc)
     monkeypatch.setitem(__import__('sys').modules, 'xbmcvfs', xbmcvfs)
     nightcity.home_keymap()
     keymaps = tmp_path / 'profile' / 'keymaps'
-    assert (keymaps / nightcity.HOME_KEYMAP_NAME).exists() != off
-    assert (keymaps / nightcity.BACK_KEYMAP_NAME).exists() != off
-    if not off:
-        assert (keymaps / nightcity.BACK_KEYMAP_NAME).read_text() == nightcity.BACK_KEYMAP
-
-
-@pytest.mark.parametrize('keys', [False, True])
-def test_player_keys_follow_their_setting(monkeypatch, tmp_path, keys):
-    """Player keys on (no nc.osd.keys.off): over the bare video Up does nothing, Down opens the OSD and OK pauses; off
-    the video keeps Kodi's keys (Up and Down skip chapters)."""
-    import types
-    xbmc = types.SimpleNamespace(getCondVisibility=lambda c: not keys and 'nc.osd.keys.off' in c, executebuiltin=lambda c: None)
-    xbmcvfs = types.SimpleNamespace(translatePath=lambda p: str(tmp_path / p.split('//')[1]))
-    monkeypatch.setitem(__import__('sys').modules, 'xbmc', xbmc)
-    monkeypatch.setitem(__import__('sys').modules, 'xbmcvfs', xbmcvfs)
-    nightcity.home_keymap()
-    text = (tmp_path / 'profile' / 'keymaps' / nightcity.BACK_KEYMAP_NAME).read_text()
+    assert (keymaps / nightcity.HOME_KEYMAP_NAME).read_text() == nightcity.HOME_KEYMAP
+    text = (keymaps / nightcity.BACK_KEYMAP_NAME).read_text()
     video = text[text.index('<fullscreenvideo>'):text.index('</fullscreenvideo>')]
     for key in ('<up>noop</up>', '<down>OSD</down>', '<return>Pause</return>', '<select>Pause</select>'):
-        assert (key in video) == keys
+        assert key in video
     assert '<pageup>' not in video and '<next_track>' not in video
 
 

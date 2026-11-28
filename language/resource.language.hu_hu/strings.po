@@ -807,14 +807,6 @@ msgctxt "#31335"
 msgid "back to library"
 msgstr "vissza a médiatárhoz"
 
-msgctxt "#31310"
-msgid "Use Nightcity keymaps"
-msgstr "Nightcity billentyűkiosztások használata"
-
-msgctxt "#31311"
-msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
-msgstr "A felszín saját gombjai: a Kezdőlap mindig a kezdőoldalra visz, nyomva tartva megnyitja a gyorsmenüt, a Vissza a videó fölött leállítja, nyomva tartva oda tér vissza, ahonnan indultál, valamint a lejátszó gombjai. A felszín ehhez a profilba írja a 0_skin.nightcity.xml és 0_skin.nightcity.back.xml kiosztást; kikapcsolva a Kodi saját gombjai érvényesek. A saját kiosztásaid továbbra is elsőbbséget élveznek."
-
 msgctxt "#31300"
 msgid "crew"
 msgstr "stáb"
@@ -1274,14 +1266,6 @@ msgstr "Legfeljebb hány címet mutat a sor."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Plakátok vagy széles kártyák videókhoz és epizódokhoz."
-
-msgctxt "#31723"
-msgid "Player keys for remotes"
-msgstr "Lejátszógombok távirányítókhoz"
-
-msgctxt "#31724"
-msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
-msgstr "A videó fölött a Le megnyitja a vezérlőket, az OK szüneteltet; a Fel a lejátszógombokon bezárja őket. A Fel és a Le nem ugrik fejezetet, a csatornagombok, a következő és az előző továbbra is igen."
 
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."

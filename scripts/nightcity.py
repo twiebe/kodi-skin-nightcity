@@ -1977,7 +1977,7 @@ BACK_KEYMAP = BACK_KEYMAP.replace('@@SETTINGS@@', ''.join(
     '      <escape mod="longpress">NotifyAll(nightcity,settings_return:escape)</escape>\n'
     '    </keyboard>\n  </{0}>\n'.format(window) for window in SETTINGS_WINDOWS))
 
-# The player keys (on unless the skin setting nc.osd.keys.off): over the bare video Down opens the
+# The player keys, always on: over the bare video Down opens the
 # OSD, OK pauses (which shows the OSD once) and Up does nothing; Up on the OSD's play controls
 # closes it again (VideoOSD.xml 600). Kodi skips a chapter with Up and Down, easily pressed by
 # mistake; the other chapter keys stay: Page up/down (a remote's channel keys), next and previous.
@@ -2071,19 +2071,16 @@ def write_home_keymap(path, off):
 
 
 def home_keymap():
-    """Write the skin's keymaps, the Home key's and the back keymap (with the player keys unless
-    nc.osd.keys.off), or remove both under nc.homekey.off ("Use Nightcity keymaps" off: the
-    setting began as the Home key's alone and keeps its name, so a choice made stays), and remove
-    the keymaps of skin.retrowave; Kodi reloads its keymaps on a change."""
+    """Write the skin's keymaps, the Home key's and the back keymap with the player keys, and
+    remove the keymaps of skin.retrowave; Kodi reloads its keymaps on a change. Always on: the
+    settings that switched them off (nc.homekey.off, nc.osd.keys.off) are gone, as a mix of
+    Kodi's keys and the skin's own navigation was worse than either."""
     import os
     import xbmc
     import xbmcvfs
     folder = xbmcvfs.translatePath('special://profile/keymaps/')
-    off = xbmc.getCondVisibility('Skin.HasSetting(nc.homekey.off)')
-    changed = write_home_keymap(os.path.join(folder, HOME_KEYMAP_NAME), off)
-    keys = not xbmc.getCondVisibility('Skin.HasSetting(nc.osd.keys.off)')
-    back = None if off else back_keymap(keys)
-    changed = write_keymap(os.path.join(folder, BACK_KEYMAP_NAME), back) or changed
+    changed = write_home_keymap(os.path.join(folder, HOME_KEYMAP_NAME), False)
+    changed = write_keymap(os.path.join(folder, BACK_KEYMAP_NAME), back_keymap(True)) or changed
     for name in OLD_KEYMAP_NAMES:
         changed = write_keymap(os.path.join(folder, name), None) or changed
     if changed:

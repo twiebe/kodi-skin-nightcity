@@ -807,14 +807,6 @@ msgctxt "#31335"
 msgid "back to library"
 msgstr "a la biblioteca"
 
-msgctxt "#31310"
-msgid "Use Nightcity keymaps"
-msgstr "Usar keymaps de Nightcity"
-
-msgctxt "#31311"
-msgid "The skin's own keys: Home always leads to the home page and held opens the quick menu, Back over the video stops it, Back held goes back to where you started, and the player keys. The skin writes the keymaps 0_skin.nightcity.xml and 0_skin.nightcity.back.xml in the profile; off, Kodi's own keys apply. Your own keymaps still win."
-msgstr "Las teclas propias del skin: Inicio lleva siempre a la página de inicio y, mantenida, abre el menú rápido, Atrás sobre el video lo detiene, Atrás mantenido regresa al punto de partida, y las teclas del reproductor. El skin escribe los keymaps 0_skin.nightcity.xml y 0_skin.nightcity.back.xml en el perfil; desactivado, se usan las teclas de Kodi. Tus propios keymaps siguen teniendo prioridad."
-
 msgctxt "#31300"
 msgid "crew"
 msgstr "equipo técnico"
@@ -1274,14 +1266,6 @@ msgstr "Cuántos títulos muestra la fila como máximo."
 msgctxt "#31722"
 msgid "Posters, or wide cards for videos and episodes."
 msgstr "Pósteres, o tarjetas anchas para videos y episodios."
-
-msgctxt "#31723"
-msgid "Player keys for remotes"
-msgstr "Teclas del reproductor para controles remotos"
-
-msgctxt "#31724"
-msgid "Over the video Down opens the controls and OK pauses; Up on the play controls closes them. Up and Down skip no chapter, the channel keys and next and previous still do."
-msgstr "Sobre el video, Abajo abre los controles y OK pausa; Arriba en los controles de reproducción los cierra. Arriba y Abajo no saltan capítulos, las teclas de canal y siguiente y anterior sí."
 
 msgctxt "#31725"
 msgid "The operating system itself: network and Wi-Fi, Bluetooth, services, updates."

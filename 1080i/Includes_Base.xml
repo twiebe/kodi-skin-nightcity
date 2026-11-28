@@ -3,10 +3,6 @@
      state, pink for the kicker over a title, cut corners instead of rounded boxes, no labels in
      frame lines. -->
 <includes>
-    <!-- the player keys of the back keymap (scripts/nightcity.py PLAYER_KEYS): on unless switched
-         off, and only while the skin's keymaps are on at all ("Use Nightcity keymaps",
-         nc.homekey.off removes the keymap) -->
-    <expression name="PlayerKeys">!Skin.HasSetting(nc.osd.keys.off) + !Skin.HasSetting(nc.homekey.off)</expression>
     <!-- Kodi 22 (Piers) or later, for what only it has: the skin runs on 21 and 22, both take
          xbmc.gui 5.17.0. System.BuildVersion reads "21.2 (21.2.0) Git:..." on Omega -->
     <expression name="KodiPiers">!String.StartsWith(System.BuildVersion,21)</expression>

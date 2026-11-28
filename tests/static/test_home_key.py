@@ -65,14 +65,11 @@ def test_home_tab_is_9101():
     assert '<param name="id" value="9101"/>\n                <param name="label" value="$LOCALIZE[31006]"/>' in includes
 
 
-def test_skin_settings_switch_off_the_home_key():
-    """A row in the skin settings switches the keymap off; the script applies it at once."""
-    text = (ROOT / '1080i' / 'SkinSettings.xml').read_text()
-    assert '<param name="setting" value="nc.homekey.off"/>' in text
-    assert '<param name="onclick" value="NotifyAll(nightcity,home_keymap)"/>' in text
-    toggle = (ROOT / '1080i' / 'Includes_Settings.xml').read_text()
-    assert '<onclick condition="$PARAM[changeable]">Skin.ToggleSetting($PARAM[setting])</onclick>\n                <onclick>$PARAM[onclick]</onclick>' in toggle
-
+def test_no_setting_switches_the_keymaps_off():
+    """The keymaps are always on: a mix of Kodi's keys and the skin's navigation was worse."""
+    for name in ('SkinSettings.xml', 'VideoOSD.xml', 'DialogSeekBar.xml', 'Includes_Base.xml'):
+        text = (ROOT / '1080i' / name).read_text()
+        assert 'nc.homekey.off' not in text and 'nc.osd.keys.off' not in text, name
 
 def test_home_key_stops_the_video():
     """Leaving the video stops it: the Home key stops a playing video first, music plays on. Not
