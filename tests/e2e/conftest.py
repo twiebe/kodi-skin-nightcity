@@ -748,14 +748,16 @@ def reload_skin():
     working tree's too. Elsewhere reload the skin; reloading with a dialog open leaves that
     dialog stuck half-closed (no Deinit, later opens are ignored), so close all dialogs first.
     The news after an update stay off (test_news.py switches them on for itself): over Home
-    after a restart they would take the keys of the first tests.
+    after a restart they would take the keys of the first tests. So does the tour of the first
+    start: done (test_onboarding.py starts it for itself).
     """
     if _kodi_up():
-        builtin('Skin.SetBool(nc.news.off)')
+        builtins('Skin.SetBool(nc.news.off)', 'Skin.SetString(nc.onboard,done)')
     if POOL and _kodi_up():
         kdev('restart')
         _wait_for_service()
-        builtins('ClearProperty(nc.news.pending,home)', 'Dialog.Close(1180,true)')
+        builtins('ClearProperty(nc.news.pending,home)', 'Dialog.Close(1180,true)',
+                 'ClearProperty(nc.onboard.pending,home)', 'Dialog.Close(1120,true)')
         reset_library()
     elif _kodi_up():
         builtin('Dialog.Close(all,true)')
