@@ -39,7 +39,7 @@ def test_stats_button_follows_its_setting(skin, row):
     shown = [c.get('id') for c in controls['620'].findall('control')
              if all(evaluate(v.text, skin) for v in c.findall('visible'))]
     assert shown == row
-    assert controls['609'].findtext('onclick') == 'ActivateWindow(playerprocessinfo)'
+    assert [o.text for o in controls['609'].findall('onclick')] == ['Dialog.Close(videoosd)', 'ActivateWindow(playerprocessinfo)']
     assert '610' not in controls
 
 
@@ -333,9 +333,10 @@ def test_back_from_a_chain_opens_the_cast_row():
 
 def _stats_columns():
     """{column heading: {key: FactLine params}} of the stats for nerds."""
-    tree = parse(ROOT / '1080i' / 'DialogPlayerProcessInfo.xml')
+    tree = parse(ROOT / '1080i' / 'Includes_Player.xml')
+    stats = next(i for i in tree.iter('include') if i.get('name') == 'StatsForNerds')
     columns = {}
-    for group in tree.iter('control'):
+    for group in stats.iter('control'):
         if group.get('type') != 'grouplist' or group.findtext('orientation') != 'vertical':
             continue
         heading = group.find('control').find("include/param[@name='text']").get('value')
@@ -373,7 +374,7 @@ def test_stats_lines_of_coreelec_go_without_a_value():
 def test_stats_bars_of_the_buffers():
     """The queues of CoreELEC's Kodi and the cache as bars under the columns; a queue this Kodi
     does not report is gone."""
-    text = (ROOT / '1080i' / 'DialogPlayerProcessInfo.xml').read_text(encoding='utf-8')
+    text = (ROOT / '1080i' / 'Includes_Player.xml').read_text(encoding='utf-8')
     for queue in ('video.queue.level', 'video.queue.data.level', 'audio.queue.level', 'audio.queue.data.level'):
         assert '<param name="info" value="Player.Process({})"/>'.format(queue) in text
         assert '<visible>!String.IsEmpty(Player.Process({}))</visible>'.format(queue) in text
@@ -389,3 +390,12 @@ def test_stats_name_the_dolby_vision_profile_on_kodi_22():
         ('!String.IsEmpty(Player.Process(video.source.hdr.type))', '$INFO[Player.Process(video.source.hdr.type)]'),
         ('$EXP[KodiPiers]', '$VAR[PlayerHdr]$INFO[VideoPlayer.HdrDetail,  profile ,]'),
         (None, '$VAR[PlayerHdr]')]
+
+
+def test_stats_show_in_the_osd_while_their_button_has_the_focus():
+    """As a track panel: the focus on stats shows them, Left or Right off it hides them; the
+    dialog is the same panel."""
+    osd = (ROOT / '1080i' / 'VideoOSD.xml').read_text(encoding='utf-8')
+    assert '<visible>Control.HasFocus(609)</visible>\n            <include>StatsForNerds</include>' in osd
+    dialog = (ROOT / '1080i' / 'DialogPlayerProcessInfo.xml').read_text(encoding='utf-8')
+    assert '<include>StatsForNerds</include>' in dialog

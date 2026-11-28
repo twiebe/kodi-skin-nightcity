@@ -5,7 +5,7 @@
      right in a panel step along the buttons. Up on subtitles or audio goes into the track list,
      OK opens the full settings. Chapters opens the chapter panel above the row
      (VideoOSDBookmarks.xml). Stats, switched on in the skin settings (Player), closes the row
-     on the right.
+     on the right: its panel shows while it has the focus, OK keeps it over the bare video.
      Down from the bar is the cast and crew row (Custom_1141_OSDCast.xml). Switched on in the skin settings (Player), the OSD and
      its rows close by themselves after a while without a key (Timers.xml nc_osd_hide). -->
 <window>
@@ -167,11 +167,14 @@
                 <param name="onclick" value="ActivateWindow(videobookmarks)"/>
                 <onup>ActivateWindow(videobookmarks)</onup>
             </include>
-            <!-- Kodi's playback information, only with its skin setting (off by default) -->
+            <!-- Kodi's playback information, only with its skin setting (off by default): shown
+                 while the button has the focus, as a track panel (StatsForNerds below); OK keeps
+                 it over the bare video, in Kodi's dialog -->
             <include content="PillButton">
                 <param name="id" value="609"/>
                 <param name="label" value="$LOCALIZE[31155]"/>
-                <param name="onclick" value="ActivateWindow(playerprocessinfo)"/>
+                <param name="onclick" value="Dialog.Close(videoosd)"/>
+                <param name="onclick2" value="ActivateWindow(playerprocessinfo)"/>
                 <param name="visible" value="Skin.HasSetting(nc.osd.stats)"/>
             </include>
         </control>
@@ -255,5 +258,10 @@
             <param name="label" value="$LOCALIZE[31139]"/>
             <param name="visible" value="!Window.IsActive(1141) + ![VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + [Control.HasFocus(605) | Control.HasFocus(606) | Control.HasFocus(607)]"/>
         </include>
+        <!-- the stats for nerds while their button has the focus; on top of all -->
+        <control type="group">
+            <visible>Control.HasFocus(609)</visible>
+            <include>StatsForNerds</include>
+        </control>
     </controls>
 </window>

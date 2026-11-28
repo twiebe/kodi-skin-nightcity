@@ -743,4 +743,373 @@
             </control>
         </definition>
     </include>
+    <!-- Stats for nerds: three columns of Kodi's player information, the buffer bars and the
+         load of each core; in its dialog (DialogPlayerProcessInfo.xml) and in the OSD while the
+         stats button has the focus (VideoOSD.xml) -->
+    <include name="StatsForNerds">
+            <control type="group">
+                <left>80</left>
+                <top>340</top>
+                <control type="image">
+                    <left>-24</left>
+                    <top>-24</top>
+                    <width>1808</width>
+                    <height>536</height>
+                    <texture colordiffuse="bg_alt">ui/white.png</texture>
+                </control>
+                <!-- source -->
+                <control type="grouplist">
+                    <left>0</left>
+                    <width>560</width>
+                    <height>396</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>0</itemgap>
+                    <control type="label">
+                        <width>560</width>
+                        <height>44</height>
+                        <font>font_caps_small</font>
+                        <textcolor>state_text</textcolor>
+                        <include content="LookLabelCase">
+                            <param name="text" value="source"/>
+                        </include>
+                    </control>
+                    <include content="FactLine">
+                        <param name="key" value="video"/>
+                        <param name="value" value="$INFO[VideoPlayer.VideoCodec]$INFO[Player.Process(videowidth), · ,x]$INFO[Player.Process(videoheight)]$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videofps), · , fps]$INFO[Player.Process(videodar), · ,]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(videowidth))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="hdr"/>
+                        <param name="value" value="$VAR[StatsHdr]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(VideoPlayer.VideoResolution)"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="dv"/>
+                        <param name="value" value="$VAR[StatsDovi]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(video.source.dovi.profile))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="dv meta"/>
+                        <param name="value" value="$INFO[Player.Process(video.dovi.meta.version)]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(video.dovi.meta.version))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="audio"/>
+                        <param name="value" value="$INFO[VideoPlayer.AudioCodec]$INFO[VideoPlayer.AudioChannels, · , ch]$INFO[Player.Process(audiosamplerate), · , Hz]$INFO[Player.Process(audiobitspersample), · , bit]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(VideoPlayer.AudioCodec)"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="language"/>
+                        <param name="value" value="$INFO[VideoPlayer.AudioLanguage]$INFO[VideoPlayer.SubtitlesLanguage, · sub ,]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(VideoPlayer.AudioLanguage) | !String.IsEmpty(VideoPlayer.SubtitlesLanguage)"/>
+                    </include>
+                </control>
+                <!-- playback -->
+                <control type="grouplist">
+                    <left>600</left>
+                    <width>560</width>
+                    <height>396</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>0</itemgap>
+                    <control type="label">
+                        <width>560</width>
+                        <height>44</height>
+                        <font>font_caps_small</font>
+                        <textcolor>state_text</textcolor>
+                        <include content="LookLabelCase">
+                            <param name="text" value="playback"/>
+                        </include>
+                    </control>
+                    <include content="FactLine">
+                        <param name="key" value="decoder"/>
+                        <param name="value" value="$INFO[Player.Process(videodecoder)]$INFO[Player.Process(videohwdecoder), (hw:,)]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(videodecoder))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="pixels"/>
+                        <param name="value" value="$INFO[Player.Process(pixformat)]$VAR[StatsDvTunnel]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(pixformat))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="deinterlace"/>
+                        <param name="value" value="$INFO[Player.Process(deintmethod)]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(deintmethod))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="audio"/>
+                        <param name="value" value="$INFO[Player.Process(audiodecoder)]$INFO[Player.Process(audiochannels), · ,]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(audiodecoder))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="vs10"/>
+                        <param name="value" value="$INFO[Player.Process(amlogic.vs10.mode)]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(amlogic.vs10.mode))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="dv backend"/>
+                        <param name="value" value="$INFO[Player.Process(amlogic.dv.backend)]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(amlogic.dv.backend))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="speed"/>
+                        <param name="value" value="$INFO[Player.PlaySpeed]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="true"/>
+                    </include>
+                </control>
+                <!-- output -->
+                <control type="grouplist">
+                    <left>1200</left>
+                    <width>560</width>
+                    <height>396</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>0</itemgap>
+                    <control type="label">
+                        <width>560</width>
+                        <height>44</height>
+                        <font>font_caps_small</font>
+                        <textcolor>state_text</textcolor>
+                        <include content="LookLabelCase">
+                            <param name="text" value="output"/>
+                        </include>
+                    </control>
+                    <include content="FactLine">
+                        <param name="key" value="display"/>
+                        <param name="value" value="$VAR[StatsDisplay]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="true"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="eotf"/>
+                        <param name="value" value="$INFO[Player.Process(amlogic.eoft_gamut)]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(amlogic.eoft_gamut))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="colour"/>
+                        <param name="value" value="$VAR[StatsColour]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(video.hdmi.output)) | !String.IsEmpty(Player.Process(amlogic.pixformat))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="aml fps"/>
+                        <param name="value" value="$INFO[Player.Process(amlogic.video.fps.info)]$INFO[Player.Process(amlogic.video.fps.drop), · drop ,]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="!String.IsEmpty(Player.Process(amlogic.video.fps.info))"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="cpu clock"/>
+                        <param name="value" value="$INFO[System.CpuFrequency]$VAR[StatsCpuTemp]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="String.Contains(System.CpuFrequency,Hz)"/>
+                    </include>
+                    <include content="FactLine">
+                        <param name="key" value="memory"/>
+                        <param name="value" value="$INFO[System.Memory(used.percent)]"/>
+                        <param name="width" value="560"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                        <param name="visible" value="true"/>
+                    </include>
+                </control>
+                <!-- how full the player's buffers are, as bars: the queues of CoreELEC's Kodi (pannal's
+                     fork), Kodi's cache everywhere -->
+                <control type="grouplist">
+                    <top>404</top>
+                    <width>1760</width>
+                    <height>44</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>32</itemgap>
+                    <control type="group">
+                        <width>320</width>
+                        <height>44</height>
+                        <visible>!String.IsEmpty(Player.Process(video.queue.level))</visible>
+                        <control type="label">
+                            <width>150</width>
+                            <height>44</height>
+                            <font>font_small</font>
+                            <textcolor>text_mute</textcolor>
+                            <label>video queue</label>
+                        </control>
+                        <include content="ProgressLine">
+                            <param name="left" value="150"/>
+                            <param name="top" value="20"/>
+                            <param name="width" value="160"/>
+                            <param name="info" value="Player.Process(video.queue.level)"/>
+                        </include>
+                    </control>
+                    <control type="group">
+                        <width>320</width>
+                        <height>44</height>
+                        <visible>!String.IsEmpty(Player.Process(video.queue.data.level))</visible>
+                        <control type="label">
+                            <width>150</width>
+                            <height>44</height>
+                            <font>font_small</font>
+                            <textcolor>text_mute</textcolor>
+                            <label>video data</label>
+                        </control>
+                        <include content="ProgressLine">
+                            <param name="left" value="150"/>
+                            <param name="top" value="20"/>
+                            <param name="width" value="160"/>
+                            <param name="info" value="Player.Process(video.queue.data.level)"/>
+                        </include>
+                    </control>
+                    <control type="group">
+                        <width>320</width>
+                        <height>44</height>
+                        <visible>!String.IsEmpty(Player.Process(audio.queue.level))</visible>
+                        <control type="label">
+                            <width>150</width>
+                            <height>44</height>
+                            <font>font_small</font>
+                            <textcolor>text_mute</textcolor>
+                            <label>audio queue</label>
+                        </control>
+                        <include content="ProgressLine">
+                            <param name="left" value="150"/>
+                            <param name="top" value="20"/>
+                            <param name="width" value="160"/>
+                            <param name="info" value="Player.Process(audio.queue.level)"/>
+                        </include>
+                    </control>
+                    <control type="group">
+                        <width>320</width>
+                        <height>44</height>
+                        <visible>!String.IsEmpty(Player.Process(audio.queue.data.level))</visible>
+                        <control type="label">
+                            <width>150</width>
+                            <height>44</height>
+                            <font>font_small</font>
+                            <textcolor>text_mute</textcolor>
+                            <label>audio data</label>
+                        </control>
+                        <include content="ProgressLine">
+                            <param name="left" value="150"/>
+                            <param name="top" value="20"/>
+                            <param name="width" value="160"/>
+                            <param name="info" value="Player.Process(audio.queue.data.level)"/>
+                        </include>
+                    </control>
+                    <control type="group">
+                        <width>320</width>
+                        <height>44</height>
+                        <visible>true</visible>
+                        <control type="label">
+                            <width>150</width>
+                            <height>44</height>
+                            <font>font_small</font>
+                            <textcolor>text_mute</textcolor>
+                            <label>cache</label>
+                        </control>
+                        <include content="ProgressLine">
+                            <param name="left" value="150"/>
+                            <param name="top" value="20"/>
+                            <param name="width" value="160"/>
+                            <param name="info" value="Player.CacheLevel"/>
+                        </include>
+                    </control>
+                </control>
+                <!-- the load of each core: too long for a column -->
+                <control type="group">
+                    <top>448</top>
+                    <include content="FactLine">
+                        <param name="key" value="cpu"/>
+                        <param name="value" value="$INFO[System.CpuUsage]"/>
+                        <param name="width" value="1610"/>
+                        <param name="keywidth" value="150"/>
+                        <param name="height" value="44"/>
+                        <param name="font" value="font_small"/>
+                        <param name="color" value="text"/>
+                    </include>
+                </control>
+            </control>
+    </include>
 </includes>

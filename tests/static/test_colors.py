@@ -218,7 +218,9 @@ def test_pointer_is_cyan():
 def test_stars_and_keys_are_grey():
     for path in ('Includes_Info.xml', 'MusicVisualisation.xml', 'DialogMusicInfo.xml'):
         assert '[COLOR text_dim]★[/COLOR]' in (ROOT / '1080i' / path).read_text(encoding='utf-8'), path
-    assert 'keycolor' not in (ROOT / '1080i' / 'DialogPlayerProcessInfo.xml').read_text(encoding='utf-8')
+    player = (ROOT / '1080i' / 'Includes_Player.xml').read_text(encoding='utf-8')
+    stats = player[player.index('<include name="StatsForNerds">'):]
+    assert 'keycolor' not in stats[:stats.index('\n    </include>')]
 
 
 STATE_NOT_CYAN = [
