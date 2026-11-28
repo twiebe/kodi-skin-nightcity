@@ -31,8 +31,13 @@
             <!-- back to the button of the bar that had the focus last (nc.lib.menu), the first after opening -->
             <onright condition="!String.IsEmpty(Window(Home).Property(nc.lib.menu))">SetFocus($INFO[Window(Home).Property(nc.lib.menu)])</onright>
             <onright condition="String.IsEmpty(Window(Home).Property(nc.lib.menu))">5101</onright>
-            <onup>noop</onup>
-            <ondown>noop</ondown>
+            <!-- Up on the top row and Down on the bottom row wrap round to the other end, the column
+                 kept (Kodi wraps when the action leads to the container itself). Kodi's wrap from
+                 a grid shorter than its page (2 rows) takes the last item: a single row of
+                 posters stays where it is instead -->
+            <onup condition="!$EXP[LibraryAsList] + !Integer.IsGreater(Container(5000).NumItems,6)">noop</onup>
+            <onup condition="$EXP[LibraryAsList] | Integer.IsGreater(Container(5000).NumItems,6)">5000</onup>
+            <ondown>5000</ondown>
             <include>ClickRouting</include>
             <!-- posters or a list (nc.libview.<library>), each layout with its condition: Kodi only
                  looks again when the condition of the layout it uses changes, and only then draws

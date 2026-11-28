@@ -140,6 +140,24 @@ def test_posters_by_default_down_stays_in_the_row(library):
     assert cond('Control.HasFocus({})'.format(GRID))['Control.HasFocus({})'.format(GRID)]
 
 
+def test_up_and_down_wrap_round_the_list(library):
+    """Up on the top row goes to the bottom, Down on the bottom to the top; a single row of posters
+    stays where it is."""
+    _open()
+    action('up')
+    time.sleep(0.5)
+    stays = 'Integer.IsEqual({},1) + Control.HasFocus({})'.format(CURRENT, GRID)
+    assert cond(stays)[stays]
+    _toggle_view()
+    wait_for('String.IsEqual(Skin.String(nc.libview.movies),list)')
+    builtin('SetFocus({},0,absolute)'.format(GRID))
+    wait_for('Control.HasFocus({}) + Integer.IsEqual({},1)'.format(GRID, CURRENT))
+    action('up')
+    wait_for('Integer.IsEqual({},3)'.format(CURRENT))
+    action('down')
+    wait_for('Integer.IsEqual({},1)'.format(CURRENT))
+
+
 def test_the_view_button_makes_a_list_and_it_is_remembered(library):
     _open()
     _toggle_view()

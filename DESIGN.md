@@ -9,6 +9,10 @@ The remote moves through levels, not through confirmations.
 - **Up and Left go one level up, Down and Right one level down.** Up on the top row of a page
   leaves it (Back). Left on a settings page goes back to its categories, Right enters them.
 - **No dead ends.** Every control a remote can reach has a way back to where the window started.
+- **Title lists wrap round.** In the library's grid and list and in the lists and grids of the
+  video and music windows, Up on the top row goes to the last row and Down on the last row to the
+  first, the column kept (the last item where the last row is shorter). A single row of posters
+  stays where it is. The wrap stays on the page's level, so the edges keep no hint for it.
 - **Down on a bottom row opens, as OK.** Where a row of people or titles is the lowest of its
   page and nothing lies below, Down goes one level deeper like OK and opens the focused item:
   the player's cast row, a person's films, shows and crew jobs, the cast and crew of a movie, a
@@ -60,9 +64,9 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
   says where its key leads from the page's outermost element towards that edge: ← what Left
   does on the leftmost column or list, ↑ what Up does on the top row, ↓ what Down does on the
   bottom row. It shows wherever the focus is on the page and does not change when the focus
-  moves. Where that key does nothing on the outermost element, the edge has no hint (the
-  library's grid, the lists of the video and music windows, the categories of add-on
-  settings). The label may follow the page's own state (the folder the add-on browser or file
+  moves. Where that key does nothing on the outermost element, or only wraps round within it, the
+  edge has no hint (the library's grid, the lists of the video and music windows, the
+  categories of add-on settings). The label may follow the page's own state (the folder the add-on browser or file
   manager is in), never the focus. The player's levels are pages of their own: the seek bar
   over the bare video, the controls (also while a panel above a button is open, the chapter
   panel too), the cast row. A hint fades out and the next one in after it, never on top of it; a
