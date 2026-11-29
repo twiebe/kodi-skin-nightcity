@@ -199,6 +199,62 @@ msgctxt "#31484"
 msgid "all music videos"
 msgstr "tutti i video musicali"
 
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Schede"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Riquadri"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Album aggiunti per ultimi alla libreria, prima i più recenti."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Album riprodotti per ultimi."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Una nuova scelta di album a ogni apertura della home."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Artisti della libreria musicale, per nome."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Video musicali aggiunti per ultimi, prima i più recenti."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Video musicali non ancora visti, una nuova scelta a ogni apertura della home."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Altri video dell'artista in vetrina: quello che mostrava quando sei sceso nelle righe."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Generi come schede, i tre più grandi e un selettore per gli altri, o come un riquadro per genere."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Artisti dei video musicali con un'immagine larga: il loro sfondo, altrimenti un fotogramma del loro video più recente."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Righe della pagina musica."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Righe della pagina video musicali."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Altro dell'artista"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "in corso"

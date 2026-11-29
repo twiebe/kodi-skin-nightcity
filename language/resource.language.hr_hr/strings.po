@@ -199,6 +199,62 @@ msgctxt "#31484"
 msgid "all music videos"
 msgstr "svi glazbeni spotovi"
 
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Kartice"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Karte"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Albumi zadnji dodani u zbirku, najnoviji prvi."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Albumi koji su zadnji svirali."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Novi izbor albuma pri svakom otvaranju početne stranice."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Izvođači glazbene zbirke, po imenu."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Glazbeni spotovi zadnji dodani, najnoviji prvi."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Još neodgledani glazbeni spotovi, novi izbor pri svakom otvaranju početne stranice."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Još spotova izvođača iz istaknutog: onog kojeg je prikazivalo kad ste sišli u redove."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Žanrovi kao kartice, tri najveća i birač za sve ostale, ili kao karta po žanru."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Izvođači glazbenih spotova sa širokom slikom: njihova pozadina, inače kadar iz njihovog najnovijeg spota."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Redovi glazbene stranice."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Redovi stranice glazbenih spotova."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Još od izvođača"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "započeto"

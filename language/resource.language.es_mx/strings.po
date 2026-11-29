@@ -199,6 +199,62 @@ msgctxt "#31484"
 msgid "all music videos"
 msgstr "todos los videos musicales"
 
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Pestañas"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Tarjetas"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Álbumes agregados a la biblioteca hace menos, primero los más nuevos."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Álbumes que se reprodujeron hace menos."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Una selección nueva de álbumes cada vez que se abre Inicio."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Artistas de la biblioteca de música, por nombre."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Videos musicales agregados hace menos, primero los más nuevos."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Videos musicales aún no vistos, una selección nueva cada vez que se abre Inicio."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Más videos del artista del destacado: el que mostraba cuando bajaste a las filas."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Géneros como pestañas, los tres más grandes y un selector para los demás, o como una tarjeta por género."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Artistas de los videos musicales con una imagen ancha: su fondo, si no un fotograma de su video más nuevo."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Filas de la página de música."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Filas de la página de videos musicales."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Más del artista"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "en progreso"

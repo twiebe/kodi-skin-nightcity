@@ -143,8 +143,8 @@
             <param name="back" value="9953"/>
             <param name="interval" value="SpotlightInterval"/>
         </include>
-        <include>MusicLoaders</include>
-        <include>MusicVideoLoaders</include>
+        <include>MusicSlotLoaders</include>
+        <include>MusicvideosSlotLoaders</include>
         <include>HomeSlotLoaders</include>
         <include>MoviesSlotLoaders</include>
         <include>ShowsSlotLoaders</include>
@@ -239,13 +239,17 @@
             <param name="id" value="9810"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),music)"/>
             <param name="up" value="9850"/>
-            <include>MusicRows</include>
+            <include content="MusicSlots">
+                <param name="up" value="9850"/>
+            </include>
         </include>
         <include content="PageRows">
             <param name="id" value="9910"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),musicvideos)"/>
             <param name="up" value="9950"/>
-            <include>MusicVideoRows</include>
+            <include content="MusicvideosSlots">
+                <param name="up" value="9950"/>
+            </include>
         </include>
         <include>QuickMenuDim</include>
         <include>HomeTop</include>

@@ -199,6 +199,62 @@ msgctxt "#31484"
 msgid "all music videos"
 msgstr "все клипы"
 
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Вкладки"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Карточки"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Альбомы, добавленные в медиатеку последними, сначала новейшие."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Альбомы, игравшие последними."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Новая подборка альбомов при каждом открытии главной."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Исполнители музыкальной медиатеки, по имени."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Клипы, добавленные последними, сначала новейшие."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Ещё не просмотренные клипы, новая подборка при каждом открытии главной."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Другие клипы исполнителя из витрины: того, кого она показывала, когда вы спустились в ряды."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Жанры вкладками, три крупнейших и выбор для остальных, или карточкой на каждый жанр."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Исполнители клипов с широкой картинкой: их фон, иначе кадр из их новейшего клипа."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Ряды страницы музыки."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Ряды страницы клипов."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Ещё от исполнителя"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "начатые"

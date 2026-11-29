@@ -199,6 +199,62 @@ msgctxt "#31484"
 msgid "all music videos"
 msgstr "tüm müzik videoları"
 
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Sekmeler"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Kartlar"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Kütüphaneye en son eklenen albümler, en yeniler önce."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "En son çalınan albümler."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Ana sayfa her açıldığında yeni bir albüm seçkisi."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Müzik kütüphanesinin sanatçıları, ada göre."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "En son eklenen müzik videoları, en yeniler önce."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Henüz izlenmemiş müzik videoları, ana sayfa her açıldığında yeni bir seçki."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Vitrindeki sanatçının diğer videoları: satırlara indiğinizde gösterdiği sanatçı."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Türler sekme olarak, en büyük üçü ve diğerleri için bir seçici, ya da tür başına bir kart olarak."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Müzik videolarının sanatçıları geniş bir resimle: arka planları, yoksa en yeni videolarından bir kare."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Müzik sayfasının satırları."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Müzik videoları sayfasının satırları."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Sanatçıdan daha fazlası"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "devam edenler"

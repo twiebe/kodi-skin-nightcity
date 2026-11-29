@@ -508,7 +508,14 @@ def test_catalogue_per_page():
                  'toprated', 'favourites', 'trending', 'recent', 'custom'],
         'movies': ['continue', 'newmovies', 'random', 'toprated', 'genres', 'sets', 'trending', 'custom'],
         'shows': ['nextup', 'combo', 'newepisodes', 'inprogress', 'genres', 'trending', 'custom'],
+        # today's fixed rows of the Music and Music videos pages, now in slots
+        'music': ['newalbums', 'playedalbums', 'randomalbums', 'artists', 'musicgenres'],
+        'musicvideos': ['newmusicvideos', 'mvunwatched', 'mvartists', 'moreby', 'musicgenres'],
     }
+    # a genre row of the media pages: tabs first, so tabs is the default
+    assert [value for value, _ in dict(nightcity.CATALOGUE['music'])['musicgenres']] == ['tabs', 'cards']
+    assert nightcity.default_slots('musicvideos')[:5] == ['newmusicvideos', 'mvunwatched', 'mvartists', 'moreby', 'musicgenres']
+    assert nightcity.default_slots('music')[:5] == ['newalbums', 'playedalbums', 'randomalbums', 'artists', 'musicgenres']
     assert 'unwatched' not in nightcity.SECTIONS  # new movies and new episodes have it as option
     options = {key: [value for value, _ in opts] for key, opts in nightcity.CATALOGUE['home']}
     assert options['continue'] == ['both', 'movies', 'shows']
@@ -3653,3 +3660,32 @@ def test_all_scripts_cancel_or_same_changes_nothing(monkeypatch, pick):
     kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages JP', {}, pick)
     nightcity.COMMANDS['all_scripts']()
     assert kodi.font == 'Nightcity all languages JP' and fake.builtins == [] and kodi.notes == []
+
+
+def test_artist_cards_take_a_wide_picture_without_the_music_library():
+    """The artists row of the Music videos page: the artist's fanart (from the music library),
+    else a fanart.jpg next to the newest video, else that video's fanart, else its thumb, else the
+    artist's own thumb (square, last)."""
+    artists = [{'id': 1, 'label': 'Known', 'art': {'fanart': 'known-fanart', 'thumb': 'known-thumb'}},
+               {'id': 2, 'label': 'Local', 'art': {}},
+               {'id': 3, 'label': 'Plain', 'art': {}},
+               {'id': 4, 'label': 'Photo', 'art': {'thumb': 'photo-thumb'}},
+               {'id': 5, 'label': 'Nothing'}]
+    videos = [{'artist': ['Local'], 'file': '/m/Local/old.mkv', 'dateadded': '2024-01-01 10:00:00',
+               'art': {'thumb': 'local-old'}},
+              {'artist': ['Local'], 'file': '/m/Local/new.mkv', 'dateadded': '2025-01-01 10:00:00',
+               'art': {'thumb': 'local-new'}},
+              {'artist': ['Plain', 'Photo'], 'file': 'smb://nas/mv/plain.mkv', 'dateadded': '2025-02-01 10:00:00',
+               'art': {'thumb': 'plain-thumb'}},
+              {'artist': ['plain'], 'file': 'smb://nas/mv/plain2.mkv', 'dateadded': '2023-02-01 10:00:00',
+               'art': {'fanart': 'plain2-fanart', 'thumb': 'plain2-thumb'}}]
+    folders = []
+
+    def local(folder):
+        folders.append(folder)
+        return folder + 'fanart.jpg' if folder == '/m/Local/' else ''
+    cards = nightcity.artist_cards(artists, videos, local)
+    assert cards == [(1, 'Known', 'known-fanart'), (2, 'Local', '/m/Local/fanart.jpg'),
+                     (3, 'Plain', 'plain-thumb'), (4, 'Photo', 'plain-thumb'), (5, 'Nothing', '')]
+    assert '/m/Local/' in folders and 'smb://nas/mv/' in folders
+    assert len(nightcity.artist_cards(artists, videos, local, n=2)) == 2

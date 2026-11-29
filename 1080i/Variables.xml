@@ -172,14 +172,14 @@
         <value>$LOCALIZE[31702]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31139]</value>
     </variable>
     <!-- Skin settings: a grabbed slot is dark blue; the keys of the rows of the page categories
-         (ids 211 to 428) show under the description -->
+         (ids 211 to 428, Music 1021 to 1032, Music videos 1321 to 1332) show under the description -->
     <variable name="HomePagesFocusColor">
         <value condition="!String.IsEmpty(Window.Property(nc.hp.grab))">state_text</value>
         <value>focus</value>
     </variable>
     <variable name="HomePagesHint">
         <value condition="!String.IsEmpty(Window.Property(nc.hp.grab))">$LOCALIZE[31261]</value>
-        <value condition="Integer.IsGreater(System.CurrentControlID,210) + Integer.IsLess(System.CurrentControlID,500)">$LOCALIZE[31260]</value>
+        <value condition="[Integer.IsGreater(System.CurrentControlID,210) + Integer.IsLess(System.CurrentControlID,500)] | [Integer.IsGreater(System.CurrentControlID,1020) + Integer.IsLess(System.CurrentControlID,1033)] | [Integer.IsGreater(System.CurrentControlID,1320) + Integer.IsLess(System.CurrentControlID,1333)]">$LOCALIZE[31260]</value>
     </variable>
     <variable name="SkinSettingsDesc">
         <value condition="Control.HasFocus(711)">$LOCALIZE[31361]</value>
@@ -206,6 +206,8 @@
         <value condition="Control.HasFocus(9002)">$LOCALIZE[31265]</value>
         <value condition="Control.HasFocus(9003)">$LOCALIZE[31266]</value>
         <value condition="Control.HasFocus(9004)">$LOCALIZE[31267]</value>
+        <value condition="Control.HasFocus(9009)">$LOCALIZE[31496]</value>
+        <value condition="Control.HasFocus(9010)">$LOCALIZE[31497]</value>
         <value condition="Control.HasFocus(514)">$LOCALIZE[31337]</value>
         <value condition="Control.HasFocus(515)">$LOCALIZE[31339]</value>
         <value condition="Control.HasFocus(9005) | ControlGroup(500).HasFocus()">$LOCALIZE[31259]</value>
@@ -213,7 +215,7 @@
         <value condition="Control.HasFocus(211) | Control.HasFocus(311) | Control.HasFocus(411)">$LOCALIZE[31255]</value>
         <value condition="Control.HasFocus(312)">$LOCALIZE[31257] $LOCALIZE[31258]</value>
         <value condition="Control.HasFocus(212) | Control.HasFocus(412)">$LOCALIZE[31257]</value>
-        <value condition="Integer.IsGreater(System.CurrentControlID,220) + Integer.IsLess(System.CurrentControlID,500)">$VAR[HomePagesSlotDesc]</value>
+        <value condition="[Integer.IsGreater(System.CurrentControlID,220) + Integer.IsLess(System.CurrentControlID,500)] | [Integer.IsGreater(System.CurrentControlID,1020) + Integer.IsLess(System.CurrentControlID,1033)] | [Integer.IsGreater(System.CurrentControlID,1320) + Integer.IsLess(System.CurrentControlID,1333)]">$VAR[HomePagesSlotDesc]</value>
     </variable>
     <!-- the delay slider of the player controls (SkinSettings.xml 720): its value, the value's
          colour on the focused row, the nib light while the slider is taken -->
@@ -963,6 +965,19 @@
         <value condition="!String.IsEmpty(Window(Home).Property(nc.genre.id)) + !String.IsEqual(Window(Home).Property(nc.genre.id),Window(Home).Property(nc.genre.1.id)) + !String.IsEqual(Window(Home).Property(nc.genre.id),Window(Home).Property(nc.genre.2.id)) + !String.IsEqual(Window(Home).Property(nc.genre.id),Window(Home).Property(nc.genre.3.id))">$INFO[Window(Home).Property(nc.genre.label)] ▼</value>
         <value>$LOCALIZE[31105] ▼</value>
     </variable>
+    <!-- the albums of the chosen genre of the Music page, of every artist (musicdb://genres/<id>/
+         lists the genre's artists); nothing before the service chose one -->
+    <variable name="MusicGenreAlbums">
+        <value condition="!String.IsEmpty(Window(Home).Property(nc.musicgenre.id))">musicdb://genres/$INFO[Window(Home).Property(nc.musicgenre.id)]/-1/</value>
+    </variable>
+    <variable name="MusicGenrePickLabel">
+        <value condition="!String.IsEmpty(Window(Home).Property(nc.musicgenre.id)) + !String.IsEqual(Window(Home).Property(nc.musicgenre.id),Window(Home).Property(nc.musicgenre.1.id)) + !String.IsEqual(Window(Home).Property(nc.musicgenre.id),Window(Home).Property(nc.musicgenre.2.id)) + !String.IsEqual(Window(Home).Property(nc.musicgenre.id),Window(Home).Property(nc.musicgenre.3.id))">$INFO[Window(Home).Property(nc.musicgenre.label)] ▼</value>
+        <value>$LOCALIZE[31105] ▼</value>
+    </variable>
+    <variable name="MusicVideoGenrePickLabel">
+        <value condition="!String.IsEmpty(Window(Home).Property(nc.mvgenre.id)) + !String.IsEqual(Window(Home).Property(nc.mvgenre.id),Window(Home).Property(nc.mvgenre.1.id)) + !String.IsEqual(Window(Home).Property(nc.mvgenre.id),Window(Home).Property(nc.mvgenre.2.id)) + !String.IsEqual(Window(Home).Property(nc.mvgenre.id),Window(Home).Property(nc.mvgenre.3.id))">$INFO[Window(Home).Property(nc.mvgenre.label)] ▼</value>
+        <value>$LOCALIZE[31105] ▼</value>
+    </variable>
     <variable name="ShowGenrePickLabel">
         <value condition="!String.IsEmpty(Window(Home).Property(nc.tvgenre.id)) + !String.IsEqual(Window(Home).Property(nc.tvgenre.id),Window(Home).Property(nc.tvgenre.1.id)) + !String.IsEqual(Window(Home).Property(nc.tvgenre.id),Window(Home).Property(nc.tvgenre.2.id)) + !String.IsEqual(Window(Home).Property(nc.tvgenre.id),Window(Home).Property(nc.tvgenre.3.id))">$INFO[Window(Home).Property(nc.tvgenre.label)] ▼</value>
         <value>$LOCALIZE[31105] ▼</value>
@@ -1088,6 +1103,11 @@
         <value>$INFO[ListItem.DBID]</value>
     </variable>
     <!-- the kicker of a title's info page: the genre, a music video's artist -->
+    <!-- the heading of Kodi's cast row on the info page: a music video's cast is its artist -->
+    <variable name="InfoCastHeading">
+        <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$LOCALIZE[557]</value>
+        <value>$LOCALIZE[31124]</value>
+    </variable>
     <variable name="InfoKicker">
         <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$INFO[ListItem.Artist]</value>
         <value>$INFO[ListItem.Genre]</value>

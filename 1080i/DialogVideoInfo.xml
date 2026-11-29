@@ -872,7 +872,7 @@
                 <height>468</height>
                 <visible>!String.IsEqual(ListItem.Property(tmdb_type),person) + Integer.IsGreater(Container(50).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Container(5500).IsUpdating + String.IsEmpty(Window(Home).Property(nc.info.tab)) + [!String.IsEqual(ListItem.DBType,episode) | [String.IsEqual(Container(5100).ListItem.DBID,ListItem.DBID) + String.IsEqual(Window(Home).Property(nc.info.ep.id),Container(5100).ListItem.DBID)]]</visible>
                 <include content="RowHeader">
-                    <param name="label" value="$LOCALIZE[31124]"/>
+                    <param name="label" value="$VAR[InfoCastHeading]"/>
                     <param name="left" value="64"/>
                     <param name="top" value="6"/>
                 </include>

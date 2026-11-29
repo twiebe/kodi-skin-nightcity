@@ -199,6 +199,62 @@ msgctxt "#31484"
 msgid "all music videos"
 msgstr "wszystkie teledyski"
 
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Karty"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Kafelki"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Albumy ostatnio dodane do biblioteki, najnowsze najpierw."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Ostatnio odtwarzane albumy."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Nowy wybór albumów przy każdym otwarciu strony startowej."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Wykonawcy biblioteki muzyki, według nazwy."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Ostatnio dodane teledyski, najnowsze najpierw."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Jeszcze nieobejrzane teledyski, nowy wybór przy każdym otwarciu strony startowej."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Więcej teledysków wykonawcy z wyróżnionych: tego, którego pokazywały, gdy zszedłeś do rzędów."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Gatunki jako karty, trzy największe i wybór dla pozostałych, albo jako kafelek na gatunek."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Wykonawcy teledysków z szerokim obrazem: ich tło, inaczej kadr z ich najnowszego teledysku."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Rzędy strony muzyki."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Rzędy strony teledysków."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Więcej od wykonawcy"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "w trakcie oglądania"

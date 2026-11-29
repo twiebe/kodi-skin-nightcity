@@ -199,6 +199,62 @@ msgctxt "#31484"
 msgid "all music videos"
 msgstr "alle muziekvideo's"
 
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Tabbladen"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Kaarten"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Albums die het laatst aan de bibliotheek zijn toegevoegd, de nieuwste eerst."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Albums die het laatst speelden."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Elke keer dat Start opent een nieuwe keuze albums."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Artiesten van de muziekbibliotheek, op naam."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Muziekvideo's die het laatst zijn toegevoegd, de nieuwste eerst."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Nog niet bekeken muziekvideo's, elke keer dat Start opent een nieuwe keuze."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Meer video's van de artiest in de spotlight: die het toonde toen je naar beneden de rijen in ging."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Genres als tabbladen, de drie grootste en een kiezer voor de rest, of als een kaart per genre."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Artiesten van de muziekvideo's met een brede afbeelding: hun achtergrond, anders een still uit hun nieuwste video."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Rijen van de muziekpagina."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Rijen van de muziekvideopagina."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Meer van de artiest"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "bezig"

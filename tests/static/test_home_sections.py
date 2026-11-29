@@ -18,11 +18,11 @@ _spec = importlib.util.spec_from_file_location('nightcity', ROOT / 'scripts' / '
 nightcity = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(nightcity)
 
-PAGES = {'home': '92', 'movies': '94', 'shows': '95'}  # page -> id base of its rows
+PAGES = {'home': '92', 'movies': '94', 'shows': '95', 'music': '98', 'musicvideos': '99'}  # page -> id base of its rows
 PL = 'special://skin/playlists/{}.xsp'
 HERO_UP = {'home': '9050', 'movies': '9050', 'shows': '9550'}
 SPOTLIGHT = {'home': 'SpotlightSource', 'movies': 'nc.movies.spotlight', 'shows': 'nc.shows.spotlight'}
-SETTINGS_BASE = {'home': 200, 'movies': 300, 'shows': 400}
+SETTINGS_BASE = {'home': 200, 'movies': 300, 'shows': 400, 'music': 1000, 'musicvideos': 1300}
 
 
 def controls(window):
@@ -228,7 +228,7 @@ def test_tmdb_rows_wait_for_the_page_timer():
     never starts next to Home's own script or another page's TMDb row."""
     variables = {v.get('name'): v for v in parse(ROOT / '1080i' / 'Includes_Sections.xml').iter('variable')}
     timers = {t.findtext('name'): t for t in parse(ROOT / '1080i' / 'Timers.xml').iter('timer')}
-    for page in PAGES:
+    for page in SPOTLIGHT:  # the pages with TMDb rows
         timer = timers['nc_{}_page'.format(page)]
         assert 'nc.page' in timer.findtext('start') and timer.find('start').get('reset') == 'true'
         for kind, tmdb in (('Movies', 'movie'), ('Shows', 'tv')):
@@ -260,7 +260,7 @@ def test_spotlight_off_removes_the_hero_and_lifts_the_rows():
     for gone in ('9000', '9001', '9003', '9050', '9550', '9300', '9301'):
         assert gone not in off
     assert not [i for i in off if i[:3] in ('936', '937', '938')]  # nothing of the still hero
-    for page in PAGES:
+    for page in SPOTLIGHT:  # Music and Music videos keep their hero
         rows_ = off[PAGES[page] + '10']
         assert int(rows_.findtext('top')) < 200 and int(rows_.findtext('height')) >= 2 * 468
         assert rows_.findtext('onup') == '9100'
@@ -378,15 +378,16 @@ def combos():
             chosen = rnd.sample(keys + ['none'] * 4, 8)
             for n, key in enumerate(chosen, 1):
                 skin['nc.{}.slot{}'.format(page, n)] = key
-            skin[SPOTLIGHT[page]] = rnd.choice(['', 'unwatched', 'off'])
+            if page in SPOTLIGHT:
+                skin[SPOTLIGHT[page]] = rnd.choice(['', 'unwatched', 'off'])
         for name in ('SpotlightInterval', 'nc.movies.interval', 'nc.shows.interval'):
             skin[name] = rnd.choice(['', '30', 'off'])
         yield skin
 
 
-LOADERS = {'9000', '9001', '9002', '9003', '9721', '9722', '9723', '9724', '9725', '9822', '9005', '9922', '9924'} | \
+LOADERS = {'9000', '9001', '9002', '9003', '9721', '9722', '9723', '9724', '9725', '9005'} | \
           {'{}{}{}'.format(b, kind, n) for b in PAGES.values() for kind in (2, 7) for n in range(1, 13)} | \
-          {'9290', '9490', '9590'} | \
+          {'9290', '9490', '9590', '9890', '9990'} | \
           {'{}8{}'.format(b, n) for b in PAGES.values() for n in range(1, 13)}  # row counters; the card of an empty custom row, reached once its list is empty
 # reached by Back in the quick menu only, a numeric target that passes the focus on
 STAND_INS = {'9189'}
@@ -402,9 +403,10 @@ def test_home_navigation_for_any_combination(skin):
 
 # category button -> (label, tab, first control on the right)
 CATEGORIES = {'9005': (31264, 'menu', '500'), '9002': (10000, 'home', '200'), '9003': (342, 'movies', '300'),
-              '9004': (20343, 'shows', '400'), '9007': (31445, 'ratings', '800'), '9006': (14200, 'player', '700'),
+              '9004': (20343, 'shows', '400'), '9009': (2, 'music', '1021'), '9010': (20389, 'musicvideos', '1321'),
+              '9007': (31445, 'ratings', '800'), '9006': (14200, 'player', '700'),
               '9008': (31726, 'news', '900')}
-CATEGORY = {'home': '9002', 'movies': '9003', 'shows': '9004'}
+CATEGORY = {'home': '9002', 'movies': '9003', 'shows': '9004', 'music': '9009', 'musicvideos': '9010'}
 
 
 def page_window(skin=None):
@@ -486,7 +488,7 @@ def test_left_and_right_between_the_columns():
         assert run(c['9000'], 'onright', {'Window.Property(nc.hp.tab)': tab}) == area
         assert run(c[area], 'onleft', {}) == cid
     for page, cat in CATEGORY.items():
-        for cid in (SETTINGS_BASE[page] + 11, SETTINGS_BASE[page] + 12):
+        for cid in (SETTINGS_BASE[page] + 11, SETTINGS_BASE[page] + 12) if page in SPOTLIGHT else ():
             assert run(c[str(cid)], 'onleft', {}) == cat
         for n in (1, 5, 8):
             button = slot_button(page, n)

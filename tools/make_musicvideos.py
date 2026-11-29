@@ -5,7 +5,9 @@ the title burned in and a tone, each with a Kodi musicvideo .nfo and local art.
     python tools/make_musicvideos.py DIR [--force]
 
 DIR/<artist>/<artist> - <title>.mkv, .nfo next to it, <name>-thumb.jpg (16:9) for most videos,
-<name>-fanart.jpg and <name>-clearlogo.png for the artists in FANART and LOGO. Seven artists, 24
+<name>-fanart.jpg and <name>-clearlogo.png for the artists in FANART and LOGO, and a fanart.jpg of
+the artist's own in the folder of the artists in FOLDER_FANART (Kodi does not read it, the
+skin's artists row does: nightcity.py artist_cards). Seven artists, 24
 videos, four genres; one artist with a very long name, three videos without any art. The clips
 are 5 to 10 seconds, the runtime in the .nfo is a song's (minutes, as Kodi reads it). Only
 ffmpeg is needed; a video that is there already is kept unless --force.
@@ -71,6 +73,7 @@ ARTISTS = {
 }
 FANART = {'Neon Drift', 'Chrome Saints', LONG}
 LOGO = {'Neon Drift', 'The Low Orbit'}
+FOLDER_FANART = {'Velvet Static'}
 # videos without any art (no thumb, no fanart, no logo)
 NOART = {'Static Bloom', 'Orbit Waltz', 'Fuse Box'}
 
@@ -145,6 +148,8 @@ def main(argv):
     for artist, (genre, hue, videos) in ARTISTS.items():
         folder = out / artist
         folder.mkdir(parents=True, exist_ok=True)
+        if artist in FOLDER_FANART:
+            fanart(folder / 'fanart.jpg', artist, hue)
         for title, album, year, size, seconds, runtime, plot in videos:
             name = '{} - {}'.format(artist, title)
             path = folder / (name + '.mkv')

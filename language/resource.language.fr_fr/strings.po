@@ -199,6 +199,62 @@ msgctxt "#31484"
 msgid "all music videos"
 msgstr "tous les clips"
 
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Onglets"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Cartes"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Albums ajoutés en dernier à la médiathèque, les plus récents d'abord."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Albums écoutés en dernier."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Une nouvelle sélection d'albums à chaque ouverture de l'accueil."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Artistes de la médiathèque musicale, par nom."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Clips ajoutés en dernier, les plus récents d'abord."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Clips pas encore vus, une nouvelle sélection à chaque ouverture de l'accueil."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "D'autres clips de l'artiste de la une : celui qu'elle montrait quand vous êtes descendu dans les lignes."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Genres en onglets, les trois plus grands et un sélecteur pour les autres, ou en une carte par genre."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Artistes des clips avec une image large : leur fond, sinon une image de leur clip le plus récent."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Lignes de la page musique."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Lignes de la page clips."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Plus de l'artiste"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "en cours"

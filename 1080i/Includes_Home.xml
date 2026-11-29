@@ -1697,6 +1697,8 @@
          (on deck, continue watching) takes its visibility from an off-screen loader list -->
     <include name="WidgetLoader">
         <param name="id"/>
+        <!-- target: what the paths are, videos or music -->
+        <param name="target" default="videos"/>
         <param name="content1"/>
         <param name="content2" default=""/>
         <param name="content3" default=""/>
@@ -1708,9 +1710,9 @@
                 <height>10</height>
                 <itemlayout width="1" height="1"/>
                 <focusedlayout width="1" height="1"/>
-                <content target="videos">$PARAM[content1]</content>
-                <content target="videos">$PARAM[content2]</content>
-                <content target="videos">$PARAM[content3]</content>
+                <content target="$PARAM[target]">$PARAM[content1]</content>
+                <content target="$PARAM[target]">$PARAM[content2]</content>
+                <content target="$PARAM[target]">$PARAM[content3]</content>
             </control>
         </definition>
     </include>

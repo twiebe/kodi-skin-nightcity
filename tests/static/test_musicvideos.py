@@ -91,19 +91,85 @@ def test_ok_plays_a_video_and_opens_an_artist_or_genre():
          'ActivateWindow(Videos,$INFO[ListItem.FolderPath],return)')]
 
 
+def rows(skin=None):
+    """{list id: (include params of its row as built, content paths)} of the page's rows."""
+    c = controls(load('Home.xml', skin))
+    found = {}
+    for group in c['9910'].findall('control'):
+        lst = next((x for x in group.iter('control') if x.get('type') == 'list'), None)
+        if lst is not None:
+            found[lst.get('id')] = [x.text for x in lst.findall('content') if x.text and x.text.strip()]
+    return found
+
+
+def test_rows_are_slots_with_todays_rows_by_default():
+    """The rows are 12 slots like Movies (Includes_Sections.xml, skin settings Music videos):
+    without a setting new, unwatched, artists, more by and genres as tabs."""
+    found = rows()
+    assert list(found) == ROWS
+    assert found['9901'] == ['videodb://recentlyaddedmusicvideos/']
+    assert found['9902'] == ['special://skin/playlists/MusicVideoUnwatched.xsp']
+    assert found['9903'] == []  # the service's artists (static items)
+    assert found['9904'] == ['$VAR[MusicVideoMoreBy]']
+    assert found['9905'] == ['videodb://musicvideos/genres/$INFO[Window(Home).Property(nc.mvgenre.id)]/']
+
+
+def test_genre_row_as_tabs_or_cards():
+    c = controls(load('Home.xml'))
+    assert {'9930', '9931', '9932', '9933', '9934'} <= set(c)
+    assert [a.text for a in c['9934'].iter('onclick')] == ['NotifyAll(nightcity,genre_pick:musicvideo)']
+    assert c['9905'].findtext('onup') == '9930'  # the list, not the tabs, from above
+    cards = rows({'nc.musicvideos.slot5.opt': 'cards'})
+    assert cards['9905'] == ['videodb://musicvideos/genres/']
+    assert '9930' not in controls(load('Home.xml', {'nc.musicvideos.slot5.opt': 'cards'}))
+
+
+def test_rows_move_and_empty_like_every_slot():
+    skin = {'nc.musicvideos.slot1': 'musicgenres', 'nc.musicvideos.slot5': 'newmusicvideos',
+            'nc.musicvideos.slot2': 'none'}
+    found = rows(skin)
+    assert found['9901'][0].startswith('videodb://musicvideos/genres/')
+    assert found['9905'] == ['videodb://recentlyaddedmusicvideos/']
+    assert '9902' not in found
+
+
 def test_rows_have_16_9_cards_with_the_artist_under_the_title():
-    rows = [i for i in include('MusicVideoRows').findall('include') if i.get('content') == 'RowBox']
-    params = [{p.get('name'): p.get('value') for p in r.findall('param')} for r in rows]
-    assert [p['id'] for p in params] == ROWS
-    assert [p['group'] for p in params] == ['991{}'.format(n) for n in range(1, 6)]
-    assert {p['card'] for p in params} == {'MusicVideoCard'}
-    assert {p['click'] for p in params} == {'MusicVideoClick'}
-    assert [p['num'] for p in params] == ['$VAR[RowNumber_musicvideos_{}]'.format(n) for n in range(1, 6)]
+    c = controls(load('Home.xml'))
+    for row in ('9901', '9902', '9904', '9905'):
+        cards = [i for i in c[row].iter('control') if i.findtext('label') == '$VAR[MusicVideoCardTitle]']
+        assert cards, row
+    assert [a.text for a in c['9901'].findall('onclick')][0] == \
+        'NotifyAll(nightcity,play:musicvideo:$INFO[ListItem.DBID]:resume:home)'
     card = include('MusicVideoCard')
     cut = {p.get('name'): p.get('value') for p in card.find('.//include[@content="CutCard"]').findall('param')}
     assert (cut['width'], cut['height'], cut['mask']) == ('400', '225', 'ui/mask_400x225.png')
     labels = [c.findtext('label') for c in card.iter('control') if c.get('type') == 'label']
     assert labels == ['$VAR[MusicVideoCardTitle]', '$INFO[ListItem.Artist]']
+
+
+def test_artists_row_takes_its_pictures_from_the_service():
+    """Kodi's artists of music videos have pictures only from the music library: the service
+    fills the row (nightcity.py mv_artists) and OK opens the artist's videos."""
+    c = controls(load('Home.xml'))
+    items = c['9903'].find('content').findall('item')
+    assert len(items) == 40
+    first = items[0]
+    assert first.findtext('label') == '$INFO[Window(Home).Property(nc.mva.1.label)]'
+    assert first.findtext('thumb') == '$INFO[Window(Home).Property(nc.mva.1.art)]'
+    assert first.findtext('onclick') == \
+        'ActivateWindow(Videos,videodb://musicvideos/titles/?artistid=$INFO[Window(Home).Property(nc.mva.1.id)],return)'
+    assert first.findtext('visible') == '!String.IsEmpty(Window(Home).Property(nc.mva.1.label))'
+    # not by its own items: a hidden list never updates them
+    assert c['9913'].findtext('visible') == '!String.IsEmpty(Window(Home).Property(nc.mva.1.label))'
+
+
+def test_skin_settings_have_a_music_videos_category():
+    c = controls(load('SkinSettings.xml'))
+    assert c['9010'].findtext('label') == '$LOCALIZE[20389]'
+    assert [c[str(1300 + 20 + n)].get('type') for n in range(1, 13)] == ['button'] * 12
+    # right switches a genre slot between tabs and cards
+    steps = {a.text for a in c['1325'].findall('onright')}
+    assert {'Skin.SetString(nc.musicvideos.slot5.opt,cards)', 'Skin.Reset(nc.musicvideos.slot5.opt)'} <= steps
 
 
 def test_the_hero_follows_a_music_video_card():
