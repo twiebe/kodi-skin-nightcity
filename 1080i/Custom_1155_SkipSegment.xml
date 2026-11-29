@@ -5,7 +5,7 @@
      stands and looking like it (Custom_1151_NextEpisode.xml). Kodi opens the dialog by its
      condition and closes it once that is false; modal, as only a modal dialog gets the keys. OK
      skips to the end of the segment (scripts/nightcity.py segment_skip: credits to the end of
-     the file stop) and hides the button for this segment at once, as Back does, until the next
+     the file to 3 s before it, so the file ends by itself and counts as watched) and hides the button for this segment at once, as Back does, until the next
      file has started (the credits also the next episode prompt: nc.seg.done); Left and Right
      seek. -->
 <window type="dialog" id="1155" modality="modal">

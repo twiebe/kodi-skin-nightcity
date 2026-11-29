@@ -1863,25 +1863,26 @@ def osd_hide(current, step):
 # Custom_1155_SkipSegment.xml shows a skip button in them, the next episode prompt
 # (Custom_1151_NextEpisode.xml) comes up at the outro.
 SEGMENT_KINDS = ('intro', 'recap', 'outro', 'preview', 'commercial')
-# a skip that ends this close to the end of the file plays the next episode or stops
+# a skip that ends this close to the end of the file seeks SEGMENT_END_SEEK before the end
 SEGMENT_END_MARGIN = 5.0
-NEXT_IN_PLAYLIST = 'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)'
+SEGMENT_END_SEEK = 3.0
 # the add-on shows no skip dialog of its own while the skin named here is active
 SEGMENTS_SKIN = 'segments.skin'
 
 
-def segment_skip_target(end, total, has_next):
-    """What OK on a skip button does for a segment ending at END (seconds, a window property)
-    in a file TOTAL seconds long: ('seek', seconds), or at the end of the file ('next', None)
-    with an episode after it in the playlist, else ('stop', None), as the end would. A seek into
-    the last seconds would end the file while the seek still runs. None without an END."""
+def segment_skip_target(end, total):
+    """Where OK on a skip button seeks for a segment ending at END (seconds, a window property) in
+    a file TOTAL seconds long: its end, or for a segment up to the end of the file SEGMENT_END_SEEK
+    before the end, so the file ends by itself: Kodi counts it watched and plays the next item, as
+    after a stop or a next it would keep a resume point. A seek into the last second would end
+    the file while the seek still runs. None without an END."""
     try:
         end = float(end)
     except ValueError:
         return None
     if total > 0 and end >= total - SEGMENT_END_MARGIN:
-        return ('next', None) if has_next else ('stop', None)
-    return 'seek', end
+        return max(total - SEGMENT_END_SEEK, 0.0)
+    return end
 
 
 def segment_skip(kind):
@@ -1890,17 +1891,58 @@ def segment_skip(kind):
     if kind not in SEGMENT_KINDS:
         return
     player = xbmc.Player()
-    target = segment_skip_target(_home().getProperty('nc.seg.{}.end'.format(kind)),
-                                 player.getTotalTime(), xbmc.getCondVisibility(NEXT_IN_PLAYLIST))
-    if target is None:
-        return
-    action, seconds = target
-    if action == 'seek':
+    seconds = segment_skip_target(_home().getProperty('nc.seg.{}.end'.format(kind)), player.getTotalTime())
+    if seconds is not None:
         player.seekTime(seconds)
-    elif action == 'next':
-        xbmc.executebuiltin('Playlist.PlayOffset(video,1)')
-    else:
-        player.stop()
+
+
+# Kodi counts a file watched that stops past this share of its length (playcountminimumpercent)
+PLAYED_SHARE = 0.9
+PLAY_NEXT_WAIT = 2.0
+# and then plays on this long: PlexKodiConnect reads the time once a second and decides at the
+# stop from what it read last
+PLAY_NEXT_HOLD = 1.5
+
+
+def play_next_ready(time, total):
+    """Whether a file TOTAL seconds long, at TIME, stops counted as watched."""
+    return total > 0 and time >= total * PLAYED_SHARE
+
+
+def play_next():
+    """OK on the next episode prompt: count this episode watched, then play the next item.
+    It seeks SEGMENT_END_SEEK before the end and goes on from there: Kodi stops the file past
+    PLAYED_SHARE, counts it and drops its resume point, and the add-on reports the stop at the
+    end to its server as for any file watched to the end, once. It plays on PLAY_NEXT_HOLD after
+    the seek, so an add-on that reads the time only now and then has seen the new one. Setting
+    the playcount by JSON-RPC instead would race the add-on's own stop report at the credits,
+    which keeps a resume point."""
+    import xbmc
+    player = xbmc.Player()
+    playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+    position = playlist.getposition()
+    total = player.getTotalTime()
+    xbmc.log('nightcity: play next at {:.0f} of {:.0f} s, playlist position {}'.format(
+        player.getTime(), total, position), xbmc.LOGINFO)
+    if total > 0:
+        player.seekTime(max(total - SEGMENT_END_SEEK, 0.0))
+    monitor = xbmc.Monitor()
+
+    def same_file():
+        # else it ended by itself and Kodi moved on
+        return not monitor.abortRequested() and player.isPlayingVideo() and playlist.getposition() == position
+
+    def wait(seconds, done=lambda: False):
+        waited = 0.0
+        while waited < seconds and same_file() and not done():
+            monitor.waitForAbort(0.05)
+            waited += 0.05
+
+    wait(PLAY_NEXT_WAIT, lambda: play_next_ready(player.getTime(), total))
+    wait(PLAY_NEXT_HOLD)
+    if same_file():
+        xbmc.log('nightcity: play next goes on at {:.0f} s'.format(player.getTime()), xbmc.LOGINFO)
+        player.playnext()
 
 
 # The skin reads the segments of the playing item from the service's copy, nc.seg.<kind>.start and
@@ -3888,7 +3930,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
             'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo,
-            'segment_skip': segment_skip}
+            'segment_skip': segment_skip, 'play_next': play_next}
 
 
 # --- the skin service -------------------------------------------------------------------------
