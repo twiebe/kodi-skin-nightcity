@@ -328,6 +328,9 @@
              info page puts a season's plot in its place) -->
         <param name="plotprefix" default=""/>
         <param name="plotvisible" default="true"/>
+        <!-- "ends at" from another item while endsown holds (EndsAtTags own) -->
+        <param name="endsown" default="false"/>
+        <param name="endsownitem" default="ListItem"/>
         <param name="posterlook" default="HeroPoster"/>
         <definition>
             <control type="group">
@@ -401,6 +404,8 @@
                     </include>
                     <include content="EndsAtTags">
                         <param name="item" value="$PARAM[item]"/>
+                        <param name="own" value="$PARAM[endsown]"/>
+                        <param name="ownitem" value="$PARAM[endsownitem]"/>
                     </include>
                     <include content="Tag">
                         <param name="label" value="$INFO[$PARAM[item].Genre]"/>

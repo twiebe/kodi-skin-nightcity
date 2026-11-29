@@ -208,9 +208,15 @@
          VideoPlayer.* from the list item, so every item would count as playing. -->
     <include name="EndsAtTags">
         <param name="item"/>
+        <!-- own: while it holds, the time left comes from ownitem (the info page: a movie's own
+             list, InfoOwnItem, as the page's item keeps the resume point it opened with) -->
+        <param name="own" default="false"/>
+        <param name="ownitem" default="ListItem"/>
         <definition>
             <include content="EndsAtTagPair">
                 <param name="item" value="$PARAM[item]"/>
+                <param name="own" value="$PARAM[own]"/>
+                <param name="ownitem" value="$PARAM[ownitem]"/>
                 <param name="type" value="[String.IsEqual($PARAM[item].DBType,movie) | String.IsEqual($PARAM[item].DBType,episode)]"/>
                 <!-- an item with a file is playing when that file plays: another version of
                      the title can have another runtime. ListItem.FileNameAndPath drops
@@ -227,7 +233,11 @@
             <!-- like the runtime tag next to it; without a runtime EndTimeResume is the current time -->
             <include content="Tag">
                 <param name="label" value="$LOCALIZE[31059] $INFO[$PARAM[item].EndTimeResume]"/>
-                <param name="visible" value="$PARAM[type] + !String.IsEmpty($PARAM[item].Duration) + !String.IsEmpty($PARAM[item].EndTimeResume) + ![$PARAM[playing]]"/>
+                <param name="visible" value="$PARAM[type] + !String.IsEmpty($PARAM[item].Duration) + !String.IsEmpty($PARAM[item].EndTimeResume) + ![$PARAM[own]] + ![$PARAM[playing]]"/>
+            </include>
+            <include content="Tag">
+                <param name="label" value="$LOCALIZE[31059] $INFO[$PARAM[ownitem].EndTimeResume]"/>
+                <param name="visible" value="$PARAM[type] + !String.IsEmpty($PARAM[item].Duration) + !String.IsEmpty($PARAM[ownitem].EndTimeResume) + [$PARAM[own]] + ![$PARAM[playing]]"/>
             </include>
             <include content="Tag">
                 <param name="label" value="$LOCALIZE[31059] $INFO[Player.FinishTime]"/>

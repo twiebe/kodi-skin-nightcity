@@ -231,6 +231,8 @@
                 <param name="ratingid" value="9046"/>
                 <param name="plotid" value="9050"/>
                 <param name="plotprefix" value="$VAR[InfoShowTagline]"/>
+                <param name="endsown" value="$EXP[InfoOwnItem]"/>
+                <param name="endsownitem" value="Container(9003).ListItem"/>
                 <!-- up to the details on the right -->
                 <param name="ratingswidth" value="990"/>
                 <param name="titlewidth" value="960"/>

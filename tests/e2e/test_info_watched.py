@@ -1,13 +1,14 @@
 """Marked as watched on the info page: the resume button goes. The page's own item is a copy Kodi
 does not update after "Mark as watched" (it keeps the resume point it opened with), so a movie's
-resume state comes from the one-item list of its title (9003), which Kodi loads again."""
+resume state and "ends at" come from the one-item list of its title (9003), which Kodi loads
+again."""
 import json
 import time
 
 import pytest
 
 from conftest import action, builtin, info, kdev, rpc, screenshot, seed, wait_for
-from test_media_info import _open_info, _shown, alpha  # noqa: F401 (fixture)
+from test_media_info import _minutes, _movie_head_tags, _open_info, _shown, alpha  # noqa: F401 (fixture)
 
 pytestmark = pytest.mark.e2e
 
@@ -65,3 +66,9 @@ def test_mark_watched_drops_the_resume_button(started_alpha):
         screenshot('info-marked-watched')
     play = info('Control.GetLabel(9001)')['Control.GetLabel(9001)']
     assert play.lower() == '▶ play', play  # not '▶ resume 50%'
+    # "ends at" counts the whole 10 minutes again, not the 5 left from the resume point
+    tags = _movie_head_tags()
+    wait_for(tags['own'])
+    labels = info('Container(9003).ListItem.EndTimeResume', 'System.Time')
+    left = (_minutes(labels['Container(9003).ListItem.EndTimeResume']) - _minutes(labels['System.Time'])) % (24 * 60)
+    assert 9 <= left <= 11, labels
