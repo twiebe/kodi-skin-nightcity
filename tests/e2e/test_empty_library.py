@@ -1,14 +1,23 @@
 """Home with an empty video library: a spotlight with nothing to show counts as off (no hero, the
 rows start at the top, Down from the menu goes into them), and a page with nothing at all says so.
 The Kodi under test starts on a video database of its own, empty (advancedsettings.xml
-videodatabase), with two favourites and a favourites row on Home; the module restarts it twice."""
+videodatabase), with two favourites and a favourites row on Home; the module restarts it twice.
+Titles that come while Home is open (a scan, a sync of jellyfin-kodi, which ends in one) build
+Home again with its spotlight, without a page switch."""
+import glob
+import re
+import shutil
+import sqlite3
+
 import pytest
 
-from conftest import POOL, _data, _wait_for_service, action, builtin, builtins, cond, info, kdev, screenshot, wait_for
+from conftest import POOL, _data, _wait_for_service, action, builtin, builtins, cond, info, kdev, rpc, screenshot, wait_for
 
 pytestmark = [pytest.mark.e2e, pytest.mark.skipif(not POOL, reason='restarts Kodi: on a pool only')]
 
 EMPTY_DB = 'MyVideosEmpty'
+# a movie folder in the Kodi profile (/home/kodi/.kodi in the container), scanned with local information only
+MEDIA = 'nc-empty-media'
 FAVOURITES = '''<favourites>
     <favourite name="Kodi settings">ActivateWindow(10004)</favourite>
     <favourite name="File manager">ActivateWindow(10003)</favourite>
@@ -32,6 +41,10 @@ def empty_library():
     userdata = _data() / 'kodi' / 'userdata'
     settings, favourites = userdata / 'advancedsettings.xml', userdata / 'favourites.xml'
     kept = {path: path.read_text() if path.exists() else None for path in (settings, favourites)}
+    if kept[settings]:  # what a stopped run left
+        kept[settings] = re.sub(r'\n *<videodatabase>.*?</videodatabase>', '', kept[settings], flags=re.S)
+    for db in (userdata / 'Database').glob(EMPTY_DB + '*.db'):
+        db.unlink()
     text = kept[settings] or '<advancedsettings version="1.0">\n</advancedsettings>\n'
     settings.write_text(text.replace('</advancedsettings>', '    <videodatabase>\n        <type>sqlite3</type>\n'
                                      '        <name>{}</name>\n    </videodatabase>\n</advancedsettings>'.format(EMPTY_DB)))
@@ -50,6 +63,7 @@ def empty_library():
         restart()
         for db in (userdata / 'Database').glob(EMPTY_DB + '*.db'):
             db.unlink()
+        shutil.rmtree(_data() / 'kodi' / MEDIA, ignore_errors=True)
 
 
 @pytest.fixture
@@ -101,3 +115,53 @@ def test_an_empty_page_says_so(empty_home, tab, counter):
     builtin('SetFocus(9101)')
     wait_for('Control.HasFocus(9101)')
     assert not true('Control.IsVisible(9198)')
+
+
+def add_movie():
+    """A movie of a folder with an .nfo, through Kodi's own scan as a library update does it."""
+    folder = _data() / 'kodi' / MEDIA / 'Empty Test (2001)'
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / 'Empty Test (2001).mkv').write_bytes(b'')
+    (folder / 'Empty Test (2001).nfo').write_text('<movie><title>Empty Test</title><year>2001</year></movie>')
+    path = '/home/kodi/.kodi/{}/'.format(MEDIA)
+    database = glob.glob(str(_data() / 'kodi' / 'userdata' / 'Database' / (EMPTY_DB + '*.db')))[0]
+    with sqlite3.connect(database, timeout=30) as connection:
+        if not connection.execute('SELECT 1 FROM path WHERE strPath = ?', (path,)).fetchone():
+            connection.execute('INSERT INTO path (strPath, strContent, strScraper, scanRecursive, useFolderNames,'
+                               ' strSettings, noUpdate, exclude) VALUES (?, ?, ?, ?, 0, ?, 0, 0)',
+                               (path, 'movies', 'metadata.local', 2147483647, ''))
+    connection.close()
+    rpc('VideoLibrary.Scan', {'directory': path, 'showdialogs': False})
+
+
+def up_out_of_the_rows():
+    """Up row by row (new movies and the favourites now): the first one leaves the rows."""
+    for _ in range(4):
+        if not true('ControlGroup(9210).HasFocus()'):
+            return
+        action('up')
+
+
+def test_titles_that_come_bring_the_spotlight(empty_home):
+    """The library fills while Home is open and the cursor is on a row: Home is built again with
+    its hero, and Up from the first row reaches its buttons, Up again the menu. Empty again, the
+    hero goes and Up from the row leads to the menu."""
+    action('down')
+    wait_for('Control.HasFocus(9204)')
+    add_movie()
+    wait_for('Control.IsVisible(9300) + Integer.IsEqual(Container(9000).NumItems,1)', timeout=30)
+    screenshot('empty-filled')
+    builtin('SetFocus(9210)')
+    wait_for('ControlGroup(9210).HasFocus()')
+    up_out_of_the_rows()
+    wait_for('Control.HasFocus(9010)')
+    action('up')
+    wait_for('Control.HasFocus(9101)')
+    movies = rpc('VideoLibrary.GetMovies').get('movies', [])
+    for movie in movies:
+        rpc('VideoLibrary.RemoveMovie', {'movieid': movie['movieid']})
+    wait_for('!Library.HasContent(movies) + !Control.IsVisible(9300)', timeout=30)
+    builtin('SetFocus(9210)')
+    wait_for('Control.HasFocus(9204)')
+    action('up')
+    wait_for('Control.HasFocus(9101)')

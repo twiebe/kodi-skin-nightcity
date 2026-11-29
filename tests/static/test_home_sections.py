@@ -301,6 +301,25 @@ def test_an_empty_library_is_a_spotlight_off():
             assert (target == rows_) == empty, (skin, page, target)
 
 
+def test_buttons_without_a_title_lead_on():
+    """A spotlight's buttons are lists of its title: without one they take no focus, and Kodi
+    follows the group's own way (CGUIWindow::OnMove), Up to the menu, Down into the rows."""
+    found = controls(load('Home.xml'))
+    for group, downs in (('9050', {'9410', '9210'}), ('9550', {'9510'})):
+        assert found[group].findtext('onup') == '9100'
+        assert {d.text for d in found[group].findall('ondown')} == downs
+
+
+def test_home_notes_what_it_was_built_with():
+    """For the service, which opens Home again once the library gets or loses its titles
+    (scripts/nightcity.py home_library)."""
+    window = load('Home.xml')
+    onloads = [(o.get('condition'), o.text) for o in window.findall('onload')]
+    for kind in ('movies', 'tvshows'):
+        assert ('Library.HasContent({})'.format(kind), 'SetProperty(nc.built.{},1,home)'.format(kind)) in onloads
+        assert ('!Library.HasContent({})'.format(kind), 'ClearProperty(nc.built.{},home)'.format(kind)) in onloads
+
+
 def test_an_empty_page_says_so():
     """Neither hero nor rows on home, movies or shows: a line in the middle says so, and the
     footer names no Down from the menu."""
