@@ -3782,3 +3782,14 @@ def test_segments_accept_takes_only_the_provider_s(monkeypatch):
     assert home.props['nc.seg.outro.start'] == '525' and 'nc.seg.intro.start' not in home.props
     assert logged == ["nightcity: segments from plugin.video.jellycon ignored, they are plugin.video.plexkodiconnect's"]
     assert nightcity.segments_accept(home, 'plugin.video.plexkodiconnect') == ['intro 5-40']
+
+
+@pytest.mark.parametrize('time, total, ready', [
+    (540, 600, True), (597, 600, True), (539, 600, False), (525, 600, False), (10, 0, False)])
+def test_play_next_ready(time, total, ready):
+    """The next episode prompt goes on once Kodi would count the file watched at a stop."""
+    assert nightcity.play_next_ready(time, total) is ready
+
+
+def test_play_next_is_a_command():
+    assert nightcity.parse_message('nightcity', 'Other.play_next') == ('play_next', [])

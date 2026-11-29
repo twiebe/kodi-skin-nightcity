@@ -8,7 +8,9 @@ import time
 
 import pytest
 
-from conftest import action, builtin, cond, info, rpc, screenshot, wait_for
+import json
+
+from conftest import action, builtin, cond, info, kdev, rpc, screenshot, seed, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -215,6 +217,39 @@ def test_next_episode_hides_at_once_and_no_skip_button_while_kodi_switches(episo
     wait_for('Integer.IsLess(Player.Time(secs),30)', timeout=15)
     seen = watch([NEXT, SKIP], 3)
     assert not seen
+
+
+def server_userdata(name):
+    """Played state of the seed item NAME as the Jellyfin server sees it."""
+    return json.loads(kdev('userdata', seed()['user'], name))
+
+
+def test_ok_on_the_prompt_counts_the_episode_watched_once(episodes):
+    """OK first lets Kodi count the episode watched (playcount up, no resume point), then plays
+    the next one; Jellyfin for Kodi reports the stop at the end and the server marks it played.
+    The server counts a play at its start (PlayCount) and sets Played at a stop past 90 %: the
+    stop must not count it a second time."""
+    set_segment('outro', 500, 600)
+    seek(501)
+    wait_for('Control.HasFocus(1152)')
+    started_count = server_userdata('Kdev Show Second')['PlayCount']
+    playing = info('Player.FilenameAndPath')['Player.FilenameAndPath']
+    action('select')
+    # the seek 3 s before the end lands on the key frame at 575 s: no need to play on to the end
+    next_file(playing, timeout=8)
+    started()
+    details = rpc('VideoLibrary.GetEpisodeDetails', {'episodeid': EPISODES[0],
+                                                     'properties': ['playcount', 'resume']})
+    # Jellyfin for Kodi takes the server's count over: not 1 after the fixture's reset
+    assert details['episodedetails']['playcount'] >= 1
+    assert details['episodedetails']['resume']['position'] == 0
+    end = time.time() + 15
+    while not server_userdata('Kdev Show Second')['Played']:
+        assert time.time() < end, 'the server never marked it played'
+        time.sleep(0.5)
+    time.sleep(3)
+    after = server_userdata('Kdev Show Second')
+    assert after['PlayCount'] == started_count and after['PositionSeconds'] == 0
 
 
 def test_next_item_gets_its_prompt_again(episodes):
