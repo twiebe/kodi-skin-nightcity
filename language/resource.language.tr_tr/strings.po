@@ -1538,3 +1538,23 @@ msgstr "Tam"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Yumuşak"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "girişi atla"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "özeti atla"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "jeneriği atla"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "fragmanı atla"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "reklamı atla"

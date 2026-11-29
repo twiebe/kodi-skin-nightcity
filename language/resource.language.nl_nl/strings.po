@@ -1538,3 +1538,23 @@ msgstr "Volledig"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Zacht"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "intro overslaan"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "samenvatting overslaan"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "aftiteling overslaan"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "voorproefje overslaan"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "reclame overslaan"

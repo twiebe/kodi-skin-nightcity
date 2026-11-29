@@ -1538,3 +1538,23 @@ msgstr "Fullt"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Mjúkt"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "sleppa kynningu"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "sleppa upprifjun"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "sleppa kreditlista"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "sleppa sýnishorni"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "sleppa auglýsingu"

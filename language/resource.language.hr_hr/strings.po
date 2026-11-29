@@ -1538,3 +1538,23 @@ msgstr "Potpuno"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Blago"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "preskoči uvod"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "preskoči sažetak"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "preskoči odjavnu špicu"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "preskoči najavu"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "preskoči reklamu"

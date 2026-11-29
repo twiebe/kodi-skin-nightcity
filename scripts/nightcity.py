@@ -1830,6 +1830,55 @@ def osd_hide(current, step):
         xbmc.executebuiltin('Skin.SetString(nc.osd.hide.{},{})'.format(name, value))
 
 
+# Jellyfin for Kodi puts the media segments of the playing item in Home window properties
+# (jellyfin.segment.<kind>.start/.end, seconds); Custom_1155_SkipSegment.xml shows a skip button in
+# them, the next episode prompt (Custom_1151_NextEpisode.xml) comes up at the outro.
+SEGMENT_KINDS = ('intro', 'recap', 'outro', 'preview', 'commercial')
+# a skip that ends this close to the end of the file plays the next episode or stops
+SEGMENT_END_MARGIN = 5.0
+NEXT_IN_PLAYLIST = 'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)'
+# the add-on shows no skip dialog of its own while the skin named here is active
+JELLYFIN_SEGMENTS_SKIN = 'jellyfin.segments.skin'
+
+
+def segment_skip_target(end, total, has_next):
+    """What OK on a skip button does for a segment ending at END (seconds, a window property)
+    in a file TOTAL seconds long: ('seek', seconds), or at the end of the file ('next', None)
+    with an episode after it in the playlist, else ('stop', None), as the end would. A seek into
+    the last seconds would end the file while the seek still runs. None without an END."""
+    try:
+        end = float(end)
+    except ValueError:
+        return None
+    if total > 0 and end >= total - SEGMENT_END_MARGIN:
+        return ('next', None) if has_next else ('stop', None)
+    return 'seek', end
+
+
+def segment_skip(kind):
+    """OK on the skip button of segment KIND."""
+    import xbmc
+    if kind not in SEGMENT_KINDS:
+        return
+    player = xbmc.Player()
+    target = segment_skip_target(_home().getProperty('jellyfin.segment.{}.end'.format(kind)),
+                                 player.getTotalTime(), xbmc.getCondVisibility(NEXT_IN_PLAYLIST))
+    if target is None:
+        return
+    action, seconds = target
+    if action == 'seek':
+        player.seekTime(seconds)
+    elif action == 'next':
+        xbmc.executebuiltin('Playlist.PlayOffset(video,1)')
+    else:
+        player.stop()
+
+
+def segments_skin(home, skin):
+    """Tell Jellyfin for Kodi that SKIN shows the skip buttons of media segments itself."""
+    home.setProperty(JELLYFIN_SEGMENTS_SKIN, skin)
+
+
 # names a scheme shows under, where its file name is not it (Variables.xml ColourSchemeLabel)
 COLOUR_NAMES = {'tokyonight': 'Tokyo Night', 'greenphosphor': 'Green Phosphor', 'amberphosphor': 'Amber Phosphor'}
 
@@ -3715,7 +3764,8 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
-            'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo}
+            'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo,
+            'segment_skip': segment_skip}
 
 
 # --- the skin service -------------------------------------------------------------------------
@@ -3857,6 +3907,7 @@ def service(*first):
     home.setProperty('nc.service.version', service_version())
     home.setProperty('nc.service', '1')
     jellycon_info_load(home, started, xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.themoviedb.helper)'))
+    segments_skin(home, started)
     try:
         onboard_start()
     except Exception as e:  # the tour must not hold up the start

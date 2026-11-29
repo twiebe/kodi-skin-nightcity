@@ -1538,3 +1538,23 @@ msgstr "Complet"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Suau"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "omet la introducció"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "omet el resum"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "omet els crèdits"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "omet l'avançament"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "omet l'anunci"

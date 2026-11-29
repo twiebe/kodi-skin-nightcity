@@ -1538,3 +1538,23 @@ msgstr "Täysi"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Pehmeä"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "ohita alkutunnus"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "ohita kertaus"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "ohita lopputekstit"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "ohita ennakko"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "ohita mainos"

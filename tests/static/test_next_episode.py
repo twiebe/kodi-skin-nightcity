@@ -30,14 +30,26 @@ def test_prompt_is_a_modal_dialog_kodi_opens_by_its_condition():
     assert root.findtext('defaultcontrol') == '1152'
 
 
-def test_prompt_shows_in_the_last_seconds_before_a_next_episode():
+def test_prompt_shows_at_the_credits_before_a_next_episode():
     visible = _root().findtext('visible')
     for condition in ('Window.IsActive(fullscreenvideo)', '!Window.IsActive(videoosd)',
                       'VideoPlayer.Content(episodes)',
                       'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)',
-                      'Integer.IsLess(Player.TimeRemaining(secs),31)',
+                      '$EXP[NextEpisodeTime]',
                       '!String.IsEqual(Window(Home).Property({}),Player.FilenameAndPath)'.format(SHOWN)):
         assert condition in visible, condition
+
+
+def test_credits_start_from_jellyfin_else_a_chapter_else_the_last_30_s():
+    """Jellyfin's outro segment (jellyfin.segment.outro.start, set by Jellyfin for Kodi), else a
+    chapter named Credits, End Credits or Outro, else the last 30 s."""
+    expressions = {e.get('name'): e.text for e in parse(SKIN / 'Includes_Player.xml').iter('expression')}
+    outro = 'Window(Home).Property(jellyfin.segment.outro.start)'
+    chapter = 'String.Contains(Player.ChapterName,credits) | String.Contains(Player.ChapterName,outro)'
+    assert expressions['NextEpisodeTime'] == (
+        '[!String.IsEmpty({0}) + Integer.IsGreaterOrEqual(Player.Time(secs),{0})]'
+        ' | [String.IsEmpty({0}) + [{1}]]'
+        ' | [String.IsEmpty({0}) + ![{1}] + Integer.IsLess(Player.TimeRemaining(secs),31)]').format(outro, chapter)
 
 
 def test_prompt_keys():

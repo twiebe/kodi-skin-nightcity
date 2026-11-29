@@ -1538,3 +1538,23 @@ msgstr "Penuh"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Lembut"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "lewati intro"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "lewati rekap"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "lewati kredit"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "lewati pratinjau"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "lewati iklan"

@@ -1538,3 +1538,23 @@ msgstr "Täielik"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Pehme"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "jäta sissejuhatus vahele"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "jäta kokkuvõte vahele"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "jäta lõputiitrid vahele"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "jäta eelvaade vahele"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "jäta reklaam vahele"

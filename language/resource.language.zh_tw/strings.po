@@ -1538,3 +1538,23 @@ msgstr "完全"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "柔和"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "略過片頭"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "略過前情提要"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "略過片尾"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "略過預告"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "略過廣告"

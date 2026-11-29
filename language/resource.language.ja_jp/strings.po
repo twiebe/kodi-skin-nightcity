@@ -1538,3 +1538,23 @@ msgstr "フル"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "ソフト"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "イントロをスキップ"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "前回のあらすじをスキップ"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "クレジットをスキップ"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "予告をスキップ"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "CMをスキップ"

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Next episode prompt: in an episode's last 30 s, while another one follows in the video
-     playlist (scripts/nightcity.py play queues them, Kodi's library does too), a button comes up
-     over the video with the focus, without the OSD. Kodi opens the dialog by its condition and
+<!-- Next episode prompt: from the credits (Jellyfin's outro segment, else a chapter named
+     Credits or Outro, else the last 30 s: NextEpisodeTime in Includes_Player.xml), while another
+     episode follows in the video playlist (scripts/nightcity.py play queues them, Kodi's library
+     does too), a button comes up over the video with the focus, without the OSD. Kodi opens the dialog by its condition and
      closes it once that is false; modal, as only a modal dialog gets the keys. OK plays the next
      episode, Back hides the prompt for this file (nc.next.hide), Left and Right seek. -->
 <window type="dialog" id="1151" modality="modal">
-    <visible>Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) + Integer.IsLess(Player.TimeRemaining(secs),31) + !String.IsEqual(Window(Home).Property(nc.next.hide),Player.FilenameAndPath)</visible>
+    <visible>Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) + $EXP[NextEpisodeTime] + !String.IsEqual(Window(Home).Property(nc.next.hide),Player.FilenameAndPath)</visible>
     <defaultcontrol always="true">1152</defaultcontrol>
     <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
     <animation effect="fade" start="100" end="0" time="200">WindowClose</animation>

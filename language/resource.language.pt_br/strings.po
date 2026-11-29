@@ -1538,3 +1538,23 @@ msgstr "Completo"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Suave"
+
+msgctxt "#31798"
+msgid "skip intro"
+msgstr "pular abertura"
+
+msgctxt "#31799"
+msgid "skip recap"
+msgstr "pular recapitulação"
+
+msgctxt "#31800"
+msgid "skip credits"
+msgstr "pular créditos"
+
+msgctxt "#31801"
+msgid "skip preview"
+msgstr "pular prévia"
+
+msgctxt "#31802"
+msgid "skip commercial"
+msgstr "pular comercial"
