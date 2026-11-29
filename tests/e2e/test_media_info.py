@@ -10,6 +10,7 @@ import json
 import pathlib
 import sys
 import time
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -21,21 +22,28 @@ import navigation  # noqa: E402
 pytestmark = pytest.mark.e2e
 
 ENDS = '$LOCALIZE[31059] $INFO[ListItem.EndTimeResume]'
+# a library movie's own list (InfoOwnItem): the page's item keeps the resume point it opened with
+ENDS_OWN = '$LOCALIZE[31059] $INFO[Container(9003).ListItem.EndTimeResume]'
 FINISH = '$LOCALIZE[31059] $INFO[Player.FinishTime]'
 MOVIE_RATINGS = 9046
 
 
 def _movie_head_tags():
-    """Visible conditions of the movie head's two ends-at tags (resume based, player's)."""
+    """Visible conditions of the movie head's ends-at tags: resume based ('ends', from the page's
+    item or from the movie's own list) and the player's ('finish')."""
     found = {}
     for c in navigation.load('DialogVideoInfo.xml').iter('control'):
         label = c.findtext('label') or ''
         visible = ' + '.join(v.text for v in c.findall('visible'))
-        for key, text in (('ends', ENDS), ('finish', FINISH)):
+        for key, text in (('item', ENDS), ('own', ENDS_OWN), ('finish', FINISH)):
             if text in label and visible.startswith('[String.IsEqual(ListItem.DBType,movie)'):
                 found[key] = visible
-    assert set(found) == {'ends', 'finish'}, found
-    return found
+    assert set(found) == {'item', 'own', 'finish'}, found
+    found['ends'] = '[{}] | [{}]'.format(found.pop('item'), found['own'])
+    # a skin expression means nothing to JSON-RPC: spelled out
+    own = next(e.text for e in ET.parse(navigation.LAYOUT / 'Includes_Info.xml').iter('expression')
+               if e.get('name') == 'InfoOwnItem')
+    return {key: value.replace('$EXP[InfoOwnItem]', own) for key, value in found.items()}
 
 
 def _visible_of(cid):
