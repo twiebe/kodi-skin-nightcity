@@ -256,7 +256,9 @@ Not applied on focus, on purpose:
   the episode its row is on). It plays as the page's Play button would: from the resume point
   without asking, the show's following episodes behind an episode. A show or a season starts
   its next episode (the one OK on it would show). An info page stays until the video is up and
-  closes then; an episode started from it brings it back after the stop, as from its Play button.
+  closes then. After the title ends or is stopped, the screen is where Play was pressed: the info
+  page (on the episode that played last), or the window it came from with the focus on the same
+  row and card.
 - Where the focus is on no title (a tab, a button of Home), and while something plays, the key
   keeps Kodi's own action: over a playing video it pauses and resumes it.
 
