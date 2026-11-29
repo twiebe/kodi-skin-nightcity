@@ -296,6 +296,32 @@ def test_chapter_panel_shows_with_the_focus_on_its_button():
     assert 'ClearProperty(nc.osd.chapters,home)' in [o.text for o in load(OSD).findall('onunload')]
 
 
+def test_chapters_button_looks_unfocused_while_a_key_is_in_its_panel():
+    """The OSD keeps its focus on 608 while the chapter panel is open, so Kodi draws it focused.
+    With a key in the panel (a chapter or a bookmark button: nc.osd.inchapters) it must look as a
+    track button while its list has the focus: the plate and light text, not the focus fill. A
+    togglebutton's alt textures do that; a button's texture file is read once, $VAR there stays
+    blank."""
+    button = _controls(OSD)['608']
+    inside = 'Window.IsActive(videobookmarks) + !String.IsEmpty(Window(Home).Property(nc.osd.inchapters))'
+    assert button.get('type') == 'togglebutton'
+    assert button.findtext('usealttexture') == inside
+    for tag in ('alttexturefocus', 'alttexturenofocus'):
+        alt = button.find(tag)
+        assert (alt.text, alt.get('colordiffuse')) == ('ui/cut_btn_fill_pad.png', 'surface_alt'), tag
+    assert button.find('texturefocus').text == 'ui/cut_btn_glow.png'
+    assert button.findtext('focusedcolor') == '$VAR[ChaptersFocusText]'
+    assert _variable('ChaptersFocusText') == [(inside, 'text'), (None, 'focus_text')]
+    assert _actions(button, 'altclick') == _actions(button, 'onclick')[:1]
+    dialog = load('VideoOSDBookmarks.xml')
+    controls = {c.get('id'): c for c in dialog.iter('control') if c.get('id')}
+    for cid in ('11', '2', '3', '4'):
+        assert 'SetProperty(nc.osd.inchapters,1,home)' in _actions(controls[cid], 'onfocus'), cid
+    assert _actions(controls['90'], 'onfocus') == ['ClearProperty(nc.osd.inchapters,home)']
+    assert 'ClearProperty(nc.osd.inchapters,home)' in [o.text for o in dialog.findall('onunload')]
+    assert 'ClearProperty(nc.osd.inchapters,home)' in [o.text for o in load(OSD).findall('onunload')]
+
+
 def test_down_from_the_controls_opens_the_cast_row():
     """Down from either row goes straight to the cast and crew row of a library title; the
     chapters are a button now, not a step on the way."""

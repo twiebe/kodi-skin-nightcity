@@ -169,6 +169,13 @@
     <variable name="HintTrackSettings">
         <value>$LOCALIZE[31702]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31139]</value>
     </variable>
+    <!-- The OSD's chapters button keeps the focus while its panel is open (VideoOSDBookmarks.xml);
+         with a key in the panel (nc.osd.inchapters) it looks unfocused, as a track button does
+         while its list has the focus -->
+    <variable name="ChaptersFocusText">
+        <value condition="Window.IsActive(videobookmarks) + !String.IsEmpty(Window(Home).Property(nc.osd.inchapters))">text</value>
+        <value>focus_text</value>
+    </variable>
     <!-- Skin settings: a grabbed slot is dark blue; the keys of the rows of the page categories
          (ids 211 to 428) show under the description -->
     <variable name="HomePagesFocusColor">

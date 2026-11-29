@@ -26,6 +26,7 @@
     <!-- an OSD the pause opened (Custom_1150_PauseOSD.xml) and that is closed by hand stays closed -->
     <onunload>ClearProperty(nc.osd.auto,home)</onunload>
     <onunload>ClearProperty(nc.osd.chapters,home)</onunload>
+    <onunload>ClearProperty(nc.osd.inchapters,home)</onunload>
     <animation effect="fade" time="150">WindowOpen</animation>
     <!-- closing is the opening backwards: what plays (PlayerFade) fades out first, the controls
          and the seek line PlayerFadeStep later; 300 ms in all, as Kodi drops keys while the OSD
@@ -164,6 +165,15 @@
                 <param name="label" value="$LOCALIZE[31140]"/>
                 <param name="onfocus" value="ActivateWindow(videobookmarks)"/>
                 <param name="onclick" value="ActivateWindow(videobookmarks)"/>
+                <!-- it keeps the focus while a key is in the panel (nc.osd.inchapters), but looks
+                     unfocused then, as a track button while its list has the focus: the plate as
+                     its alt texture (Kodi reads a button's texture files once, not as $VAR) -->
+                <param name="type" value="togglebutton"/>
+                <param name="focustext" value="$VAR[ChaptersFocusText]"/>
+                <usealttexture>Window.IsActive(videobookmarks) + !String.IsEmpty(Window(Home).Property(nc.osd.inchapters))</usealttexture>
+                <alttexturefocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturefocus>
+                <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
+                <altclick>ActivateWindow(videobookmarks)</altclick>
                 <onup>ActivateWindow(videobookmarks)</onup>
             </include>
             <!-- Kodi's playback information, only with its skin setting (off by default): shown

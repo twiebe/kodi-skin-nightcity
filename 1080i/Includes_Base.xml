@@ -970,8 +970,12 @@
         <!-- the colour without the focus in a look that ignores `color`: for a button that hides -->
         <param name="rest" default="border_dim"/>
         <param name="plate" default="surface_alt"/>
+        <!-- togglebutton for a pill that keeps the focus while it looks unfocused: its alt textures
+             (nested) and its text with the focus (the OSD's chapters button) -->
+        <param name="type" default="button"/>
+        <param name="focustext" default="focus_text"/>
         <definition>
-            <control type="button" id="$PARAM[id]">
+            <control type="$PARAM[type]" id="$PARAM[id]">
                 <visible>$PARAM[visible]</visible>
                 <enable>$PARAM[enable]</enable>
                 <width>$PARAM[width]</width>
@@ -980,6 +984,7 @@
                     <param name="label" value="$PARAM[label]"/>
                     <param name="textcolor" value="$PARAM[textcolor]"/>
                     <param name="textoffsetx" value="$PARAM[textoffsetx]"/>
+                    <param name="focustext" value="$PARAM[focustext]"/>
                 </include>
                 <include content="LookPillDisabled">
                     <param name="color" value="text_mute"/>
