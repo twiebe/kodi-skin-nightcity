@@ -57,6 +57,8 @@ class State:
             (r'String\.IsEqual\(ListItem\.DBType,(\w+)\)$', lambda m: self.dbtype == m.group(1)),
             (r'String\.IsEqual\(ListItem\.Property\(tmdb_type\),(\w+)\)$', lambda m: self.tmdb_type == m.group(1)),
             (r'String\.IsEmpty\(ListItem\.Property\(tmdb_type\)\)$', lambda m: not self.tmdb_type),
+            # a TMDb item has both, a library or add-on item neither
+            (r'String\.IsEmpty\(ListItem\.Property\(tmdb_id\)\)$', lambda m: not self.tmdb_type),
             (r'String\.IsEmpty\(ListItem\.DBID\)$', lambda m: not self.dbid),
             (r'Integer\.IsGreater\(Container\((\d+)\)\.NumItems,0\)$',
              lambda m: self.containers.get(m.group(1), 'empty') in ('items', 'stale')),
@@ -93,15 +95,19 @@ class State:
         raise KeyError('no value for {} in {}'.format(text, self))
 
 
+INFO_EXPRESSIONS = ('InfoRowEmpty', 'InfoResumable', 'InfoOwnItem', 'InfoForeignEpisode', 'InfoEpisodeLists',
+                    'InfoOwnHead')
+
+
 @functools.lru_cache(maxsize=None)
 def page_expressions():
     from conftest import ROOT, parse
     found = {e.get('name'): e.text for e in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('expression')
              if e.get('name', '').startswith('Page')}
     # the info page's button row with nothing but a way back to offer (DialogVideoInfo.xml 9004),
-    # a movie's resume state from its own list (9003) once that loaded
+    # a movie's resume state from its own list (9003) once that loaded, an add-on's episode
     found.update({e.get('name'): e.text for e in parse(ROOT / '1080i' / 'Includes_Info.xml').iter('expression')
-                  if e.get('name') in ('InfoRowEmpty', 'InfoResumable', 'InfoOwnItem')})
+                  if e.get('name') in INFO_EXPRESSIONS})
     return found
 
 
@@ -126,11 +132,11 @@ class Page:
     def holds(self, condition, state):
         if not condition:
             return True
-        # the pages of the menu (Includes_Home.xml PageShown*, PageFirst*), InfoRowEmpty,
-        # InfoResumable and InfoOwnItem (Includes_Info.xml) spelled out; any other expression is
-        # an atom of its own
+        # the pages of the menu (Includes_Home.xml PageShown*, PageFirst*) and INFO_EXPRESSIONS
+        # (Includes_Info.xml) spelled out; any other expression is an atom of its own
+        spelled = r'\$EXP\[(Page\w+|{})\]'.format('|'.join(INFO_EXPRESSIONS))
         for _ in range(3):
-            condition = re.sub(r'\$EXP\[(Page\w+|InfoRowEmpty|InfoResumable|InfoOwnItem)\]', lambda m: '[' + page_expressions()[m.group(1)] + ']', condition)
+            condition = re.sub(spelled, lambda m: '[' + page_expressions()[m.group(1)] + ']', condition)
         condition = re.sub(r'\$EXP\[(\w+)\]', r'\1', condition)
         expr, pos = [], 0
         for m in ATOM.finditer(condition):
