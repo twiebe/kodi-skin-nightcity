@@ -1539,22 +1539,22 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "Lágy"
 
-msgctxt "#31798"
+msgctxt "#31803"
 msgid "skip intro"
 msgstr "intró átugrása"
 
-msgctxt "#31799"
+msgctxt "#31804"
 msgid "skip recap"
 msgstr "összefoglaló átugrása"
 
-msgctxt "#31800"
+msgctxt "#31805"
 msgid "skip credits"
 msgstr "stáblista átugrása"
 
-msgctxt "#31801"
+msgctxt "#31806"
 msgid "skip preview"
 msgstr "előzetes átugrása"
 
-msgctxt "#31802"
+msgctxt "#31807"
 msgid "skip commercial"
 msgstr "reklám átugrása"

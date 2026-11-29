@@ -1539,22 +1539,22 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "Łagodne"
 
-msgctxt "#31798"
+msgctxt "#31803"
 msgid "skip intro"
 msgstr "pomiń czołówkę"
 
-msgctxt "#31799"
+msgctxt "#31804"
 msgid "skip recap"
 msgstr "pomiń streszczenie"
 
-msgctxt "#31800"
+msgctxt "#31805"
 msgid "skip credits"
 msgstr "pomiń napisy końcowe"
 
-msgctxt "#31801"
+msgctxt "#31806"
 msgid "skip preview"
 msgstr "pomiń zapowiedź"
 
-msgctxt "#31802"
+msgctxt "#31807"
 msgid "skip commercial"
 msgstr "pomiń reklamę"

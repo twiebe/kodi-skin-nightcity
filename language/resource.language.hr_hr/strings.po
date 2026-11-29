@@ -1539,22 +1539,22 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "Blago"
 
-msgctxt "#31798"
+msgctxt "#31803"
 msgid "skip intro"
 msgstr "preskoči uvod"
 
-msgctxt "#31799"
+msgctxt "#31804"
 msgid "skip recap"
 msgstr "preskoči sažetak"
 
-msgctxt "#31800"
+msgctxt "#31805"
 msgid "skip credits"
 msgstr "preskoči odjavnu špicu"
 
-msgctxt "#31801"
+msgctxt "#31806"
 msgid "skip preview"
 msgstr "preskoči najavu"
 
-msgctxt "#31802"
+msgctxt "#31807"
 msgid "skip commercial"
 msgstr "preskoči reklamu"

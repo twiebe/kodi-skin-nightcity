@@ -21,11 +21,11 @@
     <expression name="SegmentSkipOutro">$EXP[SegmentInOutro] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_outro),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.outro)) + String.IsEmpty(Window(Home).Property(nc.seg.done)) + ![VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)]</expression>
     <expression name="SegmentSkip">$EXP[SegmentSkipIntro] | $EXP[SegmentSkipRecap] | $EXP[SegmentSkipPreview] | $EXP[SegmentSkipCommercial] | $EXP[SegmentSkipOutro]</expression>
     <variable name="SegmentSkipLabel">
-        <value condition="$EXP[SegmentSkipIntro]">⏭ $LOCALIZE[31798]</value>
-        <value condition="$EXP[SegmentSkipRecap]">⏭ $LOCALIZE[31799]</value>
-        <value condition="$EXP[SegmentSkipPreview]">⏭ $LOCALIZE[31801]</value>
-        <value condition="$EXP[SegmentSkipCommercial]">⏭ $LOCALIZE[31802]</value>
-        <value condition="$EXP[SegmentSkipOutro]">⏭ $LOCALIZE[31800]</value>
+        <value condition="$EXP[SegmentSkipIntro]">⏭ $LOCALIZE[31803]</value>
+        <value condition="$EXP[SegmentSkipRecap]">⏭ $LOCALIZE[31804]</value>
+        <value condition="$EXP[SegmentSkipPreview]">⏭ $LOCALIZE[31806]</value>
+        <value condition="$EXP[SegmentSkipCommercial]">⏭ $LOCALIZE[31807]</value>
+        <value condition="$EXP[SegmentSkipOutro]">⏭ $LOCALIZE[31805]</value>
     </variable>
     <!-- The seek line: track, buffer, position with a bright head, chapter marks. 1792 wide,
          placed by the caller. The position id is a param because the seek bar dialog needs

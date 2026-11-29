@@ -1539,22 +1539,22 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "Mjúkt"
 
-msgctxt "#31798"
+msgctxt "#31803"
 msgid "skip intro"
 msgstr "sleppa kynningu"
 
-msgctxt "#31799"
+msgctxt "#31804"
 msgid "skip recap"
 msgstr "sleppa upprifjun"
 
-msgctxt "#31800"
+msgctxt "#31805"
 msgid "skip credits"
 msgstr "sleppa kreditlista"
 
-msgctxt "#31801"
+msgctxt "#31806"
 msgid "skip preview"
 msgstr "sleppa sýnishorni"
 
-msgctxt "#31802"
+msgctxt "#31807"
 msgid "skip commercial"
 msgstr "sleppa auglýsingu"

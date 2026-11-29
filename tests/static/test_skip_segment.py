@@ -7,7 +7,7 @@ from conftest import ROOT, parse
 SKIN = ROOT / '1080i'
 WINDOW = 'Custom_1155_SkipSegment.xml'
 KINDS = ('intro', 'recap', 'preview', 'commercial', 'outro')
-STRINGS = {'intro': 31798, 'recap': 31799, 'outro': 31800, 'preview': 31801, 'commercial': 31802}
+STRINGS = {'intro': 31803, 'recap': 31804, 'outro': 31805, 'preview': 31806, 'commercial': 31807}
 
 
 def _root():
