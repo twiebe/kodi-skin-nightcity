@@ -1112,15 +1112,10 @@
         <value condition="!String.IsEmpty(Window(Home).Property(nc.info.ready))">$INFO[Container(5100).ListItem.DBID]</value>
         <value>$INFO[ListItem.DBID]</value>
     </variable>
-    <!-- the kicker of a title's info page: the genre, a music video's artist -->
     <!-- the heading of Kodi's cast row on the info page: a music video's cast is its artist -->
     <variable name="InfoCastHeading">
         <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$LOCALIZE[557]</value>
         <value>$LOCALIZE[31124]</value>
-    </variable>
-    <variable name="InfoKicker">
-        <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$INFO[ListItem.Artist]</value>
-        <value>$INFO[ListItem.Genre]</value>
     </variable>
     <variable name="InfoPath">
         <value condition="$EXP[InfoForeignEpisode]">$LOCALIZE[31031] [COLOR state_text]·[/COLOR] $INFO[ListItem.TVShowTitle] [COLOR state_text]·[/COLOR] $VAR[InfoOwnSeasonNum] $VAR[InfoOwnEpisodeNum]</value>
@@ -1131,7 +1126,7 @@
         <value>$LOCALIZE[31030] [COLOR state_text]·[/COLOR] $INFO[ListItem.Title]</value>
     </variable>
     <!-- the head of a page of the item itself (InfoOwnHead): an add-on's episode names its show,
-         season and episode, a movie or show its genres -->
+         season and episode, a music video its artist, a movie or show its genres -->
     <variable name="InfoOwnKicker">
         <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$INFO[ListItem.Artist]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle] · $LOCALIZE[31131] $INFO[ListItem.Season] · $LOCALIZE[31132] $INFO[ListItem.Episode]</value>
