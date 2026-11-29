@@ -139,11 +139,10 @@ def test_delay_slider(home):
         wait_for('ControlGroup(700).HasFocus()')
         builtin('SetFocus(712)')
         wait_for('Control.HasFocus(712)')
-        # not taken, right does nothing and left goes back to the category
+        # not taken, right takes the slider as OK does and leaves the value
         action('right', delay=0.8)
-        assert skin_string('nc.osd.hide.secs') == '8'
-        action('select')
         wait_for('!String.IsEmpty(Window.Property(nc.hp.slide))')
+        assert skin_string('nc.osd.hide.secs') == '8'
         for _ in range(2):
             action('right', delay=0.6)
         wait_for('String.IsEqual(Skin.String(nc.osd.hide.secs),10)')
