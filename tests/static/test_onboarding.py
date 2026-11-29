@@ -255,7 +255,7 @@ def test_the_tour_comes_and_goes_as_a_page_does(window):
     controls = window.find('controls')
     dim, frame = controls.findall('control')[:2]
     assert [i.text for i in dim.findall('include')] == ['DialogDimFade']
-    assert [i.text for i in frame.findall('include')][:2] == ['DialogFade', 'DialogFrame']
+    assert [i.text for i in frame.findall('include')][:2] == ['DialogFade', 'DialogFrameSides']
     base = {i.get('name'): i for i in parse(ROOT / '1080i' / 'Includes_Base.xml').iter('include') if i.get('name')}
     fade = base['DialogFade']
     assert {a.get('type') for a in fade.findall('animation')} == {'WindowOpen', 'WindowClose'}

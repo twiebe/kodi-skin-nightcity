@@ -1,8 +1,8 @@
 """The key hints can be switched off in the skin settings (Main menu, under Appearance: Show the
 key hints, on by default, the skin bool nc.hints.off stores off). Every hint of both skins hides
 with it: the LevelHint includes and the footers of keys acting on the spot (the console's, the
-skin settings' slots). Nothing else moves: the 64 kept for a side hint in a dialog stays
-(DESIGN.md, Dialogs), so every gate is a visible condition, never an include condition."""
+skin settings' slots), by a visible condition. The room a dialog keeps for its side hints goes with
+them (test_dialog_margins.py)."""
 import re
 
 import pytest
@@ -95,10 +95,16 @@ def test_the_footers_of_keys_on_the_spot_are_hints_too():
 
 
 def test_no_hint_hides_by_an_include_condition():
-    """The setting switches at once, without a reload of the window, and the layout stays."""
+    """The setting switches the hints at once, without a reload of the window. Only the room of
+    the side hints in a dialog follows it by an include condition (test_dialog_margins.py), which
+    Kodi applies when it loads the dialog."""
+    room = {'DialogFrameSides', 'HintRoomLeft', 'HintRoomWidth'}
     for path in sorted((ROOT / '1080i').glob('*.xml')):
-        for inc in parse(path).iter('include'):
-            assert SETTING not in (inc.get('condition') or ''), path.name
+        root = parse(path)
+        for inc in root.iter('include'):
+            if SETTING in (inc.get('condition') or ''):
+                assert any(inc in d.iter('include') for d in root.findall('include')
+                           if d.get('name') in room), path.name
 
 
 def test_the_setting_is_a_row_of_the_appearance():

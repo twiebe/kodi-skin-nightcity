@@ -1325,6 +1325,55 @@
     <include name="DialogFrame">
         <include>LookPanel</include>
     </include>
+    <!-- The panel of a dialog where ← and → stand inside the frame (DESIGN.md, Dialogs): the group
+         keeps the room of the hints, 64 to the content on both sides. With the key hints off the
+         panel is 24 narrower on each side, so 40 are left as on every other side; it stays centred
+         on the group and the content stays where it is. An include condition: Kodi loads the
+         dialog again when it changed. -->
+    <include name="DialogFrameSides">
+        <include content="LookPanel" condition="!Skin.HasSetting(nc.hints.off)"/>
+        <include content="LookPanel" condition="Skin.HasSetting(nc.hints.off)">
+            <param name="inset" value="24"/>
+        </include>
+    </include>
+    <!-- A left or a width that holds the room of a side hint: `on` with the key hints shown,
+         `off` without them (DialogFrameSides; the context menu's strip) -->
+    <include name="HintRoomLeft">
+        <param name="on"/>
+        <param name="off"/>
+        <definition>
+            <include content="HintRoomValueLeft" condition="!Skin.HasSetting(nc.hints.off)">
+                <param name="value" value="$PARAM[on]"/>
+            </include>
+            <include content="HintRoomValueLeft" condition="Skin.HasSetting(nc.hints.off)">
+                <param name="value" value="$PARAM[off]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="HintRoomWidth">
+        <param name="on"/>
+        <param name="off"/>
+        <definition>
+            <include content="HintRoomValueWidth" condition="!Skin.HasSetting(nc.hints.off)">
+                <param name="value" value="$PARAM[on]"/>
+            </include>
+            <include content="HintRoomValueWidth" condition="Skin.HasSetting(nc.hints.off)">
+                <param name="value" value="$PARAM[off]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="HintRoomValueLeft">
+        <param name="value"/>
+        <definition>
+            <left>$PARAM[value]</left>
+        </definition>
+    </include>
+    <include name="HintRoomValueWidth">
+        <param name="value"/>
+        <definition>
+            <width>$PARAM[value]</width>
+        </definition>
+    </include>
 
     <!-- Top of a full window outside Home: the window title as path line (id 9026), a counter
          such as 12/240 on the right (id 9028; the clock and the weather unless given; with a

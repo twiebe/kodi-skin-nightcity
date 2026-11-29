@@ -14,23 +14,33 @@
         <top>0</top>
     </coordinates>
     <controls>
+        <!-- 28 narrower without the key hints: no strip for the Left hint -->
         <control type="image" id="999">
             <left>0</left>
             <top>0</top>
-            <width>708</width>
+            <include content="HintRoomWidth">
+                <param name="on" value="708"/>
+                <param name="off" value="680"/>
+            </include>
             <height>980</height>
             <texture colordiffuse="bg_alt">ui/white.png</texture>
         </control>
         <control type="image">
             <left>0</left>
             <top>0</top>
-            <width>708</width>
+            <include content="HintRoomWidth">
+                <param name="on" value="708"/>
+                <param name="off" value="680"/>
+            </include>
             <height>4</height>
             <texture colordiffuse="state">ui/white.png</texture>
         </control>
         <control type="grouplist" id="996">
-            <!-- 28 px in from the left: the strip of the Left hint -->
-            <left>38</left>
+            <!-- 28 px in from the left: the strip of the Left hint, none without the key hints -->
+            <include content="HintRoomLeft">
+                <param name="on" value="38"/>
+                <param name="off" value="10"/>
+            </include>
             <top>14</top>
             <width>660</width>
             <!-- 18 entries, then it scrolls; entries and grouplist are 20 px larger for the glow

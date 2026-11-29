@@ -123,8 +123,8 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
   the music OSD, the tabs over their lists.
 - **Off in the skin settings:** Show the key hints (Main menu, under Appearance, on by default)
   hides every hint, the footers of keys acting on the spot too (`HintsShown` in
-  `Includes_Base.xml`, `tests/static/test_hints_toggle.py`). Only the hints go: the 64 a dialog
-  keeps for its side hints stays (Dialogs), the layout does not move.
+  `Includes_Base.xml`, `tests/static/test_hints_toggle.py`). The room kept for them goes too: a
+  dialog's 64 for its side hints becomes 40 (Dialogs), the context menu loses the strip of its ←.
 
 ### The position bar of the library grid
 
@@ -272,11 +272,14 @@ glow. The glow may reach into those 40.
 On an axis where a key hint can stand inside the frame, both sides of that axis keep 64
 instead, so the content stays centred between the hints: left and right for ← and →, top and
 bottom for ↑, ↓ and OK. What counts is whether a hint can stand there, not whether it shows
-right now: the select dialogs keep 64 left and right in a select without a level above.
+right now: the select dialogs keep 64 left and right in a select without a level above. With the
+key hints switched off in the skin settings no hint can stand anywhere, so these sides keep 40 as
+well: the frame is 24 narrower on each side and stays centred, the content stays where it is
+(`DialogFrameSides`; a heading that stood 40 in moves with the frame, `HintRoomLeft`).
 
 | Dialog | Left / right | Top / bottom |
 | --- | --- | --- |
-| select dialogs, add-on settings, text viewer, tour | 64 (← / →) | 40 |
+| select dialogs, add-on settings, text viewer, tour | 64 (← / →), 40 with the key hints off | 40 |
 | confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news, update prompt | 40 | 40 |
 
 `DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
@@ -292,7 +295,7 @@ returns to the pages.
 A dialog of the skin's own (the tour) fades in and rises 10 as a page does, and goes the same
 way back (`DialogFade`); the dim under it only fades (`DialogDimFade`). Kodi's own dialogs open
 without one: they are often opened from one another. The context menu has no frame of fixed size and keeps its own
-inset (`MENU_HINTS`).
+inset (`MENU_HINTS`): a strip of 28 left of its entries for the ←, gone with the key hints off.
 
 ## What the colours say
 

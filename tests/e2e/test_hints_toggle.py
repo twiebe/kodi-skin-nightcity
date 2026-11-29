@@ -1,9 +1,10 @@
 """Show the key hints (SkinSettings.xml 607, Main menu under Appearance): on by default, off it
 hides every hint at once (HintsShown), on Home, in a dialog, in the tour, and in the skin
-settings themselves; nothing else changes."""
+settings themselves. The dialogs that keep room for a side hint narrow to 40 without them
+(DialogFrameSides), the context menu drops its strip: screenshots of each kind on and off."""
 import pytest
 
-from conftest import action, builtin, builtins, cond, screenshot, wait_for
+from conftest import action, builtin, builtins, cond, rpc, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -116,3 +117,47 @@ def test_tour(clean, on):
     else:
         wait_for('!Control.IsVisible(1126) + !Control.IsVisible(1127)')
     screenshot('hints-tour-{}'.format('on' if on else 'off'))
+
+
+@pytest.mark.parametrize('on', [True, False], ids=['on', 'off'])
+def test_addon_settings(clean, on):
+    hints(on)
+    builtin('Addon.OpenSettings(plugin.video.jellyfin)')
+    wait_for('Window.IsActive(addonsettings)')
+    builtin('SetFocus(3)')
+    wait_for('ControlGroup(3).HasFocus()')
+    wait_for('Control.IsVisible(9058)' if on else '!Control.IsVisible(9058)')
+    screenshot('hints-addonsettings-{}'.format('on' if on else 'off'))
+    action('back')
+    wait_for('!Window.IsActive(addonsettings)')
+
+
+@pytest.mark.parametrize('on', [True, False], ids=['on', 'off'])
+def test_text_viewer(clean, on):
+    """The viewer of a plot (scripts/nightcity.py plot), here the spotlight's."""
+    hints(on)
+    builtin('SetFocus(9102)')
+    wait_for('Integer.IsGreater(Container(9000).NumItems,0)', timeout=15)
+    builtin('NotifyAll(nightcity,plot:Container(9000).ListItem)')
+    wait_for('Window.IsActive(textviewer)', timeout=10)
+    wait_for('Control.IsVisible(9059)' if on else '!Control.IsVisible(9059)')
+    screenshot('hints-textviewer-{}'.format('on' if on else 'off'))
+    action('back')
+    wait_for('!Window.IsActive(textviewer)')
+
+
+@pytest.mark.parametrize('on', [True, False], ids=['on', 'off'])
+def test_context_menu(clean, on):
+    hints(on)
+    builtin('SetFocus(9102)')
+    wait_for('Control.HasFocus(9102)')
+    action('down')
+    wait_for('!ControlGroup(9100).HasFocus()')
+    rpc('Input.ContextMenu')
+    wait_for('Window.IsVisible(contextmenu)')
+    wait_for('Control.HasFocus(1001)')
+    shown = ' | '.join('Control.IsVisible({})'.format(9100 + n) for n in range(1, 19))
+    assert shows(shown) == on
+    screenshot('hints-contextmenu-{}'.format('on' if on else 'off'))
+    action('back')
+    wait_for('!Window.IsVisible(contextmenu)')

@@ -11,11 +11,18 @@
             <!-- 56 wider than its content on the right: the room of the → hint inside the frame -->
             <width>1648</width>
             <height>954</height>
-            <include>DialogFrame</include>
-            <include content="DialogHeading">
-                <param name="id" value="2"/>
-                <param name="width" value="1520"/>
-            </include>
+            <include>DialogFrameSides</include>
+            <!-- the heading 40 in from the frame, also where it narrows without the key hints -->
+            <control type="group">
+                <include content="HintRoomLeft">
+                    <param name="on" value="0"/>
+                    <param name="off" value="24"/>
+                </include>
+                <include content="DialogHeading">
+                    <param name="id" value="2"/>
+                    <param name="width" value="1520"/>
+                </include>
+            </control>
             <control type="grouplist" id="3">
                 <left>54</left>
                 <top>74</top>
