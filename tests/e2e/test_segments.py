@@ -1,6 +1,7 @@
 """Skip buttons and the next episode prompt over Jellyfin's media segments. Jellyfin for Kodi sets
-jellyfin.segment.<kind>.start/.end for the playing item; here the test sets them by hand, so it
-runs without a segment provider on the server. The test clips have a key frame every 25 s and
+jellyfin.segment.<kind>.start/.end for the playing item and says so (NotifyAll), the skin service
+copies them; here the test sets them and notifies by hand, so it runs without a segment provider
+on the server. The test clips have a key frame every 25 s and
 a seek lands on the one before (at 25 s n + 0.023) and plays from there: the test seeks and ends
 segments just after a key frame."""
 import time
@@ -22,15 +23,19 @@ def clear_segments():
     for kind in KINDS:
         for edge in ('start', 'end'):
             builtin('ClearProperty(jellyfin.segment.{}.{},home)'.format(kind, edge))
+            builtin('ClearProperty(nc.seg.{}.{},home)'.format(kind, edge))
         builtin('ClearProperty(nc.seg.hide.{},home)'.format(kind))
-    builtin('ClearProperty(nc.next.hide,home)')
+    builtin('ClearProperty(nc.seg.done,home)')
 
 
-def set_segment(kind, start, end):
-    """As Jellyfin for Kodi does: the segments it found for the playing file, which the skin
-    service has matched to it (nc.seg.ok) on the add-on's notification."""
+def set_segment(kind, start, end, notify=True):
+    """As Jellyfin for Kodi does: the segments it found for the playing item, and the notification
+    on which the skin service takes them over (nc.seg.*)."""
     builtin('SetProperty(jellyfin.segment.{}.start,{},home)'.format(kind, start))
     builtin('SetProperty(jellyfin.segment.{}.end,{},home)'.format(kind, end))
+    if notify:
+        builtin('NotifyAll(plugin.video.jellyfin,segments)')
+        wait_for('String.IsEqual(Window(Home).Property(nc.seg.{}.end),{})'.format(kind, end))
 
 
 def shows(label):
@@ -47,17 +52,16 @@ def seek(seconds):
 
 
 def started():
-    """Playing, and Jellyfin for Kodi done with its start: it has set the segments of the file (none
-    on the test server) and the skin service has matched them to the playing file."""
+    """Playing, and Jellyfin for Kodi done with its start: it has set the segments of the item
+    (none on the test server) and the skin service has taken them over."""
     wait_for('Player.HasVideo', timeout=20)
     wait_for('Window.IsActive(fullscreenvideo)', timeout=20)
     try:
-        wait_for('!String.IsEmpty(Window(Home).Property(jellyfin.segment.playing))', timeout=20)
+        wait_for('!String.IsEmpty(Window(Home).Property(jellyfin.segment.item))', timeout=20)
     except AssertionError:
         stop()
         pytest.skip('Jellyfin for Kodi sets no segment properties (a version before 2.2.0-16)')
-    wait_for('!String.IsEmpty(Window(Home).Property(nc.seg.ok))')
-    wait_for('!String.IsEmpty(Window(Home).Property(nc.av))')
+    time.sleep(1)
 
 
 def stop():
@@ -152,20 +156,15 @@ def test_next_episode_comes_up_at_the_outro(episodes):
     screenshot('segments_next_episode_at_outro')
 
 
-def test_next_episode_falls_back_to_the_last_30_s(episodes):
-    seek(550)
-    time.sleep(1)
-    assert not cond(NEXT)[NEXT]
+def test_no_next_episode_prompt_without_segments(episodes):
+    """No guess from the last 30 s or a chapter name: Kodi plays the next episode at the end anyway."""
     seek(575)
-    wait_for(NEXT)
+    assert NEXT not in watch([NEXT], 3)
 
 
-def test_segments_of_another_file_show_nothing(movie):
-    """The add-on names another file than the one playing: the item before's segments."""
-    builtin('SetProperty(jellyfin.segment.playing,http://jellyfin:8096/Videos/other/stream,home)')
-    builtin('NotifyAll(plugin.video.jellyfin,segments)')
-    wait_for('String.IsEmpty(Window(Home).Property(nc.seg.ok))')
-    set_segment('intro', 0, 300)
+def test_segments_the_add_on_has_not_announced_show_nothing(movie):
+    """Properties without the add-on's notification: the item before's, until it replaces them."""
+    set_segment('intro', 0, 300, notify=False)
     time.sleep(2)
     assert not cond(SKIP)[SKIP]
 
@@ -181,9 +180,14 @@ def next_file(playing, timeout=15):
 def watch(conditions, seconds):
     """Each of CONDITIONS that held at some point in the next SECONDS."""
     seen = set()
-    end = time.time() + seconds
-    while time.time() < end:
-        seen.update(c for c, held in cond(*conditions).items() if held)
+    start = time.time()
+    while time.time() < start + seconds:
+        held = {c for c, on in cond(*conditions).items() if on}
+        if held - seen:
+            print('{:.2f} s: {}'.format(time.time() - start, held), info(
+                'Player.Filename', 'Player.Time(secs)', 'Player.TimeRemaining(secs)',
+                'Window(Home).Property(nc.seg.done)', 'Window(Home).Property(nc.seg.outro.start)'))
+        seen |= held
         time.sleep(0.05)
     return seen
 
@@ -196,13 +200,32 @@ def test_next_episode_hides_at_once_and_no_skip_button_while_kodi_switches(episo
     wait_for('Control.HasFocus(1152)')
     playing = info('Player.FilenameAndPath')['Player.FilenameAndPath']
     action('select')
-    # every 50 ms through the switch, until the next file has played a while
+    # gone within its close fade (200 ms), and back at no point: every 50 ms through the switch,
+    # until the next file has played a while
+    wait_for('!' + NEXT, timeout=1)
     seen = watch([NEXT, SKIP], 8)
     assert not seen
     next_file(playing)
     wait_for('Integer.IsLess(Player.Time(secs),30)', timeout=15)
     seen = watch([NEXT, SKIP], 3)
     assert not seen
+
+
+def test_next_item_gets_its_prompt_again(episodes):
+    """OK hides the prompt until the next file has started; its own credits bring it up again,
+    the item before's do not."""
+    set_segment('outro', 500, 600)
+    seek(501)
+    wait_for('Control.HasFocus(1152)')
+    playing = info('Player.FilenameAndPath')['Player.FilenameAndPath']
+    action('select')
+    next_file(playing)
+    started()
+    # the add-on has set the new item's segments (none here): the item before's are gone
+    seek(525)
+    assert NEXT not in watch([NEXT], 2)
+    set_segment('outro', 525, 600)
+    wait_for(NEXT)
 
 
 def test_skip_button_closes_when_the_item_changes(episodes):
@@ -213,10 +236,11 @@ def test_skip_button_closes_when_the_item_changes(episodes):
     next_file(playing)
     wait_for('!' + SKIP, timeout=1)
     # the next file under way before the stop: a stop while it opens leaves Kodi half started
-    wait_for('!String.IsEmpty(Window(Home).Property(nc.av))', timeout=15)
+    started()
 
 
 def test_countdown_is_the_time_left(episodes):
+    set_segment('outro', 550, 600)
     seek(576)
     wait_for(NEXT)
     for _ in range(3):

@@ -1,11 +1,12 @@
-"""The next episode prompt (Custom_1151_NextEpisode.xml): in an episode's last seconds, while
-another follows in the playlist, a button comes up over the video with the focus, without the
-OSD. OK plays the next episode, Back hides it for this episode."""
+"""The next episode prompt (Custom_1151_NextEpisode.xml): from the start of the credits the add-on
+knows as a media segment, while another episode follows in the playlist, a button comes up over
+the video with the focus, without the OSD. OK plays the next episode, Back hides it; both until
+the next file has started."""
 from conftest import ROOT, parse
 
 SKIN = ROOT / '1080i'
 WINDOW = 'Custom_1151_NextEpisode.xml'
-SHOWN = 'nc.next.hide'
+SHOWN = 'nc.seg.done'
 
 
 def _root():
@@ -30,35 +31,21 @@ def test_prompt_is_a_modal_dialog_kodi_opens_by_its_condition():
     assert root.findtext('defaultcontrol') == '1152'
 
 
-def test_prompt_shows_at_the_credits_before_a_next_episode():
+def test_prompt_shows_only_at_the_credits_the_add_on_knows():
+    """Only with an outro segment (the skin service's copy, nc.seg.outro.start): no chapter name or
+    last 30 s guess, which was never accurate and would overlap an add-on's own skip dialog."""
     visible = _root().findtext('visible')
-    for condition in ('Window.IsActive(fullscreenvideo)', '!Window.IsActive(videoosd)',
-                      'VideoPlayer.Content(episodes)',
-                      'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)',
-                      '$EXP[NextEpisodeTime]',
-                      # while Kodi switches files the length is 0: no negative countdown
-                      'Integer.IsGreater(Player.TimeRemaining(secs),0)',
-                      # nor in a file's first 2 s: Kodi's time, length and chapters are the file before's
-                      'String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath)',
-                      'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_av),2)',
-                      '!String.IsEqual(Window(Home).Property({}),Player.FilenameAndPath)'.format(SHOWN)):
-        assert condition in visible, condition
-
-
-def test_credits_start_from_jellyfin_else_a_chapter_else_the_last_30_s():
-    """Jellyfin's outro segment (jellyfin.segment.outro.start, set by Jellyfin for Kodi), else a
-    chapter named Credits, End Credits or Outro, else the last 30 s."""
-    expressions = {e.get('name'): e.text for e in parse(SKIN / 'Includes_Player.xml').iter('expression')}
-    outro = 'Window(Home).Property(jellyfin.segment.outro.start)'
-    chapter = 'String.Contains(Player.ChapterName,credits) | String.Contains(Player.ChapterName,outro)'
-    # only the playing file's outro: the one of the file before stays a moment after the switch
-    assert expressions['OutroKnown'] == (
-        '!String.IsEmpty(Window(Home).Property(nc.seg.ok)) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath)'
-        ' + !String.IsEmpty({})').format(outro)
-    assert expressions['NextEpisodeTime'] == (
-        '[$EXP[OutroKnown] + Integer.IsGreaterOrEqual(Player.Time(secs),{0})]'
-        ' | [![$EXP[OutroKnown]] + [{1}]]'
-        ' | [![$EXP[OutroKnown]] + ![{1}] + Integer.IsLess(Player.TimeRemaining(secs),31)]').format(outro, chapter)
+    outro = 'Window(Home).Property(nc.seg.outro.start)'
+    assert visible == ' + '.join((
+        'Window.IsActive(fullscreenvideo)', '!Window.IsActive(videoosd)', 'VideoPlayer.Content(episodes)',
+        'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)',
+        '!String.IsEmpty({})'.format(outro), 'Integer.IsGreaterOrEqual(Player.Time(secs),{})'.format(outro),
+        # while Kodi switches files the length is 0: no negative countdown
+        'Player.HasDuration', 'Integer.IsGreater(Player.TimeRemaining(secs),0)',
+        'String.IsEmpty(Window(Home).Property({}))'.format(SHOWN)))
+    assert 'ChapterName' not in visible and 'NextEpisodeTime' not in visible
+    expressions = {e.get('name') for e in parse(SKIN / 'Includes_Player.xml').iter('expression')}
+    assert not expressions & {'NextEpisodeTime', 'OutroKnown'}
 
 
 def test_prompt_keys():
@@ -67,9 +54,9 @@ def test_prompt_keys():
     params, button = _button()
     assert button.text == 'PillButton' or button.get('content') == 'PillButton'
     # hidden first: Kodi moves on in the playlist at once, this file plays until the next one opened
-    assert params['onclick'] == 'SetProperty({},$ESCINFO[Player.FilenameAndPath],home)'.format(SHOWN)
+    assert params['onclick'] == 'SetProperty({},1,home)'.format(SHOWN)
     assert params['onclick2'] == 'Playlist.PlayOffset(video,1)' and button.find('onclick') is None
-    assert _actions(button, 'onback') == [('', 'SetProperty({},$ESCINFO[Player.FilenameAndPath],home)'.format(SHOWN))]
+    assert _actions(button, 'onback') == [('', 'SetProperty({},1,home)'.format(SHOWN))]
     assert _actions(button, 'onleft') == [('', 'Seek(-10)')]
     assert _actions(button, 'onright') == [('', 'Seek(10)')]
     assert _actions(button, 'onup') == [('', 'noop')] and _actions(button, 'ondown') == [('', 'noop')]
@@ -82,9 +69,3 @@ def test_osd_has_no_next_episode_pill_any_more():
     osd = (SKIN / 'VideoOSD.xml').read_text(encoding='utf-8')
     assert '31137' not in osd
 
-
-def test_timer_runs_while_the_file_has_started():
-    timer = next(t for t in parse(SKIN / 'Timers.xml').iter('timer') if t.findtext('name') == 'nc_av')
-    assert timer.find('start').get('reset') == 'true'
-    assert timer.findtext('start') == 'String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath)'
-    assert timer.findtext('stop') == '!String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath)'

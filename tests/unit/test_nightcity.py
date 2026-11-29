@@ -3724,58 +3724,51 @@ def test_service_tells_jellyfin_the_skin_shows_the_skip_buttons():
     assert props == {'jellyfin.segments.skin': 'skin.nightcity'}
 
 
-class FakeHome:
-    def __init__(self, **props):
-        self.props = dict(props)
 
-    def getProperty(self, key):
-        return self.props.get(key, '')
-
-    def setProperty(self, key, value):
-        self.props[key] = value
-
-    def clearProperty(self, key):
-        self.props.pop(key, None)
+def _home_with(props):
+    home = FakeHome()
+    home.props.update(props)
+    return home
 
 
-@pytest.mark.parametrize('method, av, ok', [
-    ('Player.OnPlay', None, None),       # a file starts: its times are the file before's a moment
-    ('Player.OnStop', None, None),
-    ('Player.OnAVStart', 'new', '1'),     # started: the skin compares it with Player.FilenameAndPath
-    ('Player.OnPause', 'old', '1'),
+@pytest.mark.parametrize('method, copy, hidden', [
+    ('Player.OnPlay', False, True),       # the next file starts: the item before's segments go
+    ('Player.OnAVStart', True, False),     # it has started: hidden buttons and the prompt may come back
+    ('Player.OnStop', False, False),
+    ('Player.OnPause', True, True),
 ])
-def test_player_notice(method, av, ok):
-    home = FakeHome(**{'nc.av': 'old', 'nc.seg.ok': '1'})
-    nightcity.player_notice(home, method, 'new')
-    assert (home.props.get('nc.av'), home.props.get('nc.seg.ok')) == (av, ok)
+def test_player_notice(method, copy, hidden):
+    home = _home_with({'nc.seg.outro.start': '525', 'nc.seg.outro.end': '600', 'nc.seg.done': '1',
+                       'nc.seg.hide.intro': '1'})
+    nightcity.player_notice(home, method)
+    assert ('nc.seg.outro.start' in home.props, 'nc.seg.outro.end' in home.props) == (copy, copy)
+    assert ('nc.seg.done' in home.props, 'nc.seg.hide.intro' in home.props) == (hidden, hidden)
 
 
-STREAM = 'http://jellyfin:8096/Videos/abc/stream?static=true&MediaSourceId=abc&ApiKey=k'
-
-
-@pytest.mark.parametrize('stored, playing, ok', [
-    (STREAM, STREAM, True),                                   # add-on paths: the stream
-    ('smb://nas/shows/A/S01E01.mkv', 'smb://nas/shows/A/S01E01.mkv', True),   # direct paths
-    ('/storage/shows/A/S01E01.mkv', '/storage/shows/A/S01E01.mkv', True),
-    (STREAM, STREAM.replace('abc', 'def'), False),             # the item before's
-    ('', STREAM, False),                                       # cleared meanwhile
-    (STREAM, '', False),                                       # nothing plays
-])
-def test_segments_match_compares_getplayingfile(monkeypatch, stored, playing, ok):
+def test_segments_accept_copies_what_the_add_on_set(monkeypatch):
     logged = []
     fake = FakeXbmc(set(), {})
     fake.LOGINFO = 1
     fake.log = lambda message, level=0: logged.append(message)
     monkeypatch.setitem(sys.modules, 'xbmc', fake)
-    home = FakeHome(**{'jellyfin.segment.playing': stored, 'jellyfin.segment.item': 'abc', 'nc.seg.ok': '1'})
-    assert nightcity.segments_match(home, playing) is ok
-    assert ('nc.seg.ok' in home.props) is ok
-    # a user's log says why no skip button came up
-    assert logged == ['nightcity: segments of item abc {}: add-on {!r}, playing {!r}'.format(
-        'match' if ok else 'do not match', *(nightcity._no_key(p) for p in (stored, playing)))]
-    assert 'ApiKey=k' not in logged[0]
+    home = _home_with({'jellyfin.segment.item': 'abc', 'jellyfin.segment.intro.start': '5',
+                       'jellyfin.segment.intro.end': '40.5', 'jellyfin.segment.outro.start': '525',
+                       # an end without a start counts as nothing
+                       'jellyfin.segment.recap.end': '9',
+                       # the item before's, left in the copy
+                       'nc.seg.preview.start': '1', 'nc.seg.preview.end': '2'})
+    assert nightcity.segments_accept(home) == ['intro 5-40.5']
+    copy = {k: v for k, v in home.props.items() if k.startswith('nc.seg.')}
+    assert copy == {'nc.seg.intro.start': '5', 'nc.seg.intro.end': '40.5'}
+    # a user's log tells why no skip button or prompt came up
+    assert logged == ['nightcity: segments of item abc: intro 5-40.5']
 
 
-def test_no_access_key_in_the_log():
-    assert nightcity._no_key(STREAM) == 'http://jellyfin:8096/Videos/abc/stream?static=true&MediaSourceId=abc&ApiKey=...'
-    assert nightcity._no_key('http://h/Videos/a/stream?api_key=secret') == 'http://h/Videos/a/stream?api_key=...'
+def test_segments_accept_logs_none(monkeypatch):
+    logged = []
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO = 1
+    fake.log = lambda message, level=0: logged.append(message)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    assert nightcity.segments_accept(FakeHome()) == []
+    assert logged == ['nightcity: segments of item -: none']

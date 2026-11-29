@@ -5,7 +5,8 @@
      stands and looking like it (Custom_1151_NextEpisode.xml). Kodi opens the dialog by its
      condition and closes it once that is false; modal, as only a modal dialog gets the keys. OK
      skips to the end of the segment (scripts/nightcity.py segment_skip: credits to the end of
-     the file stop) and hides the button for this segment at once, as Back does; Left and Right
+     the file stop) and hides the button for this segment at once, as Back does, until the next
+     file has started (the credits also the next episode prompt: nc.seg.done); Left and Right
      seek. -->
 <window type="dialog" id="1155" modality="modal">
     <visible>Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + $EXP[SegmentSkip]</visible>
@@ -32,16 +33,17 @@
                 <onclick condition="$EXP[SegmentSkipPreview] + !$EXP[SegmentSkipIntro] + !$EXP[SegmentSkipRecap]">NotifyAll(nightcity,segment_skip:preview)</onclick>
                 <onclick condition="$EXP[SegmentSkipCommercial] + !$EXP[SegmentSkipIntro] + !$EXP[SegmentSkipRecap] + !$EXP[SegmentSkipPreview]">NotifyAll(nightcity,segment_skip:commercial)</onclick>
                 <onclick condition="$EXP[SegmentSkipOutro] + !$EXP[SegmentSkipIntro] + !$EXP[SegmentSkipRecap] + !$EXP[SegmentSkipPreview] + !$EXP[SegmentSkipCommercial]">NotifyAll(nightcity,segment_skip:outro)</onclick>
-                <onclick condition="$EXP[SegmentSkipIntro]">SetProperty(nc.seg.hide.intro,$ESCINFO[Player.FilenameAndPath],home)</onclick>
-                <onclick condition="$EXP[SegmentSkipRecap]">SetProperty(nc.seg.hide.recap,$ESCINFO[Player.FilenameAndPath],home)</onclick>
-                <onclick condition="$EXP[SegmentSkipPreview]">SetProperty(nc.seg.hide.preview,$ESCINFO[Player.FilenameAndPath],home)</onclick>
-                <onclick condition="$EXP[SegmentSkipCommercial]">SetProperty(nc.seg.hide.commercial,$ESCINFO[Player.FilenameAndPath],home)</onclick>
-                <onclick condition="$EXP[SegmentSkipOutro]">SetProperty(nc.seg.hide.outro,$ESCINFO[Player.FilenameAndPath],home)</onclick>
-                <onback condition="$EXP[SegmentSkipIntro]">SetProperty(nc.seg.hide.intro,$ESCINFO[Player.FilenameAndPath],home)</onback>
-                <onback condition="$EXP[SegmentSkipRecap]">SetProperty(nc.seg.hide.recap,$ESCINFO[Player.FilenameAndPath],home)</onback>
-                <onback condition="$EXP[SegmentSkipPreview]">SetProperty(nc.seg.hide.preview,$ESCINFO[Player.FilenameAndPath],home)</onback>
-                <onback condition="$EXP[SegmentSkipCommercial]">SetProperty(nc.seg.hide.commercial,$ESCINFO[Player.FilenameAndPath],home)</onback>
-                <onback condition="$EXP[SegmentSkipOutro]">SetProperty(nc.seg.hide.outro,$ESCINFO[Player.FilenameAndPath],home)</onback>
+                <onclick condition="$EXP[SegmentSkipIntro]">SetProperty(nc.seg.hide.intro,1,home)</onclick>
+                <onclick condition="$EXP[SegmentSkipRecap]">SetProperty(nc.seg.hide.recap,1,home)</onclick>
+                <onclick condition="$EXP[SegmentSkipPreview]">SetProperty(nc.seg.hide.preview,1,home)</onclick>
+                <onclick condition="$EXP[SegmentSkipCommercial]">SetProperty(nc.seg.hide.commercial,1,home)</onclick>
+                <onclick condition="$EXP[SegmentSkipOutro]">SetProperty(nc.seg.hide.outro,1,home)</onclick>
+                <onclick condition="$EXP[SegmentSkipOutro]">SetProperty(nc.seg.done,1,home)</onclick>
+                <onback condition="$EXP[SegmentSkipIntro]">SetProperty(nc.seg.hide.intro,1,home)</onback>
+                <onback condition="$EXP[SegmentSkipRecap]">SetProperty(nc.seg.hide.recap,1,home)</onback>
+                <onback condition="$EXP[SegmentSkipPreview]">SetProperty(nc.seg.hide.preview,1,home)</onback>
+                <onback condition="$EXP[SegmentSkipCommercial]">SetProperty(nc.seg.hide.commercial,1,home)</onback>
+                <onback condition="$EXP[SegmentSkipOutro]">SetProperty(nc.seg.hide.outro,1,home)</onback>
                 <onleft>Seek(-10)</onleft>
                 <onright>Seek(10)</onright>
                 <onup>noop</onup>

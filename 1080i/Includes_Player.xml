@@ -1,30 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <!-- Jellyfin's media segments (Jellyfin for Kodi sets jellyfin.segment.<kind>.start and .end
-         in seconds for the playing item, scripts/nightcity.py segment_skip): a skip button over
-         the video for 10 s from the start of an intro, recap, preview or commercial, and of the
-         credits where no next episode follows (Custom_1155_SkipSegment.xml, the timers nc_seg_*
-         in Timers.xml); with one, the next episode prompt comes up at the credits
-         (Custom_1151_NextEpisode.xml). Integer.* reads 12.5 as 12. The properties count only while
-         the skin service has matched them to the playing file (nc.seg.ok) and that file has
-         started (nc.av, scripts/nightcity.py segments_match, player_notice): Kodi moves on in the
-         playlist while the file before still plays, and the add-on sets the new item's segments
-         only once it started. -->
-    <expression name="SegmentInIntro">!String.IsEmpty(Window(Home).Property(nc.seg.ok)) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.end))</expression>
-    <expression name="SegmentInRecap">!String.IsEmpty(Window(Home).Property(nc.seg.ok)) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.end))</expression>
-    <expression name="SegmentInPreview">!String.IsEmpty(Window(Home).Property(nc.seg.ok)) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.end))</expression>
-    <expression name="SegmentInCommercial">!String.IsEmpty(Window(Home).Property(nc.seg.ok)) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.commercial.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.end))</expression>
-    <expression name="SegmentInOutro">!String.IsEmpty(Window(Home).Property(nc.seg.ok)) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.outro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.end))</expression>
-    <expression name="SegmentSkipIntro">$EXP[SegmentInIntro] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_intro),10) + !String.IsEqual(Window(Home).Property(nc.seg.hide.intro),Player.FilenameAndPath)</expression>
-    <expression name="SegmentSkipRecap">$EXP[SegmentInRecap] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_recap),10) + !String.IsEqual(Window(Home).Property(nc.seg.hide.recap),Player.FilenameAndPath)</expression>
-    <expression name="SegmentSkipPreview">$EXP[SegmentInPreview] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_preview),10) + !String.IsEqual(Window(Home).Property(nc.seg.hide.preview),Player.FilenameAndPath)</expression>
-    <expression name="SegmentSkipCommercial">$EXP[SegmentInCommercial] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_commercial),10) + !String.IsEqual(Window(Home).Property(nc.seg.hide.commercial),Player.FilenameAndPath)</expression>
-    <expression name="SegmentSkipOutro">$EXP[SegmentInOutro] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_outro),10) + !String.IsEqual(Window(Home).Property(nc.seg.hide.outro),Player.FilenameAndPath) + ![VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)] + !String.IsEqual(Window(Home).Property(nc.next.hide),Player.FilenameAndPath)</expression>
+    <!-- Media segments of the playing item (Jellyfin for Kodi sets jellyfin.segment.<kind>.start
+         and .end in seconds; the skin service copies them to nc.seg.<kind>.* once the add-on says
+         they are set, and drops its copy when the next file starts: scripts/nightcity.py
+         segments_accept, player_notice): a skip button over the video for 10 s from the start of
+         an intro, recap, preview or commercial, and of the credits where no next episode follows
+         (Custom_1155_SkipSegment.xml, the timers nc_seg_* in Timers.xml); with one, the next
+         episode prompt comes up at the credits (Custom_1151_NextEpisode.xml). Integer.* reads 12.5
+         as 12. A button hidden by OK or Back (nc.seg.hide.<kind>; nc.seg.done for the credits and
+         the prompt) stays hidden until the next file has started. -->
+    <expression name="SegmentInIntro">!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))</expression>
+    <expression name="SegmentInRecap">!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))</expression>
+    <expression name="SegmentInPreview">!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))</expression>
+    <expression name="SegmentInCommercial">!String.IsEmpty(Window(Home).Property(nc.seg.commercial.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.commercial.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.commercial.end))</expression>
+    <expression name="SegmentInOutro">!String.IsEmpty(Window(Home).Property(nc.seg.outro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.outro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.outro.end))</expression>
+    <expression name="SegmentSkipIntro">$EXP[SegmentInIntro] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_intro),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.intro))</expression>
+    <expression name="SegmentSkipRecap">$EXP[SegmentInRecap] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_recap),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.recap))</expression>
+    <expression name="SegmentSkipPreview">$EXP[SegmentInPreview] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_preview),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.preview))</expression>
+    <expression name="SegmentSkipCommercial">$EXP[SegmentInCommercial] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_commercial),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.commercial))</expression>
+    <expression name="SegmentSkipOutro">$EXP[SegmentInOutro] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_outro),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.outro)) + String.IsEmpty(Window(Home).Property(nc.seg.done)) + ![VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)]</expression>
     <expression name="SegmentSkip">$EXP[SegmentSkipIntro] | $EXP[SegmentSkipRecap] | $EXP[SegmentSkipPreview] | $EXP[SegmentSkipCommercial] | $EXP[SegmentSkipOutro]</expression>
-    <!-- When the next episode prompt comes up: at the credits Jellyfin knows, else in a chapter
-         named so (Credits, End Credits, Outro), else in the last 30 s -->
-    <expression name="OutroKnown">!String.IsEmpty(Window(Home).Property(nc.seg.ok)) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.outro.start))</expression>
-    <expression name="NextEpisodeTime">[$EXP[OutroKnown] + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.start))] | [![$EXP[OutroKnown]] + [String.Contains(Player.ChapterName,credits) | String.Contains(Player.ChapterName,outro)]] | [![$EXP[OutroKnown]] + ![String.Contains(Player.ChapterName,credits) | String.Contains(Player.ChapterName,outro)] + Integer.IsLess(Player.TimeRemaining(secs),31)]</expression>
     <variable name="SegmentSkipLabel">
         <value condition="$EXP[SegmentSkipIntro]">⏭ $LOCALIZE[31798]</value>
         <value condition="$EXP[SegmentSkipRecap]">⏭ $LOCALIZE[31799]</value>

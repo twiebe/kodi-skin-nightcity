@@ -1874,54 +1874,52 @@ def segment_skip(kind):
         player.stop()
 
 
-# Set by the service: nc.av, the Player.FilenameAndPath of the file that has started
-# (Player.OnAVStart up to the next Player.OnPlay or OnStop). The skin shows the prompts only while
-# it is the playing file's: Kodi switches files before the service hears of it, and its times,
-# length and chapters are the file before's for a moment. nc.seg.ok while the segments in
-# jellyfin.segment.* are the playing file's.
-AV_STARTED = 'nc.av'
-SEGMENTS_OK = 'nc.seg.ok'
+# The skin reads the segments of the playing item from the service's copy, nc.seg.<kind>.start and
+# .end: taken when the add-on says it has set them (NotifyAll(plugin.video.jellyfin,segments)),
+# dropped when the next file starts (Player.OnPlay) or playback stops. Until the add-on has set the
+# next item's, the item before's outro start cannot bring up its prompt. OK or Back on a button
+# sets nc.seg.hide.<kind> (nc.seg.done for the credits and the next episode prompt): they hold
+# until the next file has started (Player.OnAVStart), as Kodi moves on in the playlist while the
+# file before plays on, with its time and length.
 JELLYFIN = 'plugin.video.jellyfin'
+JELLYFIN_SEGMENT = 'jellyfin.segment'
+SEGMENT_COPY = 'nc.seg'
+SEGMENT_DONE = 'nc.seg.done'
 
 
-def player_notice(home, method, path=''):
-    """A Player.* notification of Kodi: a file starts, has started (PATH, its
-    Player.FilenameAndPath) or stopped."""
+def _segment_keys(prefix):
+    return ['{}.{}.{}'.format(prefix, kind, end) for kind in SEGMENT_KINDS for end in ('start', 'end')]
+
+
+def player_notice(home, method):
+    """A Player.* notification of Kodi: a file starts (OnPlay), has started (OnAVStart) or stops."""
     if method in ('Player.OnPlay', 'Player.OnStop'):
-        home.clearProperty(AV_STARTED)
-        home.clearProperty(SEGMENTS_OK)
-    elif method == 'Player.OnAVStart':
-        home.setProperty(AV_STARTED, path)
+        for key in _segment_keys(SEGMENT_COPY):
+            home.clearProperty(key)
+    if method in ('Player.OnAVStart', 'Player.OnStop'):
+        home.clearProperty(SEGMENT_DONE)
+        for kind in SEGMENT_KINDS:
+            home.clearProperty('nc.seg.hide.' + kind)
 
 
-def segments_match(home, playing):
-    """Jellyfin for Kodi has set the segments (NotifyAll(plugin.video.jellyfin,segments)): they
-    count when the file it names in jellyfin.segment.playing is PLAYING, as getPlayingFile() names
-    it. Logs the comparison, so a user's log tells why no skip button came up."""
+def segments_accept(home):
+    """The add-on has set the segments of the playing item: copy them for the skin. Logs them,
+    so a user's log tells why no skip button or prompt came up."""
     import xbmc
-    stored = home.getProperty('jellyfin.segment.playing')
-    match = bool(stored) and stored == playing
-    if match:
-        home.setProperty(SEGMENTS_OK, '1')
-    else:
-        home.clearProperty(SEGMENTS_OK)
-    xbmc.log('nightcity: segments of item {} {}: add-on {!r}, playing {!r}'.format(
-        home.getProperty('jellyfin.segment.item'), 'match' if match else 'do not match', _no_key(stored),
-        _no_key(playing)), xbmc.LOGINFO)
-    return match
-
-
-def _no_key(path):
-    """PATH for a log users share: without the access key of a Jellyfin stream."""
-    return re.sub(r'(?i)\b(api_?key|x-emby-token|token)=[^&]*', r'\1=...', path)
-
-
-def _playing_file():
-    import xbmc
-    try:
-        return xbmc.Player().getPlayingFile()
-    except RuntimeError:  # nothing plays
-        return ''
+    kinds = []
+    for kind in SEGMENT_KINDS:
+        start = home.getProperty('{}.{}.start'.format(JELLYFIN_SEGMENT, kind))
+        end = home.getProperty('{}.{}.end'.format(JELLYFIN_SEGMENT, kind))
+        if start and end:
+            home.setProperty('{}.{}.start'.format(SEGMENT_COPY, kind), start)
+            home.setProperty('{}.{}.end'.format(SEGMENT_COPY, kind), end)
+            kinds.append('{} {}-{}'.format(kind, start, end))
+        else:
+            home.clearProperty('{}.{}.start'.format(SEGMENT_COPY, kind))
+            home.clearProperty('{}.{}.end'.format(SEGMENT_COPY, kind))
+    xbmc.log('nightcity: segments of item {}: {}'.format(
+        home.getProperty(JELLYFIN_SEGMENT + '.item') or '-', ', '.join(kinds) or 'none'), xbmc.LOGINFO)
+    return kinds
 
 
 def segments_skin(home, skin):
@@ -3939,9 +3937,9 @@ def service(*first):
                 if isinstance(details, dict) and (method == 'Player.OnPlay' or details.get('playlistid') == 0):
                     queue_watch.changed()
             if sender == 'xbmc' and method in ('Player.OnPlay', 'Player.OnStop', 'Player.OnAVStart'):
-                player_notice(home, method, xbmc.getInfoLabel('Player.FilenameAndPath'))
+                player_notice(home, method)
             if sender == JELLYFIN and method == 'Other.segments':
-                segments_match(home, _playing_file())
+                segments_accept(home)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():
                 library_watch.changed()
             message = parse_message(sender, method)
@@ -3964,8 +3962,7 @@ def service(*first):
     segments_skin(home, started)
     try:
         if xbmc.getCondVisibility('Player.HasVideo'):  # started while a video plays (skin reload)
-            player_notice(home, 'Player.OnAVStart', xbmc.getInfoLabel('Player.FilenameAndPath'))
-            segments_match(home, _playing_file())
+            segments_accept(home)
     except Exception as e:  # the skip buttons must not hold up the start
         xbmc.log('nightcity: segments at start failed: {!r}'.format(e), xbmc.LOGERROR)
     try:
