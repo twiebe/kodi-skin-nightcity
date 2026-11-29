@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Appuyez pour la première page d'Accueil. Maintenez pour le menu rapide."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Polices pour toutes les langues (expérimental)"
+msgid "Fonts for all languages"
+msgstr "Polices pour toutes les langues"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Nécessite l'extension de police de cette région, qui n'est pas installée."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Nécessite l'extension de police de cette forme, qui n'est pas installée."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "retour"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Formes japonaises"
+msgid "Japanese"
+msgstr "Japonais"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "Chinois traditionnel"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Affiche le texte dans les écritures absentes de la police du skin, comme le chinois, le japonais, le coréen et des lettres cyrilliques plus rares, au lieu de carrés vides. Le texte latin reste le même. Le choix fixe la forme des caractères chinois. Nécessite une extension de police d’environ 40 Mo, proposée à l’installation."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Affiche le texte dans les écritures absentes de la police du skin, comme le chinois, le japonais, le coréen et des lettres cyrilliques plus rares, au lieu de carrés vides. Le texte latin reste le même. Nécessite une extension de police d’environ 40 Mo, proposée à l’installation."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity toutes les langues (chinois simplifié)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity toutes les langues (chinois traditionnel)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Forme des caractères han"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Chaque forme affiche toutes les langues. Seule la forme de certains caractères communs au chinois et au japonais change : choisissez celle que vous lisez."
 
 msgctxt "#31787"
 msgid "Tint artwork"

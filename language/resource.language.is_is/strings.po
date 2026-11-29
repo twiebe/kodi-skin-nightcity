@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Ýttu til að fara á fyrstu síðu Heim. Haltu inni fyrir flýtivalmyndina."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Letur fyrir öll tungumál (tilraun)"
+msgid "Fonts for all languages"
+msgstr "Letur fyrir öll tungumál"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Þarf leturviðbót þessa svæðis, sem er ekki uppsett."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Þarf leturviðbót þessa forms, sem er ekki uppsett."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "til baka"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japönsk form"
+msgid "Japanese"
+msgstr "Japanska"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "Hefðbundin kínverska"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Sýnir texta í ritkerfum sem letur skinnsins vantar, t.d. kínversku, japönsku, kóresku og sjaldgæfari kyrillíska stafi, í stað tómra kassa. Latneskur texti lítur út eins og áður. Valið ræður formi kínversku táknanna. Þarf leturviðbót upp á um 40 MB, sem boðin er til uppsetningar."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Sýnir texta í ritkerfum sem letur skinnsins vantar, t.d. kínversku, japönsku, kóresku og sjaldgæfari kyrillíska stafi, í stað tómra kassa. Latneskur texti lítur út eins og áður. Þarf leturviðbót upp á um 40 MB, sem boðin er til uppsetningar."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity öll tungumál (einfölduð kínverska)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity öll tungumál (hefðbundin kínverska)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Form han-tákna"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Hvert form sýnir öll tungumál. Aðeins lögun sumra tákna sem kínverska og japanska deila er ólík: veldu það sem þú lest."
 
 msgctxt "#31787"
 msgid "Tint artwork"
