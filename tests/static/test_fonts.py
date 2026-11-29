@@ -10,7 +10,7 @@ NAMES = {'font_tiny', 'font_small', 'font_body', 'font_label', 'font_title', 'fo
          'font_caps', 'font_caps_pill', 'font_caps_line', 'font_caps_small', 'font_num', 'font_num_small', 'font_clock', 'font_temp', 'font10', 'font12', 'font13', 'font14'}
 UI_FONTS = ['RetroUI-Medium.ttf', 'RetroUI-SemiBold.ttf', 'RetroUI-Bold.ttf',
             'RetroUIWide-SemiBold.ttf', 'RetroUIWide-Bold.ttf']
-MONO_FONT = 'ShareTechMono-Regular.ttf'
+MONO_FONT = 'RetroUIMono-Regular.ttf'
 # info tags, formatting tags and placeholders carry no glyphs of their own
 TAGS = re.compile(r'\$(INFO|ESCINFO|LOCALIZE|VAR|PARAM|ADDON|NUMBER)\[[^\]]*\]|\[/?[A-Z]+[^\]]*\]|%[0-9]*\$?[a-z]')
 
@@ -44,7 +44,7 @@ def test_all_scripts_fontset_is_default_on_the_hybrid_twins(region):
             'RetroUI-Bold.ttf': 'NightcityHybrid{}-Bold.ttf', 'RetroUIWide-SemiBold.ttf': 'NightcityHybrid{}Wide-SemiBold.ttf',
             'RetroUIWide-Bold.ttf': 'NightcityHybrid{}Wide-Bold.ttf',
             'RetroUIWideLine-SemiBold.ttf': 'NightcityHybrid{}WideLine-SemiBold.ttf',
-            'ShareTechMono-Regular.ttf': 'NightcityHybrid{}Mono-Regular.ttf'}
+            'RetroUIMono-Regular.ttf': 'NightcityHybrid{}Mono-Regular.ttf'}
 
     def entries(fontset):
         return [(f.findtext('name'), f.findtext('filename'), f.findtext('size'), f.findtext('style'), f.findtext('aspect'))
@@ -109,7 +109,7 @@ def test_label_glyph_coverage():
 
 
 def test_mono_labels_glyph_coverage():
-    """Labels set in Share Tech Mono (numbers, times, clock) only use characters it has."""
+    """Labels set in RetroUI Mono (numbers, times, clock) only use characters it has."""
     mono = {n for n, f in font_files_by_name().items() if f == MONO_FONT}
     for path in layout_files():
         for control in parse(path).iter('control'):
@@ -157,6 +157,62 @@ def test_layout_fonts_defined():
 def test_fallback_fonts_for_addon_dialogs():
     """Add-on dialogs (jellyfin-kodi) use Estuary's font names; Kodi only falls back to font13."""
     assert {'font10', 'font12', 'font13', 'font14'} <= set(font_files_by_name())
+
+
+# what a title, plot, audio or video detail, rating or weather text plausibly holds: every skin font
+# has all of it (tools/font_glyphs.py builds what the base fonts lack)
+TEXT_CHARS = {
+    'Latin-1': ''.join(map(chr, range(0xA0, 0x100))),
+    'Latin Extended-A': ''.join(map(chr, range(0x100, 0x180))),
+    'Romanian, Vietnamese, ligatures': 'ƠơƯưȘșȚțẞﬁﬂ',
+    'spaces': '\u2002\u2003\u2007\u2008\u2009\u200a\u202f\u205f',
+    'punctuation': '‐‑‒–—―‖‘’‚‛“”„‟†‡•․‥…‧‰′″‴‵‹›‼‽⁄⁇⁈⁉',
+    'superscripts, subscripts': '¹²³⁰ⁱ⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎',
+    'currency': '₡₣₤₦₨₩₪₫€₭₮₱₲₴₵₸₹₺₼₽₾₿',
+    'letterlike': '℃℅℉ℓ№℗℠™\u2126℮',
+    'fractions': '¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅟↉',
+    'Roman numerals': 'ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿ',
+    'math': '±×÷−∓∕∙√∞∂∆∏∑∫≅≈≠≡≤≥⋅',
+    'music': '♩♪♫♬♭♮♯',
+    'arrows': '←↑→↓↔↕↖↗↘↙⇄⇆⇐⇒⇔➤',
+    'marks': '✓✔✗✘★☆♥♡❤♠♣♦●○■□⚐⚑☀☁☂☃☔⚡❄❆',
+}
+
+
+def skin_font_files():
+    files = set(font_files_by_name().values()) - {'RetroUIWideLine-SemiBold.ttf'}
+    files |= {'../skins/confuse/fonts/' + f.findtext('filename')
+              for f in parse(ROOT / 'skins' / 'confuse' / '1080i' / 'Font.xml').iter('font')
+              if f.findtext('filename') != 'arial.ttf'}
+    return sorted(files)
+
+
+@pytest.mark.parametrize('name', skin_font_files())
+def test_text_chars_in_every_font(name):
+    """A ½, a ² or a ₽ in a title or a plot was a box: every skin font has every character of
+    TEXT_CHARS, the text fonts (RetroUI, RetroUI Wide, ConfuseUI) as much as the numbers font."""
+    missing = {group: ''.join(c for c in chars if ord(c) not in cmap(name)) for group, chars in TEXT_CHARS.items()}
+    assert not {g: m for g, m in missing.items() if m}, name
+
+
+def test_line_font_has_a_bar_for_every_text_char():
+    assert set(cmap('RetroUIWideLine-SemiBold.ttf')) >= {ord(c) for chars in TEXT_CHARS.values() for c in chars}
+
+
+def test_mono_font_keeps_one_advance():
+    """RetroUI Mono adds to Share Tech Mono glyphs of its one advance, so numbers never jitter (only its
+    own ﬁ and ﬂ are two letters wide)."""
+    font = TTFont(ROOT / 'fonts' / MONO_FONT)
+    cmap = font.getBestCmap()
+    advance = font['hmtx'][cmap[ord('0')]][0]
+    for c in ''.join(TEXT_CHARS.values()).replace('ﬁ', '').replace('ﬂ', ''):
+        assert font['hmtx'][cmap[ord(c)]][0] == advance, hex(ord(c))
+
+
+def test_mono_font_is_renamed():
+    """Share Tech Mono reserves the name 'Share' (OFL): the modified font is called otherwise."""
+    font = TTFont(ROOT / 'fonts' / MONO_FONT)
+    assert all('Share' not in r.toUnicode() for r in font['name'].names if r.nameID in (1, 3, 4, 6, 16))
 
 
 def test_titles_in_other_scripts():
