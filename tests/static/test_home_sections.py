@@ -518,7 +518,7 @@ def test_main_menu_category_holds_the_look_under_appearance():
     labels = [k.findtext('label') for k in area.iter('control') if k.get('type') == 'label']
     assert '$LOCALIZE[480]' in labels
     ids = [k.get('id') for k in area.iter('control') if k.get('id')]
-    assert ids[-2:] == ['602', '604']
+    assert ids[-3:] == ['602', '604', '606']
     assert '601' not in controls(page_window())
 
 
@@ -550,7 +550,7 @@ def test_main_menu_category_picks_all_scripts():
     assert row.get('type') == 'button'
     assert row.findtext('onclick') == 'NotifyAll(nightcity,all_scripts)'
     assert row.findtext('label2') == '$VAR[AllScriptsLabel]'
-    assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', 'noop', '9005']
+    assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', '606', '9005']
     ids = {fs.get('id') for fs in parse(ROOT / '1080i' / 'Font.xml').iter('fontset')}
     assert {'Nightcity all languages JP', 'Nightcity all languages SC', 'Nightcity all languages TC'} <= ids
 

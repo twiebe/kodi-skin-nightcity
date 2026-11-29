@@ -1526,3 +1526,15 @@ msgstr "Nightcity visos kalbos (supaprastinta kinų)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity visos kalbos (tradicinė kinų)"
+
+msgctxt "#31787"
+msgid "Tint artwork"
+msgstr "Tonuoti paveikslus"
+
+msgctxt "#31788"
+msgid "Full"
+msgstr "Visiškai"
+
+msgctxt "#31789"
+msgid "Soft"
+msgstr "Švelniai"

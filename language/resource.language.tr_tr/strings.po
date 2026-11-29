@@ -1526,3 +1526,15 @@ msgstr "Nightcity tüm diller (Basitleştirilmiş Çince)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity tüm diller (Geleneksel Çince)"
+
+msgctxt "#31787"
+msgid "Tint artwork"
+msgstr "Görselleri renklendir"
+
+msgctxt "#31788"
+msgid "Full"
+msgstr "Tam"
+
+msgctxt "#31789"
+msgid "Soft"
+msgstr "Yumuşak"

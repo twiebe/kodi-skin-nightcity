@@ -1526,3 +1526,15 @@ msgstr "Nightcity tots els idiomes (xinès simplificat)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity tots els idiomes (xinès tradicional)"
+
+msgctxt "#31787"
+msgid "Tint artwork"
+msgstr "Tenyeix les imatges"
+
+msgctxt "#31788"
+msgid "Full"
+msgstr "Complet"
+
+msgctxt "#31789"
+msgid "Soft"
+msgstr "Suau"

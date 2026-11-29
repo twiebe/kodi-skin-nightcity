@@ -1526,3 +1526,15 @@ msgstr "Nightcity minden nyelv (egyszerűsített kínai)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity minden nyelv (hagyományos kínai)"
+
+msgctxt "#31787"
+msgid "Tint artwork"
+msgstr "Képek színezése"
+
+msgctxt "#31788"
+msgid "Full"
+msgstr "Teljes"
+
+msgctxt "#31789"
+msgid "Soft"
+msgstr "Lágy"

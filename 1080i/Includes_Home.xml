@@ -367,7 +367,7 @@
                     <aspectratio aligny="bottom" align="left">keep</aspectratio>
                     <!-- a title change crossfades poster, logo and backdrop -->
                     <fadetime>400</fadetime>
-                    <texture background="true" mipmap="true">$INFO[$PARAM[item].Art(clearlogo)]</texture>
+                    <texture colordiffuse="$VAR[ArtTint]" background="true" mipmap="true">$INFO[$PARAM[item].Art(clearlogo)]</texture>
                     <visible>!String.IsEmpty($PARAM[item].Art(clearlogo))</visible>
                 </control>
                 <include content="GlitchTitle">
