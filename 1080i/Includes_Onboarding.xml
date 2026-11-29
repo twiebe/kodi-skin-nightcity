@@ -13,14 +13,14 @@
         <definition>
             <control type="image">
                 <left>$PARAM[left]</left>
-                <top>176</top>
+                <top>152</top>
                 <width>26</width>
                 <height>4</height>
                 <texture colordiffuse="border_dim">ui/white.png</texture>
             </control>
             <control type="image">
                 <left>$PARAM[left]</left>
-                <top>176</top>
+                <top>152</top>
                 <width>26</width>
                 <height>4</height>
                 <texture colordiffuse="accent">ui/white.png</texture>
@@ -29,7 +29,7 @@
         </definition>
     </include>
     <include name="OnboardDrawings">
-        <!-- Welcome: Right and OK lit -->
+        <!-- Welcome: Right lit, it turns the pages -->
         <control type="group">
             <visible>Integer.IsEqual(Container(1121).CurrentItem,1)</visible>
             <animation effect="fade" start="0" end="100" time="FadeTime">Visible</animation>
@@ -109,12 +109,18 @@
                     <label>◀</label>
                 </control>
                 <control type="image">
-                    <left>86</left>
-                    <top>178</top>
-                    <width>98</width>
-                    <height>104</height>
-                    <texture border="26" colordiffuse="focus">ui/cut_fill_glow.png</texture>
-                    <animation effect="fade" start="100" end="55" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+                    <left>96</left>
+                    <top>188</top>
+                    <width>78</width>
+                    <height>84</height>
+                    <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+                </control>
+                <control type="image">
+                    <left>96</left>
+                    <top>188</top>
+                    <width>78</width>
+                    <height>84</height>
+                    <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
                 </control>
                 <control type="label">
                     <left>96</left>
@@ -122,7 +128,7 @@
                     <width>78</width>
                     <height>84</height>
                     <font>font_caps_small</font>
-                    <textcolor>focus_text</textcolor>
+                    <textcolor>text_mute</textcolor>
                     <align>center</align>
                     <aligny>center</aligny>
                     <label>OK</label>

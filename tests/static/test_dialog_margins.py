@@ -10,13 +10,11 @@ from conftest import ROOT
 GLOW = 10
 MARGIN = 40
 HINTS = 64
-# the tour: hints on all four edges, OK at its bottom inside the frame
-BOTTOM = {'Custom_1120_Onboarding.xml': HINTS}
 # DialogHeading: group top 8, its label 22 further down, 52 high, the caps centred in it: what
 # you see starts 40 below the frame (measured)
 HEADING_TOP = 8
 # a kicker's caps sit about 10 below its group's top
-KICKER_TOP = {'Custom_1180_News.xml': 30, 'Custom_1120_Onboarding.xml': 54}
+KICKER_TOP = {'Custom_1180_News.xml': 30, 'Custom_1120_Onboarding.xml': 30}
 
 # dialog: the bottom row of buttons
 DIALOGS = {
@@ -76,7 +74,7 @@ def test_buttons_end_40_above_the_frame(name):
     cid = DIALOGS[name]
     trail = _path(frame, cid)
     bottom = _offset(trail, 'top') + int(trail[-1].findtext('height')) - GLOW
-    assert int(frame.findtext('height')) - bottom == BOTTOM.get(name, MARGIN), name
+    assert int(frame.findtext('height')) - bottom == MARGIN, name
 
 
 @pytest.mark.parametrize('name', sorted(SIDES))
@@ -112,8 +110,7 @@ def test_the_kickers_of_the_own_dialogs_stand_40_below_the_frame():
     (group,) = [c for c in frame.findall('control') if c.get('type') == 'group'
                 and any(i.get('content') == 'Kicker' for i in c.findall('include'))]
     assert group.findtext('top') == str(KICKER_TOP['Custom_1180_News.xml'])
-    # the tour's kicker is the include itself; its caps 64 below the frame, as hints stand
-    # on all its edges
+    # the tour's kicker is the include itself
     frame = _frame('Custom_1120_Onboarding.xml')
     (kicker,) = [i for i in frame.findall('include') if i.get('content') == 'Kicker']
     top = {p.get('name'): p.get('value') for p in kicker.findall('param')}['top']

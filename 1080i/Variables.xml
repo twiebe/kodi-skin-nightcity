@@ -1283,8 +1283,4 @@
         <value condition="Integer.IsEqual(Container(1121).CurrentItem,3)">[COLOR accent][B]$LOCALIZE[31764]:[/B][/COLOR] $LOCALIZE[31765][CR][CR][COLOR accent][B]$LOCALIZE[31766]:[/B][/COLOR] $LOCALIZE[31767]</value>
         <value condition="Integer.IsEqual(Container(1121).CurrentItem,4)">[COLOR accent][B]$LOCALIZE[14200]:[/B][/COLOR] $LOCALIZE[31768][CR][CR][COLOR accent][B]$LOCALIZE[5]:[/B][/COLOR] $LOCALIZE[31769] › $LOCALIZE[5] › $LOCALIZE[166]. $LOCALIZE[31770] $LOCALIZE[31726] › $LOCALIZE[31740].</value>
     </variable>
-    <variable name="OnboardOkHint">
-        <value condition="Integer.IsEqual(Container(1121).CurrentItem,4)">$LOCALIZE[31747]</value>
-        <value>$LOCALIZE[31746]</value>
-    </variable>
 </includes>

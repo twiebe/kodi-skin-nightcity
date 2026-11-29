@@ -15,6 +15,7 @@ EXPECTED = {
     'DialogAddonInfo.xml': {'50'},  # screenshots, not shown
     'DialogTextViewer.xml': {'60'},  # scrollbar for the mouse; the button 61 pages it
     'Custom_1180_News.xml': {'1182'},  # scrollbar for the mouse; the buttons page it
+    'Custom_1120_Onboarding.xml': {'1121'},  # the tour's pages, focused only at the opening; the button 1125 turns them
     'DialogVideoInfo.xml': {'5901', '9006', '9098', '9099'},  # off-screen library copy, invisible TMDb menu list of a TMDb title (Timers.xml focuses 9006), stand-in on the way back in a chain, keys of the trailer (9008 focuses it)
     'Custom_1141_OSDCast.xml': {'6599'},  # off-screen biography of the focused person
     'VideoOSD.xml': {'699'},  # off-screen stand-in that opens the cast row after a chain
