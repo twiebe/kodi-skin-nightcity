@@ -38,6 +38,9 @@ def test_prompt_shows_at_the_credits_before_a_next_episode():
                       '$EXP[NextEpisodeTime]',
                       # while Kodi switches files the length is 0: no negative countdown
                       'Integer.IsGreater(Player.TimeRemaining(secs),0)',
+                      # nor in a file's first 2 s: Kodi's time, length and chapters are the file before's
+                      'String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath)',
+                      'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_av),2)',
                       '!String.IsEqual(Window(Home).Property({}),Player.FilenameAndPath)'.format(SHOWN)):
         assert condition in visible, condition
 
@@ -50,7 +53,7 @@ def test_credits_start_from_jellyfin_else_a_chapter_else_the_last_30_s():
     chapter = 'String.Contains(Player.ChapterName,credits) | String.Contains(Player.ChapterName,outro)'
     # only the playing file's outro: the one of the file before stays a moment after the switch
     assert expressions['OutroKnown'] == (
-        'String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath)'
+        '!String.IsEmpty(Window(Home).Property(nc.seg.ok)) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath)'
         ' + !String.IsEmpty({})').format(outro)
     assert expressions['NextEpisodeTime'] == (
         '[$EXP[OutroKnown] + Integer.IsGreaterOrEqual(Player.Time(secs),{0})]'
@@ -78,3 +81,10 @@ def test_osd_has_no_next_episode_pill_any_more():
     """The prompt replaces it; the OSD's ⏭ plays on to the next chapter or item."""
     osd = (SKIN / 'VideoOSD.xml').read_text(encoding='utf-8')
     assert '31137' not in osd
+
+
+def test_timer_runs_while_the_file_has_started():
+    timer = next(t for t in parse(SKIN / 'Timers.xml').iter('timer') if t.findtext('name') == 'nc_av')
+    assert timer.find('start').get('reset') == 'true'
+    assert timer.findtext('start') == 'String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath)'
+    assert timer.findtext('stop') == '!String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath)'

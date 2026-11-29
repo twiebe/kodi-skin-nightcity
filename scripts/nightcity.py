@@ -1874,6 +1874,56 @@ def segment_skip(kind):
         player.stop()
 
 
+# Set by the service: nc.av, the Player.FilenameAndPath of the file that has started
+# (Player.OnAVStart up to the next Player.OnPlay or OnStop). The skin shows the prompts only while
+# it is the playing file's: Kodi switches files before the service hears of it, and its times,
+# length and chapters are the file before's for a moment. nc.seg.ok while the segments in
+# jellyfin.segment.* are the playing file's.
+AV_STARTED = 'nc.av'
+SEGMENTS_OK = 'nc.seg.ok'
+JELLYFIN = 'plugin.video.jellyfin'
+
+
+def player_notice(home, method, path=''):
+    """A Player.* notification of Kodi: a file starts, has started (PATH, its
+    Player.FilenameAndPath) or stopped."""
+    if method in ('Player.OnPlay', 'Player.OnStop'):
+        home.clearProperty(AV_STARTED)
+        home.clearProperty(SEGMENTS_OK)
+    elif method == 'Player.OnAVStart':
+        home.setProperty(AV_STARTED, path)
+
+
+def segments_match(home, playing):
+    """Jellyfin for Kodi has set the segments (NotifyAll(plugin.video.jellyfin,segments)): they
+    count when the file it names in jellyfin.segment.playing is PLAYING, as getPlayingFile() names
+    it. Logs the comparison, so a user's log tells why no skip button came up."""
+    import xbmc
+    stored = home.getProperty('jellyfin.segment.playing')
+    match = bool(stored) and stored == playing
+    if match:
+        home.setProperty(SEGMENTS_OK, '1')
+    else:
+        home.clearProperty(SEGMENTS_OK)
+    xbmc.log('nightcity: segments of item {} {}: add-on {!r}, playing {!r}'.format(
+        home.getProperty('jellyfin.segment.item'), 'match' if match else 'do not match', _no_key(stored),
+        _no_key(playing)), xbmc.LOGINFO)
+    return match
+
+
+def _no_key(path):
+    """PATH for a log users share: without the access key of a Jellyfin stream."""
+    return re.sub(r'(?i)\b(api_?key|x-emby-token|token)=[^&]*', r'\1=...', path)
+
+
+def _playing_file():
+    import xbmc
+    try:
+        return xbmc.Player().getPlayingFile()
+    except RuntimeError:  # nothing plays
+        return ''
+
+
 def segments_skin(home, skin):
     """Tell Jellyfin for Kodi that SKIN shows the skip buttons of media segments itself."""
     home.setProperty(JELLYFIN_SEGMENTS_SKIN, skin)
@@ -3888,6 +3938,10 @@ def service(*first):
                     run_command('now_playing', [])
                 if isinstance(details, dict) and (method == 'Player.OnPlay' or details.get('playlistid') == 0):
                     queue_watch.changed()
+            if sender == 'xbmc' and method in ('Player.OnPlay', 'Player.OnStop', 'Player.OnAVStart'):
+                player_notice(home, method, xbmc.getInfoLabel('Player.FilenameAndPath'))
+            if sender == JELLYFIN and method == 'Other.segments':
+                segments_match(home, _playing_file())
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():
                 library_watch.changed()
             message = parse_message(sender, method)
@@ -3908,6 +3962,12 @@ def service(*first):
     home.setProperty('nc.service', '1')
     jellycon_info_load(home, started, xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.themoviedb.helper)'))
     segments_skin(home, started)
+    try:
+        if xbmc.getCondVisibility('Player.HasVideo'):  # started while a video plays (skin reload)
+            player_notice(home, 'Player.OnAVStart', xbmc.getInfoLabel('Player.FilenameAndPath'))
+            segments_match(home, _playing_file())
+    except Exception as e:  # the skip buttons must not hold up the start
+        xbmc.log('nightcity: segments at start failed: {!r}'.format(e), xbmc.LOGERROR)
     try:
         onboard_start()
     except Exception as e:  # the tour must not hold up the start

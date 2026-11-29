@@ -3722,3 +3722,60 @@ def test_service_tells_jellyfin_the_skin_shows_the_skip_buttons():
     home = types.SimpleNamespace(setProperty=props.__setitem__)
     nightcity.segments_skin(home, 'skin.nightcity')
     assert props == {'jellyfin.segments.skin': 'skin.nightcity'}
+
+
+class FakeHome:
+    def __init__(self, **props):
+        self.props = dict(props)
+
+    def getProperty(self, key):
+        return self.props.get(key, '')
+
+    def setProperty(self, key, value):
+        self.props[key] = value
+
+    def clearProperty(self, key):
+        self.props.pop(key, None)
+
+
+@pytest.mark.parametrize('method, av, ok', [
+    ('Player.OnPlay', None, None),       # a file starts: its times are the file before's a moment
+    ('Player.OnStop', None, None),
+    ('Player.OnAVStart', 'new', '1'),     # started: the skin compares it with Player.FilenameAndPath
+    ('Player.OnPause', 'old', '1'),
+])
+def test_player_notice(method, av, ok):
+    home = FakeHome(**{'nc.av': 'old', 'nc.seg.ok': '1'})
+    nightcity.player_notice(home, method, 'new')
+    assert (home.props.get('nc.av'), home.props.get('nc.seg.ok')) == (av, ok)
+
+
+STREAM = 'http://jellyfin:8096/Videos/abc/stream?static=true&MediaSourceId=abc&ApiKey=k'
+
+
+@pytest.mark.parametrize('stored, playing, ok', [
+    (STREAM, STREAM, True),                                   # add-on paths: the stream
+    ('smb://nas/shows/A/S01E01.mkv', 'smb://nas/shows/A/S01E01.mkv', True),   # direct paths
+    ('/storage/shows/A/S01E01.mkv', '/storage/shows/A/S01E01.mkv', True),
+    (STREAM, STREAM.replace('abc', 'def'), False),             # the item before's
+    ('', STREAM, False),                                       # cleared meanwhile
+    (STREAM, '', False),                                       # nothing plays
+])
+def test_segments_match_compares_getplayingfile(monkeypatch, stored, playing, ok):
+    logged = []
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO = 1
+    fake.log = lambda message, level=0: logged.append(message)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    home = FakeHome(**{'jellyfin.segment.playing': stored, 'jellyfin.segment.item': 'abc', 'nc.seg.ok': '1'})
+    assert nightcity.segments_match(home, playing) is ok
+    assert ('nc.seg.ok' in home.props) is ok
+    # a user's log says why no skip button came up
+    assert logged == ['nightcity: segments of item abc {}: add-on {!r}, playing {!r}'.format(
+        'match' if ok else 'do not match', *(nightcity._no_key(p) for p in (stored, playing)))]
+    assert 'ApiKey=k' not in logged[0]
+
+
+def test_no_access_key_in_the_log():
+    assert nightcity._no_key(STREAM) == 'http://jellyfin:8096/Videos/abc/stream?static=true&MediaSourceId=abc&ApiKey=...'
+    assert nightcity._no_key('http://h/Videos/a/stream?api_key=secret') == 'http://h/Videos/a/stream?api_key=...'

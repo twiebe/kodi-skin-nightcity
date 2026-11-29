@@ -6,9 +6,10 @@
      closes it once that is false; modal, as only a modal dialog gets the keys. OK plays the next
      episode and hides the prompt for this file, as Back does (nc.next.hide): Kodi moves on in the
      playlist at once, while this file plays on until the next one opened. Left and Right seek. The
-     countdown is the time left, never below 0 (the player's length is 0 while it switches). -->
+     countdown is the time left, never below 0. Not in a file's first 2 s (nc_av in Timers.xml):
+     while Kodi switches files, its time, length and chapters are the file before's. -->
 <window type="dialog" id="1151" modality="modal">
-    <visible>Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) + $EXP[NextEpisodeTime] + Integer.IsGreater(Player.TimeRemaining(secs),0) + !String.IsEqual(Window(Home).Property(nc.next.hide),Player.FilenameAndPath)</visible>
+    <visible>Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) + $EXP[NextEpisodeTime] + Integer.IsGreater(Player.TimeRemaining(secs),0) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_av),2) + !String.IsEqual(Window(Home).Property(nc.next.hide),Player.FilenameAndPath)</visible>
     <defaultcontrol always="true">1152</defaultcontrol>
     <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
     <animation effect="fade" start="100" end="0" time="200">WindowClose</animation>

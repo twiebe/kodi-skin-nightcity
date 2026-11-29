@@ -7,8 +7,9 @@ from conftest import ROOT, parse
 SKIN = ROOT / '1080i'
 WINDOW = 'Custom_1155_SkipSegment.xml'
 KINDS = ('intro', 'recap', 'preview', 'commercial', 'outro')
-# the segments are the playing file's: Kodi moves on in the playlist while the file before plays on
-FILE = 'String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath)'
+# the segments are the playing file's (the service matched them, nc.seg.ok) and it has started (nc.av):
+# Kodi moves on in the playlist while the file before plays on
+FILE = '!String.IsEmpty(Window(Home).Property(nc.seg.ok)) + String.IsEqual(Window(Home).Property(nc.av),Player.FilenameAndPath)'
 STRINGS = {'intro': 31798, 'recap': 31799, 'outro': 31800, 'preview': 31801, 'commercial': 31802}
 
 

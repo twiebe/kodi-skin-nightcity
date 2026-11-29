@@ -12,14 +12,13 @@ from conftest import action, builtin, cond, info, rpc, screenshot, wait_for
 pytestmark = pytest.mark.e2e
 
 MOVIE_ID = 2  # "Kdev Beta", a 10 minute test clip
-EPISODES = (2, 3)  # Kdev Show S01E02 and S01E03, 10 minutes each
+EPISODES = (2, 3, 1)  # Kdev Show S01E02, S01E03, S01E01: 10 minutes each, two follow the first
 KINDS = ('intro', 'recap', 'outro', 'preview', 'commercial')
 SKIP = 'Window.IsVisible(1155)'
 NEXT = 'Window.IsVisible(1151)'
 
 
 def clear_segments():
-    builtin('ClearProperty(jellyfin.segment.file,home)')
     for kind in KINDS:
         for edge in ('start', 'end'):
             builtin('ClearProperty(jellyfin.segment.{}.{},home)'.format(kind, edge))
@@ -27,11 +26,9 @@ def clear_segments():
     builtin('ClearProperty(nc.next.hide,home)')
 
 
-def set_segment(kind, start, end, file=None):
-    """As Jellyfin for Kodi does, for the playing file unless FILE names another one."""
-    if file is None:
-        file = info('Player.FilenameAndPath')['Player.FilenameAndPath']
-    builtin('SetProperty(jellyfin.segment.file,"{}",home)'.format(file))
+def set_segment(kind, start, end):
+    """As Jellyfin for Kodi does: the segments it found for the playing file, which the skin
+    service has matched to it (nc.seg.ok) on the add-on's notification."""
     builtin('SetProperty(jellyfin.segment.{}.start,{},home)'.format(kind, start))
     builtin('SetProperty(jellyfin.segment.{}.end,{},home)'.format(kind, end))
 
@@ -50,11 +47,17 @@ def seek(seconds):
 
 
 def started():
-    """Playing, and Jellyfin for Kodi done with its start: its segment fetch clears the properties."""
+    """Playing, and Jellyfin for Kodi done with its start: it has set the segments of the file (none
+    on the test server) and the skin service has matched them to the playing file."""
     wait_for('Player.HasVideo', timeout=20)
     wait_for('Window.IsActive(fullscreenvideo)', timeout=20)
-    wait_for('!String.IsEmpty(Window(Home).Property(jellyfin_playing_id))', timeout=20)
-    time.sleep(2)
+    try:
+        wait_for('!String.IsEmpty(Window(Home).Property(jellyfin.segment.playing))', timeout=20)
+    except AssertionError:
+        stop()
+        pytest.skip('Jellyfin for Kodi sets no segment properties (a version before 2.2.0-16)')
+    wait_for('!String.IsEmpty(Window(Home).Property(nc.seg.ok))')
+    wait_for('!String.IsEmpty(Window(Home).Property(nc.av))')
 
 
 def stop():
@@ -158,8 +161,11 @@ def test_next_episode_falls_back_to_the_last_30_s(episodes):
 
 
 def test_segments_of_another_file_show_nothing(movie):
-    """The properties of the item before, before the add-on has replaced them."""
-    set_segment('intro', 0, 300, file='plugin://plugin.video.jellyfin/other/?id=x&mode=play')
+    """The add-on names another file than the one playing: the item before's segments."""
+    builtin('SetProperty(jellyfin.segment.playing,http://jellyfin:8096/Videos/other/stream,home)')
+    builtin('NotifyAll(plugin.video.jellyfin,segments)')
+    wait_for('String.IsEmpty(Window(Home).Property(nc.seg.ok))')
+    set_segment('intro', 0, 300)
     time.sleep(2)
     assert not cond(SKIP)[SKIP]
 
@@ -190,8 +196,9 @@ def test_next_episode_hides_at_once_and_no_skip_button_while_kodi_switches(episo
     wait_for('Control.HasFocus(1152)')
     playing = info('Player.FilenameAndPath')['Player.FilenameAndPath']
     action('select')
-    seen = watch([NEXT, SKIP, 'Integer.IsLess(Player.TimeRemaining(secs),0)'], 6)
-    assert NEXT not in seen and SKIP not in seen
+    # every 50 ms through the switch, until the next file has played a while
+    seen = watch([NEXT, SKIP], 8)
+    assert not seen
     next_file(playing)
     wait_for('Integer.IsLess(Player.Time(secs),30)', timeout=15)
     seen = watch([NEXT, SKIP], 3)
@@ -205,6 +212,8 @@ def test_skip_button_closes_when_the_item_changes(episodes):
     rpc('Player.GoTo', {'playerid': 1, 'to': 'next'})
     next_file(playing)
     wait_for('!' + SKIP, timeout=1)
+    # the next file under way before the stop: a stop while it opens leaves Kodi half started
+    wait_for('!String.IsEmpty(Window(Home).Property(nc.av))', timeout=15)
 
 
 def test_countdown_is_the_time_left(episodes):
