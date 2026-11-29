@@ -569,6 +569,7 @@
         <param name="label"/>
         <param name="textcolor"/>
         <param name="textoffsetx"/>
+        <param name="focustext" default="focus_text"/>
         <definition>
             <label>$PARAM[label]</label>
             <font>font_caps_pill</font>
@@ -576,7 +577,7 @@
             <align>center</align>
             <aligny>center</aligny>
             <textcolor>$PARAM[textcolor]</textcolor>
-            <focusedcolor>focus_text</focusedcolor>
+            <focusedcolor>$PARAM[focustext]</focusedcolor>
         </definition>
     </include>
 
