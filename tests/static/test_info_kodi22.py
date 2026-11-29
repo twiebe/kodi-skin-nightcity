@@ -49,7 +49,7 @@ def _variable(name):
 
 def test_a_shows_page_opens_its_plot_with_the_tagline_on_kodi_22():
     """Kodi 22 keeps a tag line for TV shows: in italics over the plot of a show's page."""
-    _, params = _hero_body('!String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(ListItem.Property(tmdb_type),person)')
+    _, params = _hero_body('$EXP[InfoOwnHead]')
     assert params['plotprefix'] == '$VAR[InfoShowTagline]'
     assert _variable('InfoShowTagline') == [
         ('$EXP[KodiPiers] + String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Tagline)',
@@ -68,7 +68,7 @@ def test_the_hero_body_takes_a_plot_prefix_and_its_visibility():
 def test_the_season_tabs_show_the_seasons_plot_on_kodi_22():
     """Kodi 22 keeps a plot per season: with the focus on the season tabs (5200) it stands where
     the episode's plot was, as wide and high; Kodi 21 keeps the episode's."""
-    group, params = _hero_body('String.IsEqual(ListItem.DBType,episode)')
+    group, params = _hero_body('$EXP[InfoEpisodeLists]')
     assert params['plotvisible'] == '!$EXP[InfoSeasonPlot]'
     expressions = {e.get('name'): e.text for e in parse(ROOT / '1080i' / 'Includes_Info.xml').iter('expression')}
     assert expressions['InfoSeasonPlot'] == \

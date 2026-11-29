@@ -15,13 +15,13 @@ from focus import Page, State
 from test_tmdb_dead_ends import EXTRA
 
 INFO = 'DialogVideoInfo.xml'
-EPISODE = 'String.IsEqual(ListItem.DBType,episode)'
+EPISODE = '$EXP[InfoEpisodeLists]'
 PERSON = 'String.IsEqual(ListItem.Property(tmdb_type),person)'
 BUTTON = '9063'
 DOTS = 24  # px right of the text for the three dots
 # page kind: (its textbox, info prefix of the text, condition of that head)
 PLOTS = {
-    'movie': ('9050', 'ListItem', '!{} + !{}'.format(EPISODE, PERSON)),
+    'movie': ('9050', 'ListItem', '$EXP[InfoOwnHead]'),
     'episode': ('9051', 'Container(5100).ListItem', EPISODE),
     'person': ('9052', 'ListItem', PERSON),
 }

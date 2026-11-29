@@ -916,15 +916,48 @@ def _labels(container, info):
 
 def info_select():
     """On the info page of an episode, select its season tab and the episode itself, then
-    give focus back to the play button. nc.info.ready (Home) is set once that is done."""
+    give focus back to the play button. nc.info.ready (Home) is set once that is done. An
+    episode of an add-on folder has no library id: its library copy's page stands in, or
+    without one the page shows the add-on's episode alone (_foreign_episode)."""
     import xbmc
     home = _home()
     home.clearProperty('nc.info.ready')
+    if _foreign_episode(home):
+        return
     try:
         _info_show()
         _select_episode()
     finally:
         home.setProperty('nc.info.ready', '1')
+
+
+# the info page of an episode an add-on listed (a custom row of a Jellyfin folder): no library id,
+# no TMDb id, not a page of a chain. Its season and episode lists have no show to list.
+FOREIGN_EPISODE = ('Window.IsActive(movieinformation) + String.IsEqual(ListItem.DBType,episode) + '
+                   'String.IsEmpty(ListItem.DBID) + String.IsEmpty(ListItem.Property(tmdb_id)) + '
+                   'String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))')
+
+
+def _foreign_episode(home):
+    """On the page of an add-on's episode: open the page of its library copy instead (same show
+    title, season and episode), or mark the page as one of the episode alone (nc.info.own, the
+    page then shows the item itself, InfoForeignEpisode in Includes_Info.xml). Kodi keeps the
+    lists of the page before, which the page showed as this episode. False on any other page."""
+    import xbmc
+    if not xbmc.getCondVisibility(FOREIGN_EPISODE):
+        return False
+    title = xbmc.getInfoLabel('ListItem.Title')
+    copy = _library_copy_of_page()
+    if not xbmc.getCondVisibility(FOREIGN_EPISODE) or xbmc.getInfoLabel('ListItem.Title') != title:
+        return True  # closed or replaced meanwhile
+    if not copy:
+        home.setProperty('nc.info.own', '1')
+        return True
+    _log('info: the library copy {} stands in for the add-on episode {!r}'.format(copy, title))
+    _claim_info()
+    xbmc.executebuiltin('Dialog.Close(movieinformation,true)', True)
+    _episode_info(int(copy))
+    return True
 
 
 def _info_show():

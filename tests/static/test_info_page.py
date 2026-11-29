@@ -65,7 +65,7 @@ def _variable(name):
 
 def _episode_head():
     for group in parse(SKIN / 'DialogVideoInfo.xml').find('controls').findall('control'):
-        if group.findtext('visible') == 'String.IsEqual(ListItem.DBType,episode)':
+        if group.findtext('visible') == '$EXP[InfoEpisodeLists]':
             for inc in group.findall('include'):
                 if inc.get('content') == 'HeroBody':
                     return {p.get('name'): p.get('value') for p in inc.findall('param')}
