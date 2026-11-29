@@ -77,7 +77,7 @@ def movie(home):
     yield
     stop()
     clear_segments()
-    rpc('VideoLibrary.SetMovieDetails', {'movieid': MOVIE_ID, 'resume': {'position': 0, 'total': 0}})
+    rpc('VideoLibrary.SetMovieDetails', {'movieid': MOVIE_ID, 'playcount': 0, 'resume': {'position': 0, 'total': 0}})
 
 
 @pytest.fixture
@@ -135,12 +135,18 @@ def test_back_hides_the_skip_button(movie):
     assert not cond(SKIP)[SKIP] and cond('Player.HasVideo')['Player.HasVideo']
 
 
-def test_skip_credits_to_the_end_without_a_next_episode_stops(movie):
+def test_skip_credits_to_the_end_lets_the_file_end_watched(movie):
+    """Not a stop: Kodi would keep a resume point instead of counting the movie watched. The seek
+    3 s before the end lands on the key frame before it (575 s here), so it plays a while."""
     set_segment('outro', 500, 600)
     seek(500)
     shows('skip credits')
     action('select')
-    wait_for('!Player.HasMedia', timeout=15)
+    wait_for('Integer.IsGreaterOrEqual(Player.Time(secs),570)', timeout=10)
+    wait_for('!Player.HasMedia', timeout=40)
+    details = rpc('VideoLibrary.GetMovieDetails', {'movieid': MOVIE_ID, 'properties': ['playcount', 'resume']})
+    assert details['moviedetails']['playcount'] >= 1
+    assert details['moviedetails']['resume']['position'] == 0
 
 
 def test_next_episode_comes_up_at_the_outro(episodes):
