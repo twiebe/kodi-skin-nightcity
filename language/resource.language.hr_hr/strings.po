@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Pritisni za prvu stranicu Početne. Drži za brzi izbornik."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Fontovi za sve jezike (eksperimentalno)"
+msgid "Fonts for all languages"
+msgstr "Fontovi za sve jezike"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Potreban je dodatak fonta za ovu regiju, koji nije instaliran."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Potreban je dodatak fonta za ovaj oblik, koji nije instaliran."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "natrag"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japanski oblici"
+msgid "Japanese"
+msgstr "Japanski"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "Tradicionalni kineski"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Prikazuje tekst u pismima koja font teme nema, poput kineskog, japanskog, korejskog i rjeđih ćiriličnih slova, umjesto praznih kvadratića. Latinični tekst izgleda kao i prije. Odabir određuje oblik kineskih znakova. Potreban je dodatak fonta od oko 40 MB, koji se nudi za instalaciju."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Prikazuje tekst u pismima koja font teme nema, poput kineskog, japanskog, korejskog i rjeđih ćiriličnih slova, umjesto praznih kvadratića. Latinični tekst izgleda kao i prije. Potreban je dodatak fonta od oko 40 MB, koji se nudi za instalaciju."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity svi jezici (pojednostavljeni kineski)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity svi jezici (tradicionalni kineski)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Oblik han znakova"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Svaki oblik prikazuje sve jezike. Razlikuje se samo oblik nekih znakova koje dijele kineski i japanski: odaberite onaj koji čitate."
 
 msgctxt "#31787"
 msgid "Tint artwork"

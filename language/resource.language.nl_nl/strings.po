@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Druk voor de eerste pagina van Start. Houd ingedrukt voor het snelmenu."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Lettertypen voor alle talen (experimenteel)"
+msgid "Fonts for all languages"
+msgstr "Lettertypen voor alle talen"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Vereist de lettertype-add-on van deze regio, die niet is geïnstalleerd."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Vereist de lettertype-add-on van deze vorm, die niet is geïnstalleerd."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "terug"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japanse vormen"
+msgid "Japanese"
+msgstr "Japans"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "Traditioneel Chinees"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Toont tekst in schriften die het lettertype van de skin mist, zoals Chinees, Japans, Koreaans en zeldzamere Cyrillische letters, in plaats van lege vakjes. Latijnse tekst ziet er uit als voorheen. De keuze bepaalt de vorm van de Chinese tekens. Vereist een lettertype-add-on van ongeveer 40 MB, die ter installatie wordt aangeboden."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Toont tekst in schriften die het lettertype van de skin mist, zoals Chinees, Japans, Koreaans en zeldzamere Cyrillische letters, in plaats van lege vakjes. Latijnse tekst ziet er uit als voorheen. Vereist een lettertype-add-on van ongeveer 40 MB, die ter installatie wordt aangeboden."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity alle talen (Vereenvoudigd Chinees)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity alle talen (Traditioneel Chinees)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Vorm van Han-tekens"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Elke vorm toont alle talen. Alleen de vorm van enkele tekens die Chinees en Japans delen verschilt: kies degene die je leest."
 
 msgctxt "#31787"
 msgid "Tint artwork"
