@@ -262,6 +262,24 @@ Not applied on focus, on purpose:
 - **Recent search terms**: each one runs a new search and moves to the front of the list, so
   the terms would reorder under the cursor. OK runs it.
 
+### OK shows, Play starts
+
+- **OK on a title shows it**: its info page (a show: the page of its next episode).
+- **The remote's Play key starts it**, in full screen, wherever the title has the focus: a card
+  on Home (every row, custom folders and search too), a card of the library window, an episode
+  or a season on an info page, the buttons of an info page (the page's title, an episode page
+  the episode its row is on). It plays as the page's Play button would: from the resume point
+  without asking, the show's following episodes behind an episode. A show or a season starts
+  its next episode (the one OK on it would show). An info page stays until the video is up and
+  closes then; an episode started from it brings it back after the stop, as from its Play button.
+- Where the focus is on no title (a tab, a button of Home), and while something plays, the key
+  keeps Kodi's own action: over a playing video it pauses and resumes it.
+
+The keys: a remote's Play (CEC and IR remotes, Kodi maps it to PlayPause), a keyboard's
+play/pause media key and P (`play_key` in scripts/nightcity.py, its keymap sections on Home, the
+info pages and the library window). Kodi alone started the title only in some lists and left
+an info page over the video.
+
 ### Exceptions, for now
 
 Kodi's own windows keep Kodi's way until it is settled how they should behave: the settings

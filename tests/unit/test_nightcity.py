@@ -899,7 +899,7 @@ def test_back_keymap_turns_previous_menu_into_back_on_info_pages():
     assert [w.tag for w in root] == ['movieinformation', 'videobookmarks', 'window1141', 'window1110', 'home', 'music',
                                      'fullscreenvideo'] + SETTINGS_WINDOWS
     keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('movieinformation') for key in device}
-    assert {k: v for k, v in keys.items() if not k[2]} == {
+    assert {k: v for k, v in keys.items() if not k[2] and 'play_key' not in v} == {
         ('keyboard', 'escape', None): 'Back', ('gamepad', 'back', None): 'Back', ('mouse', 'rightclick', None): 'Back'}
     name = nightcity.BACK_KEYMAP_NAME
     assert name < 'gen.xml' and name < 'keyboard.xml' and name != nightcity.HOME_KEYMAP_NAME
@@ -943,6 +943,51 @@ def test_back_keymap_back_over_the_bare_video_stops_it():
     assert keys == {('keyboard', 'backspace', None): 'Stop', ('keyboard', 'browser_back', None): 'Stop',
                     ('keyboard', 'escape', None): 'Stop', ('keyboard', 'escape', 'longpress'): 'Stop',
                     ('remote', 'back', None): 'Stop'}
+
+
+@pytest.mark.parametrize('window', ['home', 'movieinformation', 'window1110'])
+def test_play_key_starts_the_focused_title(window):
+    """OK shows, Play starts (DESIGN.md): on Home, info pages and the library window a remote's
+    Play (remote.xml: PlayPause), a keyboard's play/pause media key and P go to play_key, which
+    knows the key Kodi would have sent."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(nightcity.BACK_KEYMAP)
+    keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find(window) for key in device
+            if 'play_key' in key.text}
+    assert keys == {('keyboard', 'p', None): 'NotifyAll(nightcity,play_key:play)',
+                    ('keyboard', 'play_pause', None): 'NotifyAll(nightcity,play_key:playpause)',
+                    ('remote', 'play', None): 'NotifyAll(nightcity,play_key:playpause)'}
+    assert nightcity.COMMANDS['play_key'] is nightcity.play_key
+    assert set(nightcity.KODI_PLAY_ACTIONS) == {'play', 'playpause'}
+
+
+def test_play_key_keeps_the_keys_over_the_video():
+    """The player's own sections keep Kodi's play/pause: only cards and info pages take them."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(nightcity.back_keymap(True))
+    taken = {w.tag for w in root if any('play_key' in (key.text or '') for device in w for key in device)}
+    assert taken == set(nightcity.PLAY_KEY_WINDOWS)
+
+
+@pytest.mark.parametrize('item, choice', [
+    (('movie', '7', 'videodb://movies/titles/7', False), ('play', 'movie', 7)),
+    (('episode', '12', '/media/e.mkv', False), ('play', 'episode', 12)),
+    (('tvshow', '3', 'videodb://tvshows/titles/3/', True), ('next', 'tvshow', 3)),
+    (('season', '5', 'videodb://tvshows/titles/3/1/', True), ('next', 'season', 5)),
+    # no library copy: the file itself, a folder (a person, a set without an id) not
+    (('movie', '', 'plugin://plugin.video.themoviedb.helper/?info=play', False),
+     ('file', 'plugin://plugin.video.themoviedb.helper/?info=play')),
+    (('', '', 'plugin://plugin.video.jellyfin/?mode=play&id=1', False), ('file', 'plugin://plugin.video.jellyfin/?mode=play&id=1')),
+    (('', '', 'plugin://plugin.video.themoviedb.helper/?info=details&type=person', True), None),
+    (('set', '', 'videodb://movies/sets/2/', True), None),
+    (('', '', '', False), None),
+])
+def test_play_key_choice(item, choice):
+    assert nightcity.play_key_choice(*item) == choice
+
+
+def test_play_key_quotes_the_path():
+    assert nightcity._quoted('plugin://x/?a="b"\\c') == '"plugin://x/?a=\\"b\\"\\\\c"'
 
 
 def test_ok_held_on_home_is_kodis():
