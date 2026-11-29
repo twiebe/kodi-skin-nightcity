@@ -81,12 +81,12 @@
          their pages' tops; the settings page (from the quick menu) starts with its tiles -->
     <variable name="HintHomeDown">
         <value condition="Control.HasFocus(9109)">$LOCALIZE[31320]</value>
-        <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) + String.IsEqual(Skin.String(nc.movies.spotlight),off)">$LOCALIZE[31224]</value>
-        <value condition="String.IsEqual(Window(Home).Property(nc.page),shows) + String.IsEqual(Skin.String(nc.shows.spotlight),off)">$LOCALIZE[31224]</value>
+        <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]">$LOCALIZE[31224]</value>
+        <value condition="String.IsEqual(Window(Home).Property(nc.page),shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]">$LOCALIZE[31224]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) | String.IsEqual(Window(Home).Property(nc.page),shows) | String.IsEqual(Window(Home).Property(nc.page),music)">$LOCALIZE[31100]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),search)">$LOCALIZE[31141]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),system)">$LOCALIZE[5]</value>
-        <value condition="String.IsEqual(Skin.String(SpotlightSource),off)">$LOCALIZE[31224]</value>
+        <value condition="[String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">$LOCALIZE[31224]</value>
         <value>$LOCALIZE[31100]</value>
     </variable>
     <!-- right of it, while the movies, shows or music tab has the focus: OK opens all of them

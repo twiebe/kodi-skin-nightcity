@@ -1547,6 +1547,10 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "Sag"
 
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Hier is nog niks nie."
+
 msgctxt "#31803"
 msgid "skip intro"
 msgstr "slaan intro oor"

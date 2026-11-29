@@ -103,6 +103,8 @@ def _assignment(condition, scenario):
     found = dict(scenario)
     for m in navigation.ATOM.finditer(condition):
         if _negated(condition, m.start()):
+            if navigation.LIBRARY.match(m.group(0)):  # an empty library
+                found.setdefault(m.group(0), False)
             continue
         atom, s = m.group(0), navigation.SKIN_STRING.match(m.group(0))
         if s and s.group(1) == 'IsEqual':

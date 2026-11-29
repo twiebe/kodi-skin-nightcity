@@ -1426,6 +1426,7 @@ def _service_env(monkeypatch, messages, skin='skin.nightcity', tmdb_helper=True,
     monkeypatch.setitem(nightcity.COMMANDS, 'startup', lambda *a: ran.append(('startup',) + a))
     monkeypatch.setitem(nightcity.COMMANDS, 'home_keymap', lambda *a: None)
     monkeypatch.setitem(nightcity.COMMANDS, 'combo', lambda *a: None)
+    monkeypatch.setitem(nightcity.COMMANDS, 'home_library', lambda *a: None)
     return window, ran
 
 
@@ -1465,11 +1466,44 @@ def test_service_keeps_the_combo_row_current(monkeypatch):
                                         ('xbmc', 'VideoLibrary.OnScanFinished')])
     monkeypatch.setattr(nightcity, 'COMBO_DELAY', 0.05)
     monkeypatch.setitem(nightcity.COMMANDS, 'combo', lambda *a: ran.append(('combo',) + a))
+    monkeypatch.setitem(nightcity.COMMANDS, 'home_library', lambda *a: ran.append(('home_library',) + a))
     nightcity.service()
     import time
     time.sleep(0.3)
     nightcity.wait_for_commands()
-    assert ran == [('combo',), ('combo',)]
+    # Home is checked after the burst too (home_library), not at the start
+    assert sorted(ran) == [('combo',), ('combo',), ('home_library',)]
+
+
+def test_home_is_outdated_when_a_spotlight_came_or_went():
+    built = {'movies': '1', 'tvshows': '1'}
+    assert not nightcity.home_outdated({'movies': True, 'tvshows': True}, built)
+    assert nightcity.home_outdated({'movies': False, 'tvshows': True}, built)
+    assert nightcity.home_outdated({'movies': True, 'tvshows': True}, {'movies': '1', 'tvshows': ''})
+    assert not nightcity.home_outdated({'movies': False, 'tvshows': False}, {})
+
+
+@pytest.mark.parametrize('has, shown, opened', [
+    (True, True, True),     # the first movies came while Home is open: open it again
+    (False, True, False),   # as Home was built
+    (True, False, False),   # a dialog or another window: Home is built when it comes back
+])
+def test_home_library_opens_home_again(monkeypatch, has, shown, opened):
+    import types
+    window = FakeWindow()
+    window.getProperty = lambda key: window.props.get(key, '')
+    window.props['nc.built.tvshows'] = '1'
+    calls = []
+
+    def cond(condition):
+        if condition.startswith('Library.HasContent('):
+            return has if 'movies' in condition else True
+        return shown
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', types.SimpleNamespace(getCondVisibility=cond))
+    monkeypatch.setattr(nightcity, '_home', lambda: window)
+    monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append((method, params)))
+    nightcity.home_library()
+    assert calls == ([('GUI.ActivateWindow', {'window': 'home'})] if opened else [])
 
 
 def test_service_survives_a_failing_command(monkeypatch):

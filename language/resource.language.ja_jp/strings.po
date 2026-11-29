@@ -1547,6 +1547,10 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "ソフト"
 
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "まだ何もありません。"
+
 msgctxt "#31803"
 msgid "skip intro"
 msgstr "イントロをスキップ"

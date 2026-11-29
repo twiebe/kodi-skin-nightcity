@@ -1547,6 +1547,10 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "柔和"
 
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "這裡還沒有任何內容。"
+
 msgctxt "#31803"
 msgid "skip intro"
 msgstr "略過片頭"

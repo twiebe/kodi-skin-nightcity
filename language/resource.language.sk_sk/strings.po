@@ -1547,6 +1547,10 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "Jemne"
 
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Zatiaľ tu nič nie je."
+
 msgctxt "#31803"
 msgid "skip intro"
 msgstr "preskočiť úvod"

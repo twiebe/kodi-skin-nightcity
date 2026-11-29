@@ -1547,6 +1547,10 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "Pehme"
 
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Siin pole veel midagi."
+
 msgctxt "#31803"
 msgid "skip intro"
 msgstr "jäta sissejuhatus vahele"

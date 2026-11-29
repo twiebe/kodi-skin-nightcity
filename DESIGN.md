@@ -185,7 +185,11 @@ lookups, and no ratings since that spotlight has none. Its buttons are out of si
 
 Home, movies and shows each have their own spotlight, with its source and change interval. A page
 whose spotlight is off has no hero: its rows start at the top, Down from the menu goes into them, Up
-from the first row back to the menu. A spotlight whose interval is "still" keeps its hero and its
+from the first row back to the menu. A spotlight with nothing to show (no movies or no shows in the
+library) counts as off, with no empty poster or buttons; once titles come while Home is open (a
+scan, a sync), Home is built again with its spotlight, and without them again when the last go. A page with neither hero nor rows says
+"Nothing here yet." in the middle; Down from the menu stays there and the footer names no Down. A
+spotlight whose interval is "still" keeps its hero and its
 buttons (play, info, all movies or all shows), but shows the title Down would land on instead of one
 of its own: the current title of the row that had the cursor last, before any the first row with
 titles. The buttons act on that title (play plays a movie or an episode, a show opens its next
