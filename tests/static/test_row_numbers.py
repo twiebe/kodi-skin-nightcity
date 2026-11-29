@@ -3,8 +3,7 @@ movies, shows and music pages starts with a two-digit pink number like the rail 
 settings. The spotlight counts as 00 and has no heading, so the first row shown is 01, also on a
 page without spotlight. The numbers count the rows that are shown: a hidden row (an empty slot, a
 row without items) takes no number. Each row's number is a variable whose values look up the
-row's place in an off-screen list of the shown rows (Music: test, by Control.IsVisible, how many
-of the rows above it are shown; tools/make_sections.py)."""
+row's place in an off-screen list of the shown rows (tools/make_sections.py)."""
 import itertools
 import re
 import xml.etree.ElementTree as ET
@@ -18,7 +17,8 @@ from navigation import load
 PAGES = {'home': ('9210', ['921{}'.format(n) for n in range(1, 13)]),
          'movies': ('9410', ['941{}'.format(n) for n in range(1, 13)]),
          'shows': ('9510', ['951{}'.format(n) for n in range(1, 13)]),
-         'music': ('9810', ['981{}'.format(n) for n in range(1, 6)])}
+         'music': ('9810', ['981{}'.format(n) for n in range(1, 13)]),
+         'musicvideos': ('9910', ['991{}'.format(n) for n in range(1, 13)])}
 NUMBER = re.compile(r'^\[COLOR accent2\]\$VAR\[([^\]]+)\]\[/COLOR\](?:  \[UPPERCASE\].*\[/UPPERCASE\])?$')
 SPOTLIGHT_OFF = {'SpotlightSource': 'off', 'nc.movies.spotlight': 'off', 'nc.shows.spotlight': 'off'}
 # every section in a slot, so the genre rows (tabs instead of a title) are there too
@@ -48,7 +48,7 @@ def flatten(condition):
 
 
 # the off-screen list of a page's shown rows (make_sections.py COUNTER): item n stands for row n
-COUNTERS = {'9290': 'home', '9490': 'movies', '9590': 'shows'}
+COUNTERS = {'9290': 'home', '9490': 'movies', '9590': 'shows', '9890': 'music', '9990': 'musicvideos'}
 COUNTED = re.compile(r'String\.IsEqual\(Container\((\d+)\)\.ListItemAbsolute\((\d+)\)\.Label,slot(\d+)\)')
 
 

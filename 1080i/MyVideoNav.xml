@@ -86,7 +86,7 @@
                         <font>font_label</font>
                         <textcolor>text_dim</textcolor>
                         <selectedcolor>text_dim</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
+                        <label>$VAR[VideoNavLabel]</label>
                     </control>
                     <control type="label">
                         <left>960</left>
@@ -133,7 +133,7 @@
                         <textcolor>$VAR[LibraryFocusColor]</textcolor>
                         <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
                         <scroll>Control.HasFocus(50)</scroll>
-                        <label>$INFO[ListItem.Label]</label>
+                        <label>$VAR[VideoNavLabel]</label>
                     </control>
                     <control type="label">
                         <left>960</left>
@@ -153,7 +153,7 @@
         <control type="group">
             <left>1440</left>
             <top>128</top>
-            <visible>Control.IsVisible(50) + !ListItem.IsParentFolder + !$EXP[VideoNavLibrary]</visible>
+            <visible>Control.IsVisible(50) + !ListItem.IsParentFolder + !Container.Content(musicvideos) + !$EXP[VideoNavLibrary]</visible>
             <include content="CutCard">
                 <param name="width" value="360"/>
                 <param name="height" value="540"/>
@@ -177,6 +177,50 @@
                 <label>$INFO[ListItem.Plot]</label>
             </control>
         </control>
+        <!-- the pane of a music video: its 16:9 thumb, the artist (pink, a kicker), the title,
+             year, length and genre, the plot -->
+        <control type="group">
+            <left>1440</left>
+            <top>128</top>
+            <visible>Control.IsVisible(50) + !ListItem.IsParentFolder + Container.Content(musicvideos)</visible>
+            <include content="CutCard">
+                <param name="width" value="400"/>
+                <param name="height" value="225"/>
+                <param name="mask" value="ui/mask_400x225.png"/>
+                <param name="glowwidth" value="448"/>
+                <param name="glowheight" value="273"/>
+                <param name="image" value="$VAR[MusicVideoArt]"/>
+            </include>
+            <include content="Kicker">
+                <param name="label" value="$INFO[ListItem.Artist]"/>
+                <param name="top" value="248"/>
+                <param name="width" value="400"/>
+            </include>
+            <control type="label">
+                <top>284</top>
+                <width>400</width>
+                <height>40</height>
+                <font>font_label</font>
+                <textcolor>text</textcolor>
+                <label>$INFO[ListItem.Title]</label>
+            </control>
+            <control type="label">
+                <top>328</top>
+                <width>400</width>
+                <height>36</height>
+                <font>font_small</font>
+                <textcolor>state_text</textcolor>
+                <label>$VAR[MusicVideoMeta]</label>
+            </control>
+            <control type="textbox">
+                <top>372</top>
+                <width>400</width>
+                <height>300</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+            </control>
+        </control>
         <control type="panel" id="51">
             <left>40</left>
             <top>84</top>
@@ -187,10 +231,32 @@
             <!-- Up and Down wrap round, the column kept (Kodi wraps without an action of its own);
                  from a single row (6 cards, a page holds 2 rows) Kodi would take the last item:
                  Up stays there instead -->
-            <onup condition="!Integer.IsGreater(Container(51).NumItems,6)">noop</onup>
+            <onup condition="!Container.Content(musicvideos) + !Integer.IsGreater(Container(51).NumItems,6)">noop</onup>
+            <onup condition="Container.Content(musicvideos) + !Integer.IsGreater(Container(51).NumItems,3)">noop</onup>
             <scrolltime tween="quadratic">200</scrolltime>
             <orientation>vertical</orientation>
             <preloaditems>2</preloaditems>
+            <!-- music videos: 16:9 cards with the artist under the title, three to a row -->
+            <itemlayout width="456" height="332" condition="Container.Content(musicvideos)">
+                <control type="group">
+                    <left>28</left>
+                    <top>24</top>
+                    <include content="MusicVideoCard">
+                        <param name="image" value="$VAR[MusicVideoArt]"/>
+                        <param name="dim" value="Control.HasFocus(51)"/>
+                    </include>
+                </control>
+            </itemlayout>
+            <focusedlayout width="456" height="332" condition="Container.Content(musicvideos)">
+                <control type="group">
+                    <left>28</left>
+                    <top>24</top>
+                    <include content="MusicVideoCard">
+                        <param name="image" value="$VAR[MusicVideoArt]"/>
+                        <param name="focused" value="Control.HasFocus(51)"/>
+                    </include>
+                </control>
+            </focusedlayout>
             <itemlayout width="228" height="340">
                 <control type="group">
                     <left>24</left>

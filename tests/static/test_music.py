@@ -60,8 +60,9 @@ def test_settings_switch_for_the_music_entry():
 
 
 def _home_state(focus_page='music', **extra):
-    hidden = {'Skin.HasSetting(nc.menu.hide.{})'.format(n): False for n in ('movies', 'shows', 'music', 'search')}
+    hidden = {'Skin.HasSetting(nc.menu.hide.{})'.format(n): False for n in ('movies', 'shows', 'music', 'musicvideos', 'search')}
     hidden['Library.HasContent(music)'] = True
+    hidden['Library.HasContent(musicvideos)'] = False
     hidden['Player.HasAudio'] = False
     for name in ('SpotlightSource', 'nc.movies.spotlight', 'nc.shows.spotlight'):
         hidden['String.IsEqual(Skin.String({}),off)'.format(name)] = False
@@ -109,17 +110,25 @@ def test_music_spotlight_buttons():
 
 
 def test_music_rows():
+    """The rows are slots (Includes_Sections.xml); without a setting the rows of before, the
+    genres as tabs over the albums of the chosen genre, as on the Movies page."""
     c = controls(load('Home.xml'))
     rows = [(k.get('id'), controls(k)) for k in c['9810'].findall('control')]
     paths = []
     for group, inner in rows:
         lists = [x for x in inner.values() if x.get('type') == 'list']
+        if group.startswith('981') and not lists:
+            continue  # an empty slot
         assert len(lists) == 1, group
         content = lists[0].find('content')
         assert content.get('target') == 'music', group
         paths.append(content.text)
     assert paths == ['musicdb://recentlyaddedalbums/', 'musicdb://recentlyplayedalbums/',
-                     'special://skin/playlists/MusicRandomAlbums.xsp', 'musicdb://artists/', 'musicdb://genres/']
+                     'special://skin/playlists/MusicRandomAlbums.xsp', 'musicdb://artists/',
+                     '$VAR[MusicGenreAlbums]']
+    assert {'9830', '9831', '9834'} <= set(c)  # the genre tabs of slot 5
+    cards = controls(load('Home.xml', {'nc.music.slot5.opt': 'cards'}))
+    assert cards['9805'].findtext('content') == 'musicdb://genres/' and '9830' not in cards
 
 
 def test_music_cards_open_info_or_the_library():

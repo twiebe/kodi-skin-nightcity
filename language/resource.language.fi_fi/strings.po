@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "kaikki albumit"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "musiikkivideot"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Uudet musiikkivideot"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "kaikki musiikkivideot"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Välilehdet"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Kortit"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Viimeksi kirjastoon lisätyt albumit, uusimmat ensin."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Viimeksi soineet albumit."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Uusi valikoima albumeja aina, kun kotisivu avataan."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Musiikkikirjaston esittäjät nimen mukaan."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Viimeksi lisätyt musiikkivideot, uusimmat ensin."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Vielä katsomattomat musiikkivideot, uusi valikoima aina, kun kotisivu avataan."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Lisää spotlightin esittäjän videoita: sen, jota se näytti, kun siirryit alas riveihin."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Lajityypit välilehtinä, kolme suurinta ja valitsin muille, tai korttina lajityyppiä kohden."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Musiikkivideoiden esittäjät leveällä kuvalla: heidän taustakuvansa, muuten pysäytyskuva uusimmasta videosta."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Musiikkisivun rivit."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Musiikkivideosivun rivit."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Lisää esittäjältä"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "kesken"

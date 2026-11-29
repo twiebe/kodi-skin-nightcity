@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "усі альбоми"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "кліпи"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Нові кліпи"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "усі кліпи"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Вкладки"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Картки"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Альбоми, додані до медіатеки останніми, спершу найновіші."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Альбоми, що грали останніми."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Нова добірка альбомів щоразу, коли відкривається головна."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Виконавці музичної медіатеки, за іменем."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Кліпи, додані останніми, спершу найновіші."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Ще не переглянуті кліпи, нова добірка щоразу, коли відкривається головна."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Інші кліпи виконавця з вітрини: того, кого вона показувала, коли ви спустилися в ряди."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Жанри вкладками, три найбільші й вибір для решти, або карткою на кожен жанр."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Виконавці кліпів із широким зображенням: їхнє тло, інакше кадр з їхнього найновішого кліпу."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Ряди сторінки музики."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Ряди сторінки кліпів."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Ще від виконавця"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "розпочаті"

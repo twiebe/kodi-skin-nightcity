@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "alle albummer"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "musikvideoer"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Nye musikvideoer"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "alle musikvideoer"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Faner"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Kort"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Albums, der sidst er føjet til biblioteket, de nyeste først."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Albums, der sidst er afspillet."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Et nyt udvalg af albums, hver gang Hjem åbnes."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Kunstnere i musikbiblioteket efter navn."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Musikvideoer, der sidst er tilføjet, de nyeste først."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Musikvideoer, der endnu ikke er set, et nyt udvalg hver gang Hjem åbnes."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Flere videoer af kunstneren i spotlight: den, der blev vist, da du gik ned i rækkerne."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Genrer som faner, de tre største og en vælger til resten, eller som et kort pr. genre."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Kunstnere i musikvideoerne med et bredt billede: deres baggrund, ellers et stillbillede fra deres nyeste video."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Rækker på musiksiden."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Rækker på musikvideosiden."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Mere af kunstneren"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "igangværende"

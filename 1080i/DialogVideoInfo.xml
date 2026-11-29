@@ -218,9 +218,24 @@
         <!-- head: movie or show, details on the right -->
         <control type="group">
             <visible>!String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(ListItem.Property(tmdb_type),person)</visible>
+            <!-- a music video: its 16:9 thumb at the top of the poster's column -->
+            <control type="group">
+                <left>64</left>
+                <top>116</top>
+                <visible>String.IsEqual(ListItem.DBType,musicvideo)</visible>
+                <include content="CutCard">
+                    <param name="width" value="290"/>
+                    <param name="height" value="163"/>
+                    <param name="mask" value="ui/mask_290x163.png"/>
+                    <param name="glowwidth" value="338"/>
+                    <param name="glowheight" value="211"/>
+                    <param name="image" value="$INFO[ListItem.Art(thumb)]"/>
+                </include>
+            </control>
             <include content="HeroBody">
                 <param name="item" value="ListItem"/>
-                <param name="kicker" value="$INFO[ListItem.Genre]"/>
+                <param name="kicker" value="$VAR[InfoKicker]"/>
+                <param name="poster" value="!String.IsEqual(ListItem.DBType,musicvideo)"/>
                 <param name="tmdb" value="true"/>
                 <param name="titleid" value="9030"/>
                 <param name="kickerid" value="9027"/>
@@ -867,7 +882,7 @@
                 <height>468</height>
                 <visible>!String.IsEqual(ListItem.Property(tmdb_type),person) + Integer.IsGreater(Container(50).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Container(5500).IsUpdating + String.IsEmpty(Window(Home).Property(nc.info.tab)) + [!String.IsEqual(ListItem.DBType,episode) | [String.IsEqual(Container(5100).ListItem.DBID,ListItem.DBID) + String.IsEqual(Window(Home).Property(nc.info.ep.id),Container(5100).ListItem.DBID)]]</visible>
                 <include content="RowHeader">
-                    <param name="label" value="$LOCALIZE[31124]"/>
+                    <param name="label" value="$VAR[InfoCastHeading]"/>
                     <param name="left" value="64"/>
                     <param name="top" value="6"/>
                 </include>

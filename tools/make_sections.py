@@ -31,23 +31,50 @@ _spec = importlib.util.spec_from_file_location('nightcity', ROOT / 'scripts' / '
 nightcity = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(nightcity)
 
-PAGES = ('home', 'movies', 'shows')
-BASE = {'home': '92', 'movies': '94', 'shows': '95'}
-SETTINGS = {'home': 200, 'movies': 300, 'shows': 400}
-CATEGORY = {'home': 9002, 'movies': 9003, 'shows': 9004}
+# Home, Movies and Shows have a spotlight with settings and a still spotlight that previews a
+# row's title (peek_parts); Music and Music videos keep their own hero and only get the slots, so
+# they cost the generated file a few hundred lines each instead of thousands
+VIDEO_PAGES = ('home', 'movies', 'shows')
+PAGES = VIDEO_PAGES + ('music', 'musicvideos')
+BASE = {'home': '92', 'movies': '94', 'shows': '95', 'music': '98', 'musicvideos': '99'}
+SETTINGS = {'home': 200, 'movies': 300, 'shows': 400, 'music': 1000, 'musicvideos': 1300}
+CATEGORY = {'home': 9002, 'movies': 9003, 'shows': 9004, 'music': 9009, 'musicvideos': 9010}
 # what a section without options shows on the movies and shows pages
-IMPLICIT = {'home': '', 'movies': 'movies', 'shows': 'shows'}
+IMPLICIT = {'home': '', 'movies': 'movies', 'shows': 'shows', 'music': '', 'musicvideos': ''}
 PAGE_SHOWN = {
     'home': '[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)]',
     'movies': 'String.IsEqual(Window(Home).Property(nc.page),movies)',
     'shows': 'String.IsEqual(Window(Home).Property(nc.page),shows)',
+    'music': 'String.IsEqual(Window(Home).Property(nc.page),music)',
+    'musicvideos': 'String.IsEqual(Window(Home).Property(nc.page),musicvideos)',
 }
+# where the first row moves up to: the buttons of the page's hero
+MEDIA_UP = {'music': '9850', 'musicvideos': '9950'}
+
+
+def has_custom(page):
+    return any(key == 'custom' for key, _ in nightcity.CATALOGUE[page])
+
+
+def custom_pages():
+    return [page for page in PAGES if has_custom(page)]
 TMDB = 'plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type={}'
 # a genre row's tabs start after its number, where a row's title starts after its number: a constant
 # of the look, since a look without numbers starts them over the cards
 GENRE_TABS_LEFT = 'LookGenreTabsLeft'
 GENRES = {'movies': ('movies', 'genre', 'GenrePickLabel', 'genre_pick'),
-          'shows': ('tvshows', 'tvgenre', 'ShowGenrePickLabel', 'genre_pick:tvshow')}
+          'shows': ('tvshows', 'tvgenre', 'ShowGenrePickLabel', 'genre_pick:tvshow'),
+          'music': ('', 'musicgenre', 'MusicGenrePickLabel', 'genre_pick:album'),
+          'musicvideos': ('musicvideos', 'mvgenre', 'MusicVideoGenrePickLabel', 'genre_pick:musicvideo')}
+# a genre's albums of every artist (Variables.xml MusicGenreAlbums)
+MUSIC_GENRE = '$VAR[MusicGenreAlbums]'
+# the row includes of the Music and Music videos pages and the parameters they take of RowBox's
+MUSIC_BOX = ('MusicRowBox', ('id', 'group', 'label', 'content', 'loader', 'up', 'down', 'sortby', 'sortorder',
+                             'limit', 'header', 'num'))
+ARTIST_BOX = ('MusicVideoArtistRow', ('id', 'group', 'label', 'up', 'down', 'header', 'num'))
+# a music video row: 16:9 cards with title and artist (Includes_MusicVideos.xml)
+MUSICVIDEO_ROW = {'click': 'MusicVideoClick', 'card': 'MusicVideoCard', 'itemwidth': 'LookRowLandscapeItemWidth',
+                  'art': '$VAR[MusicVideoArt]', 'noart': '$EXP[MusicVideoNoArt]'}
 
 
 # when a card of a row has no picture (CardExtras draws a symbol): what FavouriteArt and
@@ -111,6 +138,37 @@ def section(page, key, kind):
         db, prop, _, _ = GENRES[kind]
         return {'content': ['videodb://{}/genres/$INFO[Window(Home).Property(nc.{}.id)]/'.format(db, prop)],
                 'genres': kind}
+    music = {'box': MUSIC_BOX}
+    if key == 'newalbums':
+        return dict(music, content=['musicdb://recentlyaddedalbums/'])
+    if key == 'playedalbums':
+        # fills up after playback: its loader stays while the row is hidden
+        return dict(music, wait='true', content=['musicdb://recentlyplayedalbums/'], target='music')
+    if key == 'randomalbums':
+        return dict(music, content=[pl('MusicRandomAlbums')])
+    if key == 'artists':
+        return dict(music, content=['musicdb://artists/'], sort=('', '', '50'))
+    if key == 'musicgenres' and page == 'music':
+        if kind == 'cards':
+            return dict(music, content=['musicdb://genres/'], sort=('', '', '50'))
+        return dict(music, content=[MUSIC_GENRE], genres='music')
+    if key == 'newmusicvideos':
+        return dict(MUSICVIDEO_ROW, content=['videodb://recentlyaddedmusicvideos/'])
+    if key == 'mvunwatched':
+        return dict(MUSICVIDEO_ROW, wait='true', content=[pl('MusicVideoUnwatched')])
+    if key == 'moreby':
+        # the artist of the spotlight, kept when the focus moved down from it (nc.mv.artist)
+        return dict(MUSICVIDEO_ROW, wait='true', content=['$VAR[MusicVideoMoreBy]'],
+                    label='$LOCALIZE[31408] $INFO[Window(Home).Property(nc.mv.artist)]')
+    if key == 'mvartists':
+        # a list the service fills (nightcity.py mv_artists): Kodi's artists have pictures only
+        # from the music library
+        return {'box': ARTIST_BOX, 'content': ['']}
+    if key == 'musicgenres':
+        if kind == 'cards':
+            return dict(MUSICVIDEO_ROW, content=['videodb://musicvideos/genres/'])
+        return dict(MUSICVIDEO_ROW, content=['videodb://musicvideos/genres/$INFO[Window(Home).Property(nc.mvgenre.id)]/'],
+                    genres='musicvideos')
     raise KeyError(key)
 
 
@@ -169,7 +227,9 @@ def slot_include(page):
     out = ['    <!-- One slot of the {} page: the row of its section (n, num, up and down from {}Slots) -->'.format(page, page.capitalize()),
            '    <include name="{}Slot">'.format(page.capitalize()),
            '        <param name="n"/>', '        <param name="num"/>', '        <param name="up"/>',
-           '        <param name="down" default="noop"/>', '        <param name="custom"/>', '        <param name="customwait"/>']
+           '        <param name="down" default="noop"/>']
+    if has_custom(page):
+        out += ['        <param name="custom"/>', '        <param name="customwait"/>']
     out += ['        <param name="def_{}" default="false"/>'.format(key) for key, _ in nightcity.CATALOGUE[page]]
     out.append('        <definition>')
     for key, kind, values, value, style in slot_variants(page):
@@ -199,6 +259,9 @@ def slot_include(page):
         if key in WIDE:
             params += [param('card', 'LookRowWideCard'), param('itemwidth', 'LookRowWideItemWidth'),
                        param('art', '$VAR[LookRowWideArt]')]
+        for extra in ('card', 'itemwidth'):
+            if extra in row:
+                params.append(param(extra, row[extra]))
         if style == 'wide':
             # 16:9 cards with the title under them, the still of a video first (LookRowLandscapeCard)
             params = [p for p in params if not p.startswith(('<param name="art"', '<param name="noart"'))]
@@ -226,7 +289,13 @@ def slot_include(page):
                       '    ' + param('picklabel', '$VAR[{}]'.format(label)),
                       '    ' + param('pick', pick), '    ' + param('left', GENRE_TABS_LEFT),
                       '    ' + param('font', 'font_caps_small'), '</include>']
-        out.append('            <include content="RowBox" condition="{}">'.format(cond))
+        box = 'RowBox'
+        if row.get('box'):
+            # another row include: only the parameters it has, one content path
+            box, names = row['box']
+            params = [p.replace('name="content1"', 'name="content"') for p in params]
+            params = [p for p in params if p.split('"')[1] in names]
+        out.append('            <include content="{}" condition="{}">'.format(box, cond))
         out += ['                ' + p for p in params + nested]
         out.append('            </include>')
     matches = ' | '.join(key_match(page, key) for key, _ in nightcity.CATALOGUE[page])
@@ -240,7 +309,9 @@ def slot_include(page):
 def loader_include(page):
     base = BASE[page]
     out = ['    <!-- Off-screen loaders of the slots whose row can empty and fill again -->',
-           '    <include name="{}SlotLoader">'.format(page.capitalize()), '        <param name="n"/>', '        <param name="custom"/>']
+           '    <include name="{}SlotLoader">'.format(page.capitalize()), '        <param name="n"/>']
+    if has_custom(page):
+        out.append('        <param name="custom"/>')
     out += ['        <param name="def_{}" default="false"/>'.format(key) for key, _ in nightcity.CATALOGUE[page]]
     out.append('        <definition>')
     for key, kind, values, value in variants(page):
@@ -250,6 +321,8 @@ def loader_include(page):
         cond = ' + '.join(c for c in (key_match(page, key), opt_match(page, values, value) if values else '') if c)
         out.append('            <include content="WidgetLoader" condition="{}">'.format(cond))
         out.append('                ' + param('id', base + '2$PARAM[n]'))
+        if row.get('target'):
+            out.append('                ' + param('target', row['target']))
         for i, path in enumerate(row['content'], 1):
             out.append('                ' + param('content{}'.format(i), path))
         out.append('            </include>')
@@ -273,8 +346,9 @@ def slots_include(page):
         out.append('                ' + param('n', n))
         out.append('                ' + param('num', '$VAR[RowNumber_{}_{}]'.format(page, n)))
         out.append('                ' + param('up', '$PARAM[up]' if n == 1 else '{}1{}'.format(base, n - 1)))
-        out.append('                ' + param('custom', '$VAR[CustomPath_{}_{}]'.format(page, n)))
-        out.append('                ' + param('customwait', custom_waiting(page, n)))
+        if has_custom(page):
+            out.append('                ' + param('custom', '$VAR[CustomPath_{}_{}]'.format(page, n)))
+            out.append('                ' + param('customwait', custom_waiting(page, n)))
         if n < nightcity.SLOTS:
             out.append('                ' + param('down', '{}1{}'.format(base, n + 1)))
         if defaults[n - 1] != 'none':
@@ -285,7 +359,8 @@ def slots_include(page):
     for n in range(1, nightcity.SLOTS + 1):
         out.append('        <include content="{}SlotLoader">'.format(cap))
         out.append('            ' + param('n', n))
-        out.append('            ' + param('custom', '$VAR[CustomPath_{}_{}]'.format(page, n)))
+        if has_custom(page):
+            out.append('            ' + param('custom', '$VAR[CustomPath_{}_{}]'.format(page, n)))
         if defaults[n - 1] != 'none':
             out.append('            ' + param('def_' + defaults[n - 1], 'true'))
         out.append('        </include>')
@@ -293,12 +368,10 @@ def slots_include(page):
     return out
 
 
-# the rows of the Music page (MusicRows in Includes_Music.xml): groups 9811 to 9815
-MUSIC_ROWS = 5
 
 
 # a page's list of its shown rows, which numbers them (row_numbers)
-COUNTER = {'home': 9290, 'movies': 9490, 'shows': 9590}
+COUNTER = {'home': 9290, 'movies': 9490, 'shows': 9590, 'music': 9890, 'musicvideos': 9990}
 
 
 def counter_include(page):
@@ -321,8 +394,7 @@ def counter_include(page):
 def row_numbers():
     """Number of each row of the pages of Home: 1 + the rows above it that are shown. A shown row
     is a visible row group (an empty slot is a hidden group, a row without items hides itself).
-    Home, Movies and Shows: the row's place in the page's counter list. Music (5 rows):
-    RowsShown_music_<n>_<k>, exactly k of the first n rows are shown."""
+    The row's place in the page's counter list."""
     out = ['    <!-- Row numbers (pink, in front of the headings): a row counts the shown rows above',
            '         it; the spotlight is 00 and has no heading, so the first shown row is 01 -->']
     for page in PAGES:
@@ -331,28 +403,6 @@ def row_numbers():
             for k in range(n - 1):
                 out.append('        <value condition="String.IsEqual(Container({}).ListItemAbsolute({}).Label,slot{})">{:02d}</value>'.format(
                     COUNTER[page], k, n, k + 1))
-            out.append('        <value>{:02d}</value>'.format(n))
-            out.append('    </variable>')
-    groups = {'music': ['981{}'.format(n) for n in range(1, MUSIC_ROWS + 1)]}
-    for page, ids in groups.items():
-        for n, group in enumerate(ids[:-1], 1):
-            for k in range(n + 1):
-                shown, hidden = 'Control.IsVisible({})'.format(group), '!Control.IsVisible({})'.format(group)
-                if n == 1:
-                    cond = shown if k else hidden
-                else:
-                    prev = '$EXP[RowsShown_{}_{}_{{}}]'.format(page, n - 1)
-                    parts = []
-                    if k:
-                        parts.append('[{} + {}]'.format(shown, prev.format(k - 1)))
-                    if k < n:
-                        parts.append('[{} + {}]'.format(hidden, prev.format(k)))
-                    cond = ' | '.join(parts)
-                out.append('    <expression name="RowsShown_{}_{}_{}">{}</expression>'.format(page, n, k, cond))
-        for n in range(1, len(ids) + 1):
-            out.append('    <variable name="RowNumber_{}_{}">'.format(page, n))
-            for k in range(n - 1):
-                out.append('        <value condition="$EXP[RowsShown_{}_{}_{}]">{:02d}</value>'.format(page, n - 1, k, k + 1))
             out.append('        <value>{:02d}</value>'.format(n))
             out.append('    </variable>')
     return out
@@ -402,7 +452,7 @@ def custom_variables():
     out = ['    <!-- The folder of a custom row: a library path at once, an add-on only on its page, one',
            '         add-on row after the other (custom_start), and after it once loaded while Keep',
            '         loaded keeps it (custom_kept) -->']
-    for page in PAGES:
+    for page in custom_pages():
         for n in range(1, nightcity.SLOTS + 1):
             path = slot_field(page, n, 'path')
             out.append('    <expression name="CustomStart_{}_{}">{}</expression>'.format(page, n, escape(custom_start(page, n))))
@@ -421,7 +471,7 @@ def custom_timers():
            '    <!-- A custom row of an add-on: runs while the row has its folder (CustomPath_<page>_<n>,',
            '         Includes_Sections.xml), so the next add-on row starts a second later, and its time',
            '         is the age of the titles; notes the folder loaded, which Keep loaded keeps -->']
-    for page in PAGES:
+    for page in custom_pages():
         for n in range(1, nightcity.SLOTS + 1):
             shown = '{} + [[{}] | [{}]]'.format(custom_plugin(page, n), custom_start(page, n), custom_kept(page, n))
             out += ['    <timer>',
@@ -486,7 +536,8 @@ def swap(page, n, m):
     the grab to m."""
     a, b = 'nc.{}.slot{}'.format(page, m), 'nc.{}.slot{}'.format(page, n)
     out = []
-    for suffix in ('', '.opt') + tuple('.' + field for field in nightcity.CUSTOM_FIELDS):
+    fields = nightcity.CUSTOM_FIELDS if has_custom(page) else ()
+    for suffix in ('', '.opt') + tuple('.' + field for field in fields):
         tmp = 'nc.hp.tmp' + suffix.replace('.', '')
         out += ['SetProperty({},"$INFO[Skin.String({}{})]")'.format(tmp, a, suffix),
                 'Skin.SetString({0}{2},"$INFO[Skin.String({1}{2})]")'.format(a, b, suffix),
@@ -525,11 +576,13 @@ def settings_slots(page):
            '    <include name="HomePagesSlots{}">'.format(page.capitalize()),
            '        <control type="group">',
            '            <left>550</left>',
-           '            <top>246</top>',
-           '            <visible>String.IsEqual(Window.Property(nc.hp.tab),{})</visible>'.format(page),
-           '            <!-- up into the place of the hidden interval row -->',
-           '            <animation effect="slide" start="0,0" end="0,-52" time="0" condition="String.IsEqual(Skin.String({}),off)">Conditional</animation>'.format(SOURCE[page][0]),
-           '            <include>HomePagesRowsHeading</include>']
+           # a page without spotlight rows (Music, Music videos) starts with its rows
+           '            <top>{}</top>'.format(246 if page in VIDEO_PAGES else 90),
+           '            <visible>String.IsEqual(Window.Property(nc.hp.tab),{})</visible>'.format(page)]
+    if page in VIDEO_PAGES:
+        out += ['            <!-- up into the place of the hidden interval row -->',
+                '            <animation effect="slide" start="0,0" end="0,-52" time="0" condition="String.IsEqual(Skin.String({}),off)">Conditional</animation>'.format(SOURCE[page][0])]
+    out += ['            <include>HomePagesRowsHeading</include>']
     for n in range(1, nightcity.SLOTS + 1):
         cid = base + 20 + n
         grab = 'String.IsEqual(Window.Property(nc.hp.grab),{}.{})'.format(page, n)
@@ -552,7 +605,8 @@ def settings_slots(page):
                 out.append('                ' + action(tag, str(base + 20 + m)))
             else:
                 out.append('                ' + action(tag, str(cid), grab))
-                out.append('                ' + action(tag, str(base + 12) if m == 0 else str(cid)))
+                top = str(base + 12) if page in VIDEO_PAGES else str(cid)
+                out.append('                ' + action(tag, top if m == 0 else str(cid)))
         out.append('            </control>')
     out += ['        </control>', '    </include>']
     return out
@@ -742,7 +796,7 @@ def peek_parts():
     inner = ''.join(ET.tostring(c, encoding='unicode') for c in follow if c.tag != 'visible' and c not in swap)
     fades = ''.join(ET.tostring(c, encoding='unicode') for c in swap)
     out = ['    <!-- The hero of a still spotlight (see tools/make_sections.py peek_parts) -->']
-    for page in PAGES:
+    for page in VIDEO_PAGES:
         cap = page.capitalize()
         # also on a card: its title is the current one of its row, which names itself on focus
         out.append('    <expression name="PeekOn{}">{} + $EXP[SpotlightStill{}]</expression>'.format(
@@ -766,7 +820,7 @@ def peek_parts():
         out.append('    <expression name="PeekNoPlay{}">{}</expression>'.format(cap, ' | '.join('$EXP[PeekNoPlay{}]'.format(r) for r in rows(page))))
     out += peek_variables()
     # the variables and expressions of the follow hero, once per row
-    for page in PAGES:
+    for page in VIDEO_PAGES:
         for row in rows(page):
             for name in sorted(variables):
                 el = var_defs[name]
@@ -779,7 +833,7 @@ def peek_parts():
     # per page, which Home builds only while that page stands still (Home.xml, Includes_Home.xml):
     # the heroes, one group per row (the service looks at them), their backdrops, Down onto the
     # title and what the buttons do with it
-    for page in PAGES:
+    for page in VIDEO_PAGES:
         cap = page.capitalize()
         out += ['    <include name="PeekHeroes{}">'.format(cap), '        <control type="group">',
                 '            <visible>$EXP[PeekAny{}]</visible>'.format(cap), '            ' + fades]
@@ -822,20 +876,37 @@ def peek_parts():
 def peek_variables():
     """Play label and one-item path of the title a still hero shows, for its buttons."""
     out = ['    <variable name="PeekPlayLabel">']
-    for page in PAGES:
+    for page in VIDEO_PAGES:
         for row in rows(page):
             item = 'Container({}).ListItem'.format(row)
             out.append('        <value condition="$EXP[PeekRow{0}] + {1}.IsResumable">▶ $LOCALIZE[31043] $INFO[{1}.PercentPlayed]%</value>'.format(row, item))
             out.append('        <value condition="$EXP[PeekRow{0}] + String.IsEqual({1}.DBType,tvshow)">▶ $LOCALIZE[31106]</value>'.format(row, item))
     out += ['        <value>▶ $LOCALIZE[31010]</value>', '    </variable>']
     out.append('    <variable name="PeekItemPath">')
-    for page in PAGES:
+    for page in VIDEO_PAGES:
         for row in rows(page):
             item = 'Container({}).ListItem'.format(row)
             for kind, path in ITEM_PATHS:
                 out.append('        <value condition="$EXP[PeekRow{0}] + String.IsEqual({1}.DBType,{2}) + !String.IsEmpty({1}.DBID)">{3}</value>'.format(
                     row, item, kind, escape(path.format(item=item))))
     out += ['        <value>videodb://movies/titles/?xsp={"type":"movies","limit":1}</value>', '    </variable>']
+    return out
+
+
+def artist_items():
+    """The items of the artists row of the Music videos page, from the properties the service
+    sets (nightcity.py mv_artists): an item without a name stays out of the list."""
+    out = ['    <!-- The artists of the music videos with their pictures (nightcity.py mv_artists) -->',
+           '    <include name="MusicVideoArtistItems">']
+    for i in range(1, nightcity.MV_ARTISTS + 1):
+        prop = 'Window(Home).Property(nc.mva.{}.{{}})'.format(i).format
+        out += ['        <item>',
+                '            <label>$INFO[{}]</label>'.format(prop('label')),
+                '            <thumb>$INFO[{}]</thumb>'.format(prop('art')),
+                '            <onclick>ActivateWindow(Videos,videodb://musicvideos/titles/?artistid=$INFO[{}],return)</onclick>'.format(prop('id')),
+                '            <visible>!String.IsEmpty({})</visible>'.format(prop('label')),
+                '        </item>']
+    out.append('    </include>')
     return out
 
 
@@ -856,10 +927,12 @@ def render():
     for page in PAGES:
         out += slot_include(page) + loader_include(page) + slots_include(page) + counter_include(page)
     out += row_numbers() + trending_variables() + custom_variables() + settings_defaults()
+    for page in VIDEO_PAGES:
+        out += settings_header(page)
     for page in PAGES:
-        out += settings_header(page) + settings_slots(page)
+        out += settings_slots(page)
     out += settings_variables()
-    out += peek_parts()
+    out += peek_parts() + artist_items()
     out.append('</includes>')
     return '\n'.join(out) + '\n'
 

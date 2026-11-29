@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "所有专辑"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "音乐视频"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "新音乐视频"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "所有音乐视频"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "标签"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "卡片"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "最后加入媒体库的专辑，最新的在前。"
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "最后播放的专辑。"
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "每次打开主页时重新挑选的专辑。"
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "音乐库的艺术家，按名称。"
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "最后加入的音乐视频，最新的在前。"
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "尚未观看的音乐视频，每次打开主页时重新挑选。"
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "精选中艺术家的更多视频：你向下进入各行时它显示的那位。"
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "流派以标签显示（最大的三个和其余的选择器），或每个流派一张卡片。"
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "音乐视频的艺术家，配宽幅图片：其背景图，否则为其最新视频的画面。"
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "音乐页的行。"
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "音乐视频页的行。"
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "该艺术家的更多作品"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "观看中"
