@@ -1538,3 +1538,7 @@ msgstr "Completo"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Suave"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Aún no hay nada aquí."

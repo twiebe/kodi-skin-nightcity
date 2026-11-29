@@ -1538,3 +1538,7 @@ msgstr "Teljes"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Lágy"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Itt még nincs semmi."

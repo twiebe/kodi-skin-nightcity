@@ -1538,3 +1538,7 @@ msgstr "Penuh"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Lembut"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Belum ada apa-apa di sini."

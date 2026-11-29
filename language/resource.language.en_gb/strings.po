@@ -1540,3 +1540,7 @@ msgstr ""
 msgctxt "#31789"
 msgid "Soft"
 msgstr ""
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr ""

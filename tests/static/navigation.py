@@ -18,6 +18,8 @@ PARAM = re.compile(r'\$PARAM\[([^\]]+)\]')
 SETFOCUS = re.compile(r'SetFocus\((\d+)[,)]')
 ATOM = re.compile(r'[A-Za-z][\w.]*(?:\((?:[^()]|\([^()]*\))*\))?')
 SKIN_STRING = re.compile(r'String\.(IsEqual|IsEmpty)\((Skin\.String|Window(?:\(Home\))?\.Property)\(([^)]+)\)(?:,([^)]*))?\)$')
+# the library has titles of a kind: in `skin` as 'Library.HasContent(movies)', true when missing
+LIBRARY = re.compile(r'Library\.HasContent\(\w+\)$')
 
 
 def _atom(text, skin):
@@ -31,13 +33,15 @@ def _atom(text, skin):
     m = re.match(r'Skin\.HasSetting\(([^)]+)\)$', text)
     if m:
         return bool(skin.get(m.group(1)))
+    if LIBRARY.match(text):
+        return skin.get(text, True)
     raise ValueError('cannot evaluate include condition ' + text)
 
 
 def evaluate(condition, skin):
     """Value of an include condition for the skin settings in `skin` (Skin.String and
     Skin.HasSetting names to values, 'Window.Property(name)' or 'Window(Home).Property(name)' for
-    properties, missing ones empty):
+    properties, missing ones empty; 'Library.HasContent(movies)' and the like, missing ones true):
     Kodi builds a window with the includes whose condition holds when it loads it."""
     needed = _needed(condition)
     return _evaluate(condition, tuple(sorted((k, v) for k, v in skin.items() if k in needed)))
@@ -53,6 +57,8 @@ def _needed(condition):
             names.add(s.group(3) if s.group(2) == 'Skin.String' else '{}({})'.format(s.group(2), s.group(3)))
         elif h:
             names.add(h.group(1))
+        elif LIBRARY.match(m.group(0)):
+            names.add(m.group(0))
     return names
 
 

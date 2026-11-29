@@ -1538,3 +1538,7 @@ msgstr "Vol"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Sag"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Hier is nog niks nie."

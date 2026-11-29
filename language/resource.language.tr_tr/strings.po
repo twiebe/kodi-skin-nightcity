@@ -1538,3 +1538,7 @@ msgstr "Tam"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Yumuşak"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Burada henüz bir şey yok."

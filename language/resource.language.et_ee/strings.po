@@ -1538,3 +1538,7 @@ msgstr "Täielik"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Pehme"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Siin pole veel midagi."

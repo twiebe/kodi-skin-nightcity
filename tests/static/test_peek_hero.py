@@ -25,11 +25,12 @@ def expressions():
 
 
 def value(condition, atoms, exps):
-    """Evaluate with $EXP spelled out and every other atom looked up in `atoms` (missing: False)."""
+    """Evaluate with $EXP spelled out and every other atom looked up in `atoms` (missing: False, but
+    the library has titles)."""
     for _ in range(6):
         condition = re.sub(r'\$EXP\[(\w+)\]', lambda m: '[' + exps[m.group(1)] + ']' if m.group(1) in exps else m.group(0), condition)
     atom = re.compile(r'\$EXP\[\w+\]|[A-Za-z][\w.]*\((?:[^()]|\([^()]*\))*\)(?:\.\w+(?:\(\))?)*|\btrue\b|\bfalse\b')
-    out = atom.sub(lambda m: ' {} '.format(atoms.get(m.group(0), m.group(0) == 'true')), condition)
+    out = atom.sub(lambda m: ' {} '.format(atoms.get(m.group(0), m.group(0) == 'true' or m.group(0).startswith('Library.HasContent('))), condition)
     out = out.replace('[', '(').replace(']', ')').replace('+', ' and ').replace('|', ' or ').replace('!', ' not ')
     return bool(eval(out, {}))
 
@@ -154,7 +155,8 @@ def test_still_is_what_the_lists_and_the_includes_read():
         still = exps['SpotlightStill' + page.capitalize()]
         for part in ('PeekHeroes', 'PeekFanarts'):
             assert '<include condition="{}">{}{}</include>'.format(still, part, page.capitalize()) in home
-        assert '!String.IsEqual(Skin.String({}),off)'.format(SOURCE[page]) in still
+        assert '![String.IsEqual(Skin.String({}),off) | !Library.HasContent({})]'.format(
+            SOURCE[page], 'tvshows' if page == 'shows' else 'movies') in still
     follows = {'String.IsEmpty(Skin.String(nc.movies.interval))': True, 'String.IsEmpty(Skin.String(nc.shows.interval))': True,
                'String.IsEqual(Skin.String(SpotlightInterval),off)': True}
     assert value(exps['SpotlightStillMovies'], follows, exps) and value(exps['SpotlightStillShows'], follows, exps)

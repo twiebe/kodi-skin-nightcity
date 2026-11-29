@@ -1538,3 +1538,7 @@ msgstr "Fullt"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Mjúkt"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Hér er ekkert ennþá."

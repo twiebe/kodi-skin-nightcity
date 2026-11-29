@@ -1538,3 +1538,7 @@ msgstr "Pieno"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Morbido"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Ancora niente qui."

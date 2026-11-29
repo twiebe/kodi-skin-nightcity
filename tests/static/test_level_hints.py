@@ -642,16 +642,14 @@ def test_no_return_glyph_left():
         assert '⏎' not in po.read_text(encoding='utf-8'), po.parent.name
 
 
-HOME_TOP = 'ControlGroup(9100).HasFocus() | Control.HasFocus(9108) | Control.HasFocus(9109)'
-
-
 def test_home_footer_while_in_the_top_line():
     """While the focus is in Home's top line (the menu, what plays, the quick menu's icon) the
     footer names where Down leads into the shown page, and right of it OK on the movies and
-    shows tabs; gone once the focus is in the page."""
+    shows tabs; gone once the focus is in the page, and on a page with nothing on it."""
     key, label, top, visible = _hint('Home.xml', '9195')
     assert (key, label, top) == ('↓', '$VAR[HintHomeDown]$VAR[HintHomeOk]', BOTTOM)
-    assert visible == HOME_TOP
+    # a page with nothing on it has no Down (PageEmpty); the quick menu's icon always has one
+    assert visible == '[[ControlGroup(9100).HasFocus() | Control.HasFocus(9108)] + !$EXP[PageEmpty]] | Control.HasFocus(9109)'
 
 
 PAGE = 'Window(Home).Property(nc.page)'
@@ -663,12 +661,12 @@ def test_home_footer_names_where_down_leads():
     tiles. As HomePageDown goes."""
     values = _variable('HintHomeDown')
     assert values[0] == ('Control.HasFocus(9109)', '$LOCALIZE[31320]')
-    assert ('String.IsEqual({},movies) + String.IsEqual(Skin.String(nc.movies.spotlight),off)'.format(PAGE), '$LOCALIZE[31224]') in values
-    assert ('String.IsEqual({},shows) + String.IsEqual(Skin.String(nc.shows.spotlight),off)'.format(PAGE), '$LOCALIZE[31224]') in values
+    assert ('String.IsEqual({},movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]'.format(PAGE), '$LOCALIZE[31224]') in values
+    assert ('String.IsEqual({},shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]'.format(PAGE), '$LOCALIZE[31224]') in values
     assert ('String.IsEqual({0},movies) | String.IsEqual({0},shows) | String.IsEqual({0},music)'.format(PAGE), '$LOCALIZE[31100]') in values
     assert ('String.IsEqual({},search)'.format(PAGE), '$LOCALIZE[31141]') in values
     assert ('String.IsEqual({},system)'.format(PAGE), '$LOCALIZE[5]') in values
-    assert values[-2:] == [('String.IsEqual(Skin.String(SpotlightSource),off)', '$LOCALIZE[31224]'), (None, '$LOCALIZE[31100]')]
+    assert values[-2:] == [('[String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]', '$LOCALIZE[31224]'), (None, '$LOCALIZE[31100]')]
     assert (_string('31100'), _string('31224'), _string('31141'), _string('31320')) == (
         'spotlight', 'Rows', 'search for a title', 'quick menu')
 

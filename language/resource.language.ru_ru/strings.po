@@ -1538,3 +1538,7 @@ msgstr "Полностью"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Мягко"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Здесь пока ничего нет."

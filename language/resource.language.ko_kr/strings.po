@@ -1538,3 +1538,7 @@ msgstr "전체"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "부드럽게"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "아직 아무것도 없습니다."

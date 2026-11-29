@@ -81,6 +81,8 @@ class State:
             # title of the rows unless `extra` says so
             (r'Peek(Row|Any|NoPlay)\w+$', lambda m: False),
             (r'SpotlightStill\w*$', lambda m: False),
+            # the library has movies, shows and music unless `extra` says otherwise
+            (r'Library\.HasContent\(\w+\)$', lambda m: True),
         )
         if text in self.extra:
             return self.extra[text]
