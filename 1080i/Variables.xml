@@ -1073,7 +1073,8 @@
         <value condition="String.IsEqual(ListItem.DBType,episode) + Container(5100).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(5100).ListItem.PercentPlayed]%</value>
         <value condition="String.IsEqual(ListItem.DBType,episode)">▶ $LOCALIZE[31010]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow)">▶ $LOCALIZE[31106]</value>
-        <value condition="ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[ListItem.PercentPlayed]%</value>
+        <value condition="$EXP[InfoOwnItem] + Container(9003).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(9003).ListItem.PercentPlayed]%</value>
+        <value condition="!$EXP[InfoOwnItem] + ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[ListItem.PercentPlayed]%</value>
         <value condition="String.IsEmpty(ListItem.DBID) + Container(5901).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(5901).ListItem.PercentPlayed]%</value>
         <value>▶ $LOCALIZE[31010]</value>
     </variable>

@@ -237,12 +237,20 @@
                 <param name="titlefont" value="font_title"/>
                 <param name="plotwidth" value="936"/>
             </include>
+            <!-- a movie's from its own list (InfoOwnItem), the page's item until that loaded -->
+            <include content="ProgressLine">
+                <param name="left" value="394"/>
+                <param name="top" value="569"/>
+                <param name="width" value="420"/>
+                <param name="info" value="Container(9003).ListItem.PercentPlayed"/>
+                <param name="visible" value="$EXP[InfoOwnItem] + Container(9003).ListItem.IsResumable"/>
+            </include>
             <include content="ProgressLine">
                 <param name="left" value="394"/>
                 <param name="top" value="569"/>
                 <param name="width" value="420"/>
                 <param name="info" value="ListItem.PercentPlayed"/>
-                <param name="visible" value="ListItem.IsResumable"/>
+                <param name="visible" value="!$EXP[InfoOwnItem] + ListItem.IsResumable"/>
             </include>
             <include content="PlotHints">
                 <param name="visible" value="!String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(ListItem.Property(tmdb_type),person)"/>
@@ -462,7 +470,7 @@
             <include content="PillButton">
                 <param name="id" value="9002"/>
                 <param name="label" value="« $LOCALIZE[31123]"/>
-                <param name="visible" value="[[String.IsEqual(ListItem.DBType,episode) + Container(5100).ListItem.IsResumable] | [!String.IsEqual(ListItem.DBType,episode) + ListItem.IsResumable] | [String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie) + Container(5901).ListItem.IsResumable]] + !$EXP[InfoPlaying]"/>
+                <param name="visible" value="[[String.IsEqual(ListItem.DBType,episode) + Container(5100).ListItem.IsResumable] | [!String.IsEqual(ListItem.DBType,episode) + $EXP[InfoResumable]] | [String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie) + Container(5901).ListItem.IsResumable]] + !$EXP[InfoPlaying]"/>
                 <onclick condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,play:episode:$VAR[InfoEpisodeDBID]:noresume)</onclick>
                 <onclick condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,play:movie:$INFO[ListItem.DBID]:noresume)</onclick>
                 <onclick condition="String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie)">NotifyAll(nightcity,play:movie:$INFO[Container(5901).ListItem.DBID]:noresume)</onclick>
