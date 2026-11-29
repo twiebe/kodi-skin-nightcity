@@ -1835,25 +1835,26 @@ def osd_hide(current, step):
 # Custom_1155_SkipSegment.xml shows a skip button in them, the next episode prompt
 # (Custom_1151_NextEpisode.xml) comes up at the outro.
 SEGMENT_KINDS = ('intro', 'recap', 'outro', 'preview', 'commercial')
-# a skip that ends this close to the end of the file plays the next episode or stops
+# a skip that ends this close to the end of the file seeks SEGMENT_END_SEEK before the end
 SEGMENT_END_MARGIN = 5.0
-NEXT_IN_PLAYLIST = 'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)'
+SEGMENT_END_SEEK = 3.0
 # the add-on shows no skip dialog of its own while the skin named here is active
 SEGMENTS_SKIN = 'segments.skin'
 
 
-def segment_skip_target(end, total, has_next):
-    """What OK on a skip button does for a segment ending at END (seconds, a window property)
-    in a file TOTAL seconds long: ('seek', seconds), or at the end of the file ('next', None)
-    with an episode after it in the playlist, else ('stop', None), as the end would. A seek into
-    the last seconds would end the file while the seek still runs. None without an END."""
+def segment_skip_target(end, total):
+    """Where OK on a skip button seeks for a segment ending at END (seconds, a window property) in
+    a file TOTAL seconds long: its end, or for a segment up to the end of the file SEGMENT_END_SEEK
+    before the end, so the file ends by itself: Kodi counts it watched and plays the next item, as
+    after a stop or a next it would keep a resume point. A seek into the last second would end
+    the file while the seek still runs. None without an END."""
     try:
         end = float(end)
     except ValueError:
         return None
     if total > 0 and end >= total - SEGMENT_END_MARGIN:
-        return ('next', None) if has_next else ('stop', None)
-    return 'seek', end
+        return max(total - SEGMENT_END_SEEK, 0.0)
+    return end
 
 
 def segment_skip(kind):
@@ -1862,17 +1863,9 @@ def segment_skip(kind):
     if kind not in SEGMENT_KINDS:
         return
     player = xbmc.Player()
-    target = segment_skip_target(_home().getProperty('nc.seg.{}.end'.format(kind)),
-                                 player.getTotalTime(), xbmc.getCondVisibility(NEXT_IN_PLAYLIST))
-    if target is None:
-        return
-    action, seconds = target
-    if action == 'seek':
+    seconds = segment_skip_target(_home().getProperty('nc.seg.{}.end'.format(kind)), player.getTotalTime())
+    if seconds is not None:
         player.seekTime(seconds)
-    elif action == 'next':
-        xbmc.executebuiltin('Playlist.PlayOffset(video,1)')
-    else:
-        player.stop()
 
 
 # The skin reads the segments of the playing item from the service's copy, nc.seg.<kind>.start and

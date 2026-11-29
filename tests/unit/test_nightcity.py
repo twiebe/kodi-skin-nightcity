@@ -3651,20 +3651,21 @@ def test_all_scripts_cancel_or_same_changes_nothing(monkeypatch, pick):
 
 # --- skip buttons for Jellyfin's media segments (Custom_1155_SkipSegment.xml) ------------------
 
-@pytest.mark.parametrize('end, total, has_next, target', [
-    ('135.5', 2520.5, True, ('seek', 135.5)),        # an intro: to its end
-    ('2400', 2520.5, False, ('seek', 2400.0)),        # credits before a scene after them
-    ('2520', 2520.5, False, ('stop', None)),          # credits to the end: stop, as the end would
-    ('2516', 2520.5, True, ('next', None)),           # ... and with an episode after it, play that
-    ('2600', 2520.5, False, ('stop', None)),          # past the end
-    ('', 2520.5, False, None),                        # the add-on cleared it meanwhile
-    ('x', 2520.5, False, None),
-    ('135.5', 0.0, False, ('seek', 135.5)),           # no length known
+@pytest.mark.parametrize('end, total, target', [
+    ('135.5', 2520.5, 135.5),        # an intro: to its end
+    ('2400', 2520.5, 2400.0),        # credits before a scene after them
+    ('2520', 2520.5, 2517.5),        # credits to the end: 3 s before it, the file ends by itself
+    ('2516', 2520.5, 2517.5),
+    ('2600', 2520.5, 2517.5),        # past the end
+    ('', 2520.5, None),              # the add-on cleared it meanwhile
+    ('x', 2520.5, None),
+    ('135.5', 0.0, 135.5),           # no length known
 ])
-def test_segment_skip_target(end, total, has_next, target):
+def test_segment_skip_target(end, total, target):
     """Never a seek into the last seconds: the file would end while the seek runs (a frozen
-    player was reported after the add-on's own skip did that)."""
-    assert nightcity.segment_skip_target(end, total, has_next) == target
+    player was reported after the add-on's own skip did that). Never a stop or next either: Kodi
+    would keep a resume point instead of counting the file watched."""
+    assert nightcity.segment_skip_target(end, total) == target
 
 
 class FakeSkipPlayer:
@@ -3697,17 +3698,10 @@ def test_segment_skip_seeks_to_the_end_of_the_intro(monkeypatch):
     assert player.calls == [('seek', 135.5)] and fake.builtins == []
 
 
-def test_segment_skip_of_credits_to_the_end_plays_the_next_episode(monkeypatch):
-    player, fake = _skip(monkeypatch, {'nc.seg.outro.end': '2520'}, 2520.5,
-                         true={nightcity.NEXT_IN_PLAYLIST})
-    nightcity.COMMANDS['segment_skip']('outro')
-    assert player.calls == [] and fake.builtins == ['Playlist.PlayOffset(video,1)']
-
-
-def test_segment_skip_of_credits_of_the_last_episode_stops(monkeypatch):
+def test_segment_skip_of_credits_to_the_end_lets_the_file_end(monkeypatch):
     player, fake = _skip(monkeypatch, {'nc.seg.outro.end': '2520'}, 2520.5)
     nightcity.COMMANDS['segment_skip']('outro')
-    assert player.calls == [('stop',)]
+    assert player.calls == [('seek', 2517.5)] and fake.builtins == []
 
 
 def test_segment_skip_of_an_unknown_kind_does_nothing(monkeypatch):
