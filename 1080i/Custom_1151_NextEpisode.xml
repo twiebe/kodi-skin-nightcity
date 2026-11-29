@@ -30,7 +30,8 @@
                 <param name="label" value="⏭ $LOCALIZE[31137]  $INFO[Player.TimeRemaining(secs)]"/>
                 <!-- hidden first: the playlist moves on before this file has ended -->
                 <param name="onclick" value="SetProperty(nc.seg.done,1,home)"/>
-                <param name="onclick2" value="Playlist.PlayOffset(video,1)"/>
+                <!-- counts this episode watched, then plays the next (play_next in nightcity.py) -->
+                <param name="onclick2" value="NotifyAll(nightcity,play_next)"/>
                 <param name="width" value="420"/>
                 <param name="color" value="accent"/>
                 <param name="textcolor" value="accent"/>

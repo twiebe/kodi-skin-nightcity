@@ -49,13 +49,13 @@ def test_prompt_shows_only_at_the_credits_the_add_on_knows():
 
 
 def test_prompt_keys():
-    """OK plays the next playlist item (PlayerControl(Next) would only move on a chapter), Back
+    """OK counts this episode watched and plays the next playlist item (play_next), Back
     hides the prompt for this file, Left and Right seek as over the video."""
     params, button = _button()
     assert button.text == 'PillButton' or button.get('content') == 'PillButton'
     # hidden first: Kodi moves on in the playlist at once, this file plays until the next one opened
     assert params['onclick'] == 'SetProperty({},1,home)'.format(SHOWN)
-    assert params['onclick2'] == 'Playlist.PlayOffset(video,1)' and button.find('onclick') is None
+    assert params['onclick2'] == 'NotifyAll(nightcity,play_next)' and button.find('onclick') is None
     assert _actions(button, 'onback') == [('', 'SetProperty({},1,home)'.format(SHOWN))]
     assert _actions(button, 'onleft') == [('', 'Seek(-10)')]
     assert _actions(button, 'onright') == [('', 'Seek(10)')]
