@@ -1234,6 +1234,107 @@ def play(mediatype, dbid, mode='resume', back=''):
         _return_to_episode(int(dbid))
 
 
+# The remote's Play key (DESIGN.md: OK shows, Play starts). Kodi starts the focused title only
+# in some lists, and not as the info page's Play button does: a row with two contents is a
+# CMultiProvider, which has no OnPlay, so on most rows of Home it did nothing; the buttons of an
+# info page have no item; a show or a season it played from its first episode; with a resume
+# point it asked; and an info page stayed over the video, as Kodi's busy dialog was the topmost
+# dialog when the player switched to full screen (CGUIWindowManager::SwitchToFullScreen closes the
+# info page only when it is topmost). PLAY_KEY_WINDOWS take the keys (BACK_KEYMAP, play_key).
+PLAY_KEY_WINDOWS = ('home', 'movieinformation', 'window1110')
+PLAY_KEYS = {'keyboard': (('p', 'play'), ('play_pause', 'playpause')),
+             'remote': (('play', 'playpause'),)}
+KODI_PLAY_ACTIONS = {'play': 'Play', 'playpause': 'PlayPause'}
+
+
+def play_key_choice(dbtype, dbid, path, is_folder):
+    """What the Play key starts for the focused item: ('play', mediatype, dbid) for a library
+    movie or episode, ('next', kind, dbid) for a library show or season (its next episode),
+    ('file', path) for any other file, None for anything else (Kodi's own action then)."""
+    if dbid and str(dbid).isdigit() and int(dbid) > 0:
+        if dbtype in ('movie', 'episode'):
+            return 'play', dbtype, int(dbid)
+        if dbtype in ('tvshow', 'season'):
+            return 'next', dbtype, int(dbid)
+    if path and not is_folder:
+        return 'file', path
+    return None
+
+
+def _focused_item():
+    """(dbtype, dbid, path, is_folder) of what has the focus: the item of a focused list, or on
+    an info page's buttons what its Play button plays (the episode the episode row is on, a TMDb
+    title's library copy)."""
+    import xbmc
+
+    def label(name):
+        return xbmc.getInfoLabel(name)
+
+    focus = label('System.CurrentControlId')
+    if focus.isdigit() and xbmc.getCondVisibility('Integer.IsGreater(Container({}).NumItems,0)'.format(focus)):
+        prefix = 'Container({}).ListItem.'.format(focus)
+    elif xbmc.getCondVisibility('Window.IsActive(movieinformation)'):
+        dbtype = label('ListItem.DBType')
+        if dbtype == 'episode' and xbmc.getCondVisibility('!String.IsEmpty(Window(Home).Property(nc.info.ready))'):
+            return dbtype, label('Container(5100).ListItem.DBID'), label('Container(5100).ListItem.FileNameAndPath'), False
+        if not label('ListItem.DBID') and label('ListItem.Property(tmdb_type)'):
+            return dbtype, label('Container(5901).ListItem.DBID'), '', True
+        prefix = 'ListItem.'
+    else:
+        return None
+    return (label(prefix + 'DBType'), label(prefix + 'DBID'), label(prefix + 'FileNameAndPath'),
+            xbmc.getCondVisibility(prefix + 'IsFolder'))
+
+
+def _next_of(kind, dbid):
+    """The episode the Play key starts on a show or a season: its next one (pick_next_episode)."""
+    properties = ['season', 'episode', 'playcount', 'resume']
+    if kind == 'season':
+        season = _rpc('VideoLibrary.GetSeasonDetails', seasonid=dbid, properties=['tvshowid', 'season'])['seasondetails']
+        episodes = _rpc('VideoLibrary.GetEpisodes', tvshowid=season['tvshowid'], season=season['season'],
+                        properties=properties).get('episodes', [])
+    else:
+        episodes = _rpc('VideoLibrary.GetEpisodes', tvshowid=dbid, properties=properties).get('episodes', [])
+    found = pick_next_episode(episodes)
+    return found['episodeid'] if found else None
+
+
+def play_key(key='playpause'):
+    """The Play key on a card or an info page: start the focused title as the info page's Play
+    button does (resume without asking, the following episodes behind an episode), in full
+    screen; a show or a season its next episode. An info page closes once the video is up, and
+    an episode started from it brings it back after the stop, as from its Play button. While
+    something plays, and where the focus is on no title, the key keeps Kodi's own action."""
+    import xbmc
+    kodi = 'Action({})'.format(KODI_PLAY_ACTIONS.get(key, 'PlayPause'))
+    if xbmc.getCondVisibility('Player.HasMedia'):
+        xbmc.executebuiltin(kodi)
+        return
+    from_info = xbmc.getCondVisibility('Window.IsActive(movieinformation)')
+    focused = _focused_item()
+    choice = play_key_choice(*focused) if focused else None
+    _log('play key: {} on {} -> {}'.format(key, focused, choice))
+    if choice is None:
+        xbmc.executebuiltin(kodi)
+        return
+    if choice[0] == 'file':
+        xbmc.executebuiltin('PlayMedia({})'.format(_quoted(choice[1])))
+        if from_info and _wait_for_video():
+            xbmc.executebuiltin('Dialog.Close(movieinformation,true)')
+        return
+    mediatype, dbid = choice[1], choice[2]
+    if choice[0] == 'next':
+        mediatype, dbid = 'episode', _next_of(choice[1], dbid)
+        if dbid is None:
+            return
+    play(mediatype, dbid, 'resume', '' if from_info else 'home')
+
+
+def _quoted(path):
+    """PATH as one argument of a built-in: in quotes, its quotes and backslashes escaped."""
+    return '"{}"'.format(path.replace('\\', '\\\\').replace('"', '\\"'))
+
+
 def _queue_following(episodeid):
     """Put the show's following episodes behind the one Player.Open started: Kodi put that one
     alone into the video playlist and plays the next item when a file ends, if its "Play next
@@ -2202,7 +2303,7 @@ HOME_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
 # the Home key setting.
 BACK_KEYMAP_NAME = '0_skin.nightcity.back.xml'
 BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
-<!-- Written by the Nightcity skin: on info pages and the library grid the keys of PreviousMenu are Back, Back held on an info page goes back to where the browsing started, in the player's chapter panel and cast row to the player's controls; Back over the bare video stops it. -->
+<!-- Written by the Nightcity skin: on info pages and the library grid the keys of PreviousMenu are Back, Back held on an info page goes back to where the browsing started, in the player's chapter panel and cast row to the player's controls; Back over the bare video stops it; on Home, info pages and the library grid the Play key starts the focused title. -->
 <keymap>
   <movieinformation>
     <keyboard>
@@ -2211,8 +2312,8 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <backspace mod="longpress">NotifyAll(nightcity,back_to_start)</backspace>
       <browser_back mod="longpress">NotifyAll(nightcity,back_to_start)</browser_back>
       <escape mod="longpress">NotifyAll(nightcity,back_to_start)</escape>
-    </keyboard>
-    <gamepad>
+@@PLAY_KEYBOARD@@    </keyboard>
+@@PLAY_REMOTE@@    <gamepad>
       <back>Back</back>
     </gamepad>
     <mouse>
@@ -2240,8 +2341,8 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
   <window1110>
     <keyboard>
       <escape>Back</escape>
-    </keyboard>
-    <gamepad>
+@@PLAY_KEYBOARD@@    </keyboard>
+@@PLAY_REMOTE@@    <gamepad>
       <back>Back</back>
     </gamepad>
     <mouse>
@@ -2254,8 +2355,8 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <backspace mod="longpress">NotifyAll(nightcity,settings_return:backspace)</backspace>
       <browser_back mod="longpress">NotifyAll(nightcity,settings_return:browser_back)</browser_back>
       <escape mod="longpress">NotifyAll(nightcity,settings_return:escape)</escape>
-    </keyboard>
-  </home>
+@@PLAY_KEYBOARD@@    </keyboard>
+@@PLAY_REMOTE@@  </home>
   <music>
     <keyboard>
       <escape>NotifyAll(nightcity,music_bar:escape)</escape>
@@ -2290,6 +2391,13 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
 SETTINGS_WINDOWS = ('settings', 'systemsettings', 'servicesettings', 'playersettings', 'mediasettings',
                     'interfacesettings', 'pvrsettings', 'gamesettings', 'profiles', 'skinsettings', 'systeminfo',
                     'addonbrowser', 'addonsettings', 'addoninformation', 'eventlog')
+# the Play key on cards and info pages (play_key, PLAY_KEYS): Kodi's keyboard.xml and remote.xml
+# map them in their global sections, so these window sections win
+BACK_KEYMAP = BACK_KEYMAP.replace('@@PLAY_KEYBOARD@@', ''.join(
+    '      <{0}>NotifyAll(nightcity,play_key:{1})</{0}>\n'.format(button, key) for button, key in PLAY_KEYS['keyboard']))
+BACK_KEYMAP = BACK_KEYMAP.replace('@@PLAY_REMOTE@@', '    <remote>\n' + ''.join(
+    '      <{0}>NotifyAll(nightcity,play_key:{1})</{0}>\n'.format(button, key) for button, key in PLAY_KEYS['remote'])
+    + '    </remote>\n')
 BACK_KEYMAP = BACK_KEYMAP.replace('@@SETTINGS@@', ''.join(
     '  <{0}>\n    <keyboard>\n'
     '      <backspace mod="longpress">NotifyAll(nightcity,settings_return:backspace)</backspace>\n'
@@ -3930,7 +4038,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
             'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo,
-            'segment_skip': segment_skip, 'play_next': play_next}
+            'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key}
 
 
 # --- the skin service -------------------------------------------------------------------------
