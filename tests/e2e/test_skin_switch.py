@@ -16,6 +16,11 @@ HOME_KEYMAP = '0_skin.nightcity.xml'
 BACK_KEYMAP = '0_skin.nightcity.back.xml'
 
 
+# what reload_skin (conftest.py) sets for the skin under test: the tour and the news of a first
+# start would open over Home and take its focus
+SEEN = {'nc.onboard': ('string', 'done'), 'nc.news.off': ('bool', 'true')}
+
+
 def keymap(name):
     return pathlib.Path(_data()) / 'kodi' / 'userdata' / 'keymaps' / name
 
@@ -72,8 +77,22 @@ def service_answers():
     wait_for_file(path, True)
 
 
+def seen_before(skin):
+    """Store SEEN in the settings of SKIN, which Kodi reads when it loads the skin: the first start
+    of the other skin is no part of the switch, and its tour stays later until someone ends it."""
+    path = pathlib.Path(_data()) / 'kodi' / 'userdata' / 'addon_data' / skin / 'settings.xml'
+    text = path.read_text() if path.exists() else '<settings>\n</settings>\n'
+    for key, (kind, value) in SEEN.items():
+        text = re.sub(r'\n *<setting id="{}"[^\n]*'.format(re.escape(key)), '', text)
+        text = text.replace('</settings>', '    <setting id="{}" type="{}">{}</setting>\n</settings>'
+                            .format(key, kind, value))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
 @pytest.fixture
 def on_own_skin(home):
+    seen_before(OTHER_SKIN)
     rpc('Addons.SetAddonEnabled', {'addonid': OTHER_SKIN, 'enabled': True})
     yield
     if loaded_skin() != SKIN_ID:
