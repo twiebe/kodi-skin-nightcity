@@ -1535,6 +1535,14 @@ msgctxt "#31811"
 msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
 msgstr "Kiekviena forma rodo visas kalbas. Skiriasi tik kai kurių bendrų kinų ir japonų rašmenų forma: pasirinkite tą, kurią skaitote."
 
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Rodyti klavišų užuominas"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Tylios eilutės ekrano ir dialogų kraštuose nurodo, kur veda klavišas. Išjungus jos nebe rodomos; visa kita lieka savo vietoje."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Tonuoti paveikslus"

@@ -1535,6 +1535,14 @@ msgctxt "#31811"
 msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
 msgstr "Jokainen muoto näyttää kaikki kielet. Vain joidenkin kiinan ja japanin yhteisten merkkien muoto eroaa: valitse se, jota luet."
 
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Näytä näppäinvihjeet"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Hillityt rivit näytön ja valintaikkunoiden reunoilla kertovat, mihin näppäin vie. Pois päältä niitä ei enää näytetä; kaikki muu pysyy paikallaan."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Sävytä kuvat"

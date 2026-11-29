@@ -579,7 +579,7 @@ def test_main_menu_category_holds_the_look_under_appearance():
     labels = [k.findtext('label') for k in area.iter('control') if k.get('type') == 'label']
     assert '$LOCALIZE[480]' in labels
     ids = [k.get('id') for k in area.iter('control') if k.get('id')]
-    assert ids[-4:] == ['602', '606', '604', '605']
+    assert ids[-5:] == ['602', '606', '607', '604', '605']
     assert '601' not in controls(page_window())
 
 
@@ -619,7 +619,7 @@ def test_main_menu_category_switches_the_fonts_for_all_languages():
     assert switch.findtext('selected') == ALL_LANGUAGES_ON
     assert switch.findtext('onclick') == 'NotifyAll(nightcity,all_scripts)'
     assert switch.findtext('visible') == '$EXP[LookAllScripts]'
-    assert [switch.findtext(d) for d in ('onup', 'onleft')] == ['606', '9005']
+    assert [switch.findtext(d) for d in ('onup', 'onleft')] == ['607', '9005']
     assert [(o.get('condition'), o.text) for o in switch.findall('ondown')] == \
            [('Control.IsVisible(605)', '605'), ('!Control.IsVisible(605)', 'noop')]
     assert form.get('type') == 'button'
@@ -642,7 +642,7 @@ def test_han_form_label_names_the_form_of_the_fontset():
 
 def test_tint_sits_under_the_colour_scheme():
     row = controls(page_window())['606']
-    assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', '604', '9005']
+    assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', '607', '9005']
 
 
 def test_font_rows_have_help():

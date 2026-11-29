@@ -121,6 +121,10 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
     description.
 - No hint where the level is in sight anyway: Home's top menu over the rows (Up), the queue under
   the music OSD, the tabs over their lists.
+- **Off in the skin settings:** Show the key hints (Main menu, under Appearance, on by default)
+  hides every hint, the footers of keys acting on the spot too (`HintsShown` in
+  `Includes_Base.xml`, `tests/static/test_hints_toggle.py`). Only the hints go: the 64 a dialog
+  keeps for its side hints stays (Dialogs), the layout does not move.
 
 ### The position bar of the library grid
 

@@ -773,11 +773,13 @@
         <definition/>
     </include>
 
-    <!-- The appearance group of the skin settings: the colour scheme only. Font.xml has no All
+    <!-- The appearance group of the skin settings: the colour scheme and the key hints. Font.xml has no All
          scripts fontset here, the hybrid font is drawn to sit with Rajdhani, not Manrope -->
     <include name="LookAppearanceRows">
-        <height>125</height>
+        <height>177</height>
     </include>
+    <!-- the key hints' row (SkinSettings.xml 607): right after the colours, no Tint artwork here -->
+    <constant name="LookHintsRowTop">105</constant>
     <!-- no phosphor schemes in Confuse: the artwork stays as it is -->
     <expression name="ArtTintable">false</expression>
     <expression name="LookAllScripts">false</expression>

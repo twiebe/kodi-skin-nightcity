@@ -1535,6 +1535,14 @@ msgctxt "#31811"
 msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
 msgstr "Svaki oblik prikazuje sve jezike. Razlikuje se samo oblik nekih znakova koje dijele kineski i japanski: odaberite onaj koji čitate."
 
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Prikaži savjete za tipke"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Diskretni retci na rubovima zaslona i dijaloga pokazuju kamo vodi tipka. Isključeni se više ne prikazuju; sve ostalo ostaje gdje jest."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Zatoniraj slike"

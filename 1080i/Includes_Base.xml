@@ -320,6 +320,11 @@
         </definition>
     </include>
 
+    <!-- Every key hint, the footers of keys acting on the spot too, hides with the skin setting
+         Show the key hints (SkinSettings.xml 607, on by default, the bool stores off). Only the
+         hints go: the room a dialog keeps for its side hints stays (DESIGN.md, Dialogs). -->
+    <expression name="HintsShown">!Skin.HasSetting(nc.hints.off)</expression>
+
     <!-- A key hint (DESIGN.md, Key hints): the key that leads to another level, in the dimmed
          blue of a hint, and the level it leads to, muted; one line of small caps. Up stands at
          the top: centred on the path line of a page (top=30), on the player's top edge
@@ -344,6 +349,7 @@
                 <left>$PARAM[left]</left>
                 <top>$PARAM[top]</top>
                 <visible>$PARAM[visible]</visible>
+                <visible>$EXP[HintsShown]</visible>
                 <include content="LevelHintFade">
                     <param name="animate" value="$PARAM[animate]"/>
                 </include>
@@ -379,6 +385,7 @@
                 <width>600</width>
                 <height>30</height>
                 <visible>$PARAM[visible]</visible>
+                <visible>$EXP[HintsShown]</visible>
                 <animation effect="rotate" end="90" center="auto" time="0" condition="true">Conditional</animation>
                 <include content="LevelHintFade">
                     <param name="animate" value="$PARAM[animate]"/>
@@ -415,6 +422,7 @@
                 <width>600</width>
                 <height>30</height>
                 <visible>$PARAM[visible]</visible>
+                <visible>$EXP[HintsShown]</visible>
                 <animation effect="rotate" end="-90" center="auto" time="0" condition="true">Conditional</animation>
                 <include content="LevelHintFade">
                     <param name="animate" value="$PARAM[animate]"/>
