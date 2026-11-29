@@ -184,6 +184,10 @@
             <height>996</height>
             <viewtype label="31042">icon</viewtype>
             <onright>9060</onright>
+            <!-- Up and Down wrap round, the column kept (Kodi wraps without an action of its own);
+                 from a single row (6 cards, a page holds 2 rows) Kodi would take the last item:
+                 Up stays there instead -->
+            <onup condition="!Integer.IsGreater(Container(51).NumItems,6)">noop</onup>
             <scrolltime tween="quadratic">200</scrolltime>
             <orientation>vertical</orientation>
             <preloaditems>2</preloaditems>

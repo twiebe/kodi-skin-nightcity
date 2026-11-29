@@ -124,6 +124,11 @@
             <width>1368</width>
             <height>996</height>
             <viewtype label="31042">icon</viewtype>
+            <!-- Up and Down wrap round, the column kept (Kodi wraps without an action of its own).
+                 A page holds 3 rows: from a grid of fewer Kodi would take the last item, so Up
+                 stays on a single row and goes down one row (to the last item if shorter) on two -->
+            <onup condition="!Integer.IsGreater(Container(51).NumItems,6)">noop</onup>
+            <onup condition="Integer.IsGreater(Container(51).NumItems,6) + !Integer.IsGreater(Container(51).NumItems,12)">Control.Move(51,1)</onup>
             <onright>NotifyAll(nightcity,music_bar:prepare)</onright>
             <onright>9060</onright>
             <pagecontrol>5900</pagecontrol>

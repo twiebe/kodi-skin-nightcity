@@ -43,8 +43,11 @@ def test_artwork_not_tinted():
             texture = el.findtext('texture') or ''
             if (el.findtext('description') or '') == 'fanart backdrop':
                 continue  # the dimmed background fanart is tinted on purpose (FanartBackdrop)
-            if ART.search(texture) and (el.find('colordiffuse') is not None
-                                        or 'colordiffuse' in (el.find('texture').attrib if el.find('texture') is not None else {})):
+            tex = el.find('texture')
+            tint = tex.get('colordiffuse') if tex is not None else None
+            if tint == '$VAR[ArtTint]':
+                continue  # Tint artwork of the phosphor schemes, white otherwise (Variables.xml ArtTint)
+            if ART.search(texture) and (el.find('colordiffuse') is not None or tint is not None):
                 bad.append((p.name, texture))
     assert not bad
 

@@ -18,5 +18,7 @@ must be listed too.
 
 ## SkinSettings.xml
 
-- `-button | 604 | onclick=NotifyAll(nightcity,all_scripts) | onup=602 | ondown=noop | onleft=9005 | onright=noop | when visible: String.IsEqual(Window.Property(nc.hp.tab),menu) > visible: [true]`: the Nightcity all languages fontsets are drawn to sit with Rajdhani; Confuse sets Manrope and has no such fontsets, so it has no row for them
-- `+button | 604 | onclick=NotifyAll(nightcity,all_scripts) | onup=602 | ondown=noop | onleft=9005 | onright=noop | when visible: String.IsEqual(Window.Property(nc.hp.tab),menu) > visible: [false]`: the same row, hidden
+- `-button | 604 | onclick=NotifyAll(nightcity,all_scripts) | onup=602 | ondown=606 | onleft=9005 | onright=Action(Select) | when visible: String.IsEqual(Window.Property(nc.hp.tab),menu) > visible: [true]`: the Nightcity all languages fontsets are drawn to sit with Rajdhani; Confuse sets Manrope and has no such fontsets, so it has no row for them
+- `-button | 606 | onclick=NotifyAll(nightcity,tint_art) | onup=604 | ondown=noop | onleft=9005 | onright=Action(Select) | when visible: String.IsEqual(Window.Property(nc.hp.tab),menu) > visible: [true] > enable: [String.IsEqual(Skin.CurrentColourTheme,amberphosphor) | String.IsEqual(Skin.CurrentColourTheme,greenphosphor)]`: Tint artwork is for the phosphor schemes, which Confuse does not have
+- `+button | 604 | onclick=NotifyAll(nightcity,all_scripts) | onup=602 | ondown=606 | onleft=9005 | onright=Action(Select) | when visible: String.IsEqual(Window.Property(nc.hp.tab),menu) > visible: [false]`: the same row, hidden
+- `+button | 606 | onclick=NotifyAll(nightcity,tint_art) | onup=604 | ondown=noop | onleft=9005 | onright=Action(Select) | when visible: String.IsEqual(Window.Property(nc.hp.tab),menu) > visible: [false] > enable: [false]`: the same row, hidden

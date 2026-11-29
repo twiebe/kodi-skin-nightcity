@@ -294,14 +294,18 @@
     <include name="SettingsTemplates">
         <param name="width" default="1200"/>
         <definition>
+            <!-- Right on a row that opens or switches does as OK; a spinner and a slider keep
+                 Kodi's left and right for their value, an edit row its cursor -->
             <control type="button" id="7">
                 <width>$PARAM[width]</width>
                 <include>SettingsRowLook</include>
                 <label2/>
+                <onright>Action(Select)</onright>
             </control>
             <control type="radiobutton" id="8">
                 <width>$PARAM[width]</width>
                 <include>SettingsToggleLook</include>
+                <onright>Action(Select)</onright>
             </control>
             <control type="spincontrolex" id="9">
                 <width>$PARAM[width]</width>
@@ -350,6 +354,7 @@
                 <colorwidth>48</colorwidth>
                 <colorheight>24</colorheight>
                 <colorposx>-70</colorposx>
+                <onright>Action(Select)</onright>
             </control>
         </definition>
     </include>

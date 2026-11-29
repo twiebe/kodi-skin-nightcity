@@ -178,6 +178,7 @@
                     <label>$LOCALIZE[31338]</label>
                     <visible>!String.IsEmpty(Window(Home).Property(nc.search.recent.1))</visible>
                     <onclick>NotifyAll(nightcity,search_clear)</onclick>
+                    <onright>Action(Select)</onright>
                 </control>
                 <!-- the look: the colour scheme and the fonts, no category of its own (the focus glow is always on). One group under a separator
                      and a heading: a grouplist stops at a label, the group takes the focus and
@@ -210,7 +211,7 @@
                         <onup condition="!Control.IsVisible(515)">514</onup>
                         <ondown>604</ondown>
                         <onleft>9005</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                     <!-- experimental: the Nightcity all languages fontsets of Font.xml, one per region of Han
                          forms, whose fonts come from the add-ons resource.font.nightcity.<region>;
@@ -227,9 +228,25 @@
                         <label2>$VAR[AllScriptsLabel]</label2>
                         <onclick>NotifyAll(nightcity,all_scripts)</onclick>
                         <onup>602</onup>
+                        <ondown>606</ondown>
+                        <onleft>9005</onleft>
+                        <onright>Action(Select)</onright>
+                    </control>
+                    <!-- draft: the phosphor schemes can tint the artwork (Variables.xml ArtTint);
+                         the other schemes show the row disabled -->
+                    <control type="button" id="606">
+                        <top>157</top>
+                        <width>1260</width>
+                        <include>SettingsRowLook</include>
+                        <visible>$EXP[LookAllScripts]</visible>
+                        <enable>$EXP[ArtTintable]</enable>
+                        <label>$LOCALIZE[31787]</label>
+                        <label2>$VAR[ArtTintLabel]</label2>
+                        <onclick>NotifyAll(nightcity,tint_art)</onclick>
+                        <onup>604</onup>
                         <ondown>noop</ondown>
                         <onleft>9005</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                 </control>
             </include>
@@ -277,7 +294,7 @@
                         <onup>622</onup>
                         <ondown>632</ondown>
                         <onleft>9007</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                     <control type="radiobutton" id="632">
                         <top>105</top>
@@ -289,7 +306,7 @@
                         <onup>631</onup>
                         <ondown>633</ondown>
                         <onleft>9007</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                     <control type="radiobutton" id="633">
                         <top>157</top>
@@ -301,7 +318,7 @@
                         <onup>632</onup>
                         <ondown>634</ondown>
                         <onleft>9007</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                     <control type="radiobutton" id="634">
                         <top>209</top>
@@ -313,7 +330,7 @@
                         <onup>633</onup>
                         <ondown>635</ondown>
                         <onleft>9007</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                     <control type="radiobutton" id="635">
                         <top>261</top>
@@ -325,7 +342,7 @@
                         <onup>634</onup>
                         <ondown>636</ondown>
                         <onleft>9007</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                     <control type="radiobutton" id="636">
                         <top>313</top>
@@ -337,7 +354,7 @@
                         <onup>635</onup>
                         <ondown>637</ondown>
                         <onleft>9007</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                     <control type="radiobutton" id="637">
                         <top>365</top>
@@ -349,7 +366,7 @@
                         <onup>636</onup>
                         <ondown>638</ondown>
                         <onleft>9007</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                     <control type="radiobutton" id="638">
                         <top>417</top>
@@ -361,7 +378,7 @@
                         <onup>637</onup>
                         <ondown>noop</ondown>
                         <onleft>9007</onleft>
-                        <onright>noop</onright>
+                        <onright>Action(Select)</onright>
                     </control>
                 </control>
             </include>
@@ -396,7 +413,7 @@
                         <onleft condition="!String.IsEmpty(Window.Property(nc.hp.slide))">712</onleft>
                         <onleft>9006</onleft>
                         <onright condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,osd_hide:$INFO[Skin.String(nc.osd.hide.secs)]:1)</onright>
-                        <onright>noop</onright>
+                        <onright condition="String.IsEmpty(Window.Property(nc.hp.slide))">Action(Select)</onright>
                         <onup>711</onup>
                         <ondown>713</ondown>
                         <onunfocus>ClearProperty(nc.hp.slide)</onunfocus>
@@ -455,6 +472,7 @@
                     <include>SettingsRowLook</include>
                     <label>$LOCALIZE[31730]</label>
                     <onclick>NotifyAll(nightcity,news)</onclick>
+                    <onright>Action(Select)</onright>
                 </control>
                 <!-- the tour of the first start, any time (Custom_1120_Onboarding.xml) -->
                 <control type="button" id="913">
@@ -462,6 +480,7 @@
                     <include>SettingsRowLook</include>
                     <label>$LOCALIZE[31740]</label>
                     <onclick>NotifyAll(nightcity,onboard)</onclick>
+                    <onright>Action(Select)</onright>
                 </control>
             </include>
             <!-- description of the focused entry -->

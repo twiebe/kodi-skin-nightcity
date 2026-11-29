@@ -1782,8 +1782,9 @@ def search(term=None):
     _show_search(home, term, history, stagger=True)
 
 
-def search_clear():
-    """Forget the remembered terms (skin settings, main menu)."""
+def search_clear(where=''):
+    """Forget the remembered terms (skin settings, main menu; WHERE home: the Clear after the terms
+    on the search page, whose row hides, so the focus goes to the search field)."""
     import os
     try:
         os.remove(_search_file())
@@ -1792,6 +1793,9 @@ def search_clear():
     home = _home()
     for n in range(1, RECENT + 1):
         home.setProperty('nc.search.recent.{}'.format(n), '')
+    if where == 'home':
+        import xbmc
+        xbmc.executebuiltin('SetFocus(9750)')
 
 
 def search_forget():
@@ -1827,7 +1831,7 @@ def osd_hide(current, step):
 
 
 # names a scheme shows under, where its file name is not it (Variables.xml ColourSchemeLabel)
-COLOUR_NAMES = {'tokyonight': 'Tokyo Night'}
+COLOUR_NAMES = {'tokyonight': 'Tokyo Night', 'greenphosphor': 'Green Phosphor', 'amberphosphor': 'Amber Phosphor'}
 
 
 def colour_choices(files, current, default_name='Default'):
@@ -1853,6 +1857,27 @@ def colours():
     chosen = _select(xbmc.getLocalizedString(14078), labels, index)
     if chosen >= 0 and values[chosen] != current:
         _rpc('Settings.SetSettingValue', setting='lookandfeel.skincolors', value=values[chosen])
+
+
+TINT_ART = ['', 'soft', 'full']  # Skin.String(nc.look.tintart): off, soft, full (Variables.xml ArtTint)
+
+
+def tint_art():
+    """Pick how much the phosphor schemes tint the artwork (skin settings): off, soft or full."""
+    import xbmc
+    current = xbmc.getInfoLabel('Skin.String(nc.look.tintart)')
+    labels = [xbmc.getLocalizedString(n) for n in (16039, 31789, 31788)]
+    chosen = _select(xbmc.getLocalizedString(31787), labels, TINT_ART.index(current) if current in TINT_ART else 0)
+    if chosen < 0:
+        return
+    if TINT_ART[chosen] == current:
+        return
+    if TINT_ART[chosen]:
+        xbmc.executebuiltin('Skin.SetString(nc.look.tintart,{})'.format(TINT_ART[chosen]))
+    else:
+        xbmc.executebuiltin('Skin.Reset(nc.look.tintart)')
+    # the cards of lists keep the colour of their layout until the skin loads anew
+    xbmc.executebuiltin('ReloadSkin()')
 
 
 FONT_ADDON = 'resource.font.nightcity.{}'
@@ -3684,7 +3709,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'back_to_start': back_to_start, 'settings_return': settings_return, 'trailer': trailer,
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
-            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts,
+            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'tint_art': tint_art,
             'streams_watch': streams_watch, 'section_pick': section_pick,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,

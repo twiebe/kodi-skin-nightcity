@@ -35,4 +35,8 @@
     <color name="dim">8C0A0C0B</color>
     <color name="chip">17FFFFFF</color>
     <color name="shadow">B0000000</color>
+    <!-- artwork under Tint artwork (nightcity only): plain -->
+    <color name="art_plain">FFFFFFFF</color>
+    <color name="art_tint">FFFFFFFF</color>
+    <color name="art_soft">FFFFFFFF</color>
 </colors>

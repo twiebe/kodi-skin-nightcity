@@ -1241,11 +1241,26 @@
     <variable name="SearchPath_tmdb_tvshows">
         <value condition="String.IsEqual(Window(Home).Property(nc.page),search) + Skin.TimerIsRunning(nc_search_page) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_search_page),2)">$INFO[Window(Home).Property(nc.search.tmdb_tvshows)]</value>
     </variable>
+    <!-- the colour artwork is multiplied with (cards, logos): the phosphor schemes can tint it
+         (skin setting Tint artwork, nc.look.tintart full or soft); Kodi only multiplies a
+         texture by a colour, it cannot make it grey, so blue turns dark under amber -->
+    <variable name="ArtTint">
+        <value condition="$EXP[ArtTintable] + String.IsEqual(Skin.String(nc.look.tintart),full)">art_tint</value>
+        <value condition="$EXP[ArtTintable] + String.IsEqual(Skin.String(nc.look.tintart),soft)">art_soft</value>
+        <value>art_plain</value>
+    </variable>
+    <variable name="ArtTintLabel">
+        <value condition="String.IsEqual(Skin.String(nc.look.tintart),full)">$LOCALIZE[31788]</value>
+        <value condition="String.IsEqual(Skin.String(nc.look.tintart),soft)">$LOCALIZE[31789]</value>
+        <value>$LOCALIZE[16039]</value>
+    </variable>
     <!-- the current colour scheme of the skin by its name, as the tour's swatches name it; Kodi
          names the default (colors/defaults.xml) SKINDEFAULT, its name is the look's -->
     <variable name="ColourSchemeLabel">
         <value condition="String.IsEqual(Skin.CurrentColourTheme,SKINDEFAULT) | String.IsEqual(Skin.CurrentColourTheme,defaults) | String.IsEmpty(Skin.CurrentColourTheme)">$VAR[DefaultColourName]</value>
         <value condition="String.IsEqual(Skin.CurrentColourTheme,tokyonight)">Tokyo Night</value>
+        <value condition="String.IsEqual(Skin.CurrentColourTheme,greenphosphor)">Green Phosphor</value>
+        <value condition="String.IsEqual(Skin.CurrentColourTheme,amberphosphor)">Amber Phosphor</value>
         <value>[CAPITALIZE]$INFO[Skin.CurrentColourTheme][/CAPITALIZE]</value>
     </variable>
     <!-- the region of the Nightcity all languages fontset Kodi has set (skin settings), else Off -->

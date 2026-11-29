@@ -1526,3 +1526,15 @@ msgstr "Nightcity alle sprog (forenklet kinesisk)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity alle sprog (traditionelt kinesisk)"
+
+msgctxt "#31787"
+msgid "Tint artwork"
+msgstr "Farv billeder"
+
+msgctxt "#31788"
+msgid "Full"
+msgstr "Fuld"
+
+msgctxt "#31789"
+msgid "Soft"
+msgstr "Blød"

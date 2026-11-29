@@ -275,17 +275,18 @@
          tabs and biography: dialogs over the OSD), never while a dialog opened from the OSD is
          up (track settings, subtitle search, keyboard, a select list) and never while the
          cursor is in a track panel (651 to 653: groups of VideoOSD, so the OSD stays the
-         topmost dialog; on the panel's button the OSD hides as usual). Every key resets it
+         topmost dialog; on the panel's button the OSD hides as usual) or on Stats (609: its
+         stats for nerds show only while it has the focus; leaving it starts the full wait). Every key resets it
          until a second passed without input, so it waits the delay less that second
          (nc.osd.hide.wait, written with the delay by the script osd_hide; 8 s while never set),
          then closes the OSD. -->
     <timer>
         <name>nc_osd_hide</name>
         <description>Hide the player controls after a while without input</description>
-        <start reset="true">!Skin.HasSetting(nc.osd.autohide.off) + Player.HasVideo + !Player.Paused + Window.IsActive(fullscreenvideo) + Window.IsModalDialogTopmost(videoosd) + !Control.HasFocus(651) + !Control.HasFocus(652) + !Control.HasFocus(653)</start>
+        <start reset="true">!Skin.HasSetting(nc.osd.autohide.off) + Player.HasVideo + !Player.Paused + Window.IsActive(fullscreenvideo) + Window.IsModalDialogTopmost(videoosd) + !Control.HasFocus(651) + !Control.HasFocus(652) + !Control.HasFocus(653) + !Control.HasFocus(609)</start>
         <reset>!System.IdleTime(1)</reset>
-        <stop>![!Skin.HasSetting(nc.osd.autohide.off) + Player.HasVideo + !Player.Paused + Window.IsActive(fullscreenvideo) + Window.IsModalDialogTopmost(videoosd) + !Control.HasFocus(651) + !Control.HasFocus(652) + !Control.HasFocus(653)] | [[String.IsEmpty(Skin.String(nc.osd.hide.wait)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_osd_hide),7)] | [!String.IsEmpty(Skin.String(nc.osd.hide.wait)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_osd_hide),Skin.String(nc.osd.hide.wait))]]</stop>
-        <onstop condition="!Skin.HasSetting(nc.osd.autohide.off) + Player.HasVideo + !Player.Paused + Window.IsActive(fullscreenvideo) + Window.IsModalDialogTopmost(videoosd) + !Control.HasFocus(651) + !Control.HasFocus(652) + !Control.HasFocus(653) + [[String.IsEmpty(Skin.String(nc.osd.hide.wait)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_osd_hide),7)] | [!String.IsEmpty(Skin.String(nc.osd.hide.wait)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_osd_hide),Skin.String(nc.osd.hide.wait))]]">Dialog.Close(videoosd)</onstop>
+        <stop>![!Skin.HasSetting(nc.osd.autohide.off) + Player.HasVideo + !Player.Paused + Window.IsActive(fullscreenvideo) + Window.IsModalDialogTopmost(videoosd) + !Control.HasFocus(651) + !Control.HasFocus(652) + !Control.HasFocus(653) + !Control.HasFocus(609)] | [[String.IsEmpty(Skin.String(nc.osd.hide.wait)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_osd_hide),7)] | [!String.IsEmpty(Skin.String(nc.osd.hide.wait)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_osd_hide),Skin.String(nc.osd.hide.wait))]]</stop>
+        <onstop condition="!Skin.HasSetting(nc.osd.autohide.off) + Player.HasVideo + !Player.Paused + Window.IsActive(fullscreenvideo) + Window.IsModalDialogTopmost(videoosd) + !Control.HasFocus(651) + !Control.HasFocus(652) + !Control.HasFocus(653) + !Control.HasFocus(609) + [[String.IsEmpty(Skin.String(nc.osd.hide.wait)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_osd_hide),7)] | [!String.IsEmpty(Skin.String(nc.osd.hide.wait)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_osd_hide),Skin.String(nc.osd.hide.wait))]]">Dialog.Close(videoosd)</onstop>
     </timer>
     <!-- The music OSD (MusicOSD.xml) hides the same way, with the same switch and delay: while
          music plays on the player screen with the OSD topmost and no key for the delay. Its

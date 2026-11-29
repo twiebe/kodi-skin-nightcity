@@ -22,6 +22,30 @@ def skin_string(name):
     return info('Skin.String({})'.format(name))['Skin.String({})'.format(name)]
 
 
+
+def test_osd_stays_while_stats_has_the_focus(autohide, tracks):
+    """Stats (609) shows the stats for nerds only while it has the focus: the countdown waits
+    there and starts in full once the focus leaves it."""
+    builtin('Skin.SetBool(nc.osd.stats)')
+    try:
+        # an OSD key during the close animation of the last test's OSD would close it again
+        wait_for('!Window.IsActive(videoosd)', timeout=8)
+        time.sleep(0.5)
+        action('osd', delay=1)
+        wait_for('Window.IsActive(videoosd)')
+        builtin('SetFocus(609)')
+        wait_for('Control.HasFocus(609)')
+        time.sleep(6)
+        assert osd_up()
+        start = time.time()
+        # back to the first button (chapters, 608, would open its row on focus)
+        builtin('SetFocus(602)')
+        wait_for('Control.HasFocus(602)')
+        wait_for('!Window.IsActive(videoosd)', timeout=8)
+        assert 1.5 <= time.time() - start <= 5.5
+    finally:
+        builtin('Skin.Reset(nc.osd.stats)')
+
 @pytest.fixture
 def autohide():
     builtin('Skin.Reset(nc.osd.autohide.off)')
@@ -115,11 +139,10 @@ def test_delay_slider(home):
         wait_for('ControlGroup(700).HasFocus()')
         builtin('SetFocus(712)')
         wait_for('Control.HasFocus(712)')
-        # not taken, right does nothing and left goes back to the category
+        # not taken, right takes the slider as OK does and leaves the value
         action('right', delay=0.8)
-        assert skin_string('nc.osd.hide.secs') == '8'
-        action('select')
         wait_for('!String.IsEmpty(Window.Property(nc.hp.slide))')
+        assert skin_string('nc.osd.hide.secs') == '8'
         # 0.6 s: the slider writes its value through the skin's script, a right before it did is lost
         for _ in range(2):
             action('right', delay=0.6)

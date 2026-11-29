@@ -778,5 +778,7 @@
     <include name="LookAppearanceRows">
         <height>125</height>
     </include>
+    <!-- no phosphor schemes in Confuse: the artwork stays as it is -->
+    <expression name="ArtTintable">false</expression>
     <expression name="LookAllScripts">false</expression>
 </includes>
