@@ -187,6 +187,18 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "visi albumai"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "muzikiniai vaizdo klipai"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Nauji muzikiniai klipai"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "visi muzikiniai klipai"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "pradėti"

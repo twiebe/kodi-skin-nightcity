@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
     <!-- The pages of the main menu that are shown: each can be hidden in the skin settings, music
-         also needs music in the library. The first one shown takes home's place where Kodi opens
+         and music videos also need their content in the library. The first one shown takes home's place where Kodi opens
          Home without a page; the settings keep the last one from being hidden -->
     <expression name="PageShownHome">!Skin.HasSetting(nc.menu.hide.home)</expression>
     <expression name="PageShownMovies">!Skin.HasSetting(nc.menu.hide.movies)</expression>
     <expression name="PageShownShows">!Skin.HasSetting(nc.menu.hide.shows)</expression>
     <expression name="PageShownMusic">!Skin.HasSetting(nc.menu.hide.music) + Library.HasContent(music)</expression>
+    <expression name="PageShownMusicVideos">!Skin.HasSetting(nc.menu.hide.musicvideos) + Library.HasContent(musicvideos)</expression>
     <expression name="PageShownSearch">!Skin.HasSetting(nc.menu.hide.search)</expression>
     <expression name="PageFirstHome">$EXP[PageShownHome]</expression>
     <expression name="PageFirstMovies">!$EXP[PageShownHome] + $EXP[PageShownMovies]</expression>
     <expression name="PageFirstShows">!$EXP[PageShownHome] + !$EXP[PageShownMovies] + $EXP[PageShownShows]</expression>
     <expression name="PageFirstMusic">!$EXP[PageShownHome] + !$EXP[PageShownMovies] + !$EXP[PageShownShows] + $EXP[PageShownMusic]</expression>
-    <expression name="PageFirstSearch">!$EXP[PageShownHome] + !$EXP[PageShownMovies] + !$EXP[PageShownShows] + !$EXP[PageShownMusic] + $EXP[PageShownSearch]</expression>
+    <expression name="PageFirstMusicVideos">!$EXP[PageShownHome] + !$EXP[PageShownMovies] + !$EXP[PageShownShows] + !$EXP[PageShownMusic] + $EXP[PageShownMusicVideos]</expression>
+    <expression name="PageFirstSearch">!$EXP[PageShownHome] + !$EXP[PageShownMovies] + !$EXP[PageShownShows] + !$EXP[PageShownMusic] + !$EXP[PageShownMusicVideos] + $EXP[PageShownSearch]</expression>
 
     <!-- A page's spotlight is off (no hero, the rows start at the top), turns (its own interval;
          an empty one of movies or shows follows home's) or stands still (interval "still": the
@@ -33,8 +35,8 @@
     <!-- the hero shows a title card of the rows, turning or still: the pills step aside -->
     <expression name="HeroOnCard">$EXP[SpotlightFollows] | [[[ControlGroup(9210).HasFocus() + $EXP[SpotlightStillHome]] | [ControlGroup(9410).HasFocus() + $EXP[SpotlightStillMovies]] | [ControlGroup(9510).HasFocus() + $EXP[SpotlightStillShows]]] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)]]</expression>
     <!-- the backdrop is the focused card's: on a row of a page whose spotlight turns and on the
-         rows of music and search; a still page keeps its hero's (PeekFanarts) -->
-    <expression name="CardBackdrop">[ControlGroup(9210).HasFocus() + $EXP[SpotlightRotatesHome]] | [ControlGroup(9410).HasFocus() + $EXP[SpotlightRotatesMovies]] | [ControlGroup(9510).HasFocus() + $EXP[SpotlightRotatesShows]] | ControlGroup(9710).HasFocus() | ControlGroup(9810).HasFocus()</expression>
+         rows of music, music videos and search; a still page keeps its hero's (PeekFanarts) -->
+    <expression name="CardBackdrop">[ControlGroup(9210).HasFocus() + $EXP[SpotlightRotatesHome]] | [ControlGroup(9410).HasFocus() + $EXP[SpotlightRotatesMovies]] | [ControlGroup(9510).HasFocus() + $EXP[SpotlightRotatesShows]] | ControlGroup(9710).HasFocus() | ControlGroup(9810).HasFocus() | ControlGroup(9910).HasFocus()</expression>
     <!-- nc.kept.follow.* name the focused card: by library id, without one (Trending) by year and label -->
     <expression name="FollowKeptIsCard">[[!String.IsEmpty(Window(Home).Property(nc.kept.follow.dbid)) + Integer.IsEqual(ListItem.DBID,Window(Home).Property(nc.kept.follow.dbid))] | [String.IsEmpty(ListItem.DBID) + !String.IsEmpty(Window(Home).Property(nc.kept.follow.label)) + String.IsEqual(ListItem.Label,Window(Home).Property(nc.kept.follow.label)) + String.IsEqual(ListItem.Year,Window(Home).Property(nc.kept.follow.year))]] + String.IsEqual(ListItem.DBType,Window(Home).Property(nc.kept.follow.dbtype))</expression>
     <!-- Off-screen list holding the spotlight items; autoscroll rotates the selection. The focused
@@ -119,10 +121,10 @@
     <include name="SpotlightAutoscroll">
         <param name="time"/>
         <definition>
-            <!-- Kodi starts the interval over whenever this turns true again. 9302, 9303 (Music): the
+            <!-- Kodi starts the interval over whenever this turns true again. 9302, 9303 (Music), 9307 (Music videos): the
                  hero follows a row title, the group holds the expression because $EXP is not
                  resolved here -->
-            <autoscroll time="$PARAM[time]">!Control.IsVisible(9302) + !Control.IsVisible(9303) + !Skin.TimerIsRunning(nc_spot_hold) + !Window.IsActive(fullscreenvideo) + !Window.IsActive(movieinformation) + !Window.IsActive(musicinformation) + !System.HasActiveModalDialog</autoscroll>
+            <autoscroll time="$PARAM[time]">!Control.IsVisible(9302) + !Control.IsVisible(9303) + !Control.IsVisible(9307) + !Skin.TimerIsRunning(nc_spot_hold) + !Window.IsActive(fullscreenvideo) + !Window.IsActive(movieinformation) + !Window.IsActive(musicinformation) + !System.HasActiveModalDialog</autoscroll>
         </definition>
     </include>
 
@@ -204,15 +206,17 @@
                          wraps around to home -->
                     <onleft condition="Player.HasAudio">9108</onleft>
                     <onleft condition="!Skin.HasSetting(nc.menu.hide.search)">9104</onleft>
-                    <onleft condition="Skin.HasSetting(nc.menu.hide.search) + !Skin.HasSetting(nc.menu.hide.music) + Library.HasContent(music)">9107</onleft>
-                    <onleft condition="Skin.HasSetting(nc.menu.hide.search) + [Skin.HasSetting(nc.menu.hide.music) | !Library.HasContent(music)] + !Skin.HasSetting(nc.menu.hide.shows)">9103</onleft>
-                    <onleft condition="Skin.HasSetting(nc.menu.hide.search) + [Skin.HasSetting(nc.menu.hide.music) | !Library.HasContent(music)] + Skin.HasSetting(nc.menu.hide.shows) + !Skin.HasSetting(nc.menu.hide.movies)">9102</onleft>
+                    <onleft condition="Skin.HasSetting(nc.menu.hide.search) + $EXP[PageShownMusicVideos]">9120</onleft>
+                    <onleft condition="Skin.HasSetting(nc.menu.hide.search) + !$EXP[PageShownMusicVideos] + !Skin.HasSetting(nc.menu.hide.music) + Library.HasContent(music)">9107</onleft>
+                    <onleft condition="Skin.HasSetting(nc.menu.hide.search) + !$EXP[PageShownMusicVideos] + [Skin.HasSetting(nc.menu.hide.music) | !Library.HasContent(music)] + !Skin.HasSetting(nc.menu.hide.shows)">9103</onleft>
+                    <onleft condition="Skin.HasSetting(nc.menu.hide.search) + !$EXP[PageShownMusicVideos] + [Skin.HasSetting(nc.menu.hide.music) | !Library.HasContent(music)] + Skin.HasSetting(nc.menu.hide.shows) + !Skin.HasSetting(nc.menu.hide.movies)">9102</onleft>
                     <onleft>9101</onleft>
                     <!-- round to the first page shown -->
                     <onright condition="$EXP[PageFirstHome]">9101</onright>
                     <onright condition="$EXP[PageFirstMovies]">9102</onright>
                     <onright condition="$EXP[PageFirstShows]">9103</onright>
                     <onright condition="$EXP[PageFirstMusic]">9107</onright>
+                    <onright condition="$EXP[PageFirstMusicVideos]">9120</onright>
                     <onright condition="$EXP[PageFirstSearch]">9104</onright>
                     <!-- off the icon the menu hides: forget where the power menu's keys came from -->
                     <onleft>ClearProperty(nc.quick.from,home)</onleft>
@@ -368,7 +372,8 @@
                     <!-- a title change crossfades poster, logo and backdrop -->
                     <fadetime>400</fadetime>
                     <texture colordiffuse="$VAR[ArtTint]" background="true" mipmap="true">$INFO[$PARAM[item].Art(clearlogo)]</texture>
-                    <visible>!String.IsEmpty($PARAM[item].Art(clearlogo))</visible>
+                    <!-- a music video's logo is its artist's: the song's title stays -->
+                    <visible>!String.IsEmpty($PARAM[item].Art(clearlogo)) + !String.IsEqual($PARAM[item].DBType,musicvideo)</visible>
                 </control>
                 <include content="GlitchTitle">
                     <param name="id" value="$PARAM[titleid]"/>
@@ -377,7 +382,7 @@
                     <param name="top" value="$PARAM[titletop]"/>
                     <param name="width" value="$PARAM[titlewidth]"/>
                     <param name="font" value="$PARAM[titlefont]"/>
-                    <param name="visible" value="String.IsEmpty($PARAM[item].Art(clearlogo))"/>
+                    <param name="visible" value="String.IsEmpty($PARAM[item].Art(clearlogo)) | String.IsEqual($PARAM[item].DBType,musicvideo)"/>
                 </include>
                 <control type="grouplist" id="$PARAM[metaid]">
                     <left>$PARAM[textleft]</left>
@@ -392,14 +397,19 @@
                     </include>
                     <include content="Tag">
                         <param name="label" value="$INFO[$PARAM[item].Duration(mins)] $LOCALIZE[31012]"/>
-                        <param name="visible" value="!String.IsEmpty($PARAM[item].Duration(mins))"/>
+                        <param name="visible" value="!String.IsEmpty($PARAM[item].Duration(mins)) + !String.IsEqual($PARAM[item].DBType,musicvideo)"/>
+                    </include>
+                    <!-- a music video is minutes and seconds long (4:05) -->
+                    <include content="Tag">
+                        <param name="label" value="$INFO[$PARAM[item].Duration]"/>
+                        <param name="visible" value="String.IsEqual($PARAM[item].DBType,musicvideo) + !String.IsEmpty($PARAM[item].Duration)"/>
                     </include>
                     <include content="EndsAtTags">
                         <param name="item" value="$PARAM[item]"/>
                     </include>
                     <include content="Tag">
                         <param name="label" value="$INFO[$PARAM[item].Genre]"/>
-                        <param name="visible" value="!$PARAM[tech] + !String.IsEmpty($PARAM[item].Genre)"/>
+                        <param name="visible" value="[!$PARAM[tech] | String.IsEqual($PARAM[item].DBType,musicvideo)] + !String.IsEmpty($PARAM[item].Genre)"/>
                     </include>
                     <include content="Tag">
                         <param name="label" value="$PARAM[techlabel]"/>
@@ -1233,6 +1243,7 @@
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),system)">9610</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),search)">9750</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),music)">9850</ondown>
+        <ondown condition="String.IsEqual(Window(Home).Property(nc.page),musicvideos)">9950</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),movies) + String.IsEqual(Skin.String(nc.movies.spotlight),off)">9410</ondown>
         <ondown condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + String.IsEqual(Skin.String(SpotlightSource),off)">9210</ondown>
         <ondown>9050</ondown>
@@ -1332,10 +1343,26 @@
                 <param name="visible" value="!Skin.HasSetting(nc.menu.hide.music) + Library.HasContent(music)"/>
             </include>
             <include content="TabGap">
+                <param name="id" value="9121"/>
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+                <param name="visible" value="$EXP[PageShownMusicVideos] + [$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic]]"/>
+            </include>
+            <!-- music videos: only with music videos in the video library -->
+            <include content="MenuButton">
+                <param name="id" value="9120"/>
+                <param name="label" value="$LOCALIZE[31482]"/>
+                <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),musicvideos)"/>
+                <param name="onfocus" value="SetProperty(nc.page,musicvideos,home)"/>
+                <!-- OK opens all of them in the video library, as the spotlight's button (9954) -->
+                <param name="onclick" value="ActivateWindow(Videos,videodb://musicvideos/titles/,return)"/>
+                <param name="visible" value="$EXP[PageShownMusicVideos]"/>
+            </include>
+            <include content="TabGap">
                 <param name="id" value="9117"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
-                <param name="visible" value="$EXP[PageShownSearch] + [$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic]]"/>
+                <param name="visible" value="$EXP[PageShownSearch] + [$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownMusicVideos]]"/>
             </include>
             <include content="MenuButton">
                 <param name="id" value="9104"/>
@@ -2033,8 +2060,9 @@
             <onfocus condition="String.IsEmpty(Window(Home).Property(nc.quick.from)) + String.IsEqual(Window(Home).Property(nc.page),shows)">SetFocus(9103)</onfocus>
             <onfocus condition="String.IsEmpty(Window(Home).Property(nc.quick.from)) + String.IsEqual(Window(Home).Property(nc.page),search)">SetFocus(9104)</onfocus>
             <onfocus condition="String.IsEmpty(Window(Home).Property(nc.quick.from)) + String.IsEqual(Window(Home).Property(nc.page),music)">SetFocus(9107)</onfocus>
+            <onfocus condition="String.IsEmpty(Window(Home).Property(nc.quick.from)) + String.IsEqual(Window(Home).Property(nc.page),musicvideos)">SetFocus(9120)</onfocus>
             <onfocus condition="String.IsEmpty(Window(Home).Property(nc.quick.from)) + String.IsEqual(Window(Home).Property(nc.page),system)">SetFocus(9601)</onfocus>
-            <onfocus condition="String.IsEmpty(Window(Home).Property(nc.quick.from)) + ![String.IsEqual(Window(Home).Property(nc.page),movies) | String.IsEqual(Window(Home).Property(nc.page),shows) | String.IsEqual(Window(Home).Property(nc.page),search) | String.IsEqual(Window(Home).Property(nc.page),music) | String.IsEqual(Window(Home).Property(nc.page),system)]">SetFocus(9101)</onfocus>
+            <onfocus condition="String.IsEmpty(Window(Home).Property(nc.quick.from)) + ![String.IsEqual(Window(Home).Property(nc.page),movies) | String.IsEqual(Window(Home).Property(nc.page),shows) | String.IsEqual(Window(Home).Property(nc.page),search) | String.IsEqual(Window(Home).Property(nc.page),music) | String.IsEqual(Window(Home).Property(nc.page),musicvideos) | String.IsEqual(Window(Home).Property(nc.page),system)]">SetFocus(9101)</onfocus>
             <onfocus>ClearProperty(nc.quick.from,home)</onfocus>
             <onup>9100</onup>
             <ondown>9100</ondown>

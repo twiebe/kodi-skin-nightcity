@@ -293,8 +293,10 @@ def slots_include(page):
     return out
 
 
-# the rows of the Music page (MusicRows in Includes_Music.xml): groups 9811 to 9815
+# the rows of the Music page (MusicRows in Includes_Music.xml): groups 9811 to 9815, and of the
+# Music videos page (MusicVideoRows in Includes_MusicVideos.xml): groups 9911 to 9915
 MUSIC_ROWS = 5
+MUSICVIDEO_ROWS = 5
 
 
 # a page's list of its shown rows, which numbers them (row_numbers)
@@ -321,8 +323,8 @@ def counter_include(page):
 def row_numbers():
     """Number of each row of the pages of Home: 1 + the rows above it that are shown. A shown row
     is a visible row group (an empty slot is a hidden group, a row without items hides itself).
-    Home, Movies and Shows: the row's place in the page's counter list. Music (5 rows):
-    RowsShown_music_<n>_<k>, exactly k of the first n rows are shown."""
+    Home, Movies and Shows: the row's place in the page's counter list. Music and Music videos
+    (5 rows each): RowsShown_<page>_<n>_<k>, exactly k of the first n rows are shown."""
     out = ['    <!-- Row numbers (pink, in front of the headings): a row counts the shown rows above',
            '         it; the spotlight is 00 and has no heading, so the first shown row is 01 -->']
     for page in PAGES:
@@ -333,7 +335,8 @@ def row_numbers():
                     COUNTER[page], k, n, k + 1))
             out.append('        <value>{:02d}</value>'.format(n))
             out.append('    </variable>')
-    groups = {'music': ['981{}'.format(n) for n in range(1, MUSIC_ROWS + 1)]}
+    groups = {'music': ['981{}'.format(n) for n in range(1, MUSIC_ROWS + 1)],
+              'musicvideos': ['991{}'.format(n) for n in range(1, MUSICVIDEO_ROWS + 1)]}
     for page, ids in groups.items():
         for n, group in enumerate(ids[:-1], 1):
             for k in range(n + 1):

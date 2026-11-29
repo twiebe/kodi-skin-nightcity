@@ -68,6 +68,7 @@ BEFORE = {
     ('Includes_Home.xml', '#4'): ('394', '497', '1400', '54', '16'),
     ('Includes_Home.xml', '9100'): ('-18', '22', '1500', '44', '0'),
     ('Includes_Music.xml', '9850'): ('384', '490', '1400', '54', '16'),
+    ('Includes_MusicVideos.xml', '9950'): ('584', '490', '1280', '54', '16'),
     ('Includes_Player.xml', '#2'): ('12', '56', '576', '364', '0'),
     ('Includes_Settings.xml', '$PARAM[id]'): ('560', '100', '1240', '$PARAM[height]', '0'),
     ('MusicOSD.xml', '600'): ('64', '590', '1000', '54', '12'),

@@ -187,6 +187,18 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "wszystkie albumy"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "teledyski"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Nowe teledyski"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "wszystkie teledyski"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "w trakcie oglądania"

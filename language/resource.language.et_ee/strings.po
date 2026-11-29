@@ -187,6 +187,18 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "kõik albumid"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "muusikavideod"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Uued muusikavideod"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "kõik muusikavideod"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "pooleli"

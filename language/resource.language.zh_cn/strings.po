@@ -187,6 +187,18 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "所有专辑"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "音乐视频"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "新音乐视频"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "所有音乐视频"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "观看中"

@@ -665,7 +665,8 @@ def test_home_footer_names_where_down_leads():
     assert values[0] == ('Control.HasFocus(9109)', '$LOCALIZE[31320]')
     assert ('String.IsEqual({},movies) + String.IsEqual(Skin.String(nc.movies.spotlight),off)'.format(PAGE), '$LOCALIZE[31224]') in values
     assert ('String.IsEqual({},shows) + String.IsEqual(Skin.String(nc.shows.spotlight),off)'.format(PAGE), '$LOCALIZE[31224]') in values
-    assert ('String.IsEqual({0},movies) | String.IsEqual({0},shows) | String.IsEqual({0},music)'.format(PAGE), '$LOCALIZE[31100]') in values
+    assert ('String.IsEqual({0},movies) | String.IsEqual({0},shows) | String.IsEqual({0},music) | String.IsEqual({0},musicvideos)'.format(PAGE),
+            '$LOCALIZE[31100]') in values
     assert ('String.IsEqual({},search)'.format(PAGE), '$LOCALIZE[31141]') in values
     assert ('String.IsEqual({},system)'.format(PAGE), '$LOCALIZE[5]') in values
     assert values[-2:] == [('String.IsEqual(Skin.String(SpotlightSource),off)', '$LOCALIZE[31224]'), (None, '$LOCALIZE[31100]')]
@@ -675,14 +676,16 @@ def test_home_footer_names_where_down_leads():
 
 def test_home_footer_names_ok_on_the_tabs_and_the_icon():
     """Right of Down, while its tab has the focus (DESIGN.md: the hint that follows the focus
-    stands right): OK opens all movies, all shows or all albums, on the quick menu's icon the
+    stands right): OK opens all movies, all shows, all albums or all music videos, on the quick menu's icon the
     settings."""
     assert _variable('HintHomeOk') == [
         ('Control.HasFocus(9102)', '   {} $LOCALIZE[31101]'.format(KEY.format(OK))),
         ('Control.HasFocus(9103)', '   {} $LOCALIZE[31102]'.format(KEY.format(OK))),
         ('Control.HasFocus(9107)', '   {} $LOCALIZE[31481]'.format(KEY.format(OK))),
+        ('Control.HasFocus(9120)', '   {} $LOCALIZE[31484]'.format(KEY.format(OK))),
         ('Control.HasFocus(9109)', '   {} $LOCALIZE[5]'.format(KEY.format(OK)))]
-    assert (_string('31101'), _string('31102'), _string('31481')) == ('all movies', 'all shows', 'all albums')
+    assert (_string('31101'), _string('31102'), _string('31481'), _string('31484')) == (
+        'all movies', 'all shows', 'all albums', 'all music videos')
 
 
 def test_ok_on_movies_and_shows_opens_all_of_them():

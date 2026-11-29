@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Music videos: the Music videos page of Home (spotlight of random music videos, rows of music
+     videos, artists and genres), its 16:9 cards and their clicks. Built like the Music page
+     (Includes_Music.xml): fixed rows, its own spotlight list 9005. Shown only while the video
+     library has music videos. The library window is MyVideoNav.xml with musicvideos content. -->
+<includes>
+    <!-- A 16:9 card of the page: the video's thumb (an artist's fanart, else its photo), the
+         title under it and the artist under that. A card without art shows the play or folder
+         symbol, as every card. -->
+    <include name="MusicVideoCard">
+        <param name="image"/>
+        <param name="dim" default="false"/>
+        <param name="focused" default="false"/>
+        <param name="noart" default="String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart))"/>
+        <definition>
+            <include content="CutCard">
+                <param name="width" value="400"/>
+                <param name="height" value="225"/>
+                <param name="mask" value="ui/mask_400x225.png"/>
+                <param name="glowwidth" value="448"/>
+                <param name="glowheight" value="273"/>
+                <param name="image" value="$PARAM[image]"/>
+                <param name="dim" value="$PARAM[dim]"/>
+                <param name="focused" value="$PARAM[focused]"/>
+                <include content="CardExtras">
+                    <param name="textwidth" value="368"/>
+                    <param name="textheight" value="193"/>
+                    <param name="linetop" value="209"/>
+                    <param name="linewidth" value="376"/>
+                    <param name="dotsleft" value="128"/>
+                    <param name="dotstop" value="76"/>
+                    <param name="noart" value="$PARAM[noart]"/>
+                    <param name="iconleft" value="164"/>
+                    <param name="icontop" value="76"/>
+                    <param name="label" value="false"/>
+                </include>
+                <control type="label">
+                    <top>236</top>
+                    <width>400</width>
+                    <height>32</height>
+                    <font>font_small</font>
+                    <textcolor>text_dim</textcolor>
+                    <selectedcolor>text_dim</selectedcolor>
+                    <label>$VAR[MusicVideoCardTitle]</label>
+                </control>
+                <control type="label">
+                    <top>268</top>
+                    <width>400</width>
+                    <height>28</height>
+                    <font>font_tiny</font>
+                    <textcolor>text_mute</textcolor>
+                    <selectedcolor>text_mute</selectedcolor>
+                    <label>$INFO[ListItem.Artist]</label>
+                    <visible>String.IsEqual(ListItem.DBType,musicvideo)</visible>
+                </control>
+            </include>
+        </definition>
+    </include>
+
+    <!-- OK on a card: a music video plays (it is watched, not read), an artist opens the library
+         on that artist's videos, a genre on that genre's. Info opens a video's info page. -->
+    <include name="MusicVideoClick">
+        <onclick condition="String.IsEqual(ListItem.DBType,musicvideo) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,play:musicvideo:$INFO[ListItem.DBID]:resume:home)</onclick>
+        <onclick condition="String.StartsWith(ListItem.FolderPath,videodb://musicvideos/artists/)">ActivateWindow(Videos,videodb://musicvideos/titles/?artistid=$INFO[ListItem.DBID],return)</onclick>
+        <onclick condition="String.StartsWith(ListItem.FolderPath,videodb://musicvideos/genres/)">ActivateWindow(Videos,$INFO[ListItem.FolderPath],return)</onclick>
+    </include>
+
+    <!-- The rows of the Music videos page, one at a time like every page (RowBox with the 16:9
+         card); numbered like the Music page's (RowNumber_musicvideos_<n>) -->
+    <include name="MusicVideoRows">
+        <include content="RowBox">
+            <param name="id" value="9901"/>
+            <param name="loader" value="9901"/>
+            <param name="group" value="9911"/>
+            <param name="header" value="NumberedRowHeader"/>
+            <param name="num" value="$VAR[RowNumber_musicvideos_1]"/>
+            <param name="up" value="9950"/>
+            <param name="down" value="9912"/>
+            <param name="label" value="$LOCALIZE[31483]"/>
+            <param name="content1" value="videodb://recentlyaddedmusicvideos/"/>
+            <param name="click" value="MusicVideoClick"/>
+            <param name="card" value="MusicVideoCard"/>
+            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+            <param name="art" value="$VAR[MusicVideoArt]"/>
+            <param name="noart" value="$EXP[MusicVideoNoArt]"/>
+        </include>
+        <!-- empties once all are watched: its loader stays visible while the row is hidden -->
+        <include content="RowBox">
+            <param name="id" value="9902"/>
+            <param name="loader" value="9922"/>
+            <param name="wait" value="true"/>
+            <param name="group" value="9912"/>
+            <param name="header" value="NumberedRowHeader"/>
+            <param name="num" value="$VAR[RowNumber_musicvideos_2]"/>
+            <param name="up" value="9911"/>
+            <param name="down" value="9913"/>
+            <param name="label" value="$LOCALIZE[16101]"/>
+            <param name="content1" value="special://skin/playlists/MusicVideoUnwatched.xsp"/>
+            <param name="click" value="MusicVideoClick"/>
+            <param name="card" value="MusicVideoCard"/>
+            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+            <param name="art" value="$VAR[MusicVideoArt]"/>
+            <param name="noart" value="$EXP[MusicVideoNoArt]"/>
+        </include>
+        <include content="RowBox">
+            <param name="id" value="9903"/>
+            <param name="loader" value="9903"/>
+            <param name="group" value="9913"/>
+            <param name="header" value="NumberedRowHeader"/>
+            <param name="num" value="$VAR[RowNumber_musicvideos_3]"/>
+            <param name="up" value="9912"/>
+            <param name="down" value="9914"/>
+            <param name="label" value="$LOCALIZE[31403]"/>
+            <param name="content1" value="videodb://musicvideos/artists/"/>
+            <param name="limit" value="50"/>
+            <param name="click" value="MusicVideoClick"/>
+            <param name="card" value="MusicVideoCard"/>
+            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+            <param name="art" value="$VAR[MusicVideoArt]"/>
+            <param name="noart" value="$EXP[MusicVideoNoArt]"/>
+        </include>
+        <!-- the videos of the artist the spotlight showed when Down went into the rows -->
+        <include content="RowBox">
+            <param name="id" value="9904"/>
+            <param name="loader" value="9924"/>
+            <param name="wait" value="true"/>
+            <param name="group" value="9914"/>
+            <param name="header" value="NumberedRowHeader"/>
+            <param name="num" value="$VAR[RowNumber_musicvideos_4]"/>
+            <param name="up" value="9913"/>
+            <param name="down" value="9915"/>
+            <param name="label" value="$LOCALIZE[31408] $INFO[Window(Home).Property(nc.mv.artist)]"/>
+            <param name="content1" value="$VAR[MusicVideoMoreBy]"/>
+            <param name="click" value="MusicVideoClick"/>
+            <param name="card" value="MusicVideoCard"/>
+            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+            <param name="art" value="$VAR[MusicVideoArt]"/>
+            <param name="noart" value="$EXP[MusicVideoNoArt]"/>
+        </include>
+        <include content="RowBox">
+            <param name="id" value="9905"/>
+            <param name="loader" value="9905"/>
+            <param name="group" value="9915"/>
+            <param name="header" value="NumberedRowHeader"/>
+            <param name="num" value="$VAR[RowNumber_musicvideos_5]"/>
+            <param name="up" value="9914"/>
+            <param name="label" value="$LOCALIZE[31404]"/>
+            <param name="content1" value="videodb://musicvideos/genres/"/>
+            <param name="limit" value="50"/>
+            <param name="click" value="MusicVideoClick"/>
+            <param name="card" value="MusicVideoCard"/>
+            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+            <param name="art" value="$VAR[MusicVideoArt]"/>
+            <param name="noart" value="$EXP[MusicVideoNoArt]"/>
+        </include>
+    </include>
+
+    <!-- Off-screen loaders of the rows that can empty and fill again (WidgetLoader): unwatched,
+         and "more by", which has no artist until Down first went into the rows -->
+    <include name="MusicVideoLoaders">
+        <include content="WidgetLoader">
+            <param name="id" value="9922"/>
+            <param name="content1" value="special://skin/playlists/MusicVideoUnwatched.xsp"/>
+        </include>
+        <include content="WidgetLoader">
+            <param name="id" value="9924"/>
+            <param name="content1" value="$VAR[MusicVideoMoreBy]"/>
+        </include>
+    </include>
+
+    <!-- The picture of a card: a video's thumb, else its fanart; an artist's fanart (wide), else
+         its photo; a genre has none -->
+    <variable name="MusicVideoArt">
+        <value condition="String.IsEqual(ListItem.DBType,musicvideo) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value>$INFO[ListItem.Art(thumb)]</value>
+    </variable>
+    <!-- a video by its title (Kodi's label in the library is "title - artist"), else the label -->
+    <variable name="MusicVideoCardTitle">
+        <value condition="String.IsEqual(ListItem.DBType,musicvideo) + !String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+        <value>$INFO[ListItem.Label]</value>
+    </variable>
+    <expression name="MusicVideoNoArt">String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart))</expression>
+    <!-- the videos of the spotlight's artist, by name (Kodi's list item has no artist id): the
+         artist the spotlight showed when Down left its buttons (nc.mv.artist), so the row does not
+         reload under the eyes each time the spotlight turns -->
+    <variable name="MusicVideoMoreBy">
+        <value condition="!String.IsEmpty(Window(Home).Property(nc.mv.artist))">videodb://musicvideos/titles/?xsp={"rules":{"and":[{"field":"artist","operator":"is","value":["$INFO[Window(Home).Property(nc.mv.artist)]"]}]},"type":"musicvideos"}</value>
+    </variable>
+
+    <!-- The cursor is on a music video of a row: the hero shows that card (MusicVideoFollowHero)
+         and the rotation stands. Anywhere else, also on an artist or genre, the spotlight is its
+         random self. -->
+    <expression name="MusicVideoFollows">ControlGroup(9910).HasFocus() + String.IsEqual(ListItem.DBType,musicvideo)</expression>
+
+    <!-- What the hero shows of a music video: its 16:9 thumb on the left, the artist in the
+         kicker, the title, year, genre, album and length as tags, the plot. item: the list item
+         (Container(9005).ListItem for the spotlight, ListItem for a card). -->
+    <include name="MusicVideoHeroBody">
+        <param name="item"/>
+        <param name="titleid"/>
+        <param name="fade" default="true"/>
+        <definition>
+            <control type="group">
+                <left>64</left>
+                <top>116</top>
+                <include content="CutCard">
+                    <param name="width" value="480"/>
+                    <param name="height" value="270"/>
+                    <param name="mask" value="ui/mask_480x270.png"/>
+                    <param name="glowwidth" value="528"/>
+                    <param name="glowheight" value="318"/>
+                    <param name="image" value="$INFO[$PARAM[item].Art(thumb)]"/>
+                    <param name="fadetime" value="400"/>
+                </include>
+            </control>
+            <include content="Kicker">
+                <param name="label" value="$INFO[$PARAM[item].Artist]"/>
+                <param name="left" value="584"/>
+                <param name="top" value="116"/>
+            </include>
+            <include content="GlitchTitle">
+                <param name="id" value="$PARAM[titleid]"/>
+                <param name="label" value="$INFO[$PARAM[item].Label]"/>
+                <param name="left" value="584"/>
+                <param name="top" value="160"/>
+                <param name="width" value="1272"/>
+            </include>
+            <control type="grouplist">
+                <left>584</left>
+                <top>272</top>
+                <width>1272</width>
+                <height>36</height>
+                <orientation>horizontal</orientation>
+                <itemgap>10</itemgap>
+                <include content="Tag">
+                    <param name="label" value="$INFO[$PARAM[item].Year]"/>
+                    <param name="visible" value="!String.IsEmpty($PARAM[item].Year)"/>
+                </include>
+                <include content="Tag">
+                    <param name="label" value="$INFO[$PARAM[item].Genre]"/>
+                    <param name="visible" value="!String.IsEmpty($PARAM[item].Genre)"/>
+                </include>
+                <include content="Tag">
+                    <param name="label" value="$INFO[$PARAM[item].Duration]"/>
+                    <param name="visible" value="!String.IsEmpty($PARAM[item].Duration)"/>
+                </include>
+                <include content="Tag">
+                    <param name="label" value="$INFO[$PARAM[item].Album]"/>
+                    <param name="visible" value="!String.IsEmpty($PARAM[item].Album) + !String.IsEqual($PARAM[item].Album,$PARAM[item].Label)"/>
+                </include>
+            </control>
+            <control type="textbox">
+                <left>584</left>
+                <top>330</top>
+                <width>1000</width>
+                <height>116</height>
+                <font>font_body</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[$PARAM[item].Plot]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Hero of the Music videos page: the spotlight (list 9005, random music videos). Thumb, text
+         and buttons fade in one after the other like the other pages. -->
+    <include name="MusicVideoHero">
+        <control type="group">
+            <visible>!$EXP[MusicVideoFollows]</visible>
+            <include>HeroSwapFade</include>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(nc.page),musicvideos)</visible>
+                <include content="PageFade"/>
+                <include content="MusicVideoHeroBody">
+                    <param name="item" value="Container(9005).ListItem"/>
+                    <param name="titleid" value="9960"/>
+                </include>
+            </control>
+        </control>
+        <!-- 9950: play, info, the library. Left on the first button the video before, right on
+             the last the next one (like the other spotlights). -->
+        <control type="grouplist" id="9950">
+            <left>574</left>
+            <top>480</top>
+            <width>1300</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-4</itemgap>
+            <visible>String.IsEqual(Window(Home).Property(nc.page),musicvideos)</visible>
+            <include content="PageFade">
+                <param name="delay" value="FadeStep2"/>
+            </include>
+            <!-- they act on the spotlight's own video: out of sight while the hero follows a card -->
+            <animation type="Conditional" condition="$EXP[MusicVideoFollows]">
+                <effect type="fade" start="100" end="0" time="HeroSwapTime"/>
+            </animation>
+            <onup>9100</onup>
+            <ondown>SetProperty(nc.mv.artist,"$INFO[Container(9005).ListItem.Artist]",home)</ondown>
+            <ondown>9910</ondown>
+            <onleft>Skin.TimerStart(nc_spot_hold)</onleft>
+            <onleft>Control.Move(9005,-1)</onleft>
+            <onright>Skin.TimerStart(nc_spot_hold)</onright>
+            <onright>Control.Move(9005,1)</onright>
+            <include content="PillButton">
+                <param name="id" value="9952"/>
+                <param name="label" value="▶ $LOCALIZE[31010]"/>
+                <param name="color" value="accent"/>
+                <param name="textcolor" value="accent"/>
+                <param name="onclick" value="NotifyAll(nightcity,play:musicvideo:$INFO[Container(9005).ListItem.DBID]:resume:home)"/>
+            </include>
+            <include content="PillButton">
+                <param name="id" value="9953"/>
+                <param name="label" value="$LOCALIZE[31011]"/>
+                <!-- back from the info page returns here (nc_spot_back, Timers.xml) -->
+                <param name="onclick" value="SetProperty(nc.spot.back,9953,home)"/>
+                <param name="onclick2" value="SetFocus(9005)"/>
+                <onclick>Action(Info)</onclick>
+            </include>
+            <include content="PillButton">
+                <param name="id" value="9954"/>
+                <param name="label" value="$LOCALIZE[31484] »"/>
+                <param name="onclick" value="ActivateWindow(Videos,videodb://musicvideos/titles/,return)"/>
+            </include>
+            <include content="SpotlightMore">
+                <param name="id" value="9955"/>
+            </include>
+        </control>
+    </include>
+
+    <!-- The hero while the cursor is on a music video card (MusicVideoFollows). 9307 is what the
+         rotation reads. It fades like the other pages' (FollowHero). -->
+    <include name="MusicVideoFollowHero">
+        <control type="group" id="9307">
+            <visible>$EXP[MusicVideoFollows]</visible>
+            <include>HeroSwapIn</include>
+            <animation type="WindowOpen" condition="!Player.HasVideo">
+                <effect type="fade" start="0" end="100" time="FadeTime"/>
+            </animation>
+            <include content="MusicVideoHeroBody">
+                <param name="item" value="ListItem"/>
+                <param name="titleid" value="9961"/>
+            </include>
+        </control>
+    </include>
+</includes>

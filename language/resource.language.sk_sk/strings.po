@@ -187,6 +187,18 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "všetky albumy"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "videoklipy"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Nové videoklipy"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "všetky videoklipy"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "rozpozerané"

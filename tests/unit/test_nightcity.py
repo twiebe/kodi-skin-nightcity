@@ -93,6 +93,12 @@ def test_player_open_params_from_start_movie():
         'item': {'movieid': 3}, 'options': {'resume': False}}
 
 
+def test_player_open_params_music_video():
+    """OK on a card of the Music videos page plays it (play:musicvideo:<id>:resume:home)."""
+    assert nightcity.player_open_params('musicvideo', '12', 'resume') == {
+        'item': {'musicvideoid': 12}, 'options': {'resume': True}}
+
+
 class FakeXbmc:
     """Stands in for the xbmc module: conditions in `true` hold, labels come from `labels`."""
     LOGWARNING = 2

@@ -384,7 +384,7 @@ def combos():
         yield skin
 
 
-LOADERS = {'9000', '9001', '9002', '9003', '9721', '9722', '9723', '9724', '9725', '9822'} | \
+LOADERS = {'9000', '9001', '9002', '9003', '9721', '9722', '9723', '9724', '9725', '9822', '9005', '9922', '9924'} | \
           {'{}{}{}'.format(b, kind, n) for b in PAGES.values() for kind in (2, 7) for n in range(1, 13)} | \
           {'9290', '9490', '9590'} | \
           {'{}8{}'.format(b, n) for b in PAGES.values() for n in range(1, 13)}  # row counters; the card of an empty custom row, reached once its list is empty

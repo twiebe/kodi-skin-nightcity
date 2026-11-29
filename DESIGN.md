@@ -183,6 +183,12 @@ The Music page's album spotlight does the same on an album or an artist card, wi
 an album as far as the card has it; a genre leaves it alone. All of it from the library, no online
 lookups, and no ratings since that spotlight has none. Its buttons are out of sight meanwhile.
 
+The Music videos page (only with music videos in the video library) is built like the Music page:
+a spotlight of random music videos (16:9 thumb, the artist as kicker, year, genre, length, album),
+fixed rows of 16:9 cards with the artist under the title, and the same follow on a music video card.
+Music videos are watched, not read: OK on a card plays it, Info opens its page. An artist or a genre
+card opens the video library on that artist's or genre's videos, one level.
+
 Home, movies and shows each have their own spotlight, with its source and change interval. A page
 whose spotlight is off has no hero: its rows start at the top, Down from the menu goes into them, Up
 from the first row back to the menu. A spotlight whose interval is "still" keeps its hero and its

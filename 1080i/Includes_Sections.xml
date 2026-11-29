@@ -2002,6 +2002,45 @@
         <value condition="$EXP[RowsShown_music_4_3]">04</value>
         <value>05</value>
     </variable>
+    <expression name="RowsShown_musicvideos_1_0">!Control.IsVisible(9911)</expression>
+    <expression name="RowsShown_musicvideos_1_1">Control.IsVisible(9911)</expression>
+    <expression name="RowsShown_musicvideos_2_0">[!Control.IsVisible(9912) + $EXP[RowsShown_musicvideos_1_0]]</expression>
+    <expression name="RowsShown_musicvideos_2_1">[Control.IsVisible(9912) + $EXP[RowsShown_musicvideos_1_0]] | [!Control.IsVisible(9912) + $EXP[RowsShown_musicvideos_1_1]]</expression>
+    <expression name="RowsShown_musicvideos_2_2">[Control.IsVisible(9912) + $EXP[RowsShown_musicvideos_1_1]]</expression>
+    <expression name="RowsShown_musicvideos_3_0">[!Control.IsVisible(9913) + $EXP[RowsShown_musicvideos_2_0]]</expression>
+    <expression name="RowsShown_musicvideos_3_1">[Control.IsVisible(9913) + $EXP[RowsShown_musicvideos_2_0]] | [!Control.IsVisible(9913) + $EXP[RowsShown_musicvideos_2_1]]</expression>
+    <expression name="RowsShown_musicvideos_3_2">[Control.IsVisible(9913) + $EXP[RowsShown_musicvideos_2_1]] | [!Control.IsVisible(9913) + $EXP[RowsShown_musicvideos_2_2]]</expression>
+    <expression name="RowsShown_musicvideos_3_3">[Control.IsVisible(9913) + $EXP[RowsShown_musicvideos_2_2]]</expression>
+    <expression name="RowsShown_musicvideos_4_0">[!Control.IsVisible(9914) + $EXP[RowsShown_musicvideos_3_0]]</expression>
+    <expression name="RowsShown_musicvideos_4_1">[Control.IsVisible(9914) + $EXP[RowsShown_musicvideos_3_0]] | [!Control.IsVisible(9914) + $EXP[RowsShown_musicvideos_3_1]]</expression>
+    <expression name="RowsShown_musicvideos_4_2">[Control.IsVisible(9914) + $EXP[RowsShown_musicvideos_3_1]] | [!Control.IsVisible(9914) + $EXP[RowsShown_musicvideos_3_2]]</expression>
+    <expression name="RowsShown_musicvideos_4_3">[Control.IsVisible(9914) + $EXP[RowsShown_musicvideos_3_2]] | [!Control.IsVisible(9914) + $EXP[RowsShown_musicvideos_3_3]]</expression>
+    <expression name="RowsShown_musicvideos_4_4">[Control.IsVisible(9914) + $EXP[RowsShown_musicvideos_3_3]]</expression>
+    <variable name="RowNumber_musicvideos_1">
+        <value>01</value>
+    </variable>
+    <variable name="RowNumber_musicvideos_2">
+        <value condition="$EXP[RowsShown_musicvideos_1_0]">01</value>
+        <value>02</value>
+    </variable>
+    <variable name="RowNumber_musicvideos_3">
+        <value condition="$EXP[RowsShown_musicvideos_2_0]">01</value>
+        <value condition="$EXP[RowsShown_musicvideos_2_1]">02</value>
+        <value>03</value>
+    </variable>
+    <variable name="RowNumber_musicvideos_4">
+        <value condition="$EXP[RowsShown_musicvideos_3_0]">01</value>
+        <value condition="$EXP[RowsShown_musicvideos_3_1]">02</value>
+        <value condition="$EXP[RowsShown_musicvideos_3_2]">03</value>
+        <value>04</value>
+    </variable>
+    <variable name="RowNumber_musicvideos_5">
+        <value condition="$EXP[RowsShown_musicvideos_4_0]">01</value>
+        <value condition="$EXP[RowsShown_musicvideos_4_1]">02</value>
+        <value condition="$EXP[RowsShown_musicvideos_4_2]">03</value>
+        <value condition="$EXP[RowsShown_musicvideos_4_3]">04</value>
+        <value>05</value>
+    </variable>
     <!-- TMDb rows run a plugin: only on their page, 2 s after it came up (Timers.xml), so a
          plugin never starts next to Home's script or another page's TMDb row -->
     <variable name="TmdbTrendingHomeMovies">

@@ -187,6 +187,18 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "tutti gli album"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "video musicali"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Nuovi video musicali"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "tutti i video musicali"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "in corso"

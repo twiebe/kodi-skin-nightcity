@@ -18,7 +18,8 @@ from navigation import load
 PAGES = {'home': ('9210', ['921{}'.format(n) for n in range(1, 13)]),
          'movies': ('9410', ['941{}'.format(n) for n in range(1, 13)]),
          'shows': ('9510', ['951{}'.format(n) for n in range(1, 13)]),
-         'music': ('9810', ['981{}'.format(n) for n in range(1, 6)])}
+         'music': ('9810', ['981{}'.format(n) for n in range(1, 6)]),
+         'musicvideos': ('9910', ['991{}'.format(n) for n in range(1, 6)])}
 NUMBER = re.compile(r'^\[COLOR accent2\]\$VAR\[([^\]]+)\]\[/COLOR\](?:  \[UPPERCASE\].*\[/UPPERCASE\])?$')
 SPOTLIGHT_OFF = {'SpotlightSource': 'off', 'nc.movies.spotlight': 'off', 'nc.shows.spotlight': 'off'}
 # every section in a slot, so the genre rows (tabs instead of a title) are there too
