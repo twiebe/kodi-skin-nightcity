@@ -1546,3 +1546,23 @@ msgstr "Plně"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Jemně"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "přeskočit úvod"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "přeskočit rekapitulaci"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "přeskočit titulky"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "přeskočit upoutávku"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "přeskočit reklamu"

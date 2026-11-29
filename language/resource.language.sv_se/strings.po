@@ -1546,3 +1546,23 @@ msgstr "Full"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Mjuk"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "hoppa över intro"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "hoppa över sammanfattning"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "hoppa över eftertexter"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "hoppa över förhandstitt"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "hoppa över reklam"

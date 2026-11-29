@@ -1546,3 +1546,23 @@ msgstr "Fuld"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Blød"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "spring intro over"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "spring resumé over"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "spring rulletekster over"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "spring forsmag over"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "spring reklame over"

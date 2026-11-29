@@ -1546,3 +1546,23 @@ msgstr "Повністю"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "М'яко"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "пропустити заставку"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "пропустити переказ"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "пропустити титри"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "пропустити анонс"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "пропустити рекламу"

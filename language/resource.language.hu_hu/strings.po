@@ -1546,3 +1546,23 @@ msgstr "Teljes"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Lágy"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "intró átugrása"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "összefoglaló átugrása"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "stáblista átugrása"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "előzetes átugrása"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "reklám átugrása"

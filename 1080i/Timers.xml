@@ -342,6 +342,38 @@
         <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_settings_from),1) | ![!String.IsEmpty(Window(Home).Property(nc.settings.from)) + ![[Window.IsActive(home) + String.IsEqual(Window(Home).Property(nc.page),system)] | ControlGroup(9180).HasFocus() | Window.IsActive(settings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(interfacesettings) | Window.IsActive(pvrsettings) | Window.IsActive(gamesettings) | Window.IsActive(profiles) | Window.IsActive(skinsettings) | Window.IsActive(systeminfo) | Window.IsActive(addonbrowser) | Window.IsActive(addonsettings) | Window.IsActive(addoninformation) | Window.IsActive(eventlog) | Window.IsActive(1170) | Window.IsActive(1160)]]</stop>
         <onstop condition="!String.IsEmpty(Window(Home).Property(nc.settings.from)) + ![[Window.IsActive(home) + String.IsEqual(Window(Home).Property(nc.page),system)] | ControlGroup(9180).HasFocus() | Window.IsActive(settings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(interfacesettings) | Window.IsActive(pvrsettings) | Window.IsActive(gamesettings) | Window.IsActive(profiles) | Window.IsActive(skinsettings) | Window.IsActive(systeminfo) | Window.IsActive(addonbrowser) | Window.IsActive(addonsettings) | Window.IsActive(addoninformation) | Window.IsActive(eventlog) | Window.IsActive(1170) | Window.IsActive(1160)]">ClearProperty(nc.settings.from,home)</onstop>
     </timer>
+    <!-- Run while the playing item is inside a media segment of its kind (Includes_Player.xml
+         SegmentIn*): the skip button of Custom_1155_SkipSegment.xml shows for its first 10 s -->
+    <timer>
+        <name>nc_seg_intro</name>
+        <description>Inside a intro segment</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))</start>
+        <stop>![!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))]</stop>
+    </timer>
+    <timer>
+        <name>nc_seg_recap</name>
+        <description>Inside a recap segment</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))</start>
+        <stop>![!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))]</stop>
+    </timer>
+    <timer>
+        <name>nc_seg_preview</name>
+        <description>Inside a preview segment</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))</start>
+        <stop>![!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))]</stop>
+    </timer>
+    <timer>
+        <name>nc_seg_commercial</name>
+        <description>Inside a commercial segment</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.seg.commercial.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.commercial.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.commercial.end))</start>
+        <stop>![!String.IsEmpty(Window(Home).Property(nc.seg.commercial.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.commercial.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.commercial.end))]</stop>
+    </timer>
+    <timer>
+        <name>nc_seg_outro</name>
+        <description>Inside a outro segment</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.seg.outro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.outro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.outro.end))</start>
+        <stop>![!String.IsEmpty(Window(Home).Property(nc.seg.outro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.outro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.outro.end))]</stop>
+    </timer>
     <!-- begin: custom rows, generated by tools/make_sections.py (custom_timers) -->
     <!-- A custom row of an add-on: runs while the row has its folder (CustomPath_<page>_<n>,
          Includes_Sections.xml), so the next add-on row starts a second later, and its time

@@ -1546,3 +1546,23 @@ msgstr "Complet"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Doux"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "passer l'intro"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "passer le résumé"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "passer le générique"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "passer l'aperçu"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "passer la pub"

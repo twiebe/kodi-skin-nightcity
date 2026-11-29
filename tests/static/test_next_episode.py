@@ -1,11 +1,12 @@
-"""The next episode prompt (Custom_1151_NextEpisode.xml): in an episode's last seconds, while
-another follows in the playlist, a button comes up over the video with the focus, without the
-OSD. OK plays the next episode, Back hides it for this episode."""
+"""The next episode prompt (Custom_1151_NextEpisode.xml): from the start of the credits the add-on
+knows as a media segment, while another episode follows in the playlist, a button comes up over
+the video with the focus, without the OSD. OK plays the next episode, Back hides it; both until
+the next file has started."""
 from conftest import ROOT, parse
 
 SKIN = ROOT / '1080i'
 WINDOW = 'Custom_1151_NextEpisode.xml'
-SHOWN = 'nc.next.hide'
+SHOWN = 'nc.seg.done'
 
 
 def _root():
@@ -30,14 +31,21 @@ def test_prompt_is_a_modal_dialog_kodi_opens_by_its_condition():
     assert root.findtext('defaultcontrol') == '1152'
 
 
-def test_prompt_shows_in_the_last_seconds_before_a_next_episode():
+def test_prompt_shows_only_at_the_credits_the_add_on_knows():
+    """Only with an outro segment (the skin service's copy, nc.seg.outro.start): no chapter name or
+    last 30 s guess, which was never accurate and would overlap an add-on's own skip dialog."""
     visible = _root().findtext('visible')
-    for condition in ('Window.IsActive(fullscreenvideo)', '!Window.IsActive(videoosd)',
-                      'VideoPlayer.Content(episodes)',
-                      'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)',
-                      'Integer.IsLess(Player.TimeRemaining(secs),31)',
-                      '!String.IsEqual(Window(Home).Property({}),Player.FilenameAndPath)'.format(SHOWN)):
-        assert condition in visible, condition
+    outro = 'Window(Home).Property(nc.seg.outro.start)'
+    assert visible == ' + '.join((
+        'Window.IsActive(fullscreenvideo)', '!Window.IsActive(videoosd)', 'VideoPlayer.Content(episodes)',
+        'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)',
+        '!String.IsEmpty({})'.format(outro), 'Integer.IsGreaterOrEqual(Player.Time(secs),{})'.format(outro),
+        # while Kodi switches files the length is 0: no negative countdown
+        'Player.HasDuration', 'Integer.IsGreater(Player.TimeRemaining(secs),0)',
+        'String.IsEmpty(Window(Home).Property({}))'.format(SHOWN)))
+    assert 'ChapterName' not in visible and 'NextEpisodeTime' not in visible
+    expressions = {e.get('name') for e in parse(SKIN / 'Includes_Player.xml').iter('expression')}
+    assert not expressions & {'NextEpisodeTime', 'OutroKnown'}
 
 
 def test_prompt_keys():
@@ -45,8 +53,10 @@ def test_prompt_keys():
     hides the prompt for this file, Left and Right seek as over the video."""
     params, button = _button()
     assert button.text == 'PillButton' or button.get('content') == 'PillButton'
-    assert params['onclick'] == 'Playlist.PlayOffset(video,1)' and button.find('onclick') is None
-    assert _actions(button, 'onback') == [('', 'SetProperty({},$ESCINFO[Player.FilenameAndPath],home)'.format(SHOWN))]
+    # hidden first: Kodi moves on in the playlist at once, this file plays until the next one opened
+    assert params['onclick'] == 'SetProperty({},1,home)'.format(SHOWN)
+    assert params['onclick2'] == 'Playlist.PlayOffset(video,1)' and button.find('onclick') is None
+    assert _actions(button, 'onback') == [('', 'SetProperty({},1,home)'.format(SHOWN))]
     assert _actions(button, 'onleft') == [('', 'Seek(-10)')]
     assert _actions(button, 'onright') == [('', 'Seek(10)')]
     assert _actions(button, 'onup') == [('', 'noop')] and _actions(button, 'ondown') == [('', 'noop')]
@@ -58,3 +68,4 @@ def test_osd_has_no_next_episode_pill_any_more():
     """The prompt replaces it; the OSD's ⏭ plays on to the next chapter or item."""
     osd = (SKIN / 'VideoOSD.xml').read_text(encoding='utf-8')
     assert '31137' not in osd
+

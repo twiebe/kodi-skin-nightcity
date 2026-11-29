@@ -1546,3 +1546,23 @@ msgstr "Поўна"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Мякка"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "прапусціць уступ"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "прапусціць пераказ"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "прапусціць тытры"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "прапусціць анонс"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "прапусціць рэкламу"

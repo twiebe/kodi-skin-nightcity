@@ -1546,3 +1546,23 @@ msgstr "Completo"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Suave"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "saltar intro"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "saltar resumen"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "saltar créditos"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "saltar avance"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "saltar anuncio"

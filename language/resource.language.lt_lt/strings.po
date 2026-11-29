@@ -1546,3 +1546,23 @@ msgstr "Visiškai"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Švelniai"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "praleisti įžangą"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "praleisti santrauką"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "praleisti titrus"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "praleisti anonsą"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "praleisti reklamą"

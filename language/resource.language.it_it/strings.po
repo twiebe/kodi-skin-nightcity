@@ -1546,3 +1546,23 @@ msgstr "Pieno"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Morbido"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "salta intro"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "salta riassunto"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "salta titoli di coda"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "salta anteprima"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "salta pubblicità"

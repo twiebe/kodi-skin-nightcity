@@ -1546,3 +1546,23 @@ msgstr "Voll"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Sanft"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "Intro überspringen"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "Rückblick überspringen"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "Abspann überspringen"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "Vorschau überspringen"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "Werbung überspringen"

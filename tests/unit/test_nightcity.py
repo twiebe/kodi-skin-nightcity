@@ -3711,3 +3711,144 @@ def test_han_form_same_cancelled_or_switched_off_changes_nothing(monkeypatch, fo
     kodi, fake, picked = _font_kodi(monkeypatch, font, {}, pick=pick)
     nightcity.COMMANDS['han_form']()
     assert kodi.font == font and fake.builtins == [] and kodi.notes == []
+
+
+# --- skip buttons for Jellyfin's media segments (Custom_1155_SkipSegment.xml) ------------------
+
+@pytest.mark.parametrize('end, total, has_next, target', [
+    ('135.5', 2520.5, True, ('seek', 135.5)),        # an intro: to its end
+    ('2400', 2520.5, False, ('seek', 2400.0)),        # credits before a scene after them
+    ('2520', 2520.5, False, ('stop', None)),          # credits to the end: stop, as the end would
+    ('2516', 2520.5, True, ('next', None)),           # ... and with an episode after it, play that
+    ('2600', 2520.5, False, ('stop', None)),          # past the end
+    ('', 2520.5, False, None),                        # the add-on cleared it meanwhile
+    ('x', 2520.5, False, None),
+    ('135.5', 0.0, False, ('seek', 135.5)),           # no length known
+])
+def test_segment_skip_target(end, total, has_next, target):
+    """Never a seek into the last seconds: the file would end while the seek runs (a frozen
+    player was reported after the add-on's own skip did that)."""
+    assert nightcity.segment_skip_target(end, total, has_next) == target
+
+
+class FakeSkipPlayer:
+    def __init__(self, total):
+        self.total, self.calls = total, []
+
+    def getTotalTime(self):
+        return self.total
+
+    def seekTime(self, seconds):
+        self.calls.append(('seek', seconds))
+
+    def stop(self):
+        self.calls.append(('stop',))
+
+
+def _skip(monkeypatch, properties, total, true=()):
+    import types
+    player = FakeSkipPlayer(total)
+    fake = FakeXbmc(set(true), {})
+    fake.Player = lambda: player
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_home', lambda: types.SimpleNamespace(getProperty=lambda key: properties.get(key, '')))
+    return player, fake
+
+
+def test_segment_skip_seeks_to_the_end_of_the_intro(monkeypatch):
+    player, fake = _skip(monkeypatch, {'nc.seg.intro.end': '135.5'}, 2520.5)
+    nightcity.COMMANDS['segment_skip']('intro')
+    assert player.calls == [('seek', 135.5)] and fake.builtins == []
+
+
+def test_segment_skip_of_credits_to_the_end_plays_the_next_episode(monkeypatch):
+    player, fake = _skip(monkeypatch, {'nc.seg.outro.end': '2520'}, 2520.5,
+                         true={nightcity.NEXT_IN_PLAYLIST})
+    nightcity.COMMANDS['segment_skip']('outro')
+    assert player.calls == [] and fake.builtins == ['Playlist.PlayOffset(video,1)']
+
+
+def test_segment_skip_of_credits_of_the_last_episode_stops(monkeypatch):
+    player, fake = _skip(monkeypatch, {'nc.seg.outro.end': '2520'}, 2520.5)
+    nightcity.COMMANDS['segment_skip']('outro')
+    assert player.calls == [('stop',)]
+
+
+def test_segment_skip_of_an_unknown_kind_does_nothing(monkeypatch):
+    player, fake = _skip(monkeypatch, {'nc.seg.intro.end': '135.5'}, 2520.5)
+    nightcity.COMMANDS['segment_skip']('nonsense')
+    assert player.calls == [] and fake.builtins == []
+
+
+def test_service_tells_jellyfin_the_skin_shows_the_skip_buttons():
+    props = {}
+    import types
+    home = types.SimpleNamespace(setProperty=props.__setitem__)
+    nightcity.segments_skin(home, 'skin.nightcity')
+    assert props == {'segments.skin': 'skin.nightcity'}
+
+
+
+def _home_with(props):
+    home = FakeHome()
+    home.props.update(props)
+    return home
+
+
+@pytest.mark.parametrize('method, copy, hidden', [
+    ('Player.OnPlay', False, True),       # the next file starts: the item before's segments go
+    ('Player.OnAVStart', True, False),     # it has started: hidden buttons and the prompt may come back
+    ('Player.OnStop', False, False),
+    ('Player.OnPause', True, True),
+])
+def test_player_notice(method, copy, hidden):
+    home = _home_with({'nc.seg.outro.start': '525', 'nc.seg.outro.end': '600', 'nc.seg.done': '1',
+                       'nc.seg.hide.intro': '1'})
+    nightcity.player_notice(home, method)
+    assert ('nc.seg.outro.start' in home.props, 'nc.seg.outro.end' in home.props) == (copy, copy)
+    assert ('nc.seg.done' in home.props, 'nc.seg.hide.intro' in home.props) == (hidden, hidden)
+
+
+def test_segments_accept_copies_what_the_add_on_set(monkeypatch):
+    logged = []
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO = 1
+    fake.log = lambda message, level=0: logged.append(message)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    home = _home_with({'segments.provider': 'plugin.video.jellyfin', 'segments.item': 'abc',
+                       'segments.intro.start': '5',
+                       'segments.intro.end': '40.5', 'segments.outro.start': '525',
+                       # an end without a start counts as nothing
+                       'segments.recap.end': '9',
+                       # the item before's, left in the copy
+                       'nc.seg.preview.start': '1', 'nc.seg.preview.end': '2'})
+    assert nightcity.segments_accept(home, 'plugin.video.jellyfin') == ['intro 5-40.5']
+    copy = {k: v for k, v in home.props.items() if k.startswith('nc.seg.')}
+    assert copy == {'nc.seg.intro.start': '5', 'nc.seg.intro.end': '40.5'}
+    # a user's log tells why no skip button or prompt came up
+    assert logged == ['nightcity: segments of plugin.video.jellyfin item abc: intro 5-40.5']
+
+
+def test_segments_accept_logs_none(monkeypatch):
+    logged = []
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO = 1
+    fake.log = lambda message, level=0: logged.append(message)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    assert nightcity.segments_accept(FakeHome()) == []
+    assert logged == ['nightcity: segments of - item -: none']
+
+
+def test_segments_accept_takes_only_the_provider_s(monkeypatch):
+    """Another add-on's notification leaves the copy alone: the segments are not its."""
+    logged = []
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO = 1
+    fake.log = lambda message, level=0: logged.append(message)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    home = _home_with({'segments.provider': 'plugin.video.plexkodiconnect', 'segments.intro.start': '5',
+                       'segments.intro.end': '40', 'nc.seg.outro.start': '525', 'nc.seg.outro.end': '600'})
+    assert nightcity.segments_accept(home, 'plugin.video.jellycon') is None
+    assert home.props['nc.seg.outro.start'] == '525' and 'nc.seg.intro.start' not in home.props
+    assert logged == ["nightcity: segments from plugin.video.jellycon ignored, they are plugin.video.plexkodiconnect's"]
+    assert nightcity.segments_accept(home, 'plugin.video.plexkodiconnect') == ['intro 5-40']

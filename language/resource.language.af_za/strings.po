@@ -1546,3 +1546,23 @@ msgstr "Vol"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Sag"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "slaan intro oor"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "slaan opsomming oor"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "slaan aftitels oor"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "slaan voorskou oor"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "slaan advertensie oor"
