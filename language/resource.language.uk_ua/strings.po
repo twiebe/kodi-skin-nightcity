@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Натисніть, щоб відкрити першу сторінку Головної. Утримуйте для швидкого меню."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Шрифти для всіх мов (експериментально)"
+msgid "Fonts for all languages"
+msgstr "Шрифти для всіх мов"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Потрібне шрифтове доповнення цього регіону, його не встановлено."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Потрібне шрифтове доповнення цієї форми, його не встановлено."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "назад"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Японські форми"
+msgid "Japanese"
+msgstr "Японська"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "Традиційна китайська"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Показує текст у писемностях, яких немає у шрифті оболонки, наприклад китайську, японську, корейську та рідкісні кириличні літери, замість порожніх квадратів. Латинський текст виглядає як раніше. Вибір задає форму китайських ієрогліфів. Потрібне шрифтове доповнення розміром близько 40 МБ, його запропонують установити."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Показує текст у писемностях, яких немає у шрифті оболонки, наприклад китайську, японську, корейську та рідкісні кириличні літери, замість порожніх квадратів. Латинський текст виглядає як раніше. Потрібне шрифтове доповнення розміром близько 40 МБ, його запропонують установити."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity усі мови (спрощена китайська)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity усі мови (традиційна китайська)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Форма ханьських ієрогліфів"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Кожна форма показує всі мови. Відрізняється лише написання деяких ієрогліфів, спільних для китайської та японської: виберіть ту, яку читаєте."
 
 msgctxt "#31787"
 msgid "Tint artwork"

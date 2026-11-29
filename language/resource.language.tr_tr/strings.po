@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Ana sayfanın ilk sayfası için bas. Hızlı menü için basılı tut."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Tüm diller için yazı tipleri (deneysel)"
+msgid "Fonts for all languages"
+msgstr "Tüm diller için yazı tipleri"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Bu bölgenin yazı tipi eklentisi gerekiyor, ancak yüklü değil."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Bu biçimin yazı tipi eklentisi gerekiyor, ancak yüklü değil."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "geri"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japon biçimleri"
+msgid "Japanese"
+msgstr "Japonca"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "Geleneksel Çince"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Kaplama yazı tipinde olmayan yazı sistemlerini (Çince, Japonca, Korece ve daha nadir Kiril harfleri gibi) boş kutular yerine gösterir. Latin metin eskisi gibi görünür. Seçim, Çince karakterlerin biçimini belirler. Yaklaşık 40 MB’lık bir yazı tipi eklentisi gerekir; yüklenmesi önerilir."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Kaplama yazı tipinde olmayan yazı sistemlerini (Çince, Japonca, Korece ve daha nadir Kiril harfleri gibi) boş kutular yerine gösterir. Latin metin eskisi gibi görünür. Yaklaşık 40 MB’lık bir yazı tipi eklentisi gerekir; yüklenmesi önerilir."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity tüm diller (Basitleştirilmiş Çince)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity tüm diller (Geleneksel Çince)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Han karakterlerinin biçimi"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Her biçim tüm dilleri gösterir. Yalnızca Çince ve Japoncanın ortak kullandığı bazı karakterlerin şekli farklıdır: okuduğunuzu seçin."
 
 msgctxt "#31787"
 msgid "Tint artwork"

@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Tryk for den første side af Hjem. Hold for hurtigmenuen."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Skrifttyper til alle sprog (eksperimentel)"
+msgid "Fonts for all languages"
+msgstr "Skrifttyper til alle sprog"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Kræver skrifttype-tilføjelsen til denne region, som ikke er installeret."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Kræver skrifttype-tilføjelsen til denne form, som ikke er installeret."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "tilbage"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japanske former"
+msgid "Japanese"
+msgstr "Japansk"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "Traditionelt kinesisk"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Viser tekst i skriftsystemer, som skinnets skrifttype mangler, f.eks. kinesisk, japansk, koreansk og sjældnere kyrilliske bogstaver, i stedet for tomme firkanter. Latinsk tekst ser ud som før. Valget bestemmer formen på de kinesiske tegn. Kræver en skrifttype-tilføjelse på omkring 40 MB, som tilbydes til installation."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Viser tekst i skriftsystemer, som skinnets skrifttype mangler, f.eks. kinesisk, japansk, koreansk og sjældnere kyrilliske bogstaver, i stedet for tomme firkanter. Latinsk tekst ser ud som før. Kræver en skrifttype-tilføjelse på omkring 40 MB, som tilbydes til installation."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity alle sprog (forenklet kinesisk)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity alle sprog (traditionelt kinesisk)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Form på han-tegn"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Hver form viser alle sprog. Kun formen på nogle tegn, som kinesisk og japansk deler, er forskellig: vælg den, du læser."
 
 msgctxt "#31787"
 msgid "Tint artwork"

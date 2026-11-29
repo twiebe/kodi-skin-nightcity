@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "押すとホームの最初のページへ。長押しでクイックメニューを開きます。"
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "すべての言語のフォント（実験的）"
+msgid "Fonts for all languages"
+msgstr "すべての言語のフォント"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "この地域のフォントアドオンが必要ですが、インストールされていません。"
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "この字形のフォントアドオンが必要ですが、インストールされていません。"
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "戻る"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "日本の字形"
+msgid "Japanese"
+msgstr "日本語"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "繁体字中国語"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "スキンのフォントにない文字（中国語、日本語、韓国語、まれなキリル文字など）を、空の四角ではなく表示します。ラテン文字の見た目は変わりません。選択によって漢字の字形が決まります。約40 MBのフォントアドオンが必要で、インストールが案内されます。"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "スキンのフォントにない文字（中国語、日本語、韓国語、まれなキリル文字など）を、空の四角ではなく表示します。ラテン文字の見た目は変わりません。約40 MBのフォントアドオンが必要で、インストールが案内されます。"
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity すべての言語 (簡体字中国語)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity すべての言語 (繁体字中国語)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "漢字の字形"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "どの字形でもすべての言語が表示されます。中国語と日本語で共通する一部の文字の形だけが異なります。読み慣れたものを選んでください。"
 
 msgctxt "#31787"
 msgid "Tint artwork"

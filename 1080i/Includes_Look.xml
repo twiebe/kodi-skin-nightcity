@@ -868,9 +868,10 @@
     </include>
 
     <!-- The appearance group at the end of the skin settings' main menu category: the colour
-         scheme and the Nightcity all languages fontsets of Font.xml -->
+         scheme, the tint and the Nightcity all languages fontsets of Font.xml, with room for the
+         form row that shows while they are on (empty at the end of the page while off) -->
     <include name="LookAppearanceRows">
-        <height>229</height>
+        <height>281</height>
     </include>
     <!-- the colour schemes that can tint the artwork (Variables.xml ArtTint) -->
     <expression name="ArtTintable">String.IsEqual(Skin.CurrentColourTheme,amberphosphor) | String.IsEqual(Skin.CurrentColourTheme,greenphosphor)</expression>

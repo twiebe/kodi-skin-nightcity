@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Paspauskite, kad atidarytumėte pirmąjį Pradžios puslapį. Laikykite greitajam meniu."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Šriftai visoms kalboms (eksperimentinė)"
+msgid "Fonts for all languages"
+msgstr "Šriftai visoms kalboms"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Reikia šio regiono šrifto priedo, kuris neįdiegtas."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Reikia šios formos šrifto priedo, kuris neįdiegtas."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "atgal"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japoniškos formos"
+msgid "Japanese"
+msgstr "Japonų"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "Tradicinė kinų"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Vietoj tuščių langelių rodo tekstą rašto sistemomis, kurių apvalkalo šriftas neturi, pvz., kinų, japonų, korėjiečių ir retesnes kirilicos raides. Lotyniškas tekstas atrodo kaip anksčiau. Pasirinkimas nustato kinų rašmenų formą. Reikia maždaug 40 MB šrifto priedo, kurį pasiūloma įdiegti."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Vietoj tuščių langelių rodo tekstą rašto sistemomis, kurių apvalkalo šriftas neturi, pvz., kinų, japonų, korėjiečių ir retesnes kirilicos raides. Lotyniškas tekstas atrodo kaip anksčiau. Reikia maždaug 40 MB šrifto priedo, kurį pasiūloma įdiegti."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity visos kalbos (supaprastinta kinų)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity visos kalbos (tradicinė kinų)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Hanų rašmenų forma"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Kiekviena forma rodo visas kalbas. Skiriasi tik kai kurių bendrų kinų ir japonų rašmenų forma: pasirinkite tą, kurią skaitote."
 
 msgctxt "#31787"
 msgid "Tint artwork"

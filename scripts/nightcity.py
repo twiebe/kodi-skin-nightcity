@@ -2013,27 +2013,67 @@ def tint_art():
 
 FONT_ADDON = 'resource.font.nightcity.{}'
 ALL_SCRIPTS = 'Nightcity all languages {}'  # the fontsets of Font.xml whose fonts the font add-ons bring
-FONT_REGIONS = [('jp', 31780), ('sc', 31781), ('tc', 31782)]  # the Han forms, and their names
+HAN_FORMS = [('jp', 31780), ('sc', 31781), ('tc', 31782)]  # the forms of the Han characters, and their names
+
+
+def han_form_default(language):
+    """The form of the Han characters for Kodi's language (locale.language): Japanese for
+    Japanese, traditional for Taiwan and Hong Kong, simplified for other Chinese, else Japanese.
+    Every form shows every language, only the shapes of shared characters differ."""
+    code = language.rpartition('.')[2].lower()
+    if code in ('zh_tw', 'zh_hk'):
+        return 'tc'
+    if code.startswith('zh'):
+        return 'sc'
+    return 'jp'
+
+
+def han_form_of(font):
+    """The form of a Nightcity all languages fontset, None for any other fontset (switch off).
+    The fontset is the whole state, so a fontset set before the switch existed keeps its form."""
+    for form, _ in HAN_FORMS:
+        if font == ALL_SCRIPTS.format(form.upper()):
+            return form
+    return None
 
 
 def all_scripts():
-    """Pick the Nightcity all languages fontset of a region of Han forms, or none (skin settings, experimental). Its fonts
-    come from the region's font add-on: missing, Kodi offers to install it (InstallAddon asks and
-    installs before it returns); installed but disabled, it is enabled. Off is the Default
-    fontset. Kodi keeps the fontset under Interface."""
+    """Switch the fonts for all languages on or off (skin settings). On: the Nightcity all
+    languages fontset in the form of Kodi's language; off: the Default fontset. Kodi keeps the
+    fontset under Interface."""
+    import xbmc
+    if han_form_of(_rpc('Settings.GetSettingValue', setting='lookandfeel.font')['value']):
+        _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value='Default')
+        return
+    form = han_form_default(_rpc('Settings.GetSettingValue', setting='locale.language')['value'])
+    _set_han_form(form, xbmc.getLocalizedString(31776))
+
+
+def han_form():
+    """Pick the form of the Han characters of the fonts for all languages (skin settings, only
+    while they are on)."""
+    import xbmc
+    current = han_form_of(_rpc('Settings.GetSettingValue', setting='lookandfeel.font')['value'])
+    if not current:
+        return
+    forms = [f for f, _ in HAN_FORMS]
+    heading = xbmc.getLocalizedString(31810)
+    chosen = _select(heading, [xbmc.getLocalizedString(n) for _, n in HAN_FORMS], forms.index(current))
+    if chosen < 0 or forms[chosen] == current:
+        return
+    _set_han_form(forms[chosen], heading)
+
+
+def _set_han_form(form, heading):
+    """The fontset of a form. Its fonts come from the form's font add-on, the only one asked for:
+    missing, Kodi offers to install it (InstallAddon asks and installs before it returns);
+    installed but disabled, it is enabled. Without it the fontset stays as it was."""
     import xbmc
     import xbmcgui
-    current = _rpc('Settings.GetSettingValue', setting='lookandfeel.font')['value']
-    values = ['Default'] + [ALL_SCRIPTS.format(r.upper()) for r, _ in FONT_REGIONS]
-    labels = [xbmc.getLocalizedString(16039)] + [xbmc.getLocalizedString(n) for _, n in FONT_REGIONS]
-    chosen = _select(xbmc.getLocalizedString(31776), labels, values.index(current) if current in values else 0)
-    if chosen < 0 or values[chosen] == current:
+    if not _font_addon_ready(FONT_ADDON.format(form)):
+        xbmcgui.Dialog().notification(heading, xbmc.getLocalizedString(31777), xbmcgui.NOTIFICATION_WARNING)
         return
-    if chosen and not _font_addon_ready(FONT_ADDON.format(FONT_REGIONS[chosen - 1][0])):
-        xbmcgui.Dialog().notification(xbmc.getLocalizedString(31776), xbmc.getLocalizedString(31777),
-                                      xbmcgui.NOTIFICATION_WARNING)
-        return
-    _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=values[chosen])
+    _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=ALL_SCRIPTS.format(form.upper()))
 
 
 def _font_addon_ready(addon):
@@ -2041,6 +2081,7 @@ def _font_addon_ready(addon):
     try:
         details = _rpc('Addons.GetAddonDetails', addonid=addon, properties=['enabled'])
     except RuntimeError:  # not installed
+        xbmc.log('nightcity: offering {} for install'.format(addon), xbmc.LOGINFO)
         xbmc.executebuiltin('InstallAddon({})'.format(addon), True)
         return xbmc.getCondVisibility('System.HasAddon({})'.format(addon))
     if not details['addon']['enabled']:
@@ -3840,7 +3881,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'back_to_start': back_to_start, 'settings_return': settings_return, 'trailer': trailer,
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
-            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'tint_art': tint_art,
+            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'han_form': han_form, 'tint_art': tint_art,
             'streams_watch': streams_watch, 'section_pick': section_pick, 'home_library': home_library,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,

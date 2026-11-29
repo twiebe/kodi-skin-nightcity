@@ -95,7 +95,7 @@ def test_player_open_params_from_start_movie():
 
 class FakeXbmc:
     """Stands in for the xbmc module: conditions in `true` hold, labels come from `labels`."""
-    LOGWARNING = 2
+    LOGINFO, LOGWARNING = 1, 2
 
     def __init__(self, true, labels):
         self.true, self.labels, self.builtins = true, labels, []
@@ -3602,16 +3602,18 @@ def test_service_notes_its_version_and_sees_an_update(monkeypatch, installed, pe
 
 
 class FakeFontKodi:
-    """Kodi for all_scripts: the font setting and the font add-ons, by id: 'enabled', 'disabled'
-    (missing: not installed); `installable` the ids InstallAddon gets."""
+    """Kodi for all_scripts and han_form: the font setting, Kodi's language and the font add-ons,
+    by id: 'enabled', 'disabled' (missing: not installed); `installable` the ids InstallAddon gets."""
 
-    def __init__(self, font, addons, installable=()):
+    def __init__(self, font, addons, installable=(), language='resource.language.en_gb'):
         self.font, self.addons, self.installable, self.notes = font, dict(addons), set(installable), []
+        self.language = language
 
     def rpc(self, method, **params):
         if method == 'Settings.GetSettingValue':
-            return {'value': self.font}
+            return {'value': {'lookandfeel.font': self.font, 'locale.language': self.language}[params['setting']]}
         if method == 'Settings.SetSettingValue':
+            assert params['setting'] == 'lookandfeel.font'
             self.font = params['value']
             return True
         if method == 'Addons.GetAddonDetails':
@@ -3624,10 +3626,10 @@ class FakeFontKodi:
         raise AssertionError(method)
 
 
-def _font_kodi(monkeypatch, font, addons, pick, installable=()):
-    """all_scripts with the picker answering `pick` (an index, -1 cancels)."""
+def _font_kodi(monkeypatch, font, addons, pick=None, installable=(), language='resource.language.en_gb'):
+    """all_scripts and han_form with the picker answering `pick` (an index, -1 cancels)."""
     import types
-    kodi = FakeFontKodi(font, addons, installable)
+    kodi = FakeFontKodi(font, addons, installable, language)
     fake = FakeXbmc({'System.HasAddon({})'.format(a) for a, s in addons.items() if s == 'enabled'}, {})
 
     def executebuiltin(command, wait=False):
@@ -3643,44 +3645,106 @@ def _font_kodi(monkeypatch, font, addons, pick, installable=()):
     monkeypatch.setitem(sys.modules, 'xbmc', fake)
     monkeypatch.setitem(sys.modules, 'xbmcgui', gui)
     monkeypatch.setattr(nightcity, '_rpc', kodi.rpc)
-    monkeypatch.setattr(nightcity, '_select', lambda heading, labels, index: picked.append((labels, index)) or pick)
+    monkeypatch.setattr(nightcity, '_select',
+                        lambda heading, labels, index: picked.append((heading, labels, index)) or pick)
     return kodi, fake, picked
 
 
 JP = 'resource.font.nightcity.jp'
+SC = 'resource.font.nightcity.sc'
+TC = 'resource.font.nightcity.tc'
+
+
+@pytest.mark.parametrize('language, form', [
+    ('resource.language.ja_jp', 'jp'), ('resource.language.zh_tw', 'tc'), ('resource.language.zh_hk', 'tc'),
+    ('resource.language.zh_cn', 'sc'), ('resource.language.zh_sg', 'sc'), ('resource.language.ko_kr', 'jp'),
+    ('resource.language.en_gb', 'jp'), ('resource.language.de_de', 'jp'), ('', 'jp')])
+def test_han_form_follows_kodis_language(language, form):
+    """Japanese reads Japanese forms, Taiwan and Hong Kong traditional ones, other Chinese
+    simplified ones; every other language gets the Japanese forms."""
+    assert nightcity.han_form_default(language) == form
+
+
+@pytest.mark.parametrize('language, form', [('resource.language.ja_jp', 'JP'), ('resource.language.zh_tw', 'TC'),
+                                            ('resource.language.zh_cn', 'SC'), ('resource.language.fr_fr', 'JP')])
+def test_all_scripts_on_takes_the_form_of_kodis_language(monkeypatch, language, form):
+    addon = 'resource.font.nightcity.' + form.lower()
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {addon: 'enabled'}, language=language)
+    nightcity.COMMANDS['all_scripts']()
+    assert picked == []  # a switch, no picker
+    assert kodi.font == 'Nightcity all languages ' + form
+    assert fake.builtins == [] and kodi.notes == []
 
 
 @pytest.mark.parametrize('state', ['enabled', 'disabled', None])
-def test_all_scripts_region_brings_its_font_addon(monkeypatch, state):
-    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {JP: state} if state else {}, 1, installable={JP})
+def test_all_scripts_on_brings_only_the_forms_font_addon(monkeypatch, state):
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {JP: state} if state else {}, installable={JP, SC, TC})
     nightcity.COMMANDS['all_scripts']()
-    assert picked == [(['#16039', '#31780', '#31781', '#31782'], 0)]
     assert kodi.font == 'Nightcity all languages JP' and kodi.addons[JP] == 'enabled'
     assert fake.builtins == ([] if state else ['InstallAddon({})'.format(JP)])
+    assert SC not in kodi.addons and TC not in kodi.addons
     assert kodi.notes == []
 
 
-def test_all_scripts_without_the_addon_stays_and_says_why(monkeypatch):
+def test_all_scripts_without_the_addon_stays_off_and_says_why(monkeypatch):
     """Declined in Kodi's dialog, or in no repository: the fontset would show arial.ttf."""
-    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {}, 2)
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {}, language='resource.language.zh_cn')
     nightcity.COMMANDS['all_scripts']()
-    assert fake.builtins == ['InstallAddon(resource.font.nightcity.sc)']
+    assert fake.builtins == ['InstallAddon({})'.format(SC)]
     assert kodi.font == 'Default'
     assert kodi.notes == [('#31776', '#31777', 'warning')]
 
 
-def test_all_scripts_off_goes_back_to_the_default_fontset(monkeypatch):
-    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages TC', {JP: 'enabled'}, 0)
+@pytest.mark.parametrize('font', ['Nightcity all languages JP', 'Nightcity all languages SC',
+                                  'Nightcity all languages TC'])
+def test_all_scripts_off_goes_back_to_the_default_fontset(monkeypatch, font):
+    kodi, fake, picked = _font_kodi(monkeypatch, font, {JP: 'enabled'})
     nightcity.COMMANDS['all_scripts']()
-    assert picked[0][1] == 3
-    assert kodi.font == 'Default' and fake.builtins == []
+    assert kodi.font == 'Default' and fake.builtins == [] and picked == []
 
 
-@pytest.mark.parametrize('pick', [-1, 1])
-def test_all_scripts_cancel_or_same_changes_nothing(monkeypatch, pick):
-    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages JP', {}, pick)
-    nightcity.COMMANDS['all_scripts']()
-    assert kodi.font == 'Nightcity all languages JP' and fake.builtins == [] and kodi.notes == []
+@pytest.mark.parametrize('font, form', [('Default', None), ('Arial', None), ('Nightcity all languages JP', 'jp'),
+                                        ('Nightcity all languages SC', 'sc'), ('Nightcity all languages TC', 'tc')])
+def test_the_fontset_is_the_state(font, form):
+    """No skin setting of its own: the fontset Kodi keeps under Interface says whether the switch
+    is on and in which form. Who had a region's fontset before the switch is on with that form."""
+    assert nightcity.han_form_of(font) == form
+
+
+@pytest.mark.parametrize('font, index', [('Nightcity all languages JP', 0), ('Nightcity all languages SC', 1),
+                                         ('Nightcity all languages TC', 2)])
+def test_han_form_picker_starts_on_the_current_form(monkeypatch, font, index):
+    kodi, fake, picked = _font_kodi(monkeypatch, font, {}, pick=-1)
+    nightcity.COMMANDS['han_form']()
+    assert picked == [('#31810', ['#31780', '#31781', '#31782'], index)]
+    assert kodi.font == font and fake.builtins == [] and kodi.notes == []
+
+
+@pytest.mark.parametrize('state', ['enabled', 'disabled', None])
+def test_han_form_change_brings_only_that_forms_addon(monkeypatch, state):
+    addons = {JP: 'enabled', **({TC: state} if state else {})}
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages JP', addons, pick=2, installable={SC, TC})
+    nightcity.COMMANDS['han_form']()
+    assert kodi.font == 'Nightcity all languages TC' and kodi.addons[TC] == 'enabled'
+    assert fake.builtins == ([] if state else ['InstallAddon({})'.format(TC)])
+    assert SC not in kodi.addons and kodi.notes == []
+
+
+def test_han_form_without_the_addon_keeps_the_old_form(monkeypatch):
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages TC', {TC: 'enabled'}, pick=1)
+    nightcity.COMMANDS['han_form']()
+    assert fake.builtins == ['InstallAddon({})'.format(SC)]
+    assert kodi.font == 'Nightcity all languages TC'
+    assert kodi.notes == [('#31810', '#31777', 'warning')]
+
+
+@pytest.mark.parametrize('font, pick', [('Nightcity all languages JP', 0), ('Nightcity all languages SC', -1),
+                                        ('Default', 1)])
+def test_han_form_same_cancelled_or_switched_off_changes_nothing(monkeypatch, font, pick):
+    """Off, the row is hidden: a stray call does not switch the fonts on."""
+    kodi, fake, picked = _font_kodi(monkeypatch, font, {}, pick=pick)
+    nightcity.COMMANDS['han_form']()
+    assert kodi.font == font and fake.builtins == [] and kodi.notes == []
 
 
 # --- skip buttons for Jellyfin's media segments (Custom_1155_SkipSegment.xml) ------------------

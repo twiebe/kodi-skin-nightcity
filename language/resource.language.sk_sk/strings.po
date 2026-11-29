@@ -1484,12 +1484,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Stlačte pre prvú stránku Domov. Podržte pre rýchlu ponuku."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Písma pre všetky jazyky (experimentálne)"
+msgid "Fonts for all languages"
+msgstr "Písma pre všetky jazyky"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Vyžaduje doplnok písma pre tento región, ktorý nie je nainštalovaný."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Vyžaduje doplnok písma pre túto podobu, ktorý nie je nainštalovaný."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1500,8 +1500,8 @@ msgid "back"
 msgstr "späť"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japonské tvary"
+msgid "Japanese"
+msgstr "Japončina"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1512,8 +1512,8 @@ msgid "Traditional Chinese"
 msgstr "Tradičná čínština"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Zobrazí text v písmach, ktoré písmu vzhľadu chýbajú, napríklad čínštinu, japončinu, kórejčinu a zriedkavejšie znaky cyrilike, namiesto prázdnych štvorčekov. Latinka vyzerá ako predtým. Voľba určuje podobu čínskych znakov. Vyžaduje doplnok písma s veľkosťou asi 40 MB, ktorý sa ponúkne na inštaláciu."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Zobrazí text v písmach, ktoré písmu vzhľadu chýbajú, napríklad čínštinu, japončinu, kórejčinu a zriedkavejšie znaky cyrilike, namiesto prázdnych štvorčekov. Latinka vyzerá ako predtým. Vyžaduje doplnok písma s veľkosťou asi 40 MB, ktorý sa ponúkne na inštaláciu."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1526,6 +1526,14 @@ msgstr "Nightcity všetky jazyky (zjednodušená čínština)"
 msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity všetky jazyky (tradičná čínština)"
+
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Podoba znakov han"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Každá podoba zobrazí všetky jazyky. Líši sa len tvar niektorých znakov, ktoré má čínština a japončina spoločné: vyberte tú, ktorú čítate."
 
 msgctxt "#31787"
 msgid "Tint artwork"
