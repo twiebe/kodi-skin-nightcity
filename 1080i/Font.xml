@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- RetroUI is Rajdhani plus symbols (tools/make_fonts.py); Wide is the letter-spaced cut for caps.
-     Share Tech Mono sets numbers, times and the clock. -->
+     RetroUI Mono (Share Tech Mono plus what it lacks) sets numbers, times and the clock. -->
 <fonts>
     <fontset id="Default" unicode="true">
         <font>
@@ -66,18 +66,18 @@
         </font>
         <font>
             <name>font_num</name>
-            <filename>ShareTechMono-Regular.ttf</filename>
+            <filename>RetroUIMono-Regular.ttf</filename>
             <size>28</size>
         </font>
         <font>
             <name>font_num_small</name>
-            <filename>ShareTechMono-Regular.ttf</filename>
+            <filename>RetroUIMono-Regular.ttf</filename>
             <size>24</size>
         </font>
         <!-- the clock of the quick menu, the temperature of its weather tile -->
         <font>
             <name>font_clock</name>
-            <filename>ShareTechMono-Regular.ttf</filename>
+            <filename>RetroUIMono-Regular.ttf</filename>
             <size>64</size>
         </font>
         <!-- the temperature of the weather page: the title font, large and tight -->

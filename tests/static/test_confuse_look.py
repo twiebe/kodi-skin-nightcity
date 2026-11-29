@@ -285,10 +285,10 @@ def test_fonts_carry_no_kerning_table(confuse_root):
 
 
 def test_only_licences_of_fonts_used_ship(confuse_root):
-    """ConfuseUI holds Manrope, Noto Sans Symbols 2 and JetBrains Mono glyphs: those licences ship, the
-    Nightcity-only ones (Rajdhani, Share Tech Mono) do not."""
+    """ConfuseUI holds Manrope, Noto Sans, Noto Sans Symbols, Noto Sans Symbols 2 and JetBrains Mono
+    glyphs: those licences ship, the Nightcity-only ones (Rajdhani, Share Tech Mono) do not."""
     shipped = {p.name for p in (confuse_root / 'fonts').glob('*OFL.txt')}
-    assert shipped == {'OFL.txt', 'JetBrainsMono-OFL.txt', 'NotoSansSymbols2-OFL.txt'}
+    assert shipped == {'OFL.txt', 'JetBrainsMono-OFL.txt', 'NotoSansSymbols2-OFL.txt', 'NotoSans-OFL.txt', 'NotoSansSymbols-OFL.txt'}
 
 
 def test_confuse_never_draws_the_line_font_as_text(confuse_root):
