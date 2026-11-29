@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <!-- Media segments of the playing item (Jellyfin for Kodi sets jellyfin.segment.<kind>.start
-         and .end in seconds; the skin service copies them to nc.seg.<kind>.* once the add-on says
-         they are set, and drops its copy when the next file starts: scripts/nightcity.py
+    <!-- Media segments of the playing item (a media add-on sets segments.<kind>.start and .end in
+         seconds, docs/segments.md; the skin service copies them to nc.seg.<kind>.* once the add-on
+         says they are set, and drops its copy when the next file starts: scripts/nightcity.py
          segments_accept, player_notice): a skip button over the video for 10 s from the start of
          an intro, recap, preview or commercial, and of the credits where no next episode follows
          (Custom_1155_SkipSegment.xml, the timers nc_seg_* in Timers.xml); with one, the next

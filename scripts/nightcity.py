@@ -1830,15 +1830,16 @@ def osd_hide(current, step):
         xbmc.executebuiltin('Skin.SetString(nc.osd.hide.{},{})'.format(name, value))
 
 
-# Jellyfin for Kodi puts the media segments of the playing item in Home window properties
-# (jellyfin.segment.<kind>.start/.end, seconds); Custom_1155_SkipSegment.xml shows a skip button in
-# them, the next episode prompt (Custom_1151_NextEpisode.xml) comes up at the outro.
+# A media add-on (Jellyfin for Kodi, JellyCon, PlexKodiConnect) puts the media segments of the
+# playing item in Home window properties (segments.<kind>.start/.end, seconds; docs/segments.md);
+# Custom_1155_SkipSegment.xml shows a skip button in them, the next episode prompt
+# (Custom_1151_NextEpisode.xml) comes up at the outro.
 SEGMENT_KINDS = ('intro', 'recap', 'outro', 'preview', 'commercial')
 # a skip that ends this close to the end of the file plays the next episode or stops
 SEGMENT_END_MARGIN = 5.0
 NEXT_IN_PLAYLIST = 'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)'
 # the add-on shows no skip dialog of its own while the skin named here is active
-JELLYFIN_SEGMENTS_SKIN = 'jellyfin.segments.skin'
+SEGMENTS_SKIN = 'segments.skin'
 
 
 def segment_skip_target(end, total, has_next):
@@ -1861,7 +1862,7 @@ def segment_skip(kind):
     if kind not in SEGMENT_KINDS:
         return
     player = xbmc.Player()
-    target = segment_skip_target(_home().getProperty('jellyfin.segment.{}.end'.format(kind)),
+    target = segment_skip_target(_home().getProperty('nc.seg.{}.end'.format(kind)),
                                  player.getTotalTime(), xbmc.getCondVisibility(NEXT_IN_PLAYLIST))
     if target is None:
         return
@@ -1875,14 +1876,13 @@ def segment_skip(kind):
 
 
 # The skin reads the segments of the playing item from the service's copy, nc.seg.<kind>.start and
-# .end: taken when the add-on says it has set them (NotifyAll(plugin.video.jellyfin,segments)),
-# dropped when the next file starts (Player.OnPlay) or playback stops. Until the add-on has set the
+# .end: taken when the add-on named in segments.provider says it has set them
+# (NotifyAll(<its id>,segments)), dropped when the next file starts (Player.OnPlay) or playback stops. Until the add-on has set the
 # next item's, the item before's outro start cannot bring up its prompt. OK or Back on a button
 # sets nc.seg.hide.<kind> (nc.seg.done for the credits and the next episode prompt): they hold
 # until the next file has started (Player.OnAVStart), as Kodi moves on in the playlist while the
 # file before plays on, with its time and length.
-JELLYFIN = 'plugin.video.jellyfin'
-JELLYFIN_SEGMENT = 'jellyfin.segment'
+SEGMENTS = 'segments'
 SEGMENT_COPY = 'nc.seg'
 SEGMENT_DONE = 'nc.seg.done'
 
@@ -1902,14 +1902,20 @@ def player_notice(home, method):
             home.clearProperty('nc.seg.hide.' + kind)
 
 
-def segments_accept(home):
-    """The add-on has set the segments of the playing item: copy them for the skin. Logs them,
-    so a user's log tells why no skip button or prompt came up."""
+def segments_accept(home, sender=None):
+    """SENDER, an add-on, has set the segments of the playing item: copy them for the skin, if it is
+    the one named in segments.provider (None: whichever). Logs them, so a user's log tells why no
+    skip button or prompt came up."""
     import xbmc
+    provider = home.getProperty(SEGMENTS + '.provider')
+    if sender is not None and sender != provider:
+        xbmc.log('nightcity: segments from {} ignored, they are {}\'s'.format(sender, provider or 'nobody'),
+                 xbmc.LOGINFO)
+        return None
     kinds = []
     for kind in SEGMENT_KINDS:
-        start = home.getProperty('{}.{}.start'.format(JELLYFIN_SEGMENT, kind))
-        end = home.getProperty('{}.{}.end'.format(JELLYFIN_SEGMENT, kind))
+        start = home.getProperty('{}.{}.start'.format(SEGMENTS, kind))
+        end = home.getProperty('{}.{}.end'.format(SEGMENTS, kind))
         if start and end:
             home.setProperty('{}.{}.start'.format(SEGMENT_COPY, kind), start)
             home.setProperty('{}.{}.end'.format(SEGMENT_COPY, kind), end)
@@ -1917,14 +1923,14 @@ def segments_accept(home):
         else:
             home.clearProperty('{}.{}.start'.format(SEGMENT_COPY, kind))
             home.clearProperty('{}.{}.end'.format(SEGMENT_COPY, kind))
-    xbmc.log('nightcity: segments of item {}: {}'.format(
-        home.getProperty(JELLYFIN_SEGMENT + '.item') or '-', ', '.join(kinds) or 'none'), xbmc.LOGINFO)
+    xbmc.log('nightcity: segments of {} item {}: {}'.format(
+        provider or '-', home.getProperty(SEGMENTS + '.item') or '-', ', '.join(kinds) or 'none'), xbmc.LOGINFO)
     return kinds
 
 
 def segments_skin(home, skin):
-    """Tell Jellyfin for Kodi that SKIN shows the skip buttons of media segments itself."""
-    home.setProperty(JELLYFIN_SEGMENTS_SKIN, skin)
+    """Tell the media add-ons that SKIN shows the skip buttons of media segments itself."""
+    home.setProperty(SEGMENTS_SKIN, skin)
 
 
 # names a scheme shows under, where its file name is not it (Variables.xml ColourSchemeLabel)
@@ -3938,8 +3944,8 @@ def service(*first):
                     queue_watch.changed()
             if sender == 'xbmc' and method in ('Player.OnPlay', 'Player.OnStop', 'Player.OnAVStart'):
                 player_notice(home, method)
-            if sender == JELLYFIN and method == 'Other.segments':
-                segments_accept(home)
+            if method == 'Other.segments':
+                segments_accept(home, sender)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():
                 library_watch.changed()
             message = parse_message(sender, method)

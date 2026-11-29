@@ -1,6 +1,6 @@
-"""Skip buttons and the next episode prompt over Jellyfin's media segments. Jellyfin for Kodi sets
-jellyfin.segment.<kind>.start/.end for the playing item and says so (NotifyAll), the skin service
-copies them; here the test sets them and notifies by hand, so it runs without a segment provider
+"""Skip buttons and the next episode prompt over media segments (docs/segments.md). A media add-on,
+here Jellyfin for Kodi, sets segments.<kind>.start/.end for the playing item and says so
+(NotifyAll), the skin service copies them; here the test sets them and notifies by hand, so it runs without a segment provider
 on the server. The test clips have a key frame every 25 s and
 a seek lands on the one before (at 25 s n + 0.023) and plays from there: the test seeks and ends
 segments just after a key frame."""
@@ -22,7 +22,7 @@ NEXT = 'Window.IsVisible(1151)'
 def clear_segments():
     for kind in KINDS:
         for edge in ('start', 'end'):
-            builtin('ClearProperty(jellyfin.segment.{}.{},home)'.format(kind, edge))
+            builtin('ClearProperty(segments.{}.{},home)'.format(kind, edge))
             builtin('ClearProperty(nc.seg.{}.{},home)'.format(kind, edge))
         builtin('ClearProperty(nc.seg.hide.{},home)'.format(kind))
     builtin('ClearProperty(nc.seg.done,home)')
@@ -31,8 +31,8 @@ def clear_segments():
 def set_segment(kind, start, end, notify=True):
     """As Jellyfin for Kodi does: the segments it found for the playing item, and the notification
     on which the skin service takes them over (nc.seg.*)."""
-    builtin('SetProperty(jellyfin.segment.{}.start,{},home)'.format(kind, start))
-    builtin('SetProperty(jellyfin.segment.{}.end,{},home)'.format(kind, end))
+    builtin('SetProperty(segments.{}.start,{},home)'.format(kind, start))
+    builtin('SetProperty(segments.{}.end,{},home)'.format(kind, end))
     if notify:
         builtin('NotifyAll(plugin.video.jellyfin,segments)')
         wait_for('String.IsEqual(Window(Home).Property(nc.seg.{}.end),{})'.format(kind, end))
@@ -57,10 +57,10 @@ def started():
     wait_for('Player.HasVideo', timeout=20)
     wait_for('Window.IsActive(fullscreenvideo)', timeout=20)
     try:
-        wait_for('!String.IsEmpty(Window(Home).Property(jellyfin.segment.item))', timeout=20)
+        wait_for('String.IsEqual(Window(Home).Property(segments.provider),plugin.video.jellyfin)', timeout=20)
     except AssertionError:
         stop()
-        pytest.skip('Jellyfin for Kodi sets no segment properties (a version before 2.2.0-16)')
+        pytest.skip('Jellyfin for Kodi sets no segment properties (a build without docs/segments.md)')
     time.sleep(1)
 
 
