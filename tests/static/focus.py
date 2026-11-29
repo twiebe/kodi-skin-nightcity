@@ -98,9 +98,10 @@ def page_expressions():
     from conftest import ROOT, parse
     found = {e.get('name'): e.text for e in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('expression')
              if e.get('name', '').startswith('Page')}
-    # the info page's button row with nothing but a way back to offer (DialogVideoInfo.xml 9004)
+    # the info page's button row with nothing but a way back to offer (DialogVideoInfo.xml 9004),
+    # a movie's resume state from its own list (9003) once that loaded
     found.update({e.get('name'): e.text for e in parse(ROOT / '1080i' / 'Includes_Info.xml').iter('expression')
-                  if e.get('name') == 'InfoRowEmpty'})
+                  if e.get('name') in ('InfoRowEmpty', 'InfoResumable', 'InfoOwnItem')})
     return found
 
 
@@ -125,10 +126,11 @@ class Page:
     def holds(self, condition, state):
         if not condition:
             return True
-        # the pages of the menu (Includes_Home.xml PageShown*, PageFirst*) and InfoRowEmpty
-        # (Includes_Info.xml) spelled out; any other expression is an atom of its own
+        # the pages of the menu (Includes_Home.xml PageShown*, PageFirst*), InfoRowEmpty,
+        # InfoResumable and InfoOwnItem (Includes_Info.xml) spelled out; any other expression is
+        # an atom of its own
         for _ in range(3):
-            condition = re.sub(r'\$EXP\[(Page\w+|InfoRowEmpty)\]', lambda m: '[' + page_expressions()[m.group(1)] + ']', condition)
+            condition = re.sub(r'\$EXP\[(Page\w+|InfoRowEmpty|InfoResumable|InfoOwnItem)\]', lambda m: '[' + page_expressions()[m.group(1)] + ']', condition)
         condition = re.sub(r'\$EXP\[(\w+)\]', r'\1', condition)
         expr, pos = [], 0
         for m in ATOM.finditer(condition):

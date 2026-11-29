@@ -29,6 +29,7 @@ EXTRA = {
     'ListItem.IsResumable': False,
     'Container(5100).ListItem.IsResumable': False,
     'Container(5901).ListItem.IsResumable': False,
+    'Container(9003).ListItem.IsResumable': False,
     'String.IsEqual(Container(5100).ListItem.DBID,ListItem.DBID)': True,
     'String.IsEqual(Window(Home).Property(nc.info.ep.id),Container(5100).ListItem.DBID)': True,
     # a plot that fits its box (test_plot_text.py has long and missing ones)
@@ -112,6 +113,7 @@ def _playing_states():
         extra = dict(EXTRA, **{'InfoPlaying': True, 'Player.HasVideo': True, 'ListItem.IsResumable': resumable,
                                'Container(5901).ListItem.IsResumable': resumable,
                                'Container(5100).ListItem.IsResumable': resumable,
+                               'Container(9003).ListItem.IsResumable': resumable,
                                'String.IsEmpty(ListItem.Plot)': not plot,
                                'String.IsEmpty(Container(5100).ListItem.Plot)': not plot})
         yield '{} cast {} {} {} {}'.format(kind, cast, 'chain' if chain else 'no chain',
