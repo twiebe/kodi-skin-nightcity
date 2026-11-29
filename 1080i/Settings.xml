@@ -81,6 +81,7 @@
                 <height>36</height>
                 <font>font_caps_small</font>
                 <textcolor>text_mute</textcolor>
+                <visible>$EXP[HintsShown]</visible>
                 <label>[UPPERCASE]$LOCALIZE[31178][/UPPERCASE]</label>
             </control>
         </control>

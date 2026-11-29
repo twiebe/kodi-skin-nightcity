@@ -1535,6 +1535,14 @@ msgctxt "#31811"
 msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
 msgstr "Cada forma muestra todos los idiomas. Solo cambia la forma de algunos caracteres que comparten el chino y el japonés: elige la que lees."
 
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Mostrar las indicaciones de teclas"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Líneas discretas en los bordes de la pantalla y de los diálogos indican adónde lleva una tecla. Desactivadas, ya no se muestran; todo lo demás se queda donde está."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Teñir las imágenes"

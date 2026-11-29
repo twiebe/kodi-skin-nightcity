@@ -603,23 +603,30 @@
     </include>
 
     <!-- Dialog panel: opaque base (surface alone lets the window behind show through), cut-corner
-         surface and a thin outline, sized by the parent group -->
+         surface and a thin outline, sized by the parent group; inset
+         narrows it on both sides (DialogFrameSides) -->
     <include name="LookPanel">
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
-        </control>
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <texture border="16" colordiffuse="surface">ui/cut_fill.png</texture>
-        </control>
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
-        </control>
+        <param name="inset" default="0"/>
+        <definition>
+            <control type="image">
+                <left>$PARAM[inset]</left>
+                <right>$PARAM[inset]</right>
+                <top>0</top>
+                <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>$PARAM[inset]</left>
+                <right>$PARAM[inset]</right>
+                <top>0</top>
+                <texture border="16" colordiffuse="surface">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>$PARAM[inset]</left>
+                <right>$PARAM[inset]</right>
+                <top>0</top>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+        </definition>
     </include>
 
     <!-- The text of a button. Its font (font_caps_pill, Font.xml) gives each word its capital, as
@@ -773,11 +780,13 @@
         <definition/>
     </include>
 
-    <!-- The appearance group of the skin settings: the colour scheme only. Font.xml has no All
+    <!-- The appearance group of the skin settings: the colour scheme and the key hints. Font.xml has no All
          scripts fontset here, the hybrid font is drawn to sit with Rajdhani, not Manrope -->
     <include name="LookAppearanceRows">
-        <height>125</height>
+        <height>177</height>
     </include>
+    <!-- the key hints' row (SkinSettings.xml 607): right after the colours, no Tint artwork here -->
+    <constant name="LookHintsRowTop">105</constant>
     <!-- no phosphor schemes in Confuse: the artwork stays as it is -->
     <expression name="ArtTintable">false</expression>
     <expression name="LookAllScripts">false</expression>

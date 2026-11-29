@@ -136,9 +136,17 @@ def holds_padded(el, defs, depth=0):
     return False
 
 
+def _value(el, tag):
+    """el's tag, or with the key hints shown the one of its HintRoomLeft or HintRoomWidth"""
+    if el.find(tag) is not None:
+        return el.findtext(tag)
+    room = next((i for i in el.findall('include') if i.get('content') == 'HintRoom' + tag.capitalize()), None)
+    return None if room is None else next(p.get('value') for p in room.findall('param') if p.get('name') == 'on')
+
+
 def geometry(el):
     look = {c.get('name'): c.text for c in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('constant')}
-    return tuple(look.get(el.findtext(k), el.findtext(k)) for k in ('left', 'top', 'width', 'height', 'itemgap'))
+    return tuple(look.get(_value(el, k), _value(el, k)) for k in ('left', 'top', 'width', 'height', 'itemgap'))
 
 
 def grown(before):

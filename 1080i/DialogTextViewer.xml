@@ -12,11 +12,18 @@
             <centertop>50%</centertop>
             <width>1448</width>
             <height>864</height>
-            <include>DialogFrame</include>
-            <include content="DialogHeading">
-                <param name="id" value="1"/>
-                <param name="width" value="1320"/>
-            </include>
+            <include>DialogFrameSides</include>
+            <!-- the heading 40 in from the frame, also where it narrows without the key hints -->
+            <control type="group">
+                <include content="HintRoomLeft">
+                    <param name="on" value="0"/>
+                    <param name="off" value="24"/>
+                </include>
+                <include content="DialogHeading">
+                    <param name="id" value="1"/>
+                    <param name="width" value="1320"/>
+                </include>
+            </control>
             <control type="textbox" id="5">
                 <left>64</left>
                 <top>84</top>
