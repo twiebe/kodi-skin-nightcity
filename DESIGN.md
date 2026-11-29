@@ -268,13 +268,18 @@ right now: the select dialogs keep 64 left and right in a select without a level
 
 | Dialog | Left / right | Top / bottom |
 | --- | --- | --- |
-| select dialogs, add-on settings, text viewer | 64 (← / →) | 40 |
-| tour | 64 (← / →) | 64 (OK at its bottom) |
+| select dialogs, add-on settings, text viewer, tour | 64 (← / →) | 40 |
 | confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news, update prompt | 40 | 40 |
 
 `DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
-puts the kicker's caps there. The tour's OK hint stands inside its frame, centred on the bottom
-edge 24 in, as ← and → do on the sides; so the screen's footer line stays free under it.
+puts the kicker's caps there.
+
+The tour's focus starts on its pages: Left and Right turn them, which ← and → inside the frame
+name, and OK does nothing there, so it has no hint. Down leads to the buttons and Up back; the
+buttons are in sight, so no ↓ hint. In the button row Left and Right go along the buttons and
+the side hints hide. On the last page Done shows alone (the answer there; Back still brings the
+tour back later) and takes the focus; Left on it goes back a page, Done hides and the focus
+returns to the pages.
 
 A dialog of the skin's own (the tour) fades in and rises 10 as a page does, and goes the same
 way back (`DialogFade`); the dim under it only fades (`DialogDimFade`). Kodi's own dialogs open
