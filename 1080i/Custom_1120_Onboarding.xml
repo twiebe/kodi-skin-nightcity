@@ -37,7 +37,7 @@
             <width>1480</width>
             <height>852</height>
             <include>DialogFade</include>
-            <include>DialogFrame</include>
+            <include>DialogFrameSides</include>
             <!-- the pages: no wrap, a tour has an order. The list only gets the focus for a moment at
                  the opening -->
             <control type="list" id="1121">

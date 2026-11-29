@@ -542,23 +542,30 @@
     </include>
 
     <!-- Dialog panel: opaque base (surface alone lets the window behind show through), cut-corner
-         surface and a thin outline, sized by the parent group -->
+         surface and a thin outline, sized by the parent group; inset
+         narrows it on both sides (DialogFrameSides) -->
     <include name="LookPanel">
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
-        </control>
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <texture border="16" colordiffuse="surface">ui/cut_fill.png</texture>
-        </control>
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
-        </control>
+        <param name="inset" default="0"/>
+        <definition>
+            <control type="image">
+                <left>$PARAM[inset]</left>
+                <right>$PARAM[inset]</right>
+                <top>0</top>
+                <texture border="16" colordiffuse="bg">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>$PARAM[inset]</left>
+                <right>$PARAM[inset]</right>
+                <top>0</top>
+                <texture border="16" colordiffuse="surface">ui/cut_fill.png</texture>
+            </control>
+            <control type="image">
+                <left>$PARAM[inset]</left>
+                <right>$PARAM[inset]</right>
+                <top>0</top>
+                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
+            </control>
+        </definition>
     </include>
 
     <!-- The text of a button. The case lives in its font (font_caps_pill, Font.xml): Kodi draws it in
@@ -869,11 +876,13 @@
     </include>
 
     <!-- The appearance group at the end of the skin settings' main menu category: the colour
-         scheme, the tint and the Nightcity all languages fontsets of Font.xml, with room for the
+         scheme, the tint, the key hints and the Nightcity all languages fontsets of Font.xml, with room for the
          form row that shows while they are on (empty at the end of the page while off) -->
     <include name="LookAppearanceRows">
-        <height>281</height>
+        <height>333</height>
     </include>
+    <!-- the key hints' row (SkinSettings.xml 607): after Tint artwork -->
+    <constant name="LookHintsRowTop">157</constant>
     <!-- the colour schemes that can tint the artwork (Variables.xml ArtTint) -->
     <expression name="ArtTintable">String.IsEqual(Skin.CurrentColourTheme,amberphosphor) | String.IsEqual(Skin.CurrentColourTheme,greenphosphor)</expression>
     <!-- the skin settings offer the Nightcity all languages fontsets of Font.xml -->

@@ -1535,6 +1535,14 @@ msgctxt "#31811"
 msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
 msgstr "Hvert form sýnir öll tungumál. Aðeins lögun sumra tákna sem kínverska og japanska deila er ólík: veldu það sem þú lest."
 
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Sýna vísbendingar um hnappa"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Hljóðlátar línur á jöðrum skjásins og glugga segja hvert hnappur leiðir. Ef slökkt er á þeim birtast þær ekki lengur; allt annað helst á sínum stað."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Lita myndir"

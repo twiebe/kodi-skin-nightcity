@@ -1535,6 +1535,14 @@ msgctxt "#31811"
 msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
 msgstr "どの字形でもすべての言語が表示されます。中国語と日本語で共通する一部の文字の形だけが異なります。読み慣れたものを選んでください。"
 
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "キーのヒントを表示"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "画面とダイアログの端にある控えめな行が、キーの行き先を示します。オフにすると表示されなくなります。ほかの配置は変わりません。"
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "画像に色を付ける"

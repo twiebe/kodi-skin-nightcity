@@ -1535,6 +1535,14 @@ msgctxt "#31811"
 msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
 msgstr "Setiap bentuk menampilkan semua bahasa. Hanya bentuk beberapa karakter yang sama dalam bahasa Tionghoa dan Jepang yang berbeda: pilih yang Anda baca."
 
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Tampilkan petunjuk tombol"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Baris tenang di tepi layar dan dialog menyebutkan ke mana sebuah tombol mengarah. Jika dimatikan, baris itu tidak tampil lagi; yang lain tetap di tempatnya."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Warnai gambar"

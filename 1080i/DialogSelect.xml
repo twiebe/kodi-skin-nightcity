@@ -14,7 +14,7 @@
                  Dialogs: in a dialog ← and → stand inside its frame, along its inner edges) -->
             <width>1148</width>
             <height>834</height>
-            <include>DialogFrame</include>
+            <include>DialogFrameSides</include>
             <control type="group">
                 <left>24</left>
                 <width>1100</width>
