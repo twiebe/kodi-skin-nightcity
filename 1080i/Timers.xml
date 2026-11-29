@@ -347,32 +347,32 @@
     <timer>
         <name>nc_seg_intro</name>
         <description>Inside a intro segment</description>
-        <start reset="true">!String.IsEmpty(Window(Home).Property(jellyfin.segment.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.end))</start>
-        <stop>![!String.IsEmpty(Window(Home).Property(jellyfin.segment.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.end))]</stop>
+        <start reset="true">String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.end))</start>
+        <stop>![String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.intro.end))]</stop>
     </timer>
     <timer>
         <name>nc_seg_recap</name>
         <description>Inside a recap segment</description>
-        <start reset="true">!String.IsEmpty(Window(Home).Property(jellyfin.segment.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.end))</start>
-        <stop>![!String.IsEmpty(Window(Home).Property(jellyfin.segment.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.end))]</stop>
+        <start reset="true">String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.end))</start>
+        <stop>![String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.recap.end))]</stop>
     </timer>
     <timer>
         <name>nc_seg_preview</name>
         <description>Inside a preview segment</description>
-        <start reset="true">!String.IsEmpty(Window(Home).Property(jellyfin.segment.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.end))</start>
-        <stop>![!String.IsEmpty(Window(Home).Property(jellyfin.segment.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.end))]</stop>
+        <start reset="true">String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.end))</start>
+        <stop>![String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.preview.end))]</stop>
     </timer>
     <timer>
         <name>nc_seg_commercial</name>
         <description>Inside a commercial segment</description>
-        <start reset="true">!String.IsEmpty(Window(Home).Property(jellyfin.segment.commercial.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.end))</start>
-        <stop>![!String.IsEmpty(Window(Home).Property(jellyfin.segment.commercial.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.end))]</stop>
+        <start reset="true">String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.commercial.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.end))</start>
+        <stop>![String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.commercial.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.commercial.end))]</stop>
     </timer>
     <timer>
         <name>nc_seg_outro</name>
         <description>Inside a outro segment</description>
-        <start reset="true">!String.IsEmpty(Window(Home).Property(jellyfin.segment.outro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.end))</start>
-        <stop>![!String.IsEmpty(Window(Home).Property(jellyfin.segment.outro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.end))]</stop>
+        <start reset="true">String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.outro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.end))</start>
+        <stop>![String.IsEqual(Window(Home).Property(jellyfin.segment.file),Player.FilenameAndPath) + !String.IsEmpty(Window(Home).Property(jellyfin.segment.outro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(jellyfin.segment.outro.end))]</stop>
     </timer>
     <!-- begin: custom rows, generated by tools/make_sections.py (custom_timers) -->
     <!-- A custom row of an add-on: runs while the row has its folder (CustomPath_<page>_<n>,

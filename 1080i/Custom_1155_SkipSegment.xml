@@ -5,7 +5,8 @@
      stands and looking like it (Custom_1151_NextEpisode.xml). Kodi opens the dialog by its
      condition and closes it once that is false; modal, as only a modal dialog gets the keys. OK
      skips to the end of the segment (scripts/nightcity.py segment_skip: credits to the end of
-     the file stop), Back hides the button for this segment, Left and Right seek. -->
+     the file stop) and hides the button for this segment at once, as Back does; Left and Right
+     seek. -->
 <window type="dialog" id="1155" modality="modal">
     <visible>Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + $EXP[SegmentSkip]</visible>
     <defaultcontrol always="true">1156</defaultcontrol>
@@ -31,6 +32,11 @@
                 <onclick condition="$EXP[SegmentSkipPreview] + !$EXP[SegmentSkipIntro] + !$EXP[SegmentSkipRecap]">NotifyAll(nightcity,segment_skip:preview)</onclick>
                 <onclick condition="$EXP[SegmentSkipCommercial] + !$EXP[SegmentSkipIntro] + !$EXP[SegmentSkipRecap] + !$EXP[SegmentSkipPreview]">NotifyAll(nightcity,segment_skip:commercial)</onclick>
                 <onclick condition="$EXP[SegmentSkipOutro] + !$EXP[SegmentSkipIntro] + !$EXP[SegmentSkipRecap] + !$EXP[SegmentSkipPreview] + !$EXP[SegmentSkipCommercial]">NotifyAll(nightcity,segment_skip:outro)</onclick>
+                <onclick condition="$EXP[SegmentSkipIntro]">SetProperty(nc.seg.hide.intro,$ESCINFO[Player.FilenameAndPath],home)</onclick>
+                <onclick condition="$EXP[SegmentSkipRecap]">SetProperty(nc.seg.hide.recap,$ESCINFO[Player.FilenameAndPath],home)</onclick>
+                <onclick condition="$EXP[SegmentSkipPreview]">SetProperty(nc.seg.hide.preview,$ESCINFO[Player.FilenameAndPath],home)</onclick>
+                <onclick condition="$EXP[SegmentSkipCommercial]">SetProperty(nc.seg.hide.commercial,$ESCINFO[Player.FilenameAndPath],home)</onclick>
+                <onclick condition="$EXP[SegmentSkipOutro]">SetProperty(nc.seg.hide.outro,$ESCINFO[Player.FilenameAndPath],home)</onclick>
                 <onback condition="$EXP[SegmentSkipIntro]">SetProperty(nc.seg.hide.intro,$ESCINFO[Player.FilenameAndPath],home)</onback>
                 <onback condition="$EXP[SegmentSkipRecap]">SetProperty(nc.seg.hide.recap,$ESCINFO[Player.FilenameAndPath],home)</onback>
                 <onback condition="$EXP[SegmentSkipPreview]">SetProperty(nc.seg.hide.preview,$ESCINFO[Player.FilenameAndPath],home)</onback>

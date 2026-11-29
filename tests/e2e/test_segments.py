@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from conftest import action, builtin, cond, rpc, screenshot, wait_for
+from conftest import action, builtin, cond, info, rpc, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -19,6 +19,7 @@ NEXT = 'Window.IsVisible(1151)'
 
 
 def clear_segments():
+    builtin('ClearProperty(jellyfin.segment.file,home)')
     for kind in KINDS:
         for edge in ('start', 'end'):
             builtin('ClearProperty(jellyfin.segment.{}.{},home)'.format(kind, edge))
@@ -26,7 +27,11 @@ def clear_segments():
     builtin('ClearProperty(nc.next.hide,home)')
 
 
-def set_segment(kind, start, end):
+def set_segment(kind, start, end, file=None):
+    """As Jellyfin for Kodi does, for the playing file unless FILE names another one."""
+    if file is None:
+        file = info('Player.FilenameAndPath')['Player.FilenameAndPath']
+    builtin('SetProperty(jellyfin.segment.file,"{}",home)'.format(file))
     builtin('SetProperty(jellyfin.segment.{}.start,{},home)'.format(kind, start))
     builtin('SetProperty(jellyfin.segment.{}.end,{},home)'.format(kind, end))
 
@@ -150,3 +155,64 @@ def test_next_episode_falls_back_to_the_last_30_s(episodes):
     assert not cond(NEXT)[NEXT]
     seek(575)
     wait_for(NEXT)
+
+
+def test_segments_of_another_file_show_nothing(movie):
+    """The properties of the item before, before the add-on has replaced them."""
+    set_segment('intro', 0, 300, file='plugin://plugin.video.jellyfin/other/?id=x&mode=play')
+    time.sleep(2)
+    assert not cond(SKIP)[SKIP]
+
+
+def next_file(playing, timeout=15):
+    """Wait until another file than PLAYING plays."""
+    end = time.time() + timeout
+    while info('Player.FilenameAndPath')['Player.FilenameAndPath'] in (playing, ''):
+        assert time.time() < end, 'still playing ' + playing
+        time.sleep(0.05)
+
+
+def watch(conditions, seconds):
+    """Each of CONDITIONS that held at some point in the next SECONDS."""
+    seen = set()
+    end = time.time() + seconds
+    while time.time() < end:
+        seen.update(c for c, held in cond(*conditions).items() if held)
+        time.sleep(0.05)
+    return seen
+
+
+def test_next_episode_hides_at_once_and_no_skip_button_while_kodi_switches(episodes):
+    """OK moves the playlist on at once, while this file plays until the next one opened: neither
+    the prompt nor a skip credits button (no next episode any more) over it meanwhile."""
+    set_segment('outro', 500, 600)
+    seek(501)
+    wait_for('Control.HasFocus(1152)')
+    playing = info('Player.FilenameAndPath')['Player.FilenameAndPath']
+    action('select')
+    seen = watch([NEXT, SKIP, 'Integer.IsLess(Player.TimeRemaining(secs),0)'], 6)
+    assert NEXT not in seen and SKIP not in seen
+    next_file(playing)
+    wait_for('Integer.IsLess(Player.Time(secs),30)', timeout=15)
+    seen = watch([NEXT, SKIP], 3)
+    assert not seen
+
+
+def test_skip_button_closes_when_the_item_changes(episodes):
+    set_segment('intro', 0, 300)
+    wait_for(SKIP)
+    playing = info('Player.FilenameAndPath')['Player.FilenameAndPath']
+    rpc('Player.GoTo', {'playerid': 1, 'to': 'next'})
+    next_file(playing)
+    wait_for('!' + SKIP, timeout=1)
+
+
+def test_countdown_is_the_time_left(episodes):
+    seek(576)
+    wait_for(NEXT)
+    for _ in range(3):
+        label, left = (lambda i: (i['Control.GetLabel(1152)'], i['Player.TimeRemaining(secs)']))(
+            info('Control.GetLabel(1152)', 'Player.TimeRemaining(secs)'))
+        count = int(label.split()[-1])
+        assert 0 < count <= 25 and abs(count - int(left)) <= 1
+        time.sleep(1)
