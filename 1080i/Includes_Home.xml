@@ -17,14 +17,19 @@
     <!-- A page's spotlight is off (no hero, the rows start at the top), turns (its own interval;
          an empty one of movies or shows follows home's) or stands still (interval "still": the
          hero keeps its buttons and shows the title Down would land on, PeekHeroes in
-         Includes_Sections.xml). Home.xml spells these out in its include conditions. -->
-    <expression name="SpotlightStillHome">!String.IsEqual(Skin.String(SpotlightSource),off) + String.IsEqual(Skin.String(SpotlightInterval),off)</expression>
-    <expression name="SpotlightStillMovies">!String.IsEqual(Skin.String(nc.movies.spotlight),off) + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]</expression>
-    <expression name="SpotlightStillShows">!String.IsEqual(Skin.String(nc.shows.spotlight),off) + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]</expression>
-    <expression name="SpotlightRotatesHome">!String.IsEqual(Skin.String(SpotlightSource),off) + !String.IsEqual(Skin.String(SpotlightInterval),off)</expression>
-    <expression name="SpotlightRotatesMovies">!String.IsEqual(Skin.String(nc.movies.spotlight),off) + ![String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]</expression>
-    <expression name="SpotlightRotatesShows">!String.IsEqual(Skin.String(nc.shows.spotlight),off) + ![String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]</expression>
+         Includes_Sections.xml). Home.xml spells these out in its include conditions. A spotlight
+         with nothing to show, no movies or no shows in the library, counts as off: Kodi builds
+         Home again when it opens and that changed. -->
+    <expression name="SpotlightStillHome">![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + String.IsEqual(Skin.String(SpotlightInterval),off)</expression>
+    <expression name="SpotlightStillMovies">![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]</expression>
+    <expression name="SpotlightStillShows">![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]</expression>
+    <expression name="SpotlightRotatesHome">![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + !String.IsEqual(Skin.String(SpotlightInterval),off)</expression>
+    <expression name="SpotlightRotatesMovies">![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + ![String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]</expression>
+    <expression name="SpotlightRotatesShows">![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + ![String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]</expression>
     <expression name="SpotlightStillShown">[[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[SpotlightStillHome]] | [String.IsEqual(Window(Home).Property(nc.page),movies) + $EXP[SpotlightStillMovies]] | [String.IsEqual(Window(Home).Property(nc.page),shows) + $EXP[SpotlightStillShows]]</expression>
+    <!-- The shown page of home, movies or shows has nothing at all: no hero and no row
+         (RowCounter). It says so (Home.xml 9198) and Down has nowhere to go. -->
+    <expression name="PageEmpty">[[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + [String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + Integer.IsEqual(Container(9290).NumItems,0)] | [String.IsEqual(Window(Home).Property(nc.page),movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + Integer.IsEqual(Container(9490).NumItems,0)] | [String.IsEqual(Window(Home).Property(nc.page),shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + Integer.IsEqual(Container(9590).NumItems,0)]</expression>
     <!-- The cursor is on a title card of a row, on a page whose spotlight turns: the hero shows that
          title (FollowHero) and the rotation stands. Everywhere else, also on a card that is no
          title, the spotlight is its random self. A still page shows the card in its own hero.
@@ -439,8 +444,8 @@
          hero shows (PeekDown), with none in its rows on the rows -->
     <include name="MovieSpotlightUpDown">
         <onup>9100</onup>
-        <include condition="!String.IsEqual(Skin.String(SpotlightSource),off) + String.IsEqual(Skin.String(SpotlightInterval),off)">PeekDownHome</include>
-        <include condition="!String.IsEqual(Skin.String(nc.movies.spotlight),off) + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekDownMovies</include>
+        <include condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + String.IsEqual(Skin.String(SpotlightInterval),off)">PeekDownHome</include>
+        <include condition="![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekDownMovies</include>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),movies) + !$EXP[PeekAnyMovies]">9410</ondown>
         <ondown condition="!String.IsEqual(Window(Home).Property(nc.page),movies) + !$EXP[PeekAnyHome]">9210</ondown>
     </include>
@@ -630,12 +635,12 @@
          home and movies, so they fade on each of the two pages (SharedPageFade); they act on the
          shown page's spotlight. -->
     <include name="MovieHero">
-        <include content="MovieHeroBody" condition="!String.IsEqual(Skin.String(SpotlightSource),off) + !String.IsEqual(Skin.String(SpotlightInterval),off)">
+        <include content="MovieHeroBody" condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + !String.IsEqual(Skin.String(SpotlightInterval),off)">
             <param name="list" value="9000"/>
             <param name="page" value="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)]"/>
             <param name="marker" value="9304"/>
         </include>
-        <include content="MovieHeroBody" condition="!String.IsEqual(Skin.String(nc.movies.spotlight),off) + ![String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
+        <include content="MovieHeroBody" condition="![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + ![String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
             <param name="list" value="9003"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),movies)"/>
             <param name="marker" value="9305"/>
@@ -649,7 +654,7 @@
         </include>
         <!-- 9300: the buttons of the movie hero are on screen -->
         <control type="group" id="9300">
-            <visible>[[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + !String.IsEqual(Skin.String(SpotlightSource),off)] | [String.IsEqual(Window(Home).Property(nc.page),movies) + !String.IsEqual(Skin.String(nc.movies.spotlight),off)]</visible>
+            <visible>[[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + ![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]] | [String.IsEqual(Window(Home).Property(nc.page),movies) + ![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]]</visible>
             <include content="SharedPageFade">
                 <param name="delay" value="FadeStep2"/>
                 <param name="page1" value="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)]"/>
@@ -666,10 +671,10 @@
                     <onclick condition="!String.IsEqual(Window(Home).Property(nc.page),movies) + !$EXP[SpotlightStillHome]">NotifyAll(nightcity,play:movie:$INFO[Container(9000).ListItem.DBID]:resume)</onclick>
                     <onclick condition="String.IsEqual(Window(Home).Property(nc.page),movies) + !$EXP[SpotlightStillMovies]">NotifyAll(nightcity,play:movie:$INFO[Container(9003).ListItem.DBID]:resume)</onclick>
                     <!-- a still page plays the title its hero shows (PeekPlay) -->
-                    <include content="PeekPlayHome" condition="!String.IsEqual(Skin.String(SpotlightSource),off) + String.IsEqual(Skin.String(SpotlightInterval),off)">
+                    <include content="PeekPlayHome" condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + String.IsEqual(Skin.String(SpotlightInterval),off)">
                         <param name="button" value="9010"/>
                     </include>
-                    <include content="PeekPlayMovies" condition="!String.IsEqual(Skin.String(nc.movies.spotlight),off) + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
+                    <include content="PeekPlayMovies" condition="![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
                         <param name="button" value="9010"/>
                     </include>
                     <!-- a still page has no titles to step through: left and right only move between the buttons -->
@@ -689,8 +694,8 @@
                     <onclick condition="!String.IsEqual(Window(Home).Property(nc.page),movies) + !$EXP[SpotlightStillHome]">SetFocus(9000)</onclick>
                     <onclick condition="String.IsEqual(Window(Home).Property(nc.page),movies) + !$EXP[SpotlightStillMovies]">SetFocus(9003)</onclick>
                     <!-- a still page parks on the card of the title its hero shows (PeekInfo) -->
-                    <include condition="!String.IsEqual(Skin.String(SpotlightSource),off) + String.IsEqual(Skin.String(SpotlightInterval),off)">PeekInfoHome</include>
-                    <include condition="!String.IsEqual(Skin.String(nc.movies.spotlight),off) + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekInfoMovies</include>
+                    <include condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + String.IsEqual(Skin.String(SpotlightInterval),off)">PeekInfoHome</include>
+                    <include condition="![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekInfoMovies</include>
                     <onclick>Action(Info)</onclick>
                     <onleft>9010</onleft>
                     <onright condition="String.IsEqual(Window(Home).Property(nc.page),movies)">9012</onright>
@@ -797,7 +802,7 @@
     <!-- Hero of the shows page: the show spotlight; a still one shows a title of the rows
          (PeekHeroes) under the same buttons -->
     <include name="ShowHero">
-        <include condition="!String.IsEqual(Skin.String(nc.shows.spotlight),off) + ![String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">ShowHeroBody</include>
+        <include condition="![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + ![String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">ShowHeroBody</include>
         <!-- 9301: the buttons of the show hero are on screen -->
         <control type="group" id="9301">
             <visible>String.IsEqual(Window(Home).Property(nc.page),shows)</visible>
@@ -812,7 +817,7 @@
                     <param name="id" value="9551"/>
                     <param name="content" value="$VAR[SpotlightShowItemPath]"/>
                     <onclick condition="!$EXP[SpotlightStillShows]">NotifyAll(nightcity,next_episode:$INFO[Container(9001).ListItem.DBID])</onclick>
-                    <include content="PeekPlayShows" condition="!String.IsEqual(Skin.String(nc.shows.spotlight),off) + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
+                    <include content="PeekPlayShows" condition="![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
                         <param name="button" value="9551"/>
                     </include>
                     <onleft condition="!$EXP[SpotlightStillShows]">Skin.TimerStart(nc_spot_hold)</onleft>
@@ -827,7 +832,7 @@
                          opens the page modally and the click's later actions run once it closed -->
                     <param name="onclick" value="SetProperty(nc.spot.back,9552,home)"/>
                     <onclick condition="!$EXP[SpotlightStillShows]">SetFocus(9001)</onclick>
-                    <include condition="!String.IsEqual(Skin.String(nc.shows.spotlight),off) + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekInfoShows</include>
+                    <include condition="![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekInfoShows</include>
                     <onclick>Action(Info)</onclick>
                     <onleft>9551</onleft>
                     <onright>9553</onright>
@@ -862,7 +867,7 @@
     <!-- Up and down from the show spotlight buttons, as from the movie spotlight's -->
     <include name="ShowSpotlightUpDown">
         <onup>9100</onup>
-        <include condition="!String.IsEqual(Skin.String(nc.shows.spotlight),off) + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekDownShows</include>
+        <include condition="![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekDownShows</include>
         <ondown condition="!$EXP[PeekAnyShows]">9510</ondown>
     </include>
     <!-- Poster and text of the show hero, from the show spotlight (list 9001) -->
@@ -1228,13 +1233,13 @@
     <!-- Down from the top line (the menu, what plays) into the shown page; a page without
          spotlight starts with its rows -->
     <include name="HomePageDown">
-        <ondown condition="String.IsEqual(Window(Home).Property(nc.page),shows) + String.IsEqual(Skin.String(nc.shows.spotlight),off)">9510</ondown>
+        <ondown condition="String.IsEqual(Window(Home).Property(nc.page),shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]">9510</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),shows)">9550</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),system)">9610</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),search)">9750</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),music)">9850</ondown>
-        <ondown condition="String.IsEqual(Window(Home).Property(nc.page),movies) + String.IsEqual(Skin.String(nc.movies.spotlight),off)">9410</ondown>
-        <ondown condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + String.IsEqual(Skin.String(SpotlightSource),off)">9210</ondown>
+        <ondown condition="String.IsEqual(Window(Home).Property(nc.page),movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]">9410</ondown>
+        <ondown condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + [String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">9210</ondown>
         <ondown>9050</ondown>
     </include>
 

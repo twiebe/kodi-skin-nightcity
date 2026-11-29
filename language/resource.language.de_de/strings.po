@@ -1539,6 +1539,10 @@ msgctxt "#31789"
 msgid "Soft"
 msgstr "Sanft"
 
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Hier ist noch nichts."
+
 msgctxt "#31803"
 msgid "skip intro"
 msgstr "Intro überspringen"

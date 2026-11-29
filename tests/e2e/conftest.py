@@ -189,6 +189,31 @@ def reset_library():
             rpc('VideoLibrary.SetMovieDetails', {'movieid': movie['movieid'], 'genre': []})
 
 
+# The fake add-ons in fixtures/ that tests copy into the Kodi under test and take out again
+FIXTURE_ADDONS = sorted(p.name for p in (pathlib.Path(__file__).parent / 'fixtures').iterdir()
+                        if (p / 'addon.xml').exists())
+
+
+def remove_fixture_addons():
+    """What a stopped run leaves of the fake add-ons: their folders, before Kodi starts. A fake
+    service.coreelec.settings or a home row of the fake plugin left behind changed the next run's
+    Kodi for every test (a dialog over Home that each setup ran into, until kdev pool reset)."""
+    for addon in FIXTURE_ADDONS:
+        shutil.rmtree(_data() / 'kodi' / 'addons' / addon, ignore_errors=True)
+
+
+def reset_fixture_settings():
+    """The home rows that point at a fake add-on, and a fake weather add-on, once Kodi runs."""
+    names = ['nc.home.slot{}.path'.format(n) for n in range(1, 13)]
+    paths = info(*('Skin.String({})'.format(name) for name in names))
+    for n, name in enumerate(names, 1):
+        if any(addon in paths['Skin.String({})'.format(name)] for addon in FIXTURE_ADDONS):
+            builtins(*('Skin.Reset(nc.home.slot{}{})'.format(n, o) for o in
+                       ('', '.opt', '.path', '.label', '.sort', '.order', '.limit', '.style', '.keep')))
+    if rpc('Settings.GetSettingValue', {'setting': 'weather.addon'})['value'] in FIXTURE_ADDONS:
+        rpc('Settings.ResetSettingValue', {'setting': 'weather.addon'})
+
+
 def cond(*conditions):
     return rpc('XBMC.GetInfoBooleans', {'booleans': list(conditions)})
 
@@ -804,10 +829,12 @@ def reload_skin():
     if _kodi_up():
         builtins('Skin.SetBool(nc.news.off)', 'Skin.SetString(nc.onboard,done)')
     if POOL and _kodi_up():
+        remove_fixture_addons()
         kdev('restart')
         _wait_for_service()
         builtins('ClearProperty(nc.news.pending,home)', 'Dialog.Close(1180,true)',
-                 'ClearProperty(nc.onboard.pending,home)', 'Dialog.Close(1120,true)')
+                 'ClearProperty(nc.onboard.pending,home)', 'Dialog.Close(all,true)')
+        reset_fixture_settings()
         reset_library()
     elif _kodi_up():
         builtin('Dialog.Close(all,true)')
