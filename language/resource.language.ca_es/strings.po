@@ -1552,12 +1552,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Prem-lo per anar a la primera pàgina d'Inici. Mantén-lo per al menú ràpid."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Tipus de lletra per a tots els idiomes (experimental)"
+msgid "Fonts for all languages"
+msgstr "Tipus de lletra per a tots els idiomes"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Cal el complement de tipus de lletra d'aquesta regió, que no està instal·lat."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Cal el complement de tipus de lletra d'aquesta forma, que no està instal·lat."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1568,8 +1568,8 @@ msgid "back"
 msgstr "enrere"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Formes japoneses"
+msgid "Japanese"
+msgstr "Japonès"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1580,8 +1580,8 @@ msgid "Traditional Chinese"
 msgstr "Xinès tradicional"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Mostra text en escriptures que el tipus de lletra de l’aparença no té, com el xinès, el japonès, el coreà i lletres ciríl·liques poc habituals, en lloc de quadres buits. El text llatí es veu com abans. L’elecció fixa la forma dels caràcters xinesos. Cal un complement de tipus de lletra d’uns 40 MB, que s’ofereix per instal·lar."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Mostra text en escriptures que el tipus de lletra de l’aparença no té, com el xinès, el japonès, el coreà i lletres ciríl·liques poc habituals, en lloc de quadres buits. El text llatí es veu com abans. Cal un complement de tipus de lletra d’uns 40 MB, que s’ofereix per instal·lar."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1595,6 +1595,22 @@ msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity tots els idiomes (xinès tradicional)"
 
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Forma dels caràcters han"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Cada forma mostra tots els idiomes. Només canvia la forma d’alguns caràcters que comparteixen el xinès i el japonès: trieu la que llegiu."
+
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Mostra les indicacions de tecles"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Línies discretes a les vores de la pantalla i dels diàlegs indiquen on porta una tecla. Desactivades, ja no es mostren; la resta es queda on és."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Tenyeix les imatges"
@@ -1606,3 +1622,27 @@ msgstr "Complet"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Suau"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Encara no hi ha res aquí."
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "omet la introducció"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "omet el resum"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "omet els crèdits"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "omet l'avançament"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "omet l'anunci"

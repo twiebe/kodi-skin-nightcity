@@ -82,12 +82,12 @@
          their pages' tops; the settings page (from the quick menu) starts with its tiles -->
     <variable name="HintHomeDown">
         <value condition="Control.HasFocus(9109)">$LOCALIZE[31320]</value>
-        <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) + String.IsEqual(Skin.String(nc.movies.spotlight),off)">$LOCALIZE[31224]</value>
-        <value condition="String.IsEqual(Window(Home).Property(nc.page),shows) + String.IsEqual(Skin.String(nc.shows.spotlight),off)">$LOCALIZE[31224]</value>
+        <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]">$LOCALIZE[31224]</value>
+        <value condition="String.IsEqual(Window(Home).Property(nc.page),shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]">$LOCALIZE[31224]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) | String.IsEqual(Window(Home).Property(nc.page),shows) | String.IsEqual(Window(Home).Property(nc.page),music) | String.IsEqual(Window(Home).Property(nc.page),musicvideos)">$LOCALIZE[31100]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),search)">$LOCALIZE[31141]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),system)">$LOCALIZE[5]</value>
-        <value condition="String.IsEqual(Skin.String(SpotlightSource),off)">$LOCALIZE[31224]</value>
+        <value condition="[String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">$LOCALIZE[31224]</value>
         <value>$LOCALIZE[31100]</value>
     </variable>
     <!-- right of it, while the movies, shows or music tab has the focus: OK opens all of them
@@ -171,6 +171,13 @@
     <variable name="HintTrackSettings">
         <value>$LOCALIZE[31702]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31139]</value>
     </variable>
+    <!-- The OSD's chapters button keeps the focus while its panel is open (VideoOSDBookmarks.xml);
+         with a key in the panel (nc.osd.inchapters) it looks unfocused, as a track button does
+         while its list has the focus -->
+    <variable name="ChaptersFocusText">
+        <value condition="Window.IsActive(videobookmarks) + !String.IsEmpty(Window(Home).Property(nc.osd.inchapters))">text</value>
+        <value>focus_text</value>
+    </variable>
     <!-- Skin settings: a grabbed slot is dark blue; the keys of the rows of the page categories
          (ids 211 to 428, Music 1021 to 1032, Music videos 1321 to 1332) show under the description -->
     <variable name="HomePagesFocusColor">
@@ -202,7 +209,9 @@
         <value condition="Control.HasFocus(637)">$LOCALIZE[31466]</value>
         <value condition="Control.HasFocus(638)">$LOCALIZE[31467]</value>
         <value condition="Control.HasFocus(602)">$LOCALIZE[31340]</value>
+        <value condition="Control.HasFocus(607)">$LOCALIZE[31800]</value>
         <value condition="Control.HasFocus(604)">$LOCALIZE[31783]</value>
+        <value condition="Control.HasFocus(605)">$LOCALIZE[31811]</value>
         <value condition="Control.HasFocus(9002)">$LOCALIZE[31265]</value>
         <value condition="Control.HasFocus(9003)">$LOCALIZE[31266]</value>
         <value condition="Control.HasFocus(9004)">$LOCALIZE[31267]</value>
@@ -1093,7 +1102,8 @@
         <value condition="String.IsEqual(ListItem.DBType,episode) + Container(5100).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(5100).ListItem.PercentPlayed]%</value>
         <value condition="String.IsEqual(ListItem.DBType,episode)">▶ $LOCALIZE[31010]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow)">▶ $LOCALIZE[31106]</value>
-        <value condition="ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[ListItem.PercentPlayed]%</value>
+        <value condition="$EXP[InfoOwnItem] + Container(9003).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(9003).ListItem.PercentPlayed]%</value>
+        <value condition="!$EXP[InfoOwnItem] + ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[ListItem.PercentPlayed]%</value>
         <value condition="String.IsEmpty(ListItem.DBID) + Container(5901).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(5901).ListItem.PercentPlayed]%</value>
         <value>▶ $LOCALIZE[31010]</value>
     </variable>
@@ -1302,12 +1312,12 @@
         <value condition="String.IsEqual(Skin.CurrentColourTheme,amberphosphor)">Amber Phosphor</value>
         <value>[CAPITALIZE]$INFO[Skin.CurrentColourTheme][/CAPITALIZE]</value>
     </variable>
-    <!-- the region of the Nightcity all languages fontset Kodi has set (skin settings), else Off -->
-    <variable name="AllScriptsLabel">
-        <value condition="String.IsEqual(Skin.Font,Nightcity all languages JP)">$LOCALIZE[31780]</value>
+    <!-- the form of the Han characters of the Nightcity all languages fontset Kodi has set
+         (skin settings: the row shows only while one is set) -->
+    <variable name="HanFormLabel">
         <value condition="String.IsEqual(Skin.Font,Nightcity all languages SC)">$LOCALIZE[31781]</value>
         <value condition="String.IsEqual(Skin.Font,Nightcity all languages TC)">$LOCALIZE[31782]</value>
-        <value>$LOCALIZE[16039]</value>
+        <value>$LOCALIZE[31780]</value>
     </variable>
     <!-- the tour (Custom_1120_Onboarding.xml): its kicker, the text of each page, and what OK
          does on the pages. Each point but the welcome's starts with its label, as the news do; the
@@ -1321,9 +1331,5 @@
         <value condition="Integer.IsEqual(Container(1121).CurrentItem,2)">[COLOR accent][B]$LOCALIZE[31758]:[/B][/COLOR] $LOCALIZE[31759][CR][CR][COLOR accent][B]$LOCALIZE[31760]:[/B][/COLOR] $LOCALIZE[31761][CR][CR][COLOR accent][B]$LOCALIZE[31762]:[/B][/COLOR] $LOCALIZE[31763][CR][CR][COLOR accent][B]$LOCALIZE[31477]:[/B][/COLOR] $LOCALIZE[31775]</value>
         <value condition="Integer.IsEqual(Container(1121).CurrentItem,3)">[COLOR accent][B]$LOCALIZE[31764]:[/B][/COLOR] $LOCALIZE[31765][CR][CR][COLOR accent][B]$LOCALIZE[31766]:[/B][/COLOR] $LOCALIZE[31767]</value>
         <value condition="Integer.IsEqual(Container(1121).CurrentItem,4)">[COLOR accent][B]$LOCALIZE[14200]:[/B][/COLOR] $LOCALIZE[31768][CR][CR][COLOR accent][B]$LOCALIZE[5]:[/B][/COLOR] $LOCALIZE[31769] › $LOCALIZE[5] › $LOCALIZE[166]. $LOCALIZE[31770] $LOCALIZE[31726] › $LOCALIZE[31740].</value>
-    </variable>
-    <variable name="OnboardOkHint">
-        <value condition="Integer.IsEqual(Container(1121).CurrentItem,4)">$LOCALIZE[31747]</value>
-        <value>$LOCALIZE[31746]</value>
     </variable>
 </includes>

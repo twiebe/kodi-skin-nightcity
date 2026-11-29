@@ -1552,12 +1552,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Нажмите, чтобы открыть первую страницу Главной. Удерживайте для быстрого меню."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Шрифты для всех языков (экспериментально)"
+msgid "Fonts for all languages"
+msgstr "Шрифты для всех языков"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Нужно шрифтовое дополнение этого региона, оно не установлено."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Нужно шрифтовое дополнение этой формы, оно не установлено."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1568,8 +1568,8 @@ msgid "back"
 msgstr "назад"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Японские начертания"
+msgid "Japanese"
+msgstr "Японский"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1580,8 +1580,8 @@ msgid "Traditional Chinese"
 msgstr "Традиционный китайский"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Показывает текст в письменностях, которых нет в шрифте оболочки, например китайский, японский, корейский и редкие кириллические буквы, вместо пустых квадратов. Латиница выглядит как прежде. Выбор задаёт начертание китайских иероглифов. Нужно шрифтовое дополнение размером около 40 МБ, его предложат установить."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Показывает текст в письменностях, которых нет в шрифте оболочки, например китайский, японский, корейский и редкие кириллические буквы, вместо пустых квадратов. Латиница выглядит как прежде. Нужно шрифтовое дополнение размером около 40 МБ, его предложат установить."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1595,6 +1595,22 @@ msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity все языки (традиционный китайский)"
 
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Форма ханьских иероглифов"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Любая форма показывает все языки. Отличается только начертание некоторых иероглифов, общих для китайского и японского: выберите ту, которую читаете."
+
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Показывать подсказки клавиш"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Неброские строки по краям экрана и диалогов называют, куда ведёт клавиша. Если выключить, они больше не показываются; всё остальное остаётся на месте."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Тонировать изображения"
@@ -1606,3 +1622,27 @@ msgstr "Полностью"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Мягко"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Здесь пока ничего нет."
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "пропустить заставку"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "пропустить пересказ"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "пропустить титры"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "пропустить анонс"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "пропустить рекламу"

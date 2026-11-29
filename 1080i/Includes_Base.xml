@@ -320,6 +320,11 @@
         </definition>
     </include>
 
+    <!-- Every key hint, the footers of keys acting on the spot too, hides with the skin setting
+         Show the key hints (SkinSettings.xml 607, on by default, the bool stores off). Only the
+         hints go: the room a dialog keeps for its side hints stays (DESIGN.md, Dialogs). -->
+    <expression name="HintsShown">!Skin.HasSetting(nc.hints.off)</expression>
+
     <!-- A key hint (DESIGN.md, Key hints): the key that leads to another level, in the dimmed
          blue of a hint, and the level it leads to, muted; one line of small caps. Up stands at
          the top: centred on the path line of a page (top=30), on the player's top edge
@@ -344,6 +349,7 @@
                 <left>$PARAM[left]</left>
                 <top>$PARAM[top]</top>
                 <visible>$PARAM[visible]</visible>
+                <visible>$EXP[HintsShown]</visible>
                 <include content="LevelHintFade">
                     <param name="animate" value="$PARAM[animate]"/>
                 </include>
@@ -379,6 +385,7 @@
                 <width>600</width>
                 <height>30</height>
                 <visible>$PARAM[visible]</visible>
+                <visible>$EXP[HintsShown]</visible>
                 <animation effect="rotate" end="90" center="auto" time="0" condition="true">Conditional</animation>
                 <include content="LevelHintFade">
                     <param name="animate" value="$PARAM[animate]"/>
@@ -415,6 +422,7 @@
                 <width>600</width>
                 <height>30</height>
                 <visible>$PARAM[visible]</visible>
+                <visible>$EXP[HintsShown]</visible>
                 <animation effect="rotate" end="-90" center="auto" time="0" condition="true">Conditional</animation>
                 <include content="LevelHintFade">
                     <param name="animate" value="$PARAM[animate]"/>
@@ -970,8 +978,12 @@
         <!-- the colour without the focus in a look that ignores `color`: for a button that hides -->
         <param name="rest" default="border_dim"/>
         <param name="plate" default="surface_alt"/>
+        <!-- togglebutton for a pill that keeps the focus while it looks unfocused: its alt textures
+             (nested) and its text with the focus (the OSD's chapters button) -->
+        <param name="type" default="button"/>
+        <param name="focustext" default="focus_text"/>
         <definition>
-            <control type="button" id="$PARAM[id]">
+            <control type="$PARAM[type]" id="$PARAM[id]">
                 <visible>$PARAM[visible]</visible>
                 <enable>$PARAM[enable]</enable>
                 <width>$PARAM[width]</width>
@@ -980,6 +992,7 @@
                     <param name="label" value="$PARAM[label]"/>
                     <param name="textcolor" value="$PARAM[textcolor]"/>
                     <param name="textoffsetx" value="$PARAM[textoffsetx]"/>
+                    <param name="focustext" value="$PARAM[focustext]"/>
                 </include>
                 <include content="LookPillDisabled">
                     <param name="color" value="text_mute"/>
@@ -1311,6 +1324,55 @@
     <!-- Dialog panel: cut-corner surface with a thin outline, sized by the parent group -->
     <include name="DialogFrame">
         <include>LookPanel</include>
+    </include>
+    <!-- The panel of a dialog where ← and → stand inside the frame (DESIGN.md, Dialogs): the group
+         keeps the room of the hints, 64 to the content on both sides. With the key hints off the
+         panel is 24 narrower on each side, so 40 are left as on every other side; it stays centred
+         on the group and the content stays where it is. An include condition: Kodi loads the
+         dialog again when it changed. -->
+    <include name="DialogFrameSides">
+        <include content="LookPanel" condition="!Skin.HasSetting(nc.hints.off)"/>
+        <include content="LookPanel" condition="Skin.HasSetting(nc.hints.off)">
+            <param name="inset" value="24"/>
+        </include>
+    </include>
+    <!-- A left or a width that holds the room of a side hint: `on` with the key hints shown,
+         `off` without them (DialogFrameSides; the context menu's strip) -->
+    <include name="HintRoomLeft">
+        <param name="on"/>
+        <param name="off"/>
+        <definition>
+            <include content="HintRoomValueLeft" condition="!Skin.HasSetting(nc.hints.off)">
+                <param name="value" value="$PARAM[on]"/>
+            </include>
+            <include content="HintRoomValueLeft" condition="Skin.HasSetting(nc.hints.off)">
+                <param name="value" value="$PARAM[off]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="HintRoomWidth">
+        <param name="on"/>
+        <param name="off"/>
+        <definition>
+            <include content="HintRoomValueWidth" condition="!Skin.HasSetting(nc.hints.off)">
+                <param name="value" value="$PARAM[on]"/>
+            </include>
+            <include content="HintRoomValueWidth" condition="Skin.HasSetting(nc.hints.off)">
+                <param name="value" value="$PARAM[off]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="HintRoomValueLeft">
+        <param name="value"/>
+        <definition>
+            <left>$PARAM[value]</left>
+        </definition>
+    </include>
+    <include name="HintRoomValueWidth">
+        <param name="value"/>
+        <definition>
+            <width>$PARAM[value]</width>
+        </definition>
     </include>
 
     <!-- Top of a full window outside Home: the window title as path line (id 9026), a counter

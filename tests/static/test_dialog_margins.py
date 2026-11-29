@@ -1,22 +1,25 @@
 """Dialog margins (DESIGN.md, Dialogs): a dialog keeps 40 inside its frame to what you see, the
 left edge of its text, the top of the kicker's (or heading's) caps, the bottom of its buttons
-without their glow; on an axis where a key hint can stand inside the frame both sides keep 64."""
+without their glow; on an axis where a key hint can stand inside the frame both sides keep 64,
+while the key hints are shown. Switched off (nc.hints.off) the panel narrows to 40 there too, the
+content stays where it is (DialogFrameSides), and the context menu drops the strip of its hint."""
 import xml.etree.ElementTree as ET
 
 import pytest
 
 from conftest import ROOT
+from navigation import load
 
 GLOW = 10
 MARGIN = 40
 HINTS = 64
-# the tour: hints on all four edges, OK at its bottom inside the frame
-BOTTOM = {'Custom_1120_Onboarding.xml': HINTS}
+FRAMES = ('DialogFrame', 'DialogFrameSides')
+OFF = {'nc.hints.off': True}
 # DialogHeading: group top 8, its label 22 further down, 52 high, the caps centred in it: what
 # you see starts 40 below the frame (measured)
 HEADING_TOP = 8
 # a kicker's caps sit about 10 below its group's top
-KICKER_TOP = {'Custom_1180_News.xml': 30, 'Custom_1120_Onboarding.xml': 54}
+KICKER_TOP = {'Custom_1180_News.xml': 30, 'Custom_1120_Onboarding.xml': 30}
 
 # dialog: the bottom row of buttons
 DIALOGS = {
@@ -46,7 +49,7 @@ def _frame(name):
     root = ET.parse(ROOT / '1080i' / name).getroot()
     for group in root.iter('control'):
         if group.get('type') == 'group' and any(
-                c.tag == 'include' and (c.text or '').strip() == 'DialogFrame' for c in group):
+                c.tag == 'include' and (c.text or '').strip() in FRAMES for c in group):
             return group
     raise AssertionError(name)
 
@@ -76,7 +79,7 @@ def test_buttons_end_40_above_the_frame(name):
     cid = DIALOGS[name]
     trail = _path(frame, cid)
     bottom = _offset(trail, 'top') + int(trail[-1].findtext('height')) - GLOW
-    assert int(frame.findtext('height')) - bottom == BOTTOM.get(name, MARGIN), name
+    assert int(frame.findtext('height')) - bottom == MARGIN, name
 
 
 @pytest.mark.parametrize('name', sorted(SIDES))
@@ -89,6 +92,66 @@ def test_the_content_keeps_64_where_a_side_hint_can_stand(name):
     trail = _path(frame, right)
     end = _offset(trail, 'left') + int(trail[-1].findtext('width')) - glow
     assert int(frame.findtext('width')) - end == HINTS, name
+
+
+def _panel_inset(name, skin):
+    """How far in the panel of the frame of `name` is drawn on each side (left, right), with the
+    skin settings in `skin`: the images of LookPanel, the first controls of the frame group."""
+    root = load(name, skin)
+    width = {'DialogSelect.xml': '1148', 'DialogAddonSettings.xml': '1648',
+             'DialogTextViewer.xml': '1448', 'Custom_1120_Onboarding.xml': '1480'}[name]
+    frame = next(g for g in root.iter('control') if g.get('type') == 'group' and g.findtext('width') == width
+                 and any((i.findtext('texture') or '') == 'ui/cut.png' for i in g.findall('control')))
+    panel = [c for c in frame.findall('control') if c.get('type') == 'image'
+             and (c.findtext('texture') or '').startswith('ui/cut')]
+    assert len(panel) == 3, name
+    insets = {(c.findtext('left'), c.findtext('right')) for c in panel}
+    assert len(insets) == 1, name
+    (left, right), = insets
+    assert all(c.findtext('width') is None for c in panel), name
+    return int(left), int(right)
+
+
+@pytest.mark.parametrize('name', sorted(SIDES))
+def test_the_frame_keeps_the_room_of_the_hints_while_they_show(name):
+    assert _panel_inset(name, {}) == (0, 0)
+
+
+@pytest.mark.parametrize('name', sorted(SIDES))
+def test_without_the_key_hints_no_hint_margin_is_left(name):
+    """The panel narrows by the hints' room on both sides: 40 to the content, as on every side;
+    the content stays where it is, so the panel stays centred on it."""
+    left, right = _panel_inset(name, OFF)
+    assert (HINTS - left, HINTS - right) == (MARGIN, MARGIN), name
+
+
+def _heading_left(name, skin):
+    """The heading's left in the frame: its group's left and DialogHeading's 40."""
+    root = load(name, skin)
+    for group in root.iter('control'):
+        inner = [c for c in group.findall('control') if c.get('type') == 'group'
+                 and any(l.get('id') in ('1', '2') and l.findtext('font') == 'font_title'
+                         for l in c.findall('control'))]
+        if inner:
+            return int(group.findtext('left') or 0) + int(inner[0].findtext('left'))
+    raise AssertionError(name)
+
+
+@pytest.mark.parametrize('name', ['DialogAddonSettings.xml', 'DialogTextViewer.xml'])
+def test_the_heading_keeps_40_to_the_narrowed_frame(name):
+    """The heading stands 40 in from the frame; without the hints the frame is 24 further in."""
+    assert _heading_left(name, {}) == MARGIN
+    assert _heading_left(name, OFF) == MARGIN + HINTS - MARGIN
+
+
+def test_the_context_menu_drops_the_strip_of_its_hint():
+    """28 px strip of the Left hint left of the entries; without the key hints the menu is that
+    much narrower and its entries start at the edge (their glow 10 in)."""
+    def geometry(skin):
+        controls = {c.get('id'): c for c in load('DialogContextMenu.xml', skin).iter('control') if c.get('id')}
+        return int(controls['999'].findtext('width')), int(controls['996'].findtext('left'))
+    assert geometry({}) == (708, 38)
+    assert geometry(OFF) == (680, 10)
 
 
 def test_side_hints_stand_where_64_was_kept():
@@ -112,8 +175,7 @@ def test_the_kickers_of_the_own_dialogs_stand_40_below_the_frame():
     (group,) = [c for c in frame.findall('control') if c.get('type') == 'group'
                 and any(i.get('content') == 'Kicker' for i in c.findall('include'))]
     assert group.findtext('top') == str(KICKER_TOP['Custom_1180_News.xml'])
-    # the tour's kicker is the include itself; its caps 64 below the frame, as hints stand
-    # on all its edges
+    # the tour's kicker is the include itself
     frame = _frame('Custom_1120_Onboarding.xml')
     (kicker,) = [i for i in frame.findall('include') if i.get('content') == 'Kicker']
     top = {p.get('name'): p.get('value') for p in kicker.findall('param')}['top']

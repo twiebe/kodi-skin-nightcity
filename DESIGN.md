@@ -121,6 +121,10 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
     description.
 - No hint where the level is in sight anyway: Home's top menu over the rows (Up), the queue under
   the music OSD, the tabs over their lists.
+- **Off in the skin settings:** Show the key hints (Main menu, under Appearance, on by default)
+  hides every hint, the footers of keys acting on the spot too (`HintsShown` in
+  `Includes_Base.xml`, `tests/static/test_hints_toggle.py`). The room kept for them goes too: a
+  dialog's 64 for its side hints becomes 40 (Dialogs), the context menu loses the strip of its ←.
 
 ### The position bar of the library grid
 
@@ -200,7 +204,11 @@ last.
 
 Home, movies and shows each have their own spotlight, with its source and change interval. A page
 whose spotlight is off has no hero: its rows start at the top, Down from the menu goes into them, Up
-from the first row back to the menu. A spotlight whose interval is "still" keeps its hero and its
+from the first row back to the menu. A spotlight with nothing to show (no movies or no shows in the
+library) counts as off, with no empty poster or buttons; once titles come while Home is open (a
+scan, a sync), Home is built again with its spotlight, and without them again when the last go. A page with neither hero nor rows says
+"Nothing here yet." in the middle; Down from the menu stays there and the footer names no Down. A
+spotlight whose interval is "still" keeps its hero and its
 buttons (play, info, all movies or all shows), but shows the title Down would land on instead of one
 of its own: the current title of the row that had the cursor last, before any the first row with
 titles. The buttons act on that title (play plays a movie or an episode, a show opens its next
@@ -279,22 +287,30 @@ glow. The glow may reach into those 40.
 On an axis where a key hint can stand inside the frame, both sides of that axis keep 64
 instead, so the content stays centred between the hints: left and right for ← and →, top and
 bottom for ↑, ↓ and OK. What counts is whether a hint can stand there, not whether it shows
-right now: the select dialogs keep 64 left and right in a select without a level above.
+right now: the select dialogs keep 64 left and right in a select without a level above. With the
+key hints switched off in the skin settings no hint can stand anywhere, so these sides keep 40 as
+well: the frame is 24 narrower on each side and stays centred, the content stays where it is
+(`DialogFrameSides`; a heading that stood 40 in moves with the frame, `HintRoomLeft`).
 
 | Dialog | Left / right | Top / bottom |
 | --- | --- | --- |
-| select dialogs, add-on settings, text viewer | 64 (← / →) | 40 |
-| tour | 64 (← / →) | 64 (OK at its bottom) |
+| select dialogs, add-on settings, text viewer, tour | 64 (← / →), 40 with the key hints off | 40 |
 | confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news, update prompt | 40 | 40 |
 
 `DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
-puts the kicker's caps there. The tour's OK hint stands inside its frame, centred on the bottom
-edge 24 in, as ← and → do on the sides; so the screen's footer line stays free under it.
+puts the kicker's caps there.
+
+The tour's focus starts on its pages: Left and Right turn them, which ← and → inside the frame
+name, and OK does nothing there, so it has no hint. Down leads to the buttons and Up back; the
+buttons are in sight, so no ↓ hint. In the button row Left and Right go along the buttons and
+the side hints hide. On the last page Done shows alone (the answer there; Back still brings the
+tour back later) and takes the focus; Left on it goes back a page, Done hides and the focus
+returns to the pages.
 
 A dialog of the skin's own (the tour) fades in and rises 10 as a page does, and goes the same
 way back (`DialogFade`); the dim under it only fades (`DialogDimFade`). Kodi's own dialogs open
 without one: they are often opened from one another. The context menu has no frame of fixed size and keeps its own
-inset (`MENU_HINTS`).
+inset (`MENU_HINTS`): a strip of 28 left of its entries for the ←, gone with the key hints off.
 
 ## What the colours say
 

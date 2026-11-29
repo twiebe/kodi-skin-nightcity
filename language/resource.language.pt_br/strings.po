@@ -1552,12 +1552,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Pressione para a primeira página do Início. Segure para o menu rápido."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Fontes para todos os idiomas (experimental)"
+msgid "Fonts for all languages"
+msgstr "Fontes para todos os idiomas"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Requer o complemento de fonte desta região, que não está instalado."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Requer o complemento de fonte desta forma, que não está instalado."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1568,8 +1568,8 @@ msgid "back"
 msgstr "voltar"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Formas japonesas"
+msgid "Japanese"
+msgstr "Japonês"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1580,8 +1580,8 @@ msgid "Traditional Chinese"
 msgstr "Chinês tradicional"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Mostra texto em escritas que a fonte da skin não tem, como chinês, japonês, coreano e letras cirílicas mais raras, em vez de quadrados vazios. O texto latino continua igual. A escolha define a forma dos caracteres chineses. Requer um complemento de fonte de cerca de 40 MB, oferecido para instalação."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Mostra texto em escritas que a fonte da skin não tem, como chinês, japonês, coreano e letras cirílicas mais raras, em vez de quadrados vazios. O texto latino continua igual. Requer um complemento de fonte de cerca de 40 MB, oferecido para instalação."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1595,6 +1595,22 @@ msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity todos os idiomas (chinês tradicional)"
 
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Forma dos caracteres han"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Cada forma mostra todos os idiomas. Só muda a forma de alguns caracteres que o chinês e o japonês compartilham: escolha a que você lê."
+
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Mostrar as dicas de teclas"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Linhas discretas nas bordas da tela e das caixas de diálogo indicam aonde uma tecla leva. Desativadas, não aparecem mais; todo o resto fica onde está."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Tingir as imagens"
@@ -1606,3 +1622,27 @@ msgstr "Completo"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Suave"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Nada aqui ainda."
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "pular abertura"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "pular recapitulação"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "pular créditos"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "pular prévia"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "pular comercial"

@@ -1552,12 +1552,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Tryck för första sidan av Hem. Håll för snabbmenyn."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Typsnitt för alla språk (experimentellt)"
+msgid "Fonts for all languages"
+msgstr "Typsnitt för alla språk"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Kräver typsnittstillägget för den här regionen, som inte är installerat."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Kräver typsnittstillägget för den här formen, som inte är installerat."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1568,8 +1568,8 @@ msgid "back"
 msgstr "tillbaka"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japanska former"
+msgid "Japanese"
+msgstr "Japanska"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1580,8 +1580,8 @@ msgid "Traditional Chinese"
 msgstr "Traditionell kinesiska"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Visar text i skriftsystem som skalets typsnitt saknar, t.ex. kinesiska, japanska, koreanska och ovanligare kyrilliska bokstäver, i stället för tomma rutor. Latinsk text ser ut som förut. Valet bestämmer formen på de kinesiska tecknen. Kräver ett typsnittstillägg på cirka 40 MB, som erbjuds för installation."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Visar text i skriftsystem som skalets typsnitt saknar, t.ex. kinesiska, japanska, koreanska och ovanligare kyrilliska bokstäver, i stället för tomma rutor. Latinsk text ser ut som förut. Kräver ett typsnittstillägg på cirka 40 MB, som erbjuds för installation."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1595,6 +1595,22 @@ msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity alla språk (traditionell kinesiska)"
 
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Form på han-tecken"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Varje form visar alla språk. Bara formen på några tecken som kinesiska och japanska delar skiljer sig: välj den du läser."
+
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Visa tangenttips"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Diskreta rader vid kanterna av skärmen och dialogerna visar vart en tangent leder. Avstängda visas de inte längre; allt annat stannar där det är."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Färga bilder"
@@ -1606,3 +1622,27 @@ msgstr "Full"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Mjuk"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Här finns inget än."
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "hoppa över intro"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "hoppa över sammanfattning"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "hoppa över eftertexter"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "hoppa över förhandstitt"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "hoppa över reklam"

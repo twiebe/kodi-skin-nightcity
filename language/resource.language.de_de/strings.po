@@ -1552,12 +1552,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Drücken für die erste Seite von Start. Halten für das Schnellmenü."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Schriften für alle Sprachen (experimentell)"
+msgid "Fonts for all languages"
+msgstr "Schriften für alle Sprachen"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Braucht das Schrift-Add-on dieser Region, das nicht installiert ist."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Braucht das Schrift-Add-on dieser Form, das nicht installiert ist."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1568,8 +1568,8 @@ msgid "back"
 msgstr "zurück"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japanische Zeichenformen"
+msgid "Japanese"
+msgstr "Japanisch"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1580,8 +1580,8 @@ msgid "Traditional Chinese"
 msgstr "Traditionelles Chinesisch"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Zeigt Text in Schriftsystemen, die der Skin-Schrift fehlen, etwa Chinesisch, Japanisch, Koreanisch und seltenere kyrillische Buchstaben, statt leerer Kästchen. Lateinischer Text sieht aus wie bisher. Die Wahl bestimmt die Form der chinesischen Schriftzeichen. Braucht ein Schrift-Add-on von etwa 40 MB, das zur Installation angeboten wird."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Zeigt Text in Schriftsystemen, die der Skin-Schrift fehlen, etwa Chinesisch, Japanisch, Koreanisch und seltenere kyrillische Buchstaben, statt leerer Kästchen. Lateinischer Text sieht aus wie bisher. Braucht ein Schrift-Add-on von etwa 40 MB, das zur Installation angeboten wird."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1595,6 +1595,22 @@ msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity alle Sprachen (Traditionelles Chinesisch)"
 
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Form der Han-Schriftzeichen"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Jede Form zeigt alle Sprachen. Nur die Gestalt einiger Zeichen, die Chinesisch und Japanisch teilen, ist anders: Wähle die, die du liest."
+
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Tastenhinweise zeigen"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Leise Zeilen am Rand des Bildschirms und der Dialoge nennen, wohin eine Taste führt. Ausgeschaltet erscheinen sie nicht mehr; alles andere bleibt, wo es ist."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Bilder einfärben"
@@ -1606,3 +1622,27 @@ msgstr "Voll"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Sanft"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Hier ist noch nichts."
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "Intro überspringen"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "Rückblick überspringen"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "Abspann überspringen"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "Vorschau überspringen"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "Werbung überspringen"

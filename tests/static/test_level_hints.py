@@ -46,15 +46,11 @@ FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '402', 1148, 834),
                ('DialogSelect.xml', '9058'): ('824', '402', 1148, 834),
                ('DialogAddonSettings.xml', '9058'): ('1324', '462', 1648, 954),
                ('DialogTextViewer.xml', '9059'): ('-276', '417', 1448, 864),
-               ('Custom_1120_Onboarding.xml', '1126'): ('-276', '435', 1480, 900),
-               ('Custom_1120_Onboarding.xml', '1127'): ('1156', '435', 1480, 900),
-               # page 4 of the tour, which is about them: the same, lit
-               ('Custom_1120_Onboarding.xml', '1136'): ('-276', '435', 1480, 900),
-               ('Custom_1120_Onboarding.xml', '1137'): ('1156', '435', 1480, 900)}
-# OK inside a dialog's frame, at its bottom: (top, frame width, frame height); its middle 24
-# above the frame's edge (DESIGN.md, Dialogs)
-FRAME_FOOT = {('Custom_1120_Onboarding.xml', '1128'): ('858', 1480, 900),
-              ('Custom_1120_Onboarding.xml', '1138'): ('858', 1480, 900)}
+               ('Custom_1120_Onboarding.xml', '1126'): ('-276', '411', 1480, 852),
+               ('Custom_1120_Onboarding.xml', '1127'): ('1156', '411', 1480, 852),
+               # page 3 of the tour, which is about them: the same, lit
+               ('Custom_1120_Onboarding.xml', '1136'): ('-276', '411', 1480, 852),
+               ('Custom_1120_Onboarding.xml', '1137'): ('1156', '411', 1480, 852)}
 # the context menu has no fixed frame (Kodi sizes it to its entries): Left by its first entries
 # one per number of entries n, centred on the menu Kodi sizes to them (44 + 52 n high)
 MENU_HINTS = {('DialogContextMenu.xml', str(9100 + n)): ('-276', str(7 + 26 * n)) for n in range(1, 19)}
@@ -264,11 +260,6 @@ def test_where_a_hint_stands_follows_its_key():
             middle = int(left) + 300
             assert middle == (24 if include == 'LevelHintLeft' else width - 24), (name, hid)
             assert int(top) + 15 == height // 2, (name, hid)
-            continue
-        if (name, hid) in FRAME_FOOT:
-            top, width, height = FRAME_FOOT[(name, hid)]
-            assert (params['top'], params.get('left', '0'), params['width']) == (top, '0', str(width)), (name, hid)
-            assert int(top) + int(params.get('height', '36')) // 2 == height - 24, (name, hid)
             continue
         if include == 'LevelHintLeft':
             assert (params.get('left', LEFT_EDGE[0]), params.get('top', LEFT_EDGE[1])) == LEFT_EDGE, (name, hid)
@@ -642,16 +633,14 @@ def test_no_return_glyph_left():
         assert '⏎' not in po.read_text(encoding='utf-8'), po.parent.name
 
 
-HOME_TOP = 'ControlGroup(9100).HasFocus() | Control.HasFocus(9108) | Control.HasFocus(9109)'
-
-
 def test_home_footer_while_in_the_top_line():
     """While the focus is in Home's top line (the menu, what plays, the quick menu's icon) the
     footer names where Down leads into the shown page, and right of it OK on the movies and
-    shows tabs; gone once the focus is in the page."""
+    shows tabs; gone once the focus is in the page, and on a page with nothing on it."""
     key, label, top, visible = _hint('Home.xml', '9195')
     assert (key, label, top) == ('↓', '$VAR[HintHomeDown]$VAR[HintHomeOk]', BOTTOM)
-    assert visible == HOME_TOP
+    # a page with nothing on it has no Down (PageEmpty); the quick menu's icon always has one
+    assert visible == '[[ControlGroup(9100).HasFocus() | Control.HasFocus(9108)] + !$EXP[PageEmpty]] | Control.HasFocus(9109)'
 
 
 PAGE = 'Window(Home).Property(nc.page)'
@@ -663,13 +652,12 @@ def test_home_footer_names_where_down_leads():
     tiles. As HomePageDown goes."""
     values = _variable('HintHomeDown')
     assert values[0] == ('Control.HasFocus(9109)', '$LOCALIZE[31320]')
-    assert ('String.IsEqual({},movies) + String.IsEqual(Skin.String(nc.movies.spotlight),off)'.format(PAGE), '$LOCALIZE[31224]') in values
-    assert ('String.IsEqual({},shows) + String.IsEqual(Skin.String(nc.shows.spotlight),off)'.format(PAGE), '$LOCALIZE[31224]') in values
-    assert ('String.IsEqual({0},movies) | String.IsEqual({0},shows) | String.IsEqual({0},music) | String.IsEqual({0},musicvideos)'.format(PAGE),
-            '$LOCALIZE[31100]') in values
+    assert ('String.IsEqual({},movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]'.format(PAGE), '$LOCALIZE[31224]') in values
+    assert ('String.IsEqual({},shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]'.format(PAGE), '$LOCALIZE[31224]') in values
+    assert ('String.IsEqual({0},movies) | String.IsEqual({0},shows) | String.IsEqual({0},music) | String.IsEqual({0},musicvideos)'.format(PAGE), '$LOCALIZE[31100]') in values
     assert ('String.IsEqual({},search)'.format(PAGE), '$LOCALIZE[31141]') in values
     assert ('String.IsEqual({},system)'.format(PAGE), '$LOCALIZE[5]') in values
-    assert values[-2:] == [('String.IsEqual(Skin.String(SpotlightSource),off)', '$LOCALIZE[31224]'), (None, '$LOCALIZE[31100]')]
+    assert values[-2:] == [('[String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]', '$LOCALIZE[31224]'), (None, '$LOCALIZE[31100]')]
     assert (_string('31100'), _string('31224'), _string('31141'), _string('31320')) == (
         'spotlight', 'Rows', 'search for a title', 'quick menu')
 

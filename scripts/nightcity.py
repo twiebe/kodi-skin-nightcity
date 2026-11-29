@@ -375,6 +375,34 @@ def combo():
         home.setProperty(COMBO_NEXTUP, path)
 
 
+# Home builds a spotlight only with titles of its kind in the library (Includes_Home.xml); its
+# onload notes what it was built with in nc.built.<kind>
+BUILT_KINDS = ('movies', 'tvshows')
+
+
+def home_outdated(has, built):
+    """HAS: Library.HasContent of each kind now, BUILT: the nc.built.<kind> Home noted when it was
+    built ('1' or ''). True when a spotlight came or went since."""
+    return any(bool(has[kind]) != bool(built.get(kind)) for kind in BUILT_KINDS)
+
+
+def home_library():
+    """After a library change (scan, clean, a sync of jellyfin-kodi, which ends in a scan): the
+    library got its first movies or shows, or lost its last, while Home stays open. Kodi builds a
+    window anew only when it opens, so open Home again, through JSON-RPC: the builtin ActivateWindow
+    leaves an open window alone. Not over a dialog or another window: Home is built when it comes
+    back."""
+    import xbmc
+    home = _home()
+    has = {kind: xbmc.getCondVisibility('Library.HasContent({})'.format(kind)) for kind in BUILT_KINDS}
+    built = {kind: home.getProperty('nc.built.' + kind) for kind in BUILT_KINDS}
+    if not home_outdated(has, built):
+        return
+    if not xbmc.getCondVisibility('Window.IsActive(home) + !System.HasActiveModalDialog + !Window.IsActive(fullscreenvideo)'):
+        return
+    _rpc('GUI.ActivateWindow', window='home')
+
+
 def _rpc(method, **params):
     import xbmc
     request = {'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params}
@@ -1917,6 +1945,151 @@ def osd_hide(current, step):
         xbmc.executebuiltin('Skin.SetString(nc.osd.hide.{},{})'.format(name, value))
 
 
+# A media add-on (Jellyfin for Kodi, JellyCon, PlexKodiConnect) puts the media segments of the
+# playing item in Home window properties (segments.<kind>.start/.end, seconds; docs/segments.md);
+# Custom_1155_SkipSegment.xml shows a skip button in them, the next episode prompt
+# (Custom_1151_NextEpisode.xml) comes up at the outro.
+SEGMENT_KINDS = ('intro', 'recap', 'outro', 'preview', 'commercial')
+# a skip that ends this close to the end of the file seeks SEGMENT_END_SEEK before the end
+SEGMENT_END_MARGIN = 5.0
+SEGMENT_END_SEEK = 3.0
+# the add-on shows no skip dialog of its own while the skin named here is active
+SEGMENTS_SKIN = 'segments.skin'
+
+
+def segment_skip_target(end, total):
+    """Where OK on a skip button seeks for a segment ending at END (seconds, a window property) in
+    a file TOTAL seconds long: its end, or for a segment up to the end of the file SEGMENT_END_SEEK
+    before the end, so the file ends by itself: Kodi counts it watched and plays the next item, as
+    after a stop or a next it would keep a resume point. A seek into the last second would end
+    the file while the seek still runs. None without an END."""
+    try:
+        end = float(end)
+    except ValueError:
+        return None
+    if total > 0 and end >= total - SEGMENT_END_MARGIN:
+        return max(total - SEGMENT_END_SEEK, 0.0)
+    return end
+
+
+def segment_skip(kind):
+    """OK on the skip button of segment KIND."""
+    import xbmc
+    if kind not in SEGMENT_KINDS:
+        return
+    player = xbmc.Player()
+    seconds = segment_skip_target(_home().getProperty('nc.seg.{}.end'.format(kind)), player.getTotalTime())
+    if seconds is not None:
+        player.seekTime(seconds)
+
+
+# Kodi counts a file watched that stops past this share of its length (playcountminimumpercent)
+PLAYED_SHARE = 0.9
+PLAY_NEXT_WAIT = 2.0
+# and then plays on this long: PlexKodiConnect reads the time once a second and decides at the
+# stop from what it read last
+PLAY_NEXT_HOLD = 1.5
+
+
+def play_next_ready(time, total):
+    """Whether a file TOTAL seconds long, at TIME, stops counted as watched."""
+    return total > 0 and time >= total * PLAYED_SHARE
+
+
+def play_next():
+    """OK on the next episode prompt: count this episode watched, then play the next item.
+    It seeks SEGMENT_END_SEEK before the end and goes on from there: Kodi stops the file past
+    PLAYED_SHARE, counts it and drops its resume point, and the add-on reports the stop at the
+    end to its server as for any file watched to the end, once. It plays on PLAY_NEXT_HOLD after
+    the seek, so an add-on that reads the time only now and then has seen the new one. Setting
+    the playcount by JSON-RPC instead would race the add-on's own stop report at the credits,
+    which keeps a resume point."""
+    import xbmc
+    player = xbmc.Player()
+    playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+    position = playlist.getposition()
+    total = player.getTotalTime()
+    xbmc.log('nightcity: play next at {:.0f} of {:.0f} s, playlist position {}'.format(
+        player.getTime(), total, position), xbmc.LOGINFO)
+    if total > 0:
+        player.seekTime(max(total - SEGMENT_END_SEEK, 0.0))
+    monitor = xbmc.Monitor()
+
+    def same_file():
+        # else it ended by itself and Kodi moved on
+        return not monitor.abortRequested() and player.isPlayingVideo() and playlist.getposition() == position
+
+    def wait(seconds, done=lambda: False):
+        waited = 0.0
+        while waited < seconds and same_file() and not done():
+            monitor.waitForAbort(0.05)
+            waited += 0.05
+
+    wait(PLAY_NEXT_WAIT, lambda: play_next_ready(player.getTime(), total))
+    wait(PLAY_NEXT_HOLD)
+    if same_file():
+        xbmc.log('nightcity: play next goes on at {:.0f} s'.format(player.getTime()), xbmc.LOGINFO)
+        player.playnext()
+
+
+# The skin reads the segments of the playing item from the service's copy, nc.seg.<kind>.start and
+# .end: taken when the add-on named in segments.provider says it has set them
+# (NotifyAll(<its id>,segments)), dropped when the next file starts (Player.OnPlay) or playback stops. Until the add-on has set the
+# next item's, the item before's outro start cannot bring up its prompt. OK or Back on a button
+# sets nc.seg.hide.<kind> (nc.seg.done for the credits and the next episode prompt): they hold
+# until the next file has started (Player.OnAVStart), as Kodi moves on in the playlist while the
+# file before plays on, with its time and length.
+SEGMENTS = 'segments'
+SEGMENT_COPY = 'nc.seg'
+SEGMENT_DONE = 'nc.seg.done'
+
+
+def _segment_keys(prefix):
+    return ['{}.{}.{}'.format(prefix, kind, end) for kind in SEGMENT_KINDS for end in ('start', 'end')]
+
+
+def player_notice(home, method):
+    """A Player.* notification of Kodi: a file starts (OnPlay), has started (OnAVStart) or stops."""
+    if method in ('Player.OnPlay', 'Player.OnStop'):
+        for key in _segment_keys(SEGMENT_COPY):
+            home.clearProperty(key)
+    if method in ('Player.OnAVStart', 'Player.OnStop'):
+        home.clearProperty(SEGMENT_DONE)
+        for kind in SEGMENT_KINDS:
+            home.clearProperty('nc.seg.hide.' + kind)
+
+
+def segments_accept(home, sender=None):
+    """SENDER, an add-on, has set the segments of the playing item: copy them for the skin, if it is
+    the one named in segments.provider (None: whichever). Logs them, so a user's log tells why no
+    skip button or prompt came up."""
+    import xbmc
+    provider = home.getProperty(SEGMENTS + '.provider')
+    if sender is not None and sender != provider:
+        xbmc.log('nightcity: segments from {} ignored, they are {}\'s'.format(sender, provider or 'nobody'),
+                 xbmc.LOGINFO)
+        return None
+    kinds = []
+    for kind in SEGMENT_KINDS:
+        start = home.getProperty('{}.{}.start'.format(SEGMENTS, kind))
+        end = home.getProperty('{}.{}.end'.format(SEGMENTS, kind))
+        if start and end:
+            home.setProperty('{}.{}.start'.format(SEGMENT_COPY, kind), start)
+            home.setProperty('{}.{}.end'.format(SEGMENT_COPY, kind), end)
+            kinds.append('{} {}-{}'.format(kind, start, end))
+        else:
+            home.clearProperty('{}.{}.start'.format(SEGMENT_COPY, kind))
+            home.clearProperty('{}.{}.end'.format(SEGMENT_COPY, kind))
+    xbmc.log('nightcity: segments of {} item {}: {}'.format(
+        provider or '-', home.getProperty(SEGMENTS + '.item') or '-', ', '.join(kinds) or 'none'), xbmc.LOGINFO)
+    return kinds
+
+
+def segments_skin(home, skin):
+    """Tell the media add-ons that SKIN shows the skip buttons of media segments itself."""
+    home.setProperty(SEGMENTS_SKIN, skin)
+
+
 # names a scheme shows under, where its file name is not it (Variables.xml ColourSchemeLabel)
 COLOUR_NAMES = {'tokyonight': 'Tokyo Night', 'greenphosphor': 'Green Phosphor', 'amberphosphor': 'Amber Phosphor'}
 
@@ -1969,27 +2142,67 @@ def tint_art():
 
 FONT_ADDON = 'resource.font.nightcity.{}'
 ALL_SCRIPTS = 'Nightcity all languages {}'  # the fontsets of Font.xml whose fonts the font add-ons bring
-FONT_REGIONS = [('jp', 31780), ('sc', 31781), ('tc', 31782)]  # the Han forms, and their names
+HAN_FORMS = [('jp', 31780), ('sc', 31781), ('tc', 31782)]  # the forms of the Han characters, and their names
+
+
+def han_form_default(language):
+    """The form of the Han characters for Kodi's language (locale.language): Japanese for
+    Japanese, traditional for Taiwan and Hong Kong, simplified for other Chinese, else Japanese.
+    Every form shows every language, only the shapes of shared characters differ."""
+    code = language.rpartition('.')[2].lower()
+    if code in ('zh_tw', 'zh_hk'):
+        return 'tc'
+    if code.startswith('zh'):
+        return 'sc'
+    return 'jp'
+
+
+def han_form_of(font):
+    """The form of a Nightcity all languages fontset, None for any other fontset (switch off).
+    The fontset is the whole state, so a fontset set before the switch existed keeps its form."""
+    for form, _ in HAN_FORMS:
+        if font == ALL_SCRIPTS.format(form.upper()):
+            return form
+    return None
 
 
 def all_scripts():
-    """Pick the Nightcity all languages fontset of a region of Han forms, or none (skin settings, experimental). Its fonts
-    come from the region's font add-on: missing, Kodi offers to install it (InstallAddon asks and
-    installs before it returns); installed but disabled, it is enabled. Off is the Default
-    fontset. Kodi keeps the fontset under Interface."""
+    """Switch the fonts for all languages on or off (skin settings). On: the Nightcity all
+    languages fontset in the form of Kodi's language; off: the Default fontset. Kodi keeps the
+    fontset under Interface."""
+    import xbmc
+    if han_form_of(_rpc('Settings.GetSettingValue', setting='lookandfeel.font')['value']):
+        _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value='Default')
+        return
+    form = han_form_default(_rpc('Settings.GetSettingValue', setting='locale.language')['value'])
+    _set_han_form(form, xbmc.getLocalizedString(31776))
+
+
+def han_form():
+    """Pick the form of the Han characters of the fonts for all languages (skin settings, only
+    while they are on)."""
+    import xbmc
+    current = han_form_of(_rpc('Settings.GetSettingValue', setting='lookandfeel.font')['value'])
+    if not current:
+        return
+    forms = [f for f, _ in HAN_FORMS]
+    heading = xbmc.getLocalizedString(31810)
+    chosen = _select(heading, [xbmc.getLocalizedString(n) for _, n in HAN_FORMS], forms.index(current))
+    if chosen < 0 or forms[chosen] == current:
+        return
+    _set_han_form(forms[chosen], heading)
+
+
+def _set_han_form(form, heading):
+    """The fontset of a form. Its fonts come from the form's font add-on, the only one asked for:
+    missing, Kodi offers to install it (InstallAddon asks and installs before it returns);
+    installed but disabled, it is enabled. Without it the fontset stays as it was."""
     import xbmc
     import xbmcgui
-    current = _rpc('Settings.GetSettingValue', setting='lookandfeel.font')['value']
-    values = ['Default'] + [ALL_SCRIPTS.format(r.upper()) for r, _ in FONT_REGIONS]
-    labels = [xbmc.getLocalizedString(16039)] + [xbmc.getLocalizedString(n) for _, n in FONT_REGIONS]
-    chosen = _select(xbmc.getLocalizedString(31776), labels, values.index(current) if current in values else 0)
-    if chosen < 0 or values[chosen] == current:
+    if not _font_addon_ready(FONT_ADDON.format(form)):
+        xbmcgui.Dialog().notification(heading, xbmc.getLocalizedString(31777), xbmcgui.NOTIFICATION_WARNING)
         return
-    if chosen and not _font_addon_ready(FONT_ADDON.format(FONT_REGIONS[chosen - 1][0])):
-        xbmcgui.Dialog().notification(xbmc.getLocalizedString(31776), xbmc.getLocalizedString(31777),
-                                      xbmcgui.NOTIFICATION_WARNING)
-        return
-    _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=values[chosen])
+    _rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=ALL_SCRIPTS.format(form.upper()))
 
 
 def _font_addon_ready(addon):
@@ -1997,6 +2210,7 @@ def _font_addon_ready(addon):
     try:
         details = _rpc('Addons.GetAddonDetails', addonid=addon, properties=['enabled'])
     except RuntimeError:  # not installed
+        xbmc.log('nightcity: offering {} for install'.format(addon), xbmc.LOGINFO)
         xbmc.executebuiltin('InstallAddon({})'.format(addon), True)
         return xbmc.getCondVisibility('System.HasAddon({})'.format(addon))
     if not details['addon']['enabled']:
@@ -3798,13 +4012,14 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'back_to_start': back_to_start, 'settings_return': settings_return, 'trailer': trailer,
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
-            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'tint_art': tint_art,
-            'streams_watch': streams_watch, 'section_pick': section_pick,
+            'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'han_form': han_form, 'tint_art': tint_art,
+            'streams_watch': streams_watch, 'section_pick': section_pick, 'home_library': home_library,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
-            'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo}
+            'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo,
+            'segment_skip': segment_skip, 'play_next': play_next}
 
 
 # --- the skin service -------------------------------------------------------------------------
@@ -3909,7 +4124,7 @@ def service(*first):
 
     music_start = MusicStart()
     queue_watch = Debounce(lambda: run_command('music_queue', []))
-    library_watch = Debounce(lambda: [run_command('combo', []), run_command('mv_artists', [])], COMBO_DELAY)
+    library_watch = Debounce(lambda: (run_command('combo', []), run_command('home_library', []), run_command('mv_artists', [])), COMBO_DELAY)
     stop = threading.Event()
 
     class Listener(xbmc.Monitor):
@@ -3927,6 +4142,10 @@ def service(*first):
                     run_command('now_playing', [])
                 if isinstance(details, dict) and (method == 'Player.OnPlay' or details.get('playlistid') == 0):
                     queue_watch.changed()
+            if sender == 'xbmc' and method in ('Player.OnPlay', 'Player.OnStop', 'Player.OnAVStart'):
+                player_notice(home, method)
+            if method == 'Other.segments':
+                segments_accept(home, sender)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():
                 library_watch.changed()
             message = parse_message(sender, method)
@@ -3946,6 +4165,12 @@ def service(*first):
     home.setProperty('nc.service.version', service_version())
     home.setProperty('nc.service', '1')
     jellycon_info_load(home, started, xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.themoviedb.helper)'))
+    segments_skin(home, started)
+    try:
+        if xbmc.getCondVisibility('Player.HasVideo'):  # started while a video plays (skin reload)
+            segments_accept(home)
+    except Exception as e:  # the skip buttons must not hold up the start
+        xbmc.log('nightcity: segments at start failed: {!r}'.format(e), xbmc.LOGERROR)
     try:
         onboard_start()
     except Exception as e:  # the tour must not hold up the start

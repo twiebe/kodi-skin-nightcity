@@ -2,7 +2,8 @@
 <!-- Chapter panel during playback, above the OSD's chapters button (608, VideoOSD.xml), like the
      track panels: it opens as the button gets the focus and closes as the focus leaves it. Kodi
      fills its list only in this dialog, so while the panel shows the focus is here, on a stand-in
-     for the button (90): the OSD keeps its own focus on 608, which shows as focused below. Up or
+     for the button (90): the OSD keeps its own focus on 608, which shows as focused below; with a
+     key in the panel (nc.osd.inchapters) it looks unfocused, as a track button then. Up or
      OK go into the panel, Left and Right on to the neighbouring buttons, Down to the cast row of a
      library title, Back closes the OSD as on any button. Kodi lists the file's chapters and
      bookmarks in list 11, chapters with a thumbnail (Kodi's setting
@@ -15,6 +16,7 @@
     <depth>DepthOSD</depth>
     <!-- the button: the focus stays on it until a key goes into the panel -->
     <defaultcontrol always="true">90</defaultcontrol>
+    <onunload>ClearProperty(nc.osd.inchapters,home)</onunload>
     <animation effect="fade" time="120">WindowOpen</animation>
     <animation effect="fade" time="120">WindowClose</animation>
     <controls>
@@ -63,12 +65,14 @@
             <onright condition="!Skin.HasSetting(nc.osd.stats)">SetFocus(601)</onright>
             <include content="Button">
                 <param name="id" value="2"/>
+                <param name="onfocus" value="SetProperty(nc.osd.inchapters,1,home)"/>
                 <param name="label" value="$LOCALIZE[294]"/>
                 <param name="width" value="auto"/>
                 <param name="onclick" value="noop"/>
             </include>
             <include content="Button">
                 <param name="id" value="4"/>
+                <param name="onfocus" value="SetProperty(nc.osd.inchapters,1,home)"/>
                 <param name="label" value="$LOCALIZE[20406]"/>
                 <param name="width" value="auto"/>
                 <param name="onclick" value="noop"/>
@@ -76,6 +80,7 @@
             </include>
             <include content="Button">
                 <param name="id" value="3"/>
+                <param name="onfocus" value="SetProperty(nc.osd.inchapters,1,home)"/>
                 <param name="label" value="$LOCALIZE[296]"/>
                 <param name="width" value="auto"/>
                 <param name="onclick" value="noop"/>
@@ -91,6 +96,7 @@
             <height>1</height>
             <texturefocus/>
             <texturenofocus/>
+            <onfocus>ClearProperty(nc.osd.inchapters,home)</onfocus>
             <onup condition="Integer.IsGreater(Container(11).NumItems,0)">11</onup>
             <onup condition="!Integer.IsGreater(Container(11).NumItems,0)">2</onup>
             <onclick condition="Integer.IsGreater(Container(11).NumItems,0)">SetFocus(11)</onclick>
@@ -116,6 +122,7 @@
             <orientation>horizontal</orientation>
             <scrolltime tween="quadratic">200</scrolltime>
             <preloaditems>2</preloaditems>
+            <onfocus>SetProperty(nc.osd.inchapters,1,home)</onfocus>
             <onup>9000</onup>
             <ondown>90</ondown>
             <onback>90</onback>

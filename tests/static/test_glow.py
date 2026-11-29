@@ -32,10 +32,11 @@ TEXTURE_TAGS = ('texture', 'texturefocus', 'texturenofocus', 'alttexturefocus', 
 BEFORE = {
     ('AddonBrowser.xml', '9000'): ('1440', '100', '400', '600', '0'),
     ('Custom_1110_Library.xml', '5100'): ('1431', '719', '439', '334', '16'),
-    ('Custom_1120_Onboarding.xml', '1140'): ('64', '782', '1352', '54', '24'),
+    ('Custom_1120_Onboarding.xml', '1140'): ('64', '758', '1352', '54', '24'),
     ('Custom_1180_News.xml', '1183'): ('40', '838', '1320', '54', '24'),
     ('Custom_1181_Update.xml', '1183'): ('40', '268', '1020', '54', '24'),
     ('Custom_1151_NextEpisode.xml', '1153'): ('856', '952', '1000', '54', '12'),
+    ('Custom_1155_SkipSegment.xml', '1157'): ('856', '952', '1000', '54', '12'),
     ('DialogAddonInfo.xml', '9000'): ('40', '760', '1520', '54', '16'),
     ('DialogAddonSettings.xml', '3'): ('64', '84', '400', '720', '0'),
     ('DialogAddonSettings.xml', '5'): ('504', '84', '1080', '720', '0'),
@@ -136,9 +137,17 @@ def holds_padded(el, defs, depth=0):
     return False
 
 
+def _value(el, tag):
+    """el's tag, or with the key hints shown the one of its HintRoomLeft or HintRoomWidth"""
+    if el.find(tag) is not None:
+        return el.findtext(tag)
+    room = next((i for i in el.findall('include') if i.get('content') == 'HintRoom' + tag.capitalize()), None)
+    return None if room is None else next(p.get('value') for p in room.findall('param') if p.get('name') == 'on')
+
+
 def geometry(el):
     look = {c.get('name'): c.text for c in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('constant')}
-    return tuple(look.get(el.findtext(k), el.findtext(k)) for k in ('left', 'top', 'width', 'height', 'itemgap'))
+    return tuple(look.get(_value(el, k), _value(el, k)) for k in ('left', 'top', 'width', 'height', 'itemgap'))
 
 
 def grown(before):

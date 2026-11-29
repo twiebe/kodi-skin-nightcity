@@ -252,7 +252,8 @@ def test_search_terms_switch_off_and_clear(settings):
 
 
 def test_the_last_page_shown_cannot_be_hidden(settings):
-    hidden = ['nc.menu.hide.{}'.format(p) for p in ('home', 'shows', 'music', 'search')]
+    # music videos too: a Kodi with music videos shows their page
+    hidden = ['nc.menu.hide.{}'.format(p) for p in ('home', 'shows', 'music', 'musicvideos', 'search')]
     builtin('SetFocus(9005)')  # the main menu category shows its switches
     wait_for('Control.HasFocus(9005) + Control.IsVisible(511)')
     builtins(*('Skin.SetBool({})'.format(h) for h in hidden))
@@ -267,7 +268,7 @@ def test_the_last_page_shown_cannot_be_hidden(settings):
         wait_for('Skin.HasSetting(nc.menu.hide.movies)')
         builtin('Skin.Reset(nc.menu.hide.movies)')
     finally:
-        builtins(*('Skin.Reset({})'.format(h) for h in hidden))
+        builtins(*('Skin.Reset({})'.format(h) for h in hidden + ['nc.menu.hide.movies']))
 
 
 def test_old_unwatched_slot_becomes_new_episodes_unwatched_only(home):

@@ -1552,12 +1552,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "按下前往首頁的第一頁，按住開啟快速選單。"
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "適用於所有語言的字型（實驗性）"
+msgid "Fonts for all languages"
+msgstr "適用於所有語言的字型"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "需要此地區的字型附加元件，但尚未安裝。"
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "需要此字形的字型附加元件，但尚未安裝。"
 
 msgctxt "#31778"
 msgid "hold"
@@ -1568,8 +1568,8 @@ msgid "back"
 msgstr "返回"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "日本字形"
+msgid "Japanese"
+msgstr "日文"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1580,8 +1580,8 @@ msgid "Traditional Chinese"
 msgstr "繁體中文"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "顯示面板字型缺少的文字，例如中文、日文、韓文和較少見的西里爾字母，而不是空白方框。拉丁文字維持原樣。所選項目決定漢字的字形。需要一個約 40 MB 的字型附加元件，會提示安裝。"
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "顯示面板字型缺少的文字，例如中文、日文、韓文和較少見的西里爾字母，而不是空白方框。拉丁文字維持原樣。需要一個約 40 MB 的字型附加元件，會提示安裝。"
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1595,6 +1595,22 @@ msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity 所有語言 (繁體中文)"
 
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "漢字字形"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "每種字形都能顯示所有語言。只有中文和日文共用的部分漢字寫法不同：請選擇你習慣閱讀的一種。"
+
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "顯示按鍵提示"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "螢幕和對話框邊緣的淡色文字說明按鍵通往何處。關閉後不再顯示，其餘版面維持不變。"
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "為圖片著色"
@@ -1606,3 +1622,27 @@ msgstr "完全"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "柔和"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "這裡還沒有任何內容。"
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "略過片頭"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "略過前情提要"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "略過片尾"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "略過預告"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "略過廣告"

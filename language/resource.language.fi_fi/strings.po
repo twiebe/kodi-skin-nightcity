@@ -1552,12 +1552,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Paina Kodin ensimmäiselle sivulle. Pidä painettuna pikavalikkoa varten."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Fontit kaikille kielille (kokeellinen)"
+msgid "Fonts for all languages"
+msgstr "Fontit kaikille kielille"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Vaatii tämän alueen fonttilisäosan, jota ei ole asennettu."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Vaatii tämän muodon fonttilisäosan, jota ei ole asennettu."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1568,8 +1568,8 @@ msgid "back"
 msgstr "takaisin"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Japanilaiset muodot"
+msgid "Japanese"
+msgstr "Japani"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1580,8 +1580,8 @@ msgid "Traditional Chinese"
 msgstr "Perinteinen kiina"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Näyttää tekstin kirjoitusjärjestelmissä, joita teeman fontista puuttuu, kuten kiina, japani, korea ja harvinaisemmat kyrilliset kirjaimet, tyhjien laatikoiden sijaan. Latinalainen teksti näyttää samalta kuin ennen. Valinta määrää kiinalaisten merkkien muodon. Vaatii noin 40 Mt:n fonttilisäosan, jota tarjotaan asennettavaksi."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Näyttää tekstin kirjoitusjärjestelmissä, joita teeman fontista puuttuu, kuten kiina, japani, korea ja harvinaisemmat kyrilliset kirjaimet, tyhjien laatikoiden sijaan. Latinalainen teksti näyttää samalta kuin ennen. Vaatii noin 40 Mt:n fonttilisäosan, jota tarjotaan asennettavaksi."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1595,6 +1595,22 @@ msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity kaikki kielet (perinteinen kiina)"
 
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Han-merkkien muoto"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Jokainen muoto näyttää kaikki kielet. Vain joidenkin kiinan ja japanin yhteisten merkkien muoto eroaa: valitse se, jota luet."
+
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Näytä näppäinvihjeet"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Hillityt rivit näytön ja valintaikkunoiden reunoilla kertovat, mihin näppäin vie. Pois päältä niitä ei enää näytetä; kaikki muu pysyy paikallaan."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Sävytä kuvat"
@@ -1606,3 +1622,27 @@ msgstr "Täysi"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Pehmeä"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Täällä ei ole vielä mitään."
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "ohita alkutunnus"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "ohita kertaus"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "ohita lopputekstit"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "ohita ennakko"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "ohita mainos"

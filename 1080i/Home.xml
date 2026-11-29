@@ -7,10 +7,10 @@
      Spotlight and rows of home, movies and shows come from the skin settings (SkinSettings.xml,
      Includes_Sections.xml): Kodi builds the chosen ones and reloads Home after a change. -->
 <window>
-    <include content="DefaultControl" condition="!String.IsEqual(Skin.String(SpotlightSource),off)">
+    <include content="DefaultControl" condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">
         <param name="id" value="9010"/>
     </include>
-    <include content="DefaultControl" condition="String.IsEqual(Skin.String(SpotlightSource),off)">
+    <include content="DefaultControl" condition="[String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">
         <param name="id" value="9101"/>
     </include>
     <menucontrol>9100</menucontrol>
@@ -38,6 +38,12 @@
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstMusicVideos]">SetProperty(nc.page,musicvideos,home)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetFocus(9104)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetProperty(nc.page,search,home)</onload>
+    <!-- what Home was built with: a spotlight needs titles of its kind (Includes_Home.xml); the
+         service opens Home again when that changes while it is open (nightcity.py home_library) -->
+    <onload condition="Library.HasContent(movies)">SetProperty(nc.built.movies,1,home)</onload>
+    <onload condition="!Library.HasContent(movies)">ClearProperty(nc.built.movies,home)</onload>
+    <onload condition="Library.HasContent(tvshows)">SetProperty(nc.built.tvshows,1,home)</onload>
+    <onload condition="!Library.HasContent(tvshows)">ClearProperty(nc.built.tvshows,home)</onload>
     <!-- one script for genre tabs and search history: two interpreters starting at once can
          crash Kodi -->
     <!-- the skin service (scripts/nightcity.py service) starts with the Startup screen; after a
@@ -51,9 +57,9 @@
             <visible>!$EXP[CardBackdrop]</visible>
             <include>HeroSwapFade</include>
             <!-- a still spotlight: the title its hero shows (PeekHeroes) -->
-            <include condition="!String.IsEqual(Skin.String(SpotlightSource),off) + String.IsEqual(Skin.String(SpotlightInterval),off)">PeekFanartsHome</include>
-            <include condition="!String.IsEqual(Skin.String(nc.movies.spotlight),off) + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekFanartsMovies</include>
-            <include condition="!String.IsEqual(Skin.String(nc.shows.spotlight),off) + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekFanartsShows</include>
+            <include condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + String.IsEqual(Skin.String(SpotlightInterval),off)">PeekFanartsHome</include>
+            <include condition="![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekFanartsMovies</include>
+            <include condition="![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekFanartsShows</include>
             <control type="group">
                 <visible>[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[SpotlightRotatesHome]</visible>
                 <include>BackdropFade</include>
@@ -114,14 +120,14 @@
         </control>
         <!-- the spotlights of home, movies and shows, each with its interval; a still one needs
              no list, its hero shows a title of the rows -->
-        <include content="SpotlightList" condition="!String.IsEqual(Skin.String(SpotlightSource),off) + !String.IsEqual(Skin.String(SpotlightInterval),off)"/>
-        <include content="SpotlightList" condition="!String.IsEqual(Skin.String(nc.movies.spotlight),off) + ![String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
+        <include content="SpotlightList" condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + !String.IsEqual(Skin.String(SpotlightInterval),off)"/>
+        <include content="SpotlightList" condition="![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + ![String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
             <param name="id" value="9003"/>
             <param name="content" value="$VAR[SpotlightMoviesPath]"/>
             <param name="interval" value="nc.movies.interval"/>
             <param name="follow" value="String.IsEmpty(Skin.String(nc.movies.interval))"/>
         </include>
-        <include content="SpotlightList" condition="!String.IsEqual(Skin.String(nc.shows.spotlight),off) + ![String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
+        <include content="SpotlightList" condition="![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + ![String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">
             <param name="id" value="9001"/>
             <param name="content" value="$VAR[SpotlightShowsPath]"/>
             <param name="back" value="9551"/>
@@ -149,14 +155,14 @@
         <include>MoviesSlotLoaders</include>
         <include>ShowsSlotLoaders</include>
         <include>SearchWidgetLoaders</include>
-        <include condition="!String.IsEqual(Skin.String(SpotlightSource),off) | !String.IsEqual(Skin.String(nc.movies.spotlight),off)">MovieHero</include>
-        <include condition="!String.IsEqual(Skin.String(nc.shows.spotlight),off)">ShowHero</include>
+        <include condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] | ![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]">MovieHero</include>
+        <include condition="![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]">ShowHero</include>
         <include>FollowHero</include>
         <!-- 9350: a still spotlight shows a title of the rows (Includes_Sections.xml), built only then -->
         <control type="group" id="9350">
-            <include condition="!String.IsEqual(Skin.String(SpotlightSource),off) + String.IsEqual(Skin.String(SpotlightInterval),off)">PeekHeroesHome</include>
-            <include condition="!String.IsEqual(Skin.String(nc.movies.spotlight),off) + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekHeroesMovies</include>
-            <include condition="!String.IsEqual(Skin.String(nc.shows.spotlight),off) + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekHeroesShows</include>
+            <include condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + String.IsEqual(Skin.String(SpotlightInterval),off)">PeekHeroesHome</include>
+            <include condition="![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + [String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekHeroesMovies</include>
+            <include condition="![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + [String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]">PeekHeroesShows</include>
         </control>
         <include>SystemHero</include>
         <include>SearchHero</include>
@@ -164,7 +170,7 @@
         <include>MusicFollowHero</include>
         <include>MusicVideoHero</include>
         <include>MusicVideoFollowHero</include>
-        <include content="PageRows" condition="!String.IsEqual(Skin.String(SpotlightSource),off)">
+        <include content="PageRows" condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">
             <param name="id" value="9210"/>
             <param name="page" value="String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)"/>
             <param name="up" value="9050"/>
@@ -172,7 +178,7 @@
                 <param name="up" value="9050"/>
             </include>
         </include>
-        <include content="PageRows" condition="String.IsEqual(Skin.String(SpotlightSource),off)">
+        <include content="PageRows" condition="[String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">
             <param name="id" value="9210"/>
             <param name="page" value="String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)"/>
             <param name="up" value="9100"/>
@@ -183,7 +189,7 @@
                 <param name="up" value="9100"/>
             </include>
         </include>
-        <include content="PageRows" condition="!String.IsEqual(Skin.String(nc.movies.spotlight),off)">
+        <include content="PageRows" condition="![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]">
             <param name="id" value="9410"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),movies)"/>
             <param name="up" value="9050"/>
@@ -191,7 +197,7 @@
                 <param name="up" value="9050"/>
             </include>
         </include>
-        <include content="PageRows" condition="String.IsEqual(Skin.String(nc.movies.spotlight),off)">
+        <include content="PageRows" condition="[String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]">
             <param name="id" value="9410"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),movies)"/>
             <param name="up" value="9100"/>
@@ -202,7 +208,7 @@
                 <param name="up" value="9100"/>
             </include>
         </include>
-        <include content="PageRows" condition="!String.IsEqual(Skin.String(nc.shows.spotlight),off)">
+        <include content="PageRows" condition="![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]">
             <param name="id" value="9510"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),shows)"/>
             <param name="up" value="9550"/>
@@ -210,7 +216,7 @@
                 <param name="up" value="9550"/>
             </include>
         </include>
-        <include content="PageRows" condition="String.IsEqual(Skin.String(nc.shows.spotlight),off)">
+        <include content="PageRows" condition="[String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]">
             <param name="id" value="9510"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),shows)"/>
             <param name="up" value="9100"/>
@@ -251,15 +257,32 @@
                 <param name="up" value="9950"/>
             </include>
         </include>
+        <!-- 9198: home, movies or shows with nothing on them, no hero and no row (PageEmpty) -->
+        <control type="label" id="9198">
+            <left>0</left>
+            <top>500</top>
+            <width>1920</width>
+            <height>60</height>
+            <font>font_body</font>
+            <textcolor>text_mute</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>$LOCALIZE[31798]</label>
+            <visible>$EXP[PageEmpty]</visible>
+            <include content="PageFade">
+                <param name="delay" value="FadeStep3"/>
+            </include>
+        </control>
         <include>QuickMenuDim</include>
         <include>HomeTop</include>
         <!-- while the focus is in the top line (the menu, what plays, the quick menu's icon): Down
              and where it leads into the page, OK on the movies and shows tabs (HintHomeDown,
-             HintHomeOk). The footer line under the page's row is free on every page. -->
+             HintHomeOk). The footer line under the page's row is free on every page. A page with
+             nothing on it has no Down. -->
         <include content="LevelHint">
             <param name="id" value="9195"/>
             <param name="label" value="$VAR[HintHomeDown]$VAR[HintHomeOk]"/>
-            <param name="visible" value="ControlGroup(9100).HasFocus() | Control.HasFocus(9108) | Control.HasFocus(9109)"/>
+            <param name="visible" value="[[ControlGroup(9100).HasFocus() | Control.HasFocus(9108)] + !$EXP[PageEmpty]] | Control.HasFocus(9109)"/>
             <param name="animate" value="!Player.HasVideo"/>
         </include>
         <!-- on a tile of the settings page Down opens its group, as OK (Includes_Home.xml 9601) -->

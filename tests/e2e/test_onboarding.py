@@ -1,6 +1,6 @@
 """The tour (Custom_1120_Onboarding.xml): at the first start a second after Home, until it is done
 or skipped; Remind me later and Back bring it back at the next start. From the skin settings any
-time, with Close in place of those two."""
+time, with Close in place of those two. The focus starts on Next, which is Done on the last page."""
 import time
 
 import pytest
@@ -40,7 +40,7 @@ def line_up():
     """what the service does at a start with the tour not done (scripts/nightcity.py onboard_start)"""
     builtins('Skin.SetString(nc.onboard,pending)', 'SetProperty(nc.onboard.pending,1,home)')
     wait_for('Window.IsVisible(1120)', timeout=10)
-    wait_for('Control.HasFocus(1121)')
+    wait_for('Control.HasFocus(1125)')
     time.sleep(0.5)  # keys during the opening animation are lost
 
 
@@ -50,7 +50,7 @@ def test_a_first_start_shows_the_tour_until_it_is_answered(clean):
     kdev('restart')
     _wait_for_service()
     wait_for('Window.IsVisible(1120)', timeout=20)
-    wait_for('Control.HasFocus(1121)')
+    wait_for('Control.HasFocus(1125)')
     # open, the state is later: a close without a choice brings it back
     assert state() == 'later'
     assert page() == '1'
@@ -67,52 +67,66 @@ def test_a_first_start_shows_the_tour_until_it_is_answered(clean):
     assert state() == 'later'
 
 
-def test_the_pages_turn_and_done_ends_the_tour(clean):
+def test_the_pages_turn_and_done_takes_the_focus_on_the_last(clean):
     line_up()
+    # OK does nothing on the pages
+    action('select')
+    assert page() == '1' and shows('Control.HasFocus(1125)')
     action('left')
     assert page() == '1'
-    for n in range(2, 5):
+    for n in range(2, 4):
         action('right')
-        assert page() == str(n)
-        time.sleep(0.6)
-        screenshot('onboarding-{}'.format(n))
-    action('right')
-    assert page() == '4'
-    assert shows('Control.IsVisible(1126)') and not shows('Control.IsVisible(1127)')
-    action('left')
-    assert page() == '3'
+        assert page() == str(n) and shows('Control.HasFocus(1125)')
+        assert not shows('Control.IsVisible(1145)')
+    time.sleep(0.6)
+    screenshot('onboarding-3')
     # page 3 is about the hints: lit in pink
     assert shows('Control.IsVisible(1136)')
-    # OK goes on
-    action('select')
-    assert page() == '4'
-    assert shows('Control.IsVisible(1145)') and not shows('Control.IsVisible(1143)')
-    # Down: straight to Done, no settings in the tour
+    # the last page: Done alone, with the focus
+    action('right')
+    assert page() == '4' and shows('Control.HasFocus(1145)')
+    assert not shows('Control.IsVisible(1141)') and not shows('Control.IsVisible(1142)')
+    assert shows('Control.IsVisible(1126)') and not shows('Control.IsVisible(1127)')
+    time.sleep(0.6)
+    screenshot('onboarding-4')
+    action('right')
+    assert page() == '4' and shows('Control.HasFocus(1145)')
+    # Up to the pages and Down back
+    action('up')
+    assert shows('Control.HasFocus(1125)') and page() == '4'
     action('down')
     assert shows('Control.HasFocus(1145)')
-    action('up')
-    assert shows('Control.HasFocus(1121)')
-    action('down', 'select')
+    # Left on Done: back a page, Done hides, the focus on the pages
+    action('left')
+    assert page() == '3' and shows('Control.HasFocus(1125)')
+    wait_for('!Control.IsVisible(1145)')
+    action('right', 'select')
     wait_for('!Window.IsVisible(1120)')
     assert state() == 'done'
 
 
-def test_ok_on_the_last_page_is_done(clean):
+def test_down_leads_to_the_buttons_and_up_back(clean):
     line_up()
-    for _ in range(3):
-        action('right')
-    action('select')
-    wait_for('!Window.IsVisible(1120)')
-    assert state() == 'done'
+    action('right', 'right')
+    assert page() == '3'
+    action('down')
+    assert shows('Control.HasFocus(1141)')
+    # in the row Left and Right go along the buttons, the hidden Done stays out
+    time.sleep(0.6)
+    screenshot('onboarding-3-buttons')
+    action('right', 'right')
+    assert shows('Control.HasFocus(1142)') and page() == '3'
+    action('left', 'left')
+    assert shows('Control.HasFocus(1141)') and page() == '3'
+    action('up')
+    assert shows('Control.HasFocus(1125)') and page() == '3'
 
 
 def test_remind_me_later(clean):
     line_up()
+    action('right')
+    assert page() == '2'
     action('down')
-    assert shows('Control.HasFocus(1143)')
-    action('select')
-    assert page() == '2' and shows('Control.HasFocus(1121)')
-    action('down', 'left', 'left')
     assert shows('Control.HasFocus(1141)')
     action('select')
     wait_for('!Window.IsVisible(1120)')
@@ -122,7 +136,7 @@ def test_remind_me_later(clean):
 
 def test_skip_tour_ends_it_and_says_where_it_is(clean):
     line_up()
-    action('down', 'left')
+    action('down', 'right')
     assert shows('Control.HasFocus(1142)')
     action('select')
     wait_for('!Window.IsVisible(1120)')
@@ -140,12 +154,12 @@ def test_the_skin_settings_show_the_tour(clean):
     wait_for('Control.HasFocus(913)')
     action('select')
     wait_for('Window.IsVisible(1120)')
-    wait_for('Control.HasFocus(1121)')
+    wait_for('Control.HasFocus(1125)')
     assert shows('String.IsEqual(Window(Home).Property(nc.onboard.mode),settings)')
     assert shows('Control.IsVisible(1144)')
     assert not shows('Control.IsVisible(1141)') and not shows('Control.IsVisible(1142)')
     screenshot('onboarding-settings')
-    action('down', 'left')
+    action('down')
     assert shows('Control.HasFocus(1144)')
     action('select')
     wait_for('!Window.IsVisible(1120)')
@@ -167,7 +181,7 @@ def test_the_news_of_the_same_start_wait_for_the_tour(clean):
         wait_for('Window.IsVisible(1120)', timeout=15)
         time.sleep(2)
         assert not shows('Window.IsVisible(1180)')
-        action('down', 'left', 'left', 'select')
+        action('down', 'select')
         wait_for('!Window.IsVisible(1120)')
         wait_for('Window.IsVisible(1180)', timeout=10)
     finally:

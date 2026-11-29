@@ -202,7 +202,7 @@
                     <onclick>NotifyAll(nightcity,search_clear)</onclick>
                     <onright>Action(Select)</onright>
                 </control>
-                <!-- the look: the colour scheme and the fonts, no category of its own (the focus glow is always on). One group under a separator
+                <!-- the look: the colour scheme, the key hints and the fonts, no category of its own (the focus glow is always on). One group under a separator
                      and a heading: a grouplist stops at a label, the group takes the focus and
                      hands it to the toggle. Like the padded rows in it the group is 10 px
                      larger on each side; what does not glow stands 10 px in. -->
@@ -231,25 +231,6 @@
                         <onclick>NotifyAll(nightcity,colours)</onclick>
                         <onup condition="Control.IsVisible(515)">515</onup>
                         <onup condition="!Control.IsVisible(515)">514</onup>
-                        <ondown>604</ondown>
-                        <onleft>9005</onleft>
-                        <onright>Action(Select)</onright>
-                    </control>
-                    <!-- experimental: the Nightcity all languages fontsets of Font.xml, one per region of Han
-                         forms, whose fonts come from the add-ons resource.font.nightcity.<region>;
-                         the script picks one and offers to install its add-on. Kodi keeps the
-                         fontset under Interface, as the colour scheme. A look without the
-                         fontsets (Confuse) has no row (LookAllScripts) -->
-                    <control type="button" id="604">
-                        <!-- 52 below the colours: the step of the grouplist rows (72, itemgap -20) -->
-                        <top>105</top>
-                        <width>1260</width>
-                        <include>SettingsRowLook</include>
-                        <visible>$EXP[LookAllScripts]</visible>
-                        <label>$LOCALIZE[31776]</label>
-                        <label2>$VAR[AllScriptsLabel]</label2>
-                        <onclick>NotifyAll(nightcity,all_scripts)</onclick>
-                        <onup>602</onup>
                         <ondown>606</ondown>
                         <onleft>9005</onleft>
                         <onright>Action(Select)</onright>
@@ -257,7 +238,8 @@
                     <!-- draft: the phosphor schemes can tint the artwork (Variables.xml ArtTint);
                          the other schemes show the row disabled -->
                     <control type="button" id="606">
-                        <top>157</top>
+                        <!-- 52 below the colours: the step of the grouplist rows (72, itemgap -20) -->
+                        <top>105</top>
                         <width>1260</width>
                         <include>SettingsRowLook</include>
                         <visible>$EXP[LookAllScripts]</visible>
@@ -265,6 +247,56 @@
                         <label>$LOCALIZE[31787]</label>
                         <label2>$VAR[ArtTintLabel]</label2>
                         <onclick>NotifyAll(nightcity,tint_art)</onclick>
+                        <onup>602</onup>
+                        <ondown>607</ondown>
+                        <onleft>9005</onleft>
+                        <onright>Action(Select)</onright>
+                    </control>
+                    <!-- the key hints (Includes_Base.xml HintsShown), on by default, the bool stores
+                         off; the row after the colours where Tint artwork has none (LookHintsRowTop) -->
+                    <control type="radiobutton" id="607">
+                        <top>LookHintsRowTop</top>
+                        <width>1260</width>
+                        <include>SettingsToggleLook</include>
+                        <label>$LOCALIZE[31799]</label>
+                        <selected>!Skin.HasSetting(nc.hints.off)</selected>
+                        <onclick>Skin.ToggleSetting(nc.hints.off)</onclick>
+                        <onup>606</onup>
+                        <ondown>604</ondown>
+                        <onleft>9005</onleft>
+                        <onright>Action(Select)</onright>
+                    </control>
+                    <!-- the fonts for all languages: the Nightcity all languages fontsets of
+                         Font.xml, one per form of the Han characters, whose fonts come from the
+                         add-ons resource.font.nightcity.<form>. The switch is on while one of them
+                         is Kodi's fontset (kept under Interface, as the colour scheme); the script
+                         sets the one of Kodi's language and offers to install its add-on, or
+                         goes back to Default. A look without the fontsets (Confuse) has no rows
+                         (LookAllScripts) -->
+                    <control type="radiobutton" id="604">
+                        <top>209</top>
+                        <width>1260</width>
+                        <include>SettingsToggleLook</include>
+                        <visible>$EXP[LookAllScripts]</visible>
+                        <label>$LOCALIZE[31776]</label>
+                        <selected>String.StartsWith(Skin.Font,Nightcity all languages)</selected>
+                        <onclick>NotifyAll(nightcity,all_scripts)</onclick>
+                        <onup>607</onup>
+                        <ondown condition="Control.IsVisible(605)">605</ondown>
+                        <ondown condition="!Control.IsVisible(605)">noop</ondown>
+                        <onleft>9005</onleft>
+                        <onright>Action(Select)</onright>
+                    </control>
+                    <!-- only while on: the form, picked by the script, which offers that form's
+                         add-on alone. The group keeps the room for it (LookAppearanceRows) -->
+                    <control type="button" id="605">
+                        <top>261</top>
+                        <width>1260</width>
+                        <include>SettingsRowLook</include>
+                        <visible>$EXP[LookAllScripts] + String.StartsWith(Skin.Font,Nightcity all languages)</visible>
+                        <label>$LOCALIZE[31810]</label>
+                        <label2>$VAR[HanFormLabel]</label2>
+                        <onclick>NotifyAll(nightcity,han_form)</onclick>
                         <onup>604</onup>
                         <ondown>noop</ondown>
                         <onleft>9005</onleft>
@@ -525,6 +557,7 @@
                 <height>36</height>
                 <font>font_caps_small</font>
                 <textcolor>text_mute</textcolor>
+                <visible>$EXP[HintsShown]</visible>
                 <include content="LookLabelCase">
                     <param name="text" value="$VAR[HomePagesHint]"/>
                 </include>

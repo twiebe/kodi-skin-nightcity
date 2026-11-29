@@ -1552,12 +1552,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Tekan untuk halaman pertama Beranda. Tahan untuk menu cepat."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Font untuk semua bahasa (eksperimental)"
+msgid "Fonts for all languages"
+msgstr "Font untuk semua bahasa"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Memerlukan add-on font wilayah ini, yang belum terpasang."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Memerlukan add-on font bentuk ini, yang belum terpasang."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1568,8 +1568,8 @@ msgid "back"
 msgstr "kembali"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Bentuk Jepang"
+msgid "Japanese"
+msgstr "Jepang"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1580,8 +1580,8 @@ msgid "Traditional Chinese"
 msgstr "Tionghoa Tradisional"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Menampilkan teks dalam aksara yang tidak dimiliki font skin, seperti Tionghoa, Jepang, Korea, dan huruf Sirilik yang lebih jarang, bukan kotak kosong. Teks Latin tetap seperti sebelumnya. Pilihan menentukan bentuk karakter Tionghoa. Memerlukan add-on font sekitar 40 MB, yang ditawarkan untuk dipasang."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Menampilkan teks dalam aksara yang tidak dimiliki font skin, seperti Tionghoa, Jepang, Korea, dan huruf Sirilik yang lebih jarang, bukan kotak kosong. Teks Latin tetap seperti sebelumnya. Memerlukan add-on font sekitar 40 MB, yang ditawarkan untuk dipasang."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1595,6 +1595,22 @@ msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity semua bahasa (Tionghoa Tradisional)"
 
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Bentuk karakter Han"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Setiap bentuk menampilkan semua bahasa. Hanya bentuk beberapa karakter yang sama dalam bahasa Tionghoa dan Jepang yang berbeda: pilih yang Anda baca."
+
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Tampilkan petunjuk tombol"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Baris tenang di tepi layar dan dialog menyebutkan ke mana sebuah tombol mengarah. Jika dimatikan, baris itu tidak tampil lagi; yang lain tetap di tempatnya."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Warnai gambar"
@@ -1606,3 +1622,27 @@ msgstr "Penuh"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Lembut"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Belum ada apa-apa di sini."
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "lewati intro"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "lewati rekap"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "lewati kredit"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "lewati pratinjau"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "lewati iklan"

@@ -101,7 +101,7 @@ def test_player_open_params_music_video():
 
 class FakeXbmc:
     """Stands in for the xbmc module: conditions in `true` hold, labels come from `labels`."""
-    LOGWARNING = 2
+    LOGINFO, LOGWARNING = 1, 2
 
     def __init__(self, true, labels):
         self.true, self.labels, self.builtins = true, labels, []
@@ -1439,6 +1439,7 @@ def _service_env(monkeypatch, messages, skin='skin.nightcity', tmdb_helper=True,
     monkeypatch.setitem(nightcity.COMMANDS, 'startup', lambda *a: ran.append(('startup',) + a))
     monkeypatch.setitem(nightcity.COMMANDS, 'home_keymap', lambda *a: None)
     monkeypatch.setitem(nightcity.COMMANDS, 'combo', lambda *a: None)
+    monkeypatch.setitem(nightcity.COMMANDS, 'home_library', lambda *a: None)
     return window, ran
 
 
@@ -1478,11 +1479,44 @@ def test_service_keeps_the_combo_row_current(monkeypatch):
                                         ('xbmc', 'VideoLibrary.OnScanFinished')])
     monkeypatch.setattr(nightcity, 'COMBO_DELAY', 0.05)
     monkeypatch.setitem(nightcity.COMMANDS, 'combo', lambda *a: ran.append(('combo',) + a))
+    monkeypatch.setitem(nightcity.COMMANDS, 'home_library', lambda *a: ran.append(('home_library',) + a))
     nightcity.service()
     import time
     time.sleep(0.3)
     nightcity.wait_for_commands()
-    assert ran == [('combo',), ('combo',)]
+    # Home is checked after the burst too (home_library), not at the start
+    assert sorted(ran) == [('combo',), ('combo',), ('home_library',)]
+
+
+def test_home_is_outdated_when_a_spotlight_came_or_went():
+    built = {'movies': '1', 'tvshows': '1'}
+    assert not nightcity.home_outdated({'movies': True, 'tvshows': True}, built)
+    assert nightcity.home_outdated({'movies': False, 'tvshows': True}, built)
+    assert nightcity.home_outdated({'movies': True, 'tvshows': True}, {'movies': '1', 'tvshows': ''})
+    assert not nightcity.home_outdated({'movies': False, 'tvshows': False}, {})
+
+
+@pytest.mark.parametrize('has, shown, opened', [
+    (True, True, True),     # the first movies came while Home is open: open it again
+    (False, True, False),   # as Home was built
+    (True, False, False),   # a dialog or another window: Home is built when it comes back
+])
+def test_home_library_opens_home_again(monkeypatch, has, shown, opened):
+    import types
+    window = FakeWindow()
+    window.getProperty = lambda key: window.props.get(key, '')
+    window.props['nc.built.tvshows'] = '1'
+    calls = []
+
+    def cond(condition):
+        if condition.startswith('Library.HasContent('):
+            return has if 'movies' in condition else True
+        return shown
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', types.SimpleNamespace(getCondVisibility=cond))
+    monkeypatch.setattr(nightcity, '_home', lambda: window)
+    monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append((method, params)))
+    nightcity.home_library()
+    assert calls == ([('GUI.ActivateWindow', {'window': 'home'})] if opened else [])
 
 
 def test_service_survives_a_failing_command(monkeypatch):
@@ -3581,16 +3615,18 @@ def test_service_notes_its_version_and_sees_an_update(monkeypatch, installed, pe
 
 
 class FakeFontKodi:
-    """Kodi for all_scripts: the font setting and the font add-ons, by id: 'enabled', 'disabled'
-    (missing: not installed); `installable` the ids InstallAddon gets."""
+    """Kodi for all_scripts and han_form: the font setting, Kodi's language and the font add-ons,
+    by id: 'enabled', 'disabled' (missing: not installed); `installable` the ids InstallAddon gets."""
 
-    def __init__(self, font, addons, installable=()):
+    def __init__(self, font, addons, installable=(), language='resource.language.en_gb'):
         self.font, self.addons, self.installable, self.notes = font, dict(addons), set(installable), []
+        self.language = language
 
     def rpc(self, method, **params):
         if method == 'Settings.GetSettingValue':
-            return {'value': self.font}
+            return {'value': {'lookandfeel.font': self.font, 'locale.language': self.language}[params['setting']]}
         if method == 'Settings.SetSettingValue':
+            assert params['setting'] == 'lookandfeel.font'
             self.font = params['value']
             return True
         if method == 'Addons.GetAddonDetails':
@@ -3603,10 +3639,10 @@ class FakeFontKodi:
         raise AssertionError(method)
 
 
-def _font_kodi(monkeypatch, font, addons, pick, installable=()):
-    """all_scripts with the picker answering `pick` (an index, -1 cancels)."""
+def _font_kodi(monkeypatch, font, addons, pick=None, installable=(), language='resource.language.en_gb'):
+    """all_scripts and han_form with the picker answering `pick` (an index, -1 cancels)."""
     import types
-    kodi = FakeFontKodi(font, addons, installable)
+    kodi = FakeFontKodi(font, addons, installable, language)
     fake = FakeXbmc({'System.HasAddon({})'.format(a) for a, s in addons.items() if s == 'enabled'}, {})
 
     def executebuiltin(command, wait=False):
@@ -3622,44 +3658,252 @@ def _font_kodi(monkeypatch, font, addons, pick, installable=()):
     monkeypatch.setitem(sys.modules, 'xbmc', fake)
     monkeypatch.setitem(sys.modules, 'xbmcgui', gui)
     monkeypatch.setattr(nightcity, '_rpc', kodi.rpc)
-    monkeypatch.setattr(nightcity, '_select', lambda heading, labels, index: picked.append((labels, index)) or pick)
+    monkeypatch.setattr(nightcity, '_select',
+                        lambda heading, labels, index: picked.append((heading, labels, index)) or pick)
     return kodi, fake, picked
 
 
 JP = 'resource.font.nightcity.jp'
+SC = 'resource.font.nightcity.sc'
+TC = 'resource.font.nightcity.tc'
+
+
+@pytest.mark.parametrize('language, form', [
+    ('resource.language.ja_jp', 'jp'), ('resource.language.zh_tw', 'tc'), ('resource.language.zh_hk', 'tc'),
+    ('resource.language.zh_cn', 'sc'), ('resource.language.zh_sg', 'sc'), ('resource.language.ko_kr', 'jp'),
+    ('resource.language.en_gb', 'jp'), ('resource.language.de_de', 'jp'), ('', 'jp')])
+def test_han_form_follows_kodis_language(language, form):
+    """Japanese reads Japanese forms, Taiwan and Hong Kong traditional ones, other Chinese
+    simplified ones; every other language gets the Japanese forms."""
+    assert nightcity.han_form_default(language) == form
+
+
+@pytest.mark.parametrize('language, form', [('resource.language.ja_jp', 'JP'), ('resource.language.zh_tw', 'TC'),
+                                            ('resource.language.zh_cn', 'SC'), ('resource.language.fr_fr', 'JP')])
+def test_all_scripts_on_takes_the_form_of_kodis_language(monkeypatch, language, form):
+    addon = 'resource.font.nightcity.' + form.lower()
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {addon: 'enabled'}, language=language)
+    nightcity.COMMANDS['all_scripts']()
+    assert picked == []  # a switch, no picker
+    assert kodi.font == 'Nightcity all languages ' + form
+    assert fake.builtins == [] and kodi.notes == []
 
 
 @pytest.mark.parametrize('state', ['enabled', 'disabled', None])
-def test_all_scripts_region_brings_its_font_addon(monkeypatch, state):
-    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {JP: state} if state else {}, 1, installable={JP})
+def test_all_scripts_on_brings_only_the_forms_font_addon(monkeypatch, state):
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {JP: state} if state else {}, installable={JP, SC, TC})
     nightcity.COMMANDS['all_scripts']()
-    assert picked == [(['#16039', '#31780', '#31781', '#31782'], 0)]
     assert kodi.font == 'Nightcity all languages JP' and kodi.addons[JP] == 'enabled'
     assert fake.builtins == ([] if state else ['InstallAddon({})'.format(JP)])
+    assert SC not in kodi.addons and TC not in kodi.addons
     assert kodi.notes == []
 
 
-def test_all_scripts_without_the_addon_stays_and_says_why(monkeypatch):
+def test_all_scripts_without_the_addon_stays_off_and_says_why(monkeypatch):
     """Declined in Kodi's dialog, or in no repository: the fontset would show arial.ttf."""
-    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {}, 2)
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Default', {}, language='resource.language.zh_cn')
     nightcity.COMMANDS['all_scripts']()
-    assert fake.builtins == ['InstallAddon(resource.font.nightcity.sc)']
+    assert fake.builtins == ['InstallAddon({})'.format(SC)]
     assert kodi.font == 'Default'
     assert kodi.notes == [('#31776', '#31777', 'warning')]
 
 
-def test_all_scripts_off_goes_back_to_the_default_fontset(monkeypatch):
-    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages TC', {JP: 'enabled'}, 0)
+@pytest.mark.parametrize('font', ['Nightcity all languages JP', 'Nightcity all languages SC',
+                                  'Nightcity all languages TC'])
+def test_all_scripts_off_goes_back_to_the_default_fontset(monkeypatch, font):
+    kodi, fake, picked = _font_kodi(monkeypatch, font, {JP: 'enabled'})
     nightcity.COMMANDS['all_scripts']()
-    assert picked[0][1] == 3
-    assert kodi.font == 'Default' and fake.builtins == []
+    assert kodi.font == 'Default' and fake.builtins == [] and picked == []
 
 
-@pytest.mark.parametrize('pick', [-1, 1])
-def test_all_scripts_cancel_or_same_changes_nothing(monkeypatch, pick):
-    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages JP', {}, pick)
-    nightcity.COMMANDS['all_scripts']()
-    assert kodi.font == 'Nightcity all languages JP' and fake.builtins == [] and kodi.notes == []
+@pytest.mark.parametrize('font, form', [('Default', None), ('Arial', None), ('Nightcity all languages JP', 'jp'),
+                                        ('Nightcity all languages SC', 'sc'), ('Nightcity all languages TC', 'tc')])
+def test_the_fontset_is_the_state(font, form):
+    """No skin setting of its own: the fontset Kodi keeps under Interface says whether the switch
+    is on and in which form. Who had a region's fontset before the switch is on with that form."""
+    assert nightcity.han_form_of(font) == form
+
+
+@pytest.mark.parametrize('font, index', [('Nightcity all languages JP', 0), ('Nightcity all languages SC', 1),
+                                         ('Nightcity all languages TC', 2)])
+def test_han_form_picker_starts_on_the_current_form(monkeypatch, font, index):
+    kodi, fake, picked = _font_kodi(monkeypatch, font, {}, pick=-1)
+    nightcity.COMMANDS['han_form']()
+    assert picked == [('#31810', ['#31780', '#31781', '#31782'], index)]
+    assert kodi.font == font and fake.builtins == [] and kodi.notes == []
+
+
+@pytest.mark.parametrize('state', ['enabled', 'disabled', None])
+def test_han_form_change_brings_only_that_forms_addon(monkeypatch, state):
+    addons = {JP: 'enabled', **({TC: state} if state else {})}
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages JP', addons, pick=2, installable={SC, TC})
+    nightcity.COMMANDS['han_form']()
+    assert kodi.font == 'Nightcity all languages TC' and kodi.addons[TC] == 'enabled'
+    assert fake.builtins == ([] if state else ['InstallAddon({})'.format(TC)])
+    assert SC not in kodi.addons and kodi.notes == []
+
+
+def test_han_form_without_the_addon_keeps_the_old_form(monkeypatch):
+    kodi, fake, picked = _font_kodi(monkeypatch, 'Nightcity all languages TC', {TC: 'enabled'}, pick=1)
+    nightcity.COMMANDS['han_form']()
+    assert fake.builtins == ['InstallAddon({})'.format(SC)]
+    assert kodi.font == 'Nightcity all languages TC'
+    assert kodi.notes == [('#31810', '#31777', 'warning')]
+
+
+@pytest.mark.parametrize('font, pick', [('Nightcity all languages JP', 0), ('Nightcity all languages SC', -1),
+                                        ('Default', 1)])
+def test_han_form_same_cancelled_or_switched_off_changes_nothing(monkeypatch, font, pick):
+    """Off, the row is hidden: a stray call does not switch the fonts on."""
+    kodi, fake, picked = _font_kodi(monkeypatch, font, {}, pick=pick)
+    nightcity.COMMANDS['han_form']()
+    assert kodi.font == font and fake.builtins == [] and kodi.notes == []
+
+
+# --- skip buttons for Jellyfin's media segments (Custom_1155_SkipSegment.xml) ------------------
+
+@pytest.mark.parametrize('end, total, target', [
+    ('135.5', 2520.5, 135.5),        # an intro: to its end
+    ('2400', 2520.5, 2400.0),        # credits before a scene after them
+    ('2520', 2520.5, 2517.5),        # credits to the end: 3 s before it, the file ends by itself
+    ('2516', 2520.5, 2517.5),
+    ('2600', 2520.5, 2517.5),        # past the end
+    ('', 2520.5, None),              # the add-on cleared it meanwhile
+    ('x', 2520.5, None),
+    ('135.5', 0.0, 135.5),           # no length known
+])
+def test_segment_skip_target(end, total, target):
+    """Never a seek into the last seconds: the file would end while the seek runs (a frozen
+    player was reported after the add-on's own skip did that). Never a stop or next either: Kodi
+    would keep a resume point instead of counting the file watched."""
+    assert nightcity.segment_skip_target(end, total) == target
+
+
+class FakeSkipPlayer:
+    def __init__(self, total):
+        self.total, self.calls = total, []
+
+    def getTotalTime(self):
+        return self.total
+
+    def seekTime(self, seconds):
+        self.calls.append(('seek', seconds))
+
+    def stop(self):
+        self.calls.append(('stop',))
+
+
+def _skip(monkeypatch, properties, total, true=()):
+    import types
+    player = FakeSkipPlayer(total)
+    fake = FakeXbmc(set(true), {})
+    fake.Player = lambda: player
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_home', lambda: types.SimpleNamespace(getProperty=lambda key: properties.get(key, '')))
+    return player, fake
+
+
+def test_segment_skip_seeks_to_the_end_of_the_intro(monkeypatch):
+    player, fake = _skip(monkeypatch, {'nc.seg.intro.end': '135.5'}, 2520.5)
+    nightcity.COMMANDS['segment_skip']('intro')
+    assert player.calls == [('seek', 135.5)] and fake.builtins == []
+
+
+def test_segment_skip_of_credits_to_the_end_lets_the_file_end(monkeypatch):
+    player, fake = _skip(monkeypatch, {'nc.seg.outro.end': '2520'}, 2520.5)
+    nightcity.COMMANDS['segment_skip']('outro')
+    assert player.calls == [('seek', 2517.5)] and fake.builtins == []
+
+
+def test_segment_skip_of_an_unknown_kind_does_nothing(monkeypatch):
+    player, fake = _skip(monkeypatch, {'nc.seg.intro.end': '135.5'}, 2520.5)
+    nightcity.COMMANDS['segment_skip']('nonsense')
+    assert player.calls == [] and fake.builtins == []
+
+
+def test_service_tells_jellyfin_the_skin_shows_the_skip_buttons():
+    props = {}
+    import types
+    home = types.SimpleNamespace(setProperty=props.__setitem__)
+    nightcity.segments_skin(home, 'skin.nightcity')
+    assert props == {'segments.skin': 'skin.nightcity'}
+
+
+
+def _home_with(props):
+    home = FakeHome()
+    home.props.update(props)
+    return home
+
+
+@pytest.mark.parametrize('method, copy, hidden', [
+    ('Player.OnPlay', False, True),       # the next file starts: the item before's segments go
+    ('Player.OnAVStart', True, False),     # it has started: hidden buttons and the prompt may come back
+    ('Player.OnStop', False, False),
+    ('Player.OnPause', True, True),
+])
+def test_player_notice(method, copy, hidden):
+    home = _home_with({'nc.seg.outro.start': '525', 'nc.seg.outro.end': '600', 'nc.seg.done': '1',
+                       'nc.seg.hide.intro': '1'})
+    nightcity.player_notice(home, method)
+    assert ('nc.seg.outro.start' in home.props, 'nc.seg.outro.end' in home.props) == (copy, copy)
+    assert ('nc.seg.done' in home.props, 'nc.seg.hide.intro' in home.props) == (hidden, hidden)
+
+
+def test_segments_accept_copies_what_the_add_on_set(monkeypatch):
+    logged = []
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO = 1
+    fake.log = lambda message, level=0: logged.append(message)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    home = _home_with({'segments.provider': 'plugin.video.jellyfin', 'segments.item': 'abc',
+                       'segments.intro.start': '5',
+                       'segments.intro.end': '40.5', 'segments.outro.start': '525',
+                       # an end without a start counts as nothing
+                       'segments.recap.end': '9',
+                       # the item before's, left in the copy
+                       'nc.seg.preview.start': '1', 'nc.seg.preview.end': '2'})
+    assert nightcity.segments_accept(home, 'plugin.video.jellyfin') == ['intro 5-40.5']
+    copy = {k: v for k, v in home.props.items() if k.startswith('nc.seg.')}
+    assert copy == {'nc.seg.intro.start': '5', 'nc.seg.intro.end': '40.5'}
+    # a user's log tells why no skip button or prompt came up
+    assert logged == ['nightcity: segments of plugin.video.jellyfin item abc: intro 5-40.5']
+
+
+def test_segments_accept_logs_none(monkeypatch):
+    logged = []
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO = 1
+    fake.log = lambda message, level=0: logged.append(message)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    assert nightcity.segments_accept(FakeHome()) == []
+    assert logged == ['nightcity: segments of - item -: none']
+
+
+def test_segments_accept_takes_only_the_provider_s(monkeypatch):
+    """Another add-on's notification leaves the copy alone: the segments are not its."""
+    logged = []
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO = 1
+    fake.log = lambda message, level=0: logged.append(message)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    home = _home_with({'segments.provider': 'plugin.video.plexkodiconnect', 'segments.intro.start': '5',
+                       'segments.intro.end': '40', 'nc.seg.outro.start': '525', 'nc.seg.outro.end': '600'})
+    assert nightcity.segments_accept(home, 'plugin.video.jellycon') is None
+    assert home.props['nc.seg.outro.start'] == '525' and 'nc.seg.intro.start' not in home.props
+    assert logged == ["nightcity: segments from plugin.video.jellycon ignored, they are plugin.video.plexkodiconnect's"]
+    assert nightcity.segments_accept(home, 'plugin.video.plexkodiconnect') == ['intro 5-40']
+
+
+@pytest.mark.parametrize('time, total, ready', [
+    (540, 600, True), (597, 600, True), (539, 600, False), (525, 600, False), (10, 0, False)])
+def test_play_next_ready(time, total, ready):
+    """The next episode prompt goes on once Kodi would count the file watched at a stop."""
+    assert nightcity.play_next_ready(time, total) is ready
+
+
+def test_play_next_is_a_command():
+    assert nightcity.parse_message('nightcity', 'Other.play_next') == ('play_next', [])
 
 
 def test_artist_cards_take_a_wide_picture_without_the_music_library():

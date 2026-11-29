@@ -1552,12 +1552,12 @@ msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Vajuta, et minna Avalehe esimesele lehele. Hoia all kiirmenüü jaoks."
 
 msgctxt "#31776"
-msgid "Fonts for all languages (experimental)"
-msgstr "Fondid kõigile keeltele (katseline)"
+msgid "Fonts for all languages"
+msgstr "Fondid kõigile keeltele"
 
 msgctxt "#31777"
-msgid "Needs the font add-on of this region, which is not installed."
-msgstr "Vajab selle piirkonna fondi lisandmoodulit, mis pole paigaldatud."
+msgid "Needs the font add-on of this form, which is not installed."
+msgstr "Vajab selle kuju fondi lisandmoodulit, mis pole paigaldatud."
 
 msgctxt "#31778"
 msgid "hold"
@@ -1568,8 +1568,8 @@ msgid "back"
 msgstr "tagasi"
 
 msgctxt "#31780"
-msgid "Japanese forms"
-msgstr "Jaapani kujud"
+msgid "Japanese"
+msgstr "Jaapani"
 
 msgctxt "#31781"
 msgid "Simplified Chinese"
@@ -1580,8 +1580,8 @@ msgid "Traditional Chinese"
 msgstr "Traditsiooniline hiina"
 
 msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. The choice sets the form of the Chinese characters. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Näitab teksti kirjasüsteemides, mida rüü fondis pole, näiteks hiina, jaapani, korea ja haruldasemaid kirillitsa tähti, tühjade kastide asemel. Ladina tekst näeb välja nagu varem. Valik määrab hiina märkide kuju. Vajab umbes 40 MB fondi lisandmoodulit, mida pakutakse paigaldamiseks."
+msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
+msgstr "Näitab teksti kirjasüsteemides, mida rüü fondis pole, näiteks hiina, jaapani, korea ja haruldasemaid kirillitsa tähti, tühjade kastide asemel. Ladina tekst näeb välja nagu varem. Vajab umbes 40 MB fondi lisandmoodulit, mida pakutakse paigaldamiseks."
 
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
@@ -1595,6 +1595,22 @@ msgctxt "#31786"
 msgid "Nightcity all languages (Traditional Chinese)"
 msgstr "Nightcity kõik keeled (traditsiooniline hiina)"
 
+msgctxt "#31810"
+msgid "Form of Han characters"
+msgstr "Hani märkide kuju"
+
+msgctxt "#31811"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgstr "Iga kuju näitab kõiki keeli. Erineb ainult mõne hiina ja jaapani keele ühise märgi kuju: vali see, mida loed."
+
+msgctxt "#31799"
+msgid "Show the key hints"
+msgstr "Näita klahvivihjeid"
+
+msgctxt "#31800"
+msgid "Quiet lines at the edges of the screen and of dialogs name where a key leads. Switched off, they no longer show; everything else stays where it is."
+msgstr "Vaiksed read ekraani ja dialoogide servades ütlevad, kuhu klahv viib. Väljalülitatuna neid enam ei näidata; kõik muu jääb oma kohale."
+
 msgctxt "#31787"
 msgid "Tint artwork"
 msgstr "Toonita pilte"
@@ -1606,3 +1622,27 @@ msgstr "Täielik"
 msgctxt "#31789"
 msgid "Soft"
 msgstr "Pehme"
+
+msgctxt "#31798"
+msgid "Nothing here yet."
+msgstr "Siin pole veel midagi."
+
+msgctxt "#31803"
+msgid "skip intro"
+msgstr "jäta sissejuhatus vahele"
+
+msgctxt "#31804"
+msgid "skip recap"
+msgstr "jäta kokkuvõte vahele"
+
+msgctxt "#31805"
+msgid "skip credits"
+msgstr "jäta lõputiitrid vahele"
+
+msgctxt "#31806"
+msgid "skip preview"
+msgstr "jäta eelvaade vahele"
+
+msgctxt "#31807"
+msgid "skip commercial"
+msgstr "jäta reklaam vahele"

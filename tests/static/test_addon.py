@@ -9,7 +9,7 @@ from conftest import ROOT, all_xml_files, parse
 def test_addon_xml_identity():
     addon = parse(ROOT / 'addon.xml')
     assert addon.get('id') == 'skin.nightcity'
-    assert addon.get('version') == '0.4.111'
+    assert addon.get('version') == '0.4.112'
     res = addon.find(".//extension[@point='xbmc.gui.skin']/res")
     assert res is not None
     assert res.attrib == {'width': '1920', 'height': '1080', 'aspect': '16:9',
@@ -51,13 +51,14 @@ def test_build_into_the_source_tree_leaves_its_output_out():
 def test_build_zip(tmp_path):
     from build import build
     out = build(tmp_path)
-    assert out.name == 'skin.nightcity-0.4.111.zip'
+    assert out.name == 'skin.nightcity-0.4.112.zip'
     names = zipfile.ZipFile(out).namelist()
     assert 'skin.nightcity/addon.xml' in names
     assert 'skin.nightcity/scripts/nightcity.py' in names
     fonts = {n.split('/')[-1] for n in names if '/fonts/' in n}
-    assert {'Rajdhani-Medium.ttf', 'NotoSansSymbols2-Regular.ttf', 'JetBrainsMono-Regular.ttf'}.isdisjoint(fonts)
-    assert {'RetroUI-Medium.ttf', 'ShareTechMono-Regular.ttf', 'Rajdhani-OFL.txt'} <= fonts
+    assert {'Rajdhani-Medium.ttf', 'NotoSansSymbols2-Regular.ttf', 'JetBrainsMono-Regular.ttf', 'ShareTechMono-Regular.ttf',
+            'NotoSans[wdth,wght].ttf', 'NotoSansSymbols[wght].ttf'}.isdisjoint(fonts)
+    assert {'RetroUI-Medium.ttf', 'RetroUIMono-Regular.ttf', 'Rajdhani-OFL.txt'} <= fonts
     for excluded in ('tests/', 'docs/', 'tools/', '.superpowers/', '.venv/', 'skins/', '_build/'):
         assert not any(n.startswith('skin.nightcity/' + excluded) for n in names), excluded
     assert 'skin.nightcity/CLAUDE.md' not in names

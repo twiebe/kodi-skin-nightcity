@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+    <!-- Media segments of the playing item (a media add-on sets segments.<kind>.start and .end in
+         seconds, docs/segments.md; the skin service copies them to nc.seg.<kind>.* once the add-on
+         says they are set, and drops its copy when the next file starts: scripts/nightcity.py
+         segments_accept, player_notice): a skip button over the video for 10 s from the start of
+         an intro, recap, preview or commercial, and of the credits where no next episode follows
+         (Custom_1155_SkipSegment.xml, the timers nc_seg_* in Timers.xml); with one, the next
+         episode prompt comes up at the credits (Custom_1151_NextEpisode.xml). Integer.* reads 12.5
+         as 12. A button hidden by OK or Back (nc.seg.hide.<kind>; nc.seg.done for the credits and
+         the prompt) stays hidden until the next file has started. -->
+    <expression name="SegmentInIntro">!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))</expression>
+    <expression name="SegmentInRecap">!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))</expression>
+    <expression name="SegmentInPreview">!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))</expression>
+    <expression name="SegmentInCommercial">!String.IsEmpty(Window(Home).Property(nc.seg.commercial.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.commercial.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.commercial.end))</expression>
+    <expression name="SegmentInOutro">!String.IsEmpty(Window(Home).Property(nc.seg.outro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.outro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.outro.end))</expression>
+    <expression name="SegmentSkipIntro">$EXP[SegmentInIntro] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_intro),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.intro))</expression>
+    <expression name="SegmentSkipRecap">$EXP[SegmentInRecap] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_recap),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.recap))</expression>
+    <expression name="SegmentSkipPreview">$EXP[SegmentInPreview] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_preview),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.preview))</expression>
+    <expression name="SegmentSkipCommercial">$EXP[SegmentInCommercial] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_commercial),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.commercial))</expression>
+    <expression name="SegmentSkipOutro">$EXP[SegmentInOutro] + Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_outro),10) + String.IsEmpty(Window(Home).Property(nc.seg.hide.outro)) + String.IsEmpty(Window(Home).Property(nc.seg.done)) + ![VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)]</expression>
+    <expression name="SegmentSkip">$EXP[SegmentSkipIntro] | $EXP[SegmentSkipRecap] | $EXP[SegmentSkipPreview] | $EXP[SegmentSkipCommercial] | $EXP[SegmentSkipOutro]</expression>
+    <variable name="SegmentSkipLabel">
+        <value condition="$EXP[SegmentSkipIntro]">⏭ $LOCALIZE[31803]</value>
+        <value condition="$EXP[SegmentSkipRecap]">⏭ $LOCALIZE[31804]</value>
+        <value condition="$EXP[SegmentSkipPreview]">⏭ $LOCALIZE[31806]</value>
+        <value condition="$EXP[SegmentSkipCommercial]">⏭ $LOCALIZE[31807]</value>
+        <value condition="$EXP[SegmentSkipOutro]">⏭ $LOCALIZE[31805]</value>
+    </variable>
     <!-- The seek line: track, buffer, position with a bright head, chapter marks. 1792 wide,
          placed by the caller. The position id is a param because the seek bar dialog needs
          Kodi's 401 there; Player.SeekBar follows the seek preview as well as playback. -->

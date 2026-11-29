@@ -172,7 +172,7 @@ def play_and_settings():
 
 
 PAGES = {
-    1: ('Welcome: Right and OK lit', [remote(('right', 'ok'))]),
+    1: ('Welcome: Right lit, it turns the pages', [remote(('right',))]),
     2: ('Everything with the arrows: the arrows, OK, Back and Home lit, both held', [remote(('up', 'down', 'left', 'right', 'ok', 'back', 'home'), ('back', 'home'))]),
     3: ('The hints at the edges: a screen in small with a hint at each edge, the keys pink as the tour\'s own', hints()),
     4: ('Playing, and the rest: the bare video, its two keys, the way to the settings', play_and_settings()),
@@ -186,14 +186,14 @@ DOT = '''    <!-- the mark of a page in the row under the title: the page shown 
         <definition>
             <control type="image">
                 <left>$PARAM[left]</left>
-                <top>176</top>
+                <top>152</top>
                 <width>26</width>
                 <height>4</height>
                 <texture colordiffuse="border_dim">ui/white.png</texture>
             </control>
             <control type="image">
                 <left>$PARAM[left]</left>
-                <top>176</top>
+                <top>152</top>
                 <width>26</width>
                 <height>4</height>
                 <texture colordiffuse="accent">ui/white.png</texture>

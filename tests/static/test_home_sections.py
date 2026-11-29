@@ -272,6 +272,67 @@ def test_spotlight_off_removes_the_hero_and_lifts_the_rows():
     assert load('Home.xml', {'SpotlightInterval': 'off'}).findtext('defaultcontrol') == '9010'
 
 
+EMPTY = {'Library.HasContent(movies)': False, 'Library.HasContent(tvshows)': False}
+
+
+def test_an_empty_library_is_a_spotlight_off():
+    """A spotlight with nothing to show is off: no empty poster plate, no buttons that take no
+    focus (the menu's Down stayed on the menu), the rows at the top. Movies for home and movies,
+    shows for shows."""
+    for skin, gone, kept in (
+            (EMPTY, ('9000', '9001', '9003', '9050', '9550', '9300', '9301'), ()),
+            ({'Library.HasContent(movies)': False}, ('9000', '9003', '9050', '9300'), ('9001', '9550', '9301')),
+            ({'Library.HasContent(tvshows)': False}, ('9001', '9550', '9301'), ('9000', '9003', '9050', '9300'))):
+        window = load('Home.xml', skin)
+        found = controls(window)
+        assert [g for g in gone if g in found] == [] and [k for k in kept if k not in found] == []
+        for page in SPOTLIGHT:  # Music and Music videos keep their hero
+            empty = not skin.get('Library.HasContent(tvshows)' if page == 'shows' else 'Library.HasContent(movies)', True)
+            rows_ = found[PAGES[page] + '10']
+            assert (rows_.findtext('onup') == '9100') == empty
+            assert (rows_.findtext('top') != 'LookPageRowsTop') == empty
+        assert window.findtext('defaultcontrol') == ('9101' if '9050' in gone else '9010')
+        downs = [(d.get('condition') or '', d.text) for d in found['9100'].findall('ondown')]
+        for page, rows_ in (('home', '9210'), ('movies', '9410'), ('shows', '9510')):
+            state = {'Window(Home).Property(nc.page)': page if page != 'home' else ''}
+            state.update(skin)
+            target = next(t for c, t in downs if not c or evaluate(c, state))
+            empty = not skin.get('Library.HasContent(tvshows)' if page == 'shows' else 'Library.HasContent(movies)', True)
+            assert (target == rows_) == empty, (skin, page, target)
+
+
+def test_buttons_without_a_title_lead_on():
+    """A spotlight's buttons are lists of its title: without one they take no focus, and Kodi
+    follows the group's own way (CGUIWindow::OnMove), Up to the menu, Down into the rows."""
+    found = controls(load('Home.xml'))
+    for group, downs in (('9050', {'9410', '9210'}), ('9550', {'9510'})):
+        assert found[group].findtext('onup') == '9100'
+        assert {d.text for d in found[group].findall('ondown')} == downs
+
+
+def test_home_notes_what_it_was_built_with():
+    """For the service, which opens Home again once the library gets or loses its titles
+    (scripts/nightcity.py home_library)."""
+    window = load('Home.xml')
+    onloads = [(o.get('condition'), o.text) for o in window.findall('onload')]
+    for kind in ('movies', 'tvshows'):
+        assert ('Library.HasContent({})'.format(kind), 'SetProperty(nc.built.{},1,home)'.format(kind)) in onloads
+        assert ('!Library.HasContent({})'.format(kind), 'ClearProperty(nc.built.{},home)'.format(kind)) in onloads
+
+
+def test_an_empty_page_says_so():
+    """Neither hero nor rows on home, movies or shows: a line in the middle says so, and the
+    footer names no Down from the menu."""
+    window = (ROOT / '1080i' / 'Home.xml').read_text(encoding='utf-8')
+    label = controls(load('Home.xml', EMPTY))['9198']
+    assert label.findtext('label') == '$LOCALIZE[31798]' and label.findtext('visible') == '$EXP[PageEmpty]'
+    empty = parse(ROOT / '1080i' / 'Includes_Home.xml').find("expression[@name='PageEmpty']").text
+    for page, counter in (('home', '9290'), ('movies', '9490'), ('shows', '9590')):
+        assert 'Integer.IsEqual(Container({}).NumItems,0)'.format(counter) in empty
+    assert empty.count('!Library.HasContent(movies)') == 2 and empty.count('!Library.HasContent(tvshows)') == 1
+    assert '!$EXP[PageEmpty]' in window
+
+
 def test_menu_moves_down_past_a_missing_hero():
     """Down from the menu: into the rows of a page without spotlight, else onto the hero's
     buttons, also on a still one."""
@@ -520,7 +581,7 @@ def test_main_menu_category_holds_the_look_under_appearance():
     labels = [k.findtext('label') for k in area.iter('control') if k.get('type') == 'label']
     assert '$LOCALIZE[480]' in labels
     ids = [k.get('id') for k in area.iter('control') if k.get('id')]
-    assert ids[-3:] == ['602', '604', '606']
+    assert ids[-5:] == ['602', '606', '607', '604', '605']
     assert '601' not in controls(page_window())
 
 
@@ -541,20 +602,57 @@ def test_main_menu_category_picks_the_colour_scheme():
     assert row.findtext('onclick') == 'NotifyAll(nightcity,colours)'
     assert row.findtext('label2') == '$VAR[ColourSchemeLabel]'
     assert [o.text for o in row.findall('onup')] == ['515', '514']
-    assert [row.findtext(d) for d in ('ondown', 'onleft')] == ['604', '9005']
+    assert [row.findtext(d) for d in ('ondown', 'onleft')] == ['606', '9005']
     assert len(row.findall('ondown')) == 1
 
 
-def test_main_menu_category_picks_all_scripts():
-    """Under the colour scheme: the Nightcity all languages fontset of a region, or none (script all_scripts),
-    the current one shown. Confuse has no such fontsets and hides the row."""
-    row = controls(page_window())['604']
-    assert row.get('type') == 'button'
-    assert row.findtext('onclick') == 'NotifyAll(nightcity,all_scripts)'
-    assert row.findtext('label2') == '$VAR[AllScriptsLabel]'
-    assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', '606', '9005']
+ALL_LANGUAGES_ON = 'String.StartsWith(Skin.Font,Nightcity all languages)'
+
+
+def test_main_menu_category_switches_the_fonts_for_all_languages():
+    """Under the tint: one switch for the fonts for all languages (script all_scripts), on while
+    a Nightcity all languages fontset is Kodi's, so who had one before the switch finds it on.
+    Below it, only while on, the form of the Han characters (script han_form), the current one
+    shown. Confuse has no such fontsets and hides both rows."""
+    c = controls(page_window())
+    switch, form = c['604'], c['605']
+    assert switch.get('type') == 'radiobutton'
+    assert switch.findtext('label') == '$LOCALIZE[31776]'
+    assert switch.findtext('selected') == ALL_LANGUAGES_ON
+    assert switch.findtext('onclick') == 'NotifyAll(nightcity,all_scripts)'
+    assert switch.findtext('visible') == '$EXP[LookAllScripts]'
+    assert [switch.findtext(d) for d in ('onup', 'onleft')] == ['607', '9005']
+    assert [(o.get('condition'), o.text) for o in switch.findall('ondown')] == \
+           [('Control.IsVisible(605)', '605'), ('!Control.IsVisible(605)', 'noop')]
+    assert form.get('type') == 'button'
+    assert form.findtext('label') == '$LOCALIZE[31810]'
+    assert form.findtext('label2') == '$VAR[HanFormLabel]'
+    assert form.findtext('onclick') == 'NotifyAll(nightcity,han_form)'
+    assert form.findtext('visible') == '$EXP[LookAllScripts] + ' + ALL_LANGUAGES_ON
+    assert [form.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['604', 'noop', '9005']
     ids = {fs.get('id') for fs in parse(ROOT / '1080i' / 'Font.xml').iter('fontset')}
     assert {'Nightcity all languages JP', 'Nightcity all languages SC', 'Nightcity all languages TC'} <= ids
+
+
+def test_han_form_label_names_the_form_of_the_fontset():
+    variable = next(v for v in parse(ROOT / '1080i' / 'Variables.xml').iter('variable')
+                    if v.get('name') == 'HanFormLabel')
+    assert [(v.get('condition'), v.text) for v in variable.findall('value')] == [
+        ('String.IsEqual(Skin.Font,Nightcity all languages {})'.format(r), '$LOCALIZE[{}]'.format(n))
+        for r, n in (('SC', 31781), ('TC', 31782))] + [(None, '$LOCALIZE[31780]')]
+
+
+def test_tint_sits_under_the_colour_scheme():
+    row = controls(page_window())['606']
+    assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', '607', '9005']
+
+
+def test_font_rows_have_help():
+    """The help line under the settings: what the switch does, and that every form shows every
+    language."""
+    help_values = {v.get('condition'): v.text for v in parse(ROOT / '1080i' / 'Variables.xml').iter('value')}
+    assert help_values['Control.HasFocus(604)'] == '$LOCALIZE[31783]'
+    assert help_values['Control.HasFocus(605)'] == '$LOCALIZE[31811]'
 
 
 def test_settings_page_fills_the_defaults_on_load():

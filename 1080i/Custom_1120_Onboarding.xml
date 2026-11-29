@@ -6,16 +6,21 @@
      state: the timer sets later before it opens the dialog, so Back or any close without a choice
      brings the tour back at the next start; Done and Skip tour set done.
 
-     The pages are the items of the list 1121, which holds the focus and draws nothing: Left and
-     Right turn the pages (the page is the cursor), OK goes on, on the last page OK is Done. Down
-     leads to the buttons, Up comes back and does nothing on the pages, the top of the dialog. No
-     settings in the tour: it names where they are (a colour changed here would reload the skin and
-     close it). Each page has a drawing on the right (Includes_Onboarding.xml). -->
+     The pages are the items of the list 1121, which draws nothing and never keeps the focus. The
+     focus starts on the button 1125, which draws nothing either and stands for the pages: Left
+     and Right turn them, OK does nothing, Down leads to the buttons and Up from there comes back.
+     A button, not the list: a list moves by itself and runs no action on the way to the last page.
+     On the last page Done shows and takes the focus, the only button there; Left on it goes back
+     a page and to the pages. No settings in the tour: it names where they are (a colour changed
+     here would reload the skin and close it). Each page has a drawing on the right
+     (Includes_Onboarding.xml). -->
 <window type="dialog" id="1120" modality="modal">
     <depth>DepthDialog</depth>
-    <defaultcontrol always="true">1121</defaultcontrol>
-    <!-- Kodi keeps a list's place while the window lives: each opening starts on the first page -->
+    <defaultcontrol always="true">1125</defaultcontrol>
+    <!-- Kodi keeps a list's place while the window lives: each opening starts on the first page,
+         then the focus goes on to the pages -->
     <onload>SetFocus(1121,0,absolute)</onload>
+    <onload>SetFocus(1125)</onload>
     <controls>
         <!-- the window below dimmed, as under the update prompt -->
         <control type="image">
@@ -24,49 +29,68 @@
             <texture colordiffuse="dim">ui/white.png</texture>
             <include>DialogDimFade</include>
         </control>
-        <!-- DESIGN.md, Dialogs: hints can stand on all four edges, so the content keeps 64 to the
-             frame on both axes: 64 + 980 text + 42 + 330 drawing + 64 -->
+        <!-- DESIGN.md, Dialogs: hints stand on the side edges, so the content keeps 64 to the
+             frame left and right (64 + 980 text + 42 + 330 drawing + 64), 40 at the top and bottom -->
         <control type="group">
             <left>220</left>
-            <top>90</top>
+            <top>114</top>
             <width>1480</width>
-            <height>900</height>
+            <height>852</height>
             <include>DialogFade</include>
-            <include>DialogFrame</include>
-            <!-- the pages: no wrap, a tour has an order -->
+            <include>DialogFrameSides</include>
+            <!-- the pages: no wrap, a tour has an order. The list only gets the focus for a moment at
+                 the opening -->
             <control type="list" id="1121">
                 <left>70</left>
-                <top>196</top>
+                <top>172</top>
                 <width>10</width>
                 <height>10</height>
                 <orientation>horizontal</orientation>
                 <scrolltime>0</scrolltime>
                 <onup>noop</onup>
-                <!-- Next, or Done on the last page: the grouplist's default (Next) is hidden there -->
-                <ondown condition="Integer.IsEqual(Container(1121).CurrentItem,4)">1145</ondown>
-                <ondown condition="!Integer.IsEqual(Container(1121).CurrentItem,4)">1140</ondown>
+                <ondown>1125</ondown>
                 <onleft>noop</onleft>
                 <onright>noop</onright>
                 <itemlayout width="10" height="10"/>
                 <focusedlayout width="10" height="10"/>
                 <content>
-                    <item><label>$LOCALIZE[31752]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31753]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31754]</label><onclick>Control.Move(1121,1)</onclick></item>
-                    <item><label>$LOCALIZE[31755]</label><onclick>Skin.SetString(nc.onboard,done)</onclick><onclick>Dialog.Close(1120)</onclick></item>
+                    <item><label>$LOCALIZE[31752]</label><onclick>noop</onclick></item>
+                    <item><label>$LOCALIZE[31753]</label><onclick>noop</onclick></item>
+                    <item><label>$LOCALIZE[31754]</label><onclick>noop</onclick></item>
+                    <item><label>$LOCALIZE[31755]</label><onclick>noop</onclick></item>
                 </content>
+            </control>
+            <!-- the pages' focus. Control.Move goes round a list: none at either end. Right from
+                 page 3 hands the focus to Done, which may take it while still hidden (Kodi checks
+                 the conditions before it runs the actions, the page is still 3) -->
+            <control type="button" id="1125">
+                <left>70</left>
+                <top>172</top>
+                <width>10</width>
+                <height>10</height>
+                <texturefocus/>
+                <texturenofocus/>
+                <label/>
+                <onclick>noop</onclick>
+                <onup>noop</onup>
+                <ondown>1140</ondown>
+                <onleft condition="!Integer.IsEqual(Container(1121).CurrentItem,1)">Control.Move(1121,-1)</onleft>
+                <onleft>noop</onleft>
+                <onright condition="!Integer.IsEqual(Container(1121).CurrentItem,4)">Control.Move(1121,1)</onright>
+                <onright condition="Integer.IsEqual(Container(1121).CurrentItem,3)">SetFocus(1145)</onright>
+                <onright>noop</onright>
             </control>
             <!-- the kicker and where in the tour: 3 / 4 -->
             <include content="Kicker">
                 <param name="id" value="1124"/>
                 <param name="label" value="$VAR[OnboardKicker]   [COLOR state_text]$INFO[Container(1121).CurrentItem] / $INFO[Container(1121).NumItems][/COLOR]"/>
                 <param name="left" value="62"/>
-                <param name="top" value="54"/>
+                <param name="top" value="30"/>
                 <param name="width" value="1000"/>
             </include>
             <control type="label" id="1122">
                 <left>64</left>
-                <top>90</top>
+                <top>66</top>
                 <width>1000</width>
                 <height>60</height>
                 <aligny>center</aligny>
@@ -82,7 +106,7 @@
             <!-- the text of the page: it fits, no scrollbar (tests/static/test_onboarding.py) -->
             <control type="textbox" id="1123">
                 <left>64</left>
-                <top>214</top>
+                <top>190</top>
                 <width>980</width>
                 <height>520</height>
                 <font>font_body</font>
@@ -92,31 +116,35 @@
             <!-- the drawing of the page -->
             <control type="group">
                 <left>1086</left>
-                <top>174</top>
+                <top>150</top>
                 <width>330</width>
                 <height>560</height>
                 <include>OnboardDrawings</include>
             </control>
-            <!-- at the start Remind me later, Skip tour and Next; from the skin settings Close and
-                 Next. Next is Done on the last page. -->
+            <!-- at the start Remind me later and Skip tour, from the skin settings Close; on the
+                 last page Done alone, the answer there (Back still brings the tour back later). -->
             <control type="grouplist" id="1140">
                 <left>54</left>
-                <top>772</top>
+                <top>748</top>
                 <width>1372</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>
                 <align>center</align>
                 <itemgap>4</itemgap>
-                <defaultcontrol always="true">1143</defaultcontrol>
-                <onup>1121</onup>
+                <onup>1125</onup>
                 <ondown>noop</ondown>
+                <!-- Left from Done passes the hidden buttons to the row's own Left: back a page and
+                     to the pages. Elsewhere the row ends there. The noop keeps the row from wrapping
+                     round: Kodi checks the conditions once, as it builds the row -->
+                <onleft condition="Integer.IsEqual(Container(1121).CurrentItem,4)">Control.Move(1121,-1)</onleft>
+                <onleft condition="Integer.IsEqual(Container(1121).CurrentItem,4)">SetFocus(1125)</onleft>
                 <onleft>noop</onleft>
                 <onright>noop</onright>
                 <include content="PillButton">
                     <param name="id" value="1141"/>
                     <param name="label" value="$LOCALIZE[31744]"/>
                     <param name="width" value="auto"/>
-                    <param name="visible" value="!String.IsEqual(Window(Home).Property(nc.onboard.mode),settings)"/>
+                    <param name="visible" value="!String.IsEqual(Window(Home).Property(nc.onboard.mode),settings) + !Integer.IsEqual(Container(1121).CurrentItem,4)"/>
                     <param name="onclick" value="Skin.SetString(nc.onboard,later)"/>
                     <param name="onclick2" value="Dialog.Close(1120)"/>
                 </include>
@@ -124,7 +152,7 @@
                     <param name="id" value="1142"/>
                     <param name="label" value="$LOCALIZE[31745]"/>
                     <param name="width" value="auto"/>
-                    <param name="visible" value="!String.IsEqual(Window(Home).Property(nc.onboard.mode),settings)"/>
+                    <param name="visible" value="!String.IsEqual(Window(Home).Property(nc.onboard.mode),settings) + !Integer.IsEqual(Container(1121).CurrentItem,4)"/>
                     <param name="onclick" value="Skin.SetString(nc.onboard,done)"/>
                     <param name="onclick2" value="NotifyAll(nightcity,onboard_skipped)"/>
                     <onclick>Dialog.Close(1120)</onclick>
@@ -133,17 +161,10 @@
                     <param name="id" value="1144"/>
                     <param name="label" value="$LOCALIZE[15067]"/>
                     <param name="width" value="auto"/>
-                    <param name="visible" value="String.IsEqual(Window(Home).Property(nc.onboard.mode),settings)"/>
+                    <param name="visible" value="String.IsEqual(Window(Home).Property(nc.onboard.mode),settings) + !Integer.IsEqual(Container(1121).CurrentItem,4)"/>
                     <param name="onclick" value="Dialog.Close(1120)"/>
                 </include>
-                <include content="PillButton">
-                    <param name="id" value="1143"/>
-                    <param name="label" value="$LOCALIZE[31746]"/>
-                    <param name="width" value="auto"/>
-                    <param name="visible" value="!Integer.IsEqual(Container(1121).CurrentItem,4)"/>
-                    <param name="onclick" value="Control.Move(1121,1)"/>
-                    <param name="onclick2" value="SetFocus(1121)"/>
-                </include>
+                <!-- it can take the focus from the pages on page 3, before it shows -->
                 <include content="PillButton">
                     <param name="id" value="1145"/>
                     <param name="label" value="$LOCALIZE[31747]"/>
@@ -151,59 +172,46 @@
                     <param name="visible" value="Integer.IsEqual(Container(1121).CurrentItem,4)"/>
                     <param name="onclick" value="Skin.SetString(nc.onboard,done)"/>
                     <param name="onclick2" value="Dialog.Close(1120)"/>
+                    <visible allowhiddenfocus="Control.HasFocus(1125) + Integer.IsEqual(Container(1121).CurrentItem,3)"/>
                 </include>
             </control>
-            <!-- the hints, while the pages have the focus: Left and Right inside the frame along
-                 its edges, none at either end, OK at its bottom (DESIGN.md, Dialogs) -->
+            <!-- the hints, while Left and Right turn the pages (on the pages, on Done): inside the
+                 frame along its edges, none at either end (DESIGN.md, Dialogs). No hint for OK, it
+                 does nothing on the pages, nor for Down: the buttons are in sight. -->
             <control type="group">
-                <visible>Control.HasFocus(1121) + !Integer.IsEqual(Container(1121).CurrentItem,3)</visible>
+                <visible>[Control.HasFocus(1125) | Control.HasFocus(1145)] + !Integer.IsEqual(Container(1121).CurrentItem,3)</visible>
                 <include content="LevelHintLeft">
                     <param name="id" value="1126"/>
                     <param name="label" value="$LOCALIZE[31748]"/>
                     <param name="left" value="-276"/>
-                    <param name="top" value="435"/>
+                    <param name="top" value="411"/>
                     <param name="visible" value="!Integer.IsEqual(Container(1121).CurrentItem,1)"/>
                 </include>
                 <include content="LevelHintRight">
                     <param name="id" value="1127"/>
                     <param name="label" value="$LOCALIZE[31749]"/>
                     <param name="left" value="1156"/>
-                    <param name="top" value="435"/>
+                    <param name="top" value="411"/>
                     <param name="visible" value="!Integer.IsEqual(Container(1121).CurrentItem,4)"/>
-                </include>
-                <include content="LevelHint">
-                    <param name="id" value="1128"/>
-                    <param name="key" value="OK"/>
-                    <param name="label" value="$VAR[OnboardOkHint]"/>
-                    <param name="top" value="858"/>
-                    <param name="width" value="1480"/>
                 </include>
             </control>
             <!-- page 3 is about them: lit in pink, breathing (DESIGN.md, What the colours say) -->
             <control type="group">
-                <visible>Control.HasFocus(1121) + Integer.IsEqual(Container(1121).CurrentItem,3)</visible>
+                <visible>Control.HasFocus(1125) + Integer.IsEqual(Container(1121).CurrentItem,3)</visible>
                 <animation effect="fade" start="100" end="45" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
                 <include content="LevelHintLeft">
                     <param name="id" value="1136"/>
                     <param name="label" value="[COLOR accent2]$LOCALIZE[31748][/COLOR]"/>
                     <param name="keycolor" value="accent2"/>
                     <param name="left" value="-276"/>
-                    <param name="top" value="435"/>
+                    <param name="top" value="411"/>
                 </include>
                 <include content="LevelHintRight">
                     <param name="id" value="1137"/>
                     <param name="label" value="[COLOR accent2]$LOCALIZE[31749][/COLOR]"/>
                     <param name="keycolor" value="accent2"/>
                     <param name="left" value="1156"/>
-                    <param name="top" value="435"/>
-                </include>
-                <include content="LevelHint">
-                    <param name="id" value="1138"/>
-                    <param name="key" value="OK"/>
-                    <param name="label" value="[COLOR accent2]$VAR[OnboardOkHint][/COLOR]"/>
-                    <param name="keycolor" value="accent2"/>
-                    <param name="top" value="858"/>
-                    <param name="width" value="1480"/>
+                    <param name="top" value="411"/>
                 </include>
             </control>
         </control>
