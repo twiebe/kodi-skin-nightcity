@@ -3,6 +3,7 @@ delta while stepping and the OSD on pause. Uses the tracks clip (three chapters)
 import time
 
 import pytest
+from PIL import Image
 
 from conftest import action, builtin, cond, info, rpc, screenshot, wait_for
 from test_playback import tracks  # noqa: F401 (fixture)
@@ -91,6 +92,37 @@ def test_chapters_button_shows_the_chapter_panel(tracks):
     wait_for('Integer.IsEqual(Container(11).CurrentItem,3)')
     action('right')
     wait_for('!Window.IsVisible(videobookmarks) + Control.HasFocus(601)', timeout=5)
+
+
+def _chapters_pill_lit(name):
+    """Whether the chapters button (the last of the right row, stats off) shows the focus fill:
+    a spot in its upper half, left of the label, in the screenshot scaled to 1920 wide."""
+    image = Image.open(screenshot(name)).convert('RGB')
+    scale = image.size[0] / 1920
+    red, green, blue = image.getpixel((int(1720 * scale), int(960 * scale)))
+    return green > 150 and blue > 150 and red < 150  # the cyan focus, not the dark plate
+
+
+def test_chapters_button_looks_unfocused_while_a_key_is_in_its_panel(tracks):
+    """The OSD keeps its focus on the button while the panel is open; with a key in the panel
+    (a chapter or the bookmark buttons) the button must not look focused, as a track button
+    while its list has the focus. Back on the button it does again."""
+    chapters()
+    assert _chapters_pill_lit('osd-chapters-button')
+    action('up')
+    wait_for('Control.HasFocus(11)', timeout=5)
+    time.sleep(0.3)
+    assert not _chapters_pill_lit('osd-chapters-in-list')
+    action('up')
+    wait_for('Control.HasFocus(2)', timeout=5)
+    time.sleep(0.3)
+    assert not _chapters_pill_lit('osd-chapters-in-head')
+    action('down')
+    wait_for('Control.HasFocus(11)', timeout=5)
+    action('down')
+    wait_for('Control.HasFocus(90)', timeout=5)
+    time.sleep(0.3)
+    assert _chapters_pill_lit('osd-chapters-button-again')
 
 
 def test_passing_the_chapters_button(tracks):

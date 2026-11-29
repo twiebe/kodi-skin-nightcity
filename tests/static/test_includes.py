@@ -161,7 +161,9 @@ def test_pill_button_fill_only_on_focus():
     assert nofocus.text == 'ui/cut_btn_fill_pad.png' and nofocus.get('colordiffuse') == '$PARAM[plate]'
     assert params(include('PillButton'))['plate'] == 'surface_alt'
     assert button.findtext('textcolor') == '$PARAM[textcolor]'
-    assert button.findtext('focusedcolor') == 'focus_text'
+    assert button.findtext('focusedcolor') == '$PARAM[focustext]'
+    assert params(include('PillButton'))['focustext'] == 'focus_text'
+    assert button.get('type') == '$PARAM[type]' and params(include('PillButton'))['type'] == 'button'
     assert params(include('PillButton'))['color'] == 'border_dim'
     for path in layout_files():
         text = path.read_text()
