@@ -32,7 +32,7 @@ TEXTURE_TAGS = ('texture', 'texturefocus', 'texturenofocus', 'alttexturefocus', 
 BEFORE = {
     ('AddonBrowser.xml', '9000'): ('1440', '100', '400', '600', '0'),
     ('Custom_1110_Library.xml', '5100'): ('1431', '719', '439', '334', '16'),
-    ('Custom_1120_Onboarding.xml', '1140'): ('64', '782', '1352', '54', '24'),
+    ('Custom_1120_Onboarding.xml', '1140'): ('64', '758', '1352', '54', '24'),
     ('Custom_1180_News.xml', '1183'): ('40', '838', '1320', '54', '24'),
     ('Custom_1181_Update.xml', '1183'): ('40', '268', '1020', '54', '24'),
     ('Custom_1151_NextEpisode.xml', '1153'): ('856', '952', '1000', '54', '12'),

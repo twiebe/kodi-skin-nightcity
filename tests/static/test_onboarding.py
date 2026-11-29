@@ -1,7 +1,8 @@
-"""The tour (Custom_1120_Onboarding.xml): four pages, the items of an invisible list that holds the
-focus. Left and Right turn the pages, OK goes on, Down leads to the buttons. At the start it offers
-Remind me later and Skip tour, from the skin settings Close; Done and Skip tour end it for good. No
-settings inside it. Each page's text fits its box in every language."""
+"""The tour (Custom_1120_Onboarding.xml): four pages, the items of an invisible list. The focus
+starts on the pages (an invisible button): Left and Right turn them, OK does nothing, Down leads
+to the buttons. At the start they are Remind me later and Skip tour, from the skin settings Close;
+on the last page Done alone, which takes the focus. Done and Skip tour end it for good. No settings
+inside it. Each page's text fits its box in every language."""
 import re
 
 import pytest
@@ -53,35 +54,51 @@ def _button(root, cid):
     raise KeyError(cid)
 
 
+def _include(root, cid):
+    """a PillButton include by id"""
+    return next(i for i in root.iter('include') if i.get('content') == 'PillButton'
+                and any(p.get('name') == 'id' and p.get('value') == cid for p in i.findall('param')))
+
+
 def _actions(control, tag):
     return [(a.get('condition') or '', a.text) for a in control.findall(tag)]
 
 
-def test_the_tour_is_a_modal_dialog_on_its_pages(window):
+def test_the_tour_opens_on_its_first_page_with_the_focus_on_the_pages(window):
     assert (window.get('type'), window.get('id'), window.get('modality')) == ('dialog', '1120', 'modal')
-    assert window.find('defaultcontrol').text == '1121'
+    assert window.find('defaultcontrol').text == '1125'
     assert window.find('defaultcontrol').get('always') == 'true'
-    assert window.findtext('onload') == 'SetFocus(1121,0,absolute)'
+    # the list keeps its place while the window lives: back to page 1, then on to the pages
+    assert [a.text for a in window.findall('onload')] == ['SetFocus(1121,0,absolute)', 'SetFocus(1125)']
 
 
-def test_four_pages_in_order_ok_goes_on_and_done_at_the_end(window):
-    items = _control(window, '1121').find('content').findall('item')
+def test_four_pages_in_order_the_list_only_holds_the_page(window):
+    pages = _control(window, '1121')
+    items = pages.find('content').findall('item')
     assert len(items) == 4
     assert [i.findtext('label') for i in items] == ['$LOCALIZE[{}]'.format(31752 + n) for n in range(4)]
-    for item in items[:-1]:
-        assert [a.text for a in item.findall('onclick')] == ['Control.Move(1121,1)']
-    assert [a.text for a in items[-1].findall('onclick')] == ['Skin.SetString(nc.onboard,done)', 'Dialog.Close(1120)']
-
-
-def test_the_pages_turn_with_left_and_right_and_stop_at_either_end(window):
-    pages = _control(window, '1121')
+    for item in items:
+        assert [a.text for a in item.findall('onclick')] == ['noop']
     assert pages.findtext('orientation') == 'horizontal'
-    assert pages.find('wrapmultiline') is None
-    # a list stops at its ends; noop keeps Kodi from leaving it to the next control
-    assert _actions(pages, 'onleft') == [('', 'noop')]
-    assert _actions(pages, 'onright') == [('', 'noop')]
+    # it has the focus only while the tour opens
+    assert _actions(pages, 'ondown') == [('', '1125')]
+
+
+def test_left_and_right_turn_the_pages_ok_does_nothing(window):
+    """A button stands for the pages: a list moves by itself, with no action on the way to the
+    last page. Control.Move goes round a list, so the conditions stop it at the ends. Right from
+    page 3 hands the focus to Done: Kodi checks the conditions before it runs the actions, so the
+    page is still 3, and Done may take the focus while still hidden."""
+    pages = _control(window, '1125')
+    assert pages.get('type') == 'button'
+    # it draws nothing
+    assert not pages.findtext('texturefocus') and not pages.findtext('texturenofocus') and not pages.findtext('label')
+    assert _actions(pages, 'onclick') == [('', 'noop')]
+    assert _actions(pages, 'onleft') == [('!' + PAGE.format(1), 'Control.Move(1121,-1)'), ('', 'noop')]
+    assert _actions(pages, 'onright') == [('!' + LAST, 'Control.Move(1121,1)'), (PAGE.format(3), 'SetFocus(1145)'),
+                                          ('', 'noop')]
     assert _actions(pages, 'onup') == [('', 'noop')]
-    assert _actions(pages, 'ondown') == [(LAST, '1145'), ('!' + LAST, '1140')]
+    assert _actions(pages, 'ondown') == [('', '1140')]
 
 
 def test_no_settings_inside_the_tour(window):
@@ -93,22 +110,31 @@ def test_no_settings_inside_the_tour(window):
                 and c.get('id') != '1140']
 
 
-def test_the_buttons_at_the_start_and_from_the_settings(window):
+def test_the_buttons_at_the_start_from_the_settings_and_done(window):
     buttons = _control(window, '1140')
-    assert _actions(buttons, 'onup') == [('', '1121')]
-    assert buttons.find('defaultcontrol').text == '1143'
-    later, skip, close, more, done = (_button(window, cid) for cid in ('1141', '1142', '1144', '1143', '1145'))
-    assert later['visible'] == skip['visible'] == '!' + SETTINGS
-    assert close['visible'] == SETTINGS
+    assert buttons.find('defaultcontrol') is None
+    assert _actions(buttons, 'onup') == [('', '1125')]
+    assert _actions(buttons, 'ondown') == _actions(buttons, 'onright') == [('', 'noop')]
+    # Left from Done passes the hidden buttons to the row's own Left: back a page and to the
+    # pages; the noop keeps the row from wrapping round (Kodi checks the conditions as it builds it)
+    assert _actions(buttons, 'onleft') == [(LAST, 'Control.Move(1121,-1)'), (LAST, 'SetFocus(1125)'), ('', 'noop')]
+    later, skip, close, done = (_button(window, cid) for cid in ('1141', '1142', '1144', '1145'))
+    assert later['visible'] == skip['visible'] == '!' + SETTINGS + ' + !' + LAST
+    assert close['visible'] == SETTINGS + ' + !' + LAST
     assert (later['onclick'], later['onclick2']) == ('Skin.SetString(nc.onboard,later)', 'Dialog.Close(1120)')
     # the toast before the close: actions after Dialog.Close are lost
     assert (skip['onclick'], skip['onclick2']) == ('Skin.SetString(nc.onboard,done)', 'NotifyAll(nightcity,onboard_skipped)')
     assert skip['nested'] == ['Dialog.Close(1120)']
     # from the settings the state stays as it is
     assert close['onclick'] == 'Dialog.Close(1120)' and 'onclick2' not in close
-    assert (more['visible'], done['visible']) == ('!' + LAST, LAST)
-    assert (more['onclick'], more['onclick2']) == ('Control.Move(1121,1)', 'SetFocus(1121)')
+    # Done, alone on the last page; it may take the focus from the pages on page 3, before it shows
+    assert (done['label'], done['visible']) == ('$LOCALIZE[31747]', LAST)
     assert (done['onclick'], done['onclick2']) == ('Skin.SetString(nc.onboard,done)', 'Dialog.Close(1120)')
+    (hidden,) = _include(window, '1145').findall('visible')
+    assert hidden.get('allowhiddenfocus') == 'Control.HasFocus(1125) + ' + PAGE.format(3) and not hidden.text
+    # no Next: OK does nothing on the pages
+    assert '"1143"' not in WINDOW.read_text(encoding='utf-8')
+    assert 'OnboardNext' not in (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
 
 
 def test_the_side_hints_name_the_pages_and_stop_at_either_end(window):
@@ -117,17 +143,19 @@ def test_the_side_hints_name_the_pages_and_stop_at_either_end(window):
         args = {p.get('name'): p.get('value') for p in inc.findall('param')}
         if inc.get('content', '').startswith('LevelHint'):
             hints[args['id']] = (inc.get('content'), args.get('label'), args.get('visible'))
+    # no OK hint (OK does nothing on the pages), no Down hint (the buttons are in sight)
     assert hints == {'1126': ('LevelHintLeft', '$LOCALIZE[31748]', '!' + PAGE.format(1)),
                      '1127': ('LevelHintRight', '$LOCALIZE[31749]', '!' + LAST),
-                     '1128': ('LevelHint', '$VAR[OnboardOkHint]', None),
                      # page 3, which is about them, lights them in pink
                      '1136': ('LevelHintLeft', '[COLOR accent2]$LOCALIZE[31748][/COLOR]', None),
-                     '1137': ('LevelHintRight', '[COLOR accent2]$LOCALIZE[31749][/COLOR]', None),
-                     '1138': ('LevelHint', '[COLOR accent2]$VAR[OnboardOkHint][/COLOR]', None)}
+                     '1137': ('LevelHintRight', '[COLOR accent2]$LOCALIZE[31749][/COLOR]', None)}
     groups = {g.findtext('visible'): g for g in window.iter('control') if g.get('type') == 'group'
               and any(i.get('content', '').startswith('LevelHint') for i in g.findall('include'))}
-    assert set(groups) == {'Control.HasFocus(1121) + !' + PAGE.format(3), 'Control.HasFocus(1121) + ' + PAGE.format(3)}
-    pulse = groups['Control.HasFocus(1121) + ' + PAGE.format(3)].find('animation')
+    # while Left and Right turn the pages: on the pages, on Done
+    turning = '[Control.HasFocus(1125) | Control.HasFocus(1145)] + !' + PAGE.format(3)
+    lit = 'Control.HasFocus(1125) + ' + PAGE.format(3)
+    assert set(groups) == {turning, lit}
+    pulse = groups[lit].find('animation')
     assert (pulse.get('effect'), pulse.get('pulse'), pulse.text) == ('fade', 'true', 'Conditional')
 
 

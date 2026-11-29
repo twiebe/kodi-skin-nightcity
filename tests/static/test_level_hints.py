@@ -46,15 +46,11 @@ FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '402', 1148, 834),
                ('DialogSelect.xml', '9058'): ('824', '402', 1148, 834),
                ('DialogAddonSettings.xml', '9058'): ('1324', '462', 1648, 954),
                ('DialogTextViewer.xml', '9059'): ('-276', '417', 1448, 864),
-               ('Custom_1120_Onboarding.xml', '1126'): ('-276', '435', 1480, 900),
-               ('Custom_1120_Onboarding.xml', '1127'): ('1156', '435', 1480, 900),
-               # page 4 of the tour, which is about them: the same, lit
-               ('Custom_1120_Onboarding.xml', '1136'): ('-276', '435', 1480, 900),
-               ('Custom_1120_Onboarding.xml', '1137'): ('1156', '435', 1480, 900)}
-# OK inside a dialog's frame, at its bottom: (top, frame width, frame height); its middle 24
-# above the frame's edge (DESIGN.md, Dialogs)
-FRAME_FOOT = {('Custom_1120_Onboarding.xml', '1128'): ('858', 1480, 900),
-              ('Custom_1120_Onboarding.xml', '1138'): ('858', 1480, 900)}
+               ('Custom_1120_Onboarding.xml', '1126'): ('-276', '411', 1480, 852),
+               ('Custom_1120_Onboarding.xml', '1127'): ('1156', '411', 1480, 852),
+               # page 3 of the tour, which is about them: the same, lit
+               ('Custom_1120_Onboarding.xml', '1136'): ('-276', '411', 1480, 852),
+               ('Custom_1120_Onboarding.xml', '1137'): ('1156', '411', 1480, 852)}
 # the context menu has no fixed frame (Kodi sizes it to its entries): Left by its first entries
 # one per number of entries n, centred on the menu Kodi sizes to them (44 + 52 n high)
 MENU_HINTS = {('DialogContextMenu.xml', str(9100 + n)): ('-276', str(7 + 26 * n)) for n in range(1, 19)}
@@ -264,11 +260,6 @@ def test_where_a_hint_stands_follows_its_key():
             middle = int(left) + 300
             assert middle == (24 if include == 'LevelHintLeft' else width - 24), (name, hid)
             assert int(top) + 15 == height // 2, (name, hid)
-            continue
-        if (name, hid) in FRAME_FOOT:
-            top, width, height = FRAME_FOOT[(name, hid)]
-            assert (params['top'], params.get('left', '0'), params['width']) == (top, '0', str(width)), (name, hid)
-            assert int(top) + int(params.get('height', '36')) // 2 == height - 24, (name, hid)
             continue
         if include == 'LevelHintLeft':
             assert (params.get('left', LEFT_EDGE[0]), params.get('top', LEFT_EDGE[1])) == LEFT_EDGE, (name, hid)
