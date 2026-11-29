@@ -128,9 +128,10 @@ def test_the_colour_picker_names_the_schemes_as_the_settings_do(home):
     try:
         wait_for('Window.IsVisible(selectdialog)')
         labels = [info('Container(3).ListItemAbsolute({}).Label'.format(i))['Container(3).ListItemAbsolute({}).Label'.format(i)]
-                  for i in range(4)]
+                  for i in range(int(info('Container(3).NumItems')['Container(3).NumItems']))]
         assert labels[0] == 'Netrunner'
         assert 'Tokyo Night' in labels and 'Default' not in labels
+        assert 'Green Phosphor' in labels and 'Amber Phosphor' in labels
     finally:
         builtin('Dialog.Close(all,true)')
         wait_for('!Window.IsVisible(selectdialog)')
