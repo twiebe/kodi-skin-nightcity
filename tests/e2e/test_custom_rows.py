@@ -29,7 +29,8 @@ def installed():
 
 
 def reset():
-    builtins(*('Skin.Reset(nc.home.slot{}{})'.format(n, o) for n in range(1, 13)
+    builtins(*('Skin.Reset(nc.{}.slot{}{})'.format(page, n, o) for page in ('home', 'movies', 'shows')
+               for n in range(1, 13)
                for o in ('', '.opt', '.path', '.label', '.sort', '.order', '.limit', '.style', '.keep')))
 
 
@@ -397,3 +398,106 @@ def test_kept_row_loads_again_once_its_time_is_over(addon, clean):
     assert cond('Integer.IsEqual(Container(9208).NumItems,5)')['Integer.IsEqual(Container(9208).NumItems,5)']
     assert not leave_and_return(8)
     wait_for('Integer.IsEqual(Container(9208).NumItems,5)', timeout=15)
+
+
+# --- OK on a title of a custom row opens the page of that title --------------------------------
+# a page (and its button on the main menu) and the list of slot 3 there
+PAGE_ROWS = {'home': (9101, 9203), 'movies': (9102, 9403), 'shows': (9103, 9503)}
+
+
+def row_of(page, folder):
+    """The fake add-on's FOLDER as slot 3 of PAGE, focused; the id of its list."""
+    button, row = PAGE_ROWS[page]
+    builtins('Skin.SetString(nc.{}.slot3,custom)'.format(page),
+             'Skin.SetString(nc.{}.slot3.path,plugin://{}/?folder={})'.format(page, ADDON, folder),
+             'Skin.SetString(nc.{}.slot3.label,Folder)'.format(page))
+    # the rows of a page are built as Home loads
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+    builtin('SetFocus({})'.format(button))
+    wait_for('String.IsEqual(Window(Home).Property(nc.page),{})'.format(page))
+    wait_for('Integer.IsEqual(Container({}).NumItems,2)'.format(row), timeout=30)
+    builtin('SetFocus({})'.format(row))
+    wait_for('Control.HasFocus({})'.format(row))
+    return row
+
+
+def title_label(control):
+    """The text of a title control, without the [UPPERCASE] its font look wraps it in."""
+    key = 'Control.GetLabel({})'.format(control)
+    return info(key)[key].replace('[UPPERCASE]', '').replace('[/UPPERCASE]', '')
+
+
+def open_card(row, index, title):
+    builtin('SetFocus({},{},absolute)'.format(row, index))
+    wait_for('String.IsEqual(Container({}).ListItem.Title,{})'.format(row, title))
+    action('select')
+    wait_for('Window.IsActive(movieinformation)', timeout=15)
+
+
+def library_episode(show, season, number):
+    tvshowid = [item for item in rpc('VideoLibrary.GetTVShows')['tvshows'] if item['label'] == show][0]['tvshowid']
+    episodes = rpc('VideoLibrary.GetEpisodes', {'tvshowid': tvshowid, 'season': season,
+                                                 'filter': {'field': 'episode', 'operator': 'is', 'value': str(number)}})
+    return episodes['episodes'][0]['episodeid']
+
+
+def visit_other_episode():
+    """The page of another show's episode, so the page's lists hold that one's seasons and
+    episodes (Kodi keeps a dialog's lists between pages)."""
+    show = [show for show in rpc('VideoLibrary.GetTVShows')['tvshows'] if show['label'] == 'Breaking Bad'][0]
+    builtin('ClearProperty(nc.info.ready,home)')
+    builtin('NotifyAll(nightcity,next_episode:{})'.format(show['tvshowid']))
+    wait_for('Window.IsActive(movieinformation)', timeout=15)
+    wait_for('!String.IsEmpty(Window(Home).Property(nc.info.ready)) + String.IsEqual(Container(5100).ListItem.TVShowTitle,Breaking Bad)', timeout=30)
+    builtin('Dialog.Close(movieinformation,true)')
+    wait_for('!Window.IsActive(movieinformation)')
+
+
+@pytest.mark.parametrize('page', ['shows', 'home'])
+def test_ok_on_an_add_on_episode_opens_its_library_copy(addon, clean, page):
+    """An add-on lists an episode without a library id (a Jellyfin folder): OK opens the page of
+    its library copy, with its show's seasons and episodes, not the lists of the page before."""
+    visit_other_episode()
+    row = row_of(page, 'episodes')
+    open_card(row, 0, 'Second')
+    episode = library_episode('Kdev Show', 1, 2)
+    wait_for('String.IsEqual(ListItem.DBID,{})'.format(episode), timeout=15)
+    wait_for('!String.IsEmpty(Window(Home).Property(nc.info.ready))', timeout=30)
+    wait_for('String.IsEqual(Container(5100).ListItem.DBID,{})'.format(episode))
+    assert title_label(9020) == 'Second'
+    assert info('Container(5200).ListItem.TVShowTitle')['Container(5200).ListItem.TVShowTitle'] == 'Kdev Show'
+    screenshot('cr-info-copy-{}'.format(page))
+
+
+@pytest.mark.parametrize('page', ['shows', 'home'])
+def test_ok_on_an_add_on_episode_without_copy_shows_that_episode(addon, clean, page):
+    """Without a library copy the page shows the add-on's episode itself and no season or episode
+    lists, never those of the page before."""
+    visit_other_episode()
+    row = row_of(page, 'episodes')
+    open_card(row, 1, 'Lost signal')
+    wait_for('!String.IsEmpty(Window(Home).Property(nc.info.own))', timeout=15)
+    time.sleep(1)
+    assert title_label(9030) == 'Lost signal'
+    assert 'S03 E07' in title_label(9026)
+    # the head of an episode of the lists (9019), the season tabs and episodes (5199)
+    shown = cond('Control.IsVisible(9019)', 'Control.IsVisible(5199)')
+    assert not any(shown.values()), shown
+    screenshot('cr-info-own-{}'.format(page))
+
+
+def test_ok_on_an_add_on_movie_opens_that_movie(addon, clean):
+    """A movie of an add-on folder on the Movies page: its own page, the title of the card."""
+    row = row_of('movies', 'movies')
+    for index, title in enumerate(('Kdev Beta', 'Neon Drift')):
+        open_card(row, index, title)
+        wait_for('String.IsEqual(ListItem.Title,{})'.format(title))
+        time.sleep(1)
+        assert title_label(9030) == title
+        builtin('Dialog.Close(movieinformation,true)')
+        wait_for('!Window.IsActive(movieinformation)')
+        builtin('SetFocus({})'.format(row))
+        wait_for('Control.HasFocus({})'.format(row))

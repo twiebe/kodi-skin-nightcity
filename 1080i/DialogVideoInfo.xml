@@ -30,14 +30,16 @@
          Home.xml): on an episode's page the focused episode of the list, the head follows it; on
          any other page none, TMDb Helper then watches the page's own item. The property stays on
          the window from one page to the next. -->
-    <onload condition="String.IsEqual(ListItem.DBType,episode)">SetProperty(TMDbHelper.WidgetContainer,5100)</onload>
-    <onload condition="!String.IsEqual(ListItem.DBType,episode)">ClearProperty(TMDbHelper.WidgetContainer)</onload>
+    <onload condition="$EXP[InfoEpisodeLists]">SetProperty(TMDbHelper.WidgetContainer,5100)</onload>
+    <onload condition="!$EXP[InfoEpisodeLists]">ClearProperty(TMDbHelper.WidgetContainer)</onload>
     <!-- the episode the credits row loaded for (nc_info_ep, Timers.xml) belongs to the last page -->
     <onload>ClearProperty(nc.info.ep.query,home)</onload>
     <onload>ClearProperty(nc.info.ep.id,home)</onload>
     <onload>ClearProperty(nc.info.ep.pending,home)</onload>
     <!-- the show of an episode Kodi opened without one (InfoShowDBID, Variables.xml) -->
     <onload>ClearProperty(nc.info.show,home)</onload>
+    <!-- an add-on's episode without a library copy (InfoForeignEpisode, Includes_Info.xml) -->
+    <onload>ClearProperty(nc.info.own,home)</onload>
     <!-- play shows up once the library copy of a TMDb title is found: nc_info_twin (Timers.xml)
          moves the focus there -->
     <onload>SetProperty(nc.info.twinfocus,1,home)</onload>
@@ -102,13 +104,13 @@
         </control>
         <control type="group">
             <!-- over a playing video the video is the backdrop (InfoBackground) -->
-            <visible>String.IsEqual(ListItem.DBType,episode) + !$EXP[InfoOverVideo]</visible>
+            <visible>$EXP[InfoEpisodeLists] + !$EXP[InfoOverVideo]</visible>
             <include content="FanartBackdrop">
                 <param name="art" value="Container(5100).ListItem.Art(fanart)"/>
             </include>
         </control>
         <control type="group">
-            <visible>!String.IsEqual(ListItem.DBType,episode) + !$EXP[InfoOverVideo]</visible>
+            <visible>$EXP[InfoOwnHead] + !$EXP[InfoOverVideo]</visible>
             <include content="FanartBackdrop">
                 <param name="art" value="ListItem.Art(fanart)"/>
             </include>
@@ -142,8 +144,8 @@
         </include>
 
         <!-- head: episode (follows the episode list), cast on the right -->
-        <control type="group">
-            <visible>String.IsEqual(ListItem.DBType,episode)</visible>
+        <control type="group" id="9019">
+            <visible>$EXP[InfoEpisodeLists]</visible>
             <include content="HeroBody">
                 <param name="item" value="Container(5100).ListItem"/>
                 <param name="kicker" value="$INFO[ListItem.TVShowTitle] · $LOCALIZE[31131] $INFO[Container(5100).ListItem.Season] · $LOCALIZE[31132] $INFO[Container(5100).ListItem.Episode]"/>
@@ -187,8 +189,8 @@
                 <param name="visible" value="Container(5100).ListItem.IsResumable"/>
             </include>
             <include content="PlotHints">
-                <param name="visible" value="String.IsEqual(ListItem.DBType,episode) + !$EXP[InfoSeasonPlot]"/>
-                <param name="more" value="String.IsEqual(ListItem.DBType,episode) + Container(9051).HasNext + !$EXP[InfoSeasonPlot]"/>
+                <param name="visible" value="$EXP[InfoEpisodeLists] + !$EXP[InfoSeasonPlot]"/>
+                <param name="more" value="$EXP[InfoEpisodeLists] + Container(9051).HasNext + !$EXP[InfoSeasonPlot]"/>
                 <param name="item" value="Container(5100).ListItem"/>
                 <param name="hintleft" value="64"/>
                 <param name="hintwidth" value="1200"/>
@@ -215,12 +217,12 @@
             </control>
         </control>
 
-        <!-- head: movie or show, details on the right -->
+        <!-- head: movie or show, or an add-on's episode alone (InfoOwnHead), details on the right -->
         <control type="group">
-            <visible>!String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(ListItem.Property(tmdb_type),person)</visible>
+            <visible>$EXP[InfoOwnHead]</visible>
             <include content="HeroBody">
                 <param name="item" value="ListItem"/>
-                <param name="kicker" value="$INFO[ListItem.Genre]"/>
+                <param name="kicker" value="$VAR[InfoOwnKicker]"/>
                 <param name="tmdb" value="true"/>
                 <param name="titleid" value="9030"/>
                 <param name="kickerid" value="9027"/>
@@ -255,8 +257,8 @@
                 <param name="visible" value="!$EXP[InfoOwnItem] + ListItem.IsResumable"/>
             </include>
             <include content="PlotHints">
-                <param name="visible" value="!String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(ListItem.Property(tmdb_type),person)"/>
-                <param name="more" value="!String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(ListItem.Property(tmdb_type),person) + Container(9050).HasNext"/>
+                <param name="visible" value="$EXP[InfoOwnHead]"/>
+                <param name="more" value="$EXP[InfoOwnHead] + Container(9050).HasNext"/>
                 <param name="item" value="ListItem"/>
                 <param name="hintleft" value="394"/>
                 <param name="hintwidth" value="960"/>
@@ -406,7 +408,7 @@
                  or without it the first button that can take the focus -->
             <defaultcontrol always="true">9001</defaultcontrol>
             <!-- past the season tabs onto the episodes, like past the cast and crew tabs -->
-            <ondown condition="String.IsEqual(ListItem.DBType,episode)">5100</ondown>
+            <ondown condition="$EXP[InfoEpisodeLists]">5100</ondown>
             <!-- past the cast and crew tabs into their list (DESIGN.md: a selector is skipped from
                  above); while the list loads or still shows the page before, nc_info_enter
                  (Timers.xml) moves the focus in once it is there. The tabs only when the chosen
@@ -422,7 +424,7 @@
             <ondown condition="!String.IsEqual(ListItem.Property(tmdb_type),person) + Control.IsVisible(5403)">5520</ondown>
             <ondown condition="!String.IsEqual(ListItem.Property(tmdb_type),person) + !Control.IsVisible(5403)">50</ondown>
             <!-- an episode has no poster: the buttons sit under its text at the left margin -->
-            <animation effect="slide" end="-330,0" time="0" condition="String.IsEqual(ListItem.DBType,episode)">Conditional</animation>
+            <animation effect="slide" end="-330,0" time="0" condition="$EXP[InfoEpisodeLists]">Conditional</animation>
             <!-- No way-back button: Up from this row leaves the page, and the hint in the middle
                  of the path line names where to (9059, HintInfoBack). Only where the row would
                  be empty is there one, so something takes the focus: a person page without a
@@ -472,7 +474,7 @@
             <include content="PillButton">
                 <param name="id" value="9002"/>
                 <param name="label" value="« $LOCALIZE[31123]"/>
-                <param name="visible" value="[[String.IsEqual(ListItem.DBType,episode) + Container(5100).ListItem.IsResumable] | [!String.IsEqual(ListItem.DBType,episode) + $EXP[InfoResumable]] | [String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie) + Container(5901).ListItem.IsResumable]] + !$EXP[InfoPlaying]"/>
+                <param name="visible" value="[[$EXP[InfoEpisodeLists] + Container(5100).ListItem.IsResumable] | [!$EXP[InfoEpisodeLists] + $EXP[InfoResumable]] | [String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie) + Container(5901).ListItem.IsResumable]] + !$EXP[InfoPlaying]"/>
                 <onclick condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,play:episode:$VAR[InfoEpisodeDBID]:noresume)</onclick>
                 <onclick condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,play:movie:$INFO[ListItem.DBID]:noresume)</onclick>
                 <onclick condition="String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie)">NotifyAll(nightcity,play:movie:$INFO[Container(5901).ListItem.DBID]:noresume)</onclick>
@@ -502,9 +504,9 @@
             <include content="PillButton">
                 <param name="id" value="9063"/>
                 <param name="label" value="$VAR[InfoPlotLabel]"/>
-                <param name="visible" value="[String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(Container(5100).ListItem.Plot)] | [!String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Plot)]"/>
-                <onclick condition="String.IsEqual(ListItem.DBType,episode)">NotifyAll(nightcity,plot:Container(5100).ListItem)</onclick>
-                <onclick condition="!String.IsEqual(ListItem.DBType,episode)">NotifyAll(nightcity,plot:ListItem)</onclick>
+                <param name="visible" value="[$EXP[InfoEpisodeLists] + !String.IsEmpty(Container(5100).ListItem.Plot)] | [!$EXP[InfoEpisodeLists] + !String.IsEmpty(ListItem.Plot)]"/>
+                <onclick condition="$EXP[InfoEpisodeLists]">NotifyAll(nightcity,plot:Container(5100).ListItem)</onclick>
+                <onclick condition="!$EXP[InfoEpisodeLists]">NotifyAll(nightcity,plot:ListItem)</onclick>
                 <include>ChainBackGuard</include>
             </include>
             <!-- …: Kodi's context menu of the title, with what add-ons add to it. A one-item
@@ -585,9 +587,9 @@
             <itemgap>0</itemgap>
             <scrolltime tween="quadratic">200</scrolltime>
             <!-- season tabs and episodes, the cast and crew of the selected episode below -->
-            <control type="group">
+            <control type="group" id="5199">
                 <height>468</height>
-                <visible>String.IsEqual(ListItem.DBType,episode)</visible>
+                <visible>$EXP[InfoEpisodeLists]</visible>
                 <control type="label">
                     <left>64</left>
                     <top>0</top>
@@ -688,7 +690,7 @@
                     <height>44</height>
                     <orientation>horizontal</orientation>
                     <itemgap>8</itemgap>
-                    <onup condition="String.IsEqual(ListItem.DBType,episode)">5100</onup>
+                    <onup condition="$EXP[InfoEpisodeLists]">5100</onup>
                     <onup>9000</onup>
                     <!-- a list that is not ready yet (loading, the page before, empty) takes the
                          focus once it is in (nc_info_enter, Timers.xml): no second Down -->
@@ -865,7 +867,7 @@
                  selected and TMDb had nothing for it. -->
             <control type="group" id="5401">
                 <height>468</height>
-                <visible>!String.IsEqual(ListItem.Property(tmdb_type),person) + Integer.IsGreater(Container(50).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Container(5500).IsUpdating + String.IsEmpty(Window(Home).Property(nc.info.tab)) + [!String.IsEqual(ListItem.DBType,episode) | [String.IsEqual(Container(5100).ListItem.DBID,ListItem.DBID) + String.IsEqual(Window(Home).Property(nc.info.ep.id),Container(5100).ListItem.DBID)]]</visible>
+                <visible>!String.IsEqual(ListItem.Property(tmdb_type),person) + Integer.IsGreater(Container(50).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Container(5500).IsUpdating + String.IsEmpty(Window(Home).Property(nc.info.tab)) + [!$EXP[InfoEpisodeLists] | [String.IsEqual(Container(5100).ListItem.DBID,ListItem.DBID) + String.IsEqual(Window(Home).Property(nc.info.ep.id),Container(5100).ListItem.DBID)]]</visible>
                 <include content="RowHeader">
                     <param name="label" value="$LOCALIZE[31124]"/>
                     <param name="left" value="64"/>
@@ -881,7 +883,7 @@
                     <orientation>horizontal</orientation>
                     <scrolltime tween="quadratic">200</scrolltime>
                     <onup condition="Control.IsVisible(5403)">5520</onup>
-                    <onup condition="String.IsEqual(ListItem.DBType,episode)">5100</onup>
+                    <onup condition="$EXP[InfoEpisodeLists]">5100</onup>
                     <onup>9000</onup>
                     <ondown>noop</ondown>
                     <itemlayout width="188" height="424">
