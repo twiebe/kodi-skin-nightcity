@@ -4028,3 +4028,35 @@ def test_back_keymap_back_over_the_bare_video_asks_for_undo_first():
     assert keys == {('keyboard', 'backspace', None): back, ('keyboard', 'browser_back', None): back,
                     ('keyboard', 'escape', None): back, ('keyboard', 'escape', 'longpress'): 'Stop',
                     ('remote', 'back', None): back}
+
+
+@pytest.mark.parametrize('current, step, values', [
+    ('3', '1', (4, 25, 33)), ('3', '-1', (2, 12, 20)), ('1', '-1', (0, 0, 8)), ('0', '-1', (0, 0, 8)),
+    ('0', '1', (1, 6, 14)), ('15', '1', (15, 92, 100)),
+    # never set or broken: the default 3 s
+    ('', '0', (3, 18, 26)), ('abc', '0', (3, 18, 26)), ('99', '0', (15, 92, 100)),
+])
+def test_seek_undo_values(current, step, values):
+    """(seconds, the nib's span in percent) for the undo slider: off (0) and 1 to 15 s."""
+    assert nightcity.seek_undo_values(current, step) == values
+
+
+def test_seek_undo_secs_writes_the_skin_strings(monkeypatch):
+    fake = FakeXbmc(set(), {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.COMMANDS['undo_secs']('3', '-1')
+    assert fake.builtins == ['Skin.SetString(nc.undo.secs,2)', 'Skin.SetString(nc.undo.from,12)',
+                             'Skin.SetString(nc.undo.to,20)']
+
+
+def test_seek_undo_takes_the_setting(seek_state):
+    """Off: a jump arms nothing, Back stops. Else the countdown runs the seconds set."""
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0, secs=0)
+    assert not home.props
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0, secs=10)
+    nightcity.seek_tick(home, 101.0, False, True, 750.0)
+    nightcity.seek_tick(home, 110.9, False, True, 750.0)
+    assert home.props['nc.undo.time'] == '154.000'
+    nightcity.seek_tick(home, 111.0, False, True, 750.0)
+    assert 'nc.undo.time' not in home.props

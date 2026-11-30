@@ -1582,3 +1582,11 @@ msgstr "slaan advertensie oor"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "ontdoen sprong"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Ontdoen sprong met Terug"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Na 'n sprong in die video ('n hoofstuk, 'n groot stap, 'n soektog) gaan Terug terug na waar dit begin het, so lank nadat die video weer speel. Af: Terug stop die video dadelik. OK neem die skuifbalk, links en regs skuif dit, OK los dit."

@@ -270,6 +270,35 @@
         </definition>
     </include>
 
+    <!-- The undo hint's countdown (DialogSeekBar.xml 491) for SECS of the setting nc.undo.secs:
+         Kodi's animations have a fixed time, so a bar pair for each. WHEN: the setting holds SECS.
+         One bar for odd starts (nc.undo.n), one for even: each start shows the other, whose
+         shrink starts anew. -->
+    <include name="UndoCountdown">
+        <param name="secs"/>
+        <param name="when"/>
+        <definition>
+            <control type="image">
+                <left>840</left>
+                <top>38</top>
+                <width>240</width>
+                <height>3</height>
+                <texture colordiffuse="accent">ui/white.png</texture>
+                <visible>$PARAM[when] + String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.IsOdd(Window(Home).Property(nc.undo.n))</visible>
+                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="$PARAM[secs]000">Visible</animation>
+            </control>
+            <control type="image">
+                <left>840</left>
+                <top>38</top>
+                <width>240</width>
+                <height>3</height>
+                <texture colordiffuse="accent">ui/white.png</texture>
+                <visible>$PARAM[when] + String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.IsEven(Window(Home).Property(nc.undo.n))</visible>
+                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="$PARAM[secs]000">Visible</animation>
+            </control>
+        </definition>
+    </include>
+
     <include name="PlayerDetails">
         <definition>
             <control type="group">

@@ -1582,3 +1582,11 @@ msgstr "跳过广告"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "撤销跳转"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "用返回撤销跳转"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "在视频中跳转后（章节、大步跳转、快进快退），视频恢复播放后的这段时间内按返回可回到跳转前的位置。关闭：返回立即停止视频。确定抓取滑块，左右移动，确定松开。"

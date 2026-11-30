@@ -1582,3 +1582,11 @@ msgstr "preskoči reklamu"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "poništi skok"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Poništi skok tipkom Natrag"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Nakon skoka u videu (poglavlje, veliki korak, premotavanje) Natrag vraća na mjesto gdje je počeo, ovoliko dugo nakon što se video ponovno reproducira. Isključeno: Natrag odmah zaustavlja video. OK hvata klizač, lijevo i desno ga pomiču, OK ga pušta."

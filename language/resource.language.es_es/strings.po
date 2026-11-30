@@ -1582,3 +1582,11 @@ msgstr "saltar anuncio"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "deshacer salto"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Deshacer un salto con Atrás"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Tras un salto en el vídeo (un capítulo, un paso grande, una búsqueda) Atrás vuelve a donde empezó, durante este tiempo una vez que el vídeo se reanuda. Desactivado: Atrás detiene el vídeo al momento. Aceptar toma el control deslizante, izquierda y derecha lo mueven, Aceptar lo suelta."

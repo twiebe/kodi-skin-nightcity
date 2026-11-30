@@ -1582,3 +1582,11 @@ msgstr "reklám átugrása"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "ugrás visszavonása"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Ugrás visszavonása a Vissza gombbal"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Egy ugrás után a videóban (fejezet, nagy lépés, tekerés) a Vissza oda tér vissza, ahonnan indult, ennyi ideig a lejátszás folytatása után. Ki: a Vissza azonnal leállítja a videót. Az OK megfogja a csúszkát, balra és jobbra mozgatja, az OK elengedi."

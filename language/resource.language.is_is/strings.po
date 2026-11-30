@@ -1582,3 +1582,11 @@ msgstr "sleppa auglýsingu"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "afturkalla stökk"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Afturkalla stökk með Til baka"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Eftir stökk í myndbandinu (kafli, stórt skref, spólun) fer Til baka þangað sem það hófst, svona lengi eftir að myndbandið spilar aftur. Af: Til baka stöðvar myndbandið strax. Í lagi tekur sleðann, vinstri og hægri færa hann, Í lagi sleppir."

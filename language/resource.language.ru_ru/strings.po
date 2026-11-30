@@ -1582,3 +1582,11 @@ msgstr "пропустить рекламу"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "отменить переход"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Отменить переход кнопкой Назад"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "После перехода в видео (глава, большой шаг, перемотка) Назад возвращает туда, откуда он начался, в течение этого времени после возобновления воспроизведения. Выкл.: Назад сразу останавливает видео. OK берёт ползунок, влево и вправо двигают его, OK отпускает."

@@ -1582,3 +1582,11 @@ msgstr "passer la pub"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "annuler le saut"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Annuler un saut avec Retour"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Après un saut dans la vidéo (un chapitre, un grand pas, une recherche), Retour revient là où il a commencé, pendant cette durée une fois la lecture reprise. Désactivé : Retour arrête la vidéo aussitôt. OK prend le curseur, gauche et droite le déplacent, OK le relâche."

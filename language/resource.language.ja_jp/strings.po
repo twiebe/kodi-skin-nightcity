@@ -1582,3 +1582,11 @@ msgstr "CMをスキップ"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "ジャンプを取り消す"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "戻るでジャンプを取り消す"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "動画内でジャンプした後（チャプター、大きなスキップ、シーク）、再生再開からこの時間内は戻るでジャンプ前の位置に戻ります。オフ：戻るですぐに停止します。OKでスライダーをつかみ、左右で動かし、OKで離します。"

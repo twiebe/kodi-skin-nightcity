@@ -192,6 +192,7 @@
         <value condition="Control.HasFocus(9006)">$LOCALIZE[31364]</value>
         <value condition="Control.HasFocus(713)">$LOCALIZE[31366]</value>
         <value condition="Control.HasFocus(714)">$LOCALIZE[31368]</value>
+        <value condition="Control.HasFocus(715)">$LOCALIZE[31814]</value>
         <value condition="Control.HasFocus(911) | Control.HasFocus(9008)">$LOCALIZE[31729]</value>
         <value condition="Control.HasFocus(912)">$LOCALIZE[31731]</value>
         <value condition="Control.HasFocus(913)">$LOCALIZE[31741]</value>
@@ -230,6 +231,16 @@
     </variable>
     <variable name="OsdHideValueColor">
         <value condition="Control.HasFocus(712)">focus_text</value>
+        <value>text_dim</value>
+    </variable>
+    <!-- the undo slider (SkinSettings.xml 715): off, or seconds; 3 s until it was moved -->
+    <variable name="UndoSecsLabel">
+        <value condition="String.IsEqual(Skin.String(nc.undo.secs),0)">$LOCALIZE[351]</value>
+        <value condition="!String.IsEmpty(Skin.String(nc.undo.secs))">$INFO[Skin.String(nc.undo.secs)] s</value>
+        <value>3 s</value>
+    </variable>
+    <variable name="UndoSecsValueColor">
+        <value condition="Control.HasFocus(715)">focus_text</value>
         <value>text_dim</value>
     </variable>
     <variable name="OsdHideNibColor">

@@ -1582,3 +1582,11 @@ msgstr "Werbung überspringen"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "Sprung zurücknehmen"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Sprung mit Zurück zurücknehmen"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Nach einem Sprung im Video (Kapitel, großer Schritt, Spulen) springt Zurück an den Ausgangspunkt, so lange, nachdem das Video wieder läuft. Aus: Zurück stoppt das Video sofort. OK nimmt den Regler, links und rechts verschieben ihn, OK lässt los."

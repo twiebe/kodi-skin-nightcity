@@ -1582,3 +1582,11 @@ msgstr "pomiń reklamę"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "cofnij skok"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Cofnij skok przyciskiem Wstecz"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Po skoku w wideo (rozdział, duży krok, przewijanie) Wstecz wraca tam, gdzie się zaczął, przez ten czas od wznowienia odtwarzania. Wył.: Wstecz od razu zatrzymuje wideo. OK chwyta suwak, w lewo i w prawo go przesuwają, OK puszcza."

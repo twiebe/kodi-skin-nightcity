@@ -61,3 +61,32 @@ def test_back_later_stops(playing):
     wait_for('String.IsEmpty(Window(Home).Property(nc.undo.time))', timeout=4)
     key('back')
     wait_for('!Player.HasMedia', timeout=5)
+
+
+@pytest.fixture
+def undo_secs():
+    from conftest import builtin
+    yield lambda secs: builtin('Skin.SetString(nc.undo.secs,{})'.format(secs))
+    builtin('Skin.Reset(nc.undo.secs)')
+
+
+def test_off_back_stops_at_once(playing, undo_secs):
+    undo_secs(0)
+    _started()
+    _seek_to(300)
+    time.sleep(0.5)
+    assert not cond(ARMED)[ARMED]
+    key('back')
+    wait_for('!Player.HasMedia', timeout=5)
+
+
+def test_longer_setting_keeps_undo_longer(playing, undo_secs):
+    undo_secs(10)
+    _started()
+    before = _secs()
+    _seek_to(300)
+    wait_for('String.IsEmpty(Window(Home).Property(nc.undo.wait))', timeout=5)
+    time.sleep(5)
+    assert cond(ARMED)[ARMED]
+    key('back')
+    wait_for('Integer.IsLess(Player.Time(secs),{})'.format(before + 15), timeout=5)

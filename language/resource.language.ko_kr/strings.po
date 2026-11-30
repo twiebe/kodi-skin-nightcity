@@ -1582,3 +1582,11 @@ msgstr "광고 건너뛰기"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "이동 취소"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "뒤로로 이동 취소"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "동영상에서 이동한 뒤(챕터, 큰 이동, 탐색) 재생이 다시 시작된 후 이 시간 동안 뒤로를 누르면 이동 전 위치로 돌아갑니다. 끔: 뒤로가 바로 동영상을 멈춥니다. 확인으로 슬라이더를 잡고, 왼쪽과 오른쪽으로 움직이고, 확인으로 놓습니다."

@@ -30,18 +30,17 @@ def test_seek_bar_names_the_undo_and_counts_down():
     assert visible == ['$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)']
     label = next(c for c in hint.iter('control') if c.get('type') == 'label').findtext('label')
     assert label.endswith('[COLOR accent]$LOCALIZE[31762][/COLOR] $LOCALIZE[31812][/UPPERCASE]')
-    # full while the video has not played on yet; then two bars, one for odd and one for even
-    # starts: each start shows the other, whose shrink starts anew
+    # full while the video has not played on yet; the running bars: test_countdown_bars_for_each_duration
     bars = [c for c in hint.iter('control') if c.get('type') == 'image']
-    wait = "String.IsEmpty(Window(Home).Property(nc.undo.wait))"
-    assert [b.findtext('visible') for b in bars] == [
-        wait + ' + Integer.IsOdd(Window(Home).Property(nc.undo.n))',
-        wait + ' + Integer.IsEven(Window(Home).Property(nc.undo.n))', '!' + wait]
-    for bar in bars[:2]:
-        anim = bar.find('animation')
-        assert anim.text == 'Visible' and anim.get('effect') == 'zoom'
-        assert (anim.get('start'), anim.get('end'), anim.get('time')) == ('100,100', '0,100', '3000')
-    assert bars[2].find('animation') is None
+    still = [b for b in bars if b.find('animation') is None]
+    assert [b.findtext('visible') for b in still] == ['!String.IsEmpty(Window(Home).Property(nc.undo.wait))']
+    for bar in bars:
+        if bar.find('animation') is not None:
+            anim = bar.find('animation')
+            assert anim.text == 'Visible' and anim.get('effect') == 'zoom'
+            assert (anim.get('start'), anim.get('end')) == ('100,100', '0,100')
+            visible = bar.findtext('visible')
+            assert 'String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.Is' in visible
     # the seek bar dialog stays while undo is armed
     window = parse(ROOT / '1080i' / 'DialogSeekBar.xml')
     assert any(v.text.endswith(' | $EXP[SeekUndo]') for v in window.findall('visible'))
@@ -52,3 +51,35 @@ def test_seek_bar_names_the_undo_and_counts_down():
 def test_undo_string():
     text = (ROOT / 'language' / 'resource.language.en_gb' / 'strings.po').read_text(encoding='utf-8')
     assert 'msgctxt "#31812"\nmsgid "undo jump"' in text
+
+
+def test_countdown_bars_for_each_duration():
+    """A running bar pair for each duration of the setting, 1 to 15 s (Kodi's animations have a
+    fixed time); 3 s when the setting was never touched."""
+    seek = load('DialogSeekBar.xml')
+    hint = next(c for c in seek.iter('control') if c.get('id') == '491')
+    times = {}
+    for bar in hint.iter('control'):
+        anim = bar.find('animation')
+        if bar.get('type') == 'image' and anim is not None:
+            times.setdefault(anim.get('time'), []).append(' + '.join(v.text for v in bar.findall('visible')))
+    assert sorted(times, key=int) == [str(s * 1000) for s in range(1, 16)]
+    assert all(len(v) == 2 for v in times.values())
+    assert all('String.IsEqual(Skin.String(nc.undo.secs),{})'.format(int(t) // 1000) in c
+               for t, conds in times.items() for c in conds)
+    assert all('String.IsEmpty(Skin.String(nc.undo.secs))' in c for c in times['3000'])
+
+
+def test_undo_setting_in_the_player_settings():
+    settings = load('SkinSettings.xml')
+    row = next(c for c in settings.iter('control') if c.get('id') == '715')
+    assert row.findtext('label') == '$LOCALIZE[31813]'
+    # the nib stands where the setting is before the slider was moved
+    assert any(o.text == 'NotifyAll(nightcity,undo_secs:$INFO[Skin.String(nc.undo.secs)]:0)'
+               and o.get('condition') == 'String.IsEmpty(Skin.String(nc.undo.to))'
+               for o in settings.findall('onload'))
+    assert [a.text for a in row.findall('onleft')][0] == \
+        'NotifyAll(nightcity,undo_secs:$INFO[Skin.String(nc.undo.secs)]:-1)'
+    variables = (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
+    assert '<value condition="Control.HasFocus(715)">$LOCALIZE[31814]</value>' in variables
+    assert '<value condition="String.IsEqual(Skin.String(nc.undo.secs),0)">$LOCALIZE[351]</value>' in variables

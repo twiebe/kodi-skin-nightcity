@@ -1582,3 +1582,11 @@ msgstr "lewati iklan"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "urungkan lompatan"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Urungkan lompatan dengan Kembali"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Setelah lompatan dalam video (bab, langkah besar, pencarian) Kembali kembali ke tempat awalnya, selama ini setelah video diputar lagi. Mati: Kembali langsung menghentikan video. OK mengambil penggeser, kiri dan kanan menggesernya, OK melepaskannya."

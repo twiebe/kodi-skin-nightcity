@@ -1985,6 +1985,28 @@ def osd_hide_values(current, step):
     return secs, secs - 1, start, start + OSD_HIDE_NIB
 
 
+SEEK_UNDO_MIN, SEEK_UNDO_MAX, SEEK_UNDO_DEFAULT = 0, 15, 3  # 0: off
+
+
+def seek_undo_values(current, step):
+    """(seconds, nib from, nib to) after moving the undo slider of the skin settings (Player) by
+    STEP from CURRENT (default 3 s), off (0) or 1 to 15 s; the nib as osd_hide_values'."""
+    try:
+        secs = int(current)
+    except ValueError:
+        secs = SEEK_UNDO_DEFAULT
+    secs = max(SEEK_UNDO_MIN, min(SEEK_UNDO_MAX, secs + int(step)))
+    start = int((secs - SEEK_UNDO_MIN) * (100 - OSD_HIDE_NIB) / (SEEK_UNDO_MAX - SEEK_UNDO_MIN) + 0.5)
+    return secs, start, start + OSD_HIDE_NIB
+
+
+def undo_secs(current, step):
+    """The undo slider in the skin settings (Player): move it by STEP seconds."""
+    import xbmc
+    for name, value in zip(('secs', 'from', 'to'), seek_undo_values(current, step)):
+        xbmc.executebuiltin('Skin.SetString(nc.undo.{},{})'.format(name, value))
+
+
 def osd_hide(current, step):
     """The delay slider in the skin settings (Player): move it by STEP seconds."""
     import xbmc
@@ -2109,16 +2131,16 @@ def player_notice(home, method):
 
 # Undo of a jump in the video: a chapter, a big step or a seek arms it at once (nc.undo.time, the
 # point before the jump in seconds; Back then goes back, Custom_1158_PlayerBack.xml). The
-# SEEK_UNDO_SECS to decide start once the video plays again (seek_tick): a slow server may take
+# seconds to decide (the skin setting nc.undo.secs, SEEK_UNDO_DEFAULT; 0 is off) start once the
+# video plays again (seek_tick): a slow server may take
 # seconds to send it. Meanwhile nc.undo.wait is set (the hint's bar stands full,
 # DialogSeekBar.xml); nc.undo.n changes when the countdown starts (the bar runs out anew). A jump
 # while undo is armed is part of the same run: Back goes back to where its first started.
-SEEK_UNDO_SECS = 3
 SEEK_UNDO_KEYS = ('nc.undo.time', 'nc.undo.wait', 'nc.undo.n')
 # the play time first seen after the last jump, not caching (Kodi's OnSeek names the time asked
 # for, the video goes on from the key frame before it); when its countdown ends; when the undo's
 # own seek was asked for (Kodi tells of it as of any)
-SEEK_UNDO = {'seen': None, 'until': 0.0, 'undoing': 0.0}
+SEEK_UNDO = {'seen': None, 'until': 0.0, 'undoing': 0.0, 'secs': 3}
 # the video plays again once its time moved this far from there
 SEEK_UNDO_MOVED = 0.3
 
@@ -2139,9 +2161,15 @@ def seek_forget(home):
     SEEK_UNDO['until'] = 0.0
 
 
-def seek_notice(home, data, now):
-    """Kodi's Player.OnSeek (DATA: its JSON) at NOW: the point before the jump, for Back; the
-    countdown waits until the video plays again (seek_tick)."""
+def seek_undo_secs():
+    """The skin setting: seconds to undo a jump in, 0 for off."""
+    import xbmc
+    return seek_undo_values(xbmc.getInfoLabel('Skin.String(nc.undo.secs)'), 0)[0]
+
+
+def seek_notice(home, data, now, secs=3):
+    """Kodi's Player.OnSeek (DATA: its JSON) at NOW: the point before the jump, for Back within
+    SECS (0: off); the countdown waits until the video plays again (seek_tick)."""
     player = (data or {}).get('player') or {}
     try:
         time_ms, offset_ms = _time_ms(player['time']), _time_ms(player['seekoffset'])
@@ -2150,8 +2178,9 @@ def seek_notice(home, data, now):
     if SEEK_UNDO['undoing'] and now - SEEK_UNDO['undoing'] < 2:
         SEEK_UNDO['undoing'] = 0.0
         return
-    if not offset_ms:
+    if not offset_ms or not secs:
         return
+    SEEK_UNDO['secs'] = secs
     if not home.getProperty('nc.undo.time'):
         origin = max(0, time_ms - offset_ms) / 1000.0
         home.setProperty('nc.undo.time', '{:.3f}'.format(origin))
@@ -2173,7 +2202,7 @@ def seek_tick(home, now, caching, paused, playtime):
         if paused or abs(playtime - SEEK_UNDO['seen']) >= SEEK_UNDO_MOVED:
             home.clearProperty('nc.undo.wait')
             home.setProperty('nc.undo.n', str(int(home.getProperty('nc.undo.n') or 0) + 1))
-            SEEK_UNDO['until'] = now + SEEK_UNDO_SECS
+            SEEK_UNDO['until'] = now + SEEK_UNDO['secs']
     elif now >= SEEK_UNDO['until']:
         seek_forget(home)
 
@@ -4168,7 +4197,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
             'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'han_form': han_form, 'tint_art': tint_art,
-            'streams_watch': streams_watch, 'seek_undo': seek_undo, 'section_pick': section_pick, 'home_library': home_library,
+            'streams_watch': streams_watch, 'seek_undo': seek_undo, 'undo_secs': undo_secs, 'section_pick': section_pick, 'home_library': home_library,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
@@ -4301,7 +4330,7 @@ def service(*first):
                 player_notice(home, method)
             if sender == 'xbmc' and method == 'Player.OnSeek':
                 try:
-                    seek_notice(home, json.loads(data), _now())
+                    seek_notice(home, json.loads(data), _now(), seek_undo_secs())
                 except ValueError:
                     pass
             if method == 'Other.segments':

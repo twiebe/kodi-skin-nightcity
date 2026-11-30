@@ -1582,3 +1582,11 @@ msgstr "preskočiť reklamu"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "vrátiť skok"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Vrátiť skok tlačidlom Späť"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Po skoku vo videu (kapitola, veľký krok, posun) vráti Späť na miesto, kde začal, počas tohto času od chvíle, keď sa video znova prehráva. Vypnuté: Späť video hneď zastaví. OK uchopí posuvník, vľavo a vpravo ním posúvajú, OK ho pustí."

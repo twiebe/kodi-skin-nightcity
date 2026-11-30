@@ -1582,3 +1582,11 @@ msgstr "pular comercial"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "desfazer salto"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Desfazer um salto com Voltar"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Após um salto no vídeo (um capítulo, um passo grande, uma busca) Voltar retorna para onde começou, por este tempo depois que o vídeo volta a tocar. Desligado: Voltar para o vídeo na hora. OK pega o controle deslizante, esquerda e direita o movem, OK o solta."

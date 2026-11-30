@@ -1582,3 +1582,11 @@ msgstr "salta pubblicità"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "annulla salto"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Annulla un salto con Indietro"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Dopo un salto nel video (un capitolo, un passo grande, una ricerca) Indietro torna da dove era partito, per questo tempo dopo che il video riprende. Disattivato: Indietro ferma subito il video. OK prende il cursore, sinistra e destra lo spostano, OK lo rilascia."

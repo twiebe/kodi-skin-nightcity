@@ -1582,3 +1582,11 @@ msgstr "omet l'anunci"
 msgctxt "#31812"
 msgid "undo jump"
 msgstr "desfés el salt"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Desfés un salt amb Enrere"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once. OK takes the slider, left and right move it, OK lets go."
+msgstr "Després d'un salt al vídeo (un capítol, un pas gran, una cerca) Enrere torna on va començar, durant aquest temps un cop el vídeo torna a reproduir-se. Desactivat: Enrere atura el vídeo de seguida. D'acord agafa el control lliscant, esquerra i dreta el mouen, D'acord el deixa anar."
