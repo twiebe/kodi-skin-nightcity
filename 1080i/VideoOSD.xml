@@ -19,6 +19,8 @@
          on the way back to the cast row the dim stays until the row opens (VideoFullScreen.xml
          5098) -->
     <onload condition="String.IsEmpty(Window(Home).Property(nc.osd.chain))">ClearProperty(nc.osd.dim,home)</onload>
+    <!-- left with the chapter panel (OSDChaptersShown, Includes_Player.xml) -->
+    <onload>ClearProperty(nc.osd.leave,home)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(nc.osd.chain))">SetProperty(nc.osd.rows,1,home)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(nc.osd.chain))">SetFocus(699)</onload>
     <onunload>ClearProperty(nc.audio.rows,home)</onunload>
@@ -68,7 +70,7 @@
             <textcolor>text_dim</textcolor>
             <label>[UPPERCASE]$LOCALIZE[31059][/UPPERCASE] [COLOR text]$INFO[Player.FinishTime][/COLOR]</label>
             <!-- the chapter panel covers it -->
-            <visible>!$EXP[OSDCastShown] + !Window.IsActive(videobookmarks)</visible>
+            <visible>!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown]</visible>
         </control>
         <control type="grouplist" id="600">
             <left>54</left>
@@ -243,7 +245,7 @@
             <param name="label" value="$VAR[HintOsdUp]"/>
             <param name="top" value="140"/>
             <param name="align" value="center"/>
-            <param name="visible" value="!$EXP[OSDCastShown] + !Window.IsVisible(videobookmarks) + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]"/>
+            <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]"/>
         </include>
         <!-- Down from the bar, the bottom of the controls: the cast row of a library title; also
              while a panel above a button is open (per page, not per element) -->
@@ -269,7 +271,8 @@
         </include>
         <!-- the stats for nerds while their button has the focus; on top of all -->
         <control type="group">
-            <visible>Control.HasFocus(609)</visible>
+            <!-- the cast row opens over the OSD, which keeps its focus on the button -->
+            <visible>Control.HasFocus(609) + !$EXP[OSDCastShown]</visible>
             <include>StatsForNerds</include>
         </control>
     </controls>
