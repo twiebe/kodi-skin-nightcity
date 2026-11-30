@@ -3,13 +3,18 @@ leaves fades out; text never fades or moves (Includes_Base.xml, FocusFade).
 
 Kodi fades a control with everything it draws, a button's label too. So the highlight is a layer
 of its own: an image of a list's focused layout (Kodi draws the layout it left while its Unfocus
-animation runs, GUIBaseContainer.cpp)."""
+animation runs, GUIBaseContainer.cpp), or for a button a twin under it in a grouplist of the same
+place (PillButtonTwin, MenuButton layer) that draws only the plate or the fill, while the button
+itself draws only its text."""
+import re
+
 import pytest
 
 from conftest import ROOT, layout_files, parse, window_files
 from navigation import load
 
 CONFUSE_LOOK = ROOT / 'skins' / 'confuse' / '1080i' / 'Includes_Look.xml'
+TWIN_LAYER = re.compile(r'Control\.HasFocus\((\d+)\)')
 
 
 def constants():
@@ -55,7 +60,7 @@ def test_focus_animations_only_fade():
 
 def test_fade_includes_use_the_constants():
     defs = includes()
-    for name in ('FocusFade', 'FocusFadeVisible', 'FocusFadeFill'):
+    for name in ('FocusFade', 'FocusFadeVisible', 'FocusFadeFill', 'FocusFadeLayer'):
         anims = list(defs[name].iter('animation'))
         assert anims and all(a.get('effect') == 'fade' for a in anims), name
         assert {a.get('time') for a in anims} <= {'FocusFadeIn', 'FocusFadeOut'}, name
@@ -66,6 +71,10 @@ def test_fade_includes_use_the_constants():
     # a fill under text that turns dark starts at the floor; a highlight without text from nothing
     assert {a.get('start') for a in defs['FocusFadeFill'].iter('animation')} == {'FocusFadeFloor'}
     assert {a.get('start') for a in defs['FocusFade'].iter('animation') if a.get('end') == '100'} == {'0'}
+    # a twin's two fades go one way each: turned back halfway one never flashes up to full
+    layer = list(defs['FocusFadeLayer'].iter('animation'))
+    assert [a.get('reversible') for a in layer] == ['false', 'false']
+    assert sorted(a.get('condition') for a in layer) == ['!Control.HasFocus($PARAM[button])', 'Control.HasFocus($PARAM[button])']
 
 
 def test_text_swaps_in_one_frame():
@@ -81,7 +90,7 @@ TEXT_CONTROLS = ('label', 'fadelabel', 'textbox', 'button', 'togglebutton', 'rad
 
 @pytest.mark.parametrize('name', [p.name for p in window_files()])
 def test_text_never_fades_with_the_focus(name):
-    """A label only swaps with the focus, in one frame."""
+    """Only a twin, whose text is not drawn (colour clear), fades with a focus; a label only swaps."""
     window = load(name)
     for control in window.iter('control'):
         if control.get('type') not in TEXT_CONTROLS:
@@ -90,6 +99,70 @@ def test_text_never_fades_with_the_focus(name):
             kind = (anim.get('type') or anim.text or '').strip()
             if kind in ('Focus', 'Unfocus'):
                 assert anim.get('time') == '0', (name, control.get('id'), kind)
+            if TWIN_LAYER.search(anim.get('condition') or '') and anim.get('time') in ('FocusFadeIn', 'FocusFadeOut'):
+                # disabled, a button draws its text in disabledcolor
+                assert control.findtext('enable') == 'false', (name, control.get('id'))
+                assert control.findtext('disabledcolor') == 'clear', (name, control.get('id'))
+
+
+def grouplists_with_twins(window):
+    """(button grouplist, [twin grouplists]) of a window: the grouplists whose fill twins fade with
+    the focus of a button in another grouplist."""
+    lists = [g for g in window.iter('control') if g.get('type') == 'grouplist']
+    by_button = {c.get('id'): g for g in lists for c in g.findall('control') if c.get('id')}
+    pairs = {}
+    for g in lists:
+        for c in g.findall('control'):
+            for anim in c.findall('animation'):
+                m = TWIN_LAYER.search(anim.get('condition') or '')
+                if m and anim.get('time') == 'FocusFadeIn':
+                    pairs.setdefault(id(by_button[m.group(1)]), (by_button[m.group(1)], []))
+                    pairs[id(by_button[m.group(1)])][1].append(g)
+    return list(pairs.values())
+
+
+GEOMETRY = ('left', 'top', 'width', 'height', 'orientation', 'align', 'itemgap')
+
+
+def twin_of(twin, buttons):
+    """Whether the grouplist `twin` places its entries as `buttons` does: the same widths, and each
+    visible when its button is (its condition, or Control.IsVisible of the button). The text is the
+    button's, also where Kodi sets it (Control.GetLabel)."""
+    mine, theirs = twin.findall('control'), buttons.findall('control')
+    return len(mine) == len(theirs) and all(
+        a.findtext('width') == b.findtext('width')
+        and a.findtext('visible') in (b.findtext('visible'), 'Control.IsVisible({})'.format(b.get('id')))
+        for a, b in zip(mine, theirs))
+
+
+@pytest.mark.parametrize('name, count', [('Home.xml', 1), ('DialogVideoInfo.xml', 1)])
+def test_twins_lie_under_their_buttons(name, count):
+    """Plate and fill twins: the same place, the same entries (width, text, visibility) as the
+    buttons, drawn before them; the buttons draw no fill or plate of their own."""
+    window = load(name)
+    pairs = grouplists_with_twins(window)
+    assert len(pairs) == count, name
+    order = list(window.iter('control'))
+    for buttons, fills in pairs:
+        twins = [g for g in window.iter('control') if g.get('type') == 'grouplist' and g is not buttons
+                 and twin_of(g, buttons)]
+        assert len(twins) == 2 and fills[0] in twins, name
+        for twin in twins:
+            assert [twin.findtext(k) for k in GEOMETRY] == [buttons.findtext(k) for k in GEOMETRY], name
+            assert order.index(twin) < order.index(buttons), name
+            # never focused, no id: a button disabled, a gap a group
+            assert all((c.get('type') == 'group' or c.findtext('enable') == 'false') and not c.get('id')
+                       for c in twin.findall('control')), name
+        for button in buttons.findall('control'):
+            for tag in ('texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus'):
+                assert not (button.findtext(tag) or '').strip(), (name, button.get('id'), tag)
+        fill = fills[0]
+        faded = {TWIN_LAYER.search(a.get('condition')).group(1) for c in fill.findall('control')
+                 for a in c.findall('animation') if TWIN_LAYER.search(a.get('condition') or '')}
+        # every button but a list, which fades its own focused layout (the … pill of the info page)
+        focusable = {c.get('id') for c in buttons.findall('control')
+                     if c.findtext('enable') != 'false' and c.get('type') != 'list'}
+        assert focusable <= faded, (name, focusable - faded)
 
 
 def test_card_glow_and_frame_fade():
@@ -105,6 +178,14 @@ def test_card_glow_and_frame_fade():
     defs = includes()
     assert [i.get('content') for i in defs['CardFocusFadeFocus'].find('definition')] == ['FocusFade']
     assert [i.text for i in defs['CardFocusFadeConditional'].find('definition')] == ['FocusFadeVisible']
+
+
+def test_both_looks_have_the_layers():
+    """Confuse draws the same layers in its own textures."""
+    nightcity = {el.get('name') for el in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('include') if el.get('name')}
+    confuse = {el.get('name') for el in parse(CONFUSE_LOOK).iter('include') if el.get('name')}
+    for name in ('LookButtonPlate', 'LookButtonFillNoFocus', 'LookMenuPlate', 'LookMenuFill'):
+        assert name in nightcity and name in confuse, name
 
 
 def test_lists_scroll_with_a_tween():

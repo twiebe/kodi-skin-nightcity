@@ -476,6 +476,19 @@
         <param name="plate" default="state"/>
         <definition>
             <include>LookButtonFill</include>
+            <include content="LookButtonPlate">
+                <param name="color" value="$PARAM[color]"/>
+                <param name="rest" value="$PARAM[rest]"/>
+                <param name="plate" value="$PARAM[plate]"/>
+            </include>
+        </definition>
+    </include>
+    <!-- What a button shows without the focus, also under a button whose fill fades (PillButtonTwin) -->
+    <include name="LookButtonPlate">
+        <param name="color"/>
+        <param name="rest"/>
+        <param name="plate"/>
+        <definition>
             <texturenofocus border="37" colordiffuse="$PARAM[rest]">ui/pill_pad.png</texturenofocus>
         </definition>
     </include>
@@ -600,6 +613,16 @@
         <texturenofocus/>
         <alttexturefocus border="32" colordiffuse="accent">ui/pill_menu.png</alttexturefocus>
         <alttexturenofocus border="32" colordiffuse="text">ui/pill_menu.png</alttexturenofocus>
+    </include>
+    <!-- The same in two layers under an entry that draws only its text (MenuButton layer): the
+         shown page's plate, and the fill that fades with the focus -->
+    <include name="LookMenuPlate">
+        <texturenofocus/>
+        <alttexturenofocus border="32" colordiffuse="text">ui/pill_menu.png</alttexturenofocus>
+    </include>
+    <include name="LookMenuFill">
+        <texturenofocus border="32" colordiffuse="accent">ui/pill_menu.png</texturenofocus>
+        <alttexturenofocus border="32" colordiffuse="accent">ui/pill_menu.png</alttexturenofocus>
     </include>
 
     <!-- Dialog panel: opaque base (surface alone lets the window behind show through), cut-corner

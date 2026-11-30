@@ -158,10 +158,11 @@
          frame, glow) fades in, the one it leaves fades out. Fades only, no zoom or slide (a zoom
          blurs text with a 1080 GUI on a 4K output), and short: longer feels slow on a remote.
          Text never fades: Kodi fades a control with all it draws, so the highlight is a layer of
-         its own (an image of a list's focused layout) and the text stays at full strength. Kodi
-         switches a label's colour in one frame: where dark text stands on the fill, the fill
-         starts at FocusFadeFloor, so the text is never dark on dark or light on cyan (about 4:1
-         at the least). -->
+         its own (an image of a list's focused layout, or a twin under a button, FocusFadeLayer)
+         and the label stays on the button at full strength. Kodi switches a label's colour in one
+         frame: where dark text stands on the fill, the fill starts at FocusFadeFloor, so the text
+         is never dark on dark or light on cyan (about 4:1 at the least, also on the top menu with
+         no plate under its fill). -->
     <constant name="FocusFadeIn">120</constant>
     <constant name="FocusFadeOut">100</constant>
     <constant name="FocusFadeFloor">60</constant>
@@ -202,6 +203,17 @@
     </include>
     <include name="FocusFadeTextOut">
         <animation effect="fade" start="0" end="0" time="0">Focus</animation>
+    </include>
+    <!-- The highlight layer of a button (FocusFadeLayer): a twin of the button under it that draws
+         only the fill, while `button` has the focus. Two one-way fades: a fade turned back halfway
+         goes on from where it is (FocusFadeFloor), it never flashes up to full -->
+    <include name="FocusFadeLayer">
+        <param name="button"/>
+        <param name="floor" default="FocusFadeFloor"/>
+        <definition>
+            <animation effect="fade" start="$PARAM[floor]" end="100" time="FocusFadeIn" tween="quadratic" easing="out" reversible="false" condition="Control.HasFocus($PARAM[button])">Conditional</animation>
+            <animation effect="fade" start="$PARAM[floor]" end="0" time="FocusFadeOut" tween="quadratic" easing="out" reversible="false" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
+        </definition>
     </include>
 
     <!-- A block of a Home page fades in and rises a few pixels `delay` ms after its page comes up
@@ -1032,6 +1044,9 @@
              (nested) and its text with the focus (the OSD's chapters button) -->
         <param name="type" default="button"/>
         <param name="focustext" default="focus_text"/>
+        <!-- layer: full, the pill draws its plate and fill itself; label, it draws only its text
+             over its twins of a row with focus fades (PillButtonTwin under it) -->
+        <param name="layer" default="full"/>
         <definition>
             <control type="$PARAM[type]" id="$PARAM[id]">
                 <visible>$PARAM[visible]</visible>
@@ -1047,7 +1062,7 @@
                 <include content="LookPillDisabled">
                     <param name="color" value="text_mute"/>
                 </include>
-                <include content="LookButtonTextures">
+                <include content="PillButtonTextures$PARAM[layer]">
                     <param name="color" value="$PARAM[color]"/>
                     <param name="rest" value="$PARAM[rest]"/>
                     <param name="plate" value="$PARAM[plate]"/>
@@ -1061,6 +1076,87 @@
         </definition>
     </include>
 
+    <include name="PillButtonTexturesfull">
+        <param name="color"/>
+        <param name="rest"/>
+        <param name="plate"/>
+        <definition>
+            <include content="LookButtonTextures">
+                <param name="color" value="$PARAM[color]"/>
+                <param name="rest" value="$PARAM[rest]"/>
+                <param name="plate" value="$PARAM[plate]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="PillButtonTextureslabel">
+        <texturefocus/>
+        <texturenofocus/>
+    </include>
+    <!-- A twin of a PillButton (layer label) in a grouplist of the same row under the buttons' own:
+         as wide as it (the same label, not drawn), it draws the plate (layer plate) or the fill that
+         fades with the focus of `button` (layer fill, FocusFadeLayer). Disabled: it never takes the
+         focus or a click. -->
+    <include name="PillButtonTwin">
+        <param name="button"/>
+        <param name="layer"/>
+        <!-- the button's text and visibility: the same conditions, or Control.GetLabel and
+             Control.IsVisible of the button (Kodi's state of the frame before, which the fade in
+             of a page or dialog hides) -->
+        <param name="label"/>
+        <param name="width" default="auto"/>
+        <param name="visible" default="true"/>
+        <param name="color" default="border_dim"/>
+        <param name="rest" default="border_dim"/>
+        <param name="plate" default="surface_alt"/>
+        <param name="textoffsetx" default="34"/>
+        <definition>
+            <control type="button">
+                <visible>$PARAM[visible]</visible>
+                <enable>false</enable>
+                <width>$PARAM[width]</width>
+                <height>74</height>
+                <include content="LookPillText">
+                    <param name="label" value="$PARAM[label]"/>
+                    <param name="textcolor" value="clear"/>
+                    <param name="textoffsetx" value="$PARAM[textoffsetx]"/>
+                    <param name="focustext" value="clear"/>
+                </include>
+                <disabledcolor>clear</disabledcolor>
+                <include content="PillButtonTwin$PARAM[layer]">
+                    <param name="button" value="$PARAM[button]"/>
+                    <param name="color" value="$PARAM[color]"/>
+                    <param name="rest" value="$PARAM[rest]"/>
+                    <param name="plate" value="$PARAM[plate]"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="PillButtonTwinplate">
+        <param name="button"/>
+        <param name="color"/>
+        <param name="rest"/>
+        <param name="plate"/>
+        <definition>
+            <include content="LookButtonPlate">
+                <param name="color" value="$PARAM[color]"/>
+                <param name="rest" value="$PARAM[rest]"/>
+                <param name="plate" value="$PARAM[plate]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="PillButtonTwinfill">
+        <param name="button"/>
+        <param name="color"/>
+        <param name="rest"/>
+        <param name="plate"/>
+        <definition>
+            <include>LookButtonFillNoFocus</include>
+            <include content="FocusFadeLayer">
+                <param name="button" value="$PARAM[button]"/>
+            </include>
+        </definition>
+    </include>
+
     <!-- The pill of … on the info page, drawn by its one-item list (DialogVideoInfo.xml 9003) -->
     <include name="MorePill">
         <param name="texture"/>
@@ -1068,6 +1164,10 @@
         <param name="plate"/>
         <param name="textcolor"/>
         <param name="visible" default="true"/>
+        <!-- fade: none; in the focused layout the plate under (plate, its text stands in while the
+             fill fades out) and the fill over it (fill, fades with the focus of `list`) -->
+        <param name="fade" default="none"/>
+        <param name="list" default=""/>
         <definition>
             <control type="group">
                 <visible>$PARAM[visible]</visible>
@@ -1078,6 +1178,9 @@
                         <param name="texture" value="$PARAM[texture]"/>
                         <param name="color" value="$PARAM[color]"/>
                         <param name="plate" value="$PARAM[plate]"/>
+                    </include>
+                    <include content="MorePillFade$PARAM[fade]">
+                        <param name="list" value="$PARAM[list]"/>
                     </include>
                 </control>
                 <control type="label">
@@ -1091,9 +1194,35 @@
                          would draw it in the default selected colour, white -->
                     <selectedcolor>$PARAM[textcolor]</selectedcolor>
                     <label>…</label>
+                    <include>MorePillText$PARAM[fade]</include>
                 </control>
             </control>
         </definition>
+    </include>
+    <include name="MorePillFadenone">
+        <param name="list"/>
+        <definition/>
+    </include>
+    <include name="MorePillFadeplate">
+        <param name="list"/>
+        <definition/>
+    </include>
+    <include name="MorePillFadefill">
+        <param name="list"/>
+        <definition>
+            <include content="FocusFadeFill">
+                <param name="focused" value="Control.HasFocus($PARAM[list])"/>
+            </include>
+        </definition>
+    </include>
+    <include name="MorePillTextnone">
+        <definition/>
+    </include>
+    <include name="MorePillTextplate">
+        <include>FocusFadeTextOut</include>
+    </include>
+    <include name="MorePillTextfill">
+        <include>FocusFadeTextIn</include>
     </include>
 
     <!-- Button: kept for older windows, now a PillButton -->
@@ -1106,8 +1235,10 @@
         <param name="onfocus" default="noop"/>
         <param name="visible" default="true"/>
         <param name="textoffsetx" default="34"/>
+        <param name="layer" default="full"/>
         <definition>
             <include content="PillButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="$PARAM[id]"/>
                 <param name="label" value="$PARAM[label]"/>
                 <param name="width" value="$PARAM[width]"/>
@@ -1529,6 +1660,33 @@
         <param name="onclick" default="noop"/>
         <param name="onclick2" default="noop"/>
         <param name="visible" default="true"/>
+        <!-- full: the entry draws its plate and fill itself. In a menu whose fill fades
+             (MainMenu): label, the entry Kodi moves over, only its text; plate and fill, its twins
+             in grouplists of their own under it, as wide as it (the same text, not drawn), never
+             focused -->
+        <param name="layer" default="full"/>
+        <definition>
+            <include content="MenuButton$PARAM[layer]">
+                <param name="id" value="$PARAM[id]"/>
+                <param name="label" value="$PARAM[label]"/>
+                <param name="active" value="$PARAM[active]"/>
+                <param name="onfocus" value="$PARAM[onfocus]"/>
+                <param name="onclick" value="$PARAM[onclick]"/>
+                <param name="onclick2" value="$PARAM[onclick2]"/>
+                <param name="visible" value="$PARAM[visible]"/>
+                <param name="textures" value="LookMenuTextures"/>
+            </include>
+        </definition>
+    </include>
+    <include name="MenuButtonfull">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="active"/>
+        <param name="onfocus"/>
+        <param name="onclick"/>
+        <param name="onclick2"/>
+        <param name="visible"/>
+        <param name="textures"/>
         <definition>
             <control type="togglebutton" id="$PARAM[id]">
                 <width>auto</width>
@@ -1536,7 +1694,7 @@
                 <include content="LookMenuText">
                     <param name="label" value="$PARAM[label]"/>
                 </include>
-                <include>LookMenuTextures</include>
+                <include>$PARAM[textures]</include>
                 <usealttexture>$PARAM[active]</usealttexture>
                 <onfocus>$PARAM[onfocus]</onfocus>
                 <onclick>$PARAM[onclick]</onclick>
@@ -1546,6 +1704,84 @@
                 <visible>$PARAM[visible]</visible>
             </control>
         </definition>
+    </include>
+    <include name="MenuButtonlabel">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="active"/>
+        <param name="onfocus"/>
+        <param name="onclick"/>
+        <param name="onclick2"/>
+        <param name="visible"/>
+        <definition>
+            <include content="MenuButtonfull">
+                <param name="id" value="$PARAM[id]"/>
+                <param name="label" value="$PARAM[label]"/>
+                <param name="active" value="$PARAM[active]"/>
+                <param name="onfocus" value="$PARAM[onfocus]"/>
+                <param name="onclick" value="$PARAM[onclick]"/>
+                <param name="onclick2" value="$PARAM[onclick2]"/>
+                <param name="visible" value="$PARAM[visible]"/>
+                <param name="textures" value="NoButtonTextures"/>
+            </include>
+        </definition>
+    </include>
+    <include name="MenuButtonplate">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="active"/>
+        <param name="visible"/>
+        <definition>
+            <include content="MenuButtonTwin">
+                <param name="label" value="$PARAM[label]"/>
+                <param name="active" value="$PARAM[active]"/>
+                <param name="visible" value="$PARAM[visible]"/>
+                <include>LookMenuPlate</include>
+            </include>
+        </definition>
+    </include>
+    <include name="MenuButtonfill">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="active"/>
+        <param name="visible"/>
+        <definition>
+            <include content="MenuButtonTwin">
+                <param name="label" value="$PARAM[label]"/>
+                <param name="active" value="$PARAM[active]"/>
+                <param name="visible" value="$PARAM[visible]"/>
+                <include>LookMenuFill</include>
+                <include content="FocusFadeLayer">
+                    <param name="button" value="$PARAM[id]"/>
+                </include>
+            </include>
+        </definition>
+    </include>
+    <include name="MenuButtonTwin">
+        <param name="label"/>
+        <param name="active"/>
+        <param name="visible"/>
+        <definition>
+            <control type="togglebutton">
+                <width>auto</width>
+                <height>64</height>
+                <include content="LookMenuText">
+                    <param name="label" value="$PARAM[label]"/>
+                </include>
+                <enable>false</enable>
+                <disabledcolor>clear</disabledcolor>
+                <usealttexture>$PARAM[active]</usealttexture>
+                <visible>$PARAM[visible]</visible>
+                <nested/>
+            </control>
+        </definition>
+    </include>
+    <!-- A button that draws only its text: its plate and fill lie under it (twins) -->
+    <include name="NoButtonTextures">
+        <texturefocus/>
+        <texturenofocus/>
+        <alttexturefocus/>
+        <alttexturenofocus/>
     </include>
 
     <!-- Space between tabs. Inside a grouplist it keeps an id: Kodi moves over it by id, id 0
@@ -1559,19 +1795,99 @@
         <!-- the top menu's gaps are 20 px wider and higher, like its padded entries -->
         <param name="width" default="24"/>
         <param name="height" default="44"/>
+        <!-- in the twin layers of a menu (MenuButton layer plate or fill) the gap has no id -->
+        <param name="layer" default="full"/>
+        <definition>
+            <include content="TabGap$PARAM[layer]">
+                <param name="id" value="$PARAM[id]"/>
+                <param name="color" value="$PARAM[color]"/>
+                <param name="visible" value="$PARAM[visible]"/>
+                <param name="width" value="$PARAM[width]"/>
+                <param name="height" value="$PARAM[height]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="TabGapfull">
+        <param name="id"/>
+        <param name="color"/>
+        <param name="visible"/>
+        <param name="width"/>
+        <param name="height"/>
         <definition>
             <control type="button" id="$PARAM[id]">
-                <width>$PARAM[width]</width>
-                <height>$PARAM[height]</height>
-                <enable>false</enable>
-                <font>font_caps</font>
-                <textcolor>$PARAM[color]</textcolor>
-                <disabledcolor>$PARAM[color]</disabledcolor>
-                <texturenofocus/>
-                <texturefocus/>
-                <label/>
-                <visible>$PARAM[visible]</visible>
+                <include content="TabGapLook">
+                    <param name="color" value="$PARAM[color]"/>
+                    <param name="visible" value="$PARAM[visible]"/>
+                    <param name="width" value="$PARAM[width]"/>
+                    <param name="height" value="$PARAM[height]"/>
+                </include>
             </control>
+        </definition>
+    </include>
+    <include name="TabGaplabel">
+        <param name="id"/>
+        <param name="color"/>
+        <param name="visible"/>
+        <param name="width"/>
+        <param name="height"/>
+        <definition>
+            <include content="TabGapfull">
+                <param name="id" value="$PARAM[id]"/>
+                <param name="color" value="$PARAM[color]"/>
+                <param name="visible" value="$PARAM[visible]"/>
+                <param name="width" value="$PARAM[width]"/>
+                <param name="height" value="$PARAM[height]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="TabGapplate">
+        <param name="id"/>
+        <param name="color"/>
+        <param name="visible"/>
+        <param name="width"/>
+        <param name="height"/>
+        <definition>
+            <control type="button">
+                <include content="TabGapLook">
+                    <param name="color" value="$PARAM[color]"/>
+                    <param name="visible" value="$PARAM[visible]"/>
+                    <param name="width" value="$PARAM[width]"/>
+                    <param name="height" value="$PARAM[height]"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="TabGapfill">
+        <param name="id"/>
+        <param name="color"/>
+        <param name="visible"/>
+        <param name="width"/>
+        <param name="height"/>
+        <definition>
+            <include content="TabGapplate">
+                <param name="color" value="$PARAM[color]"/>
+                <param name="visible" value="$PARAM[visible]"/>
+                <param name="width" value="$PARAM[width]"/>
+                <param name="height" value="$PARAM[height]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="TabGapLook">
+        <param name="color"/>
+        <param name="visible"/>
+        <param name="width"/>
+        <param name="height"/>
+        <definition>
+            <width>$PARAM[width]</width>
+            <height>$PARAM[height]</height>
+            <enable>false</enable>
+            <font>font_caps</font>
+            <textcolor>$PARAM[color]</textcolor>
+            <disabledcolor>$PARAM[color]</disabledcolor>
+            <texturenofocus/>
+            <texturefocus/>
+            <label/>
+            <visible>$PARAM[visible]</visible>
         </definition>
     </include>
 

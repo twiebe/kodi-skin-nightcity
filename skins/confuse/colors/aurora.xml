@@ -39,4 +39,7 @@
     <color name="art_plain">FFFFFFFF</color>
     <color name="art_tint">FFFFFFFF</color>
     <color name="art_soft">FFFFFFFF</color>
+    <!-- no colour: the text of a button's twin that only takes its size (alpha 0; colour 0 would be
+         "no colour" to Kodi, which then draws white) -->
+    <color name="clear">00FFFFFF</color>
 </colors>

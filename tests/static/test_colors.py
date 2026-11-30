@@ -9,7 +9,7 @@ from navigation import with_look
 NAMES = {'bg', 'bg_alt', 'petrol', 'surface', 'surface_alt', 'border', 'border_dim', 'text', 'text_dim',
          'text_mute', 'accent', 'accent2', 'accent3', 'focus', 'focus_text', 'glow', 'glitch_a', 'glitch_b',
          'fanart', 'ok', 'warn', 'error', 'scrim', 'video_scrim', 'dim', 'state', 'state_text', 'state_fade', 'state_faint',
-         'art_plain', 'art_tint', 'art_soft'}
+         'art_plain', 'art_tint', 'art_soft', 'clear'}
 PALETTES = ['defaults.xml', 'tokyonight.xml', 'catppuccin.xml']
 HEX = re.compile(r'^[0-9A-Fa-f]{8}$')
 COLOR_TAGS = ('textcolor', 'focusedcolor', 'disabledcolor', 'shadowcolor', 'selectedcolor',
@@ -258,7 +258,18 @@ def test_on_marks_and_shown_page_are_state():
     """A check box that is on, the shown page of the top menu and the context menu's top line:
     state, not the cursor. Cyan stays on the quick menu's icon (the latent cursor: Up and Back
     lead there); the buttons without the focus stand on dark plates, the search field's too."""
-    cyan = [(path.name, el.tag, el.text) for path in layout_files() for el in with_look(parse(path)).iter()
+    def fill_layer(include):
+        """the fill under a button that fades with its focus (FocusFadeLayer): a twin, no focus of its own"""
+        return include.get('name') == 'LookMenuFill' or any(
+            i.get('content') == 'FocusFadeLayer' for i in include.iter('include'))
+
+    def nofocus(el):
+        for child in el:
+            if child.tag == 'include' and child.get('name') and fill_layer(child):
+                continue
+            yield child
+            yield from nofocus(child)
+    cyan = [(path.name, el.tag, el.text) for path in layout_files() for el in nofocus(with_look(parse(path)))
             if el.tag in ('textureradioonnofocus', 'alttexturenofocus', 'texturenofocus')
             and el.get('colordiffuse') == 'accent']
     assert cyan == [('Includes_Home.xml', 'textureradioonnofocus', 'ui/qm_menu.png')]

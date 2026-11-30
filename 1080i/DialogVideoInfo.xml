@@ -392,6 +392,121 @@
 
         <!-- as wide as the text above it reaches (to x 1856): play, resume, from start, trailer,
              description and … fit in every language -->
+        <!-- the buttons' plates, and over them their fills, which fade with the focus
+             (PillButtonTwin): twins of the buttons of 9000, with their text and visibility, in
+             the same place; the buttons draw only their text. The … list draws its own. -->
+        <control type="grouplist">
+            <left>384</left>
+            <top>487</top>
+            <width>1472</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-4</itemgap>
+            <animation effect="slide" end="-330,0" time="0" condition="$EXP[InfoEpisodeLists]">Conditional</animation>
+            <include content="PillButtonTwin">
+                <param name="button" value="9004"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9004)]"/>
+                <param name="visible" value="Control.IsVisible(9004)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9009"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9009)]"/>
+                <param name="visible" value="Control.IsVisible(9009)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9001"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9001)]"/>
+                <param name="visible" value="Control.IsVisible(9001)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9002"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9002)]"/>
+                <param name="visible" value="Control.IsVisible(9002)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9008"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9008)]"/>
+                <param name="visible" value="Control.IsVisible(9008)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9063"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9063)]"/>
+                <param name="visible" value="Control.IsVisible(9063)"/>
+            </include>
+            <control type="group">
+                <width>116</width>
+                <height>74</height>
+                <visible>Control.IsVisible(9003)</visible>
+            </control>
+            <include content="PillButtonTwin">
+                <param name="button" value="9005"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9005)]"/>
+                <param name="visible" value="Control.IsVisible(9005)"/>
+            </include>
+        </control>
+        <control type="grouplist">
+            <left>384</left>
+            <top>487</top>
+            <width>1472</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-4</itemgap>
+            <animation effect="slide" end="-330,0" time="0" condition="$EXP[InfoEpisodeLists]">Conditional</animation>
+            <include content="PillButtonTwin">
+                <param name="button" value="9004"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9004)]"/>
+                <param name="visible" value="Control.IsVisible(9004)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9009"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9009)]"/>
+                <param name="visible" value="Control.IsVisible(9009)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9001"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9001)]"/>
+                <param name="visible" value="Control.IsVisible(9001)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9002"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9002)]"/>
+                <param name="visible" value="Control.IsVisible(9002)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9008"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9008)]"/>
+                <param name="visible" value="Control.IsVisible(9008)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9063"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9063)]"/>
+                <param name="visible" value="Control.IsVisible(9063)"/>
+            </include>
+            <control type="group">
+                <width>116</width>
+                <height>74</height>
+                <visible>Control.IsVisible(9003)</visible>
+            </control>
+            <include content="PillButtonTwin">
+                <param name="button" value="9005"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9005)]"/>
+                <param name="visible" value="Control.IsVisible(9005)"/>
+            </include>
+        </control>
         <control type="grouplist" id="9000">
             <left>384</left>
             <top>487</top>
@@ -435,6 +550,7 @@
                  (ChainBackLabel; Back held does that on every page); outside a chain (the
                  library while it plays) back to the video. -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9004"/>
                 <param name="label" value="‹ $VAR[ChainBackLabel]"/>
                 <param name="visible" value="!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + $EXP[InfoRowEmpty]"/>
@@ -443,6 +559,7 @@
                 <include>ChainBackGuard</include>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9009"/>
                 <param name="label" value="‹ $LOCALIZE[31330]"/>
                 <param name="color" value="accent"/>
@@ -453,6 +570,7 @@
                 <include>ChainBackGuard</include>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9001"/>
                 <param name="label" value="$VAR[InfoPlayLabel]"/>
                 <param name="color" value="accent"/>
@@ -472,6 +590,7 @@
                 <include>ChainBackGuard</include>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9002"/>
                 <param name="label" value="« $LOCALIZE[31123]"/>
                 <param name="visible" value="[[$EXP[InfoEpisodeLists] + Container(5100).ListItem.IsResumable] | [!$EXP[InfoEpisodeLists] + $EXP[InfoResumable]] | [String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie) + Container(5901).ListItem.IsResumable]] + !$EXP[InfoPlaying]"/>
@@ -490,6 +609,7 @@
                  focus: after Back the player takes a few frames to stop, and a hidden button lost
                  the focus to play. -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9008"/>
                 <param name="label" value="$LOCALIZE[31041]"/>
                 <param name="visible" value="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.Trailer) + [!Player.HasVideo | !String.IsEmpty(Window(Home).Property(nc.trailer)) | Control.HasFocus(9008)]"/>
@@ -502,6 +622,7 @@
                  there whether the box shows all of it or not, so it is always in the same place;
                  only a page without a text has nothing to open -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9063"/>
                 <param name="label" value="$VAR[InfoPlotLabel]"/>
                 <param name="visible" value="[$EXP[InfoEpisodeLists] + !String.IsEmpty(Container(5100).ListItem.Plot)] | [!$EXP[InfoEpisodeLists] + !String.IsEmpty(ListItem.Plot)]"/>
@@ -528,19 +649,23 @@
                     </include>
                 </itemlayout>
                 <focusedlayout width="116" height="74">
+                    <!-- the plate always, its text while the fill fades out or the list has no
+                         focus; over it the fill that fades with the focus, with the dark text -->
+                    <include content="MorePill">
+                        <param name="texture" value="ui/cut_btn_fill_pad.png"/>
+                        <param name="color" value="border_dim"/>
+                        <param name="plate" value="surface_alt"/>
+                        <param name="textcolor" value="text"/>
+                        <param name="fade" value="plate"/>
+                    </include>
                     <include content="MorePill">
                         <param name="texture" value="ui/cut_btn_glow.png"/>
                         <param name="color" value="focus"/>
                         <param name="plate" value="focus"/>
                         <param name="textcolor" value="focus_text"/>
                         <param name="visible" value="Control.HasFocus(9003)"/>
-                    </include>
-                    <include content="MorePill">
-                        <param name="texture" value="ui/cut_btn_fill_pad.png"/>
-                        <param name="color" value="border_dim"/>
-                        <param name="plate" value="surface_alt"/>
-                        <param name="textcolor" value="text"/>
-                        <param name="visible" value="!Control.HasFocus(9003)"/>
+                        <param name="fade" value="fill"/>
+                        <param name="list" value="9003"/>
                     </include>
                 </focusedlayout>
                 <content target="videos">$VAR[InfoItemPath]</content>
@@ -548,6 +673,7 @@
             <!-- a TMDb title without library copy: Kodi's context menu of the title as TMDb Helper
                  lists it (list 9006, loaded on OK, Timers.xml nc_info_more) -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9005"/>
                 <param name="label" value="…"/>
                 <param name="onclick" value="SetProperty(nc.info.more,1,home)"/>
