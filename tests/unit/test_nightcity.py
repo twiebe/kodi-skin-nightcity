@@ -3956,7 +3956,9 @@ def test_seek_notice_arms_at_once_and_waits_for_the_video(seek_state):
     nightcity.seek_tick(home, 107.9, False, False, 753.3)
     assert home.props['nc.undo.time'] == '154.000'
     nightcity.seek_tick(home, 108.0, False, False, 753.4)        # ran out
-    assert not any(k.startswith('nc.undo.') for k in home.props)
+    assert 'nc.undo.time' not in home.props
+    # the hint fades out on that alone: its bar keeps its look, not swapped for a full one
+    assert home.props['nc.undo.n'] == '1' and 'nc.undo.wait' not in home.props
 
 
 def test_a_run_of_jumps_keeps_its_start_and_restarts_the_countdown(seek_state):
@@ -4004,9 +4006,9 @@ def test_seek_undo_goes_back_and_forgets_its_own_seek(monkeypatch, seek_state):
     nightcity.seek_notice(home, _seek(754000, 600000), 199.0)
     nightcity.seek_undo()
     assert seeks == [154.0]
-    assert not any(k.startswith('nc.undo.') for k in home.props)
+    assert 'nc.undo.time' not in home.props
     nightcity.seek_notice(home, _seek(154000, -600000), 200.3)  # Kodi tells of the undo's seek
-    assert not any(k.startswith('nc.undo.') for k in home.props)
+    assert 'nc.undo.time' not in home.props
     nightcity.seek_notice(home, _seek(754000, 600000), 201.0)   # the next jump arms again
     assert home.props['nc.undo.time'] == '154.000'
 
@@ -4015,7 +4017,7 @@ def test_seek_undo_is_forgotten_when_the_file_changes(seek_state):
     home = FakeHome()
     nightcity.seek_notice(home, _seek(754000, 600000), 100.0)
     nightcity.player_notice(home, 'Player.OnStop')
-    assert not any(k.startswith('nc.undo.') for k in home.props)
+    assert 'nc.undo.time' not in home.props
 
 
 def test_back_keymap_back_over_the_bare_video_asks_for_undo_first():

@@ -2136,7 +2136,6 @@ def player_notice(home, method):
 # seconds to send it. Meanwhile nc.undo.wait is set (the hint's bar stands full,
 # DialogSeekBar.xml); nc.undo.n changes when the countdown starts (the bar runs out anew). A jump
 # while undo is armed is part of the same run: Back goes back to where its first started.
-SEEK_UNDO_KEYS = ('nc.undo.time', 'nc.undo.wait', 'nc.undo.n')
 # the play time first seen after the last jump, not caching (Kodi's OnSeek names the time asked
 # for, the video goes on from the key frame before it); when its countdown ends; when the undo's
 # own seek was asked for (Kodi tells of it as of any)
@@ -2156,8 +2155,10 @@ def _time_ms(t):
 
 
 def seek_forget(home):
-    for key in SEEK_UNDO_KEYS:
-        home.clearProperty(key)
+    """End undo: only its trigger goes. The hint fades out on it, and its bar must keep its look
+    meanwhile: clearing nc.undo.n or nc.undo.wait would swap the bar for one at full length. The
+    next jump sets them anew."""
+    home.clearProperty('nc.undo.time')
     SEEK_UNDO['until'] = 0.0
 
 
