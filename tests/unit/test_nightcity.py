@@ -1,4 +1,5 @@
 import sys
+import types
 import pytest
 import importlib.util
 import json
@@ -3927,11 +3928,32 @@ def test_segments_accept_takes_only_the_provider_s(monkeypatch):
     assert nightcity.segments_accept(home, 'plugin.video.plexkodiconnect') == ['intro 5-40']
 
 
-@pytest.mark.parametrize('time, total, ready', [
-    (540, 600, True), (597, 600, True), (539, 600, False), (525, 600, False), (10, 0, False)])
-def test_play_next_ready(time, total, ready):
-    """The next episode prompt goes on once Kodi would count the file watched at a stop."""
-    assert nightcity.play_next_ready(time, total) is ready
+def test_play_next_lets_the_file_end(monkeypatch):
+    """OK on the next episode prompt seeks 3 s before the end and leaves the next item to Kodi: a
+    playnext() while the file ends during the next item's start moved Kodi on twice."""
+    calls = []
+
+    class Player:
+        def getTotalTime(self):
+            return 600.0
+
+        def getTime(self):
+            return 510.0
+
+        def seekTime(self, seconds):
+            calls.append(('seek', seconds))
+
+        def playnext(self):
+            calls.append('playnext')
+
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO, fake.PLAYLIST_VIDEO = 1, 1
+    fake.log = lambda message, level=0: None
+    fake.Player = Player
+    fake.PlayList = lambda kind: types.SimpleNamespace(getposition=lambda: 0)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.play_next()
+    assert calls == [('seek', 597.0)]
 
 
 def test_play_next_is_a_command():
