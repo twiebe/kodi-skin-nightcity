@@ -765,13 +765,32 @@ def test_play_of_an_episode_from_home_stays_home(monkeypatch, back, returns):
     window = ChainWindow(False)
     calls = []
     monkeypatch.setattr(nightcity, '_home', lambda: window)
-    monkeypatch.setitem(__import__('sys').modules, 'xbmc', FakeXbmc(set(), {}))
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', FakeXbmc({'Window.IsActive(movieinformation)'}, {}))
     monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append(method))
     monkeypatch.setattr(nightcity, '_wait_for_video', lambda: True)
     monkeypatch.setattr(nightcity, '_queue_following', lambda dbid: calls.append('queue'))
     monkeypatch.setattr(nightcity, '_return_to_episode', lambda dbid: calls.append('return'))
     nightcity.play('episode', '4', 'resume', back)
     assert calls == ['Player.Open', 'queue'] + (['return'] if returns else [])
+
+
+@pytest.mark.parametrize('from_info', [True, False])
+def test_play_replaces_the_follower_before(monkeypatch, from_info):
+    """A start ends the following of the playback before, also from Home and with no gap without
+    media between them: its stop would bring that episode's info page back."""
+    window = ChainWindow(False)
+    window.props.update({'nc.follow': '7:1.0', 'nc.returning': '1'})
+    calls = []
+    monkeypatch.setattr(nightcity, '_home', lambda: window)
+    true = {'Window.IsActive(movieinformation)'} if from_info else set()
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', FakeXbmc(true, {}))
+    monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append((method, dict(window.props))))
+    monkeypatch.setattr(nightcity, '_wait_for_video', lambda: calls.append('wait') or True)
+    monkeypatch.setattr(nightcity, '_return_to_episode', lambda dbid: calls.append('return'))
+    nightcity.play('movie', '3', 'resume', '' if from_info else 'home')
+    assert calls[0] == ('Player.Open', {})
+    # from Home it waits for no info page
+    assert calls[1:] == (['wait'] if from_info else [])
 
 
 def test_startup_switches_chapter_thumbnails_on_once(monkeypatch):

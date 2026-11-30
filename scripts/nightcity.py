@@ -1254,12 +1254,20 @@ def play(mediatype, dbid, mode='resume', back=''):
     if chain_running(home):
         # the manager would take the closing info dialog for Back and reopen the page below
         _chain_exit(home)
+    # a follower of the playback before (_return_to_episode) steps aside: this start replaces it,
+    # also with no gap without media between them, and its stop is no stop of that episode
+    home.clearProperty('nc.follow')
+    home.clearProperty('nc.returning')
+    from_info = xbmc.getCondVisibility('Window.IsActive(movieinformation)')
     _rpc('Player.Open', **params)
-    started = _wait_for_video()
+    started = from_info and _wait_for_video()
     if started:
         xbmc.executebuiltin('Dialog.Close(movieinformation,true)')
     if mediatype == 'episode':
         _queue_following(int(dbid))
+    if not from_info:
+        _log('play: {} {} started outside an info page, nothing to bring back'.format(mediatype, dbid))
+        return
     if not started:
         _log('play: {} {} did not start, or the info page was closed'.format(mediatype, dbid))
         return
@@ -1351,6 +1359,9 @@ def play_key(key='playpause'):
         xbmc.executebuiltin(kodi)
         return
     if choice[0] == 'file':
+        home = _home()  # it replaces the follower of the playback before, as play() does
+        home.clearProperty('nc.follow')
+        home.clearProperty('nc.returning')
         xbmc.executebuiltin('PlayMedia({})'.format(_quoted(choice[1])))
         if from_info and _wait_for_video():
             xbmc.executebuiltin('Dialog.Close(movieinformation,true)')
