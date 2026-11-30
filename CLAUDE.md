@@ -95,6 +95,7 @@ a label gone empty, a control that steps in for another. So when a state ends, c
 the window's or group's own `<visible>` hangs on; leave the properties and skin strings that
 decide what is shown inside it as they are, and set them anew when it next comes up. Conditions
 of the controls inside do not repeat the condition the fade runs on.
+`tests/static/test_fade_content.py` checks that no Python function or action list clears both.
 
 ## Writing
 
