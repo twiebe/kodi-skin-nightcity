@@ -166,7 +166,21 @@
     <constant name="FocusFadeIn">120</constant>
     <constant name="FocusFadeOut">100</constant>
     <constant name="FocusFadeFloor">60</constant>
+    <constant name="FocusPulseTime">1000</constant>
+    <constant name="FocusPulseRest">250</constant>
 
+    <!-- Experiment: once the focus rests, its highlight breathes between full and three quarters.
+         Kodi runs a pulse forth and back and waits its delay before each run forth, so a breath
+         takes two FocusPulseTime and one FocusPulseRest; the first delay lets the fade in finish.
+         Any key resets the idle time, so the pulse rests while a key is held or a list scrolls,
+         and it rests under a playing video and the screensaver, where Kodi can stop drawing.
+         Emptying this include takes the pulse out everywhere -->
+    <include name="FocusPulse">
+        <param name="focused" default="true"/>
+        <definition>
+            <animation effect="fade" start="100" end="75" time="FocusPulseTime" delay="FocusPulseRest" tween="sine" easing="inout" pulse="true" condition="[$PARAM[focused]] + System.IdleTime(1) + !Player.HasVideo + !System.ScreenSaverActive">Conditional</animation>
+        </definition>
+    </include>
     <!-- A highlight without text on it (a card's frame and glow, a tab's line) in a list's focused
          layout: Kodi focuses the layout anew on each move and draws the layout it left while its
          Unfocus animation runs. `focused` is the list's focus: leaving the list hides the
@@ -177,6 +191,9 @@
             <animation effect="fade" start="0" end="100" time="FocusFadeIn" tween="quadratic" easing="out">Focus</animation>
             <animation effect="fade" start="100" end="0" time="FocusFadeOut" tween="quadratic" easing="out" condition="$PARAM[focused]">Unfocus</animation>
             <animation effect="fade" start="100" end="0" time="FocusFadeOut" tween="quadratic" easing="out">Hidden</animation>
+            <include content="FocusPulse">
+                <param name="focused" value="$PARAM[focused]"/>
+            </include>
         </definition>
     </include>
     <!-- The same for a highlight outside a list, shown by its visible condition -->
@@ -192,6 +209,9 @@
             <animation effect="fade" start="FocusFadeFloor" end="100" time="FocusFadeIn" tween="quadratic" easing="out">Focus</animation>
             <animation effect="fade" start="FocusFadeFloor" end="0" time="FocusFadeOut" tween="quadratic" easing="out" condition="$PARAM[focused]">Unfocus</animation>
             <animation effect="fade" start="FocusFadeFloor" end="0" time="FocusFadeOut" tween="quadratic" easing="out">Hidden</animation>
+            <include content="FocusPulse">
+                <param name="focused" value="$PARAM[focused]"/>
+            </include>
         </definition>
     </include>
     <!-- The dark text of a focused layout over its fill goes at once when the layout fades out,
@@ -216,6 +236,9 @@
         <definition>
             <animation effect="fade" start="$PARAM[floor]" end="100" time="FocusFadeIn" tween="quadratic" easing="out" reversible="false" condition="Control.HasFocus($PARAM[button]) + [$PARAM[when]]">Conditional</animation>
             <animation effect="fade" start="$PARAM[floor]" end="0" time="FocusFadeOut" tween="quadratic" easing="out" reversible="false" condition="![Control.HasFocus($PARAM[button]) + [$PARAM[when]]]">Conditional</animation>
+            <include content="FocusPulse">
+                <param name="focused" value="Control.HasFocus($PARAM[button]) + [$PARAM[when]]"/>
+            </include>
         </definition>
     </include>
 
