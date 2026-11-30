@@ -1578,3 +1578,7 @@ msgstr "salta anteprima"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "salta pubblicità"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "annulla salto"

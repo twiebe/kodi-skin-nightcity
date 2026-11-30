@@ -1578,3 +1578,7 @@ msgstr "hoppa över förhandstitt"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "hoppa över reklam"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "ångra hopp"

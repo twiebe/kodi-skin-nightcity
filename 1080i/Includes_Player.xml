@@ -22,6 +22,10 @@
          the panel closes a frame before the row opens); else the plot, title, cover and finish
          time flashed up in between -->
     <expression name="OSDChaptersShown">Window.IsActive(videobookmarks) | !String.IsEmpty(Window(Home).Property(nc.osd.leave)) | !String.IsEmpty(Window(Home).Property(nc.osd.chapters))</expression>
+    <!-- less than 3 s after a jump in the video (a chapter, a big step, a seek; a run of them from
+         where its first started) Back goes back (scripts/nightcity.py seek_notice, seek_undo;
+         Timers.xml nc_player_back); the seek bar dialog says so (491) -->
+    <expression name="SeekUndo">Player.HasPerformedSeek(3) + !String.IsEmpty(Window(Home).Property(nc.undo.time))</expression>
     <expression name="SegmentInIntro">!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))</expression>
     <expression name="SegmentInRecap">!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))</expression>
     <expression name="SegmentInPreview">!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))</expression>

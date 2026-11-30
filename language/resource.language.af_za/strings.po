@@ -1578,3 +1578,7 @@ msgstr "slaan voorskou oor"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "slaan advertensie oor"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "ontdoen sprong"

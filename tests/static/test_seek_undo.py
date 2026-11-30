@@ -1,0 +1,49 @@
+"""Undo of a jump in the video: less than 3 s after a chapter, a big step or a seek, Back goes back
+to where the jump started (scripts/nightcity.py seek_notice, seek_undo); else it stops, as ever.
+The seek bar dialog says so at the bottom, with a bar that runs out in the 3 s."""
+from conftest import ROOT, parse
+from navigation import load
+
+ARMED = 'Player.HasPerformedSeek(3) + !String.IsEmpty(Window(Home).Property(nc.undo.time))'
+
+
+def _timer(name):
+    return next(t for t in parse(ROOT / '1080i' / 'Timers.xml').iter('timer') if t.findtext('name') == name)
+
+
+def test_back_over_the_video_undoes_a_jump_or_stops():
+    timer = _timer('nc_player_back')
+    assert timer.findtext('start') == '!String.IsEmpty(Window(Home).Property(nc.player.back))'
+    assert timer.findtext('stop') == 'true'
+    assert [(a.get('condition'), a.text) for a in timer.findall('onstop')] == [
+        (None, 'ClearProperty(nc.player.back,home)'),
+        (ARMED, 'NotifyAll(nightcity,seek_undo)'),
+        ('![' + ARMED + ']', 'PlayerControl(Stop)'),
+    ]
+
+
+def test_seek_bar_names_the_undo_and_counts_down():
+    seek = load('DialogSeekBar.xml')
+    controls = {c.get('id'): c for c in seek.iter('control') if c.get('id')}
+    # the player keys' hint gives way to it
+    assert '!$EXP[SeekUndo]' in ' + '.join(v.text for v in controls['490'].iter('visible'))
+    hint = controls['491']
+    visible = [v.text for v in hint.findall('visible')]
+    assert visible == ['$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)']
+    label = next(c for c in hint.iter('control') if c.get('type') == 'label').findtext('label')
+    assert label.endswith('[COLOR accent]$LOCALIZE[31762][/COLOR] $LOCALIZE[31812][/UPPERCASE]')
+    # two bars, one for odd and one for even jumps: each jump shows the other, whose shrink starts anew
+    bars = [c for c in hint.iter('control') if c.get('type') == 'image']
+    assert [b.findtext('visible') for b in bars] == [
+        'Integer.IsOdd(Window(Home).Property(nc.undo.n))', 'Integer.IsEven(Window(Home).Property(nc.undo.n))']
+    for bar in bars:
+        anim = bar.find('animation')
+        assert anim.text == 'Visible' and anim.get('effect') == 'zoom'
+        assert (anim.get('start'), anim.get('end'), anim.get('time')) == ('100,100', '0,100', '3000')
+    exp = {e.get('name'): e.text for e in parse(ROOT / '1080i' / 'Includes_Player.xml').iter('expression')}
+    assert exp['SeekUndo'] == ARMED
+
+
+def test_undo_string():
+    text = (ROOT / 'language' / 'resource.language.en_gb' / 'strings.po').read_text(encoding='utf-8')
+    assert 'msgctxt "#31812"\nmsgid "undo jump"' in text

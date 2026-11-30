@@ -341,7 +341,7 @@ def test_seek_bar_hint():
     on: "↓ controls   OK play". The OSD and the stats dialog bring their own keys."""
     key, label, top, visible = _hint('DialogSeekBar.xml', '490')
     assert (key, label, top) == ('↓', '$VAR[HintSeekBar]', BOTTOM)
-    assert visible == '!Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)'
+    assert visible == '!$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)'
     variables = (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
     assert ('<value condition="Player.Paused">$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31732]</value>\n'
             '        <value>$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31733]</value>') in variables

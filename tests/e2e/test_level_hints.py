@@ -37,7 +37,20 @@ def seek_hint_condition(cid='490'):
     root = ET.parse(os.path.join(SKIN, 'DialogSeekBar.xml')).getroot()
     hint = next(i for i in root.iter('include') if i.find("param[@name='id'][@value='{}']".format(cid)) is not None)
     visible = hint.find("param[@name='visible']").get('value')
-    return '{} + Window.IsVisible(seekbar)'.format(visible)
+    return '{} + Window.IsVisible(seekbar)'.format(resolve_expressions(visible))
+
+
+def resolve_expressions(condition):
+    """CONDITION with each $EXP[name] written out, bracketed as Kodi does: JSON-RPC knows none."""
+    import glob
+    import re
+    expressions = {}
+    for path in glob.glob(os.path.join(SKIN, 'Includes*.xml')):
+        for e in ET.parse(path).getroot().iter('expression'):
+            expressions[e.get('name')] = e.text
+    while '$EXP[' in condition:
+        condition = re.sub(r'\$EXP\[(\w+)\]', lambda m: '[' + expressions[m.group(1)] + ']', condition)
+    return condition
 
 
 def test_paused_over_the_bare_video(tracks):

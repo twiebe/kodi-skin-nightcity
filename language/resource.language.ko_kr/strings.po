@@ -1578,3 +1578,7 @@ msgstr "예고편 건너뛰기"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "광고 건너뛰기"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "이동 취소"

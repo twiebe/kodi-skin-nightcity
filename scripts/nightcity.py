@@ -2100,10 +2100,70 @@ def player_notice(home, method):
     if method in ('Player.OnPlay', 'Player.OnStop'):
         for key in _segment_keys(SEGMENT_COPY):
             home.clearProperty(key)
+        seek_forget(home)
     if method in ('Player.OnAVStart', 'Player.OnStop'):
         home.clearProperty(SEGMENT_DONE)
         for kind in SEGMENT_KINDS:
             home.clearProperty('nc.seg.hide.' + kind)
+
+
+# Undo of a jump in the video: a chapter, a big step or a seek arms it for SEEK_UNDO_SECS (Kodi's
+# Player.HasPerformedSeek(3) in the skin: Back then goes back, Timers.xml nc_player_back). A run of
+# jumps, each less than SEEK_UNDO_SECS after the one before, goes back to where its first started.
+# nc.undo.time is that point in seconds; nc.undo.n changes with every jump (the hint's countdown
+# starts again, DialogSeekBar.xml).
+SEEK_UNDO_SECS = 3
+SEEK_UNDO_KEYS = ('nc.undo.time', 'nc.undo.n')
+# when the last jump came; when the undo's own seek was asked for (Kodi tells of it as of any)
+SEEK_UNDO = {'at': 0.0, 'undoing': 0.0}
+
+
+def _now():
+    import time
+    return time.time()
+
+
+def _time_ms(t):
+    """Milliseconds of a JSON-RPC time object (all its parts negative for a seek backwards)."""
+    return ((t.get('hours', 0) * 60 + t.get('minutes', 0)) * 60 + t.get('seconds', 0)) * 1000 + t.get('milliseconds', 0)
+
+
+def seek_forget(home):
+    for key in SEEK_UNDO_KEYS:
+        home.clearProperty(key)
+    SEEK_UNDO['at'] = 0.0
+
+
+def seek_notice(home, data, now):
+    """Kodi's Player.OnSeek (DATA: its JSON) at NOW: the point before the jump, for Back."""
+    player = (data or {}).get('player') or {}
+    try:
+        time_ms, offset_ms = _time_ms(player['time']), _time_ms(player['seekoffset'])
+    except (KeyError, TypeError, AttributeError):
+        return
+    if SEEK_UNDO['undoing'] and now - SEEK_UNDO['undoing'] < 2:
+        SEEK_UNDO['undoing'] = 0.0
+        return
+    if not offset_ms:
+        return
+    if now - SEEK_UNDO['at'] > SEEK_UNDO_SECS or not home.getProperty('nc.undo.time'):
+        origin = max(0, time_ms - offset_ms) / 1000.0
+        home.setProperty('nc.undo.time', '{:.3f}'.format(origin))
+    SEEK_UNDO['at'] = now
+    home.setProperty('nc.undo.n', str(int(home.getProperty('nc.undo.n') or 0) + 1))
+
+
+def seek_undo():
+    """Back within SEEK_UNDO_SECS of a jump (Timers.xml nc_player_back): back to where it started."""
+    import xbmc
+    home = _home()
+    origin = home.getProperty('nc.undo.time')
+    seek_forget(home)
+    if not origin:
+        return
+    SEEK_UNDO['undoing'] = _now()
+    xbmc.log('nightcity: seek undo to {}'.format(origin), xbmc.LOGINFO)
+    xbmc.Player().seekTime(float(origin))
 
 
 def segments_accept(home, sender=None):
@@ -2401,18 +2461,20 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <rightclick>NotifyAll(nightcity,music_bar:escape)</rightclick>
     </mouse>
   </music>
-  <!-- over the bare video Back stops it (Kodi: Fullscreen, the video ran on behind the menus);
+  <!-- over the bare video Back stops it (Kodi: Fullscreen, the video ran on behind the menus),
+       through the skin (nc.player.back, Timers.xml nc_player_back): less than 3 s after a jump it
+       goes back to where the jump started instead (seek_undo);
        held it stops as in Kodi, escape too (Kodi: Back held, out of the video). With the player
        keys switched on (PLAYER_KEYS) also Up, Down and OK -->
   <fullscreenvideo>
     <keyboard>
-      <backspace>Stop</backspace>
-      <browser_back>Stop</browser_back>
-      <escape>Stop</escape>
+      <backspace>SetProperty(nc.player.back,1,home)</backspace>
+      <browser_back>SetProperty(nc.player.back,1,home)</browser_back>
+      <escape>SetProperty(nc.player.back,1,home)</escape>
       <escape mod="longpress">Stop</escape>
 @@KEYBOARD@@    </keyboard>
     <remote>
-      <back>Stop</back>
+      <back>SetProperty(nc.player.back,1,home)</back>
 @@REMOTE@@    </remote>
   </fullscreenvideo>
 @@SETTINGS@@</keymap>
@@ -4065,7 +4127,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
             'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'han_form': han_form, 'tint_art': tint_art,
-            'streams_watch': streams_watch, 'section_pick': section_pick, 'home_library': home_library,
+            'streams_watch': streams_watch, 'seek_undo': seek_undo, 'section_pick': section_pick, 'home_library': home_library,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
@@ -4196,6 +4258,11 @@ def service(*first):
                     queue_watch.changed()
             if sender == 'xbmc' and method in ('Player.OnPlay', 'Player.OnStop', 'Player.OnAVStart'):
                 player_notice(home, method)
+            if sender == 'xbmc' and method == 'Player.OnSeek':
+                try:
+                    seek_notice(home, json.loads(data), _now())
+                except ValueError:
+                    pass
             if method == 'Other.segments':
                 segments_accept(home, sender)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():

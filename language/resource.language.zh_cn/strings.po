@@ -1578,3 +1578,7 @@ msgstr "跳过预告"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "跳过广告"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "撤销跳转"

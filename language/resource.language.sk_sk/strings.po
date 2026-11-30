@@ -1578,3 +1578,7 @@ msgstr "preskočiť upútavku"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "preskočiť reklamu"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "vrátiť skok"

@@ -1578,3 +1578,7 @@ msgstr "passer l'aperçu"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "passer la pub"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "annuler le saut"

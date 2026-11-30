@@ -62,7 +62,46 @@
         <include content="LevelHint">
             <param name="id" value="490"/>
             <param name="label" value="$VAR[HintSeekBar]"/>
-            <param name="visible" value="!Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)"/>
+            <param name="visible" value="!$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)"/>
         </include>
+        <!-- in its place for 3 s after a jump: Back goes back (SeekUndo, Includes_Player.xml).
+             Brighter than a hint and shown with the hints switched off too: it says what Back
+             does now. The bar below runs out in the 3 s; a jump in between shows the other bar
+             (nc.undo.n odd or even), whose shrink starts anew -->
+        <control type="group" id="491">
+            <top>1030</top>
+            <visible>$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)</visible>
+            <include content="LevelHintFade">
+                <param name="animate" value="true"/>
+            </include>
+            <control type="label">
+                <width>1920</width>
+                <height>36</height>
+                <align>center</align>
+                <textcolor>text</textcolor>
+                <include>LevelHintText</include>
+                <include content="LookLabelCase">
+                    <param name="text" value="[COLOR accent]$LOCALIZE[31762][/COLOR] $LOCALIZE[31812]"/>
+                </include>
+            </control>
+            <control type="image">
+                <left>840</left>
+                <top>38</top>
+                <width>240</width>
+                <height>3</height>
+                <texture colordiffuse="accent">ui/white.png</texture>
+                <visible>Integer.IsOdd(Window(Home).Property(nc.undo.n))</visible>
+                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="3000">Visible</animation>
+            </control>
+            <control type="image">
+                <left>840</left>
+                <top>38</top>
+                <width>240</width>
+                <height>3</height>
+                <texture colordiffuse="accent">ui/white.png</texture>
+                <visible>Integer.IsEven(Window(Home).Property(nc.undo.n))</visible>
+                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="3000">Visible</animation>
+            </control>
+        </control>
     </controls>
 </window>
