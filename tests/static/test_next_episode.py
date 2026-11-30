@@ -15,7 +15,8 @@ def _root():
 
 def _button():
     """The PillButton include of the prompt: its params, and the include for its nested actions."""
-    inc = next(i for i in _root().iter('include') if any(p.get('value') == '1152' for p in i.findall('param')))
+    inc = next(i for i in _root().iter('include') if i.get('content') == 'PillButton'
+               and any(p.get('value') == '1152' for p in i.findall('param')))
     return {p.get('name'): p.get('value') for p in inc.findall('param')}, inc
 
 

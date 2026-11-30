@@ -178,6 +178,50 @@
 
         <!-- the buttons: play and the artist (song: the album). Up leaves the page, Down goes to
              the tracks (artist: the albums) -->
+        <!-- the plates of the buttons of 9000 and over them their fills, which fade with the focus
+             (PillButtonTwin): twins with their text and visibility, in the same place -->
+        <control type="grouplist">
+            <left>374</left>
+            <top>480</top>
+            <width>1020</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-4</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="9001"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9001)]"/>
+                <param name="visible" value="Control.IsVisible(9001)"/>
+                <param name="color" value="accent"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9002"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9002)]"/>
+                <param name="visible" value="Control.IsVisible(9002)"/>
+            </include>
+        </control>
+        <control type="grouplist">
+            <left>374</left>
+            <top>480</top>
+            <width>1020</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-4</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="9001"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9001)]"/>
+                <param name="visible" value="Control.IsVisible(9001)"/>
+                <param name="color" value="accent"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9002"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9002)]"/>
+                <param name="visible" value="Control.IsVisible(9002)"/>
+            </include>
+        </control>
         <control type="grouplist" id="9000">
             <left>374</left>
             <top>480</top>
@@ -193,6 +237,7 @@
             <!-- Kodi labels its own buttons 8 and 12: the pills click them (SendClick). An
                  artist plays all of its songs, album by album. -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9001"/>
                 <param name="label" value="▶ $LOCALIZE[31010]"/>
                 <param name="color" value="accent"/>
@@ -202,6 +247,7 @@
                 <onclick condition="String.IsEqual(ListItem.DBType,artist)">NotifyAll(nightcity,music_play:artist:$INFO[ListItem.DBID]:1)</onclick>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9002"/>
                 <param name="label" value="$VAR[MusicInfoLinkLabel] »"/>
                 <param name="visible" value="!String.IsEqual(ListItem.DBType,artist)"/>

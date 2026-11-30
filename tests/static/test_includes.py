@@ -1,8 +1,14 @@
-import pytest
 import re
+import xml.etree.ElementTree as ET
+
+import pytest
 
 from conftest import ROOT, layout_files, parse
-from navigation import with_look
+from navigation import _definitions, _expand, with_look
+
+
+def expand(holder):
+    return _expand(holder, {}, _definitions(), {})
 
 VAR = re.compile(r'\$VAR\[([^\],]+)')
 ART = re.compile(r'Art\(')
@@ -24,8 +30,15 @@ def used_includes():
 
 def test_include_references_resolve():
     defined = defined_includes()
-    # content="$PARAM[...]" names an include passed in as a parameter
-    assert not [u for u in used_includes() if u[1] not in defined and not u[1].startswith('$PARAM[')]
+    # content="$PARAM[...]" names an include passed in as a parameter; content="Name$PARAM[...]"
+    # picks one of the includes that start with Name (a layer, a way of zooming)
+    def resolves(name):
+        if name.startswith('$PARAM['):
+            return True
+        if '$PARAM[' in name:
+            return any(d.startswith(name.split('$PARAM[')[0]) and d != name.split('$PARAM[')[0] for d in defined)
+        return name in defined
+    assert not [u for u in used_includes() if not resolves(u[1])]
 
 
 def test_variable_references_resolve():
@@ -107,6 +120,15 @@ def include(name):
     return None
 
 
+def built(name, **params):
+    """The controls of an include as Kodi builds them for `params`, its includes resolved."""
+    holder = ET.Element('holder')
+    call = ET.SubElement(holder, 'include', {'content': name})
+    for key, value in params.items():
+        ET.SubElement(call, 'param', {'name': key, 'value': value})
+    return expand(holder)
+
+
 
 
 def test_textures_exist():
@@ -156,9 +178,10 @@ def test_pill_button_fill_only_on_focus():
     for a button that hides); a primary one only has its text in accent. Both padded for the glow
     of the fill (test_glow.py)."""
     button = include('PillButton').find('.//control')
-    focus, nofocus = button.find('texturefocus'), button.find('texturenofocus')
+    built_button = built('PillButton', id='1', label='x', plate='surface_hide')[0]
+    focus, nofocus = built_button.find('texturefocus'), built_button.find('texturenofocus')
     assert focus.text == 'ui/cut_btn_glow.png' and focus.get('colordiffuse') == 'focus'
-    assert nofocus.text == 'ui/cut_btn_fill_pad.png' and nofocus.get('colordiffuse') == '$PARAM[plate]'
+    assert nofocus.text == 'ui/cut_btn_fill_pad.png' and nofocus.get('colordiffuse') == 'surface_hide'
     assert params(include('PillButton'))['plate'] == 'surface_alt'
     assert button.findtext('textcolor') == '$PARAM[textcolor]'
     assert button.findtext('focusedcolor') == '$PARAM[focustext]'
@@ -349,7 +372,7 @@ def test_tab_focus_differs_from_active(name):
     """A tab entry that is focused looks different from the active (shown) one: the focus draws
     the cyan line, the active one without focus the same line in dark blue (state), in the same place (one
     texture), so the label does not move; the label stays as it is."""
-    tab = include(name).find('.//control')
+    tab = (built('TabButton', id='1', label='x') if name == 'TabButton' else [include(name).find('.//control')])[0]
     for tag, colour in (('texturefocus', 'accent'), ('alttexturefocus', 'accent'), ('alttexturenofocus', 'state')):
         assert (tab.findtext(tag), tab.find(tag).get('colordiffuse')) == ('ui/tab_line.png', colour), tag
         # the ends of the texture are clear and keep their size: the line leaves out the
@@ -382,11 +405,13 @@ def test_season_tab_active_line():
     layout has no auto width, so the line is the season's own label again in font_caps_line,
     whose letters are bars as wide as the letters of font_caps: as long as the text."""
     seasons = next(c for c in parse(ROOT / '1080i' / 'DialogVideoInfo.xml').iter('control') if c.get('id') == '5200')
-    controls = with_look(seasons).find('focusedlayout').findall('control')
+    controls = list(with_look(seasons).find('focusedlayout').iter('control'))
     assert not [c for c in controls if c.get('type') == 'image']
     lines = [c for c in controls if c.get('type') == 'label' and c.findtext('font') == 'font_caps_line']
-    assert sorted((c.findtext('textcolor'), c.findtext('visible')) for c in lines) == [
-        ('focus', 'Control.HasFocus(5200)'), ('state', '!Control.HasFocus(5200)')]
+    # the focus line in a group that fades with the focus (FocusFade)
+    shown = {c.findtext('textcolor'): c.findtext('visible') for c in lines}
+    group = next(g for g in controls if g.get('type') == 'group' and lines[0] in list(g))
+    assert shown == {'focus': None, 'state': '!Control.HasFocus(5200)'} and group.findtext('visible') == 'Control.HasFocus(5200)'
     text = [c for c in include('SeasonTab').iter('control') if c.get('type') == 'label']
     assert len(text) == 1
     text = text[0]
@@ -464,7 +489,10 @@ def test_no_dead_definitions():
             elif el.tag == 'include' and name and el.get('content') is None and path.name != 'Includes.xml':
                 # also passed by name (or as a param's default) to an include that has
                 # content="$PARAM[...]"
-                assert texts.count('>' + name + '<') + texts.count('content="' + name + '"') + \
+                # or picked by its end: content="MenuButton$PARAM[layer]" reaches MenuButtonfill
+                picked = any(name.startswith(head) and name != head
+                             for head in re.findall(r'(?:content="|>)(\w+)\$PARAM\[', texts))
+                assert picked or texts.count('>' + name + '<') + texts.count('content="' + name + '"') + \
                     texts.count('value="' + name + '"') + texts.count('default="' + name + '"') >= 1, name
     for png in (ROOT / 'media' / 'ui').glob('*.png'):
         assert 'ui/' + png.name in texts or png.name in texts, png.name
@@ -507,7 +535,7 @@ def test_button_rows_fit_buttons():
 
 
 def _menu_tab(tab_id):
-    menu = include('MainMenu')
+    menu = include('MainMenuEntries')
     call = next(c for c in menu.iter('include') if c.get('content') == 'MenuButton'
                 and any(p.get('value') == tab_id for p in c.findall('param')))
     return {p.get('name'): p.get('value') for p in call.findall('param')}
@@ -574,9 +602,9 @@ def test_system_facts_in_columns():
 def test_main_menu_entries_are_buttons():
     """The top menu: the focused entry is a filled accent button with dark text, the shown page
     a plate like a button's (surface_alt); no underline, no ◢. Padded for the glow (test_glow.py)."""
-    calls = [c for c in include('MainMenu').iter('include') if c.get('content') in ('TabButton', 'MenuButton')]
+    calls = [c for c in include('MainMenuEntries').iter('include') if c.get('content') in ('TabButton', 'MenuButton')]
     assert calls and all(c.get('content') == 'MenuButton' for c in calls)
-    button = include('MenuButton').find('.//control')
+    button = built('MenuButton', id='1', label='x')[0]
     assert button.find('texturefocus').text == 'ui/cut_btn_glow.png' and button.find('texturefocus').get('colordiffuse') == 'accent'
     assert button.find('alttexturefocus').text == 'ui/cut_btn_glow.png'
     assert button.find('alttexturenofocus').text == 'ui/cut_btn_fill_pad.png' and button.find('alttexturenofocus').get('colordiffuse') == 'surface_alt'
@@ -587,7 +615,7 @@ def test_main_menu_entries_are_buttons():
 
 def test_main_menu_focus_text_readable():
     """No fixed colour in the labels: the focus text colour must win on the accent fill."""
-    button = include('MenuButton').find('.//control')
+    button = include('MenuButtonfull').find('.//control')
     assert '[COLOR' not in button.findtext('label') and '[COLOR' not in button.findtext('altlabel')
 
 
@@ -934,7 +962,9 @@ def test_letter_case_lives_in_the_look():
 
 
 @pytest.mark.parametrize('name, look', [('PillButton', 'LookPillText'), ('SpotlightPillLook', 'LookPillText'),
-                                        ('TabButton', 'LookTabText'), ('MenuButton', 'LookMenuText')])
+                                        ('TabButtonfull', 'LookTabText'), ('TabButtonTwin', 'LookTabText'),
+                                        ('MenuButtonfull', 'LookMenuText'),
+                                        ('MenuButtonTwin', 'LookMenuText')])
 def test_button_text_is_look(name, look):
     """Label case, font and text colours of a button are the overlay's; id, on* and visible are not."""
     raw = next(el for p in layout_files() for el in parse(p).iter('include') if el.get('name') == name)

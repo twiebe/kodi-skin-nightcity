@@ -15,7 +15,8 @@ def _root():
 
 
 def _button():
-    return next(i for i in _root().iter('include') if any(p.get('value') == '1156' for p in i.findall('param')))
+    return next(i for i in _root().iter('include') if i.get('content') == 'PillButton'
+                and any(p.get('value') == '1156' for p in i.findall('param')))
 
 
 def _expressions():

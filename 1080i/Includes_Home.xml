@@ -495,8 +495,9 @@
     </include>
 
     <!-- The spotlight buttons as they are drawn: Play, Info and All, then the chevrons. The
-         plates and over them the fills, each layer a grouplist of its own with the same pills, so
-         each fill stands on its plate (SpotlightPill) -->
+         plates, over them the fills that fade with the focus, then the text, light or dark on the
+         fill; each layer a grouplist of its own with the same pills, so each stands on its plate
+         (SpotlightPill) -->
     <include name="SpotlightPills">
         <param name="play"/>
         <param name="info"/>
@@ -514,18 +515,20 @@
                 <itemgap>-4</itemgap>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[play]"/>
+                    <param name="textcolor" value="clear"/>
                     <param name="label" value="$PARAM[playlabel]"/>
                     <param name="layer" value="SpotlightPillPlate"/>
                     <param name="color" value="accent"/>
-                    <param name="textcolor" value="accent"/>
                 </include>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[info]"/>
+                    <param name="textcolor" value="clear"/>
                     <param name="label" value="$LOCALIZE[31011]"/>
                     <param name="layer" value="SpotlightPillPlate"/>
                 </include>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[all]"/>
+                    <param name="textcolor" value="clear"/>
                     <param name="label" value="$PARAM[alllabel]"/>
                     <param name="layer" value="SpotlightPillPlate"/>
                     <param name="visible" value="$PARAM[allvisible]"/>
@@ -541,22 +544,76 @@
                 <itemgap>-4</itemgap>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[play]"/>
+                    <param name="textcolor" value="clear"/>
                     <param name="label" value="$PARAM[playlabel]"/>
                     <param name="layer" value="SpotlightPillFill"/>
-                    <param name="textcolor" value="focus_text"/>
                 </include>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[info]"/>
+                    <param name="textcolor" value="clear"/>
                     <param name="label" value="$LOCALIZE[31011]"/>
                     <param name="layer" value="SpotlightPillFill"/>
-                    <param name="textcolor" value="focus_text"/>
                 </include>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[all]"/>
+                    <param name="textcolor" value="clear"/>
                     <param name="label" value="$PARAM[alllabel]"/>
                     <param name="layer" value="SpotlightPillFill"/>
                     <param name="visible" value="$PARAM[allvisible]"/>
+                </include>
+            </control>
+            <control type="grouplist">
+                <left>LookHeroPillsLeft</left>
+                <top>LookHeroPillsTop</top>
+                <width>1420</width>
+                <height>74</height>
+                <orientation>horizontal</orientation>
+                <itemgap>-4</itemgap>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[play]"/>
+                    <param name="textcolor" value="accent"/>
+                    <param name="label" value="$PARAM[playlabel]"/>
+                    <param name="layer" value="SpotlightPillText"/>
+                </include>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[info]"/>
+                    <param name="textcolor" value="text"/>
+                    <param name="label" value="$LOCALIZE[31011]"/>
+                    <param name="layer" value="SpotlightPillText"/>
+                </include>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[all]"/>
+                    <param name="textcolor" value="text"/>
+                    <param name="label" value="$PARAM[alllabel]"/>
+                    <param name="layer" value="SpotlightPillText"/>
+                    <param name="visible" value="$PARAM[allvisible]"/>
+                </include>
+            </control>
+            <control type="grouplist">
+                <left>LookHeroPillsLeft</left>
+                <top>LookHeroPillsTop</top>
+                <width>1420</width>
+                <height>74</height>
+                <orientation>horizontal</orientation>
+                <itemgap>-4</itemgap>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[play]"/>
                     <param name="textcolor" value="focus_text"/>
+                    <param name="label" value="$PARAM[playlabel]"/>
+                    <param name="layer" value="SpotlightPillTextFocus"/>
+                </include>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[info]"/>
+                    <param name="textcolor" value="focus_text"/>
+                    <param name="label" value="$LOCALIZE[31011]"/>
+                    <param name="layer" value="SpotlightPillTextFocus"/>
+                </include>
+                <include content="SpotlightPill">
+                    <param name="button" value="$PARAM[all]"/>
+                    <param name="textcolor" value="focus_text"/>
+                    <param name="label" value="$PARAM[alllabel]"/>
+                    <param name="layer" value="SpotlightPillTextFocus"/>
+                    <param name="visible" value="$PARAM[allvisible]"/>
                 </include>
             </control>
         </definition>
@@ -596,18 +653,45 @@
         <param name="button"/>
         <param name="color"/>
         <definition>
-            <animation effect="fade" start="100" end="0" time="0" condition="Control.HasFocus($PARAM[button])">Conditional</animation>
             <include content="LookButtonOutline">
                 <param name="color" value="$PARAM[color]"/>
             </include>
+            <include>SpotlightPillUnder</include>
         </definition>
     </include>
     <include name="SpotlightPillFill">
         <param name="button"/>
         <param name="color"/>
         <definition>
-            <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
             <include>LookButtonFillNoFocus</include>
+            <include>SpotlightPillUnder</include>
+            <include content="FocusFadeLayer">
+                <param name="button" value="$PARAM[button]"/>
+            </include>
+        </definition>
+    </include>
+    <!-- plate and fill draw no text and take no click: disabled, a button draws its plate
+         (texturenofocus) and its text in disabledcolor -->
+    <include name="SpotlightPillUnder">
+        <enable>false</enable>
+        <disabledcolor>clear</disabledcolor>
+    </include>
+    <!-- the text over them, light while the button has no focus, dark on its fill: a swap in
+         one frame, as Kodi swaps a button's text colour -->
+    <include name="SpotlightPillText">
+        <param name="button"/>
+        <param name="color"/>
+        <definition>
+            <animation effect="fade" start="100" end="0" time="0" condition="Control.HasFocus($PARAM[button])">Conditional</animation>
+            <texturenofocus/>
+        </definition>
+    </include>
+    <include name="SpotlightPillTextFocus">
+        <param name="button"/>
+        <param name="color"/>
+        <definition>
+            <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
+            <texturenofocus/>
         </definition>
     </include>
     <!-- Three small chevrons after the spotlight buttons, a step darker each to the right, like
@@ -1121,6 +1205,95 @@
                 <param name="top" value="390"/>
                 <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))"/>
             </include>
+            <!-- the tabs three times over each other: the lines of the shown tab, over them the
+                 focus lines that fade with the focus (TabButton layer), and the tabs Kodi moves
+                 over, which draw only their text -->
+            <control type="grouplist">
+                <left>54</left>
+                <top>424</top>
+                <width>1800</width>
+                <height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>24</itemgap>
+                <include content="TabButton">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="9771"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.1)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.1))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="9772"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.2)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.2))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.2))"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="9773"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.3)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.3))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.3))"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="9774"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.4)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.4))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.4))"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="9775"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.5)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.5))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.5))"/>
+                </include>
+            </control>
+            <control type="grouplist">
+                <left>54</left>
+                <top>424</top>
+                <width>1800</width>
+                <height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>24</itemgap>
+                <include content="TabButton">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="9771"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.1)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.1))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="9772"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.2)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.2))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.2))"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="9773"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.3)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.3))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.3))"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="9774"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.4)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.4))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.4))"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="9775"/>
+                    <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.5)]"/>
+                    <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.5))"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.5))"/>
+                </include>
+            </control>
             <control type="grouplist" id="9770">
                 <left>54</left>
                 <top>424</top>
@@ -1133,6 +1306,7 @@
                 <onleft>noop</onleft>
                 <onright>noop</onright>
                 <include content="TabButton">
+                    <param name="layer" value="label"/>
                     <param name="id" value="9771"/>
                     <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.1)]"/>
                     <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.1))"/>
@@ -1140,6 +1314,7 @@
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))"/>
                 </include>
                 <include content="TabButton">
+                    <param name="layer" value="label"/>
                     <param name="id" value="9772"/>
                     <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.2)]"/>
                     <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.2))"/>
@@ -1147,6 +1322,7 @@
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.2))"/>
                 </include>
                 <include content="TabButton">
+                    <param name="layer" value="label"/>
                     <param name="id" value="9773"/>
                     <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.3)]"/>
                     <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.3))"/>
@@ -1154,6 +1330,7 @@
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.3))"/>
                 </include>
                 <include content="TabButton">
+                    <param name="layer" value="label"/>
                     <param name="id" value="9774"/>
                     <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.4)]"/>
                     <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.4))"/>
@@ -1161,6 +1338,7 @@
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.4))"/>
                 </include>
                 <include content="TabButton">
+                    <param name="layer" value="label"/>
                     <param name="id" value="9775"/>
                     <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.5)]"/>
                     <param name="active" value="String.IsEqual(Window(Home).Property(nc.search),Window(Home).Property(nc.search.recent.5))"/>
@@ -1267,7 +1445,16 @@
         <ondown>9050</ondown>
     </include>
 
+    <!-- The top menu. Its entries three times over each other (MenuButton layer): the plate of the
+         shown page, the fill that fades with the focus, and the entries Kodi moves over, which
+         draw only their text -->
     <include name="MainMenu">
+        <include content="MainMenuLayer">
+            <param name="layer" value="plate"/>
+        </include>
+        <include content="MainMenuLayer">
+            <param name="layer" value="fill"/>
+        </include>
         <control type="grouplist" id="9100">
             <left>LookMenuLeft</left>
             <top>12</top>
@@ -1276,6 +1463,7 @@
             <orientation>horizontal</orientation>
             <itemgap>-20</itemgap>
             <include>LookMenuAlign</include>
+            <include>QuickMenuFade</include>
             <!-- the menu wraps around over the icon next to the clock, which remembers where the
                  focus came from (Back in the quick menu returns there) -->
             <onleft>SetProperty(nc.quick.from,$INFO[System.CurrentControlId],home)</onleft>
@@ -1286,23 +1474,53 @@
             <onright>9109</onright>
             <onup>noop</onup>
             <include>HomePageDown</include>
-            <include>QuickMenuFade</include>
+            <include content="MainMenuEntries">
+                <param name="layer" value="label"/>
+            </include>
+        </control>
+    </include>
+    <include name="MainMenuLayer">
+        <param name="layer"/>
+        <definition>
+            <!-- the same place as 9100 -->
+            <control type="grouplist">
+                <left>LookMenuLeft</left>
+                <top>12</top>
+                <width>LookMenuWidth</width>
+                <height>64</height>
+                <orientation>horizontal</orientation>
+                <itemgap>-20</itemgap>
+                <include>LookMenuAlign</include>
+                <include>QuickMenuFade</include>
+                <include content="MainMenuEntries">
+                    <param name="layer" value="$PARAM[layer]"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="MainMenuEntries">
+        <param name="layer"/>
+        <definition>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9111"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9112"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9113"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
             </include>
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9101"/>
                 <param name="label" value="$LOCALIZE[31006]"/>
                 <param name="active" value="String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)"/>
@@ -1311,6 +1529,7 @@
                 <param name="visible" value="$EXP[PageShownHome]"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9115"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
@@ -1318,6 +1537,7 @@
                 <param name="visible" value="$EXP[PageShownMovies] + $EXP[PageShownHome]"/>
             </include>
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9102"/>
                 <param name="label" value="$LOCALIZE[31030]"/>
                 <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),movies)"/>
@@ -1328,12 +1548,14 @@
                 <param name="visible" value="!Skin.HasSetting(nc.menu.hide.movies)"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9116"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
                 <param name="visible" value="$EXP[PageShownShows] + [$EXP[PageShownHome] | $EXP[PageShownMovies]]"/>
             </include>
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9103"/>
                 <param name="label" value="$LOCALIZE[31031]"/>
                 <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),shows)"/>
@@ -1344,6 +1566,7 @@
                 <param name="visible" value="!Skin.HasSetting(nc.menu.hide.shows)"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9119"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
@@ -1351,6 +1574,7 @@
             </include>
             <!-- music: only with music in the library -->
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9107"/>
                 <param name="label" value="$LOCALIZE[31405]"/>
                 <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),music)"/>
@@ -1361,6 +1585,7 @@
                 <param name="visible" value="!Skin.HasSetting(nc.menu.hide.music) + Library.HasContent(music)"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9121"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
@@ -1368,6 +1593,7 @@
             </include>
             <!-- music videos: only with music videos in the video library -->
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9120"/>
                 <param name="label" value="$LOCALIZE[31482]"/>
                 <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),musicvideos)"/>
@@ -1377,12 +1603,14 @@
                 <param name="visible" value="$EXP[PageShownMusicVideos]"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9117"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
                 <param name="visible" value="$EXP[PageShownSearch] + [$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownMusicVideos]]"/>
             </include>
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9104"/>
                 <param name="label" value="$LOCALIZE[31032]"/>
                 <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),search)"/>
@@ -1391,11 +1619,12 @@
                 <param name="visible" value="!Skin.HasSetting(nc.menu.hide.search)"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9114"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
             </include>
-        </control>
+            </definition>
     </include>
 
     <!-- Three dots in the accent with their glow, on the card of Kodi's More... at the end of a
@@ -1789,6 +2018,125 @@
         <!-- font of the tab labels -->
         <param name="font" default="font_caps"/>
         <definition>
+            <!-- the tabs three times over each other: the lines of the shown tab, over them the
+                 focus lines that fade with the focus (TabButton layer), and the tabs Kodi moves
+                 over, which draw only their text -->
+            <control type="grouplist">
+                <left>$PARAM[left]</left>
+                <top>0</top>
+                <width>1500</width>
+                <height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>0</itemgap>
+                <include content="TabGap">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="$PARAM[base]41"/>
+                </include>
+                <include content="GenreTab">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="$PARAM[base]31"/>
+                    <param name="n" value="1"/>
+                    <param name="prop" value="$PARAM[prop]"/>
+                    <param name="font" value="$PARAM[font]"/>
+                </include>
+                <include content="TabGap">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="$PARAM[base]42"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.$PARAM[prop].2.label))"/>
+                </include>
+                <include content="GenreTab">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="$PARAM[base]32"/>
+                    <param name="n" value="2"/>
+                    <param name="prop" value="$PARAM[prop]"/>
+                    <param name="font" value="$PARAM[font]"/>
+                </include>
+                <include content="TabGap">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="$PARAM[base]43"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.$PARAM[prop].3.label))"/>
+                </include>
+                <include content="GenreTab">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="$PARAM[base]33"/>
+                    <param name="n" value="3"/>
+                    <param name="prop" value="$PARAM[prop]"/>
+                    <param name="font" value="$PARAM[font]"/>
+                </include>
+                <include content="TabGap">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="$PARAM[base]44"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="$PARAM[base]34"/>
+                    <param name="label" value="$PARAM[picklabel]"/>
+                    <param name="active" value="!String.IsEmpty(Window(Home).Property(nc.$PARAM[prop].id)) + !String.IsEqual(Window(Home).Property(nc.$PARAM[prop].id),Window(Home).Property(nc.$PARAM[prop].1.id)) + !String.IsEqual(Window(Home).Property(nc.$PARAM[prop].id),Window(Home).Property(nc.$PARAM[prop].2.id)) + !String.IsEqual(Window(Home).Property(nc.$PARAM[prop].id),Window(Home).Property(nc.$PARAM[prop].3.id))"/>
+                    <param name="font" value="$PARAM[font]"/>
+                </include>
+                <include content="TabGap">
+                    <param name="layer" value="plate"/>
+                    <param name="id" value="$PARAM[base]45"/>
+                </include>
+            </control>
+            <control type="grouplist">
+                <left>$PARAM[left]</left>
+                <top>0</top>
+                <width>1500</width>
+                <height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>0</itemgap>
+                <include content="TabGap">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="$PARAM[base]41"/>
+                </include>
+                <include content="GenreTab">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="$PARAM[base]31"/>
+                    <param name="n" value="1"/>
+                    <param name="prop" value="$PARAM[prop]"/>
+                    <param name="font" value="$PARAM[font]"/>
+                </include>
+                <include content="TabGap">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="$PARAM[base]42"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.$PARAM[prop].2.label))"/>
+                </include>
+                <include content="GenreTab">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="$PARAM[base]32"/>
+                    <param name="n" value="2"/>
+                    <param name="prop" value="$PARAM[prop]"/>
+                    <param name="font" value="$PARAM[font]"/>
+                </include>
+                <include content="TabGap">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="$PARAM[base]43"/>
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.$PARAM[prop].3.label))"/>
+                </include>
+                <include content="GenreTab">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="$PARAM[base]33"/>
+                    <param name="n" value="3"/>
+                    <param name="prop" value="$PARAM[prop]"/>
+                    <param name="font" value="$PARAM[font]"/>
+                </include>
+                <include content="TabGap">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="$PARAM[base]44"/>
+                </include>
+                <include content="TabButton">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="$PARAM[base]34"/>
+                    <param name="label" value="$PARAM[picklabel]"/>
+                    <param name="active" value="!String.IsEmpty(Window(Home).Property(nc.$PARAM[prop].id)) + !String.IsEqual(Window(Home).Property(nc.$PARAM[prop].id),Window(Home).Property(nc.$PARAM[prop].1.id)) + !String.IsEqual(Window(Home).Property(nc.$PARAM[prop].id),Window(Home).Property(nc.$PARAM[prop].2.id)) + !String.IsEqual(Window(Home).Property(nc.$PARAM[prop].id),Window(Home).Property(nc.$PARAM[prop].3.id))"/>
+                    <param name="font" value="$PARAM[font]"/>
+                </include>
+                <include content="TabGap">
+                    <param name="layer" value="fill"/>
+                    <param name="id" value="$PARAM[base]45"/>
+                </include>
+            </control>
             <control type="grouplist" id="$PARAM[base]30">
                 <left>$PARAM[left]</left>
                 <top>0</top>
@@ -1801,38 +2149,46 @@
                 <onup>$PARAM[up]</onup>
                 <ondown>$PARAM[list]</ondown>
                 <include content="TabGap">
+                    <param name="layer" value="label"/>
                     <param name="id" value="$PARAM[base]41"/>
                 </include>
                 <include content="GenreTab">
+                    <param name="layer" value="label"/>
                     <param name="id" value="$PARAM[base]31"/>
                     <param name="n" value="1"/>
                     <param name="prop" value="$PARAM[prop]"/>
                     <param name="font" value="$PARAM[font]"/>
                 </include>
                 <include content="TabGap">
+                    <param name="layer" value="label"/>
                     <param name="id" value="$PARAM[base]42"/>
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.$PARAM[prop].2.label))"/>
                 </include>
                 <include content="GenreTab">
+                    <param name="layer" value="label"/>
                     <param name="id" value="$PARAM[base]32"/>
                     <param name="n" value="2"/>
                     <param name="prop" value="$PARAM[prop]"/>
                     <param name="font" value="$PARAM[font]"/>
                 </include>
                 <include content="TabGap">
+                    <param name="layer" value="label"/>
                     <param name="id" value="$PARAM[base]43"/>
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.$PARAM[prop].3.label))"/>
                 </include>
                 <include content="GenreTab">
+                    <param name="layer" value="label"/>
                     <param name="id" value="$PARAM[base]33"/>
                     <param name="n" value="3"/>
                     <param name="prop" value="$PARAM[prop]"/>
                     <param name="font" value="$PARAM[font]"/>
                 </include>
                 <include content="TabGap">
+                    <param name="layer" value="label"/>
                     <param name="id" value="$PARAM[base]44"/>
                 </include>
                 <include content="TabButton">
+                    <param name="layer" value="label"/>
                     <param name="id" value="$PARAM[base]34"/>
                     <param name="label" value="$PARAM[picklabel]"/>
                     <param name="active" value="!String.IsEmpty(Window(Home).Property(nc.$PARAM[prop].id)) + !String.IsEqual(Window(Home).Property(nc.$PARAM[prop].id),Window(Home).Property(nc.$PARAM[prop].1.id)) + !String.IsEqual(Window(Home).Property(nc.$PARAM[prop].id),Window(Home).Property(nc.$PARAM[prop].2.id)) + !String.IsEqual(Window(Home).Property(nc.$PARAM[prop].id),Window(Home).Property(nc.$PARAM[prop].3.id))"/>
@@ -1840,6 +2196,7 @@
                     <param name="font" value="$PARAM[font]"/>
                 </include>
                 <include content="TabGap">
+                    <param name="layer" value="label"/>
                     <param name="id" value="$PARAM[base]45"/>
                 </include>
             </control>
@@ -1851,8 +2208,10 @@
         <param name="n"/>
         <param name="prop"/>
         <param name="font"/>
+        <param name="layer" default="full"/>
         <definition>
             <include content="TabButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="$PARAM[id]"/>
                 <param name="font" value="$PARAM[font]"/>
                 <param name="label" value="$INFO[Window(Home).Property(nc.$PARAM[prop].$PARAM[n].label)]"/>
@@ -1903,6 +2262,9 @@
                 <height>190</height>
                 <include>LookTileFocus</include>
                 <visible>$PARAM[focused] + Control.HasFocus(9601)</visible>
+                <include content="FocusFadeFill">
+                    <param name="focused" value="Control.HasFocus(9601)"/>
+                </include>
             </control>
             <control type="label">
                 <left>46</left>
@@ -1913,6 +2275,19 @@
                 <textcolor>$PARAM[numcolor]</textcolor>
                 <selectedcolor>$PARAM[numcolor]</selectedcolor>
                 <label>0$INFO[ListItem.CurrentItem]</label>
+                <include>FocusFadeTextOut</include>
+            </control>
+            <control type="label">
+                <left>46</left>
+                <top>34</top>
+                <width>$PARAM[textwidth]</width>
+                <height>32</height>
+                <font>font_num</font>
+                <textcolor>focus_text</textcolor>
+                <selectedcolor>focus_text</selectedcolor>
+                <label>0$INFO[ListItem.CurrentItem]</label>
+                <visible>$PARAM[focused] + Control.HasFocus(9601)</visible>
+                <include>FocusFadeTextIn</include>
             </control>
             <control type="label">
                 <left>46</left>
@@ -1926,6 +2301,22 @@
                 <include content="LookLabelCase">
                     <param name="text" value="$INFO[ListItem.Label]"/>
                 </include>
+                <include>FocusFadeTextOut</include>
+            </control>
+            <control type="label">
+                <left>46</left>
+                <top>68</top>
+                <width>$PARAM[textwidth]</width>
+                <height>72</height>
+                <font>font_caps</font>
+                <wrapmultiline>true</wrapmultiline>
+                <textcolor>focus_text</textcolor>
+                <selectedcolor>focus_text</selectedcolor>
+                <include content="LookLabelCase">
+                    <param name="text" value="$INFO[ListItem.Label]"/>
+                </include>
+                <visible>$PARAM[focused] + Control.HasFocus(9601)</visible>
+                <include>FocusFadeTextIn</include>
             </control>
             <control type="label">
                 <left>46</left>
@@ -1937,6 +2328,20 @@
                 <selectedcolor>$PARAM[subcolor]</selectedcolor>
                 <scroll>$PARAM[focused] + Control.HasFocus(9601)</scroll>
                 <label>$INFO[ListItem.Label2]</label>
+                <include>FocusFadeTextOut</include>
+            </control>
+            <control type="label">
+                <left>46</left>
+                <top>144</top>
+                <width>$PARAM[subwidth]</width>
+                <height>32</height>
+                <font>font_tiny</font>
+                <textcolor>focus_text</textcolor>
+                <selectedcolor>focus_text</selectedcolor>
+                <scroll>$PARAM[focused] + Control.HasFocus(9601)</scroll>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>$PARAM[focused] + Control.HasFocus(9601)</visible>
+                <include>FocusFadeTextIn</include>
             </control>
         </definition>
     </include>
@@ -1994,9 +2399,6 @@
                             <param name="glowwidth" value="356"/>
                             <param name="textwidth" value="290"/>
                             <param name="subwidth" value="296"/>
-                            <param name="numcolor" value="$VAR[SystemTileNumColor]"/>
-                            <param name="color" value="$VAR[SystemTileColor]"/>
-                            <param name="subcolor" value="$VAR[SystemTileSubColor]"/>
                         </include>
                     </control>
                 </focusedlayout>
@@ -2387,6 +2789,9 @@
                 <height>152</height>
                 <include>LookTileFocus</include>
                 <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+                <include content="FocusFadeFill">
+                    <param name="focused" value="Control.HasFocus($PARAM[list])"/>
+                </include>
             </control>
             <control type="group">
                 <animation effect="fade" start="100" end="40" time="0" condition="String.IsEmpty(ListItem.Property(can))">Conditional</animation>
@@ -2397,7 +2802,7 @@
                     <height>40</height>
                     <aspectratio>keep</aspectratio>
                     <texture colordiffuse="text_dim">$INFO[ListItem.Icon]</texture>
-                    <visible>![$PARAM[focused] + Control.HasFocus($PARAM[list])]</visible>
+                    <include>FocusFadeTextOut</include>
                 </control>
                 <control type="image">
                     <left>18</left>
@@ -2407,6 +2812,7 @@
                     <aspectratio>keep</aspectratio>
                     <texture colordiffuse="focus_text">$INFO[ListItem.Icon]</texture>
                     <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+                    <include>FocusFadeTextIn</include>
                 </control>
                 <control type="label">
                     <left>64</left>
@@ -2418,7 +2824,7 @@
                     <font>font_num_small</font>
                     <textcolor>state_text</textcolor>
                     <label>$INFO[ListItem.Label2]</label>
-                    <visible>![$PARAM[focused] + Control.HasFocus($PARAM[list])]</visible>
+                    <include>FocusFadeTextOut</include>
                 </control>
                 <control type="label">
                     <left>64</left>
@@ -2431,6 +2837,7 @@
                     <textcolor>focus_text</textcolor>
                     <label>$INFO[ListItem.Label2]</label>
                     <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+                    <include>FocusFadeTextIn</include>
                 </control>
                 <control type="textbox">
                     <left>16</left>
@@ -2442,7 +2849,7 @@
                     <include content="LookLabelCase">
                         <param name="text" value="$INFO[ListItem.Label]"/>
                     </include>
-                    <visible>![$PARAM[focused] + Control.HasFocus($PARAM[list])]</visible>
+                    <include>FocusFadeTextOut</include>
                 </control>
                 <control type="textbox">
                     <left>16</left>
@@ -2455,6 +2862,7 @@
                         <param name="text" value="$INFO[ListItem.Label]"/>
                     </include>
                     <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+                    <include>FocusFadeTextIn</include>
                 </control>
             </control>
         </definition>
@@ -2478,6 +2886,9 @@
                 <height>92</height>
                 <include>LookTileFocus</include>
                 <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+                <include content="FocusFadeFill">
+                    <param name="focused" value="Control.HasFocus($PARAM[list])"/>
+                </include>
             </control>
             <control type="image">
                 <left>16</left>
@@ -2486,7 +2897,7 @@
                 <height>28</height>
                 <aspectratio>keep</aspectratio>
                 <texture colordiffuse="text_dim">$INFO[ListItem.Icon]</texture>
-                <visible>![$PARAM[focused] + Control.HasFocus($PARAM[list])]</visible>
+                <include>FocusFadeTextOut</include>
             </control>
             <control type="image">
                 <left>16</left>
@@ -2496,6 +2907,7 @@
                 <aspectratio>keep</aspectratio>
                 <texture colordiffuse="focus_text">$INFO[ListItem.Icon]</texture>
                 <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+                <include>FocusFadeTextIn</include>
             </control>
             <control type="label">
                 <left>54</left>
@@ -2508,7 +2920,7 @@
                 <include content="LookLabelCase">
                     <param name="text" value="$INFO[ListItem.Label]"/>
                 </include>
-                <visible>![$PARAM[focused] + Control.HasFocus($PARAM[list])]</visible>
+                <include>FocusFadeTextOut</include>
             </control>
             <control type="label">
                 <left>54</left>
@@ -2522,6 +2934,7 @@
                     <param name="text" value="$INFO[ListItem.Label]"/>
                 </include>
                 <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+                <include>FocusFadeTextIn</include>
             </control>
         </definition>
     </include>

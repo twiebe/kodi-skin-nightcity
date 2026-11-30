@@ -110,9 +110,13 @@ def test_every_card_is_cut():
     assert sorted(c.findtext('visible') for c in art) == ['!$PARAM[focused]', '$PARAM[focused]']
     plates = [c for c in card.iter('control') if c.findtext('texture') == 'ui/white.png']
     assert plates and all(c.find('texture').get('diffuse') == '$PARAM[mask]' for c in plates)
-    frames = {c.findtext('visible'): c.find('texture').get('colordiffuse')
-              for c in card.iter('control') if c.findtext('texture') == 'ui/cut.png'}
-    assert frames == {'$PARAM[focused]': 'focus', '[$PARAM[current]] + ![$PARAM[focused]]': 'focus'}
+    # the focus frame in a group of its own that fades with the focus (FocusFade), the frame of the
+    # current card beside it; each Look include draws both, the other one never shows
+    groups = [g for g in card.iter('control') if g.get('type') == 'group' and g.findtext('visible') == '$PARAM[focused]']
+    faded = {c.findtext('visible') for g in groups for c in g.iter('control') if c.findtext('texture') == 'ui/cut.png'}
+    frames = {c.findtext('visible') for c in card.iter('control') if c.findtext('texture') == 'ui/cut.png'}
+    assert faded == {'true', 'false'}
+    assert frames == {'true', 'false', '[$PARAM[current]] + ![$PARAM[focused]]'}
 
 
 DOG_EAR = 22  # px, legs of the unwatched mark

@@ -82,6 +82,9 @@
                         <height>76</height>
                         <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
                         <visible>Control.HasFocus(50)</visible>
+                        <include content="FocusFadeFill">
+                            <param name="focused" value="Control.HasFocus(50)"/>
+                        </include>
                     </control>
                     <control type="label">
                         <left>20</left>
@@ -92,6 +95,18 @@
                         <textcolor>$VAR[MusicRowFocusAccent]</textcolor>
                         <selectedcolor>$VAR[MusicRowFocusAccent]</selectedcolor>
                         <label>$VAR[MusicNavMark]</label>
+                        <include>FocusFadeTextIn</include>
+                    </control>
+                    <control type="label">
+                        <left>20</left>
+                        <width>40</width>
+                        <height>56</height>
+                        <aligny>center</aligny>
+                        <font>font_label</font>
+                        <textcolor>state_text</textcolor>
+                        <selectedcolor>state_text</selectedcolor>
+                        <label>$VAR[MusicNavMark]</label>
+                        <include>FocusFadeTextOut</include>
                     </control>
                     <control type="label">
                         <left>76</left>
@@ -103,6 +118,19 @@
                         <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
                         <scroll>Control.HasFocus(50)</scroll>
                         <label>$VAR[MusicTrackTitle]</label>
+                        <include>FocusFadeTextIn</include>
+                    </control>
+                    <control type="label">
+                        <left>76</left>
+                        <width>708</width>
+                        <height>56</height>
+                        <aligny>center</aligny>
+                        <font>font_label</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <scroll>Control.HasFocus(50)</scroll>
+                        <label>$VAR[MusicTrackTitle]</label>
+                        <include>FocusFadeTextOut</include>
                     </control>
                     <control type="label">
                         <left>800</left>
@@ -114,6 +142,19 @@
                         <textcolor>$VAR[LibraryFocusColor]</textcolor>
                         <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
                         <label>$VAR[MusicNavRight]</label>
+                        <include>FocusFadeTextIn</include>
+                    </control>
+                    <control type="label">
+                        <left>800</left>
+                        <width>420</width>
+                        <height>56</height>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>font_small</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$VAR[MusicNavRight]</label>
+                        <include>FocusFadeTextOut</include>
                     </control>
                 </control>
             </focusedlayout>

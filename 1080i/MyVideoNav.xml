@@ -52,15 +52,32 @@
                         <height>76</height>
                         <include>LookListFocus</include>
                         <visible>Control.HasFocus(50)</visible>
+                        <include content="FocusFadeFill">
+                            <param name="focused" value="Control.HasFocus(50)"/>
+                        </include>
                     </control>
-                    <include content="LibraryRow">
-                        <param name="color" value="$VAR[LibraryFocusColor]"/>
-                        <param name="mute" value="$VAR[LibraryFocusColor]"/>
-                        <param name="mark" value="$VAR[LibraryFocusColor]"/>
-                        <param name="tag" value="$VAR[LibraryRowTag]"/>
-                        <param name="tagtext" value="$VAR[LibraryRowTagText]"/>
-                        <param name="scroll" value="Control.HasFocus(50)"/>
-                    </include>
+                    <!-- the row in the colours of the focus, swapped at once for one in the rest
+                         colours when the fill fades out (FocusFadeTextIn) -->
+                    <control type="group">
+                        <include>FocusFadeTextIn</include>
+                        <include content="LibraryRow">
+                            <param name="color" value="$VAR[LibraryFocusColor]"/>
+                            <param name="mute" value="$VAR[LibraryFocusColor]"/>
+                            <param name="mark" value="$VAR[LibraryFocusColor]"/>
+                            <param name="tag" value="$VAR[LibraryRowTag]"/>
+                            <param name="tagtext" value="$VAR[LibraryRowTagText]"/>
+                            <param name="scroll" value="Control.HasFocus(50)"/>
+                        </include>
+                    </control>
+                    <control type="group">
+                        <include>FocusFadeTextOut</include>
+                        <!-- as the row without the list's focus: the rest colour of its $VAR -->
+                        <include content="LibraryRow">
+                            <param name="color" value="text"/>
+                            <param name="mute" value="text"/>
+                            <param name="mark" value="text"/>
+                        </include>
+                    </control>
                 </control>
             </focusedlayout>
             <itemlayout width="1310" height="56">
@@ -113,6 +130,9 @@
                         <height>76</height>
                         <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
                         <visible>Control.HasFocus(50)</visible>
+                        <include content="FocusFadeFill">
+                            <param name="focused" value="Control.HasFocus(50)"/>
+                        </include>
                     </control>
                     <control type="label">
                         <left>20</left>
@@ -123,6 +143,18 @@
                         <textcolor>$VAR[LibraryFocusColor]</textcolor>
                         <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
                         <label>$VAR[LibraryMark]</label>
+                        <include>FocusFadeTextIn</include>
+                    </control>
+                    <control type="label">
+                        <left>20</left>
+                        <width>40</width>
+                        <height>56</height>
+                        <aligny>center</aligny>
+                        <font>font_label</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$VAR[LibraryMark]</label>
+                        <include>FocusFadeTextOut</include>
                     </control>
                     <control type="label">
                         <left>64</left>
@@ -134,6 +166,19 @@
                         <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
                         <scroll>Control.HasFocus(50)</scroll>
                         <label>$VAR[VideoNavLabel]</label>
+                        <include>FocusFadeTextIn</include>
+                    </control>
+                    <control type="label">
+                        <left>64</left>
+                        <width>880</width>
+                        <height>56</height>
+                        <aligny>center</aligny>
+                        <font>font_label</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <scroll>Control.HasFocus(50)</scroll>
+                        <label>$VAR[VideoNavLabel]</label>
+                        <include>FocusFadeTextOut</include>
                     </control>
                     <control type="label">
                         <left>960</left>
@@ -145,6 +190,19 @@
                         <textcolor>$VAR[LibraryFocusColor]</textcolor>
                         <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
                         <label>$VAR[LibraryRight]</label>
+                        <include>FocusFadeTextIn</include>
+                    </control>
+                    <control type="label">
+                        <left>960</left>
+                        <width>260</width>
+                        <height>56</height>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>font_small</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$VAR[LibraryRight]</label>
+                        <include>FocusFadeTextOut</include>
                     </control>
                 </control>
             </focusedlayout>
@@ -326,6 +384,84 @@
                 <param name="poster" value="$VAR[VideoNavTitlePoster]"/>
             </include>
         </control>
+        <!-- the plates of the buttons of 9070 and over them their fills, which fade with the focus
+             (PillButtonTwin): twins with their text and visibility, in the same place -->
+        <control type="grouplist">
+            <left>1421</left>
+            <top>709</top>
+            <width>459</width>
+            <height>354</height>
+            <orientation>vertical</orientation>
+            <align>right</align>
+            <itemgap>-4</itemgap>
+            <visible>$EXP[VideoNavLibrary]</visible>
+            <include content="PillButtonTwin">
+                <param name="button" value="9071"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9071)]"/>
+                <param name="visible" value="Control.IsVisible(9071)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9072"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9072)]"/>
+                <param name="visible" value="Control.IsVisible(9072)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9073"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9073)]"/>
+                <param name="visible" value="Control.IsVisible(9073)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9074"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(9074)]"/>
+                <param name="visible" value="Control.IsVisible(9074)"/>
+                <param name="width" value="459"/>
+            </include>
+        </control>
+        <control type="grouplist">
+            <left>1421</left>
+            <top>709</top>
+            <width>459</width>
+            <height>354</height>
+            <orientation>vertical</orientation>
+            <align>right</align>
+            <itemgap>-4</itemgap>
+            <visible>$EXP[VideoNavLibrary]</visible>
+            <include content="PillButtonTwin">
+                <param name="button" value="9071"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9071)]"/>
+                <param name="visible" value="Control.IsVisible(9071)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9072"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9072)]"/>
+                <param name="visible" value="Control.IsVisible(9072)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9073"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9073)]"/>
+                <param name="visible" value="Control.IsVisible(9073)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="9074"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(9074)]"/>
+                <param name="visible" value="Control.IsVisible(9074)"/>
+                <param name="width" value="459"/>
+            </include>
+        </control>
         <control type="grouplist" id="9070">
             <left>1421</left>
             <top>709</top>
@@ -343,12 +479,14 @@
             <visible>$EXP[VideoNavLibrary]</visible>
             <!-- the plugin's sort methods in turn, as the library's pill turns through its sorts -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9071"/>
                 <param name="width" value="459"/>
                 <param name="label" value="$LOCALIZE[31116]: $INFO[Container.SortMethod]"/>
                 <param name="onclick" value="Container.NextSortMethod"/>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9072"/>
                 <param name="width" value="459"/>
                 <param name="label" value="$VAR[VideoNavDirectionLabel]"/>
@@ -356,6 +494,7 @@
             </include>
             <!-- to the posters, whose menu is Kodi's above: the focus goes to its view button -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9073"/>
                 <param name="width" value="459"/>
                 <param name="label" value="$LOCALIZE[31500]: $LOCALIZE[31501]"/>
@@ -364,6 +503,7 @@
             </include>
             <!-- what a row shows (scripts/nightcity.py lib_details), for the library of the content -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="9074"/>
                 <param name="width" value="459"/>
                 <param name="label" value="$LOCALIZE[31602]: $VAR[LibraryDetailsLabel]"/>

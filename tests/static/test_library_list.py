@@ -86,7 +86,9 @@ def test_a_row_names_the_title_and_the_chosen_details():
     base = parse(ROOT / '1080i' / 'Includes_Base.xml')
     row = next(i for i in base.iter('include') if i.get('name') == 'LibraryRow')
     for layout in rows:
-        assert [i.get('content') for i in layout.iter('include') if i.get('content')] == ['LibraryRow']
+        # the focused layout twice: in the colours of the focus and in the rest ones (FocusFadeTextIn)
+        rows = [i.get('content') for i in layout.iter('include') if i.get('content') == 'LibraryRow']
+        assert rows == ['LibraryRow'] * (2 if layout.tag == 'focusedlayout' else 1)
         labels = ' '.join(c.findtext('label') or '' for c in row.iter('control'))
         assert '$INFO[ListItem.Label]' in labels
         assert '$VAR[LibraryRowYear]' in labels  # the tags: tests/static/test_library_details.py

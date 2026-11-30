@@ -194,9 +194,11 @@ def test_main_menu_fits(confuse_root, lang):
     """Every entry of the top menu, shown at once, with the gaps between them: within the list."""
     font_name, offset = look_font(confuse_root, 'LookMenuText')
     texts = strings(confuse_root, lang)
-    menu = next(el for el in parse(confuse_root / '1080i' / 'Includes_Home.xml').iter('include') if el.get('name') == 'MainMenu')
+    home = parse(confuse_root / '1080i' / 'Includes_Home.xml')
+    menu = next(el for el in home.iter('include') if el.get('name') == 'MainMenu')
     group = next(g for g in menu.iter('control') if g.get('id') == '9100')
-    items = [inc for inc in group.findall('include') if inc.get('content') in ('MenuButton', 'TabGap')]
+    entries = next(el for el in home.iter('include') if el.get('name') == 'MainMenuEntries').find('definition')
+    items = [inc for inc in entries.findall('include') if inc.get('content') in ('MenuButton', 'TabGap')]
     widths = []
     for inc in items:
         p = params(inc)

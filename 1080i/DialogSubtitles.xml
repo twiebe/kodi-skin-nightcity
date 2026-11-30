@@ -39,7 +39,7 @@
                 <top>96</top>
                 <width>440</width>
                 <height>620</height>
-                <scrolltime>200</scrolltime>
+                <scrolltime tween="quadratic">200</scrolltime>
                 <onright>120</onright>
                 <ondown>160</ondown>
                 <itemlayout width="420" height="52">
@@ -71,6 +71,9 @@
                             <height>72</height>
                             <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
                             <visible>Control.HasFocus(150)</visible>
+                            <include content="FocusFadeFill">
+                                <param name="focused" value="Control.HasFocus(150)"/>
+                            </include>
                         </control>
                         <control type="label">
                             <left>16</left>
@@ -91,7 +94,7 @@
                 <top>96</top>
                 <width>1080</width>
                 <height>700</height>
-                <scrolltime>200</scrolltime>
+                <scrolltime tween="quadratic">200</scrolltime>
                 <onleft>150</onleft>
                 <itemlayout width="1060" height="52">
                     <!-- the item 10 px in: its glow reaches past it -->
@@ -122,6 +125,9 @@
                             <height>72</height>
                             <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
                             <visible>Control.HasFocus(120)</visible>
+                            <include content="FocusFadeFill">
+                                <param name="focused" value="Control.HasFocus(120)"/>
+                            </include>
                         </control>
                         <control type="label">
                             <left>16</left>

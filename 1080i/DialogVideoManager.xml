@@ -25,7 +25,7 @@
                 <width>980</width>
                 <height>580</height>
                 <onright>9000</onright>
-                <scrolltime>200</scrolltime>
+                <scrolltime tween="quadratic">200</scrolltime>
                 <itemlayout width="960" height="56">
                     <!-- the item 10 px in: its glow reaches past it -->
                     <control type="group">
@@ -55,6 +55,9 @@
                             <height>76</height>
                             <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
                             <visible>Control.HasFocus(50)</visible>
+                            <include content="FocusFadeFill">
+                                <param name="focused" value="Control.HasFocus(50)"/>
+                            </include>
                         </control>
                         <control type="label">
                             <left>20</left>

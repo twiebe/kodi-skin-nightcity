@@ -83,15 +83,32 @@
                     <height>76</height>
                     <include>LookListFocus</include>
                     <visible>Control.HasFocus(5000)</visible>
+                    <include content="FocusFadeFill">
+                        <param name="focused" value="Control.HasFocus(5000)"/>
+                    </include>
                 </control>
-                <include content="LibraryRow">
-                    <param name="color" value="$VAR[LibraryGridFocusColor]"/>
-                    <param name="mute" value="$VAR[LibraryGridFocusColor]"/>
-                    <param name="mark" value="$VAR[LibraryGridFocusColor]"/>
-                    <param name="tag" value="$VAR[LibraryRowTag]"/>
-                    <param name="tagtext" value="$VAR[LibraryRowTagText]"/>
-                    <param name="scroll" value="Control.HasFocus(5000)"/>
-                </include>
+                <!-- the row in the colours of the focus, swapped at once for one in the rest
+                     colours when the fill fades out (FocusFadeTextIn) -->
+                <control type="group">
+                    <include>FocusFadeTextIn</include>
+                    <include content="LibraryRow">
+                        <param name="color" value="$VAR[LibraryGridFocusColor]"/>
+                        <param name="mute" value="$VAR[LibraryGridFocusColor]"/>
+                        <param name="mark" value="$VAR[LibraryGridFocusColor]"/>
+                        <param name="tag" value="$VAR[LibraryRowTag]"/>
+                        <param name="tagtext" value="$VAR[LibraryRowTagText]"/>
+                        <param name="scroll" value="Control.HasFocus(5000)"/>
+                    </include>
+                </control>
+                <control type="group">
+                    <include>FocusFadeTextOut</include>
+                    <!-- as the row without the list's focus: the rest colour of its $VAR -->
+                    <include content="LibraryRow">
+                        <param name="color" value="text"/>
+                        <param name="mute" value="text"/>
+                        <param name="mark" value="text"/>
+                    </include>
+                </control>
             </focusedlayout>
             <content target="videos" sortby="$VAR[LibrarySortMethod]" sortorder="$VAR[LibrarySortDirection]">$VAR[LibraryPath]</content>
         </control>
@@ -121,6 +138,96 @@
             <texturesliderbar colordiffuse="text_mute">ui/white.png</texturesliderbar>
             <texturesliderbarfocus colordiffuse="text_mute">ui/white.png</texturesliderbarfocus>
         </control>
+        <!-- the plates of the buttons of 5100 and over them their fills, which fade with the focus
+             (PillButtonTwin): twins with their text and visibility, in the same place -->
+        <control type="grouplist">
+            <left>1421</left>
+            <top>709</top>
+            <width>459</width>
+            <height>354</height>
+            <orientation>vertical</orientation>
+            <align>right</align>
+            <itemgap>-4</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="5101"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(5101)]"/>
+                <param name="visible" value="Control.IsVisible(5101)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="5102"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(5102)]"/>
+                <param name="visible" value="Control.IsVisible(5102)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="5103"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(5103)]"/>
+                <param name="visible" value="Control.IsVisible(5103)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="5104"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(5104)]"/>
+                <param name="visible" value="Control.IsVisible(5104)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="5105"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(5105)]"/>
+                <param name="visible" value="Control.IsVisible(5105)"/>
+                <param name="width" value="459"/>
+            </include>
+        </control>
+        <control type="grouplist">
+            <left>1421</left>
+            <top>709</top>
+            <width>459</width>
+            <height>354</height>
+            <orientation>vertical</orientation>
+            <align>right</align>
+            <itemgap>-4</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="5101"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(5101)]"/>
+                <param name="visible" value="Control.IsVisible(5101)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="5102"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(5102)]"/>
+                <param name="visible" value="Control.IsVisible(5102)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="5103"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(5103)]"/>
+                <param name="visible" value="Control.IsVisible(5103)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="5104"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(5104)]"/>
+                <param name="visible" value="Control.IsVisible(5104)"/>
+                <param name="width" value="459"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="5105"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(5105)]"/>
+                <param name="visible" value="Control.IsVisible(5105)"/>
+                <param name="width" value="459"/>
+            </include>
+        </control>
         <control type="grouplist" id="5100">
             <left>1421</left>
             <top>709</top>
@@ -136,6 +243,7 @@
             <onup>noop</onup>
             <ondown>noop</ondown>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="5101"/>
                 <onfocus>SetProperty(nc.lib.menu,5101,home)</onfocus>
                 <param name="onfocus" value="NotifyAll(nightcity,lib_bar:prepare)"/>
@@ -152,6 +260,7 @@
                 <onclick>NotifyAll(nightcity,lib_bar:changed)</onclick>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="5102"/>
                 <onfocus>SetProperty(nc.lib.menu,5102,home)</onfocus>
                 <param name="width" value="459"/>
@@ -162,6 +271,7 @@
             </include>
             <!-- posters or list, for the shown library: a toggle, OK flips it -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="5103"/>
                 <onfocus>SetProperty(nc.lib.menu,5103,home)</onfocus>
                 <param name="width" value="459"/>
@@ -176,6 +286,7 @@
             <!-- by watched state, genre, resolution, dynamic range, audio and studio (scripts/nightcity.py
                  lib_filter): the dialog builds the grid's path, the header names the choice -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="5104"/>
                 <onfocus>SetProperty(nc.lib.menu,5104,home)</onfocus>
                 <param name="width" value="459"/>
@@ -186,6 +297,7 @@
             <!-- what a row of the list shows, for the shown library (scripts/nightcity.py lib_details);
                  the posters have no rows -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="5105"/>
                 <onfocus>SetProperty(nc.lib.menu,5105,home)</onfocus>
                 <param name="width" value="459"/>

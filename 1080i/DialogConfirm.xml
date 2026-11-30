@@ -33,6 +33,62 @@
                 <midtexture colordiffuse="accent">ui/white.png</midtexture>
                 <info>System.Progressbar</info>
             </control>
+            <!-- the buttons' plates, and over them their fills, which fade with the focus
+                 (PillButtonTwin): the same row three times, the buttons draw only their text -->
+            <control type="grouplist">
+                <left>30</left>
+                <top>326</top>
+                <width>940</width>
+                <height>74</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>4</itemgap>
+                <include content="PillButtonTwin">
+                    <param name="button" value="11"/>
+                    <param name="layer" value="plate"/>
+                    <param name="label" value="$INFO[Control.GetLabel(11)]"/>
+                    <param name="visible" value="!String.IsEmpty(Control.GetLabel(11))"/>
+                </include>
+                <include content="PillButtonTwin">
+                    <param name="button" value="10"/>
+                    <param name="layer" value="plate"/>
+                    <param name="label" value="$INFO[Control.GetLabel(10)]"/>
+                    <param name="visible" value="!String.IsEmpty(Control.GetLabel(10))"/>
+                </include>
+                <include content="PillButtonTwin">
+                    <param name="button" value="12"/>
+                    <param name="layer" value="plate"/>
+                    <param name="label" value="$INFO[Control.GetLabel(12)]"/>
+                    <param name="visible" value="!String.IsEmpty(Control.GetLabel(12))"/>
+                </include>
+            </control>
+            <control type="grouplist">
+                <left>30</left>
+                <top>326</top>
+                <width>940</width>
+                <height>74</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>4</itemgap>
+                <include content="PillButtonTwin">
+                    <param name="button" value="11"/>
+                    <param name="layer" value="fill"/>
+                    <param name="label" value="$INFO[Control.GetLabel(11)]"/>
+                    <param name="visible" value="!String.IsEmpty(Control.GetLabel(11))"/>
+                </include>
+                <include content="PillButtonTwin">
+                    <param name="button" value="10"/>
+                    <param name="layer" value="fill"/>
+                    <param name="label" value="$INFO[Control.GetLabel(10)]"/>
+                    <param name="visible" value="!String.IsEmpty(Control.GetLabel(10))"/>
+                </include>
+                <include content="PillButtonTwin">
+                    <param name="button" value="12"/>
+                    <param name="layer" value="fill"/>
+                    <param name="label" value="$INFO[Control.GetLabel(12)]"/>
+                    <param name="visible" value="!String.IsEmpty(Control.GetLabel(12))"/>
+                </include>
+            </control>
             <control type="grouplist" id="9000">
                 <left>30</left>
                 <top>326</top>
@@ -46,18 +102,21 @@
                     <param name="label" value=""/>
                     <param name="width" value="auto"/>
                     <param name="visible" value="!String.IsEmpty(Control.GetLabel(11))"/>
+                    <param name="layer" value="label"/>
                 </include>
                 <include content="Button">
                     <param name="id" value="10"/>
                     <param name="label" value=""/>
                     <param name="width" value="auto"/>
                     <param name="visible" value="!String.IsEmpty(Control.GetLabel(10))"/>
+                    <param name="layer" value="label"/>
                 </include>
                 <include content="Button">
                     <param name="id" value="12"/>
                     <param name="label" value=""/>
                     <param name="width" value="auto"/>
                     <param name="visible" value="!String.IsEmpty(Control.GetLabel(12))"/>
+                    <param name="layer" value="label"/>
                 </include>
             </control>
         </control>

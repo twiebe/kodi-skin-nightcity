@@ -309,7 +309,11 @@ def test_chapters_button_looks_unfocused_while_a_key_is_in_its_panel():
     for tag in ('alttexturefocus', 'alttexturenofocus'):
         alt = button.find(tag)
         assert (alt.text, alt.get('colordiffuse')) == ('ui/cut_btn_fill_pad.png', 'surface_alt'), tag
-    assert button.find('texturefocus').text == 'ui/cut_btn_glow.png'
+    # the focus fill is its twin's, which also waits for `inside` to end (FocusFadeLayer when)
+    assert not (button.findtext('texturefocus') or '').strip()
+    fill = [c for c in load(OSD).iter('control') if c.get('type') == 'button' and not c.get('id')
+            and any('Control.HasFocus(608)' in (a.get('condition') or '') for a in c.findall('animation'))]
+    assert fill and all('![' + inside + ']' in a.get('condition') for c in fill for a in c.findall('animation'))
     assert button.findtext('focusedcolor') == '$VAR[ChaptersFocusText]'
     assert _variable('ChaptersFocusText') == [(inside, 'text'), (None, 'focus_text')]
     assert _actions(button, 'altclick') == _actions(button, 'onclick')[:1]
