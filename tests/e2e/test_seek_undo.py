@@ -10,7 +10,7 @@ from test_playback import playing  # noqa: F401
 
 pytestmark = pytest.mark.e2e
 
-ARMED = 'Player.HasPerformedSeek(3) + !String.IsEmpty(Window(Home).Property(nc.undo.time))'
+ARMED = '!String.IsEmpty(Window(Home).Property(nc.undo.time)) + Player.HasPerformedSeek(30)'
 
 
 def _secs():
@@ -56,6 +56,8 @@ def test_back_later_stops(playing):
     _started()
     _seek_to(300)
     wait_for(ARMED, timeout=5)
-    wait_for('!Player.HasPerformedSeek(3)', timeout=6)
+    # 3 s after the video played on again
+    wait_for('String.IsEmpty(Window(Home).Property(nc.undo.wait))', timeout=5)
+    wait_for('String.IsEmpty(Window(Home).Property(nc.undo.time))', timeout=4)
     key('back')
     wait_for('!Player.HasMedia', timeout=5)

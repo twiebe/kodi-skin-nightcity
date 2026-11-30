@@ -3935,25 +3935,53 @@ def _seek(time_ms, offset_ms):
 
 @pytest.fixture
 def seek_state():
-    nightcity.SEEK_UNDO.update(at=0.0, undoing=0.0)
+    nightcity.SEEK_UNDO.update(seen=None, until=0.0, undoing=0.0)
     yield
-    nightcity.SEEK_UNDO.update(at=0.0, undoing=0.0)
+    nightcity.SEEK_UNDO.update(seen=None, until=0.0, undoing=0.0)
 
 
-def test_seek_notice_keeps_where_the_jump_started(seek_state):
-    """A jump (a chapter, a big step, a seek) arms undo: Back within 3 s goes back to where the
-    first jump of a run started; every jump of the run starts the 3 s again."""
+def test_seek_notice_arms_at_once_and_waits_for_the_video(seek_state):
+    """A jump arms undo at once; the countdown waits while the video caches or has not moved on
+    from where the jump landed, then runs 3 s."""
     home = FakeHome()
     nightcity.seek_notice(home, _seek(754000, 600000), 100.0)   # 2:34 -> 12:34
     assert home.props['nc.undo.time'] == '154.000'
-    first = home.props['nc.undo.n']
-    nightcity.seek_notice(home, _seek(1354000, 600000), 102.5)  # one more, within 3 s
+    assert home.props['nc.undo.wait'] == '1' and 'nc.undo.n' not in home.props
+    nightcity.seek_tick(home, 101.0, True, False, 750.0)         # the server is slow
+    nightcity.seek_tick(home, 104.0, False, False, 750.0)        # in, from the key frame before
+    nightcity.seek_tick(home, 104.5, False, False, 750.1)        # not playing yet
+    assert home.props['nc.undo.wait'] == '1'
+    nightcity.seek_tick(home, 105.0, False, False, 750.4)        # plays: the countdown starts
+    assert 'nc.undo.wait' not in home.props and home.props['nc.undo.n'] == '1'
+    nightcity.seek_tick(home, 107.9, False, False, 753.3)
     assert home.props['nc.undo.time'] == '154.000'
-    assert home.props['nc.undo.n'] != first
-    nightcity.seek_notice(home, _seek(1324000, -30000), 105.0)  # 2.5 s after the last: same run
+    nightcity.seek_tick(home, 108.0, False, False, 753.4)        # ran out
+    assert not any(k.startswith('nc.undo.') for k in home.props)
+
+
+def test_a_run_of_jumps_keeps_its_start_and_restarts_the_countdown(seek_state):
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0)
+    nightcity.seek_tick(home, 100.2, False, False, 754.0)
+    nightcity.seek_tick(home, 100.5, False, False, 754.5)
+    nightcity.seek_notice(home, _seek(1354000, 600000), 102.0)  # one more within the countdown
+    assert home.props['nc.undo.time'] == '154.000' and home.props['nc.undo.wait'] == '1'
+    nightcity.seek_tick(home, 103.6, False, False, 1354.0)       # its countdown has not started
     assert home.props['nc.undo.time'] == '154.000'
-    nightcity.seek_notice(home, _seek(4300000, 600000), 109.0)  # 4 s later: a new run
+    assert home.props['nc.undo.time'] == '154.000'
+    nightcity.seek_tick(home, 104.0, False, False, 1354.5)
+    assert home.props['nc.undo.n'] == '2'
+    nightcity.seek_tick(home, 107.0, False, False, 1357.5)
+    assert 'nc.undo.time' not in home.props
+    nightcity.seek_notice(home, _seek(4300000, 600000), 109.0)  # a new run
     assert home.props['nc.undo.time'] == '3700.000'
+
+
+def test_seek_tick_counts_down_at_once_when_paused(seek_state):
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0)
+    nightcity.seek_tick(home, 100.1, False, True, 754.0)
+    assert 'nc.undo.wait' not in home.props
 
 
 def test_seek_notice_ignores_a_seek_to_nowhere(seek_state):

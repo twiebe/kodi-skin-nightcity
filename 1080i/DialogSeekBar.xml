@@ -9,7 +9,7 @@
     <zorder>0</zorder>
     <visible>Window.IsActive(fullscreenvideo)</visible>
     <visible>!Window.IsActive(sliderdialog)</visible>
-    <visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Player.ShowTime | Window.IsActive(fullscreeninfo) | Window.IsActive(videoosd) | Window.IsActive(1141) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric)</visible>
+    <visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Player.ShowTime | Window.IsActive(fullscreeninfo) | Window.IsActive(videoosd) | Window.IsActive(1141) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric) | $EXP[SeekUndo]</visible>
     <!-- the OSD left with the chapter panel: its plot and title stay hidden until this dialog,
          closing after the OSD, is gone (OSDChaptersShown, Includes_Player.xml) -->
     <onunload>ClearProperty(nc.osd.leave,home)</onunload>
@@ -64,10 +64,11 @@
             <param name="label" value="$VAR[HintSeekBar]"/>
             <param name="visible" value="!$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)"/>
         </include>
-        <!-- in its place for 3 s after a jump: Back goes back (SeekUndo, Includes_Player.xml).
-             Brighter than a hint and shown with the hints switched off too: it says what Back
-             does now. The bar below runs out in the 3 s; a jump in between shows the other bar
-             (nc.undo.n odd or even), whose shrink starts anew -->
+        <!-- in its place after a jump: Back goes back (SeekUndo, Includes_Player.xml). Brighter
+             than a hint and shown with the hints switched off too: it says what Back does now.
+             The bar below stands full until the video plays again (nc.undo.wait), then runs out
+             in 3 s; each start shows the other running bar (nc.undo.n odd or even), whose shrink
+             starts anew -->
         <control type="group" id="491">
             <top>1030</top>
             <visible>$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)</visible>
@@ -90,7 +91,7 @@
                 <width>240</width>
                 <height>3</height>
                 <texture colordiffuse="accent">ui/white.png</texture>
-                <visible>Integer.IsOdd(Window(Home).Property(nc.undo.n))</visible>
+                <visible>String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.IsOdd(Window(Home).Property(nc.undo.n))</visible>
                 <animation effect="zoom" start="100,100" end="0,100" center="auto" time="3000">Visible</animation>
             </control>
             <control type="image">
@@ -99,8 +100,16 @@
                 <width>240</width>
                 <height>3</height>
                 <texture colordiffuse="accent">ui/white.png</texture>
-                <visible>Integer.IsEven(Window(Home).Property(nc.undo.n))</visible>
+                <visible>String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.IsEven(Window(Home).Property(nc.undo.n))</visible>
                 <animation effect="zoom" start="100,100" end="0,100" center="auto" time="3000">Visible</animation>
+            </control>
+            <control type="image">
+                <left>840</left>
+                <top>38</top>
+                <width>240</width>
+                <height>3</height>
+                <texture colordiffuse="accent">ui/white.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(nc.undo.wait))</visible>
             </control>
         </control>
     </controls>

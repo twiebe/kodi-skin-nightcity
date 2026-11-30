@@ -2107,15 +2107,20 @@ def player_notice(home, method):
             home.clearProperty('nc.seg.hide.' + kind)
 
 
-# Undo of a jump in the video: a chapter, a big step or a seek arms it for SEEK_UNDO_SECS (Kodi's
-# Player.HasPerformedSeek(3) in the skin: Back then goes back, Custom_1158_PlayerBack.xml). A run of
-# jumps, each less than SEEK_UNDO_SECS after the one before, goes back to where its first started.
-# nc.undo.time is that point in seconds; nc.undo.n changes with every jump (the hint's countdown
-# starts again, DialogSeekBar.xml).
+# Undo of a jump in the video: a chapter, a big step or a seek arms it at once (nc.undo.time, the
+# point before the jump in seconds; Back then goes back, Custom_1158_PlayerBack.xml). The
+# SEEK_UNDO_SECS to decide start once the video plays again (seek_tick): a slow server may take
+# seconds to send it. Meanwhile nc.undo.wait is set (the hint's bar stands full,
+# DialogSeekBar.xml); nc.undo.n changes when the countdown starts (the bar runs out anew). A jump
+# while undo is armed is part of the same run: Back goes back to where its first started.
 SEEK_UNDO_SECS = 3
-SEEK_UNDO_KEYS = ('nc.undo.time', 'nc.undo.n')
-# when the last jump came; when the undo's own seek was asked for (Kodi tells of it as of any)
-SEEK_UNDO = {'at': 0.0, 'undoing': 0.0}
+SEEK_UNDO_KEYS = ('nc.undo.time', 'nc.undo.wait', 'nc.undo.n')
+# the play time first seen after the last jump, not caching (Kodi's OnSeek names the time asked
+# for, the video goes on from the key frame before it); when its countdown ends; when the undo's
+# own seek was asked for (Kodi tells of it as of any)
+SEEK_UNDO = {'seen': None, 'until': 0.0, 'undoing': 0.0}
+# the video plays again once its time moved this far from there
+SEEK_UNDO_MOVED = 0.3
 
 
 def _now():
@@ -2131,11 +2136,12 @@ def _time_ms(t):
 def seek_forget(home):
     for key in SEEK_UNDO_KEYS:
         home.clearProperty(key)
-    SEEK_UNDO['at'] = 0.0
+    SEEK_UNDO['until'] = 0.0
 
 
 def seek_notice(home, data, now):
-    """Kodi's Player.OnSeek (DATA: its JSON) at NOW: the point before the jump, for Back."""
+    """Kodi's Player.OnSeek (DATA: its JSON) at NOW: the point before the jump, for Back; the
+    countdown waits until the video plays again (seek_tick)."""
     player = (data or {}).get('player') or {}
     try:
         time_ms, offset_ms = _time_ms(player['time']), _time_ms(player['seekoffset'])
@@ -2146,15 +2152,50 @@ def seek_notice(home, data, now):
         return
     if not offset_ms:
         return
-    if now - SEEK_UNDO['at'] > SEEK_UNDO_SECS or not home.getProperty('nc.undo.time'):
+    if not home.getProperty('nc.undo.time'):
         origin = max(0, time_ms - offset_ms) / 1000.0
         home.setProperty('nc.undo.time', '{:.3f}'.format(origin))
-    SEEK_UNDO['at'] = now
-    home.setProperty('nc.undo.n', str(int(home.getProperty('nc.undo.n') or 0) + 1))
+    SEEK_UNDO['seen'], SEEK_UNDO['until'] = None, 0.0
+    home.setProperty('nc.undo.wait', '1')
+
+
+def seek_tick(home, now, caching, paused, playtime):
+    """Every few frames while undo is armed: start the countdown once the video plays again (no
+    longer caching and its time moving, or paused), end undo once it ran out."""
+    if not home.getProperty('nc.undo.time'):
+        return
+    if home.getProperty('nc.undo.wait'):
+        if caching or playtime is None:
+            SEEK_UNDO['seen'] = None
+            return
+        if SEEK_UNDO['seen'] is None:
+            SEEK_UNDO['seen'] = playtime
+        if paused or abs(playtime - SEEK_UNDO['seen']) >= SEEK_UNDO_MOVED:
+            home.clearProperty('nc.undo.wait')
+            home.setProperty('nc.undo.n', str(int(home.getProperty('nc.undo.n') or 0) + 1))
+            SEEK_UNDO['until'] = now + SEEK_UNDO_SECS
+    elif now >= SEEK_UNDO['until']:
+        seek_forget(home)
+
+
+def seek_watch(monitor, stop):
+    """The service's thread for seek_tick: idle unless undo is armed."""
+    import xbmc
+    home = _home()
+    player = xbmc.Player()
+    while not stop.is_set() and not monitor.waitForAbort(0.05):
+        if not home.getProperty('nc.undo.time'):
+            continue
+        try:
+            playtime = player.getTime()
+        except RuntimeError:  # nothing plays
+            playtime = None
+        seek_tick(home, _now(), xbmc.getCondVisibility('Player.Caching'),
+                  xbmc.getCondVisibility('Player.Paused'), playtime)
 
 
 def seek_undo():
-    """Back within SEEK_UNDO_SECS of a jump (Custom_1158_PlayerBack.xml): back to where it started."""
+    """Back while undo is armed (Custom_1158_PlayerBack.xml): back to where the jump started."""
     import xbmc
     home = _home()
     origin = home.getProperty('nc.undo.time')
@@ -4300,6 +4341,7 @@ def service(*first):
     _run('home_keymap', [])
     run_command('combo', [])
     threading.Thread(target=hero_watch, args=(monitor, stop), daemon=True).start()
+    threading.Thread(target=seek_watch, args=(monitor, stop), daemon=True).start()
     version = home.getProperty('nc.service.version')
     while not monitor.waitForAbort(1):
         update_seen(home, version, xbmc.getInfoLabel('System.AddonVersion({})'.format(started)))

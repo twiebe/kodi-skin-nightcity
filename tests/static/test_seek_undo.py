@@ -4,7 +4,7 @@ The seek bar dialog says so at the bottom, with a bar that runs out in the 3 s."
 from conftest import ROOT, parse
 from navigation import load
 
-ARMED = 'Player.HasPerformedSeek(3) + !String.IsEmpty(Window(Home).Property(nc.undo.time))'
+ARMED = '!String.IsEmpty(Window(Home).Property(nc.undo.time)) + Player.HasPerformedSeek(30)'
 
 
 def test_back_over_the_video_undoes_a_jump_or_stops():
@@ -30,14 +30,21 @@ def test_seek_bar_names_the_undo_and_counts_down():
     assert visible == ['$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)']
     label = next(c for c in hint.iter('control') if c.get('type') == 'label').findtext('label')
     assert label.endswith('[COLOR accent]$LOCALIZE[31762][/COLOR] $LOCALIZE[31812][/UPPERCASE]')
-    # two bars, one for odd and one for even jumps: each jump shows the other, whose shrink starts anew
+    # full while the video has not played on yet; then two bars, one for odd and one for even
+    # starts: each start shows the other, whose shrink starts anew
     bars = [c for c in hint.iter('control') if c.get('type') == 'image']
+    wait = "String.IsEmpty(Window(Home).Property(nc.undo.wait))"
     assert [b.findtext('visible') for b in bars] == [
-        'Integer.IsOdd(Window(Home).Property(nc.undo.n))', 'Integer.IsEven(Window(Home).Property(nc.undo.n))']
-    for bar in bars:
+        wait + ' + Integer.IsOdd(Window(Home).Property(nc.undo.n))',
+        wait + ' + Integer.IsEven(Window(Home).Property(nc.undo.n))', '!' + wait]
+    for bar in bars[:2]:
         anim = bar.find('animation')
         assert anim.text == 'Visible' and anim.get('effect') == 'zoom'
         assert (anim.get('start'), anim.get('end'), anim.get('time')) == ('100,100', '0,100', '3000')
+    assert bars[2].find('animation') is None
+    # the seek bar dialog stays while undo is armed
+    window = parse(ROOT / '1080i' / 'DialogSeekBar.xml')
+    assert any(v.text.endswith(' | $EXP[SeekUndo]') for v in window.findall('visible'))
     exp = {e.get('name'): e.text for e in parse(ROOT / '1080i' / 'Includes_Player.xml').iter('expression')}
     assert exp['SeekUndo'] == ARMED
 
