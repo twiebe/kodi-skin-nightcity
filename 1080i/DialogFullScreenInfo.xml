@@ -4,7 +4,13 @@
 <window>
     <depth>DepthOSD</depth>
     <animation effect="fade" time="150">WindowOpen</animation>
-    <animation effect="fade" time="150">WindowClose</animation>
+    <!-- counts as visible as long as the seek bar dialog closes (300 ms, DialogSeekBar.xml), so
+         its remaining time does not come up in place of "ends at" while both fade out; the
+         second effect changes nothing on screen -->
+    <animation type="WindowClose">
+        <effect type="fade" start="100" end="0" time="WindowFadeTime"/>
+        <effect type="fade" start="100" end="100" time="300"/>
+    </animation>
     <controls>
         <control type="grouplist">
             <left>64</left>

@@ -10,6 +10,9 @@
     <visible>Window.IsActive(fullscreenvideo)</visible>
     <visible>!Window.IsActive(sliderdialog)</visible>
     <visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Player.ShowTime | Window.IsActive(fullscreeninfo) | Window.IsActive(videoosd) | Window.IsActive(1141) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric)</visible>
+    <!-- the OSD left with the chapter panel: its plot and title stay hidden until this dialog,
+         closing after the OSD, is gone (OSDChaptersShown, Includes_Player.xml) -->
+    <onunload>ClearProperty(nc.osd.leave,home)</onunload>
     <animation effect="fade" time="150">WindowOpen</animation>
     <!-- closing is the opening backwards: what plays (PlayerFade) fades out first, the controls
          and the seek line PlayerFadeStep later; 300 ms in all, as Kodi drops keys while the OSD
@@ -51,7 +54,7 @@
                 <font>font_num</font>
                 <textcolor>text_dim</textcolor>
                 <label>-$INFO[Player.TimeRemaining]</label>
-                <visible>!Window.IsVisible(videoosd) + !Window.IsActive(fullscreeninfo)</visible>
+                <visible>!Window.IsVisible(videoosd) + !Window.IsVisible(fullscreeninfo)</visible>
             </control>
         </control>
         <!-- over the bare video the player keys (scripts/nightcity.py PLAYER_KEYS): "↓ controls
@@ -59,7 +62,7 @@
         <include content="LevelHint">
             <param name="id" value="490"/>
             <param name="label" value="$VAR[HintSeekBar]"/>
-            <param name="visible" value="!Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)"/>
+            <param name="visible" value="!Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)"/>
         </include>
     </controls>
 </window>

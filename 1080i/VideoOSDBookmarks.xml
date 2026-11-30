@@ -110,6 +110,8 @@
             <ondown condition="VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)">Dialog.Close(videobookmarks,true)</ondown>
             <ondown condition="VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)">ActivateWindow(1141)</ondown>
             <ondown condition="!VideoPlayer.Content(movies) + !VideoPlayer.Content(episodes)">noop</ondown>
+            <!-- what the panel covers stays hidden while the OSD leaves with it (OSDChaptersShown) -->
+            <onback>SetProperty(nc.osd.leave,1,home)</onback>
             <onback>Dialog.Close(videobookmarks,true)</onback>
             <onback>Dialog.Close(videoosd)</onback>
         </control>
