@@ -23,13 +23,14 @@ def test_panel_hides_while_a_row_is_open(panel):
         assert part in visible, (panel, visible)
 
 
-CAST_SHOWN = 'Window.IsActive(1141) | [Window.IsVisible(1141) + !Window.IsActive(videoosd)]'
+CAST_SHOWN = 'Window.IsActive(1141) | !String.IsEmpty(Window(Home).Property(nc.osd.dim))'
 
 
 def test_cast_row_leaving_with_the_osd_keeps_the_osd_hidden():
     """A person opened from the cast row closes the row and the OSD at once. A closing dialog is
     no longer active, so what the row hides (plot, title, cover, the controls) faded in again
-    while the OSD faded out. Hidden while the row is visible and the OSD goes with it."""
+    while the OSD faded out, twice, for Kodi runs the two closes a frame apart. Hidden while the
+    chain's dim is set, which the click sets before both closes."""
     exp = {e.get('name'): e.text for e in parse(ROOT / '1080i' / 'Includes_Player.xml').iter('expression')}
     assert exp['OSDCastShown'] == CAST_SHOWN
     for name in ('VideoOSD.xml', 'Includes_Player.xml'):
