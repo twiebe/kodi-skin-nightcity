@@ -161,10 +161,11 @@
          its own (an image of a list's focused layout, or a twin under a button, FocusFadeLayer)
          and the label stays on the button at full strength. Kodi switches a label's colour in one
          frame: where dark text stands on the fill, the fill starts at FocusFadeFloor, so the text
-         is never dark on dark or light on cyan (about 3:1 at the least). -->
+         is never dark on dark or light on cyan (about 4:1 at the least, also on the top menu with
+         no plate under its fill). -->
     <constant name="FocusFadeIn">120</constant>
     <constant name="FocusFadeOut">100</constant>
-    <constant name="FocusFadeFloor">40</constant>
+    <constant name="FocusFadeFloor">60</constant>
 
     <!-- A highlight without text on it (a card's frame and glow, a tab's line) in a list's focused
          layout: Kodi focuses the layout anew on each move and draws the layout it left while its

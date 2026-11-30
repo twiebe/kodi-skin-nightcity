@@ -36,7 +36,7 @@ def animations(el, kinds):
 def test_times_are_short():
     """In about 120 ms, out about 100: longer feels slow on a remote."""
     assert ms('FocusFadeIn') == 120 and ms('FocusFadeOut') == 100
-    assert 30 <= ms('FocusFadeFloor') <= 50
+    assert 55 <= ms('FocusFadeFloor') <= 70
 
 
 def test_focus_animations_only_fade():
