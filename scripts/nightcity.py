@@ -2108,7 +2108,7 @@ def player_notice(home, method):
 
 
 # Undo of a jump in the video: a chapter, a big step or a seek arms it for SEEK_UNDO_SECS (Kodi's
-# Player.HasPerformedSeek(3) in the skin: Back then goes back, Timers.xml nc_player_back). A run of
+# Player.HasPerformedSeek(3) in the skin: Back then goes back, Custom_1158_PlayerBack.xml). A run of
 # jumps, each less than SEEK_UNDO_SECS after the one before, goes back to where its first started.
 # nc.undo.time is that point in seconds; nc.undo.n changes with every jump (the hint's countdown
 # starts again, DialogSeekBar.xml).
@@ -2154,7 +2154,7 @@ def seek_notice(home, data, now):
 
 
 def seek_undo():
-    """Back within SEEK_UNDO_SECS of a jump (Timers.xml nc_player_back): back to where it started."""
+    """Back within SEEK_UNDO_SECS of a jump (Custom_1158_PlayerBack.xml): back to where it started."""
     import xbmc
     home = _home()
     origin = home.getProperty('nc.undo.time')
@@ -2462,19 +2462,19 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
     </mouse>
   </music>
   <!-- over the bare video Back stops it (Kodi: Fullscreen, the video ran on behind the menus),
-       through the skin (nc.player.back, Timers.xml nc_player_back): less than 3 s after a jump it
-       goes back to where the jump started instead (seek_undo);
+       through the skin (Custom_1158_PlayerBack.xml): less than 3 s after a jump it goes back to
+       where the jump started instead (seek_undo);
        held it stops as in Kodi, escape too (Kodi: Back held, out of the video). With the player
        keys switched on (PLAYER_KEYS) also Up, Down and OK -->
   <fullscreenvideo>
     <keyboard>
-      <backspace>SetProperty(nc.player.back,1,home)</backspace>
-      <browser_back>SetProperty(nc.player.back,1,home)</browser_back>
-      <escape>SetProperty(nc.player.back,1,home)</escape>
+      <backspace>ActivateWindow(1158)</backspace>
+      <browser_back>ActivateWindow(1158)</browser_back>
+      <escape>ActivateWindow(1158)</escape>
       <escape mod="longpress">Stop</escape>
 @@KEYBOARD@@    </keyboard>
     <remote>
-      <back>SetProperty(nc.player.back,1,home)</back>
+      <back>ActivateWindow(1158)</back>
 @@REMOTE@@    </remote>
   </fullscreenvideo>
 @@SETTINGS@@</keymap>

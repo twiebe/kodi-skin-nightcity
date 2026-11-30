@@ -7,19 +7,17 @@ from navigation import load
 ARMED = 'Player.HasPerformedSeek(3) + !String.IsEmpty(Window(Home).Property(nc.undo.time))'
 
 
-def _timer(name):
-    return next(t for t in parse(ROOT / '1080i' / 'Timers.xml').iter('timer') if t.findtext('name') == name)
-
-
 def test_back_over_the_video_undoes_a_jump_or_stops():
-    timer = _timer('nc_player_back')
-    assert timer.findtext('start') == '!String.IsEmpty(Window(Home).Property(nc.player.back))'
-    assert timer.findtext('stop') == 'true'
-    assert [(a.get('condition'), a.text) for a in timer.findall('onstop')] == [
-        (None, 'ClearProperty(nc.player.back,home)'),
-        (ARMED, 'NotifyAll(nightcity,seek_undo)'),
-        ('![' + ARMED + ']', 'PlayerControl(Stop)'),
+    """A dialog that closes at once, not a skin timer: Kodi looks at those every half second only."""
+    window = parse(ROOT / '1080i' / 'Custom_1158_PlayerBack.xml')
+    assert window.get('id') == '1158' and window.get('type') == 'dialog'
+    assert [(a.get('condition'), a.text) for a in window.findall('onload')] == [
+        ('$EXP[SeekUndo]', 'NotifyAll(nightcity,seek_undo)'),
+        ('!$EXP[SeekUndo]', 'PlayerControl(Stop)'),
+        (None, 'Dialog.Close(1158,true)'),
     ]
+    timers = (ROOT / '1080i' / 'Timers.xml').read_text(encoding='utf-8')
+    assert 'nc.player.back' not in timers
 
 
 def test_seek_bar_names_the_undo_and_counts_down():

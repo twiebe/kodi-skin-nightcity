@@ -631,16 +631,4 @@
         <onstart>SetProperty(nc.shows.kept12,"$INFO[Skin.String(nc.shows.slot12.path)]",home)</onstart>
     </timer>
     <!-- end: custom rows -->
-    <!-- Back over the bare video (the skin's keymap, scripts/nightcity.py BACK_KEYMAP): less than
-         3 s after a jump back to where it started (SeekUndo, Includes_Player.xml; seek_undo),
-         else Stop. Kodi reads timer conditions as they are: SeekUndo written out -->
-    <timer>
-        <name>nc_player_back</name>
-        <description>Undo a jump in the video with Back, else stop</description>
-        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.player.back))</start>
-        <stop>true</stop>
-        <onstop>ClearProperty(nc.player.back,home)</onstop>
-        <onstop condition="Player.HasPerformedSeek(3) + !String.IsEmpty(Window(Home).Property(nc.undo.time))">NotifyAll(nightcity,seek_undo)</onstop>
-        <onstop condition="![Player.HasPerformedSeek(3) + !String.IsEmpty(Window(Home).Property(nc.undo.time))]">PlayerControl(Stop)</onstop>
-    </timer>
 </timers>

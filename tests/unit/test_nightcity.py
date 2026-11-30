@@ -3991,12 +3991,12 @@ def test_seek_undo_is_forgotten_when_the_file_changes(seek_state):
 
 
 def test_back_keymap_back_over_the_bare_video_asks_for_undo_first():
-    """Back over the bare video goes to the skin (nc.player.back, the timer nc_player_back in
-    Timers.xml): back to where a jump started when one was less than 3 s ago, else Stop."""
+    """Back over the bare video goes to the skin (Custom_1158_PlayerBack.xml): back to where a
+    jump started when one was less than 3 s ago, else Stop."""
     import xml.etree.ElementTree as ET
     root = ET.fromstring(nightcity.BACK_KEYMAP)
     keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('fullscreenvideo') for key in device}
-    back = 'SetProperty(nc.player.back,1,home)'
+    back = 'ActivateWindow(1158)'
     assert keys == {('keyboard', 'backspace', None): back, ('keyboard', 'browser_back', None): back,
                     ('keyboard', 'escape', None): back, ('keyboard', 'escape', 'longpress'): 'Stop',
                     ('remote', 'back', None): back}

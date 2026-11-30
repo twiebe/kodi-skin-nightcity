@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Back over the bare video (the skin's keymap, scripts/nightcity.py BACK_KEYMAP) opens this
+     empty dialog, which closes itself at once: less than 3 s after a jump back to where it started
+     (SeekUndo, Includes_Player.xml; seek_undo), else Stop. A dialog and not a skin timer: Kodi
+     looks at the timers only every half second, and Back came up to a second late, after the
+     countdown had run out. -->
+<window type="dialog" id="1158">
+    <onload condition="$EXP[SeekUndo]">NotifyAll(nightcity,seek_undo)</onload>
+    <onload condition="!$EXP[SeekUndo]">PlayerControl(Stop)</onload>
+    <onload>Dialog.Close(1158,true)</onload>
+    <controls/>
+</window>
