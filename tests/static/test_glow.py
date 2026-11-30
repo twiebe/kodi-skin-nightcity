@@ -42,6 +42,9 @@ BEFORE = {
     ('DialogAddonSettings.xml', '5'): ('504', '84', '1080', '720', '0'),
     ('DialogAddonSettings.xml', '9002'): ('40', '0', '1320', '54', '24'),
     ('DialogConfirm.xml', '9000'): ('40', '336', '920', '54', '24'),
+    # its buttons' plates and fills, under them (PillButtonTwin)
+    ('DialogConfirm.xml', '#1'): ('40', '336', '920', '54', '24'),
+    ('DialogConfirm.xml', '#2'): ('40', '336', '920', '54', '24'),
     ('DialogContextMenu.xml', '996'): ('48', '24', '640', 'auto', '0'),
     ('DialogKeyboard.xml', '9001'): ('40', '172', '1000', '54', '8'),
     ('DialogKeyboard.xml', '9002'): ('40', '232', '1000', '54', '8'),
@@ -68,6 +71,8 @@ BEFORE = {
     ('Includes_Home.xml', '#3'): ('394', '497', '1400', '54', '16'),
     ('Includes_Home.xml', '#4'): ('394', '497', '1400', '54', '16'),
     ('Includes_Home.xml', '9100'): ('-18', '22', '1500', '44', '0'),
+    # the plates and fills of the top menu, under it (MainMenuLayer)
+    ('Includes_Home.xml', '#8'): ('-18', '22', '1500', '44', '0'),
     ('Includes_Music.xml', '9850'): ('384', '490', '1400', '54', '16'),
     ('Includes_Player.xml', '#2'): ('12', '56', '576', '364', '0'),
     ('Includes_Settings.xml', '$PARAM[id]'): ('560', '100', '1240', '$PARAM[height]', '0'),
@@ -247,7 +252,7 @@ def test_pills_grow_by_the_margin():
     assert pill.findtext('height') == str(54 + 2 * GLOW)
     params = {p.get('name'): p.get('default') for p in definitions()['PillButton'].findall('param')}
     assert params['textoffsetx'] == str(24 + GLOW)
-    menu = control_of('MenuButton')
+    menu = control_of('MenuButtonfull')
     assert (menu.findtext('height'), menu.findtext('textoffsetx')) == (str(44 + 2 * GLOW), str(16 + GLOW))
     row = control_of('ListButton')
     assert (row.findtext('height'), row.findtext('textoffsetx')) == (str(52 + 2 * GLOW), str(20 + GLOW))

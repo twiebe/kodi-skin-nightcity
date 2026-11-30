@@ -373,6 +373,20 @@
         <param name="plate" default="surface_alt"/>
         <definition>
             <include>LookButtonFill</include>
+            <include content="LookButtonPlate">
+                <param name="color" value="$PARAM[color]"/>
+                <param name="rest" value="$PARAM[rest]"/>
+                <param name="plate" value="$PARAM[plate]"/>
+            </include>
+        </definition>
+    </include>
+    <!-- What a button shows without the focus (the texturenofocus of LookButtonTextures), also
+         for the plate under a button whose fill fades (PillButtonTwin) -->
+    <include name="LookButtonPlate">
+        <param name="color"/>
+        <param name="rest"/>
+        <param name="plate"/>
+        <definition>
             <include content="LookButtonOutline">
                 <param name="color" value="$PARAM[color]"/>
                 <param name="plate" value="$PARAM[plate]"/>
@@ -539,6 +553,16 @@
         <texturenofocus/>
         <alttexturefocus border="22" colordiffuse="accent">ui/cut_btn_glow.png</alttexturefocus>
         <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
+    </include>
+    <!-- The same in two layers under an entry that draws only its text (MenuButton layer): the
+         shown page's plate, and the fill that fades with the focus -->
+    <include name="LookMenuPlate">
+        <texturenofocus/>
+        <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
+    </include>
+    <include name="LookMenuFill">
+        <texturenofocus border="22" colordiffuse="accent">ui/cut_btn_glow.png</texturenofocus>
+        <alttexturenofocus border="22" colordiffuse="accent">ui/cut_btn_glow.png</alttexturenofocus>
     </include>
 
     <!-- Dialog panel: opaque base (surface alone lets the window behind show through), cut-corner

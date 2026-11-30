@@ -57,7 +57,9 @@ def first_focus(actions, skin):
 
 
 def main_menu():
-    return next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include') if i.get('name') == 'MainMenu')
+    """The entries of the top menu (each of its layers draws them, MainMenu)"""
+    return next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include')
+                if i.get('name') == 'MainMenuEntries').find('definition')
 
 
 def test_every_page_has_a_switch_home_first():
@@ -102,7 +104,7 @@ def test_gaps_stay_even_without_home():
     """One gap between two tabs, never two: the leading gaps, then tab, gap, tab ... and the
     trailing one."""
     items = [(i.get('content'), {p.get('name'): p.get('value') for p in i.findall('param')})
-             for i in main_menu().find('control').findall('include') if i.get('content') in ('MenuButton', 'TabGap')]
+             for i in main_menu().findall('include') if i.get('content') in ('MenuButton', 'TabGap')]
     for skin, shown in states():
         seq = ['gap' if kind == 'TabGap' else 'tab' for kind, p in items if holds(p.get('visible'), skin)]
         inner = ''.join('g' if s == 'gap' else 't' for s in seq).strip('g')

@@ -138,7 +138,9 @@ def home_and_settings_animations():
         for c, ancestors in walk(load(name).find('controls')):
             for kind in ('Visible', 'Hidden', 'WindowOpen', 'WindowClose'):
                 for anim in animations(c, kind):
-                    yield name, c, ancestors, kind, anim
+                    # the fade of a focus highlight is no page fade (tests/static/test_focus_fade.py)
+                    if anim.get('time') not in ('FocusFadeIn', 'FocusFadeOut'):
+                        yield name, c, ancestors, kind, anim
             # the page fades of shared blocks; other Conditional animations are not page fades
             for anim in animations(c, 'Conditional'):
                 if 'nc.page' in (anim.get('condition') or ''):

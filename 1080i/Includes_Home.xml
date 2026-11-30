@@ -1256,7 +1256,16 @@
         <ondown>9050</ondown>
     </include>
 
+    <!-- The top menu. Its entries three times over each other (MenuButton layer): the plate of the
+         shown page, the fill that fades with the focus, and the entries Kodi moves over, which
+         draw only their text -->
     <include name="MainMenu">
+        <include content="MainMenuLayer">
+            <param name="layer" value="plate"/>
+        </include>
+        <include content="MainMenuLayer">
+            <param name="layer" value="fill"/>
+        </include>
         <control type="grouplist" id="9100">
             <left>LookMenuLeft</left>
             <top>12</top>
@@ -1265,6 +1274,7 @@
             <orientation>horizontal</orientation>
             <itemgap>-20</itemgap>
             <include>LookMenuAlign</include>
+            <include>QuickMenuFade</include>
             <!-- the menu wraps around over the icon next to the clock, which remembers where the
                  focus came from (Back in the quick menu returns there) -->
             <onleft>SetProperty(nc.quick.from,$INFO[System.CurrentControlId],home)</onleft>
@@ -1275,23 +1285,53 @@
             <onright>9109</onright>
             <onup>noop</onup>
             <include>HomePageDown</include>
-            <include>QuickMenuFade</include>
+            <include content="MainMenuEntries">
+                <param name="layer" value="label"/>
+            </include>
+        </control>
+    </include>
+    <include name="MainMenuLayer">
+        <param name="layer"/>
+        <definition>
+            <!-- the same place as 9100 -->
+            <control type="grouplist">
+                <left>LookMenuLeft</left>
+                <top>12</top>
+                <width>LookMenuWidth</width>
+                <height>64</height>
+                <orientation>horizontal</orientation>
+                <itemgap>-20</itemgap>
+                <include>LookMenuAlign</include>
+                <include>QuickMenuFade</include>
+                <include content="MainMenuEntries">
+                    <param name="layer" value="$PARAM[layer]"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="MainMenuEntries">
+        <param name="layer"/>
+        <definition>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9111"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9112"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9113"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
             </include>
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9101"/>
                 <param name="label" value="$LOCALIZE[31006]"/>
                 <param name="active" value="String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)"/>
@@ -1300,6 +1340,7 @@
                 <param name="visible" value="$EXP[PageShownHome]"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9115"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
@@ -1307,6 +1348,7 @@
                 <param name="visible" value="$EXP[PageShownMovies] + $EXP[PageShownHome]"/>
             </include>
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9102"/>
                 <param name="label" value="$LOCALIZE[31030]"/>
                 <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),movies)"/>
@@ -1317,12 +1359,14 @@
                 <param name="visible" value="!Skin.HasSetting(nc.menu.hide.movies)"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9116"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
                 <param name="visible" value="$EXP[PageShownShows] + [$EXP[PageShownHome] | $EXP[PageShownMovies]]"/>
             </include>
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9103"/>
                 <param name="label" value="$LOCALIZE[31031]"/>
                 <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),shows)"/>
@@ -1333,6 +1377,7 @@
                 <param name="visible" value="!Skin.HasSetting(nc.menu.hide.shows)"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9119"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
@@ -1340,6 +1385,7 @@
             </include>
             <!-- music: only with music in the library -->
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9107"/>
                 <param name="label" value="$LOCALIZE[31405]"/>
                 <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),music)"/>
@@ -1350,12 +1396,14 @@
                 <param name="visible" value="!Skin.HasSetting(nc.menu.hide.music) + Library.HasContent(music)"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9117"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
                 <param name="visible" value="$EXP[PageShownSearch] + [$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic]]"/>
             </include>
             <include content="MenuButton">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9104"/>
                 <param name="label" value="$LOCALIZE[31032]"/>
                 <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),search)"/>
@@ -1364,11 +1412,12 @@
                 <param name="visible" value="!Skin.HasSetting(nc.menu.hide.search)"/>
             </include>
             <include content="TabGap">
+                <param name="layer" value="$PARAM[layer]"/>
                 <param name="id" value="9114"/>
                 <param name="width" value="44"/>
                 <param name="height" value="64"/>
             </include>
-        </control>
+            </definition>
     </include>
 
     <!-- Three dots in the accent with their glow, on the card of Kodi's More... at the end of a
