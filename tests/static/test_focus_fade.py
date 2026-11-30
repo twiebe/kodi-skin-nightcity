@@ -137,7 +137,7 @@ def twin_of(twin, buttons):
         for a, b in zip(mine, theirs))
 
 
-@pytest.mark.parametrize('name, count', [('Home.xml', 3), ('DialogConfirm.xml', 1), ('DialogVideoInfo.xml', 2),
+@pytest.mark.parametrize('name, count', [('Home.xml', 5), ('DialogConfirm.xml', 1), ('DialogVideoInfo.xml', 2),
                                          ('VideoOSD.xml', 2), ('Custom_1141_OSDCast.xml', 1), ('MusicOSD.xml', 2),
                                          ('Custom_1110_Library.xml', 1), ('Custom_1151_NextEpisode.xml', 1),
                                          ('Custom_1155_SkipSegment.xml', 1), ('DialogMusicInfo.xml', 1),
