@@ -134,7 +134,7 @@
                 <top>$PARAM[top]</top>
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
-                <scrolltime>200</scrolltime>
+                <scrolltime tween="quadratic">200</scrolltime>
                 <nested/>
                 <itemlayout width="$PARAM[rowwidth]" height="52">
                     <control type="group">
@@ -198,6 +198,9 @@
                             <height>72</height>
                             <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
                             <visible>Control.HasFocus($PARAM[id])</visible>
+                            <include content="FocusFadeFill">
+                                <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                            </include>
                         </control>
                         <!-- the current value's bar, dark blue also on the cursor's fill -->
                         <control type="image">
@@ -220,6 +223,7 @@
                             <scroll>Control.HasFocus($PARAM[id])</scroll>
                             <label>$PARAM[label]</label>
                             <visible>!ListItem.IsSelected + Control.HasFocus($PARAM[id])</visible>
+                            <include>FocusFadeTextIn</include>
                         </control>
                         <control type="label">
                             <left>20</left>
@@ -231,7 +235,8 @@
                             <selectedcolor>text</selectedcolor>
                             <scroll>Control.HasFocus($PARAM[id])</scroll>
                             <label>$PARAM[label]</label>
-                            <visible>!ListItem.IsSelected + !Control.HasFocus($PARAM[id])</visible>
+                            <visible>!ListItem.IsSelected</visible>
+                            <include>FocusFadeTextOut</include>
                         </control>
                         <control type="label">
                             <left>20</left>
@@ -244,6 +249,7 @@
                             <scroll>Control.HasFocus($PARAM[id])</scroll>
                             <label>$PARAM[label]</label>
                             <visible>ListItem.IsSelected + Control.HasFocus($PARAM[id])</visible>
+                            <include>FocusFadeTextIn</include>
                         </control>
                         <control type="label">
                             <left>20</left>
@@ -255,7 +261,8 @@
                             <selectedcolor>state_text</selectedcolor>
                             <scroll>Control.HasFocus($PARAM[id])</scroll>
                             <label>$PARAM[label]</label>
-                            <visible>ListItem.IsSelected + !Control.HasFocus($PARAM[id])</visible>
+                            <visible>ListItem.IsSelected</visible>
+                            <include>FocusFadeTextOut</include>
                         </control>
                         <control type="label">
                             <right>20</right>
@@ -268,6 +275,7 @@
                             <selectedcolor>focus_text</selectedcolor>
                             <label>$PARAM[label2]</label>
                             <visible>Control.HasFocus($PARAM[id])</visible>
+                            <include>FocusFadeTextIn</include>
                         </control>
                         <control type="label">
                             <right>20</right>
@@ -279,7 +287,7 @@
                             <textcolor>text_dim</textcolor>
                             <selectedcolor>text_dim</selectedcolor>
                             <label>$PARAM[label2]</label>
-                            <visible>!Control.HasFocus($PARAM[id])</visible>
+                            <include>FocusFadeTextOut</include>
                         </control>
                     </control>
                 </focusedlayout>

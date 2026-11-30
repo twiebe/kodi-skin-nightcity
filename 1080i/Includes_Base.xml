@@ -154,6 +154,56 @@
          titles crossfade (fadetime of poster, logo and backdrop) -->
     <constant name="HeroSwapTime">400</constant>
 
+    <!-- Focus fades, the one place to tune them (ms): the highlight of what takes the focus (fill,
+         frame, glow) fades in, the one it leaves fades out. Fades only, no zoom or slide (a zoom
+         blurs text with a 1080 GUI on a 4K output), and short: longer feels slow on a remote.
+         Text never fades: Kodi fades a control with all it draws, so the highlight is a layer of
+         its own (an image of a list's focused layout) and the text stays at full strength. Kodi
+         switches a label's colour in one frame: where dark text stands on the fill, the fill
+         starts at FocusFadeFloor, so the text is never dark on dark or light on cyan (about 4:1
+         at the least). -->
+    <constant name="FocusFadeIn">120</constant>
+    <constant name="FocusFadeOut">100</constant>
+    <constant name="FocusFadeFloor">60</constant>
+
+    <!-- A highlight without text on it (a card's frame and glow, a tab's line) in a list's focused
+         layout: Kodi focuses the layout anew on each move and draws the layout it left while its
+         Unfocus animation runs. `focused` is the list's focus: leaving the list hides the
+         highlight (Hidden) rather than unfocusing it, so the two fades do not multiply -->
+    <include name="FocusFade">
+        <param name="focused" default="true"/>
+        <definition>
+            <animation effect="fade" start="0" end="100" time="FocusFadeIn" tween="quadratic" easing="out">Focus</animation>
+            <animation effect="fade" start="100" end="0" time="FocusFadeOut" tween="quadratic" easing="out" condition="$PARAM[focused]">Unfocus</animation>
+            <animation effect="fade" start="100" end="0" time="FocusFadeOut" tween="quadratic" easing="out">Hidden</animation>
+        </definition>
+    </include>
+    <!-- The same for a highlight outside a list, shown by its visible condition -->
+    <include name="FocusFadeVisible">
+        <animation effect="fade" start="0" end="100" time="FocusFadeIn" tween="quadratic" easing="out">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="FocusFadeOut" tween="quadratic" easing="out">Hidden</animation>
+    </include>
+    <!-- A fill under text that turns dark with the focus, in a list's focused layout: from the floor.
+         Its text changes in the layout (FocusFadeText) -->
+    <include name="FocusFadeFill">
+        <param name="focused" default="true"/>
+        <definition>
+            <animation effect="fade" start="FocusFadeFloor" end="100" time="FocusFadeIn" tween="quadratic" easing="out">Focus</animation>
+            <animation effect="fade" start="FocusFadeFloor" end="0" time="FocusFadeOut" tween="quadratic" easing="out" condition="$PARAM[focused]">Unfocus</animation>
+            <animation effect="fade" start="FocusFadeFloor" end="0" time="FocusFadeOut" tween="quadratic" easing="out">Hidden</animation>
+        </definition>
+    </include>
+    <!-- The dark text of a focused layout over its fill goes at once when the layout fades out,
+         and a copy in the light colour of the item layout (FocusFadeTextOut) stands in: no fade,
+         the text switches in one frame as Kodi switches a button's. A 0 ms animation stays applied
+         until the other one resets it. -->
+    <include name="FocusFadeTextIn">
+        <animation effect="fade" start="0" end="0" time="0">Unfocus</animation>
+    </include>
+    <include name="FocusFadeTextOut">
+        <animation effect="fade" start="0" end="0" time="0">Focus</animation>
+    </include>
+
     <!-- A block of a Home page fades in and rises a few pixels `delay` ms after its page comes up
          or Home opens. The block needs the page condition itself: Kodi does not update the
          children of a hidden group, so their Visible animations would not run. The first effect
@@ -1208,11 +1258,19 @@
             <control type="group">
                 <animation effect="zoom" end="LookCardFocusZoom" center="auto" time="LookCardFocusTime" condition="$PARAM[focused]">$PARAM[zoom]</animation>
                 <animation effect="fade" start="100" end="75" time="150" condition="$PARAM[dim]">Conditional</animation>
-                <include content="LookCardFocus">
-                    <param name="glowwidth" value="$PARAM[glowwidth]"/>
-                    <param name="glowheight" value="$PARAM[glowheight]"/>
-                    <param name="focused" value="$PARAM[focused]"/>
-                </include>
+                <!-- the glow and the frame fade (FocusFade): a card of a list by its layout's focus,
+                     a card outside a list by its visible condition -->
+                <control type="group">
+                    <include content="CardFocusFade$PARAM[zoom]">
+                        <param name="focused" value="$PARAM[focused]"/>
+                    </include>
+                    <visible>$PARAM[focused]</visible>
+                    <include content="LookCardFocus">
+                        <param name="glowwidth" value="$PARAM[glowwidth]"/>
+                        <param name="glowheight" value="$PARAM[glowheight]"/>
+                        <param name="focused" value="true"/>
+                    </include>
+                </control>
                 <include content="LookCardFrame">
                     <param name="width" value="$PARAM[width]"/>
                     <param name="height" value="$PARAM[height]"/>
@@ -1243,10 +1301,23 @@
                 <!-- extra layers on the artwork, e.g. a title fallback or a progress line. Kodi only
                      resolves <nested/> as a child of the include's top control. -->
                 <nested/>
+                <control type="group">
+                    <include content="CardFocusFade$PARAM[zoom]">
+                        <param name="focused" value="$PARAM[focused]"/>
+                    </include>
+                    <visible>$PARAM[focused]</visible>
+                    <include content="LookCardFocusRing">
+                        <param name="width" value="$PARAM[width]"/>
+                        <param name="height" value="$PARAM[height]"/>
+                        <param name="focused" value="true"/>
+                        <param name="current" value="false"/>
+                        <param name="unfocused" value="false"/>
+                    </include>
+                </control>
                 <include content="LookCardFocusRing">
                     <param name="width" value="$PARAM[width]"/>
                     <param name="height" value="$PARAM[height]"/>
-                    <param name="focused" value="$PARAM[focused]"/>
+                    <param name="focused" value="false"/>
                     <param name="current" value="[$PARAM[current]] + ![$PARAM[focused]]"/>
                     <param name="unfocused" value="![$PARAM[focused]] + ![$PARAM[current]]"/>
                 </include>
@@ -1265,6 +1336,23 @@
                     </include>
                 </control>
             </control>
+        </definition>
+    </include>
+
+    <!-- The fade of a card's glow and frame (CutCard): by focus in a list's focused layout, by
+         visibility for a card outside a list -->
+    <include name="CardFocusFadeFocus">
+        <param name="focused"/>
+        <definition>
+            <include content="FocusFade">
+                <param name="focused" value="$PARAM[focused]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="CardFocusFadeConditional">
+        <param name="focused"/>
+        <definition>
+            <include>FocusFadeVisible</include>
         </definition>
     </include>
 

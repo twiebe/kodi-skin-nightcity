@@ -24,8 +24,15 @@ def used_includes():
 
 def test_include_references_resolve():
     defined = defined_includes()
-    # content="$PARAM[...]" names an include passed in as a parameter
-    assert not [u for u in used_includes() if u[1] not in defined and not u[1].startswith('$PARAM[')]
+    # content="$PARAM[...]" names an include passed in as a parameter; content="Name$PARAM[...]"
+    # picks one of the includes that start with Name (a layer, a way of zooming)
+    def resolves(name):
+        if name.startswith('$PARAM['):
+            return True
+        if '$PARAM[' in name:
+            return any(d.startswith(name.split('$PARAM[')[0]) and d != name.split('$PARAM[')[0] for d in defined)
+        return name in defined
+    assert not [u for u in used_includes() if not resolves(u[1])]
 
 
 def test_variable_references_resolve():
@@ -464,7 +471,10 @@ def test_no_dead_definitions():
             elif el.tag == 'include' and name and el.get('content') is None and path.name != 'Includes.xml':
                 # also passed by name (or as a param's default) to an include that has
                 # content="$PARAM[...]"
-                assert texts.count('>' + name + '<') + texts.count('content="' + name + '"') + \
+                # or picked by its end: content="CardFocusFade$PARAM[zoom]" reaches CardFocusFadeFocus
+                picked = any(name.startswith(head) and name != head
+                             for head in re.findall(r'(?:content="|>)(\w+)\$PARAM\[', texts))
+                assert picked or texts.count('>' + name + '<') + texts.count('content="' + name + '"') + \
                     texts.count('value="' + name + '"') + texts.count('default="' + name + '"') >= 1, name
     for png in (ROOT / 'media' / 'ui').glob('*.png'):
         assert 'ui/' + png.name in texts or png.name in texts, png.name

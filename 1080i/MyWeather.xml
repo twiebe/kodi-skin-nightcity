@@ -156,7 +156,7 @@
                 <width>1792</width>
                 <height>400</height>
                 <orientation>horizontal</orientation>
-                <scrolltime>200</scrolltime>
+                <scrolltime tween="quadratic">200</scrolltime>
                 <onup>Action(Back)</onup>
                 <ondown>noop</ondown>
                 <onleft>noop</onleft>

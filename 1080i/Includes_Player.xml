@@ -417,7 +417,7 @@
                     <ondown>$PARAM[button]</ondown>
                     <onleft>SetFocus($PARAM[left])</onleft>
                     <onright>SetFocus($PARAM[right])</onright>
-                    <scrolltime>120</scrolltime>
+                    <scrolltime tween="quadratic">120</scrolltime>
                     <itemlayout width="600" height="52">
                         <!-- the item 10 px in: its glow reaches past it -->
                         <control type="group">
@@ -480,6 +480,9 @@
                         <height>72</height>
                         <include>LookListFocus</include>
                         <visible>Control.HasFocus($PARAM[id])</visible>
+                        <include content="FocusFadeFill">
+                            <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                        </include>
                     </control>
                     <!-- the playing track's bar, dark blue also on the cursor's fill -->
                     <control type="image">
@@ -500,6 +503,7 @@
                         <selectedcolor>focus_text</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>!String.IsEqual(ListItem.Property(current),1) + Control.HasFocus($PARAM[id])</visible>
+                        <include>FocusFadeTextIn</include>
                     </control>
                     <control type="label">
                         <left>24</left>
@@ -510,7 +514,8 @@
                         <textcolor>text_dim</textcolor>
                         <selectedcolor>text_dim</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
-                        <visible>!String.IsEqual(ListItem.Property(current),1) + !Control.HasFocus($PARAM[id])</visible>
+                        <visible>!String.IsEqual(ListItem.Property(current),1)</visible>
+                        <include>FocusFadeTextOut</include>
                     </control>
                     <control type="label">
                         <left>24</left>
@@ -522,6 +527,7 @@
                         <selectedcolor>focus_text</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>String.IsEqual(ListItem.Property(current),1) + Control.HasFocus($PARAM[id])</visible>
+                        <include>FocusFadeTextIn</include>
                     </control>
                     <control type="label">
                         <left>24</left>
@@ -532,7 +538,8 @@
                         <textcolor>state_text</textcolor>
                         <selectedcolor>state_text</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
-                        <visible>String.IsEqual(ListItem.Property(current),1) + !Control.HasFocus($PARAM[id])</visible>
+                        <visible>String.IsEqual(ListItem.Property(current),1)</visible>
+                        <include>FocusFadeTextOut</include>
                     </control>
                     <control type="label">
                         <left>456</left>
@@ -545,6 +552,7 @@
                         <selectedcolor>focus_text</selectedcolor>
                         <label>$INFO[ListItem.Property(tag)]</label>
                         <visible>Control.HasFocus($PARAM[id])</visible>
+                        <include>FocusFadeTextIn</include>
                     </control>
                     <control type="label">
                         <left>456</left>
@@ -556,7 +564,7 @@
                         <textcolor>text_mute</textcolor>
                         <selectedcolor>text_mute</selectedcolor>
                         <label>$INFO[ListItem.Property(tag)]</label>
-                        <visible>!Control.HasFocus($PARAM[id])</visible>
+                        <include>FocusFadeTextOut</include>
                     </control>
                         </control>
                     </focusedlayout>
