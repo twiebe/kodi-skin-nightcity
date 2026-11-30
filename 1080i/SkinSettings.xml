@@ -57,8 +57,6 @@
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),player)">700</onright>
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),news)">900</onright>
                 <onright>500</onright>
-                <onup>noop</onup>
-                <ondown>noop</ondown>
                 <include content="SkinSettingsCategory">
                     <param name="id" value="9005"/>
                     <param name="tab" value="menu"/>
@@ -100,9 +98,11 @@
                 <param name="tab" value="home"/>
                 <param name="category" value="9002"/>
                 <param name="height" value="176"/>
+                <param name="up" value="232"/>
                 <param name="down" value="221"/>
                 <include content="SkinSettingsHeading">
                     <param name="label" value="$LOCALIZE[31225]"/>
+                    <param name="id" value="201"/>
                 </include>
                 <include>HomePagesHeaderHome</include>
             </include>
@@ -112,9 +112,11 @@
                 <param name="tab" value="movies"/>
                 <param name="category" value="9003"/>
                 <param name="height" value="176"/>
+                <param name="up" value="332"/>
                 <param name="down" value="321"/>
                 <include content="SkinSettingsHeading">
                     <param name="label" value="$LOCALIZE[31225]"/>
+                    <param name="id" value="301"/>
                 </include>
                 <include>HomePagesHeaderMovies</include>
             </include>
@@ -124,9 +126,11 @@
                 <param name="tab" value="shows"/>
                 <param name="category" value="9004"/>
                 <param name="height" value="176"/>
+                <param name="up" value="432"/>
                 <param name="down" value="421"/>
                 <include content="SkinSettingsHeading">
                     <param name="label" value="$LOCALIZE[31225]"/>
+                    <param name="id" value="401"/>
                 </include>
                 <include>HomePagesHeaderShows</include>
             </include>
@@ -136,6 +140,7 @@
                 <param name="id" value="500"/>
                 <param name="tab" value="menu"/>
                 <param name="category" value="9005"/>
+                <param name="up" value="605"/>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="510"/>
                     <param name="label" value="$LOCALIZE[31477]"/>
@@ -262,7 +267,7 @@
                         <onclick>NotifyAll(nightcity,all_scripts)</onclick>
                         <onup>607</onup>
                         <ondown condition="Control.IsVisible(605)">605</ondown>
-                        <ondown condition="!Control.IsVisible(605)">noop</ondown>
+                        <ondown condition="!Control.IsVisible(605)">510</ondown>
                         <onleft>9005</onleft>
                         <onright>Action(Select)</onright>
                     </control>
@@ -277,7 +282,7 @@
                         <label2>$VAR[HanFormLabel]</label2>
                         <onclick>NotifyAll(nightcity,han_form)</onclick>
                         <onup>604</onup>
-                        <ondown>noop</ondown>
+                        <ondown>510</ondown>
                         <onleft>9005</onleft>
                         <onright>Action(Select)</onright>
                     </control>
@@ -292,6 +297,7 @@
                 <param name="id" value="800"/>
                 <param name="tab" value="ratings"/>
                 <param name="category" value="9007"/>
+                <param name="up" value="638"/>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="621"/>
                     <param name="label" value="$LOCALIZE[31441]"/>
@@ -409,7 +415,7 @@
                         <selected>Skin.HasSetting(nc.ratings.show.mdb)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.show.mdb)</onclick>
                         <onup>637</onup>
-                        <ondown>noop</ondown>
+                        <ondown>621</ondown>
                         <onleft>9007</onleft>
                         <onright>Action(Select)</onright>
                     </control>
@@ -422,6 +428,7 @@
                 <param name="id" value="700"/>
                 <param name="tab" value="player"/>
                 <param name="category" value="9006"/>
+                <param name="up" value="715"/>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="711"/>
                     <param name="label" value="$LOCALIZE[31360]"/>
@@ -505,7 +512,7 @@
                         <onright condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,undo_secs:$INFO[Skin.String(nc.undo.secs)]:1)</onright>
                         <onright condition="String.IsEmpty(Window.Property(nc.hp.slide))">Action(Select)</onright>
                         <onup>714</onup>
-                        <ondown>noop</ondown>
+                        <ondown>711</ondown>
                         <onunfocus>ClearProperty(nc.hp.slide)</onunfocus>
                     </control>
                     <control type="label">
@@ -537,6 +544,8 @@
                 <param name="id" value="900"/>
                 <param name="tab" value="news"/>
                 <param name="category" value="9008"/>
+                <param name="up" value="913"/>
+                <param name="down" value="911"/>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="911"/>
                     <param name="label" value="$LOCALIZE[31728]"/>

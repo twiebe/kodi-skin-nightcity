@@ -621,13 +621,13 @@ def test_main_menu_category_switches_the_fonts_for_all_languages():
     assert switch.findtext('visible') == '$EXP[LookAllScripts]'
     assert [switch.findtext(d) for d in ('onup', 'onleft')] == ['607', '9005']
     assert [(o.get('condition'), o.text) for o in switch.findall('ondown')] == \
-           [('Control.IsVisible(605)', '605'), ('!Control.IsVisible(605)', 'noop')]
+           [('Control.IsVisible(605)', '605'), ('!Control.IsVisible(605)', '510')]  # wraps to the first row
     assert form.get('type') == 'button'
     assert form.findtext('label') == '$LOCALIZE[31810]'
     assert form.findtext('label2') == '$VAR[HanFormLabel]'
     assert form.findtext('onclick') == 'NotifyAll(nightcity,han_form)'
     assert form.findtext('visible') == '$EXP[LookAllScripts] + ' + ALL_LANGUAGES_ON
-    assert [form.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['604', 'noop', '9005']
+    assert [form.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['604', '510', '9005']
     ids = {fs.get('id') for fs in parse(ROOT / '1080i' / 'Font.xml').iter('fontset')}
     assert {'Nightcity all languages JP', 'Nightcity all languages SC', 'Nightcity all languages TC'} <= ids
 

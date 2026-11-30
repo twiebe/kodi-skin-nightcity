@@ -552,7 +552,8 @@ def settings_slots(page):
                 out.append('                ' + action(tag, str(base + 20 + m)))
             else:
                 out.append('                ' + action(tag, str(cid), grab))
-                out.append('                ' + action(tag, str(base + 12) if m == 0 else str(cid)))
+                # the first slot up to the interval row, the last down to the first row (it wraps)
+                out.append('                ' + action(tag, str(base + 12) if m == 0 else str(base + 11)))
         out.append('            </control>')
     out += ['        </control>', '    </include>']
     return out
