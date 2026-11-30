@@ -5,12 +5,14 @@ on the server. The test clips have a key frame every 25 s and
 a seek lands on the one before (at 25 s n + 0.023) and plays from there: the test seeks and ends
 segments just after a key frame."""
 import time
+from urllib.parse import urlencode
 
 import pytest
 
 import json
 
 from conftest import action, builtin, cond, info, kdev, rpc, screenshot, seed, wait_for
+from test_custom_rows import addon  # noqa: F401 (fixture)
 
 pytestmark = pytest.mark.e2e
 
@@ -201,8 +203,9 @@ def watch(conditions, seconds):
 
 
 def test_next_episode_hides_at_once_and_no_skip_button_while_kodi_switches(episodes):
-    """OK moves the playlist on at once, while this file plays until the next one opened: neither
-    the prompt nor a skip credits button (no next episode any more) over it meanwhile."""
+    """OK lets this file end, and Kodi moves on in the playlist while it shows this file until the
+    next one opened: neither the prompt nor a skip credits button over it meanwhile. The seek 3 s
+    before the end lands on the key frame at 575 s: it plays on 25 s."""
     set_segment('outro', 500, 600)
     seek(501)
     wait_for('Control.HasFocus(1152)')
@@ -213,7 +216,7 @@ def test_next_episode_hides_at_once_and_no_skip_button_while_kodi_switches(episo
     wait_for('!' + NEXT, timeout=1)
     seen = watch([NEXT, SKIP], 8)
     assert not seen
-    next_file(playing)
+    next_file(playing, timeout=40)
     wait_for('Integer.IsLess(Player.Time(secs),30)', timeout=15)
     seen = watch([NEXT, SKIP], 3)
     assert not seen
@@ -235,8 +238,8 @@ def test_ok_on_the_prompt_counts_the_episode_watched_once(episodes):
     started_count = server_userdata('Kdev Show Second')['PlayCount']
     playing = info('Player.FilenameAndPath')['Player.FilenameAndPath']
     action('select')
-    # the seek 3 s before the end lands on the key frame at 575 s: no need to play on to the end
-    next_file(playing, timeout=8)
+    # the seek 3 s before the end lands on the key frame at 575 s: it plays on 25 s
+    next_file(playing, timeout=40)
     started()
     details = rpc('VideoLibrary.GetEpisodeDetails', {'episodeid': EPISODES[0],
                                                      'properties': ['playcount', 'resume']})
@@ -252,6 +255,49 @@ def test_ok_on_the_prompt_counts_the_episode_watched_once(episodes):
     assert after['PlayCount'] == started_count and after['PositionSeconds'] == 0
 
 
+# s the fake add-on takes to start the next item: longer than the file before plays on after OK
+# (it seeks 3 s before the end and lands on the key frame at 575 s)
+SLOW_START = 28
+
+
+@pytest.fixture
+def slow_next(home, addon):  # noqa: F811
+    """Kdev Show Second, then an item of an add-on that takes SLOW_START s to start (Kdev Show
+    Third), then the first episode."""
+    data = seed()
+    third = data['items']['Kdev Show Third']
+    stream = '{}/Videos/{}/stream?static=true&api_key={}'.format(data['server']['internal'], third,
+                                                                 data['admin']['api_key'])
+    slow = 'plugin://plugin.video.nightcity.fake/?' + urlencode({'resolve': stream, 'wait': SLOW_START})
+    rpc('Playlist.Clear', {'playlistid': 1})
+    rpc('Playlist.Add', {'playlistid': 1, 'item': [{'episodeid': EPISODES[0]}, {'file': slow},
+                                                   {'episodeid': EPISODES[2]}]})
+    rpc('Player.Open', {'item': {'playlistid': 1, 'position': 0}})
+    started()
+    yield third
+    stop()
+    clear_segments()
+    for episode in EPISODES:
+        rpc('VideoLibrary.SetEpisodeDetails', {'episodeid': episode, 'playcount': 0,
+                                               'resume': {'position': 0, 'total': 0}})
+
+
+def test_ok_on_the_prompt_plays_the_next_item_however_slow_it_starts(slow_next):
+    """A next item of an add-on starts while the file before plays on. Had that file ended
+    meanwhile, Kodi would have moved on once more from the starting item: past it, or at the end
+    of the playlist out of the player, and the info page came back instead of the next episode.
+    OK lets the file end by itself, and Kodi moves on once."""
+    set_segment('outro', 500, 600)
+    seek(501)
+    wait_for('Control.HasFocus(1152)')
+    action('select')
+    wait_for('String.Contains(Player.FilenameAndPath,{})'.format(slow_next), timeout=SLOW_START + 45)
+    time.sleep(2)
+    state = info('Player.FilenameAndPath', 'VideoPlayer.PlaylistPosition', 'VideoPlayer.PlaylistLength')
+    assert slow_next in state['Player.FilenameAndPath'], state
+    assert (state['VideoPlayer.PlaylistPosition'], state['VideoPlayer.PlaylistLength']) == ('2', '3'), state
+
+
 def test_next_item_gets_its_prompt_again(episodes):
     """OK hides the prompt until the next file has started; its own credits bring it up again,
     the item before's do not."""
@@ -260,7 +306,7 @@ def test_next_item_gets_its_prompt_again(episodes):
     wait_for('Control.HasFocus(1152)')
     playing = info('Player.FilenameAndPath')['Player.FilenameAndPath']
     action('select')
-    next_file(playing)
+    next_file(playing, timeout=40)
     started()
     # the add-on has set the new item's segments (none here): the item before's are gone
     seek(525)

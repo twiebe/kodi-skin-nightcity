@@ -1,4 +1,5 @@
 import sys
+import types
 import pytest
 import importlib.util
 import json
@@ -777,13 +778,32 @@ def test_play_of_an_episode_from_home_stays_home(monkeypatch, back, returns):
     window = ChainWindow(False)
     calls = []
     monkeypatch.setattr(nightcity, '_home', lambda: window)
-    monkeypatch.setitem(__import__('sys').modules, 'xbmc', FakeXbmc(set(), {}))
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', FakeXbmc({'Window.IsActive(movieinformation)'}, {}))
     monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append(method))
     monkeypatch.setattr(nightcity, '_wait_for_video', lambda: True)
     monkeypatch.setattr(nightcity, '_queue_following', lambda dbid: calls.append('queue'))
     monkeypatch.setattr(nightcity, '_return_to_episode', lambda dbid: calls.append('return'))
     nightcity.play('episode', '4', 'resume', back)
     assert calls == ['Player.Open', 'queue'] + (['return'] if returns else [])
+
+
+@pytest.mark.parametrize('from_info', [True, False])
+def test_play_replaces_the_follower_before(monkeypatch, from_info):
+    """A start ends the following of the playback before, also from Home and with no gap without
+    media between them: its stop would bring that episode's info page back."""
+    window = ChainWindow(False)
+    window.props.update({'nc.follow': '7:1.0', 'nc.returning': '1'})
+    calls = []
+    monkeypatch.setattr(nightcity, '_home', lambda: window)
+    true = {'Window.IsActive(movieinformation)'} if from_info else set()
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', FakeXbmc(true, {}))
+    monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append((method, dict(window.props))))
+    monkeypatch.setattr(nightcity, '_wait_for_video', lambda: calls.append('wait') or True)
+    monkeypatch.setattr(nightcity, '_return_to_episode', lambda dbid: calls.append('return'))
+    nightcity.play('movie', '3', 'resume', '' if from_info else 'home')
+    assert calls[0] == ('Player.Open', {})
+    # from Home it waits for no info page
+    assert calls[1:] == (['wait'] if from_info else [])
 
 
 def test_startup_switches_chapter_thumbnails_on_once(monkeypatch):
@@ -3940,11 +3960,32 @@ def test_segments_accept_takes_only_the_provider_s(monkeypatch):
     assert nightcity.segments_accept(home, 'plugin.video.plexkodiconnect') == ['intro 5-40']
 
 
-@pytest.mark.parametrize('time, total, ready', [
-    (540, 600, True), (597, 600, True), (539, 600, False), (525, 600, False), (10, 0, False)])
-def test_play_next_ready(time, total, ready):
-    """The next episode prompt goes on once Kodi would count the file watched at a stop."""
-    assert nightcity.play_next_ready(time, total) is ready
+def test_play_next_lets_the_file_end(monkeypatch):
+    """OK on the next episode prompt seeks 3 s before the end and leaves the next item to Kodi: a
+    playnext() while the file ends during the next item's start moved Kodi on twice."""
+    calls = []
+
+    class Player:
+        def getTotalTime(self):
+            return 600.0
+
+        def getTime(self):
+            return 510.0
+
+        def seekTime(self, seconds):
+            calls.append(('seek', seconds))
+
+        def playnext(self):
+            calls.append('playnext')
+
+    fake = FakeXbmc(set(), {})
+    fake.LOGINFO, fake.PLAYLIST_VIDEO = 1, 1
+    fake.log = lambda message, level=0: None
+    fake.Player = Player
+    fake.PlayList = lambda kind: types.SimpleNamespace(getposition=lambda: 0)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.play_next()
+    assert calls == [('seek', 597.0)]
 
 
 def test_play_next_is_a_command():

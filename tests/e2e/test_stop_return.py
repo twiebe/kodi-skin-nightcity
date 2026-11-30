@@ -4,7 +4,7 @@ import time
 
 import pytest
 
-from conftest import action, builtin, info, rpc, wait_for
+from conftest import action, builtin, cond, info, rpc, wait_for
 from test_info import reset, show, stop
 
 pytestmark = pytest.mark.e2e
@@ -101,3 +101,31 @@ def test_stop_after_a_movie_from_all_movies_keeps_its_card(movie):
     wait_for('Window.IsActive(1110) + !Player.HasMedia', timeout=15)
     wait_for('Control.HasFocus({}) + Integer.IsEqual(Container({}).CurrentItem,{})'.format(GRID, GRID, position + 1))
     assert _label('Container({}).ListItem.DBID'.format(GRID)) == str(movie)
+
+
+def test_a_start_from_home_while_an_episode_plays_ends_its_return(kdev_show, movie):
+    """An episode played from its info page, then a title started from Home while it still plays
+    (no gap without media): the stop after that one is no stop of the episode, Home stays."""
+    tvshowid, episodes = kdev_show
+    _open('tvshows')
+    _focus(tvshowid)
+    builtin('ClearProperty(nc.info.ready,home)')
+    action('select')
+    wait_for('Window.IsActive(movieinformation)', timeout=15)
+    wait_for('!String.IsEmpty(Window(Home).Property(nc.info.ready))', timeout=15)
+    builtin('SetFocus(9001)')
+    wait_for('Integer.IsEqual(System.CurrentControlId,9001)')
+    action('select')
+    wait_for('VideoPlayer.Content(episodes) + Window.IsActive(fullscreenvideo)', timeout=20)
+    time.sleep(2)
+    # as a card on Home starts it (Includes_Home.xml): Home stays after its stop
+    builtin('NotifyAll(nightcity,play:movie:{}:resume:home)'.format(movie))
+    wait_for('String.IsEqual(VideoPlayer.DBID,{}) + VideoPlayer.Content(movies)'.format(movie), timeout=20)
+    time.sleep(2)
+    action('stop')
+    wait_for('!Player.HasMedia', timeout=15)
+    end = time.time() + 6
+    while time.time() < end:
+        assert not cond('Window.IsVisible(movieinformation)')['Window.IsVisible(movieinformation)']
+        time.sleep(0.2)
+    assert not info('Window(Home).Property(nc.returning)')['Window(Home).Property(nc.returning)']

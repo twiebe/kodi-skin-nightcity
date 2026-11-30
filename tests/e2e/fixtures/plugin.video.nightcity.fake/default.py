@@ -1,9 +1,12 @@
 """The top folder holds one folder and two titles, the folder five titles, ?folder=empty nothing;
 ?folder=episodes two episodes and ?folder=movies two movies without a library id, as a Jellyfin
 folder lists them: the first of each has a copy in kodi-dev's library, the second none. Nothing
-plays. Each title carries when it was listed (loaded), so a test sees a row load again."""
+plays, but ?resolve=URL&wait=S: it resolves to URL after S seconds, as a slow add-on (a busy
+box, a slow server) starts the next item of a playlist. Each title carries when it was listed
+(loaded), so a test sees a row load again."""
 import sys
 import time
+from urllib.parse import parse_qs
 
 import xbmcgui
 import xbmcplugin
@@ -41,7 +44,13 @@ def movie(name, year):
     xbmcplugin.addDirectoryItem(HANDLE, BASE + '?play=' + name.replace(' ', '_'), item, isFolder=False)
 
 
-if QUERY == '?folder=empty':
+if QUERY.startswith('?resolve='):
+    args = parse_qs(QUERY[1:])
+    time.sleep(float(args['wait'][0]))
+    resolved = xbmcgui.ListItem('Slow start', path=args['resolve'][0])
+    resolved.getVideoInfoTag().setMediaType('episode')
+    xbmcplugin.setResolvedUrl(HANDLE, True, resolved)
+elif QUERY == '?folder=empty':
     pass
 elif QUERY == '?folder=episodes':
     xbmcplugin.setContent(HANDLE, 'episodes')
@@ -58,4 +67,5 @@ else:
     xbmcplugin.addDirectoryItem(HANDLE, BASE + '?folder=picks', xbmcgui.ListItem('Neon picks'), isFolder=True)
     title('Top title 1')
     title('Top title 2')
-xbmcplugin.endOfDirectory(HANDLE)
+if not QUERY.startswith('?resolve='):
+    xbmcplugin.endOfDirectory(HANDLE)

@@ -1341,12 +1341,20 @@ def play(mediatype, dbid, mode='resume', back=''):
     if chain_running(home):
         # the manager would take the closing info dialog for Back and reopen the page below
         _chain_exit(home)
+    # a follower of the playback before (_return_to_episode) steps aside: this start replaces it,
+    # also with no gap without media between them, and its stop is no stop of that episode
+    home.clearProperty('nc.follow')
+    home.clearProperty('nc.returning')
+    from_info = xbmc.getCondVisibility('Window.IsActive(movieinformation)')
     _rpc('Player.Open', **params)
-    started = _wait_for_video()
+    started = from_info and _wait_for_video()
     if started:
         xbmc.executebuiltin('Dialog.Close(movieinformation,true)')
     if mediatype == 'episode':
         _queue_following(int(dbid))
+    if not from_info:
+        _log('play: {} {} started outside an info page, nothing to bring back'.format(mediatype, dbid))
+        return
     if not started:
         _log('play: {} {} did not start, or the info page was closed'.format(mediatype, dbid))
         return
@@ -1438,6 +1446,9 @@ def play_key(key='playpause'):
         xbmc.executebuiltin(kodi)
         return
     if choice[0] == 'file':
+        home = _home()  # it replaces the follower of the playback before, as play() does
+        home.clearProperty('nc.follow')
+        home.clearProperty('nc.returning')
         xbmc.executebuiltin('PlayMedia({})'.format(_quoted(choice[1])))
         if from_info and _wait_for_video():
             xbmc.executebuiltin('Dialog.Close(movieinformation,true)')
@@ -2117,53 +2128,23 @@ def segment_skip(kind):
         player.seekTime(seconds)
 
 
-# Kodi counts a file watched that stops past this share of its length (playcountminimumpercent)
-PLAYED_SHARE = 0.9
-PLAY_NEXT_WAIT = 2.0
-# and then plays on this long: PlexKodiConnect reads the time once a second and decides at the
-# stop from what it read last
-PLAY_NEXT_HOLD = 1.5
-
-
-def play_next_ready(time, total):
-    """Whether a file TOTAL seconds long, at TIME, stops counted as watched."""
-    return total > 0 and time >= total * PLAYED_SHARE
-
-
 def play_next():
-    """OK on the next episode prompt: count this episode watched, then play the next item.
-    It seeks SEGMENT_END_SEEK before the end and goes on from there: Kodi stops the file past
-    PLAYED_SHARE, counts it and drops its resume point, and the add-on reports the stop at the
-    end to its server as for any file watched to the end, once. It plays on PLAY_NEXT_HOLD after
-    the seek, so an add-on that reads the time only now and then has seen the new one. Setting
-    the playcount by JSON-RPC instead would race the add-on's own stop report at the credits,
-    which keeps a resume point."""
+    """OK on the next episode prompt: count this episode watched, then play the next item. It
+    seeks SEGMENT_END_SEEK before the end and lets the file end by itself, as skip credits does:
+    Kodi counts it watched, drops its resume point and plays the next playlist item, and the
+    add-on reports the end to its server as for any file watched to the end, once. Setting the
+    playcount by JSON-RPC instead would race the add-on's own stop report at the credits, which
+    keeps a resume point. No playnext() after the seek: Kodi starts the next item while this file
+    plays on, and a file that ends while an add-on still resolves the next one (a busy box, a slow
+    server) makes Kodi move on once more from that item: past it, or at the end of the playlist
+    out of the player (the info page came back), or with two busy dialogs Kodi ended."""
     import xbmc
     player = xbmc.Player()
-    playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
-    position = playlist.getposition()
     total = player.getTotalTime()
     xbmc.log('nightcity: play next at {:.0f} of {:.0f} s, playlist position {}'.format(
-        player.getTime(), total, position), xbmc.LOGINFO)
+        player.getTime(), total, xbmc.PlayList(xbmc.PLAYLIST_VIDEO).getposition()), xbmc.LOGINFO)
     if total > 0:
         player.seekTime(max(total - SEGMENT_END_SEEK, 0.0))
-    monitor = xbmc.Monitor()
-
-    def same_file():
-        # else it ended by itself and Kodi moved on
-        return not monitor.abortRequested() and player.isPlayingVideo() and playlist.getposition() == position
-
-    def wait(seconds, done=lambda: False):
-        waited = 0.0
-        while waited < seconds and same_file() and not done():
-            monitor.waitForAbort(0.05)
-            waited += 0.05
-
-    wait(PLAY_NEXT_WAIT, lambda: play_next_ready(player.getTime(), total))
-    wait(PLAY_NEXT_HOLD)
-    if same_file():
-        xbmc.log('nightcity: play next goes on at {:.0f} s'.format(player.getTime()), xbmc.LOGINFO)
-        player.playnext()
 
 
 # The skin reads the segments of the playing item from the service's copy, nc.seg.<kind>.start and
