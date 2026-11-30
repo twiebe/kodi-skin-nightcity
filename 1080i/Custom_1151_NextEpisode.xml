@@ -16,6 +16,42 @@
     <animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
     <controls>
         <!-- where the OSD's right row is (VideoOSD.xml 620) -->
+        <!-- the plates of the buttons of 1153 and over them their fills, which fade with the focus
+             (PillButtonTwin): twins with their text and visibility, in the same place -->
+        <control type="grouplist">
+            <left>846</left>
+            <top>942</top>
+            <width>1020</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>-8</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="1152"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(1152)]"/>
+                <param name="visible" value="Control.IsVisible(1152)"/>
+                <param name="color" value="accent"/>
+                <param name="width" value="420"/>
+            </include>
+        </control>
+        <control type="grouplist">
+            <left>846</left>
+            <top>942</top>
+            <width>1020</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>-8</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="1152"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(1152)]"/>
+                <param name="visible" value="Control.IsVisible(1152)"/>
+                <param name="color" value="accent"/>
+                <param name="width" value="420"/>
+            </include>
+        </control>
         <control type="grouplist" id="1153">
             <left>846</left>
             <top>942</top>
@@ -25,6 +61,7 @@
             <orientation>horizontal</orientation>
             <align>right</align>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="1152"/>
                 <!-- the seconds until the next episode starts by itself -->
                 <param name="label" value="⏭ $LOCALIZE[31137]  $INFO[Player.TimeRemaining(secs)]"/>

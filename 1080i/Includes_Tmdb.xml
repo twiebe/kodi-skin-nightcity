@@ -77,6 +77,10 @@
         <param name="active"/>
         <param name="list"/>
         <param name="visible" default="true"/>
+        <!-- full, or label: the tab Kodi moves over in a row whose line fades, only its text (Kodi
+             reads the first of a texture tag: the empty ones first); its lines lie under it, in
+             twins (CreditsTabTwin) -->
+        <param name="layer" default="full"/>
         <definition>
             <control type="togglebutton" id="$PARAM[id]">
                 <width>auto</width>
@@ -85,6 +89,7 @@
                     <param name="label" value="$PARAM[label]"/>
                     <param name="font" value="font_caps"/>
                 </include>
+                <include>CreditsTabTextures$PARAM[layer]</include>
                 <include>LookTabTextures</include>
                 <usealttexture>$PARAM[active]</usealttexture>
                 <onfocus condition="!$EXP[TmdbBusy]">SetProperty($PARAM[property],$PARAM[value],home)</onfocus>
@@ -102,6 +107,29 @@
                 <include>ChainBackGuard</include>
                 <visible>$PARAM[visible]</visible>
             </control>
+        </definition>
+    </include>
+    <include name="CreditsTabTexturesfull">
+        <definition/>
+    </include>
+    <include name="CreditsTabTextureslabel">
+        <include>NoButtonTextures</include>
+    </include>
+    <!-- The lines of a credits tab under it (layer plate or fill), as a tab's (TabButton) -->
+    <include name="CreditsTabTwin">
+        <param name="layer"/>
+        <param name="id"/>
+        <param name="label"/>
+        <param name="active"/>
+        <param name="visible" default="true"/>
+        <definition>
+            <include content="TabButton$PARAM[layer]">
+                <param name="id" value="$PARAM[id]"/>
+                <param name="label" value="$PARAM[label]"/>
+                <param name="active" value="$PARAM[active]"/>
+                <param name="visible" value="$PARAM[visible]"/>
+                <param name="font" value="font_caps"/>
+            </include>
         </definition>
     </include>
 </includes>

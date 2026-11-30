@@ -412,7 +412,9 @@ def test_a_plugin_list_of_movies_or_shows_has_the_rows_of_the_library():
         assert not list(layouts[(tag, NAV_ROWS + ' + !$EXP[LibraryLayoutReady]')])
         row = layouts[(tag, NAV_ROWS + ' + $EXP[LibraryLayoutReady]')]
         assert row.get('width') == '1368' and row.get('height') == '60'
-        assert [i.get('content') for i in row.iter('include') if i.get('content') == 'LibraryRow'] == ['LibraryRow']
+        # the focused layout twice: in the colours of the focus and in the rest ones (FocusFadeTextIn)
+        rows = [i for i in row.iter('include') if i.get('content') == 'LibraryRow']
+        assert len(rows) == (2 if tag == 'focusedlayout' else 1)
         assert any(t == tag and c is None for t, c in layouts), tag  # the plain row for the rest
     focused = next(i for i in layouts[('focusedlayout', NAV_ROWS + ' + $EXP[LibraryLayoutReady]')].iter('include')
                    if i.get('content') == 'LibraryRow')

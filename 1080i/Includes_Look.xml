@@ -499,6 +499,16 @@
         <alttexturefocus colordiffuse="accent" border="8,0,8,0">ui/tab_line.png</alttexturefocus>
         <alttexturenofocus colordiffuse="state" border="8,0,8,0">ui/tab_line.png</alttexturenofocus>
     </include>
+    <!-- A tab in layers (TabButton layer): the line of the shown tab under it, never focused,
+         and the line of the focus over it, which fades with the focus (FocusFadeLayer) -->
+    <include name="LookTabPlate">
+        <texturenofocus/>
+        <alttexturenofocus colordiffuse="state" border="8,0,8,0">ui/tab_line.png</alttexturenofocus>
+    </include>
+    <include name="LookTabFill">
+        <texturenofocus colordiffuse="accent" border="8,0,8,0">ui/tab_line.png</texturenofocus>
+        <alttexturenofocus colordiffuse="accent" border="8,0,8,0">ui/tab_line.png</alttexturenofocus>
+    </include>
 
     <!-- Where the genre tabs of a row start: behind the room of the row's number -->
     <constant name="LookGenreTabsLeft">73</constant>
@@ -524,15 +534,21 @@
         <param name="focused"/>
         <param name="unfocused"/>
         <definition>
-            <control type="label">
-                <width>240</width>
-                <height>44</height>
-                <aligny>center</aligny>
-                <font>font_caps_line</font>
-                <textcolor>focus</textcolor>
-                <selectedcolor>focus</selectedcolor>
-                <label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
+            <!-- the focus line fades with the focus (FocusFade), in a group: it is a label -->
+            <control type="group">
                 <visible>$PARAM[focused]</visible>
+                <include content="FocusFade">
+                    <param name="focused" value="$PARAM[focused]"/>
+                </include>
+                <control type="label">
+                    <width>240</width>
+                    <height>44</height>
+                    <aligny>center</aligny>
+                    <font>font_caps_line</font>
+                    <textcolor>focus</textcolor>
+                    <selectedcolor>focus</selectedcolor>
+                    <label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
+                </control>
             </control>
             <control type="label">
                 <width>240</width>

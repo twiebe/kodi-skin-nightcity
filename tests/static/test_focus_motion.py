@@ -28,11 +28,16 @@ def test_spotlight_pills_hide_by_fade_not_visibility():
     pill = _include('SpotlightPill', 'Includes_Home.xml')
     for visible in re.findall(r'<visible>(.*?)</visible>', pill):
         assert 'HasFocus' not in visible, visible
-    for layer, cond in (('SpotlightPillPlate', 'Control.HasFocus'), ('SpotlightPillFill', '!Control.HasFocus')):
+    # the text swaps by a fade of 0 ms; the fill fades with the focus (FocusFadeLayer), over a
+    # plate that always shows
+    for layer, cond in (('SpotlightPillText', 'Control.HasFocus'), ('SpotlightPillTextFocus', '!Control.HasFocus')):
         body = _include(layer, 'Includes_Home.xml')
         assert re.search(r'<animation effect="fade" start="100" end="0" time="0" condition="{}\(\$PARAM\[button\]\)">Conditional</animation>'.format(re.escape(cond)), body), layer
+    assert 'FocusFadeLayer' in _include('SpotlightPillFill', 'Includes_Home.xml')
+    assert '<animation' not in _include('SpotlightPillPlate', 'Includes_Home.xml')
     pills = _include('SpotlightPills', 'Includes_Home.xml')
-    plates, fills = re.findall(r'<control type="grouplist">(.*?)</control>', pills, re.S)
+    layers = re.findall(r'<control type="grouplist">(.*?)</control>', pills, re.S)
+    assert len(layers) == 4
     strip = lambda g: re.sub(r'\s*<param name="(layer|color|textcolor)" value="[^"]*"/>|\s*<include>SpotlightMore</include>', '', g)
-    # the same pills in both layers, so each fill stands on its plate
-    assert strip(plates) == strip(fills)
+    # the same pills in all layers, so each stands on its plate
+    assert len({strip(g) for g in layers}) == 1

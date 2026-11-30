@@ -42,6 +42,9 @@ BEFORE = {
     ('DialogAddonSettings.xml', '5'): ('504', '84', '1080', '720', '0'),
     ('DialogAddonSettings.xml', '9002'): ('40', '0', '1320', '54', '24'),
     ('DialogConfirm.xml', '9000'): ('40', '336', '920', '54', '24'),
+    # its buttons' plates and fills, under them (PillButtonTwin)
+    ('DialogConfirm.xml', '#1'): ('40', '336', '920', '54', '24'),
+    ('DialogConfirm.xml', '#2'): ('40', '336', '920', '54', '24'),
     ('DialogContextMenu.xml', '996'): ('48', '24', '640', 'auto', '0'),
     ('DialogKeyboard.xml', '9001'): ('40', '172', '1000', '54', '8'),
     ('DialogKeyboard.xml', '9002'): ('40', '232', '1000', '54', '8'),
@@ -67,9 +70,12 @@ BEFORE = {
     ('FileBrowser.xml', '9000'): ('40', '820', '1320', '54', '24'),
     ('Includes_Home.xml', '#3'): ('394', '497', '1400', '54', '16'),
     ('Includes_Home.xml', '#4'): ('394', '497', '1400', '54', '16'),
+    # the spotlight pills' text, light and dark, over plates and fills (SpotlightPills)
+    ('Includes_Home.xml', '#5'): ('394', '497', '1400', '54', '16'),
+    ('Includes_Home.xml', '#6'): ('394', '497', '1400', '54', '16'),
     ('Includes_Home.xml', '9100'): ('-18', '22', '1500', '44', '0'),
     # the plates and fills of the top menu, under it (MainMenuLayer)
-    ('Includes_Home.xml', '#8'): ('-18', '22', '1500', '44', '0'),
+    ('Includes_Home.xml', '#12'): ('-18', '22', '1500', '44', '0'),
     ('Includes_Music.xml', '9850'): ('384', '490', '1400', '54', '16'),
     ('Includes_Player.xml', '#2'): ('12', '56', '576', '364', '0'),
     ('Includes_Settings.xml', '$PARAM[id]'): ('560', '100', '1240', '$PARAM[height]', '0'),
@@ -91,6 +97,11 @@ BEFORE = {
     ('SmartPlaylistRule.xml', '9000'): ('40', '360', '920', '54', '24'),
     ('VideoOSD.xml', '600'): ('64', '952', '760', '54', '12'),
     ('VideoOSD.xml', '620'): ('856', '952', '1000', '54', '12'),
+    # the buttons' plates and fills, under them (PillButtonTwin)
+    ('VideoOSD.xml', '#1'): ('64', '952', '760', '54', '12'),
+    ('VideoOSD.xml', '#2'): ('64', '952', '760', '54', '12'),
+    ('VideoOSD.xml', '#4'): ('856', '952', '1000', '54', '12'),
+    ('VideoOSD.xml', '#5'): ('856', '952', '1000', '54', '12'),
     ('VideoOSDBookmarks.xml', '9000'): ('836', '454', '1000', '54', '12'),
 }
 # The top line of Home only grows up and down: its entries keep their widths and gap (a glow

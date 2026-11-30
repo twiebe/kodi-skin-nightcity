@@ -809,6 +809,95 @@
             <control type="group" id="5403">
                 <height>468</height>
                 <visible>String.IsEqual(ListItem.Property(tmdb_type),person) | Integer.IsGreater(Container(5500).NumItems,0) | Container(5500).IsUpdating | !String.IsEmpty(Window(Home).Property(nc.info.tab)) | [String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(Window(Home).Property(nc.info.ep.query))]</visible>
+                <!-- the tabs three times over each other: the lines of the shown tab, over them the
+                     focus lines that fade with the focus (CreditsTab layer), and the tabs Kodi moves
+                     over, which draw only their text -->
+                <control type="grouplist">
+                    <left>54</left>
+                    <top>0</top>
+                    <width>1200</width>
+                    <height>44</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>8</itemgap>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="plate"/>
+                        <param name="id" value="5521"/>
+                        <param name="label" value="$LOCALIZE[31124]"/>
+                        <param name="active" value="String.IsEmpty(Window(Home).Property(nc.info.tab)) | String.IsEqual(Window(Home).Property(nc.info.tab),cast)"/>
+                        <param name="visible" value="!String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="plate"/>
+                        <param name="id" value="5522"/>
+                        <param name="label" value="$LOCALIZE[31300]"/>
+                        <param name="active" value="String.IsEqual(Window(Home).Property(nc.info.tab),crew)"/>
+                        <param name="visible" value="!String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="plate"/>
+                        <param name="id" value="5523"/>
+                        <param name="label" value="$LOCALIZE[31030]"/>
+                        <param name="active" value="String.IsEmpty(Window(Home).Property(nc.info.tab)) | String.IsEqual(Window(Home).Property(nc.info.tab),movies)"/>
+                        <param name="visible" value="String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="plate"/>
+                        <param name="id" value="5524"/>
+                        <param name="label" value="$LOCALIZE[31031]"/>
+                        <param name="active" value="String.IsEqual(Window(Home).Property(nc.info.tab),tv)"/>
+                        <param name="visible" value="String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="plate"/>
+                        <param name="id" value="5525"/>
+                        <param name="label" value="$LOCALIZE[31300]"/>
+                        <param name="active" value="String.IsEqual(Window(Home).Property(nc.info.tab),crew)"/>
+                        <param name="visible" value="String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                </control>
+                <control type="grouplist">
+                    <left>54</left>
+                    <top>0</top>
+                    <width>1200</width>
+                    <height>44</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>8</itemgap>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="fill"/>
+                        <param name="id" value="5521"/>
+                        <param name="label" value="$LOCALIZE[31124]"/>
+                        <param name="active" value="String.IsEmpty(Window(Home).Property(nc.info.tab)) | String.IsEqual(Window(Home).Property(nc.info.tab),cast)"/>
+                        <param name="visible" value="!String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="fill"/>
+                        <param name="id" value="5522"/>
+                        <param name="label" value="$LOCALIZE[31300]"/>
+                        <param name="active" value="String.IsEqual(Window(Home).Property(nc.info.tab),crew)"/>
+                        <param name="visible" value="!String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="fill"/>
+                        <param name="id" value="5523"/>
+                        <param name="label" value="$LOCALIZE[31030]"/>
+                        <param name="active" value="String.IsEmpty(Window(Home).Property(nc.info.tab)) | String.IsEqual(Window(Home).Property(nc.info.tab),movies)"/>
+                        <param name="visible" value="String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="fill"/>
+                        <param name="id" value="5524"/>
+                        <param name="label" value="$LOCALIZE[31031]"/>
+                        <param name="active" value="String.IsEqual(Window(Home).Property(nc.info.tab),tv)"/>
+                        <param name="visible" value="String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                    <include content="CreditsTabTwin">
+                        <param name="layer" value="fill"/>
+                        <param name="id" value="5525"/>
+                        <param name="label" value="$LOCALIZE[31300]"/>
+                        <param name="active" value="String.IsEqual(Window(Home).Property(nc.info.tab),crew)"/>
+                        <param name="visible" value="String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+                    </include>
+                </control>
                 <control type="grouplist" id="5520">
                     <left>54</left>
                     <top>0</top>
@@ -829,6 +918,7 @@
                     <ondown condition="!String.IsEqual(ListItem.Property(tmdb_type),person) + ![!Integer.IsGreater(Container(5500).NumItems,0) + !Container(5500).IsUpdating + Control.IsVisible(50)] + ![$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0)]">SetProperty(nc.info.enter,5500,home)</ondown>
                     <ondown condition="!String.IsEqual(ListItem.Property(tmdb_type),person) + ![!Integer.IsGreater(Container(5500).NumItems,0) + !Container(5500).IsUpdating + Control.IsVisible(50)] + ![$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0)]">SetProperty(nc.info.enter.from,$INFO[System.CurrentControlId],home)</ondown>
                     <include content="CreditsTab">
+                        <param name="layer" value="label"/>
                         <param name="id" value="5521"/>
                         <param name="label" value="$LOCALIZE[31124]"/>
                         <param name="property" value="nc.info.tab"/>
@@ -838,6 +928,7 @@
                         <param name="visible" value="!String.IsEqual(ListItem.Property(tmdb_type),person)"/>
                     </include>
                     <include content="CreditsTab">
+                        <param name="layer" value="label"/>
                         <param name="id" value="5522"/>
                         <param name="label" value="$LOCALIZE[31300]"/>
                         <param name="property" value="nc.info.tab"/>
@@ -847,6 +938,7 @@
                         <param name="visible" value="!String.IsEqual(ListItem.Property(tmdb_type),person)"/>
                     </include>
                     <include content="CreditsTab">
+                        <param name="layer" value="label"/>
                         <param name="id" value="5523"/>
                         <param name="label" value="$LOCALIZE[31030]"/>
                         <param name="property" value="nc.info.tab"/>
@@ -856,6 +948,7 @@
                         <param name="visible" value="String.IsEqual(ListItem.Property(tmdb_type),person)"/>
                     </include>
                     <include content="CreditsTab">
+                        <param name="layer" value="label"/>
                         <param name="id" value="5524"/>
                         <param name="label" value="$LOCALIZE[31031]"/>
                         <param name="property" value="nc.info.tab"/>
@@ -865,6 +958,7 @@
                         <param name="visible" value="String.IsEqual(ListItem.Property(tmdb_type),person)"/>
                     </include>
                     <include content="CreditsTab">
+                        <param name="layer" value="label"/>
                         <param name="id" value="5525"/>
                         <param name="label" value="$LOCALIZE[31300]"/>
                         <param name="property" value="nc.info.tab"/>

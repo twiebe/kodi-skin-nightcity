@@ -570,6 +570,16 @@
         <alttexturefocus colordiffuse="accent" border="18,0,18,0">ui/tab_glow.png</alttexturefocus>
         <alttexturenofocus colordiffuse="accent" border="11,0,11,0">ui/tab_line.png</alttexturenofocus>
     </include>
+    <!-- A tab in layers (TabButton layer): the line of the shown tab under it, never focused,
+         and the line of the focus over it, which fades with the focus (FocusFadeLayer) -->
+    <include name="LookTabPlate">
+        <texturenofocus/>
+        <alttexturenofocus colordiffuse="accent" border="11,0,11,0">ui/tab_line.png</alttexturenofocus>
+    </include>
+    <include name="LookTabFill">
+        <texturenofocus colordiffuse="accent" border="18,0,18,0">ui/tab_glow.png</texturenofocus>
+        <alttexturenofocus colordiffuse="accent" border="18,0,18,0">ui/tab_glow.png</alttexturenofocus>
+    </include>
 
     <!-- The season tabs look like the other tabs. A list cuts what lies left of it, so here the list
          starts 10 px further left and the label 10 px in: room for the glow, the text stays over
@@ -588,6 +598,9 @@
                 <height>44</height>
                 <texture colordiffuse="accent" border="18,0,18,0">ui/tab_glow.png</texture>
                 <visible>$PARAM[focused]</visible>
+                <include content="FocusFade">
+                    <param name="focused" value="$PARAM[focused]"/>
+                </include>
             </control>
             <include content="SeasonTab">
                 <param name="color" value="text"/>

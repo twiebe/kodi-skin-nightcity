@@ -167,7 +167,7 @@ def test_pink_is_order_and_identity():
     (the user liked it better than white, like the progress toasts), and the clock of the startup
     screen (the user's wish: pink there, the other clocks stay white)."""
     assert _uses('accent2') == {'Includes_Look.xml': 4, 'Includes_Settings.xml': 1, 'Includes_Home.xml': 1,
-                                'Variables.xml': 1, 'DialogVideoManager.xml': 1, 'DialogSlider.xml': 1,
+                                'DialogVideoManager.xml': 1, 'DialogSlider.xml': 1,
                                 'DialogExtendedProgressBar.xml': 1, 'DialogKeyboard.xml': 1,
                                 'DialogSubtitles.xml': 1, 'DialogAddonInfo.xml': 1,
                                 'DialogNotification.xml': 1,
@@ -193,7 +193,9 @@ def _variable(name):
 
 
 def test_system_tile_numbers_are_pink():
-    assert _variable('SystemTileNumColor') == [('Control.HasFocus(9601)', 'focus_text'), ('', 'accent2')]
+    """Pink on the tile, dark on the fill of the focused one (a copy that stands in, FocusFadeTextIn)."""
+    nums = [c for c in _include('Includes_Home.xml', 'SystemTile').iter('control') if c.findtext('font') == 'font_num']
+    assert [c.findtext('textcolor') for c in nums] == ['$PARAM[numcolor]', 'focus_text']
 
 
 def test_yellow_only_warns():
@@ -260,7 +262,7 @@ def test_on_marks_and_shown_page_are_state():
     lead there); the buttons without the focus stand on dark plates, the search field's too."""
     def fill_layer(include):
         """the fill under a button that fades with its focus (FocusFadeLayer): a twin, no focus of its own"""
-        return include.get('name') == 'LookMenuFill' or any(
+        return include.get('name') in ('LookMenuFill', 'LookTabFill') or any(
             i.get('content') == 'FocusFadeLayer' for i in include.iter('include'))
 
     def nofocus(el):

@@ -212,7 +212,7 @@ def test_hero_poster_ends_with_the_buttons():
     assert 116 + 435 == 497 + 54 and 64 + 290 + 40 == 394
     home = (ROOT / '1080i' / 'Includes_Home.xml').read_text(encoding='utf-8')
     info = (ROOT / '1080i' / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
-    assert len(re.findall(r'<left>LookHeroPillsLeft</left>\s*<top>LookHeroPillsTop</top>', home)) == 2
+    assert len(re.findall(r'<left>LookHeroPillsLeft</left>\s*<top>LookHeroPillsTop</top>', home)) == 4
     look = (ROOT / '1080i' / 'Includes_Look.xml').read_text(encoding='utf-8')
     assert '<constant name="LookHeroPillsLeft">384</constant>' in look and '<constant name="LookHeroPillsTop">487</constant>' in look
     assert 'mask_280x420' not in home and 'mask_280x420' not in info

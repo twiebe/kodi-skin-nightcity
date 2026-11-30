@@ -70,6 +70,76 @@
             <!-- the chapter panel covers it -->
             <visible>!Window.IsActive(1141) + !Window.IsActive(videobookmarks)</visible>
         </control>
+        <!-- the plates of the buttons of 600 and over them their fills, which fade with the focus
+             (PillButtonTwin): twins with their text and visibility, in the same place -->
+        <control type="grouplist">
+            <left>54</left>
+            <top>942</top>
+            <width>780</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-8</itemgap>
+            <visible>!Window.IsActive(1141)</visible>
+            <include content="PillButtonTwin">
+                <param name="button" value="601"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(601)]"/>
+                <param name="visible" value="Control.IsVisible(601)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="602"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(602)]"/>
+                <param name="visible" value="Control.IsVisible(602)"/>
+                <param name="color" value="accent"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="604"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(604)]"/>
+                <param name="visible" value="Control.IsVisible(604)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="611"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(611)]"/>
+                <param name="visible" value="Control.IsVisible(611)"/>
+            </include>
+        </control>
+        <control type="grouplist">
+            <left>54</left>
+            <top>942</top>
+            <width>780</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-8</itemgap>
+            <visible>!Window.IsActive(1141)</visible>
+            <include content="PillButtonTwin">
+                <param name="button" value="601"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(601)]"/>
+                <param name="visible" value="Control.IsVisible(601)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="602"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(602)]"/>
+                <param name="visible" value="Control.IsVisible(602)"/>
+                <param name="color" value="accent"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="604"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(604)]"/>
+                <param name="visible" value="Control.IsVisible(604)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="611"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(611)]"/>
+                <param name="visible" value="Control.IsVisible(611)"/>
+            </include>
+        </control>
         <control type="grouplist" id="600">
             <left>54</left>
             <top>942</top>
@@ -93,11 +163,13 @@
             <onleft condition="!Skin.HasSetting(nc.osd.stats)">608</onleft>
             <onright>620</onright>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="601"/>
                 <param name="label" value="⏮"/>
                 <param name="onclick" value="PlayerControl(Previous)"/>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="602"/>
                 <param name="label" value="$VAR[PlayPauseLabel]"/>
                 <param name="color" value="accent"/>
@@ -105,15 +177,101 @@
                 <param name="onclick" value="PlayerControl(Play)"/>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="604"/>
                 <param name="label" value="■ $LOCALIZE[31052]"/>
                 <param name="onclick" value="PlayerControl(Stop)"/>
             </include>
             <!-- mirrors ⏮ at the other end: the next chapter, or the next item -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="611"/>
                 <param name="label" value="⏭"/>
                 <param name="onclick" value="PlayerControl(Next)"/>
+            </include>
+        </control>
+        <!-- the plates of the buttons of 620 and over them their fills, which fade with the focus
+             (PillButtonTwin): twins with their text and visibility, in the same place -->
+        <control type="grouplist">
+            <left>846</left>
+            <top>942</top>
+            <width>1020</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>-8</itemgap>
+            <visible>!Window.IsActive(1141)</visible>
+            <include content="PillButtonTwin">
+                <param name="button" value="605"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(605)]"/>
+                <param name="visible" value="Control.IsVisible(605)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="606"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(606)]"/>
+                <param name="visible" value="Control.IsVisible(606)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="607"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(607)]"/>
+                <param name="visible" value="Control.IsVisible(607)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="608"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(608)]"/>
+                <param name="visible" value="Control.IsVisible(608)"/>
+                <param name="when" value="![Window.IsActive(videobookmarks) + !String.IsEmpty(Window(Home).Property(nc.osd.inchapters))]"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="609"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(609)]"/>
+                <param name="visible" value="Control.IsVisible(609)"/>
+            </include>
+        </control>
+        <control type="grouplist">
+            <left>846</left>
+            <top>942</top>
+            <width>1020</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>-8</itemgap>
+            <visible>!Window.IsActive(1141)</visible>
+            <include content="PillButtonTwin">
+                <param name="button" value="605"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(605)]"/>
+                <param name="visible" value="Control.IsVisible(605)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="606"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(606)]"/>
+                <param name="visible" value="Control.IsVisible(606)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="607"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(607)]"/>
+                <param name="visible" value="Control.IsVisible(607)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="608"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(608)]"/>
+                <param name="visible" value="Control.IsVisible(608)"/>
+                <param name="when" value="![Window.IsActive(videobookmarks) + !String.IsEmpty(Window(Home).Property(nc.osd.inchapters))]"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="609"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(609)]"/>
+                <param name="visible" value="Control.IsVisible(609)"/>
             </include>
         </control>
         <control type="grouplist" id="620">
@@ -135,6 +293,7 @@
             <onright>601</onright>
             <!-- no info button: the plot shows on the OSD, the page of what plays is one Back away -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="605"/>
                 <param name="label" value="$LOCALIZE[31053]"/>
                 <!-- Up: the track list on the playing track; OK: the full settings at once
@@ -143,12 +302,14 @@
                 <onup>SetFocus(651,$INFO[Window(Home).Property(nc.sub.pos)],absolute)</onup>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="606"/>
                 <param name="label" value="$LOCALIZE[31054]"/>
                 <param name="onclick" value="ActivateWindow(osdaudiosettings)"/>
                 <onup>SetFocus(652,$INFO[Window(Home).Property(nc.audio.pos)],absolute)</onup>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="607"/>
                 <param name="label" value="$LOCALIZE[31055]"/>
                 <!-- as subtitles and audio: Up goes into the panel, onto its one row, all settings;
@@ -161,6 +322,7 @@
                  "chapters": Kodi has no condition for bookmarks, and the panel is where a bookmark
                  is added, also in a video without chapters -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="608"/>
                 <param name="label" value="$LOCALIZE[31140]"/>
                 <param name="onfocus" value="ActivateWindow(videobookmarks)"/>
@@ -180,6 +342,7 @@
                  while the button has the focus, as a track panel (StatsForNerds below); OK keeps
                  it over the bare video, in Kodi's dialog -->
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="609"/>
                 <param name="label" value="$LOCALIZE[31155]"/>
                 <param name="onclick" value="Dialog.Close(videoosd)"/>

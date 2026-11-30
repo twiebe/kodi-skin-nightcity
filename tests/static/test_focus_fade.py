@@ -74,7 +74,8 @@ def test_fade_includes_use_the_constants():
     # a twin's two fades go one way each: turned back halfway one never flashes up to full
     layer = list(defs['FocusFadeLayer'].iter('animation'))
     assert [a.get('reversible') for a in layer] == ['false', 'false']
-    assert sorted(a.get('condition') for a in layer) == ['!Control.HasFocus($PARAM[button])', 'Control.HasFocus($PARAM[button])']
+    assert sorted(a.get('condition') for a in layer) == ['![Control.HasFocus($PARAM[button]) + [$PARAM[when]]]',
+                                                         'Control.HasFocus($PARAM[button]) + [$PARAM[when]]']
 
 
 def test_text_swaps_in_one_frame():
@@ -115,7 +116,8 @@ def grouplists_with_twins(window):
         for c in g.findall('control'):
             for anim in c.findall('animation'):
                 m = TWIN_LAYER.search(anim.get('condition') or '')
-                if m and anim.get('time') == 'FocusFadeIn':
+                # a fill of a button outside a grouplist (the spotlight's lists) has its own test
+                if m and anim.get('time') == 'FocusFadeIn' and m.group(1) in by_button:
                     pairs.setdefault(id(by_button[m.group(1)]), (by_button[m.group(1)], []))
                     pairs[id(by_button[m.group(1)])][1].append(g)
     return list(pairs.values())
@@ -135,7 +137,11 @@ def twin_of(twin, buttons):
         for a, b in zip(mine, theirs))
 
 
-@pytest.mark.parametrize('name, count', [('Home.xml', 1), ('DialogVideoInfo.xml', 1)])
+@pytest.mark.parametrize('name, count', [('Home.xml', 3), ('DialogConfirm.xml', 1), ('DialogVideoInfo.xml', 2),
+                                         ('VideoOSD.xml', 2), ('Custom_1141_OSDCast.xml', 1), ('MusicOSD.xml', 2),
+                                         ('Custom_1110_Library.xml', 1), ('Custom_1151_NextEpisode.xml', 1),
+                                         ('Custom_1155_SkipSegment.xml', 1), ('DialogMusicInfo.xml', 1),
+                                         ('MyVideoNav.xml', 1)])
 def test_twins_lie_under_their_buttons(name, count):
     """Plate and fill twins: the same place, the same entries (width, text, visibility) as the
     buttons, drawn before them; the buttons draw no fill or plate of their own."""
@@ -154,7 +160,10 @@ def test_twins_lie_under_their_buttons(name, count):
             assert all((c.get('type') == 'group' or c.findtext('enable') == 'false') and not c.get('id')
                        for c in twin.findall('control')), name
         for button in buttons.findall('control'):
-            for tag in ('texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus'):
+            # an alt look of its own may stay: a state the fill does not show (FocusFadeLayer when)
+            tags = ('texturefocus', 'texturenofocus') + (() if button.find('usealttexture') is not None
+                                                         else ('alttexturefocus', 'alttexturenofocus'))
+            for tag in tags:
                 assert not (button.findtext(tag) or '').strip(), (name, button.get('id'), tag)
         fill = fills[0]
         faded = {TWIN_LAYER.search(a.get('condition')).group(1) for c in fill.findall('control')
@@ -184,7 +193,8 @@ def test_both_looks_have_the_layers():
     """Confuse draws the same layers in its own textures."""
     nightcity = {el.get('name') for el in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('include') if el.get('name')}
     confuse = {el.get('name') for el in parse(CONFUSE_LOOK).iter('include') if el.get('name')}
-    for name in ('LookButtonPlate', 'LookButtonFillNoFocus', 'LookMenuPlate', 'LookMenuFill'):
+    for name in ('LookButtonPlate', 'LookButtonFillNoFocus', 'LookMenuPlate', 'LookMenuFill',
+                 'LookTabPlate', 'LookTabFill'):
         assert name in nightcity and name in confuse, name
 
 

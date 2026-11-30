@@ -14,6 +14,74 @@
     <animation effect="fade" time="150">WindowOpen</animation>
     <animation effect="fade" time="150">WindowClose</animation>
     <controls>
+        <!-- the plates of the buttons of 600 and over them their fills, which fade with the focus
+             (PillButtonTwin): twins with their text and visibility, in the same place -->
+        <control type="grouplist">
+            <left>54</left>
+            <top>580</top>
+            <width>1020</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-8</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="601"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(601)]"/>
+                <param name="visible" value="Control.IsVisible(601)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="602"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(602)]"/>
+                <param name="visible" value="Control.IsVisible(602)"/>
+                <param name="color" value="accent"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="603"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(603)]"/>
+                <param name="visible" value="Control.IsVisible(603)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="604"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(604)]"/>
+                <param name="visible" value="Control.IsVisible(604)"/>
+            </include>
+        </control>
+        <control type="grouplist">
+            <left>54</left>
+            <top>580</top>
+            <width>1020</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-8</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="601"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(601)]"/>
+                <param name="visible" value="Control.IsVisible(601)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="602"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(602)]"/>
+                <param name="visible" value="Control.IsVisible(602)"/>
+                <param name="color" value="accent"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="603"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(603)]"/>
+                <param name="visible" value="Control.IsVisible(603)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="604"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(604)]"/>
+                <param name="visible" value="Control.IsVisible(604)"/>
+            </include>
+        </control>
         <control type="grouplist" id="600">
             <left>54</left>
             <top>580</top>
@@ -30,11 +98,13 @@
             <ondown condition="Control.IsVisible(700)">700</ondown>
             <ondown>noop</ondown>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="601"/>
                 <param name="label" value="⏮"/>
                 <param name="onclick" value="PlayerControl(Previous)"/>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="602"/>
                 <param name="label" value="$VAR[PlayPauseLabel]"/>
                 <param name="color" value="accent"/>
@@ -42,14 +112,60 @@
                 <param name="onclick" value="PlayerControl(Play)"/>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="603"/>
                 <param name="label" value="■ $LOCALIZE[31052]"/>
                 <param name="onclick" value="PlayerControl(Stop)"/>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="604"/>
                 <param name="label" value="⏭"/>
                 <param name="onclick" value="PlayerControl(Next)"/>
+            </include>
+        </control>
+        <!-- the plates of the buttons of 620 and over them their fills, which fade with the focus
+             (PillButtonTwin): twins with their text and visibility, in the same place -->
+        <control type="grouplist">
+            <left>1046</left>
+            <top>580</top>
+            <width>820</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>-8</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="621"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(621)]"/>
+                <param name="visible" value="Control.IsVisible(621)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="622"/>
+                <param name="layer" value="plate"/>
+                <param name="label" value="$INFO[Control.GetLabel(622)]"/>
+                <param name="visible" value="Control.IsVisible(622)"/>
+            </include>
+        </control>
+        <control type="grouplist">
+            <left>1046</left>
+            <top>580</top>
+            <width>820</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>-8</itemgap>
+            <include content="PillButtonTwin">
+                <param name="button" value="621"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(621)]"/>
+                <param name="visible" value="Control.IsVisible(621)"/>
+            </include>
+            <include content="PillButtonTwin">
+                <param name="button" value="622"/>
+                <param name="layer" value="fill"/>
+                <param name="label" value="$INFO[Control.GetLabel(622)]"/>
+                <param name="visible" value="Control.IsVisible(622)"/>
             </include>
         </control>
         <control type="grouplist" id="620">
@@ -67,11 +183,13 @@
             <ondown condition="Control.IsVisible(700)">700</ondown>
             <ondown>noop</ondown>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="621"/>
                 <param name="label" value="$VAR[MusicShuffleLabel]"/>
                 <param name="onclick" value="PlayerControl(Random)"/>
             </include>
             <include content="PillButton">
+                <param name="layer" value="label"/>
                 <param name="id" value="622"/>
                 <param name="label" value="$VAR[MusicRepeatLabel]"/>
                 <param name="onclick" value="PlayerControl(Repeat)"/>

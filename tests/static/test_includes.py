@@ -372,7 +372,7 @@ def test_tab_focus_differs_from_active(name):
     """A tab entry that is focused looks different from the active (shown) one: the focus draws
     the cyan line, the active one without focus the same line in dark blue (state), in the same place (one
     texture), so the label does not move; the label stays as it is."""
-    tab = include(name).find('.//control')
+    tab = (built('TabButton', id='1', label='x') if name == 'TabButton' else [include(name).find('.//control')])[0]
     for tag, colour in (('texturefocus', 'accent'), ('alttexturefocus', 'accent'), ('alttexturenofocus', 'state')):
         assert (tab.findtext(tag), tab.find(tag).get('colordiffuse')) == ('ui/tab_line.png', colour), tag
         # the ends of the texture are clear and keep their size: the line leaves out the
@@ -405,11 +405,13 @@ def test_season_tab_active_line():
     layout has no auto width, so the line is the season's own label again in font_caps_line,
     whose letters are bars as wide as the letters of font_caps: as long as the text."""
     seasons = next(c for c in parse(ROOT / '1080i' / 'DialogVideoInfo.xml').iter('control') if c.get('id') == '5200')
-    controls = with_look(seasons).find('focusedlayout').findall('control')
+    controls = list(with_look(seasons).find('focusedlayout').iter('control'))
     assert not [c for c in controls if c.get('type') == 'image']
     lines = [c for c in controls if c.get('type') == 'label' and c.findtext('font') == 'font_caps_line']
-    assert sorted((c.findtext('textcolor'), c.findtext('visible')) for c in lines) == [
-        ('focus', 'Control.HasFocus(5200)'), ('state', '!Control.HasFocus(5200)')]
+    # the focus line in a group that fades with the focus (FocusFade)
+    shown = {c.findtext('textcolor'): c.findtext('visible') for c in lines}
+    group = next(g for g in controls if g.get('type') == 'group' and lines[0] in list(g))
+    assert shown == {'focus': None, 'state': '!Control.HasFocus(5200)'} and group.findtext('visible') == 'Control.HasFocus(5200)'
     text = [c for c in include('SeasonTab').iter('control') if c.get('type') == 'label']
     assert len(text) == 1
     text = text[0]
@@ -960,7 +962,8 @@ def test_letter_case_lives_in_the_look():
 
 
 @pytest.mark.parametrize('name, look', [('PillButton', 'LookPillText'), ('SpotlightPillLook', 'LookPillText'),
-                                        ('TabButton', 'LookTabText'), ('MenuButtonfull', 'LookMenuText'),
+                                        ('TabButtonfull', 'LookTabText'), ('TabButtonTwin', 'LookTabText'),
+                                        ('MenuButtonfull', 'LookMenuText'),
                                         ('MenuButtonTwin', 'LookMenuText')])
 def test_button_text_is_look(name, look):
     """Label case, font and text colours of a button are the overlay's; id, on* and visible are not."""

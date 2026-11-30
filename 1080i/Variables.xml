@@ -900,19 +900,6 @@
         <value condition="$EXP[PeekAnyShows]">$VAR[PeekPlayLabel]</value>
         <value>▶ $LOCALIZE[31106]</value>
     </variable>
-    <variable name="SystemTileColor">
-        <value condition="Control.HasFocus(9601)">focus_text</value>
-        <value>text_dim</value>
-    </variable>
-    <!-- group number and sub-line of the focused system tile: dark on the fill -->
-    <variable name="SystemTileNumColor">
-        <value condition="Control.HasFocus(9601)">focus_text</value>
-        <value>accent2</value>
-    </variable>
-    <variable name="SystemTileSubColor">
-        <value condition="Control.HasFocus(9601)">focus_text</value>
-        <value>text_mute</value>
-    </variable>
     <!-- the system page's tile for the OS's own Configuration add-on (CoreELEC or LibreELEC) -->
     <variable name="ElecSettingsName">
         <value condition="System.AddonIsEnabled(service.coreelec.settings)">CoreELEC</value>
