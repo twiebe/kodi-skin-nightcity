@@ -237,3 +237,91 @@ def test_play_on_a_show_of_a_custom_folder_starts_its_next_episode(custom_shows_
     wait_for('Control.HasFocus(9204) + String.IsEqual(Container(9204).ListItem.DBID,{})'.format(tvshowid))
     press(REMOTE_PLAY)
     assert_plays_in_full_screen(episodes[1]['episodeid'], 'episodes')
+
+
+# --- after the stop: back where Play was pressed ------------------------------------------------
+
+def focus_card(row, position):
+    wait_for('Integer.IsGreater(Container({}).NumItems,{})'.format(row, position), timeout=15)
+    builtin('SetFocus({},{},absolute)'.format(row, position))
+    wait_for('Control.HasFocus({}) + Integer.IsEqual(Container({}).CurrentItem,{})'.format(row, row, position + 1))
+    return _label('Container({}).ListItem.DBID'.format(row)), _label('Container({}).ListItem.DBType'.format(row))
+
+
+def assert_back_on(page, row, position, dbid):
+    """After the stop Home is in front again, on PAGE, the focus on the card it was on."""
+    wait_for('Window.IsActive(home) + !Player.HasMedia + !System.HasActiveModalDialog', timeout=15)
+    wait_for('String.IsEqual(Window(Home).Property(nc.page),{})'.format(page))
+    wait_for('Control.HasFocus({}) + Integer.IsEqual(Container({}).CurrentItem,{})'.format(row, row, position + 1),
+             timeout=10)
+    assert _label('Container({}).ListItem.DBID'.format(row)) == dbid
+    time.sleep(2)  # and it stays there: no info page or other focus comes after
+    state = cond('Window.IsVisible(movieinformation)', 'Control.HasFocus({})'.format(row))
+    assert not state['Window.IsVisible(movieinformation)']
+    assert state['Control.HasFocus({})'.format(row)]
+
+
+def play_and_stop(dbid, dbtype):
+    press(REMOTE_PLAY)
+    content = 'movies' if dbtype == 'movie' else 'episodes'
+    if dbtype == 'movie':
+        assert_plays_in_full_screen(dbid, content)
+    else:
+        wait_for('Player.HasVideo + Window.IsActive(fullscreenvideo)', timeout=20)
+    time.sleep(2)
+    stop()
+
+
+def test_stop_returns_to_the_card_of_a_movies_row(movie):
+    builtin('SetFocus(9102)')
+    wait_for('String.IsEqual(Window(Home).Property(nc.page),movies)')
+    position = 1
+    dbid, dbtype = focus_card(9401, position)
+    try:
+        play_and_stop(dbid, dbtype)
+        assert_back_on('movies', 9401, position, dbid)
+    finally:
+        rpc('VideoLibrary.SetMovieDetails', {'movieid': int(dbid), 'playcount': 0, 'resume': {'position': 0, 'total': 0}})
+
+
+def test_stop_returns_to_the_search_result(movie):
+    builtin('SetFocus(9104)')
+    wait_for('Control.HasFocus(9104)')
+    builtin('NotifyAll(nightcity,search:Kdev)')
+    position = 1
+    dbid, dbtype = focus_card(9701, position)
+    try:
+        play_and_stop(dbid, dbtype)
+        assert_back_on('search', 9701, position, dbid)
+    finally:
+        if dbtype == 'movie':
+            rpc('VideoLibrary.SetMovieDetails', {'movieid': int(dbid), 'playcount': 0, 'resume': {'position': 0, 'total': 0}})
+        builtin('NotifyAll(nightcity,search_clear:home)')
+
+
+def test_stop_returns_to_the_card_of_a_custom_row(custom_shows_row):
+    tvshowid, episodes = custom_shows_row
+    builtin('SetFocus(9101)')
+    wait_for('String.IsEqual(Window(Home).Property(nc.page),home)')
+    count = int(_label('Container(9204).NumItems') or 0) or 1
+    position = min(1, count - 1)
+    dbid, dbtype = focus_card(9204, position)
+    play_and_stop(dbid, dbtype)
+    assert_back_on('home', 9204, position, dbid)
+
+
+def test_stop_returns_to_the_card_of_the_library_window(kdev_show):
+    """A show in All shows: its next episode plays, after the stop the grid is there on the show,
+    with no info page."""
+    tvshowid, episodes = kdev_show
+    _open('tvshows')
+    position = _focus(tvshowid)
+    press(REMOTE_PLAY)
+    assert_plays_in_full_screen(episodes[0]['episodeid'], 'episodes')
+    time.sleep(2)
+    stop()
+    wait_for('Window.IsActive(1110) + !Player.HasMedia + !System.HasActiveModalDialog', timeout=15)
+    wait_for('Control.HasFocus(5000) + Integer.IsEqual(Container(5000).CurrentItem,{})'.format(position + 1), timeout=10)
+    time.sleep(2)
+    assert not cond('Window.IsVisible(movieinformation)')['Window.IsVisible(movieinformation)']
+    assert _label('Container(5000).ListItem.DBID') == str(tvshowid)
