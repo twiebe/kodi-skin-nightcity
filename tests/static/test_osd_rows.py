@@ -3,9 +3,10 @@ the panel has the focus. The chapter and cast rows below the controls open as di
 OSD, which keeps its focus on the button: the panels hide with the controls then."""
 import pytest
 
+from conftest import ROOT, parse
 from navigation import load
 
-ROWS_HIDDEN = ('!Window.IsActive(videobookmarks)', '!Window.IsActive(1141)')
+ROWS_HIDDEN = ('!Window.IsActive(videobookmarks)', '!$EXP[OSDCastShown]')
 
 
 def panel_group(panel):
@@ -20,3 +21,18 @@ def test_panel_hides_while_a_row_is_open(panel):
     visible = ' + '.join(v.text for v in panel_group(panel).findall('visible'))
     for part in ROWS_HIDDEN:
         assert part in visible, (panel, visible)
+
+
+CAST_SHOWN = 'Window.IsActive(1141) | [Window.IsVisible(1141) + !Window.IsActive(videoosd)]'
+
+
+def test_cast_row_leaving_with_the_osd_keeps_the_osd_hidden():
+    """A person opened from the cast row closes the row and the OSD at once. A closing dialog is
+    no longer active, so what the row hides (plot, title, cover, the controls) faded in again
+    while the OSD faded out. Hidden while the row is visible and the OSD goes with it."""
+    exp = {e.get('name'): e.text for e in parse(ROOT / '1080i' / 'Includes_Player.xml').iter('expression')}
+    assert exp['OSDCastShown'] == CAST_SHOWN
+    for name in ('VideoOSD.xml', 'Includes_Player.xml'):
+        text = (ROOT / '1080i' / name).read_text(encoding='utf-8')
+        assert '!Window.IsActive(1141)' not in text, name
+        assert '!$EXP[OSDCastShown]' in text, name

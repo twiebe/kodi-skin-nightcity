@@ -238,8 +238,8 @@ def test_chapters_button_opens_the_chapter_panel():
     assert '"#31056"' not in text
     # the rows stay under the panel, the cast row replaces them
     for cid in ('600', '620'):
-        assert osd[cid].findtext('visible') == '!Window.IsActive(1141)', cid
-    assert osd['650'].findtext('visible') == '!Window.IsActive(1141) + !Window.IsActive(videobookmarks)'
+        assert osd[cid].findtext('visible') == '!$EXP[OSDCastShown]', cid
+    assert osd['650'].findtext('visible') == '!$EXP[OSDCastShown] + !Window.IsActive(videobookmarks)'
     for path in (ROOT / '1080i').glob('*.xml'):
         assert 'nc.chapters.panel' not in path.read_text(encoding='utf-8'), path.name
 

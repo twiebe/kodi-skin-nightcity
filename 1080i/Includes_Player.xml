@@ -9,6 +9,12 @@
          episode prompt comes up at the credits (Custom_1151_NextEpisode.xml). Integer.* reads 12.5
          as 12. A button hidden by OK or Back (nc.seg.hide.<kind>; nc.seg.done for the credits and
          the prompt) stays hidden until the next file has started. -->
+    <!-- the cast and crew row (Custom_1141_OSDCast.xml) is up: what it hides on the OSD and the
+         seek bar dialog stays hidden. Also while the row fades out with the OSD (a person opened
+         from it): a closing dialog is no longer active, so the plot, title, cover and controls
+         would fade in again under the leaving OSD. Up or Back closes the row alone: the OSD
+         stays active and its controls come back at once -->
+    <expression name="OSDCastShown">Window.IsActive(1141) | [Window.IsVisible(1141) + !Window.IsActive(videoosd)]</expression>
     <expression name="SegmentInIntro">!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))</expression>
     <expression name="SegmentInRecap">!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))</expression>
     <expression name="SegmentInPreview">!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))</expression>
@@ -259,7 +265,7 @@
                 <top>572</top>
                 <!-- the OSD's chapter panel and cast row take this space; paused over the bare
                      video (the OSD closed, no info asked for) the picture stays clear -->
-                <visible>!Window.IsActive(videobookmarks) + !Window.IsActive(1141)</visible>
+                <visible>!Window.IsActive(videobookmarks) + !$EXP[OSDCastShown]</visible>
                 <visible>![Player.Paused + !Window.IsVisible(videoosd) + !Player.ShowInfo + !Window.IsActive(fullscreeninfo) + !Window.IsActive(playerprocessinfo)]</visible>
                 <animation effect="slide" end="0,-130" time="150" condition="Window.IsVisible(videoosd)">Conditional</animation>
                 <!-- second step, after the controls and the seek line -->
@@ -349,7 +355,7 @@
                 <visible>Control.HasFocus($PARAM[button]) | Control.HasFocus($PARAM[id])</visible>
                 <!-- the chapter panel and the cast row open over the OSD, which keeps its focus
                      on the button: the panel goes with them -->
-                <visible>!Window.IsActive(videobookmarks) + !Window.IsActive(1141)</visible>
+                <visible>!Window.IsActive(videobookmarks) + !$EXP[OSDCastShown]</visible>
                 <visible>!String.IsEmpty(Window(Home).Property(nc.$PARAM[prefix].rows))</visible>
                 <animation effect="fade" time="120">VisibleChange</animation>
                 <animation effect="slide" start="0,0" end="0,364" time="0" condition="String.IsEqual(Window(Home).Property(nc.$PARAM[prefix].rows),1)">Conditional</animation>
@@ -660,7 +666,7 @@
                 <visible>Control.HasFocus($PARAM[button]) | Control.HasFocus($PARAM[id])</visible>
                 <!-- the chapter panel and the cast row open over the OSD, which keeps its focus
                      on the button: the panel goes with them -->
-                <visible>!Window.IsActive(videobookmarks) + !Window.IsActive(1141)</visible>
+                <visible>!Window.IsActive(videobookmarks) + !$EXP[OSDCastShown]</visible>
                 <animation effect="fade" time="120">VisibleChange</animation>
                 <!-- without a bitrate one row less, the panel keeps its bottom edge -->
                 <animation effect="slide" start="0,0" end="0,52" time="0" condition="String.IsEmpty(VideoPlayer.VideoBitrate)">Conditional</animation>
