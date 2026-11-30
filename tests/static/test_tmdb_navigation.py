@@ -284,7 +284,7 @@ def test_play_takes_the_focus_when_the_copy_turns_up():
             'SetFocus(9000)') in onstart
 
 
-ROWS_UP = '!Window.IsActive(videobookmarks) + !Window.IsActive(1141)'
+ROWS_UP = '!Window.IsActive(videobookmarks) + !$EXP[OSDCastShown]'
 
 
 def _osd(cid):
