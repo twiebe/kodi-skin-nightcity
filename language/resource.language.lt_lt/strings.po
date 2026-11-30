@@ -1578,3 +1578,7 @@ msgstr "praleisti anonsą"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "praleisti reklamą"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "atšaukti šuolį"

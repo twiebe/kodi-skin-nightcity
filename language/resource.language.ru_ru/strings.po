@@ -1578,3 +1578,7 @@ msgstr "пропустить анонс"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "пропустить рекламу"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "отменить переход"

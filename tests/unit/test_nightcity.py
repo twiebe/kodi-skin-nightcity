@@ -918,20 +918,6 @@ def test_back_keymap_long_back_in_the_player_rows(window):
     assert keys == ({**held, ('keyboard', 'escape', None): 'Back'} if window == 'videobookmarks' else held)
 
 
-def test_back_keymap_back_over_the_bare_video_stops_it():
-    """Leaving the video stops it: over the bare video (no OSD or other dialog in front, Kodi's
-    FullscreenVideo section) Back stops instead of leaving the video running behind the menus
-    (Kodi: Fullscreen on keyboards, Back on remotes). Back held stops as in Kodi. Tab
-    (Fullscreen) still leaves it running, and with the OSD or a row open their own sections
-    apply."""
-    import xml.etree.ElementTree as ET
-    root = ET.fromstring(nightcity.BACK_KEYMAP)
-    keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('fullscreenvideo') for key in device}
-    assert keys == {('keyboard', 'backspace', None): 'Stop', ('keyboard', 'browser_back', None): 'Stop',
-                    ('keyboard', 'escape', None): 'Stop', ('keyboard', 'escape', 'longpress'): 'Stop',
-                    ('remote', 'back', None): 'Stop'}
-
-
 @pytest.mark.parametrize('window', ['home', 'movieinformation', 'window1110'])
 def test_play_key_starts_the_focused_title(window):
     """OK shows, Play starts (DESIGN.md): on Home, info pages and the library window a remote's
@@ -3936,3 +3922,81 @@ def test_play_next_ready(time, total, ready):
 
 def test_play_next_is_a_command():
     assert nightcity.parse_message('nightcity', 'Other.play_next') == ('play_next', [])
+
+
+def _seek(time_ms, offset_ms):
+    def obj(ms):
+        sign = -1 if ms < 0 else 1
+        ms = abs(ms)
+        return {'hours': sign * (ms // 3600000), 'minutes': sign * (ms // 60000 % 60),
+                'seconds': sign * (ms // 1000 % 60), 'milliseconds': sign * (ms % 1000)}
+    return {'item': {}, 'player': {'playerid': 1, 'speed': 1, 'time': obj(time_ms), 'seekoffset': obj(offset_ms)}}
+
+
+@pytest.fixture
+def seek_state():
+    nightcity.SEEK_UNDO.update(at=0.0, undoing=0.0)
+    yield
+    nightcity.SEEK_UNDO.update(at=0.0, undoing=0.0)
+
+
+def test_seek_notice_keeps_where_the_jump_started(seek_state):
+    """A jump (a chapter, a big step, a seek) arms undo: Back within 3 s goes back to where the
+    first jump of a run started; every jump of the run starts the 3 s again."""
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0)   # 2:34 -> 12:34
+    assert home.props['nc.undo.time'] == '154.000'
+    first = home.props['nc.undo.n']
+    nightcity.seek_notice(home, _seek(1354000, 600000), 102.5)  # one more, within 3 s
+    assert home.props['nc.undo.time'] == '154.000'
+    assert home.props['nc.undo.n'] != first
+    nightcity.seek_notice(home, _seek(1324000, -30000), 105.0)  # 2.5 s after the last: same run
+    assert home.props['nc.undo.time'] == '154.000'
+    nightcity.seek_notice(home, _seek(4300000, 600000), 109.0)  # 4 s later: a new run
+    assert home.props['nc.undo.time'] == '3700.000'
+
+
+def test_seek_notice_ignores_a_seek_to_nowhere(seek_state):
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(5000, 0), 100.0)
+    assert 'nc.undo.time' not in home.props
+    nightcity.seek_notice(home, _seek(2000, -9000), 100.0)  # before the start: from 0
+    assert home.props['nc.undo.time'] == '11.000'
+
+
+def test_seek_undo_goes_back_and_forgets_its_own_seek(monkeypatch, seek_state):
+    import types
+    home = FakeHome()
+    monkeypatch.setattr(nightcity, '_home', lambda: home)
+    seeks = []
+    fake = FakeXbmc(set(), {})
+    fake.Player = lambda: types.SimpleNamespace(seekTime=seeks.append)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_now', lambda: 200.0)
+    nightcity.seek_notice(home, _seek(754000, 600000), 199.0)
+    nightcity.seek_undo()
+    assert seeks == [154.0]
+    assert not any(k.startswith('nc.undo.') for k in home.props)
+    nightcity.seek_notice(home, _seek(154000, -600000), 200.3)  # Kodi tells of the undo's seek
+    assert not any(k.startswith('nc.undo.') for k in home.props)
+    nightcity.seek_notice(home, _seek(754000, 600000), 201.0)   # the next jump arms again
+    assert home.props['nc.undo.time'] == '154.000'
+
+
+def test_seek_undo_is_forgotten_when_the_file_changes(seek_state):
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0)
+    nightcity.player_notice(home, 'Player.OnStop')
+    assert not any(k.startswith('nc.undo.') for k in home.props)
+
+
+def test_back_keymap_back_over_the_bare_video_asks_for_undo_first():
+    """Back over the bare video goes to the skin (nc.player.back, the timer nc_player_back in
+    Timers.xml): back to where a jump started when one was less than 3 s ago, else Stop."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(nightcity.BACK_KEYMAP)
+    keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('fullscreenvideo') for key in device}
+    back = 'SetProperty(nc.player.back,1,home)'
+    assert keys == {('keyboard', 'backspace', None): back, ('keyboard', 'browser_back', None): back,
+                    ('keyboard', 'escape', None): back, ('keyboard', 'escape', 'longpress'): 'Stop',
+                    ('remote', 'back', None): back}

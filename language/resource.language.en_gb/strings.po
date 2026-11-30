@@ -1580,3 +1580,7 @@ msgstr ""
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr ""
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr ""

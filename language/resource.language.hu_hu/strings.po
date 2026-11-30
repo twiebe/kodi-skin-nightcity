@@ -1578,3 +1578,7 @@ msgstr "előzetes átugrása"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "reklám átugrása"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "ugrás visszavonása"

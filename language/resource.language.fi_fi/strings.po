@@ -1578,3 +1578,7 @@ msgstr "ohita ennakko"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "ohita mainos"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "kumoa hyppy"

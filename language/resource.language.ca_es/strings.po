@@ -1578,3 +1578,7 @@ msgstr "omet l'avançament"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "omet l'anunci"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "desfés el salt"

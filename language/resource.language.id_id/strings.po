@@ -1578,3 +1578,7 @@ msgstr "lewati pratinjau"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "lewati iklan"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "urungkan lompatan"
