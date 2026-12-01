@@ -2237,6 +2237,68 @@ def seek_undo():
     xbmc.Player().seekTime(float(origin))
 
 
+# Subtitles after a jump back (docs/rewind-subtitles-design.md, "Which stream"): which stream to show.
+# Forced streams (flag or name) and commentary never fit dialogue. A plain stream goes before SDH
+# ("[Stripped]" makes one plain), then the default flag, then file order. The language is compared by
+# its English name, since the codes differ in form (ger, deu, de). A language with no stream at all
+# falls back to Kodi's preferred one; with only forced streams nothing is done.
+REWIND_FORCED = re.compile(r'forced|signs|songs|erzwungen|foreign', re.I)
+REWIND_COMMENTARY = re.compile(r'commentary|kommentar', re.I)
+REWIND_SDH = re.compile(r'\bsdh\b|\bcc\b|hearing', re.I)
+REWIND_STRIPPED = re.compile(r'stripped', re.I)
+
+
+def rewind_full(sub):
+    """SUB (a Kodi subtitle stream) is a full one: not forced, not commentary."""
+    name = sub.get('name') or ''
+    return not (sub.get('isforced') or REWIND_FORCED.search(name) or REWIND_COMMENTARY.search(name))
+
+
+def rewind_wanted(mode, audio_code, kodi_setting, ui_language, names):
+    """(wanted, fallback) language names, '' for none. MODE is audio (like the audio) or kodi."""
+    if kodi_setting == 'default':
+        kodi = ui_language
+    elif kodi_setting in ('original', 'forced_only', 'none'):
+        kodi = ''
+    else:
+        kodi = names(kodi_setting)
+    audio = names(audio_code) if audio_code else ''
+    if mode == 'audio':
+        return audio, kodi
+    return kodi or audio, ''
+
+
+def rewind_choice(props, wanted, fallback, names):
+    """(stream index to show or None, reason for the log). PROPS: Player.GetProperties subtitles,
+    currentsubtitle and subtitleenabled."""
+    subs = props.get('subtitles') or []
+    current = props.get('currentsubtitle') or {}
+    if (wanted and props.get('subtitleenabled') and current and rewind_full(current)
+            and names(current.get('language') or '') == wanted):
+        return None, 'shown'
+    prefix = ''
+    own = [s for s in subs if wanted and names(s.get('language') or '') == wanted]
+    if not own:
+        own = [s for s in subs if fallback and names(s.get('language') or '') == fallback]
+        if not own:
+            return None, 'no stream'
+        prefix = 'fallback '
+    full = [s for s in own if rewind_full(s)]
+    if not full:
+        if any(s.get('isforced') or REWIND_FORCED.search(s.get('name') or '') for s in own):
+            return None, 'only forced'
+        return None, 'no fitting stream'
+
+    def rank(s):
+        name = s.get('name') or ''
+        sdh = (s.get('isimpaired') or REWIND_SDH.search(name)) and not REWIND_STRIPPED.search(name)
+        return (bool(sdh), not s.get('isdefault'))
+    best = min(full, key=lambda s: (rank(s), s.get('index', 0)))
+    ties = sum(1 for s in full if rank(s) == rank(best)) > 1
+    reason = prefix + ('sdh' if rank(best)[0] else 'plain') + (', tie, file order' if ties else '')
+    return best['index'], reason
+
+
 def segments_accept(home, sender=None):
     """SENDER, an add-on, has set the segments of the playing item: copy them for the skin, if it is
     the one named in segments.provider (None: whichever). Logs them, so a user's log tells why no
