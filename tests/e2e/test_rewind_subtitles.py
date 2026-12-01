@@ -2,6 +2,7 @@
 the video passes the point the jump started from (plus 5 s), then the state from before comes back.
 Uses a clip of its own (fixture clip): six subtitle streams, each with a line every 2 s."""
 import json
+import re
 import subprocess
 import time
 
@@ -74,6 +75,23 @@ def _drop_stash():
     kept = {k: v for k, v in stash.items() if not k.endswith('/rewind.mkv')}
     if kept != stash:
         path.write_text(json.dumps(kept))
+
+
+def _log():
+    return _data() / 'kodi' / 'temp' / 'kodi.log'
+
+
+def log_mark():
+    return _log().stat().st_size
+
+
+def calls(mark):
+    """The run's Player.SetSubtitle calls since MARK, in order: a stream index (Kodi opens the
+    stream again, CoreELEC's Kodi seeks for it) or on/off (free)."""
+    with open(_log(), 'rb') as f:
+        f.seek(mark)
+        text = f.read().decode(errors='replace')
+    return re.findall(r'nightcity: rewind Player\.SetSubtitle (\w+)', text)
 
 
 def _open(url):
@@ -161,20 +179,66 @@ def jump_back(start, to):
 def test_a_short_jump_back_shows_the_full_stream(clip_playing):
     start_state(1, True)
     at(120)
+    mark = log_mark()
     _seek_to(90)
     wait_state((3, True))
     past(126, timeout=50)
     wait_state((1, True), timeout=3)  # forced on, as before
+    assert calls(mark) == ['3', '1']  # on before: one switch each way, no on or off
 
 
 def test_off_before_is_off_after(clip_playing):
     start_state(1, False)
     at(60)
     origin = _secs()
+    mark = log_mark()
     action('stepback')  # the remote's step back is the jump
     wait_state((3, True))
     past(origin + 6, timeout=30)
-    wait_state((1, False), timeout=3)
+    # off without a stream switch while the video plays; the stream from before waits for a seek
+    wait_state((3, False), timeout=3)
+    holds((3, False), 1)
+    assert calls(mark) == ['3', 'on', 'off']
+    _seek_to(origin + 30)
+    wait_state((1, False), timeout=5)
+    assert calls(mark) == ['3', 'on', 'off', '1']
+
+
+def test_a_jump_forward_past_the_end_puts_all_back_at_once(clip_playing):
+    start_state(1, False)
+    origin = jump_back(60, 50)
+    wait_state((3, True))
+    mark = log_mark()
+    _seek_to(origin + 20)
+    wait_state((1, False), timeout=5)
+    assert calls(mark) == ['off', '1']
+
+
+def test_the_stream_shown_off_is_only_turned_on(clip_playing):
+    start_state(3, False)
+    at(60)
+    origin = _secs()
+    mark = log_mark()
+    _seek_to(50)
+    wait_state((3, True))
+    past(origin + 6, timeout=30)
+    wait_state((3, False), timeout=3)
+    assert calls(mark) == ['on', 'off']
+
+
+def test_turning_subtitles_on_keeps_the_runs_stream(clip_playing):
+    start_state(1, False)
+    origin = jump_back(60, 50)
+    wait_state((3, True))
+    past(origin + 6, timeout=30)
+    wait_state((3, False), timeout=3)
+    mark = log_mark()
+    rpc('Player.SetSubtitle', {'playerid': 1, 'subtitle': 'on'})  # the remote's toggle
+    wait_state((3, True))
+    _seek_to(origin + 30)
+    past(origin + 30, timeout=10)
+    holds((3, True), 1)
+    assert calls(mark) == []
 
 
 def test_the_audio_decides_the_language(clip_playing):
@@ -254,12 +318,16 @@ def test_stop_during_a_run_keeps_the_file_as_it_was(clip_playing):
     wait_state((3, True))
     rpc('Player.Stop', {'playerid': 1})
     wait_for('!Player.HasMedia', timeout=15)
+    mark = log_mark()
     _open(clip_playing)
-    # within 5 s of the video (_open waited 2 s of play)
+    # within 5 s of the video (_open waited 2 s of play); off at the start, the stream at a seek
     end = time.time() + 3
     while sub_state()[1] and time.time() < end:
         time.sleep(0.1)
-    assert sub_state() == (1, False)
+    assert sub_state() == (3, False) and calls(mark) == ['off']
+    at(30)
+    wait_state((1, False), timeout=5)
+    assert calls(mark) == ['off', '1']
 
 
 def test_override_in_the_panel(clip_playing):

@@ -115,7 +115,9 @@ def _seek(time_ms, offset_ms):
 
 
 class FakeCtl:
-    """Stands in for RewindKodi: Kodi's subtitle state in `state`, every select in `calls`."""
+    """Stands in for RewindKodi: Kodi's subtitle state in `state`, every call that changes it in
+    `calls`: ('stream', index) switches the stream (Kodi reopens it, CoreELEC seeks), ('show', bool)
+    only turns the subtitles on or off."""
 
     def __init__(self, index=1, enabled=True):
         self.state = {'index': index, 'enabled': enabled}
@@ -139,10 +141,12 @@ class FakeCtl:
     def override(self):
         return self.override_value
 
-    def select(self, index, enabled):
-        self.calls.append((index, enabled))
-        if index is not None:
-            self.state['index'] = index
+    def stream(self, index):
+        self.calls.append(('stream', index))
+        self.state['index'] = index
+
+    def show(self, enabled):
+        self.calls.append(('show', enabled))
         self.state['enabled'] = enabled
 
     def path(self):
@@ -155,17 +159,18 @@ class FakeCtl:
         return self.state['index'], self.state['enabled']
 
 
-BLANK = {'end': None, 'before': None, 'expected': None, 'set_at': 0.0, 'matched': False, 'checked': 0.0, 'path': ''}
+BLANK = {'end': None, 'before': None, 'shown': None, 'expected': None, 'set_at': 0.0, 'matched': False, 'checked': 0.0, 'path': ''}
+LATER = {'path': '', 'index': None, 'left': None}
 
 
 @pytest.fixture(autouse=True)
 def rewind_state(monkeypatch):
     monkeypatch.setattr(nightcity, '_language_name', names)
-    if hasattr(nightcity, 'REWIND'):
-        nightcity.REWIND.update(BLANK)
+    nightcity.REWIND.update(BLANK)
+    nightcity.REWIND_LATER.update(LATER)
     yield
-    if hasattr(nightcity, 'REWIND'):
-        nightcity.REWIND.update(BLANK)
+    nightcity.REWIND.update(BLANK)
+    nightcity.REWIND_LATER.update(LATER)
 
 
 def test_a_short_jump_back_shows_the_full_stream_until_past_its_start():
@@ -180,19 +185,23 @@ def test_a_short_jump_back_shows_the_full_stream_until_past_its_start():
     assert ctl.shows() == (1, True) and not nightcity.rewind_active()
 
 
-def test_subtitles_off_before_are_off_after():
+def test_subtitles_off_before_are_off_after_without_a_stream_switch():
+    """Off before: the end only hides the subtitles; the stream from before waits for a seek."""
     ctl = FakeCtl(1, False)
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     assert ctl.shows() == (3, True)
     nightcity.rewind_tick(0.3, 135.0, ctl)
-    assert ctl.shows() == (1, False) and not nightcity.rewind_active()
+    assert ctl.shows() == (3, False) and not nightcity.rewind_active()
+    assert ctl.calls == [('stream', 3), ('show', True), ('show', False)]
+    assert nightcity.REWIND_LATER == {'path': '/movies/clip.mkv', 'index': 1, 'left': 3}
 
 
 def test_no_stream_before_is_off_after():
     ctl = FakeCtl(None, False)
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     nightcity.rewind_tick(0.3, 135.0, ctl)
-    assert ctl.calls[-1] == (None, False) and not ctl.state['enabled']
+    assert ctl.calls == [('stream', 3), ('show', True), ('show', False)]
+    assert nightcity.REWIND_LATER['index'] is None
 
 
 def test_a_longer_jump_back_changes_nothing():
@@ -200,14 +209,14 @@ def test_a_longer_jump_back_changes_nothing():
     nightcity.rewind_seek(_seek(100000, -201000), 0, False, ctl)
     assert ctl.calls == [] and not nightcity.rewind_active()
     nightcity.rewind_seek(_seek(100000, -200000), 0, False, ctl)
-    assert ctl.calls == [(3, True)] and nightcity.rewind_active()
+    assert ctl.calls == [('stream', 3)] and nightcity.rewind_active()
 
 
 def test_jumps_back_in_a_row_are_one_run():
     ctl = FakeCtl()
     nightcity.rewind_seek(_seek(270000, -30000), 0, False, ctl)
     nightcity.rewind_seek(_seek(250000, -30000), 1, False, ctl)
-    assert ctl.calls == [(3, True)] and nightcity.REWIND['end'] == 305.0
+    assert ctl.calls == [('stream', 3)] and nightcity.REWIND['end'] == 305.0
     assert nightcity.REWIND['before'] == (1, True)
 
 
@@ -261,33 +270,39 @@ def test_a_user_change_lets_the_run_go(theirs):
     nightcity.rewind_tick(0.6, 101.3, ctl)
     assert not nightcity.rewind_active()
     nightcity.rewind_tick(40.0, 140.0, ctl)
-    assert ctl.shows() == theirs and ctl.calls == [(3, True)]
+    assert ctl.shows() == theirs and ctl.calls == [('stream', 3)]
 
 
 def test_kodi_not_showing_our_switch_restores_at_the_timeout():
     class Deaf(FakeCtl):
-        def select(self, index, enabled):
-            self.calls.append((index, enabled))
+        def stream(self, index):
+            self.calls.append(('stream', index))
+
+        def show(self, enabled):
+            self.calls.append(('show', enabled))
 
     ctl = Deaf()
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     nightcity.rewind_tick(1.8, 102.0, ctl)
     assert nightcity.rewind_active()
     nightcity.rewind_tick(2.1, 102.2, ctl)
-    assert not nightcity.rewind_active() and ctl.calls == [(3, True), (1, True)]
+    assert not nightcity.rewind_active() and ctl.calls == [('stream', 3), ('stream', 1)]
     assert any('nightcity: rewind' in t for t in ctl.logs)
 
 
 def test_a_third_state_at_the_timeout_lets_go_without_restore():
     class Deaf(FakeCtl):
-        def select(self, index, enabled):
-            self.calls.append((index, enabled))
+        def stream(self, index):
+            self.calls.append(('stream', index))
+
+        def show(self, enabled):
+            self.calls.append(('show', enabled))
 
     ctl = Deaf()
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     ctl.state.update(index=4, enabled=True)
     nightcity.rewind_tick(2.1, 102.2, ctl)
-    assert not nightcity.rewind_active() and ctl.calls == [(3, True)]
+    assert not nightcity.rewind_active() and ctl.calls == [('stream', 3)]
     assert any('nightcity: rewind' in t for t in ctl.logs)
 
 
@@ -342,7 +357,7 @@ def test_a_picked_stream_already_shown_does_nothing():
 
 def test_a_failing_switch_still_leaves_a_run_that_restores():
     class Broken(FakeCtl):
-        def select(self, index, enabled):
+        def stream(self, index):
             raise RuntimeError('rpc')
 
     ctl = Broken()
@@ -364,10 +379,10 @@ def test_a_failing_restore_still_ends_the_run(monkeypatch):
             self.props.pop(key, None)
 
     class Broken(FakeCtl):
-        def select(self, index, enabled):
+        def stream(self, index):
             if self.calls:
                 raise RuntimeError('rpc')
-            super().select(index, enabled)
+            super().stream(index)
 
     seeks, logs = [], []
     fake = types.SimpleNamespace(LOGINFO=1, LOGERROR=4, log=lambda text, level=0: logs.append((text, level)),
@@ -411,9 +426,14 @@ def test_stop_during_a_run_stashes_the_state_before():
 
 
 def test_the_next_start_of_that_file_puts_it_back():
+    """Off before: the start hides the subtitles; the stream waits for a seek, as at a run's end."""
     ctl = FakeCtl(3, True)
     assert nightcity.rewind_restart(ctl, {'/movies/clip.mkv': [1, False]}, '/movies/clip.mkv') == {}
-    assert ctl.state == {'index': 1, 'enabled': False}
+    assert ctl.calls == [('show', False)]
+    assert nightcity.REWIND_LATER == {'path': '/movies/clip.mkv', 'index': 1, 'left': 3}
+    ctl = FakeCtl(3, True)
+    assert nightcity.rewind_restart(ctl, {'/movies/clip.mkv': [1, True]}, '/movies/clip.mkv') == {}
+    assert ctl.calls == [('stream', 1)]
     ctl = FakeCtl(3, True)
     assert nightcity.rewind_restart(ctl, {'/a.mkv': [1, False]}, '/b.mkv') == {'/a.mkv': [1, False]}
     assert ctl.calls == []
@@ -468,7 +488,8 @@ def test_player_notice_restarts_from_the_stash(monkeypatch):
             pass
 
     nightcity.player_notice(Home(), 'Player.OnAVStart')
-    assert ctl.state == {'index': 1, 'enabled': False} and saved == [{}]
+    assert ctl.state == {'index': 3, 'enabled': False} and saved == [{}]
+    assert nightcity.REWIND_LATER['index'] == 1
 
 
 def test_the_stash_file_reads_broken_as_empty(tmp_path, monkeypatch):
@@ -516,3 +537,178 @@ def test_rewind_max_writes_the_skin_strings(monkeypatch):
     nightcity.COMMANDS['rewind_max']('200', '1')
     assert calls == ['Skin.SetString(nc.rewind.max.secs,250)', 'Skin.SetString(nc.rewind.max.from,64)',
                      'Skin.SetString(nc.rewind.max.to,72)']
+
+
+# Fewest stream switches: Kodi reopens a stream on Player.SetSubtitle(index), and CoreELEC's Kodi
+# seeks to the play time for it (picture black, sound gone for a moment); on or off is free.
+
+def test_a_stream_already_current_is_only_turned_on():
+    ctl = FakeCtl(3, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [('show', True)] and nightcity.REWIND['before'] == (3, False)
+    nightcity.rewind_tick(0.3, 135.0, ctl)
+    assert ctl.calls == [('show', True), ('show', False)]
+    assert nightcity.REWIND_LATER['index'] is None
+
+
+def test_on_before_with_another_stream_switches_once_each_way():
+    ctl = FakeCtl(1, True)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_tick(0.3, 135.0, ctl)
+    assert ctl.calls == [('stream', 3), ('stream', 1)] and ctl.shows() == (1, True)
+
+
+def test_off_before_puts_the_stream_back_at_the_next_seek():
+    ctl = FakeCtl(1, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_tick(0.3, 135.0, ctl)
+    ctl.calls.clear()
+    nightcity.rewind_seek(_seek(200000, 60000), 1, False, ctl)
+    assert ctl.calls == [('stream', 1)] and ctl.shows() == (1, False)
+    assert nightcity.REWIND_LATER['index'] is None
+
+
+def test_the_stream_waits_for_a_seek_of_any_kind():
+    for seek, undoing in ((_seek(100000, -300000), False), (_seek(100000, -30000), True)):
+        nightcity.REWIND_LATER.update(path='/movies/clip.mkv', index=1, left=3)
+        ctl = FakeCtl(3, False)
+        nightcity.rewind_seek(seek, 0, undoing, ctl)
+        assert ctl.calls == [('stream', 1)] and not nightcity.rewind_active()
+
+
+def test_the_user_turning_subtitles_on_keeps_their_stream():
+    nightcity.REWIND_LATER.update(path='/movies/clip.mkv', index=1, left=3)
+    ctl = FakeCtl(3, True)
+    ctl.max = 10
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [] and nightcity.REWIND_LATER['index'] is None
+
+
+def test_a_new_run_takes_over_the_waiting_stream():
+    nightcity.REWIND_LATER.update(path='/movies/clip.mkv', index=1, left=3)
+    ctl = FakeCtl(3, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [('show', True)] and nightcity.REWIND['before'] == (1, False)
+    assert nightcity.REWIND_LATER['index'] is None
+    nightcity.rewind_tick(0.3, 135.0, ctl)
+    assert ctl.calls == [('show', True), ('show', False)]
+    assert nightcity.REWIND_LATER == {'path': '/movies/clip.mkv', 'index': 1, 'left': 3}
+
+
+def test_a_waiting_stream_of_another_file_is_dropped():
+    nightcity.REWIND_LATER.update(path='/movies/other.mkv', index=1, left=3)
+    ctl = FakeCtl(3, False)
+    ctl.on = False
+    nightcity.rewind_seek(_seek(100000, 30000), 0, False, ctl)
+    assert ctl.calls == [] and nightcity.REWIND_LATER['index'] is None
+
+
+def test_a_jump_forward_past_the_end_restores_all_at_that_seek():
+    ctl = FakeCtl(1, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_seek(_seek(136000, 30000), 1, False, ctl)
+    assert ctl.calls == [('stream', 3), ('show', True), ('show', False), ('stream', 1)]
+    assert ctl.shows() == (1, False) and nightcity.REWIND_LATER['index'] is None
+
+
+def test_undo_hides_first_and_switches_at_the_undo_seek(monkeypatch):
+    import types
+
+    class Home:
+        props = {'nc.undo.time': '130.000'}
+
+        def getProperty(self, key):
+            return self.props.get(key, '')
+
+        def clearProperty(self, key):
+            self.props.pop(key, None)
+
+    seeks = []
+    fake = types.SimpleNamespace(LOGINFO=1, log=lambda *a: None,
+                                 Player=lambda: types.SimpleNamespace(seekTime=seeks.append))
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_home', Home)
+    ctl = FakeCtl(1, False)
+    monkeypatch.setattr(nightcity, 'RewindKodi', lambda: ctl)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.seek_undo()
+    assert ctl.calls[2:] == [('show', False)] and seeks == [130.0]
+    nightcity.rewind_seek(_seek(130000, 30000), 1, True, ctl)
+    assert ctl.calls[2:] == [('show', False), ('stream', 1)]
+
+
+def test_a_stop_keeps_the_waiting_stream_for_the_next_start():
+    nightcity.REWIND_LATER.update(path='/movies/clip.mkv', index=1, left=3)
+    ctl = FakeCtl(3, False)
+    assert nightcity.rewind_stop(ctl, {}) == {'/movies/clip.mkv': [1, False]}
+    assert ctl.calls == [] and nightcity.REWIND_LATER['index'] is None
+
+
+def test_the_override_on_the_current_stream_only_turns_it_on():
+    ctl = FakeCtl(2, False)
+    ctl.override_value = '2'
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [('show', True)] and nightcity.rewind_active()
+
+
+class Late(FakeCtl):
+    """Kodi applies a switch or an on/off only on its player thread: props() still shows the
+    state before until apply()."""
+
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.queue = []
+
+    def stream(self, index):
+        self.calls.append(('stream', index))
+        self.queue.append(('index', index))
+
+    def show(self, enabled):
+        self.calls.append(('show', enabled))
+        self.queue.append(('enabled', enabled))
+
+    def apply(self):
+        for key, value in self.queue:
+            self.state[key] = value
+        self.queue.clear()
+
+
+def test_a_run_ended_at_a_seek_puts_the_stream_back_though_kodi_is_late():
+    ctl = Late(1, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    ctl.apply()
+    nightcity.rewind_seek(_seek(136000, 30000), 1, False, ctl)
+    assert ctl.calls == [('stream', 3), ('show', True), ('show', False), ('stream', 1)]
+    ctl = Late(1, False)
+    nightcity.rewind_seek(_seek(300000, -30000), 0, False, ctl)
+    ctl.apply()
+    nightcity.rewind_seek(_seek(300000, -201000), 1, False, ctl)
+    assert ctl.calls[2:] == [('show', False), ('stream', 1)]
+
+
+def test_a_taken_over_run_restores_when_kodi_stays_as_it_was():
+    nightcity.REWIND_LATER.update(path='/movies/clip.mkv', index=1, left=3)
+    ctl = Late(3, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_tick(2.1, 102.2, ctl)  # Kodi has not shown the switch: still (3, False)
+    assert not nightcity.rewind_active()
+    assert ctl.calls == [('show', True), ('show', False)]
+    assert nightcity.REWIND_LATER['index'] == 1
+
+
+def test_a_failing_look_at_the_waiting_stream_still_lets_a_jump_start_a_run():
+    nightcity.REWIND_LATER.update(path='/movies/clip.mkv', index=1, left=3)
+
+    class Flaky(FakeCtl):
+        failed = False
+
+        def props(self):
+            if not self.failed:
+                self.failed = True
+                raise RuntimeError('rpc')
+            return super().props()
+
+    ctl = Flaky(3, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert nightcity.rewind_active() and ctl.calls == [('show', True)]
+    assert any('rpc' in line for line in ctl.logs), ctl.logs
