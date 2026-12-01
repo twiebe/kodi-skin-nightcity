@@ -259,7 +259,7 @@ def test_stop_during_a_run_keeps_the_file_as_it_was(clip_playing):
     end = time.time() + 3
     while sub_state()[1] and time.time() < end:
         time.sleep(0.1)
-    assert not sub_state()[1]
+    assert sub_state() == (1, False)
 
 
 def test_override_in_the_panel(clip_playing):

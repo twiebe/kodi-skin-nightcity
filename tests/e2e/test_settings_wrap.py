@@ -9,7 +9,7 @@ pytestmark = pytest.mark.e2e
 
 # category, first row, last row (the last of the menu depends on the font: menu_last)
 AREAS = [('9002', '211', '232'), ('9003', '311', '332'), ('9004', '411', '432'),
-         ('9007', '621', '638'), ('9006', '711', '715'), ('9008', '911', '913')]
+         ('9007', '621', '638'), ('9006', '711', '718'), ('9008', '911', '913')]
 
 
 @pytest.fixture
