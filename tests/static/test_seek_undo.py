@@ -98,6 +98,8 @@ def test_rewind_settings_in_the_player_settings():
                for o in settings.findall('onload'))
     for key in ('onclick', 'onright'):
         assert by_id['717'].findtext(key) == 'Skin.ToggleSetting(nc.rewind.kodi)'
+    assert by_id['717'].findtext('onleft') == '9006'
+    assert [a.text for a in by_id['718'].findall('onleft')][-1] == '9006'
     assert [a.text for a in by_id['718'].findall('onleft')][0] == \
         'NotifyAll(nightcity,rewind_max:$INFO[Skin.String(nc.rewind.max.secs)]:-1)'
     assert (by_id['715'].findtext('ondown'), by_id['717'].findtext('onup'), by_id['717'].findtext('ondown'),

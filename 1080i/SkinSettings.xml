@@ -554,6 +554,7 @@
                         <label>$LOCALIZE[31817]</label>
                         <onclick>Skin.ToggleSetting(nc.rewind.kodi)</onclick>
                         <onright>Skin.ToggleSetting(nc.rewind.kodi)</onright>
+                        <onleft>9006</onleft>
                         <onup>716</onup>
                         <ondown>718</ondown>
                     </control>
