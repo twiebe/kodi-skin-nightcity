@@ -264,7 +264,7 @@ def test_a_user_change_lets_the_run_go(theirs):
     assert ctl.shows() == theirs and ctl.calls == [(3, True)]
 
 
-def test_kodi_not_showing_our_switch_lets_go():
+def test_kodi_not_showing_our_switch_restores_at_the_timeout():
     class Deaf(FakeCtl):
         def select(self, index, enabled):
             self.calls.append((index, enabled))
@@ -274,7 +274,21 @@ def test_kodi_not_showing_our_switch_lets_go():
     nightcity.rewind_tick(1.8, 102.0, ctl)
     assert nightcity.rewind_active()
     nightcity.rewind_tick(2.1, 102.2, ctl)
+    assert not nightcity.rewind_active() and ctl.calls == [(3, True), (1, True)]
+    assert any('nightcity: rewind' in t for t in ctl.logs)
+
+
+def test_a_third_state_at_the_timeout_lets_go_without_restore():
+    class Deaf(FakeCtl):
+        def select(self, index, enabled):
+            self.calls.append((index, enabled))
+
+    ctl = Deaf()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    ctl.state.update(index=4, enabled=True)
+    nightcity.rewind_tick(2.1, 102.2, ctl)
     assert not nightcity.rewind_active() and ctl.calls == [(3, True)]
+    assert any('nightcity: rewind' in t for t in ctl.logs)
 
 
 def test_override_off_and_stream():

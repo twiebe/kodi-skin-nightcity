@@ -2492,8 +2492,13 @@ def rewind_tick(now, playtime, ctl):
             ctl.log('nightcity: rewind lets go: the user chose {}'.format(shows))
             _rewind_end(ctl, False)
         elif now - REWIND['set_at'] >= REWIND_APPLY:
-            ctl.log('nightcity: rewind lets go: Kodi shows {}, not {}'.format(shows, REWIND['expected']))
-            _rewind_end(ctl, False)
+            if shows == tuple(REWIND['before']):
+                # Kodi may still apply our queued switch: the restore queues after it and wins
+                ctl.log('nightcity: rewind restores: Kodi still shows {}, not {}'.format(shows, REWIND['expected']))
+                _rewind_end(ctl, True)
+            else:
+                ctl.log('nightcity: rewind lets go: Kodi shows {}, not {}'.format(shows, REWIND['expected']))
+                _rewind_end(ctl, False)
 
 
 def rewind_end(ctl, restore):
