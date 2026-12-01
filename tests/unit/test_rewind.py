@@ -300,7 +300,7 @@ def test_nothing_to_do_is_logged_with_its_reason():
     ctl = FakeCtl()
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     pick = [line for line in ctl.logs if 'English' in line]
-    assert pick and '3' in pick[0] and 'plain' in pick[0], ctl.logs
+    assert pick and 'shows stream 3 (' in pick[0] and 'plain' in pick[0], ctl.logs
 
 
 def test_a_picked_stream_already_shown_does_nothing():
@@ -310,3 +310,144 @@ def test_a_picked_stream_already_shown_does_nothing():
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     assert ctl.calls == [] and not nightcity.rewind_active()
     assert any('shown' in line for line in ctl.logs)
+
+
+def test_a_failing_switch_still_leaves_a_run_that_restores():
+    class Broken(FakeCtl):
+        def select(self, index, enabled):
+            raise RuntimeError('rpc')
+
+    ctl = Broken()
+    with pytest.raises(RuntimeError):
+        nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert nightcity.rewind_active() and nightcity.REWIND['before'] == (1, True)
+
+
+def test_a_failing_restore_still_ends_the_run(monkeypatch):
+    import types
+
+    class Home:
+        props = {'nc.undo.time': '130.000'}
+
+        def getProperty(self, key):
+            return self.props.get(key, '')
+
+        def clearProperty(self, key):
+            self.props.pop(key, None)
+
+    class Broken(FakeCtl):
+        def select(self, index, enabled):
+            if self.calls:
+                raise RuntimeError('rpc')
+            super().select(index, enabled)
+
+    seeks, logs = [], []
+    fake = types.SimpleNamespace(LOGINFO=1, LOGERROR=4, log=lambda text, level=0: logs.append((text, level)),
+                                 Player=lambda: types.SimpleNamespace(seekTime=seeks.append))
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_home', Home)
+    ctl = Broken()
+    monkeypatch.setattr(nightcity, 'RewindKodi', lambda: ctl)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    with pytest.raises(RuntimeError):
+        nightcity.rewind_end(ctl, True)
+    assert not nightcity.rewind_active()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, FakeCtl())
+    nightcity.seek_undo()
+    assert seeks == [130.0] and not nightcity.rewind_active()
+    assert any(level == 4 for _, level in logs), logs
+
+
+def test_an_unknown_override_stream_does_nothing():
+    ctl = FakeCtl()
+    ctl.override_value = '9'
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [] and not nightcity.rewind_active()
+    assert any('override 9 unknown' in line for line in ctl.logs), ctl.logs
+
+
+@pytest.fixture
+def stash_io(monkeypatch):
+    saved = []
+    monkeypatch.setattr(nightcity, '_rewind_stash_load', lambda: {})
+    monkeypatch.setattr(nightcity, '_rewind_stash_save', saved.append)
+    return saved
+
+
+def test_stop_during_a_run_stashes_the_state_before():
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    ctl.calls.clear()
+    assert nightcity.rewind_stop(ctl, {}) == {'/movies/clip.mkv': [1, True]}
+    assert not nightcity.rewind_active() and ctl.calls == []
+
+
+def test_the_next_start_of_that_file_puts_it_back():
+    ctl = FakeCtl(3, True)
+    assert nightcity.rewind_restart(ctl, {'/movies/clip.mkv': [1, False]}, '/movies/clip.mkv') == {}
+    assert ctl.state == {'index': 1, 'enabled': False}
+    ctl = FakeCtl(3, True)
+    assert nightcity.rewind_restart(ctl, {'/a.mkv': [1, False]}, '/b.mkv') == {'/a.mkv': [1, False]}
+    assert ctl.calls == []
+
+
+def test_no_run_stashes_nothing():
+    ctl = FakeCtl()
+    assert nightcity.rewind_stop(ctl, {'/a.mkv': [0, True]}) == {'/a.mkv': [0, True]}
+    assert ctl.calls == []
+
+
+def test_player_notice_clears_the_override(stash_io):
+    class Home:
+        props = {'nc.rewind.pick': '2'}
+
+        def getProperty(self, key):
+            return self.props.get(key, '')
+
+        def clearProperty(self, key):
+            self.props.pop(key, None)
+
+    for method in ('Player.OnStop', 'Player.OnPlay'):
+        home = Home()
+        home.props = {'nc.rewind.pick': '2'}
+        nightcity.player_notice(home, method)
+        assert 'nc.rewind.pick' not in home.props
+    assert stash_io == []
+
+
+def test_player_notice_stashes_a_run_and_saves(monkeypatch, stash_io):
+    ctl = FakeCtl()
+    monkeypatch.setattr(nightcity, 'RewindKodi', lambda: ctl)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+
+    class Home:
+        def clearProperty(self, key):
+            pass
+
+    nightcity.player_notice(Home(), 'Player.OnStop')
+    assert stash_io == [{'/movies/clip.mkv': [1, True]}] and not nightcity.rewind_active()
+
+
+def test_player_notice_restarts_from_the_stash(monkeypatch):
+    ctl = FakeCtl(3, True)
+    monkeypatch.setattr(nightcity, 'RewindKodi', lambda: ctl)
+    saved = []
+    monkeypatch.setattr(nightcity, '_rewind_stash_load', lambda: {'/movies/clip.mkv': [1, False]})
+    monkeypatch.setattr(nightcity, '_rewind_stash_save', saved.append)
+
+    class Home:
+        def clearProperty(self, key):
+            pass
+
+    nightcity.player_notice(Home(), 'Player.OnAVStart')
+    assert ctl.state == {'index': 1, 'enabled': False} and saved == [{}]
+
+
+def test_the_stash_file_reads_broken_as_empty(tmp_path, monkeypatch):
+    path = tmp_path / 'rewind.json'
+    monkeypatch.setattr(nightcity, '_rewind_stash_file', lambda: str(path))
+    assert nightcity._rewind_stash_load() == {}
+    nightcity._rewind_stash_save({'/a.mkv': [1, True]})
+    assert nightcity._rewind_stash_load() == {'/a.mkv': [1, True]}
+    path.write_text('{nope')
+    assert nightcity._rewind_stash_load() == {}

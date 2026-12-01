@@ -3933,6 +3933,13 @@ def _seek(time_ms, offset_ms):
     return {'item': {}, 'player': {'playerid': 1, 'speed': 1, 'time': obj(time_ms), 'seekoffset': obj(offset_ms)}}
 
 
+@pytest.fixture(autouse=True)
+def rewind_stash_off(monkeypatch):
+    """player_notice reads and writes the rewind stash file: not in these tests."""
+    monkeypatch.setattr(nightcity, '_rewind_stash_load', lambda: {})
+    monkeypatch.setattr(nightcity, '_rewind_stash_save', lambda stash: None)
+
+
 @pytest.fixture
 def seek_state():
     nightcity.SEEK_UNDO.update(seen=None, until=0.0, undoing=0.0)

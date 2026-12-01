@@ -2117,12 +2117,35 @@ def _segment_keys(prefix):
     return ['{}.{}.{}'.format(prefix, kind, end) for kind in SEGMENT_KINDS for end in ('start', 'end')]
 
 
+def _rewind_notice(method):
+    """Stash or put back the subtitle state of a file (rewind_stop, rewind_restart); a failure is
+    logged and goes no further."""
+    try:
+        ctl = RewindKodi()
+        stash = _rewind_stash_load()
+        if method == 'Player.OnAVStart':
+            if not stash:
+                return
+            new = rewind_restart(ctl, stash, ctl.path())
+        else:
+            new = rewind_stop(ctl, stash)
+        if new != stash:
+            _rewind_stash_save(new)
+    except Exception as e:
+        import xbmc
+        xbmc.log('nightcity: rewind stash failed: {!r}'.format(e), xbmc.LOGERROR)
+
+
 def player_notice(home, method):
     """A Player.* notification of Kodi: a file starts (OnPlay), has started (OnAVStart) or stops."""
     if method in ('Player.OnPlay', 'Player.OnStop'):
         for key in _segment_keys(SEGMENT_COPY):
             home.clearProperty(key)
         seek_forget(home)
+        home.clearProperty('nc.rewind.pick')
+        _rewind_notice(method)
+    if method == 'Player.OnAVStart':
+        _rewind_notice(method)
     if method in ('Player.OnAVStart', 'Player.OnStop'):
         home.clearProperty(SEGMENT_DONE)
         for kind in SEGMENT_KINDS:
@@ -2213,15 +2236,23 @@ def seek_watch(monitor, stop):
     import xbmc
     home = _home()
     player = xbmc.Player()
+    ctl = RewindKodi()
     while not stop.is_set() and not monitor.waitForAbort(0.05):
-        if not home.getProperty('nc.undo.time'):
+        undo, run = bool(home.getProperty('nc.undo.time')), rewind_active()
+        if not undo and not run:
             continue
         try:
             playtime = player.getTime()
         except RuntimeError:  # nothing plays
             playtime = None
-        seek_tick(home, _now(), xbmc.getCondVisibility('Player.Caching'),
-                  xbmc.getCondVisibility('Player.Paused'), playtime)
+        if undo:
+            seek_tick(home, _now(), xbmc.getCondVisibility('Player.Caching'),
+                      xbmc.getCondVisibility('Player.Paused'), playtime)
+        if run:
+            try:
+                rewind_tick(_now(), playtime, ctl)
+            except Exception as e:  # the run must not stop the undo's watch
+                xbmc.log('nightcity: rewind tick failed: {!r}'.format(e), xbmc.LOGERROR)
 
 
 def seek_undo():
@@ -2233,7 +2264,10 @@ def seek_undo():
     if not origin:
         return
     if rewind_active():
-        rewind_end(RewindKodi(), True)
+        try:
+            rewind_end(RewindKodi(), True)
+        except Exception as e:  # the undo's own seek goes on
+            xbmc.log('nightcity: rewind restore failed: {!r}'.format(e), xbmc.LOGERROR)
     SEEK_UNDO['undoing'] = _now()
     xbmc.log('nightcity: seek undo to {}'.format(origin), xbmc.LOGINFO)
     xbmc.Player().seekTime(float(origin))
@@ -2337,6 +2371,8 @@ def _rewind_pick(ctl, props):
             index, reason = int(override), 'override'
         except ValueError:
             return None, 'override {!r} unknown'.format(override)
+        if index not in [s.get('index') for s in props.get('subtitles') or []]:
+            return None, 'override {} unknown'.format(index)
     if index is not None and _rewind_shows(props) == (index, True):
         return None, 'shown'
     return index, reason
@@ -2381,9 +2417,9 @@ def rewind_seek(data, now, undoing, ctl):
         before = _rewind_shows(props)
         ctl.log('nightcity: rewind shows stream {} ({}): {}, until {:.1f} s, before {}'.format(
             index, name, reason, origin + REWIND_BUFFER, before))
-        ctl.select(index, True)
         REWIND.update(end=origin + REWIND_BUFFER, before=before, expected=(index, True), set_at=now,
                       matched=False, checked=now, path=ctl.path())
+        ctl.select(index, True)
 
 
 def rewind_tick(now, playtime, ctl):
@@ -2420,13 +2456,68 @@ def _rewind_end(ctl, restore):
     if not rewind_active():
         return
     index, enabled = REWIND['before']
-    if restore:
-        ctl.log('nightcity: rewind restores {}'.format(REWIND['before']))
-        if index is not None:
-            ctl.select(index, enabled)
-        else:
-            ctl.select(None, False)
+    try:
+        if restore:
+            ctl.log('nightcity: rewind restores {}'.format(REWIND['before']))
+            if index is not None:
+                ctl.select(index, enabled)
+            else:
+                ctl.select(None, False)
+    finally:
+        _rewind_clear()
+
+
+def _rewind_clear():
     REWIND.update(end=None, before=None, expected=None, set_at=0.0, matched=False, checked=0.0, path='')
+
+
+# A stop or the next item during a run: Kodi keeps the subtitle state per file when playback stops,
+# and would keep ours. The state from before goes to a file, keyed by the file's path, and is put
+# back at the next start of that file (Player.OnAVStart).
+def rewind_stop(ctl, stash):
+    """The player stops or moves on: a run on puts its state from before into STASH (returned)
+    and ends without a select."""
+    with REWIND_LOCK:
+        if not rewind_active():
+            return stash
+        stash = dict(stash)
+        if REWIND['path']:
+            stash[REWIND['path']] = list(REWIND['before'])
+            ctl.log('nightcity: rewind stops with the file: keeps {} of {}'.format(REWIND['before'], REWIND['path']))
+        _rewind_clear()
+    return stash
+
+
+def rewind_restart(ctl, stash, path):
+    """A file starts: put back the state STASH holds for PATH; returns STASH without it."""
+    if path not in stash:
+        return stash
+    stash = dict(stash)
+    index, enabled = stash.pop(path)
+    ctl.log('nightcity: rewind puts back {} for {}'.format((index, enabled), path))
+    ctl.select(index, bool(enabled))
+    return stash
+
+
+def _rewind_stash_file():
+    import xbmcvfs
+    folder = xbmcvfs.translatePath('special://profile/addon_data/{}/'.format(skin_id()))
+    xbmcvfs.mkdirs(folder)
+    return folder + 'rewind.json'
+
+
+def _rewind_stash_load():
+    try:
+        with open(_rewind_stash_file(), encoding='utf-8') as f:
+            stash = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return stash if isinstance(stash, dict) else {}
+
+
+def _rewind_stash_save(stash):
+    with open(_rewind_stash_file(), 'w', encoding='utf-8') as f:
+        json.dump(stash, f)
 
 
 class RewindKodi:
@@ -4571,9 +4662,17 @@ def service(*first):
                 player_notice(home, method)
             if sender == 'xbmc' and method == 'Player.OnSeek':
                 try:
-                    seek_notice(home, json.loads(data), _now(), seek_undo_secs())
+                    seek = json.loads(data)
                 except ValueError:
-                    pass
+                    seek = None
+                now = _now()
+                undoing = bool(SEEK_UNDO['undoing']) and now - SEEK_UNDO['undoing'] < 2
+                try:
+                    rewind_seek(seek, now, undoing, RewindKodi())
+                except Exception as e:  # seek_notice must still run
+                    xbmc.log('nightcity: rewind failed: {!r}'.format(e), xbmc.LOGERROR)
+                if seek is not None:
+                    seek_notice(home, seek, now, seek_undo_secs())
             if method == 'Other.segments':
                 segments_accept(home, sender)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():
