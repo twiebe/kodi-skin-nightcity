@@ -78,6 +78,13 @@ def test_codes_compare_by_name():
     assert choice([sub(0, 'eng', 'English'), sub(1, 'deu', 'Deutsch')], 'German') == (1, 'plain')
 
 
+def test_names_compare_without_case():
+    # Kodi 22's convertLanguage turns the setting's 'German' into 'german', the code 'de' into 'German'
+    assert choice(clip(), 'german') == (4, 'plain')
+    assert choice(clip(), 'French', 'german') == (4, 'fallback plain')
+    assert choice(clip(), 'english', current=clip()[3], enabled=True) == (None, 'shown')
+
+
 def test_commentary_only_is_no_fitting_stream():
     assert choice([sub(0, 'eng', 'Commentary')]) == (None, 'no fitting stream')
     assert choice([sub(0, 'eng', forced=True), sub(1, 'eng', 'Commentary')]) == (None, 'only forced')

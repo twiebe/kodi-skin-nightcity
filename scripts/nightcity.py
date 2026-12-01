@@ -2334,13 +2334,15 @@ def rewind_choice(props, wanted, fallback, names):
     currentsubtitle and subtitleenabled."""
     subs = props.get('subtitles') or []
     current = props.get('currentsubtitle') or {}
-    if (wanted and props.get('subtitleenabled') and current and rewind_full(current)
-            and names(current.get('language') or '') == wanted):
+
+    def speaks(stream, name):  # Kodi 22 names 'German' as 'german' but 'de' as 'German'
+        return bool(name) and names(stream.get('language') or '').lower() == name.lower()
+    if wanted and props.get('subtitleenabled') and current and rewind_full(current) and speaks(current, wanted):
         return None, 'shown'
     prefix = ''
-    own = [s for s in subs if wanted and names(s.get('language') or '') == wanted]
+    own = [s for s in subs if speaks(s, wanted)]
     if not own:
-        own = [s for s in subs if fallback and names(s.get('language') or '') == fallback]
+        own = [s for s in subs if speaks(s, fallback)]
         if not own:
             return None, 'no stream'
         prefix = 'fallback '
