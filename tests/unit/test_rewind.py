@@ -291,6 +291,13 @@ def test_a_third_state_at_the_timeout_lets_go_without_restore():
     assert any('nightcity: rewind' in t for t in ctl.logs)
 
 
+def test_a_long_jump_back_during_a_run_ends_it_with_a_restore():
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(300000, -30000), 0, False, ctl)
+    nightcity.rewind_seek(_seek(300000, -201000), 1, False, ctl)
+    assert ctl.shows() == (1, True) and not nightcity.rewind_active()
+
+
 def test_override_off_and_stream():
     ctl = FakeCtl()
     ctl.override_value = 'off'

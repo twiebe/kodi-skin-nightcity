@@ -2450,6 +2450,8 @@ def rewind_seek(data, now, undoing, ctl):
         if -offset_ms / 1000.0 > ctl.max_secs():
             ctl.log('nightcity: rewind skipped: jump back of {:.1f} s over {} s'.format(
                 -offset_ms / 1000.0, ctl.max_secs()))
+            if rewind_active():
+                _rewind_end(ctl, True)
             return
         if rewind_active():
             REWIND['end'] = max(REWIND['end'], origin + REWIND_BUFFER)
