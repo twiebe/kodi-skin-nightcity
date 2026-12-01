@@ -193,6 +193,9 @@
         <value condition="Control.HasFocus(713)">$LOCALIZE[31366]</value>
         <value condition="Control.HasFocus(714)">$LOCALIZE[31368]</value>
         <value condition="Control.HasFocus(715)">$LOCALIZE[31814]</value>
+        <value condition="Control.HasFocus(716)">$LOCALIZE[31816]</value>
+        <value condition="Control.HasFocus(717)">$LOCALIZE[31818]</value>
+        <value condition="Control.HasFocus(718)">$LOCALIZE[31822]</value>
         <value condition="Control.HasFocus(911) | Control.HasFocus(9008)">$LOCALIZE[31729]</value>
         <value condition="Control.HasFocus(912)">$LOCALIZE[31731]</value>
         <value condition="Control.HasFocus(913)">$LOCALIZE[31741]</value>
@@ -241,6 +244,24 @@
     </variable>
     <variable name="UndoSecsValueColor">
         <value condition="Control.HasFocus(715)">focus_text</value>
+        <value>text_dim</value>
+    </variable>
+    <!-- the language row of the subtitles after a jump back (SkinSettings.xml 717) and its slider (718):
+         the values, 200 s until the slider was moved -->
+    <variable name="RewindLanguageLabel">
+        <value condition="Skin.HasSetting(nc.rewind.kodi)">$LOCALIZE[31820]</value>
+        <value>$LOCALIZE[31819]</value>
+    </variable>
+    <variable name="RewindLanguageValueColor">
+        <value condition="Control.HasFocus(717)">focus_text</value>
+        <value>text_dim</value>
+    </variable>
+    <variable name="RewindMaxLabel">
+        <value condition="!String.IsEmpty(Skin.String(nc.rewind.max.secs))">$INFO[Skin.String(nc.rewind.max.secs)] s</value>
+        <value>200 s</value>
+    </variable>
+    <variable name="RewindMaxValueColor">
+        <value condition="Control.HasFocus(718)">focus_text</value>
         <value>text_dim</value>
     </variable>
     <variable name="OsdHideNibColor">

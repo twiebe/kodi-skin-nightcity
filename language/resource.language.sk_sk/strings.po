@@ -1590,3 +1590,35 @@ msgstr "Vrátiť skok tlačidlom Späť"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Po skoku vo videu (kapitola, veľký krok, posun) vráti Späť na miesto, kde začal, počas tohto času od chvíle, keď sa video znova prehráva. Vypnuté: Späť video hneď zastaví."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Titulky po skoku späť"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Krátky skok späť zapne titulky v jazyku, ktorý počujete, kým video neprejde miesto, odkiaľ skok začal. Potom je všetko ako predtým."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Jazyk titulkov po skoku späť"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Ako zvuk: jazyk prehrávaného zvuku. Ako Kodi: uprednostňovaný jazyk titulkov Kodi, alebo jazyk zvuku, kde Kodi žiadny neuvádza."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Ako zvuk"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Ako Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Najdlhší skok späť s titulkami"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Skok späť do tejto dĺžky zapne titulky, dlhší ich nechá, ako sú."

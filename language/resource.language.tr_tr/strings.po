@@ -1590,3 +1590,35 @@ msgstr "Geri ile atlamayı geri al"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Videoda bir atlamadan sonra (bölüm, büyük adım, sarma) Geri, video yeniden oynamaya başladıktan sonra bu süre boyunca atlamanın başladığı yere döner. Kapalı: Geri videoyu hemen durdurur."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Geri atlamadan sonra altyazı"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Kısa bir geri atlama, video atlamanın başladığı noktayı geçene kadar duyduğunuz dilde altyazıyı açar. Sonra her şey eskisi gibi olur."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Geri atlamadan sonra altyazı dili"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Sesle aynı: çalan sesin dili. Kodi ile aynı: Kodi'nin tercih edilen altyazı dili, Kodi hiçbirini belirtmiyorsa sesin dili."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Sesle aynı"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Kodi ile aynı"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Altyazılı en uzun geri atlama"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Bu uzunluğa kadar geri atlama altyazıyı açar, daha uzunu olduğu gibi bırakır."

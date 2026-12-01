@@ -1590,3 +1590,35 @@ msgstr "Ångra ett hopp med Tillbaka"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Efter ett hopp i videon (ett kapitel, ett stort steg, en sökning) går Tillbaka tillbaka dit det började, så länge efter att videon spelar igen. Av: Tillbaka stoppar videon direkt."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Undertexter efter ett hopp bakåt"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Ett kort hopp bakåt slår på undertexter på det språk du hör, tills videon är förbi stället där hoppet började. Sedan är allt som förut."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Undertextspråk efter ett hopp bakåt"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Som ljudet: språket på ljudet som spelas. Som Kodi: Kodis föredragna undertextspråk, eller ljudets där Kodi inte anger något."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Som ljudet"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Som Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Längsta hopp bakåt med undertexter"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Ett hopp bakåt upp till så här långt slår på undertexterna, ett längre låter dem vara som de är."

@@ -1590,3 +1590,35 @@ msgstr "Cofnij skok przyciskiem Wstecz"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Po skoku w wideo (rozdział, duży krok, przewijanie) Wstecz wraca tam, gdzie się zaczął, przez ten czas od wznowienia odtwarzania. Wył.: Wstecz od razu zatrzymuje wideo."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Napisy po skoku wstecz"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Krótki skok wstecz włącza napisy w języku, który słyszysz, dopóki film nie minie miejsca, z którego zaczął się skok. Potem wszystko jest jak przedtem."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Język napisów po skoku wstecz"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Jak dźwięk: język odtwarzanego dźwięku. Jak Kodi: preferowany język napisów Kodi lub język dźwięku, gdy Kodi żadnego nie podaje."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Jak dźwięk"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Jak Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Najdłuższy skok wstecz z napisami"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Skok wstecz do tej długości włącza napisy, dłuższy zostawia je bez zmian."

@@ -1590,3 +1590,35 @@ msgstr "뒤로로 이동 취소"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "동영상에서 이동한 뒤(챕터, 큰 이동, 탐색) 재생이 다시 시작된 후 이 시간 동안 뒤로를 누르면 이동 전 위치로 돌아갑니다. 끔: 뒤로가 바로 동영상을 멈춥니다."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "뒤로 건너뛴 후 자막"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "짧게 뒤로 건너뛰면 들리는 언어의 자막이 켜지고, 비디오가 건너뛰기를 시작한 지점을 지날 때까지 유지됩니다. 그 후에는 이전 상태로 돌아갑니다."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "뒤로 건너뛴 후 자막 언어"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "오디오와 같게: 재생 중인 오디오의 언어입니다. Kodi와 같게: Kodi의 기본 설정 자막 언어이며, Kodi에 지정이 없으면 오디오의 언어입니다."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "오디오와 같게"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Kodi와 같게"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "자막을 켜는 가장 긴 뒤로 건너뛰기"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "이 길이까지의 뒤로 건너뛰기는 자막을 켜고, 더 긴 건너뛰기는 그대로 둡니다."

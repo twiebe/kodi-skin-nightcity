@@ -1590,3 +1590,35 @@ msgstr "Afturkalla stökk með Til baka"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Eftir stökk í myndbandinu (kafli, stórt skref, spólun) fer Til baka þangað sem það hófst, svona lengi eftir að myndbandið spilar aftur. Af: Til baka stöðvar myndbandið strax."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Skjátextar eftir stökk til baka"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Stutt stökk til baka kveikir á skjátextum á tungumálinu sem þú heyrir, þar til myndbandið er komið framhjá staðnum þar sem stökkið hófst. Eftir það er allt eins og áður."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Tungumál skjátexta eftir stökk til baka"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Eins og hljóðið: tungumál hljóðsins sem er spilað. Eins og Kodi: valið tungumál skjátexta í Kodi, eða hljóðsins þar sem Kodi nefnir ekkert."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Eins og hljóðið"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Eins og Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Lengsta stökk til baka með skjátextum"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Stökk til baka upp að þessari lengd kveikir á skjátextum, lengra stökk lætur þá vera eins og þeir eru."

@@ -466,3 +466,25 @@ def test_a_tick_on_another_file_leaves_the_end_to_the_stop_notice():
     nightcity.rewind_tick(0.9, None, ctl)
     assert nightcity.rewind_active()
     assert nightcity.rewind_stop(ctl, {}) == {'/movies/clip.mkv': [1, True]}
+
+
+@pytest.mark.parametrize('current, step, values', [
+    ('', 0, (200, 57, 65)), ('200', 1, (250, 64, 72)), ('200', -1, (150, 50, 58)),
+    ('600', 1, (600, 92, 100)), ('10', -1, (10, 0, 8)), ('x', 0, (200, 57, 65)),
+    ('10', 0, (10, 0, 8)), ('37', 0, (200, 57, 65)),
+])
+def test_rewind_max_values(current, step, values):
+    assert nightcity.rewind_max_values(current, step) == values
+
+
+def test_rewind_max_is_a_command():
+    assert nightcity.parse_message('nightcity', 'Other.rewind_max:200:1') == ('rewind_max', ['200', '1'])
+
+
+def test_rewind_max_writes_the_skin_strings(monkeypatch):
+    calls = []
+    fake = type('X', (), {'executebuiltin': staticmethod(calls.append)})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.COMMANDS['rewind_max']('200', '1')
+    assert calls == ['Skin.SetString(nc.rewind.max.secs,250)', 'Skin.SetString(nc.rewind.max.from,64)',
+                     'Skin.SetString(nc.rewind.max.to,72)']

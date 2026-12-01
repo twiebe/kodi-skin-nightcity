@@ -1590,3 +1590,35 @@ msgstr "Desfazer um salto com Voltar"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Após um salto no vídeo (um capítulo, um passo grande, uma busca) Voltar retorna para onde começou, por este tempo depois que o vídeo volta a tocar. Desligado: Voltar para o vídeo na hora."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Legendas após um salto para trás"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Um salto curto para trás ativa as legendas no idioma que você ouve, até o vídeo passar do ponto onde o salto começou. Depois tudo volta a ser como antes."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Idioma das legendas após um salto para trás"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Como o áudio: o idioma do áudio em reprodução. Como o Kodi: o idioma de legendas preferido do Kodi, ou o do áudio onde o Kodi não indica nenhum."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Como o áudio"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Como o Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Maior salto para trás com legendas"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Um salto para trás de até esta duração ativa as legendas, um mais longo as deixa como estão."

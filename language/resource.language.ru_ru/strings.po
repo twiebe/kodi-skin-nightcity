@@ -1590,3 +1590,35 @@ msgstr "Отменить переход кнопкой Назад"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "После перехода в видео (глава, большой шаг, перемотка) Назад возвращает туда, откуда он начался, в течение этого времени после возобновления воспроизведения. Выкл.: Назад сразу останавливает видео."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Субтитры после прыжка назад"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Короткий прыжок назад включает субтитры на языке, который вы слышите, пока видео не пройдёт место, откуда начался прыжок. Затем всё как прежде."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Язык субтитров после прыжка назад"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Как у звука: язык воспроизводимой звуковой дорожки. Как в Kodi: предпочитаемый язык субтитров Kodi или язык звука, если Kodi его не указывает."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Как у звука"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Как в Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Самый длинный прыжок назад с субтитрами"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Прыжок назад до этой длины включает субтитры, более длинный оставляет их как есть."

@@ -1590,3 +1590,35 @@ msgstr "戻るでジャンプを取り消す"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "動画内でジャンプした後（チャプター、大きなスキップ、シーク）、再生再開からこの時間内は戻るでジャンプ前の位置に戻ります。オフ：戻るですぐに停止します。"
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "後ろへジャンプした後の字幕"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "短く後ろへジャンプすると、聞こえている言語の字幕がオンになり、ジャンプを始めた位置をビデオが過ぎるまで続きます。その後は元の状態に戻ります。"
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "後ろへジャンプした後の字幕の言語"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "音声に合わせる: 再生中の音声の言語です。Kodiに合わせる: Kodiの優先字幕言語です。Kodiが指定していない場合は音声の言語です。"
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "音声に合わせる"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Kodiに合わせる"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "字幕を付ける最長のジャンプ"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "この長さまでの後ろへのジャンプで字幕がオンになります。これより長いジャンプではそのままです。"

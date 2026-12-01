@@ -1590,3 +1590,35 @@ msgstr "用返回復原跳轉"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "在影片中跳轉後（章節、大步跳轉、快轉倒轉），影片恢復播放後的這段時間內按返回可回到跳轉前的位置。關閉：返回立即停止影片。"
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "向後跳轉後的字幕"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "短暫向後跳轉會以你聽到的語言開啟字幕，直到影片越過跳轉開始的位置。之後恢復原樣。"
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "向後跳轉後的字幕語言"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "與音訊相同：正在播放的音訊的語言。與 Kodi 相同：Kodi 的偏好字幕語言，Kodi 未指定時使用音訊的語言。"
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "與音訊相同"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "與 Kodi 相同"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "帶字幕的最長向後跳轉"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "不超過此時長的向後跳轉會開啟字幕，更長的跳轉則保持原樣。"

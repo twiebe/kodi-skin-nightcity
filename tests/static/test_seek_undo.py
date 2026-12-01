@@ -83,3 +83,27 @@ def test_undo_setting_in_the_player_settings():
     variables = (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
     assert '<value condition="Control.HasFocus(715)">$LOCALIZE[31814]</value>' in variables
     assert '<value condition="String.IsEqual(Skin.String(nc.undo.secs),0)">$LOCALIZE[351]</value>' in variables
+
+
+def test_rewind_settings_in_the_player_settings():
+    """Subtitles after a jump back: the switch, the language row and the length slider, chained
+    after the undo row and back to the first row of the area."""
+    settings = load('SkinSettings.xml')
+    by_id = {c.get('id'): c for c in settings.iter('control')}
+    assert by_id['716'].findtext('label') == '$LOCALIZE[31815]'
+    assert by_id['717'].findtext('label') == '$LOCALIZE[31817]'
+    assert by_id['718'].findtext('label') == '$LOCALIZE[31821]'
+    assert any(o.text == 'NotifyAll(nightcity,rewind_max:$INFO[Skin.String(nc.rewind.max.secs)]:0)'
+               and o.get('condition') == 'String.IsEmpty(Skin.String(nc.rewind.max.to))'
+               for o in settings.findall('onload'))
+    for key in ('onclick', 'onright'):
+        assert by_id['717'].findtext(key) == 'Skin.ToggleSetting(nc.rewind.kodi)'
+    assert [a.text for a in by_id['718'].findall('onleft')][0] == \
+        'NotifyAll(nightcity,rewind_max:$INFO[Skin.String(nc.rewind.max.secs)]:-1)'
+    assert (by_id['715'].findtext('ondown'), by_id['717'].findtext('onup'), by_id['717'].findtext('ondown'),
+            by_id['718'].findtext('onup'), by_id['718'].findtext('ondown')) == ('716', '716', '718', '717', '711')
+    area = by_id['700']
+    assert area.findtext('onup') == '718'
+    variables = (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
+    for focus, text in (('716', 31816), ('717', 31818), ('718', 31822)):
+        assert '<value condition="Control.HasFocus({})">$LOCALIZE[{}]</value>'.format(focus, text) in variables

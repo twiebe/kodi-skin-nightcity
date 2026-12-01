@@ -1590,3 +1590,35 @@ msgstr "Sprong ongedaan maken met Terug"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Na een sprong in de video (een hoofdstuk, een grote stap, een zoekactie) gaat Terug terug naar waar die begon, zo lang nadat de video weer speelt. Uit: Terug stopt de video meteen."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Ondertitels na een sprong terug"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Een korte sprong terug zet ondertitels aan in de taal die je hoort, tot de video voorbij het punt is waar de sprong begon. Daarna is alles als voorheen."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Ondertiteltaal na een sprong terug"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Zoals de audio: de taal van de audio die speelt. Zoals Kodi: de voorkeurstaal voor ondertitels van Kodi, of die van de audio waar Kodi er geen noemt."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Zoals de audio"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Zoals Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Langste sprong terug met ondertitels"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Een sprong terug tot deze lengte zet de ondertitels aan, een langere laat ze zoals ze zijn."

@@ -2343,9 +2343,30 @@ def rewind_choice(props, wanted, fallback, names):
 REWIND_BUFFER = 5.0  # s past the point the jump started from
 REWIND_CHECK = 0.25  # s between checks of the subtitle state
 REWIND_APPLY = 2.0   # s Kodi gets to show our switch
+REWIND_MAX_STEPS = (10, 20, 30, 45, 60, 90, 120, 150, 200, 250, 300, 400, 500, 600)
 REWIND_MAX_DEFAULT = 200
 REWIND = {'end': None, 'before': None, 'expected': None, 'set_at': 0.0, 'matched': False, 'checked': 0.0, 'path': ''}
 REWIND_LOCK = threading.Lock()
+
+
+def rewind_max_values(current, step):
+    """(seconds, nib from, nib to) after moving the slider of the longest jump back (skin settings,
+    Player) by STEP positions in REWIND_MAX_STEPS from CURRENT (not a step: the default); the nib as
+    seek_undo_values'."""
+    try:
+        pos = REWIND_MAX_STEPS.index(int(current))
+    except ValueError:
+        pos = REWIND_MAX_STEPS.index(REWIND_MAX_DEFAULT)
+    pos = max(0, min(len(REWIND_MAX_STEPS) - 1, pos + int(step)))
+    start = round(pos * (100 - OSD_HIDE_NIB) / (len(REWIND_MAX_STEPS) - 1))
+    return REWIND_MAX_STEPS[pos], start, start + OSD_HIDE_NIB
+
+
+def rewind_max(current, step):
+    """The slider of the longest jump back in the skin settings (Player): move it by STEP."""
+    import xbmc
+    for name, value in zip(('secs', 'from', 'to'), rewind_max_values(current, step)):
+        xbmc.executebuiltin('Skin.SetString(nc.rewind.max.{},{})'.format(name, value))
 
 
 def rewind_active():
@@ -2531,11 +2552,7 @@ class RewindKodi:
 
     def max_secs(self):
         import xbmc
-        try:
-            secs = int(xbmc.getInfoLabel('Skin.String(nc.rewind.max.secs)'))
-        except ValueError:
-            return REWIND_MAX_DEFAULT
-        return secs if secs > 0 else REWIND_MAX_DEFAULT
+        return rewind_max_values(xbmc.getInfoLabel('Skin.String(nc.rewind.max.secs)'), 0)[0]
 
     def props(self):
         return _rpc('Player.GetProperties', playerid=1, properties=[
@@ -4531,7 +4548,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
             'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'han_form': han_form, 'tint_art': tint_art,
-            'streams_watch': streams_watch, 'seek_undo': seek_undo, 'undo_secs': undo_secs, 'section_pick': section_pick, 'home_library': home_library,
+            'streams_watch': streams_watch, 'seek_undo': seek_undo, 'undo_secs': undo_secs, 'rewind_max': rewind_max, 'section_pick': section_pick, 'home_library': home_library,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
