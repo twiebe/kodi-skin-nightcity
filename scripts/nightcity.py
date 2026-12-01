@@ -2428,6 +2428,8 @@ def rewind_tick(now, playtime, ctl):
     with REWIND_LOCK:
         if not rewind_active():
             return
+        if REWIND['path'] and ctl.path() != REWIND['path']:  # another file or none: player_notice ends it
+            return
         if playtime is not None and playtime >= REWIND['end']:
             ctl.log('nightcity: rewind ends at {:.1f} s'.format(playtime))
             _rewind_end(ctl, True)

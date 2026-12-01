@@ -451,3 +451,18 @@ def test_the_stash_file_reads_broken_as_empty(tmp_path, monkeypatch):
     assert nightcity._rewind_stash_load() == {'/a.mkv': [1, True]}
     path.write_text('{nope')
     assert nightcity._rewind_stash_load() == {}
+
+
+def test_a_tick_on_another_file_leaves_the_end_to_the_stop_notice():
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_tick(0.3, 101.0, ctl)
+    assert nightcity.REWIND['matched']
+    ctl.path = lambda: '/movies/next.mkv'
+    ctl.state.update(index=4, enabled=False)
+    nightcity.rewind_tick(0.6, 500.0, ctl)
+    assert nightcity.rewind_active()
+    ctl.path = lambda: ''
+    nightcity.rewind_tick(0.9, None, ctl)
+    assert nightcity.rewind_active()
+    assert nightcity.rewind_stop(ctl, {}) == {'/movies/clip.mkv': [1, True]}
