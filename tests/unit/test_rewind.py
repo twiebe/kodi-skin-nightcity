@@ -1,5 +1,8 @@
 import importlib.util
 import pathlib
+import sys
+
+import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location('nightcity', ROOT / 'scripts' / 'nightcity.py')
@@ -93,3 +96,217 @@ def test_rewind_wanted():
 def test_unknown_audio_language_uses_the_fallback():
     assert nightcity.rewind_wanted('audio', '', 'German', '', names) == ('', 'German')
     assert choice(clip(), '', 'German') == (4, 'fallback plain')
+
+
+def _seek(time_ms, offset_ms):
+    def obj(ms):
+        sign = -1 if ms < 0 else 1
+        ms = abs(ms)
+        return {'hours': sign * (ms // 3600000), 'minutes': sign * (ms // 60000 % 60),
+                'seconds': sign * (ms // 1000 % 60), 'milliseconds': sign * (ms % 1000)}
+    return {'item': {}, 'player': {'playerid': 1, 'speed': 1, 'time': obj(time_ms), 'seekoffset': obj(offset_ms)}}
+
+
+class FakeCtl:
+    """Stands in for RewindKodi: Kodi's subtitle state in `state`, every select in `calls`."""
+
+    def __init__(self, index=1, enabled=True):
+        self.state = {'index': index, 'enabled': enabled}
+        self.subs, self.max, self.override_value, self.on = clip(), 200, 'auto', True
+        self.calls, self.logs = [], []
+
+    def enabled(self):
+        return self.on
+
+    def max_secs(self):
+        return self.max
+
+    def props(self):
+        current = next((s for s in self.subs if s['index'] == self.state['index']), {})
+        return {'subtitles': self.subs, 'currentsubtitle': current,
+                'subtitleenabled': self.state['enabled'], 'currentaudiostream': {'language': 'eng'}}
+
+    def wanted(self, props):
+        return 'English', ''
+
+    def override(self):
+        return self.override_value
+
+    def select(self, index, enabled):
+        self.calls.append((index, enabled))
+        if index is not None:
+            self.state['index'] = index
+        self.state['enabled'] = enabled
+
+    def path(self):
+        return '/movies/clip.mkv'
+
+    def log(self, text):
+        self.logs.append(text)
+
+    def shows(self):
+        return self.state['index'], self.state['enabled']
+
+
+BLANK = {'end': None, 'before': None, 'expected': None, 'set_at': 0.0, 'matched': False, 'checked': 0.0, 'path': ''}
+
+
+@pytest.fixture(autouse=True)
+def rewind_state(monkeypatch):
+    monkeypatch.setattr(nightcity, '_language_name', names)
+    if hasattr(nightcity, 'REWIND'):
+        nightcity.REWIND.update(BLANK)
+    yield
+    if hasattr(nightcity, 'REWIND'):
+        nightcity.REWIND.update(BLANK)
+
+
+def test_a_short_jump_back_shows_the_full_stream_until_past_its_start():
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.shows() == (3, True)
+    assert nightcity.REWIND['end'] == 135.0 and nightcity.rewind_active()
+    assert nightcity.REWIND['path'] == '/movies/clip.mkv'
+    nightcity.rewind_tick(0.3, 134.9, ctl)
+    assert ctl.shows() == (3, True) and nightcity.rewind_active()
+    nightcity.rewind_tick(0.6, 135.0, ctl)
+    assert ctl.shows() == (1, True) and not nightcity.rewind_active()
+
+
+def test_subtitles_off_before_are_off_after():
+    ctl = FakeCtl(1, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.shows() == (3, True)
+    nightcity.rewind_tick(0.3, 135.0, ctl)
+    assert ctl.shows() == (1, False) and not nightcity.rewind_active()
+
+
+def test_no_stream_before_is_off_after():
+    ctl = FakeCtl(None, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_tick(0.3, 135.0, ctl)
+    assert ctl.calls[-1] == (None, False) and not ctl.state['enabled']
+
+
+def test_a_longer_jump_back_changes_nothing():
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(100000, -201000), 0, False, ctl)
+    assert ctl.calls == [] and not nightcity.rewind_active()
+    nightcity.rewind_seek(_seek(100000, -200000), 0, False, ctl)
+    assert ctl.calls == [(3, True)] and nightcity.rewind_active()
+
+
+def test_jumps_back_in_a_row_are_one_run():
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(270000, -30000), 0, False, ctl)
+    nightcity.rewind_seek(_seek(250000, -30000), 1, False, ctl)
+    assert ctl.calls == [(3, True)] and nightcity.REWIND['end'] == 305.0
+    assert nightcity.REWIND['before'] == (1, True)
+
+
+def test_a_jump_forward_past_the_end_ends_early():
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_seek(_seek(120000, 10000), 1, False, ctl)
+    assert ctl.shows() == (3, True) and nightcity.rewind_active()
+    nightcity.rewind_seek(_seek(136000, 16000), 2, False, ctl)
+    assert ctl.shows() == (1, True) and not nightcity.rewind_active()
+
+
+def test_the_undo_seek_does_not_start_a_run():
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, True, ctl)
+    assert ctl.calls == [] and not nightcity.rewind_active()
+
+
+def test_seek_undo_ends_the_run(monkeypatch):
+    import types
+
+    class Home:
+        props = {'nc.undo.time': '130.000'}
+
+        def getProperty(self, key):
+            return self.props.get(key, '')
+
+        def clearProperty(self, key):
+            self.props.pop(key, None)
+
+    seeks = []
+    fake = types.SimpleNamespace(LOGINFO=1, log=lambda *a: None,
+                                 Player=lambda: types.SimpleNamespace(seekTime=seeks.append))
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_home', Home)
+    ctl = FakeCtl()
+    monkeypatch.setattr(nightcity, 'RewindKodi', lambda: ctl)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.seek_undo()
+    assert ctl.shows() == (1, True) and not nightcity.rewind_active()
+    assert seeks == [130.0]
+
+
+@pytest.mark.parametrize('theirs', [(4, True), (3, False)])
+def test_a_user_change_lets_the_run_go(theirs):
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_tick(0.3, 101.0, ctl)
+    assert nightcity.REWIND['matched']
+    ctl.state.update(index=theirs[0], enabled=theirs[1])
+    nightcity.rewind_tick(0.6, 101.3, ctl)
+    assert not nightcity.rewind_active()
+    nightcity.rewind_tick(40.0, 140.0, ctl)
+    assert ctl.shows() == theirs and ctl.calls == [(3, True)]
+
+
+def test_kodi_not_showing_our_switch_lets_go():
+    class Deaf(FakeCtl):
+        def select(self, index, enabled):
+            self.calls.append((index, enabled))
+
+    ctl = Deaf()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_tick(1.8, 102.0, ctl)
+    assert nightcity.rewind_active()
+    nightcity.rewind_tick(2.1, 102.2, ctl)
+    assert not nightcity.rewind_active() and ctl.calls == [(3, True)]
+
+
+def test_override_off_and_stream():
+    ctl = FakeCtl()
+    ctl.override_value = 'off'
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [] and not nightcity.rewind_active()
+    ctl.override_value = '2'
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.shows() == (2, True)
+    nightcity.rewind_end(ctl, True)
+    ctl = FakeCtl(3, True)
+    ctl.override_value = '3'
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [] and not nightcity.rewind_active()
+
+
+def test_feature_off_does_nothing():
+    ctl = FakeCtl()
+    ctl.on = False
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [] and not nightcity.rewind_active()
+
+
+def test_nothing_to_do_is_logged_with_its_reason():
+    ctl = FakeCtl(3, True)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert len(ctl.logs) == 1 and 'shown' in ctl.logs[0], ctl.logs
+    assert all(line.startswith('nightcity: rewind') for line in ctl.logs)
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    pick = [line for line in ctl.logs if 'English' in line]
+    assert pick and '3' in pick[0] and 'plain' in pick[0], ctl.logs
+
+
+def test_a_picked_stream_already_shown_does_nothing():
+    """The fallback stream may already be shown: no switch, no run."""
+    ctl = FakeCtl(4, True)
+    ctl.wanted = lambda props: ('French', 'German')
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [] and not nightcity.rewind_active()
+    assert any('shown' in line for line in ctl.logs)
