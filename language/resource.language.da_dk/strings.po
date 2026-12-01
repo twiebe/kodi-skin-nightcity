@@ -1622,3 +1622,11 @@ msgstr "Længste spring tilbage med undertekster"
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr "Et spring tilbage op til denne længde slår underteksterne til, et længere lader dem være, som de er."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Efter et spring tilbage"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Automatisk"

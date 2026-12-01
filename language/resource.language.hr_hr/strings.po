@@ -1622,3 +1622,11 @@ msgstr "Najduži skok unatrag s titlovima"
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr "Skok unatrag do ove duljine uključuje titlove, duži ih ostavlja kakvi jesu."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Nakon skoka unatrag"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Automatski"

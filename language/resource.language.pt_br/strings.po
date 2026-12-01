@@ -1622,3 +1622,11 @@ msgstr "Maior salto para trás com legendas"
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr "Um salto para trás de até esta duração ativa as legendas, um mais longo as deixa como estão."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Depois de um salto para trás"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Automático"

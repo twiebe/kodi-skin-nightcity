@@ -1622,3 +1622,11 @@ msgstr "字幕を付ける最長のジャンプ"
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr "この長さまでの後ろへのジャンプで字幕がオンになります。これより長いジャンプではそのままです。"
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "巻き戻しジャンプの後"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "自動"

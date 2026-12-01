@@ -1622,3 +1622,11 @@ msgstr "Saut en arrière le plus long avec sous-titres"
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr "Un saut en arrière jusqu'à cette durée active les sous-titres, un plus long les laisse tels quels."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Après un saut en arrière"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Auto"

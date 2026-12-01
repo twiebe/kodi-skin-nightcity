@@ -145,11 +145,22 @@ def _window(rows, n):
     return rows[start:start + n]
 
 
-def panel(kind, props, names, words):
+def rewind_next(value, count):
+    """The override after `value` (auto, off, a stream index as text) when the file has `count`
+    subtitle streams: auto, off, 0 .. count - 1, auto."""
+    if value == 'auto':
+        return 'off'
+    if value == 'off':
+        return '0' if count else 'auto'
+    return str(int(value) + 1) if value.isdigit() and int(value) + 1 < count else 'auto'
+
+
+def panel(kind, props, names, words, rewind=None):
     """All rows of the OSD track panel `kind` (audio or sub) from Player.GetProperties: tracks,
     for subtitles an "off" row first, and a last row that opens Kodi's full settings. Each row
     has label, tag, current ('1' or '') and the action a click runs. Long lists keep the
-    playing track and fit PANEL_SLOTS; the full settings show the rest."""
+    playing track and fit PANEL_SLOTS; the full settings show the rest. For subtitles `rewind`
+    (the override for a jump back, None while the feature is off) adds a row before the last."""
     if kind == 'audio':
         tracks = props.get('audiostreams', [])
         rows = audio_rows(tracks, props.get('currentaudiostream') or {}, names)
@@ -162,9 +173,15 @@ def panel(kind, props, names, words):
         rows = subtitle_rows(tracks, props.get('currentsubtitle') or {}, enabled, names)
         for row, track in zip(rows, tracks):
             row['action'] = ('subtitle', track['index'])
-        rows = _window(rows, PANEL_SLOTS - 2)
+        labels = {track['index']: row['label'] for row, track in zip(rows, tracks)}
+        rows = _window(rows, PANEL_SLOTS - (3 if rewind is not None else 2))
         rows.insert(0, {'label': words['off'], 'tag': '', 'current': '' if enabled else '1',
                         'action': ('subtitle', 'off')})
+    if kind == 'sub' and rewind is not None:
+        shown = words['auto'] if rewind == 'auto' else words['off'] if rewind == 'off' else \
+            labels.get(int(rewind), words['auto'])
+        rows.append({'label': '{} · {}'.format(words['rewind'], shown), 'tag': '', 'current': '',
+                     'action': ('rewind', rewind_next(rewind, len(tracks)))})
     rows.append({'label': '… ' + words['more'], 'tag': '', 'current': '', 'action': ('settings', SETTINGS[kind])})
     return rows
 
@@ -1749,8 +1766,11 @@ def _player_streams():
 
 def _panel(kind):
     import xbmc
-    words = {'off': xbmc.getInfoLabel('$LOCALIZE[31138]'), 'more': xbmc.getInfoLabel('$LOCALIZE[31139]')}
-    return panel(kind, _player_streams(), _language_name, words)
+    words = {'off': xbmc.getInfoLabel('$LOCALIZE[31138]'), 'more': xbmc.getInfoLabel('$LOCALIZE[31139]'),
+             'rewind': xbmc.getInfoLabel('$LOCALIZE[31823]'), 'auto': xbmc.getInfoLabel('$LOCALIZE[31824]')}
+    rewind = None if xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.off)') else \
+        _home().getProperty('nc.rewind.pick') or 'auto'
+    return panel(kind, _player_streams(), _language_name, words, rewind)
 
 
 def _set_rows(home, kind, rows):
@@ -1876,6 +1896,11 @@ def row(kind, n):
         _rpc('Player.SetSubtitle', playerid=1, subtitle='off')
     elif what == 'subtitle':
         _rpc('Player.SetSubtitle', playerid=1, subtitle=value, enable=True)
+    elif what == 'rewind':
+        _home().setProperty('nc.rewind.pick', value)
+        xbmc.log('nightcity: rewind override set to {} in the panel'.format(value), xbmc.LOGINFO)
+        streams()
+        return
     else:
         xbmc.executebuiltin('ActivateWindow({})'.format(value))
         return

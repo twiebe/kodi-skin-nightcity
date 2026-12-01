@@ -1622,3 +1622,11 @@ msgstr "자막을 켜는 가장 긴 뒤로 건너뛰기"
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr "이 길이까지의 뒤로 건너뛰기는 자막을 켜고, 더 긴 건너뛰기는 그대로 둡니다."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "뒤로 건너뛴 후"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "자동"

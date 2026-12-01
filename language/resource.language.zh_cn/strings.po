@@ -1622,3 +1622,11 @@ msgstr "带字幕的最长向后跳转"
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr "不超过此时长的向后跳转会打开字幕，更长的跳转则保持原样。"
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "向后跳转之后"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "自动"

@@ -208,7 +208,7 @@ def test_unknown_language_falls_back_to_code_or_number():
     assert rows == [{'label': '#4 mono', 'tag': '', 'current': ''}]
 
 
-WORDS = {'off': 'off', 'more': 'all settings'}
+WORDS = {'off': 'off', 'more': 'all settings', 'rewind': 'After a jump back', 'auto': 'Auto'}
 
 
 def test_audio_panel_rows_and_actions():
@@ -263,7 +263,7 @@ def _many(n):
              'isforced': False, 'isimpaired': False} for i in range(n)]
 
 
-WORDS = {'off': 'off', 'more': 'all settings'}
+WORDS = {'off': 'off', 'more': 'all settings', 'rewind': 'After a jump back', 'auto': 'Auto'}
 
 
 def test_panel_caps_long_subtitle_lists():
@@ -4069,3 +4069,44 @@ def test_seek_undo_takes_the_setting(seek_state):
     assert home.props['nc.undo.time'] == '154.000'
     nightcity.seek_tick(home, 111.0, False, True, 750.0)
     assert 'nc.undo.time' not in home.props
+
+
+def test_rewind_next():
+    assert nightcity.rewind_next('auto', 3) == 'off'
+    assert nightcity.rewind_next('off', 3) == '0'
+    assert nightcity.rewind_next('0', 3) == '1'
+    assert nightcity.rewind_next('2', 3) == 'auto'
+    assert nightcity.rewind_next('7', 3) == 'auto'
+    assert nightcity.rewind_next('off', 0) == 'auto'
+
+
+def test_sub_panel_has_the_rewind_row():
+    props = {'subtitles': _many(4), 'currentsubtitle': {'index': 1}, 'subtitleenabled': True}
+    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto')
+    assert rows[-1]['action'][0] == 'settings'
+    assert rows[-2] == {'label': 'After a jump back · Auto', 'tag': '', 'current': '', 'action': ('rewind', 'off')}
+    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='3')
+    assert rows[-2]['label'] == 'After a jump back · English · Track 3'
+    assert rows[-2]['action'] == ('rewind', 'auto')
+    assert nightcity.panel('sub', props, NAMES, WORDS, rewind='off')[-2]['label'] == 'After a jump back · off'
+    assert nightcity.panel('sub', props, NAMES, WORDS, rewind='off')[-2]['action'] == ('rewind', '0')
+
+
+def test_rewind_row_keeps_the_total_in_the_slots():
+    props = {'subtitles': _many(20), 'currentsubtitle': {'index': 17}, 'subtitleenabled': True}
+    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto')
+    assert len(rows) == nightcity.PANEL_SLOTS
+    assert [r['action'] for r in rows if r['current']] == [('subtitle', 17)]
+
+
+def test_sub_panel_without_rewind_is_as_before():
+    props = {'subtitles': SUBS, 'currentsubtitle': {'index': 0}, 'subtitleenabled': False}
+    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind=None)
+    assert [r['action'] for r in rows] == [('subtitle', 'off'), ('subtitle', 0), ('subtitle', 1),
+                                           ('settings', 'osdsubtitlesettings')]
+
+
+def test_audio_panel_has_no_rewind_row():
+    props = {'audiostreams': AUDIO, 'currentaudiostream': {'index': 1}}
+    rows = nightcity.panel('audio', props, NAMES, WORDS, rewind='auto')
+    assert all(r['action'][0] != 'rewind' for r in rows)

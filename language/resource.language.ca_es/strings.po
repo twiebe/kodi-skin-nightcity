@@ -1622,3 +1622,11 @@ msgstr "Salt enrere més llarg amb subtítols"
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr "Un salt enrere fins a aquesta durada activa els subtítols, un de més llarg els deixa com estan."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Després d'un salt enrere"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Automàtic"

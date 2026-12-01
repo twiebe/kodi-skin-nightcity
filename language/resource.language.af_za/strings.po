@@ -1622,3 +1622,11 @@ msgstr "Langste sprong terug met onderskrifte"
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr "Met 'n sprong terug tot so lank gaan die onderskrifte aan, met 'n langer een bly hulle soos hulle is."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Na 'n sprong terug"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Outo"

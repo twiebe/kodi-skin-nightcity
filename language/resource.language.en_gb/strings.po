@@ -1624,3 +1624,11 @@ msgstr ""
 msgctxt "#31822"
 msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
 msgstr ""
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr ""
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr ""
