@@ -175,12 +175,11 @@ def test_the_music_player_head_follows_the_head_grid():
     assert all('mask_290x290.png' in t.get('diffuse') for i in masks for t in i.iter('texture'))
     glow = [i for i in group.iter('control') if i.get('type') == 'image' and 'cut_glow' in ET.tostring(i).decode()]
     assert all(i.findtext('width') == i.findtext('height') == str(ART + 48) for i in glow)
-    column = [c for c in block.iter('control') if c.get('type') in ('label', 'textbox', 'group', 'grouplist')
-              and c.get('id') in ('9027', '9029', '9030') or c.findtext('label') in ('$VAR[MusicPlayerLine]',)
-              or 'PlayerState' in (c.findtext('label') or '')]
-    assert len(column) >= 4, column
+    column = [c for c in block.iter('control') if c.get('id') in ('9027', '9029', '9030')
+              or c.findtext('label') == '$VAR[MusicPlayerLine]' or 'PlayerState' in (c.findtext('label') or '')]
+    assert len(column) == 5, column
     xs = {c.get('id') or c.findtext('label'): offset(player, c)[0] for c in column}
-    assert set(xs.values()) <= {CONSTANTS['LookHeroLeft'], CONSTANTS['LookHeroLeft'] - 2, CONSTANTS['LookHeroLeft'] + 2}, xs
+    assert set(xs.values()) == {CONSTANTS['LookHeroLeft']}, xs
     # the seek line and the next track stay on the page edge
     bar = next(c for c in block.findall('control') if c.get('type') == 'group' and c.findtext('top') == '340')
     assert offset(player, bar)[0] == 64
