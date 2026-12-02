@@ -3,6 +3,7 @@ same grid: art at 64, 116 and 290 wide, the text column at LookHeroLeft, the pil
 LookHeroPillsLeft and LookHeroPillsTop, the rows below at 619. Square art (music) is 290 by 290,
 its pills stay on the poster's line. The music heads are read against the video info page."""
 import pytest
+import xml.etree.ElementTree as ET
 
 from conftest import ROOT, parse
 from navigation import load
@@ -158,3 +159,28 @@ def test_the_music_kickers_end_where_they_did_before_the_head_grid():
 def test_the_music_info_rows_are_as_tall_as_the_video_info_rows():
     """The rows grouplist is 468 high on both info pages, the music one reached 1099 at 480."""
     assert control(INFO, '5400').findtext('height') == control(VIDEO, '5400').findtext('height') == '468'
+
+
+def test_the_music_player_head_follows_the_head_grid():
+    """The player screen's cover is 290 square with the 290 mask at 64, its text column at LookHeroLeft
+    (before: 280 wide, text at 384)."""
+    player = load('MusicVisualisation.xml')
+    block = control(player, '9100')
+    group = next(g for g in block.findall('control') if g.get('type') == 'group' and any(
+        'mask_' in (t.get('diffuse') or '') for t in g.iter('texture')))
+    assert offset(player, group)[0] == 64
+    masks = [i for i in group.iter('control') if i.get('type') == 'image'
+             and any('mask_' in (t.get('diffuse') or '') for t in i.iter('texture'))]
+    assert masks and all((i.findtext('width'), i.findtext('height')) == (str(ART), str(ART)) for i in masks)
+    assert all('mask_290x290.png' in t.get('diffuse') for i in masks for t in i.iter('texture'))
+    glow = [i for i in group.iter('control') if i.get('type') == 'image' and 'cut_glow' in ET.tostring(i).decode()]
+    assert all(i.findtext('width') == i.findtext('height') == str(ART + 48) for i in glow)
+    column = [c for c in block.iter('control') if c.get('type') in ('label', 'textbox', 'group', 'grouplist')
+              and c.get('id') in ('9027', '9029', '9030') or c.findtext('label') in ('$VAR[MusicPlayerLine]',)
+              or 'PlayerState' in (c.findtext('label') or '')]
+    assert len(column) >= 4, column
+    xs = {c.get('id') or c.findtext('label'): offset(player, c)[0] for c in column}
+    assert set(xs.values()) <= {CONSTANTS['LookHeroLeft'], CONSTANTS['LookHeroLeft'] - 2, CONSTANTS['LookHeroLeft'] + 2}, xs
+    # the seek line and the next track stay on the page edge
+    bar = next(c for c in block.findall('control') if c.get('type') == 'group' and c.findtext('top') == '340')
+    assert offset(player, bar)[0] == 64
