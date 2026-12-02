@@ -184,14 +184,17 @@ def add_album():
     empty one too. Copies, not links: the pool's media are hard links to its template."""
     folder = _data() / 'kodi' / MUSIC / ALBUM[0] / ALBUM[1]
     folder.mkdir(parents=True, exist_ok=True)
-    for track in (_data() / 'media' / 'music' / ALBUM[0] / ALBUM[1]).glob('*.mp3'):
+    tracks = list((_data() / 'media' / 'music' / ALBUM[0] / ALBUM[1]).glob('*.mp3'))
+    assert tracks, 'no album {} in the pool media'.format('/'.join(ALBUM))
+    for track in tracks:
         shutil.copyfile(track, folder / track.name)
     rpc('AudioLibrary.Scan', {'directory': '/home/kodi/.kodi/{}/'.format(MUSIC), 'showdialogs': False})
 
 
 def test_albums_that_come_bring_the_music_page(empty_home):
     """The music library fills while Home is open: the Music tab comes, and its page is built with
-    its spotlight and rows, not empty."""
+    its spotlight and rows, not empty. Empty again (a clean), the tab goes and Home is built
+    without the music."""
     add_album()
     wait_for('Library.HasContent(music) + Control.IsVisible(9107)', timeout=30)
     builtin('SetFocus(9107)')
@@ -200,3 +203,6 @@ def test_albums_that_come_bring_the_music_page(empty_home):
     screenshot('empty-music-filled')
     builtin('SetFocus(9101)')
     wait_for('Control.HasFocus(9101)')
+    shutil.rmtree(_data() / 'kodi' / MUSIC)
+    rpc('AudioLibrary.Clean', {'showdialogs': False})
+    wait_for('!Library.HasContent(music) + !Control.IsVisible(9107) + String.IsEmpty(Window(Home).Property(nc.built.music))', timeout=30)

@@ -1512,7 +1512,8 @@ def test_home_is_outdated_when_a_spotlight_came_or_went():
     assert nightcity.home_outdated({'movies': False, 'tvshows': True, 'music': True}, built)
     assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, {'movies': '1', 'tvshows': '', 'music': '1'})
     assert not nightcity.home_outdated({'movies': False, 'tvshows': False, 'music': False}, {})
-    # the first albums: the Music page was built with empty rows
+    # the last albums gone, or the first ones come: the Music page was built for the other case
+    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': False}, built)
     assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, {'movies': '1', 'tvshows': '1'})
 
 
@@ -1528,6 +1529,19 @@ def test_service_checks_home_after_a_music_scan(monkeypatch):
     time.sleep(0.3)
     nightcity.wait_for_commands()
     assert sorted(ran) == [('combo',), ('home_library',)]  # the combo at the start only
+
+
+def test_service_opens_home_again_once_after_a_video_and_a_music_scan(monkeypatch):
+    """Videos and music synced together: one check of Home, not one per library."""
+    _, ran = _service_env(monkeypatch, [('xbmc', 'VideoLibrary.OnScanFinished'), ('xbmc', 'AudioLibrary.OnScanFinished')])
+    monkeypatch.setattr(nightcity, 'COMBO_DELAY', 0.05)
+    monkeypatch.setitem(nightcity.COMMANDS, 'combo', lambda *a: ran.append(('combo',) + a))
+    monkeypatch.setitem(nightcity.COMMANDS, 'home_library', lambda *a: ran.append(('home_library',) + a))
+    nightcity.service()
+    import time
+    time.sleep(0.3)
+    nightcity.wait_for_commands()
+    assert sorted(ran) == [('combo',), ('combo',), ('home_library',)]
 
 
 @pytest.mark.parametrize('has, shown, opened', [

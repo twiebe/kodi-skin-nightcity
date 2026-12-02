@@ -376,10 +376,10 @@ def home_outdated(has, built):
 
 def home_library():
     """After a library change (scan, clean, a sync of jellyfin-kodi or Jellybear, which ends in a
-    scan): the library got its first movies, shows or albums, or lost its last, while Home stays open. Kodi builds a
-    window anew only when it opens, so open Home again, through JSON-RPC: the builtin ActivateWindow
-    leaves an open window alone. Not over a dialog or another window: Home is built when it comes
-    back."""
+    scan): the library got its first movies, shows or albums, or lost its last, while Home stays
+    open. Kodi builds a window anew only when it opens, so open Home again, through JSON-RPC: the
+    builtin ActivateWindow leaves an open window alone. Not over a dialog or another window: Home
+    is built when it comes back."""
     import xbmc
     home = _home()
     has = {kind: xbmc.getCondVisibility('Library.HasContent({})'.format(kind)) for kind in BUILT_KINDS}
@@ -4313,8 +4313,9 @@ def service(*first):
 
     music_start = MusicStart()
     queue_watch = Debounce(lambda: run_command('music_queue', []))
-    library_watch = Debounce(lambda: (run_command('combo', []), run_command('home_library', [])), COMBO_DELAY)
-    music_watch = Debounce(lambda: run_command('home_library', []), COMBO_DELAY)
+    library_watch = Debounce(lambda: run_command('combo', []), COMBO_DELAY)
+    # one for both libraries: a sync of videos and music opens Home again once
+    home_watch = Debounce(lambda: run_command('home_library', []), COMBO_DELAY)
     stop = threading.Event()
 
     class Listener(xbmc.Monitor):
@@ -4343,8 +4344,8 @@ def service(*first):
                 segments_accept(home, sender)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():
                 library_watch.changed()
-            if sender == 'xbmc' and method in MUSIC_CHANGES and not stop.is_set():
-                music_watch.changed()
+            if sender == 'xbmc' and method in LIBRARY_CHANGES + MUSIC_CHANGES and not stop.is_set():
+                home_watch.changed()
             message = parse_message(sender, method)
             if message and not stop.is_set():
                 run_command(*message)
