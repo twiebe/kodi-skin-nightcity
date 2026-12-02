@@ -28,6 +28,7 @@
                 <disabledcolor>text_mute</disabledcolor>
                 <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
                 <texturenofocus/>
+                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus($PARAM[id])"/></include>
                 <onclick>$PARAM[onclick]</onclick>
                 <onclick>$PARAM[onclick2]</onclick>
                 <visible>$PARAM[visible]</visible>
@@ -313,7 +314,7 @@
                 <spinposx>22</spinposx>
                 <spinwidth>34</spinwidth>
                 <spinheight>34</spinheight>
-                <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+                <texturefocus border="22" colordiffuse="$VAR[RowFocusColor]">ui/cut_btn_glow.png</texturefocus>
                 <texturenofocus/>
                 <texturedown colordiffuse="text_dim">ui/spin_minus.png</texturedown>
                 <texturedownfocus colordiffuse="focus_text">ui/spin_minus_focus.png</texturedownfocus>
@@ -368,7 +369,9 @@
     </include>
 
     <!-- A category button: the focused one a cyan cut fill, the shown one (alt texture) grey;
-         padded for the glow like the setting rows -->
+         padded for the glow like the setting rows. Kodi clones the rows and buttons of a settings
+         window under ids of their own, so their fill dims under a dialog by its colour
+         (RowFocusColor), not by a fade on their id. -->
     <include name="SettingsCategoryLook">
         <width>420</width>
         <height>72</height>
@@ -377,9 +380,9 @@
         <aligny>center</aligny>
         <textcolor>text_dim</textcolor>
         <focusedcolor>focus_text</focusedcolor>
-        <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+        <texturefocus border="22" colordiffuse="$VAR[RowFocusColor]">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>
-        <alttexturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</alttexturefocus>
+        <alttexturefocus border="22" colordiffuse="$VAR[RowFocusColor]">ui/cut_btn_glow.png</alttexturefocus>
         <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
     </include>
 
@@ -394,7 +397,7 @@
         <textcolor>text</textcolor>
         <focusedcolor>focus_text</focusedcolor>
         <disabledcolor>text_mute</disabledcolor>
-        <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+        <texturefocus border="22" colordiffuse="$VAR[RowFocusColor]">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>
     </include>
 

@@ -179,7 +179,14 @@
     <!-- Skin settings: a grabbed slot is dark blue; the keys of the rows of the page categories
          (ids 211 to 428) show under the description -->
     <variable name="HomePagesFocusColor">
+        <value condition="$EXP[RowUnderDialog]">focus_dim</value>
         <value condition="!String.IsEmpty(Window.Property(nc.hp.grab))">state_text</value>
+        <value>focus</value>
+    </variable>
+    <!-- The fill of a focused setting row, dimmed under a dialog like FocusDimFade
+         (RowUnderDialog, Includes_Base.xml) -->
+    <variable name="RowFocusColor">
+        <value condition="$EXP[RowUnderDialog]">focus_dim</value>
         <value>focus</value>
     </variable>
     <variable name="HomePagesHint">

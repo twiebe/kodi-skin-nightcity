@@ -176,6 +176,7 @@
                     <width>76</width>
                     <height>64</height>
                     <include>LookMenuIconFocus</include>
+                    <include content="FocusDimFade"><param name="focused" value="true"/></include>
                     <visible>Control.HasFocus(9109)</visible>
                 </control>
                 <!-- the icon is the radio texture: a button has no room for an icon -->
@@ -598,6 +599,7 @@
         <definition>
             <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
             <include>LookButtonFillNoFocus</include>
+            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus($PARAM[button])"/></include>
         </definition>
     </include>
     <!-- Three small chevrons after the spotlight buttons, a step darker each to the right, like
@@ -1074,6 +1076,7 @@
                 <include content="LookButtonTextures">
                     <param name="color" value="accent"/>
                 </include>
+                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(9750)"/></include>
                 <onclick>NotifyAll(nightcity,search)</onclick>
                 <onup>9100</onup>
                 <!-- past the recent terms onto the results (DESIGN.md: a selector is skipped from
@@ -2109,6 +2112,7 @@
             <height>132</height>
             <label/>
             <include>LookTileButtonTextures</include>
+            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(1210)"/></include>
             <!-- Kodi opens no window while a modal dialog is open -->
             <onclick>Dialog.Close(1170,true)</onclick>
             <!-- on Home first onto the icon: Back from the weather lands there, menu shown -->

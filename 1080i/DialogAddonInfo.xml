@@ -123,6 +123,7 @@
                 <disabledcolor>text_mute</disabledcolor>
                 <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
                 <texturenofocus/>
+                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(13)"/></include>
                 <radiowidth>42</radiowidth>
                 <radioheight>32</radioheight>
                 <textureradioonfocus colordiffuse="focus_text">ui/check_on_pad.png</textureradioonfocus>

@@ -782,6 +782,7 @@
                         <textcolor>text_dim</textcolor>
                         <focusedcolor>focus_text</focusedcolor>
                         <include>LookListFocusButton</include>
+                        <include content="FocusDimFade"><param name="focused" value="Control.HasFocus($PARAM[id])"/></include>
                         <onclick>ActivateWindow(osdvideosettings)</onclick>
                         <onleft>SetFocus($PARAM[left])</onleft>
                         <onright>SetFocus($PARAM[right])</onright>

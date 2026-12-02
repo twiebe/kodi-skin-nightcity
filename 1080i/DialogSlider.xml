@@ -36,6 +36,7 @@
                 <texturesliderbar colordiffuse="surface_alt">ui/white.png</texturesliderbar>
                 <textureslidernib colordiffuse="accent">ui/white.png</textureslidernib>
                 <textureslidernibfocus colordiffuse="focus">ui/white.png</textureslidernibfocus>
+                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(11)"/></include>
             </control>
         </control>
     </controls>

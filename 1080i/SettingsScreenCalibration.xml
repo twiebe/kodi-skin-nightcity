@@ -17,6 +17,7 @@
             <height>128</height>
             <texturefocus colordiffuse="focus">ui/cal_tl.png</texturefocus>
             <texturenofocus colordiffuse="text_mute">ui/cal_tl.png</texturenofocus>
+            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(8)"/></include>
             <movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
                 <eventconfig type="up"/>
                 <eventconfig type="down"/>
@@ -32,6 +33,7 @@
             <height>128</height>
             <texturefocus colordiffuse="focus">ui/cal_br.png</texturefocus>
             <texturenofocus colordiffuse="text_mute">ui/cal_br.png</texturenofocus>
+            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(9)"/></include>
             <movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
                 <eventconfig type="up"/>
                 <eventconfig type="down"/>
@@ -47,6 +49,7 @@
             <height>500</height>
             <texturefocus colordiffuse="focus">ui/cal_ratio.png</texturefocus>
             <texturenofocus colordiffuse="text_mute">ui/cal_ratio.png</texturenofocus>
+            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(11)"/></include>
             <movingspeed acceleration="140" maxvelocity="300" resettimeout="180" delta="1">
                 <eventconfig type="left"/>
                 <eventconfig type="right"/>
@@ -60,6 +63,7 @@
             <height>90</height>
             <texturefocus colordiffuse="focus">ui/cal_sub.png</texturefocus>
             <texturenofocus colordiffuse="text_mute">ui/cal_sub.png</texturenofocus>
+            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(10)"/></include>
             <movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
                 <eventconfig type="up"/>
                 <eventconfig type="down"/>
@@ -73,6 +77,7 @@
             <height>100</height>
             <texturefocus colordiffuse="focus">ui/cal_reset.png</texturefocus>
             <texturenofocus colordiffuse="text_mute">ui/cal_reset.png</texturenofocus>
+            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(12)"/></include>
         </control>
         <control type="label">
             <description>title</description>

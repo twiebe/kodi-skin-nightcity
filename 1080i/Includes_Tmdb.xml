@@ -86,6 +86,7 @@
                     <param name="font" value="font_caps"/>
                 </include>
                 <include>LookTabTextures</include>
+                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus($PARAM[id])"/></include>
                 <usealttexture>$PARAM[active]</usealttexture>
                 <onfocus condition="!$EXP[TmdbBusy]">SetProperty($PARAM[property],$PARAM[value],home)</onfocus>
                 <onfocus condition="!$EXP[TmdbBusy]">ClearProperty(nc.tab.want.id,home)</onfocus>

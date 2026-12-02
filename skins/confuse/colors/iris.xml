@@ -18,6 +18,7 @@
     <color name="accent2">FFC9B8FF</color>
     <color name="accent3">FFFFD580</color>
     <color name="focus">FFFFFFFF</color>
+    <color name="focus_dim">59FFFFFF</color>
     <color name="focus_text">FF17122E</color>
     <color name="glow">809B7BFF</color>
     <color name="card_glow">CC9B7BFF</color>

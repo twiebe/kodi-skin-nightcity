@@ -18,6 +18,7 @@
     <color name="accent2">FFF38BA8</color>
     <color name="accent3">FFFAB387</color>
     <color name="focus">FFCBA6F7</color>
+    <color name="focus_dim">59CBA6F7</color>
     <color name="focus_text">FF1E1E2E</color>
     <color name="glow">60CBA6F7</color>
     <color name="glitch_a">88F38BA8</color>
