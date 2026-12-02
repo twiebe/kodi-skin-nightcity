@@ -258,7 +258,9 @@
          text redraws the whole screen all the time (a long TMDb biography, 458 % CPU in kodi-dev).
          `more` holds when the text has more than its box shows: Container(textbox).HasNext,
          Kodi's "the textbox has a second page". Only then three dots say it goes on (moreleft,
-         moretop: right of the last line). Without a plot a muted "No description" at the text's
+         moretop: right of the last line). Kodi 21 draws no mark of its own and tells no line's end,
+         so the text is justified: a line that goes on runs to the box's right edge, and the dots
+         stand 4 px right of it. Without a plot a muted "No description" at the text's
          place (hintleft, texttop). -->
     <include name="PlotHints">
         <param name="visible"/>

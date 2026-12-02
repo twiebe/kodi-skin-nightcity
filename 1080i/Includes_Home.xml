@@ -329,6 +329,9 @@
              info page puts a season's plot in its place) -->
         <param name="plotprefix" default=""/>
         <param name="plotvisible" default="true"/>
+        <!-- the info page justifies its plot, so the dots after a cut text stand right after its
+             last line (PlotHints) -->
+        <param name="plotalign" default="left"/>
         <!-- "ends at" from another item while endsown holds (EndsAtTags own) -->
         <param name="endsown" default="false"/>
         <param name="endsownitem" default="ListItem"/>
@@ -437,6 +440,7 @@
                     <top>$PARAM[plottop]</top>
                     <width>$PARAM[plotwidth]</width>
                     <height>$PARAM[plotheight]</height>
+                    <align>$PARAM[plotalign]</align>
                     <font>font_body</font>
                     <textcolor>text_dim</textcolor>
                     <label>$PARAM[plotprefix]$INFO[$PARAM[item].Plot]</label>
