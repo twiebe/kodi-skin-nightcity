@@ -1630,3 +1630,19 @@ msgstr "뒤로 건너뛴 후"
 msgctxt "#31824"
 msgid "Auto"
 msgstr "자동"
+
+msgctxt "#31825"
+msgid "Also instead of other subtitles"
+msgstr "다른 자막 대신에도"
+
+msgctxt "#31826"
+msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
+msgstr "끔: 강제 자막처럼 이미 켜져 있는 다른 자막은 뒤로 건너뛴 후에도 그대로 유지됩니다. 켬: 전체 자막이 표시되고, 끝나면 다른 자막이 돌아옵니다. 이를 위해 Kodi가 자막 스트림을 다시 열기 때문에 화면과 소리가 잠깐 끊기며, 스킨은 이를 막을 수 없습니다. 자막이 꺼져 있으면 뒤로 건너뛸 때 항상 자막이 표시되고, 이런 끊김은 없습니다."
+
+msgctxt "#31827"
+msgid "Like settings"
+msgstr "설정대로"
+
+msgctxt "#31828"
+msgid "on"
+msgstr "켬"

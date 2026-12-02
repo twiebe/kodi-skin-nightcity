@@ -122,6 +122,7 @@ class FakeCtl:
     def __init__(self, index=1, enabled=True):
         self.state = {'index': index, 'enabled': enabled}
         self.subs, self.max, self.override_value, self.on = clip(), 200, 'auto', True
+        self.over_on = True  # most tests start from forced on: the option that runs over them
         self.calls, self.logs = [], []
 
     def enabled(self):
@@ -140,6 +141,9 @@ class FakeCtl:
 
     def override(self):
         return self.override_value
+
+    def over(self):
+        return self.over_on
 
     def stream(self, index):
         self.calls.append(('stream', index))
@@ -186,8 +190,10 @@ def test_a_short_jump_back_shows_the_full_stream_until_past_its_start():
 
 
 def test_subtitles_off_before_are_off_after_without_a_stream_switch():
-    """Off before: the end only hides the subtitles; the stream from before waits for a seek."""
+    """Off before, with another stream chosen (forced, hidden): one switch at the jump, the end
+    only hides the subtitles; the stream from before waits for a seek. Always, not the option's."""
     ctl = FakeCtl(1, False)
+    ctl.over_on = False
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     assert ctl.shows() == (3, True)
     nightcity.rewind_tick(0.3, 135.0, ctl)
@@ -447,7 +453,7 @@ def test_no_run_stashes_nothing():
 
 def test_player_notice_clears_the_override(stash_io):
     class Home:
-        props = {'nc.rewind.pick': '2'}
+        props = {'nc.rewind.pick': '2', 'nc.rewind.over.pick': 'on'}
 
         def getProperty(self, key):
             return self.props.get(key, '')
@@ -457,9 +463,9 @@ def test_player_notice_clears_the_override(stash_io):
 
     for method in ('Player.OnStop', 'Player.OnPlay'):
         home = Home()
-        home.props = {'nc.rewind.pick': '2'}
+        home.props = {'nc.rewind.pick': '2', 'nc.rewind.over.pick': 'on'}
         nightcity.player_notice(home, method)
-        assert 'nc.rewind.pick' not in home.props
+        assert home.props == {}
     assert stash_io == []
 
 
@@ -611,7 +617,7 @@ def test_a_jump_forward_past_the_end_restores_all_at_that_seek():
     assert ctl.shows() == (1, False) and nightcity.REWIND_LATER['index'] is None
 
 
-def test_undo_hides_first_and_switches_at_the_undo_seek(monkeypatch):
+def test_undo_puts_all_back_at_once_before_its_seek(monkeypatch):
     import types
 
     class Home:
@@ -632,9 +638,9 @@ def test_undo_hides_first_and_switches_at_the_undo_seek(monkeypatch):
     monkeypatch.setattr(nightcity, 'RewindKodi', lambda: ctl)
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     nightcity.seek_undo()
-    assert ctl.calls[2:] == [('show', False)] and seeks == [130.0]
+    assert ctl.calls[2:] == [('show', False), ('stream', 1)] and seeks == [130.0]
     nightcity.rewind_seek(_seek(130000, 30000), 1, True, ctl)
-    assert ctl.calls[2:] == [('show', False), ('stream', 1)]
+    assert ctl.calls[2:] == [('show', False), ('stream', 1)] and nightcity.REWIND_LATER['index'] is None
 
 
 def test_a_stop_keeps_the_waiting_stream_for_the_next_start():
@@ -712,3 +718,62 @@ def test_a_failing_look_at_the_waiting_stream_still_lets_a_jump_start_a_run():
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     assert nightcity.rewind_active() and ctl.calls == [('show', True)]
     assert any('rpc' in line for line in ctl.logs), ctl.logs
+
+
+def test_another_subtitle_shown_is_left_alone_unless_the_option_is_on():
+    ctl = FakeCtl(1, True)
+    ctl.over_on = False
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [] and not nightcity.rewind_active()
+    assert any('another subtitle shown' in line for line in ctl.logs), ctl.logs
+    ctl.over_on = True
+    nightcity.rewind_seek(_seek(100000, -30000), 1, False, ctl)
+    assert ctl.calls == [('stream', 3)] and nightcity.rewind_active()
+
+
+def test_the_option_does_not_touch_hidden_or_the_same_subtitles():
+    for state, expected in (((1, False), [('stream', 3), ('show', True)]), ((3, False), [('show', True)]),
+                            ((None, False), [('stream', 3), ('show', True)]), ((3, True), [])):
+        nightcity.REWIND.update(BLANK)
+        ctl = FakeCtl(*state)
+        ctl.over_on = False
+        nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+        assert ctl.calls == expected, state
+
+
+def test_the_override_stream_also_needs_the_option_over_another():
+    ctl = FakeCtl(1, True)
+    ctl.over_on, ctl.override_value = False, '2'
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    assert ctl.calls == [] and not nightcity.rewind_active()
+
+
+@pytest.mark.parametrize('pick, setting, over', [
+    ('', False, False), ('', True, True), ('on', False, True), ('off', True, False), ('x', True, True)])
+def test_rewind_over(pick, setting, over):
+    assert nightcity.rewind_over(pick, setting) is over
+
+
+def test_rewind_over_next():
+    assert [nightcity.rewind_over_next(v) for v in ('', 'on', 'off', 'x')] == ['on', 'off', '', '']
+
+
+def test_a_seek_right_after_the_end_keeps_the_stream_though_kodi_is_late():
+    """The jump forward: the play time ends the run (tick) before Kodi reports the seek, and Kodi
+    has not turned the subtitles off yet when it does."""
+    ctl = Late(1, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    ctl.apply()
+    nightcity.rewind_tick(0.3, 130.0, ctl)
+    nightcity.rewind_tick(0.35, 135.5, ctl)  # moved more than REWIND_JUMP since the last check: a jump
+    nightcity.rewind_seek(_seek(135500, 5500), 0.36, False, ctl)
+    assert ctl.calls == [('stream', 3), ('show', True), ('show', False), ('stream', 1)]
+    assert nightcity.REWIND_LATER['index'] is None
+
+
+def test_playing_past_the_end_is_no_jump():
+    ctl = FakeCtl(1, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_tick(0.3, 134.98, ctl)
+    nightcity.rewind_tick(0.35, 135.03, ctl)
+    assert ctl.calls == [('stream', 3), ('show', True), ('show', False)]

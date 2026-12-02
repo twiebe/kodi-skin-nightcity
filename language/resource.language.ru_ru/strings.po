@@ -1630,3 +1630,19 @@ msgstr "После прыжка назад"
 msgctxt "#31824"
 msgid "Auto"
 msgstr "Авто"
+
+msgctxt "#31825"
+msgid "Also instead of other subtitles"
+msgstr "Также вместо других субтитров"
+
+msgctxt "#31826"
+msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
+msgstr "Выкл.: другие уже включённые субтитры, например принудительные, после прыжка назад остаются как есть. Вкл.: показываются полные субтитры, а в конце возвращаются другие. Для этого Kodi заново открывает поток субтитров, поэтому изображение и звук на мгновение пропадают, и скин не может этому помешать. При выключенных субтитрах прыжок назад всегда показывает их, без такого перерыва."
+
+msgctxt "#31827"
+msgid "Like settings"
+msgstr "Как в настройках"
+
+msgctxt "#31828"
+msgid "on"
+msgstr "вкл."

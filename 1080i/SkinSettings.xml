@@ -429,7 +429,8 @@
                 <param name="id" value="700"/>
                 <param name="tab" value="player"/>
                 <param name="category" value="9006"/>
-                <param name="up" value="718"/>
+                <param name="up" value="719"/>
+                <param name="down" value="711"/>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="711"/>
                     <param name="label" value="$LOCALIZE[31360]"/>
@@ -586,7 +587,7 @@
                         <onright condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,rewind_max:$INFO[Skin.String(nc.rewind.max.secs)]:1)</onright>
                         <onright condition="String.IsEmpty(Window.Property(nc.hp.slide))">Action(Select)</onright>
                         <onup>717</onup>
-                        <ondown>711</ondown>
+                        <ondown>719</ondown>
                         <onunfocus>ClearProperty(nc.hp.slide)</onunfocus>
                     </control>
                     <control type="label">
@@ -611,6 +612,13 @@
                         <midtexture colordiffuse="$VAR[OsdHideNibColor]">ui/white.png</midtexture>
                     </control>
                 </control>
+                <!-- also over another subtitle shown (forced ones): off by default, the skin bool
+                     stores on; the switch back at the end makes Kodi reopen the stream -->
+                <include content="SkinSettingsToggleOptIn">
+                    <param name="id" value="719"/>
+                    <param name="label" value="$LOCALIZE[31825]"/>
+                    <param name="setting" value="nc.rewind.over"/>
+                </include>
             </include>
             <!-- what's new: the news after an update at Kodi's start (on by default, the skin bool
                  stores off; Custom_1180_News.xml Don't show again sets it), and all news -->

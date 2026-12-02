@@ -103,9 +103,21 @@ def test_rewind_settings_in_the_player_settings():
     assert [a.text for a in by_id['718'].findall('onleft')][0] == \
         'NotifyAll(nightcity,rewind_max:$INFO[Skin.String(nc.rewind.max.secs)]:-1)'
     assert (by_id['715'].findtext('ondown'), by_id['717'].findtext('onup'), by_id['717'].findtext('ondown'),
-            by_id['718'].findtext('onup'), by_id['718'].findtext('ondown')) == ('716', '716', '718', '717', '711')
+            by_id['718'].findtext('onup'), by_id['718'].findtext('ondown')) == ('716', '716', '718', '717', '719')
     area = by_id['700']
-    assert area.findtext('onup') == '718'
+    assert area.findtext('onup') == '719'
     variables = (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
-    for focus, text in (('716', 31816), ('717', 31818), ('718', 31822)):
+    for focus, text in (('716', 31816), ('717', 31818), ('718', 31822), ('719', 31826)):
         assert '<value condition="Control.HasFocus({})">$LOCALIZE[{}]</value>'.format(focus, text) in variables
+
+
+def test_rewind_over_other_subtitles_row():
+    """The option over other subtitles: off by default (the skin bool stores on), the last row
+    of the player settings; down from it wraps to the first through the area's own down."""
+    settings = load('SkinSettings.xml')
+    by_id = {c.get('id'): c for c in settings.iter('control')}
+    row = by_id['719']
+    assert row.findtext('label') == '$LOCALIZE[31825]'
+    assert row.findtext('selected') == 'Skin.HasSetting(nc.rewind.over)'
+    assert row.findtext('onclick') == 'Skin.ToggleSetting(nc.rewind.over)'
+    assert by_id['700'].findtext('ondown') == '711'

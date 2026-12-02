@@ -21,7 +21,7 @@ CLIP_URL = 'special://home/addons/skin.nightcity/_build/e2e/rewind.mkv'
 # 4 ger "Deutsch", 5 eng "Commentary"; audio 0 eng, 1 ger
 SUBS = (('eng', 'Signs & Songs'), ('eng', 'Forced'), ('eng', 'SDH'), ('eng', 'English'),
         ('ger', 'Deutsch'), ('eng', 'Commentary'))
-SETTINGS = ('nc.rewind.off', 'nc.rewind.kodi', 'nc.rewind.max.secs')
+SETTINGS = ('nc.rewind.off', 'nc.rewind.kodi', 'nc.rewind.over', 'nc.rewind.max.secs')
 MAX_DEFAULT = 200
 
 
@@ -117,8 +117,10 @@ def clip_playing(home, clip):
     # Settings.GetSkinSettings does not list as held, and Kodi lists none first set after the skin
     # loaded (on a fresh pool every nc.rewind.* one), so a plain reset left the feature off
     builtins('Skin.SetBool(nc.rewind.off,false)', 'Skin.SetBool(nc.rewind.kodi,false)',
+             'Skin.SetBool(nc.rewind.over,false)',
              'Skin.SetString(nc.rewind.max.secs,{})'.format(MAX_DEFAULT),
-             *['Skin.Reset({})'.format(name) for name in SETTINGS], 'ClearProperty(nc.rewind.pick,home)')
+             *['Skin.Reset({})'.format(name) for name in SETTINGS], 'ClearProperty(nc.rewind.pick,home)',
+             'ClearProperty(nc.rewind.over.pick,home)')
     _drop_stash()
 
 
@@ -144,6 +146,11 @@ def holds(expected, secs=2):
     while time.time() < end:
         assert sub_state() == expected
         time.sleep(0.2)
+
+
+def over_on():
+    """The option over other subtitles (off by default): the tests that start from forced on."""
+    builtin('Skin.SetBool(nc.rewind.over)')
 
 
 def start_state(index, enabled):
@@ -177,6 +184,7 @@ def jump_back(start, to):
 
 
 def test_a_short_jump_back_shows_the_full_stream(clip_playing):
+    over_on()
     start_state(1, True)
     at(120)
     mark = log_mark()
@@ -211,7 +219,45 @@ def test_a_jump_forward_past_the_end_puts_all_back_at_once(clip_playing):
     mark = log_mark()
     _seek_to(origin + 20)
     wait_state((1, False), timeout=5)
-    assert calls(mark) == ['off', '1']
+    assert calls(mark) == ['off', '1']  # the seek hides the switch
+
+
+def test_other_subtitles_shown_are_left_alone_by_default(clip_playing):
+    start_state(1, True)  # forced on
+    mark = log_mark()
+    jump_back(60, 50)
+    past(50, timeout=5)
+    holds((1, True), 2)
+    assert calls(mark) == []
+
+
+def test_the_full_stream_shown_is_left_alone(clip_playing):
+    over_on()
+    start_state(3, True)
+    mark = log_mark()
+    jump_back(60, 50)
+    past(50, timeout=5)
+    holds((3, True), 2)
+    assert calls(mark) == []
+
+
+def test_over_other_subtitles_per_playback(clip_playing):
+    start_state(1, True)
+    builtin('SetProperty(nc.rewind.over.pick,on,home)')
+    mark = log_mark()
+    jump_back(60, 50)
+    wait_state((3, True))
+    assert calls(mark) == ['3']
+    builtins('Skin.SetBool(nc.rewind.over)', 'SetProperty(nc.rewind.over.pick,off,home)')
+    rpc('Player.SetSubtitle', {'playerid': 1, 'subtitle': 1, 'enable': True})  # lets the run go
+    wait_state((1, True))
+    time.sleep(0.5)
+    at(120)  # past the run's end: its restore, if it still holds on, comes here
+    mark = log_mark()
+    _seek_to(110)
+    past(110, timeout=5)
+    holds((1, True), 2)
+    assert calls(mark) == []
 
 
 def test_the_stream_shown_off_is_only_turned_on(clip_playing):
@@ -242,6 +288,7 @@ def test_turning_subtitles_on_keeps_the_runs_stream(clip_playing):
 
 
 def test_the_audio_decides_the_language(clip_playing):
+    over_on()
     rpc('Player.SetAudioStream', {'playerid': 1, 'stream': 1})
     start_state(1, True)
     jump_back(60, 50)
@@ -249,6 +296,7 @@ def test_the_audio_decides_the_language(clip_playing):
 
 
 def test_like_kodi(clip_playing):
+    over_on()
     start_state(1, True)
     builtin('Skin.SetBool(nc.rewind.kodi)')
     was = rpc('Settings.GetSettingValue', {'setting': 'locale.subtitlelanguage'})['value']
@@ -261,6 +309,7 @@ def test_like_kodi(clip_playing):
 
 
 def test_a_longer_jump_back_changes_nothing(clip_playing):
+    over_on()
     start_state(1, True)
     builtin('Skin.SetString(nc.rewind.max.secs,30)')
     jump_back(120, 60)
@@ -269,6 +318,7 @@ def test_a_longer_jump_back_changes_nothing(clip_playing):
 
 
 def test_feature_off_does_nothing(clip_playing):
+    over_on()
     start_state(1, True)
     builtin('Skin.SetBool(nc.rewind.off)')
     jump_back(60, 50)
@@ -277,6 +327,7 @@ def test_feature_off_does_nothing(clip_playing):
 
 
 def test_pause_does_not_end_the_run(clip_playing):
+    over_on()
     start_state(1, True)
     origin = jump_back(60, 50)
     wait_state((3, True))
@@ -290,6 +341,7 @@ def test_pause_does_not_end_the_run(clip_playing):
 
 
 def test_a_user_change_lets_the_run_go(clip_playing):
+    over_on()
     start_state(1, True)
     origin = jump_back(60, 50)
     wait_state((3, True))
@@ -300,6 +352,7 @@ def test_a_user_change_lets_the_run_go(clip_playing):
 
 
 def test_undo_ends_the_run(clip_playing):
+    over_on()
     start_state(1, True)
     at(120)
     # the jump to 120 armed the undo too: let it run out, so Back undoes the jump back alone
@@ -324,13 +377,17 @@ def test_stop_during_a_run_keeps_the_file_as_it_was(clip_playing):
     end = time.time() + 3
     while sub_state()[1] and time.time() < end:
         time.sleep(0.1)
-    assert sub_state() == (3, False) and calls(mark) == ['off']
+    # Kodi keeps the run's stream for the file, or the one before when the stop came soon after
+    # the switch: either way off, and stream 1 back at a seek
+    started = sub_state()
+    assert started in ((3, False), (1, False)) and calls(mark) == ['off']
     at(30)
     wait_state((1, False), timeout=5)
-    assert calls(mark) == ['off', '1']
+    assert calls(mark) == (['off', '1'] if started[0] == 3 else ['off'])
 
 
 def test_override_in_the_panel(clip_playing):
+    over_on()
     start_state(1, True)
     builtin('SetProperty(nc.rewind.pick,off,home)')
     jump_back(60, 50)
@@ -354,6 +411,12 @@ def test_the_panel_row_sets_the_override(clip_playing):
     action('up', 'up')
     count = info('Window(Home).Property(nc.sub.count)')['Window(Home).Property(nc.sub.count)']
     wait_for('Integer.IsEqual(Container(651).CurrentItem,{})'.format(int(count) - 1))
+    row = info('Container(651).ListItem.Label', '$LOCALIZE[31825]')
+    assert row['Container(651).ListItem.Label'].startswith(row['$LOCALIZE[31825]'])  # Also instead of other subtitles
+    action('select')
+    wait_for('String.IsEqual(Window(Home).Property(nc.rewind.over.pick),on)', timeout=5)
+    action('up')
+    wait_for('Integer.IsEqual(Container(651).CurrentItem,{})'.format(int(count) - 2))
     row = info('Container(651).ListItem.Label', '$LOCALIZE[31823]')
     assert row['Container(651).ListItem.Label'].startswith(row['$LOCALIZE[31823]'])  # After a jump back
     action('select')

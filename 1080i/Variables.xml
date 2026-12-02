@@ -196,6 +196,7 @@
         <value condition="Control.HasFocus(716)">$LOCALIZE[31816]</value>
         <value condition="Control.HasFocus(717)">$LOCALIZE[31818]</value>
         <value condition="Control.HasFocus(718)">$LOCALIZE[31822]</value>
+        <value condition="Control.HasFocus(719)">$LOCALIZE[31826]</value>
         <value condition="Control.HasFocus(911) | Control.HasFocus(9008)">$LOCALIZE[31729]</value>
         <value condition="Control.HasFocus(912)">$LOCALIZE[31731]</value>
         <value condition="Control.HasFocus(913)">$LOCALIZE[31741]</value>

@@ -208,7 +208,8 @@ def test_unknown_language_falls_back_to_code_or_number():
     assert rows == [{'label': '#4 mono', 'tag': '', 'current': ''}]
 
 
-WORDS = {'off': 'off', 'more': 'all settings', 'rewind': 'After a jump back', 'auto': 'Auto'}
+WORDS = {'off': 'off', 'more': 'all settings', 'rewind': 'After a jump back', 'auto': 'Auto',
+         'over': 'Also instead of other subtitles', 'like': 'Like settings', 'on': 'on'}
 
 
 def test_audio_panel_rows_and_actions():
@@ -263,7 +264,8 @@ def _many(n):
              'isforced': False, 'isimpaired': False} for i in range(n)]
 
 
-WORDS = {'off': 'off', 'more': 'all settings', 'rewind': 'After a jump back', 'auto': 'Auto'}
+WORDS = {'off': 'off', 'more': 'all settings', 'rewind': 'After a jump back', 'auto': 'Auto',
+         'over': 'Also instead of other subtitles', 'like': 'Like settings', 'on': 'on'}
 
 
 def test_panel_caps_long_subtitle_lists():
@@ -4084,12 +4086,28 @@ def test_sub_panel_has_the_rewind_row():
     props = {'subtitles': _many(4), 'currentsubtitle': {'index': 1}, 'subtitleenabled': True}
     rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto')
     assert rows[-1]['action'][0] == 'settings'
-    assert rows[-2] == {'label': 'After a jump back · Auto', 'tag': '', 'current': '', 'action': ('rewind', 'off')}
+    assert rows[-3] == {'label': 'After a jump back · Auto', 'tag': '', 'current': '', 'action': ('rewind', 'off')}
     rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='3')
-    assert rows[-2]['label'] == 'After a jump back · English · Track 3'
-    assert rows[-2]['action'] == ('rewind', 'auto')
-    assert nightcity.panel('sub', props, NAMES, WORDS, rewind='off')[-2]['label'] == 'After a jump back · off'
-    assert nightcity.panel('sub', props, NAMES, WORDS, rewind='off')[-2]['action'] == ('rewind', '0')
+    assert rows[-3]['label'] == 'After a jump back · English · Track 3'
+    assert rows[-3]['action'] == ('rewind', 'auto')
+    assert nightcity.panel('sub', props, NAMES, WORDS, rewind='off')[-3]['label'] == 'After a jump back · off'
+    assert nightcity.panel('sub', props, NAMES, WORDS, rewind='off')[-3]['action'] == ('rewind', '0')
+
+
+def test_sub_panel_has_the_over_row_after_the_rewind_row():
+    """Ruling: a row of its own for the option over other subtitles, per playback as the
+    rewind row: Like settings, on, off, Like settings."""
+    props = {'subtitles': _many(4), 'currentsubtitle': {'index': 1}, 'subtitleenabled': True}
+    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto')
+    assert rows[-2] == {'label': 'Also instead of other subtitles · Like settings (off)', 'tag': '', 'current': '',
+                        'action': ('over', 'on')}
+    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto', over_setting=True)
+    assert rows[-2]['label'] == 'Also instead of other subtitles · Like settings (on)'
+    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto', over='on')
+    assert rows[-2]['label'] == 'Also instead of other subtitles · on' and rows[-2]['action'] == ('over', 'off')
+    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto', over='off')
+    assert rows[-2]['label'] == 'Also instead of other subtitles · off' and rows[-2]['action'] == ('over', '')
+    assert not any(r['action'][0] == 'over' for r in nightcity.panel('sub', props, NAMES, WORDS))
 
 
 def test_rewind_row_keeps_the_total_in_the_slots():

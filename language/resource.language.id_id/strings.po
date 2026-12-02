@@ -1630,3 +1630,19 @@ msgstr "Setelah lompat mundur"
 msgctxt "#31824"
 msgid "Auto"
 msgstr "Otomatis"
+
+msgctxt "#31825"
+msgid "Also instead of other subtitles"
+msgstr "Juga menggantikan subtitel lain"
+
+msgctxt "#31826"
+msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
+msgstr "Mati: subtitel lain yang sudah menyala, seperti subtitel paksa, tetap seperti adanya setelah lompatan mundur. Nyala: subtitel lengkap tampil, dan di akhir subtitel lain kembali. Untuk itu Kodi membuka ulang aliran subtitel, sehingga gambar dan suara terputus sesaat, dan skin tidak dapat mencegahnya. Dengan subtitel mati, lompatan mundur selalu menampilkannya, tanpa jeda itu."
+
+msgctxt "#31827"
+msgid "Like settings"
+msgstr "Sesuai pengaturan"
+
+msgctxt "#31828"
+msgid "on"
+msgstr "nyala"
