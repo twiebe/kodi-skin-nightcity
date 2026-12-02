@@ -321,7 +321,7 @@ inset (`MENU_HINTS`): a strip of 28 left of its entries for the ←, gone with t
 
 Controls side by side in one row are equally tall: a pill next to a field takes the field's
 height, and both share top and bottom edges. `PillButton` takes a `height` (default 74); the
-search page's Clear pill gives 84, the field's. `tests/static/test_rows.py` holds it (owner review).
+search page's Clear pill gives 84, the field's. `tests/static/test_rows.py` holds it.
 
 A library's side column (the focused title, its art, its text and the menu of pills under them) has one
 left edge, the visual edge of the pills: the art, the text and the pills' frames start at 1431, in the
@@ -329,12 +329,12 @@ video and the music library alike. A menu beside a list is pills, not rows with 
 menu of view and sort (9060 in `MyMusicNav.xml` and `MyVideoNav.xml`) is `PillButton`s 439 wide as you
 see them, the direction a pill like the library's, the last pill level with the list's last row and
 the description 24 above the first. While the music bar's cursor has the focus, pills and text narrow
-as in the library grid. `tests/static/test_library_column.py` holds it (owner review).
+as in the library grid. `tests/static/test_library_column.py` holds it.
 
 Every head (a Home page's hero, an info page's head) has the same grid: the art at 64, 116 and 290
 wide, the text column at 394 (`LookHeroLeft` on Home), the pills at `LookHeroPillsLeft` and `LookHeroPillsTop`
 (as you see them 394 and 497 to 551), the rows below at 619. Square art (music) is 290 by 290, its pills
-stay on the video poster's bottom line (551). `tests/static/test_heads.py` holds it (owner review).
+stay on the video poster's bottom line (551). `tests/static/test_heads.py` holds it.
 
 A page keeps 64 on both sides: what it shows lies between x 64 and 1856, the clock and the counters
 end at 1856. Panels in the top right (notifications, the progress and volume toasts, the quick menu) end
@@ -342,7 +342,7 @@ at 1856 too. The libraries' side column and rail (1431 to 1870, the rail at 1898
 belong to the bar beside them. Panels over the video sit on the page's edges too and cover whole
 blocks, never half of one: the stats for nerds plate (`StatsForNerds`) is 64 to 1856, its content
 starts at 88, and the seek bar's info block (`PlayerDetails`) is hidden while it shows.
-`tests/static/test_page_edges.py` holds it (owner review).
+`tests/static/test_page_edges.py` holds it.
 
 ## What the colours say
 
