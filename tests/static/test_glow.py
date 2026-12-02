@@ -35,8 +35,8 @@ BEFORE = {
     ('Custom_1120_Onboarding.xml', '1140'): ('64', '758', '1352', '54', '24'),
     ('Custom_1180_News.xml', '1183'): ('40', '838', '1320', '54', '24'),
     ('Custom_1181_Update.xml', '1183'): ('40', '268', '1020', '54', '24'),
-    ('Custom_1151_NextEpisode.xml', '1153'): ('856', '952', '1000', '54', '12'),
-    ('Custom_1155_SkipSegment.xml', '1157'): ('856', '952', '1000', '54', '12'),
+    ('Custom_1151_NextEpisode.xml', '1153'): ('856', '952', '1000', '54', '16'),
+    ('Custom_1155_SkipSegment.xml', '1157'): ('856', '952', '1000', '54', '16'),
     ('DialogAddonInfo.xml', '9000'): ('40', '760', '1520', '54', '16'),
     ('DialogAddonSettings.xml', '3'): ('64', '84', '400', '720', '0'),
     ('DialogAddonSettings.xml', '5'): ('504', '84', '1080', '720', '0'),
@@ -71,8 +71,8 @@ BEFORE = {
     ('Includes_Music.xml', '9850'): ('394', '497', '1390', '54', '16'),
     ('Includes_Player.xml', '#2'): ('12', '56', '576', '364', '0'),
     ('Includes_Settings.xml', '$PARAM[id]'): ('560', '100', '1240', '$PARAM[height]', '0'),
-    ('MusicOSD.xml', '600'): ('64', '590', '1000', '54', '12'),
-    ('MusicOSD.xml', '620'): ('1056', '590', '800', '54', '12'),
+    ('MusicOSD.xml', '600'): ('64', '590', '1000', '54', '16'),
+    ('MusicOSD.xml', '620'): ('1056', '590', '800', '54', '16'),
     ('MyMusicNav.xml', '9060'): ('1431', '760', '439', '264', '16'),  # like 9070 in MyVideoNav
     ('MyVideoNav.xml', '9060'): ('1431', '830', '439', '194', '16'),  # like 9070
     ('MyVideoNav.xml', '9070'): ('1431', '719', '439', '334', '16'),  # the library's menu (1110 5100)
@@ -87,8 +87,8 @@ BEFORE = {
     ('SmartPlaylistEditor.xml', '9002'): ('940', '84', '420', '760', '12'),
     ('SmartPlaylistRule.xml', '9001'): ('40', '84', '920', '200', '0'),
     ('SmartPlaylistRule.xml', '9000'): ('40', '360', '920', '54', '24'),
-    ('VideoOSD.xml', '600'): ('64', '952', '760', '54', '12'),
-    ('VideoOSD.xml', '620'): ('856', '952', '1000', '54', '12'),
+    ('VideoOSD.xml', '600'): ('64', '952', '760', '54', '16'),
+    ('VideoOSD.xml', '620'): ('856', '952', '1000', '54', '16'),
     ('VideoOSDBookmarks.xml', '9000'): ('836', '454', '1000', '54', '12'),
 }
 # The top line of Home only grows up and down: its entries keep their widths and gap (a glow

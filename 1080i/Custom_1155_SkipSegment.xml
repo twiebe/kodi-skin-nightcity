@@ -20,7 +20,7 @@
             <top>942</top>
             <width>1020</width>
             <height>74</height>
-            <itemgap>-8</itemgap>
+            <itemgap>-4</itemgap>
             <orientation>horizontal</orientation>
             <align>right</align>
             <include content="PillButton">

@@ -20,7 +20,7 @@
             <width>1020</width>
             <height>74</height>
             <orientation>horizontal</orientation>
-            <itemgap>-8</itemgap>
+            <itemgap>-4</itemgap>
             <onup>noop</onup>
             <!-- the two rows wrap around at their ends; between them onto the neighbour itself, the
                  group's last focused child stays for Up from the queue (onup 600) -->
@@ -59,7 +59,7 @@
             <height>74</height>
             <orientation>horizontal</orientation>
             <align>right</align>
-            <itemgap>-8</itemgap>
+            <itemgap>-4</itemgap>
             <onup>noop</onup>
             <onleft>604</onleft>
             <onright>601</onright>

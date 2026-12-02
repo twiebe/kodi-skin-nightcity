@@ -122,3 +122,17 @@ def test_search_results_start_the_page_gap_under_the_recent_terms():
     assert 'nc.search.recent.1' in slide.get('condition')
     shift = int(slide.find('effect').get('end').split(',')[1])
     assert header + shift - terms[3] == SEARCH_GAP
+
+
+# the player's pill rows: window, grouplist id. The pages' pills stand 16 apart (itemgap -4).
+PLAYER_PILL_ROWS = [('VideoOSD.xml', '600'), ('VideoOSD.xml', '620'), ('MusicOSD.xml', '600'),
+                    ('MusicOSD.xml', '620'), ('Custom_1151_NextEpisode.xml', '1153'),
+                    ('Custom_1155_SkipSegment.xml', '1157')]
+PAGE_PILL_GAP = 16
+
+
+@pytest.mark.parametrize('name,gid', PLAYER_PILL_ROWS)
+def test_the_players_pills_stand_as_far_apart_as_the_pages(name, gid):
+    """Neighbouring buttons overlap by their glow (2 x 10) less the itemgap: the visual gap."""
+    row = next(c for c in load(name).iter('control') if c.get('id') == gid)
+    assert 2 * GLOW + int(row.findtext('itemgap')) == PAGE_PILL_GAP

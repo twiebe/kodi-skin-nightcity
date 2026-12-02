@@ -78,7 +78,7 @@
             <width>780</width>
             <height>74</height>
             <orientation>horizontal</orientation>
-            <itemgap>-8</itemgap>
+            <itemgap>-4</itemgap>
             <!-- from the other row always onto the neighbour: a group keeps its last focused child -->
             <defaultcontrol always="true">611</defaultcontrol>
             <!-- with the player keys Up closes the OSD, the way back of Down over
@@ -125,7 +125,7 @@
             <height>74</height>
             <orientation>horizontal</orientation>
             <align>right</align>
-            <itemgap>-8</itemgap>
+            <itemgap>-4</itemgap>
             <!-- the same: subtitles, the first button of the row -->
             <defaultcontrol always="true">605</defaultcontrol>
             <onup>noop</onup>
