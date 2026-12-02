@@ -244,8 +244,9 @@ def test_pills_grow_by_the_margin():
     """Visible pill sizes as before (54 and 44 px high, text inset 24 and 16), now with the
     margin around them."""
     pill = control_of('PillButton')
-    assert pill.findtext('height') == str(54 + 2 * GLOW)
     params = {p.get('name'): p.get('default') for p in definitions()['PillButton'].findall('param')}
+    assert pill.findtext('height') == '$PARAM[height]'
+    assert params['height'] == str(54 + 2 * GLOW)
     assert params['textoffsetx'] == str(24 + GLOW)
     menu = control_of('MenuButton')
     assert (menu.findtext('height'), menu.findtext('textoffsetx')) == (str(44 + 2 * GLOW), str(16 + GLOW))

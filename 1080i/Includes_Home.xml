@@ -1088,12 +1088,13 @@
             <!-- right of the field, while terms are remembered: forgets them all, as the skin
                  settings' Clear search history (Main menu); Right from the field, Left back to it.
                  The terms' row hides, the focus goes to the field (search_clear home). 10 px
-                 larger on each side for the glow, centred on the field's line -->
+                 larger on each side for the glow, as tall as the field and level with it -->
             <control type="group">
                 <left>1038</left>
-                <top>285</top>
+                <top>280</top>
                 <include content="PillButton">
                     <param name="id" value="9776"/>
+                    <param name="height" value="84"/>
                     <param name="label" value="$LOCALIZE[192]"/>
                     <param name="onclick" value="NotifyAll(nightcity,search_clear:home)"/>
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))"/>

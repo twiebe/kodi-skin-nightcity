@@ -965,6 +965,8 @@
         <param name="id"/>
         <param name="label"/>
         <param name="width" default="auto"/>
+        <!-- 74 unless the pill stands in a row with a taller control (DESIGN.md, Sizes and edges) -->
+        <param name="height" default="74"/>
         <param name="onclick" default="noop"/>
         <param name="onclick2" default="noop"/>
         <param name="onfocus" default="noop"/>
@@ -987,7 +989,7 @@
                 <visible>$PARAM[visible]</visible>
                 <enable>$PARAM[enable]</enable>
                 <width>$PARAM[width]</width>
-                <height>74</height>
+                <height>$PARAM[height]</height>
                 <include content="LookPillText">
                     <param name="label" value="$PARAM[label]"/>
                     <param name="textcolor" value="$PARAM[textcolor]"/>

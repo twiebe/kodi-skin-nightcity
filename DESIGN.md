@@ -317,6 +317,12 @@ way back (`DialogFade`); the dim under it only fades (`DialogDimFade`). Kodi's o
 without one: they are often opened from one another. The context menu has no frame of fixed size and keeps its own
 inset (`MENU_HINTS`): a strip of 28 left of its entries for the ←, gone with the key hints off.
 
+## Sizes and edges
+
+Controls side by side in one row are equally tall: a pill next to a field takes the field's
+height, and both share top and bottom edges. `PillButton` takes a `height` (default 74); the
+search page's Clear pill gives 84, the field's. `tests/static/test_rows.py` holds it (owner review).
+
 ## What the colours say
 
 | Colour | Role | Examples |
