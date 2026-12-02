@@ -1,7 +1,7 @@
 # Nightcity design audit (2026-12-02)
 
 Branch `audit/design` from main e0960e7, head: see `git log` (the commit before this one is 6ef18ad). Not pushed, not merged.
-Beta: `/dist/skin.nightcity-0.4.117~beta6.zip` (round two). Round one was `/dist/skin.nightcity-0.4.117~beta3.zip` (built at 83941e3).
+Beta: `/dist/skin.nightcity-0.4.117~beta7.zip` (round two). Round one was `/dist/skin.nightcity-0.4.117~beta3.zip` (built at 83941e3).
 Contact sheet of the top before/after pairs: `_build/design-audit/contact-sheet.png`.
 Evidence: `_build/design-audit/` (shots/before, shots/after, shots/k22, sheets m1..m16, crops, design_check.txt).
 Judged at 1920x1080 (gui 1080) on kdev pool `design` (design-0 showcase library, design-1 test library) and
@@ -47,7 +47,7 @@ proposed in DESIGN.md (the owner approved the rules in 3f84580); (c) taste: owne
 | F13 | Video files pane | plot only 2 lines (78 high) after F2 | c | shots/after/video_files_menu.png | | kept (owner) |
 | F14 | Search | empty band between recent terms and results | c | shots/before/search_results.png | | 129a5c8 (D7) |
 | F15 | Album page | empty band under the tags when there is no description | c | shots/after/info_album.png | | de53f65 (D8) |
-| F16 | Episode page | the "..." more mark sits far right of the text | c | shots/before/info_episode.png | | 74f5de5 (D9) |
+| F16 | Episode page | the "..." more mark sits far right of the text | c | shots/before/info_episode.png | | kept (owner; 74f5de5 reverted in 904849b) |
 | F17 | MusicVisualisation | still cover 280 / text 384 (not part of F3) | c | shots/before/music_player.png | | dc0daf3, 72de090, 175ade2 (D6) |
 | F18 | Library lists | list starts at 120, header at 64 | c | shots/before/video_nav.png | | kept (owner) |
 | F19 | Notification and volume bar | both use the same place: a notification and the volume bar shown together overlap | b | _build/design-audit/crop_edges.png (bottom right) | | 2bb6f2a (D2) |
@@ -100,7 +100,7 @@ One line per decision. What the user sees, then the commits.
 - D6: the music player's cover and text follow the head grid (dc0daf3, 72de090, 175ade2).
 - D7: search closes the empty band between the recent terms and the results (129a5c8).
 - D8: an album without a description pulls the track list up (de53f65).
-- D9: the plot is justified so the dots stand right after its last line (74f5de5).
+- D9: tried a justified plot (74f5de5); the owner rejected the wider word gaps, reverted (904849b). The plot stays left aligned, the dots where they were.
 - D10: the player's info block lifts for the seek bubble, and the poster is as tall as the text (8e0d0fe).
 - D11: the player's pills stand 16 apart, as on the pages (c78fa68).
 - Info key line gives way to the seek bubble (f46b333).
@@ -122,13 +122,12 @@ New DESIGN.md rules this round (all in "Sizes and edges"):
 7. The seek bubble has its own lane: the info block stands above it and the info key line gives way while it shows.
 
 Owner notes:
-- Justified plots give wider word gaps. Kodi 21 has no other way to put the dots right after the text. The owner signs off before merge.
-- The slid album leaves about 149 px empty below the six tracks (Minor 3, owner list).
+- The slid album leaves about 149 px empty below the six tracks: the owner keeps it as is.
 - `test_player_ratings` pins a live TMDb vote and will fail the next full e2e run.
 
 Deferred minors (triaged "can wait", none needed before merge): hand lists and style nits in the focus
 dim (dead terms, one-line includes, a long comment), small edge cases (the busy dialog un-dims for a moment,
 spin arrows keep their colour on a dimmed row, the notification covers the volume bar for 150 ms while
 sliding), a few tests with hardcoded numbers or lookups by position, the results jumping 114 px when Clear
-empties the terms, and CJK or RTL edge cases of the justified plot. Take one screenshot of both toasts
+empties the terms. Take one screenshot of both toasts
 together before merge.
