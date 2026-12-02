@@ -339,7 +339,7 @@
         <definition>
             <control type="group">
                 <left>64</left>
-                <top>116</top>
+                <top>126</top>
                 <visible>[$PARAM[page]] + [$PARAM[poster]]</visible>
                 <include content="PageFade" condition="$PARAM[fade] + !$PARAM[shared]"/>
                 <include content="SharedPageFade" condition="$PARAM[fade] + $PARAM[shared]">
@@ -938,7 +938,7 @@
             <!-- an episode has the poster of its show (CardArt) -->
             <control type="group">
                 <left>64</left>
-                <top>116</top>
+                <top>126</top>
                 <include content="LookHeroPoster">
                     <param name="image" value="$VAR[CardArt]"/>
                     <param name="item" value="ListItem"/>

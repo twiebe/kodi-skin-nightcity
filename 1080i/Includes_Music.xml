@@ -326,7 +326,7 @@
             <include>HeroSwapFade</include>
             <control type="group">
                 <left>64</left>
-                <top>116</top>
+                <top>128</top>
                 <visible>String.IsEqual(Window(Home).Property(nc.page),music)</visible>
                 <include content="PageFade"/>
                 <include content="CutCard">
@@ -449,7 +449,7 @@
             </animation>
             <control type="group">
                 <left>64</left>
-                <top>116</top>
+                <top>128</top>
                 <include content="CutCard">
                     <param name="width" value="290"/>
                     <param name="height" value="290"/>

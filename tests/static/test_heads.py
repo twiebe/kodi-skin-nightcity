@@ -1,7 +1,8 @@
 """Sizes and edges (DESIGN.md): every head, a Home page's hero and an info page's head, has the
-same grid: art at 64, 116 and 290 wide, the text column at LookHeroLeft, the pills at
-LookHeroPillsLeft and LookHeroPillsTop, the rows below at 619. Square art (music) is 290 by 290,
-its pills stay on the poster's line. The music heads are read against the video info page."""
+same grid: the poster 290 by 435 at 64, 126, its bottom on the pills' visual bottom (561), the text
+column at LookHeroLeft, the pills at LookHeroPillsLeft and LookHeroPillsTop, the rows below at 629.
+Square art (music) is 290 by 290 with its top on the kicker's cap top (128), its pills stay on the
+poster's line. The music heads are read against the video info page."""
 import pytest
 import xml.etree.ElementTree as ET
 
@@ -10,6 +11,9 @@ from navigation import load
 from test_rows import GLOW
 
 ART = 290
+POSTER = 435
+# the Kicker's capitals start 12 under its label's top
+CAP = 12
 CONSTANTS = {c.get('name'): int(c.text) for c in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('constant')
              if c.text.strip().isdigit()}
 
@@ -47,7 +51,7 @@ def pills(root, cid):
 def cover(scope):
     """The group of the art at the head's corner, in the music heads the one with a mask."""
     groups = [g for g in scope.iter('control') if g.get('type') == 'group' and g.findtext('left') == '64'
-              and g.findtext('top') == '116' and any('mask_' in (t.get('diffuse') or '') for t in g.iter('texture'))]
+              and g.findtext('top') == '128' and any('mask_' in (t.get('diffuse') or '') for t in g.iter('texture'))]
     assert groups, 'no cover'
     return groups[0]
 
@@ -78,9 +82,10 @@ def heads():
 
 
 @pytest.mark.parametrize('name,root,scope,pill', heads(), ids=[h[0] for h in heads()])
-def test_the_cover_is_290_square_at_64_116(name, root, scope, pill):
+def test_the_cover_is_290_square_at_64_128(name, root, scope, pill):
+    """The square art's top is on the kicker's cap top (owner D5), not on the label's top."""
     group = cover(scope)
-    assert offset(root, group) == (64, 116)
+    assert offset(root, group) == (64, CONSTANTS['LookHeroKickerTop'] + CAP) == (64, 128)
     seen = 0
     for image in group.iter('control'):
         if image.get('type') == 'image' and image.findtext('width') in ('280', '290', '328', '338'):
@@ -124,13 +129,13 @@ def test_the_text_column_starts_at_the_video_heads_left(name, root, scope, pill)
 
 @pytest.mark.parametrize('name,root,scope,pill', heads(), ids=[h[0] for h in heads()])
 def test_the_pills_stand_where_the_video_heads_pills_do(name, root, scope, pill):
-    assert pills(root, pill) == (394, 497)
+    assert pills(root, pill) == (394, 507)
     assert pills(root, pill) == pills(VIDEO, '9000') == (CONSTANTS['LookHeroPillsLeft'] + GLOW,
                                                          CONSTANTS['LookHeroPillsTop'] + GLOW)
 
 
 def test_the_rows_of_the_music_info_page_start_where_the_video_info_pages_do():
-    assert offset(INFO, control(INFO, '5400')) == offset(VIDEO, control(VIDEO, '5400')) == (0, 619)
+    assert offset(INFO, control(INFO, '5400')) == offset(VIDEO, control(VIDEO, '5400')) == (0, 629)
 
 
 def kickers(root):
@@ -204,3 +209,49 @@ def test_an_album_without_a_description_pulls_pills_and_rows_up_by_its_height():
     for part in ('Album_Description', 'Artist_Description', 'ListItem.Comment'):
         assert 'String.IsEmpty(ListItem.Property(%s))' % part in cond or part == 'ListItem.Comment' and \
             'String.IsEmpty(ListItem.Comment)' in cond, part
+
+
+def pills_bottom():
+    """The pills' visual bottom: the row's rect less the glow under them."""
+    return CONSTANTS['LookHeroPillsTop'] + 74 - GLOW
+
+
+def poster_groups(name):
+    """The groups at the head's corner that hold the 290 by 435 poster (the pages' heroes, HeroBody)
+    or the person photo (a CutCard 435 high)."""
+    found = []
+    for g in parse(ROOT / '1080i' / name).iter('control'):
+        if g.get('type') != 'group' or g.findtext('left') != '64':
+            continue
+        for inc in g.findall('include'):
+            params = {p.get('name'): p.get('value') for p in inc.findall('param')}
+            if inc.get('content') in ('LookHeroPoster', '$PARAM[posterlook]') or (
+                    inc.get('content') == 'CutCard' and params.get('height') == str(POSTER)):
+                found.append(g)
+    return found
+
+
+@pytest.mark.parametrize('name,least', [('Includes_Home.xml', 2), ('Includes_Sections.xml', 36), ('DialogVideoInfo.xml', 1)])
+def test_the_poster_ends_on_the_pills_visual_bottom(name, least):
+    """Owner D5: the poster and the person photo stay 290 by 435 and stand 10 lower, at 126: their
+    bottom is the pills' visual bottom (561)."""
+    groups = poster_groups(name)
+    assert len(groups) >= least, len(groups)
+    assert {g.findtext('top') for g in groups} == {'126'}
+    assert 126 + POSTER == pills_bottom() == 561
+
+
+def test_the_plot_keeps_three_lines_24_above_the_pills():
+    """Owner D5: the plot keeps 3 lines (116 high from 367); the pills' visual top is 24 under it."""
+    assert (CONSTANTS['LookHeroPlotTop'], CONSTANTS['LookHeroPlotHeight']) == (367, 116)
+    assert CONSTANTS['LookHeroPillsTop'] + GLOW - (367 + 116) == 24
+    assert (CONSTANTS['LookHeroFocusTop'], CONSTANTS['LookHeroProgressTop'], CONSTANTS['LookPageRowsTop']) == (507, 579, 629)
+
+
+def test_the_info_pages_literals_follow_the_constants():
+    """The video info page sets the pills, the progress line and the rows by number: the same as
+    the constants."""
+    info = (ROOT / '1080i' / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
+    assert info.count('<top>%d</top>' % CONSTANTS['LookHeroPillsTop']) == 2
+    assert info.count('<param name="top" value="%d"/>' % CONSTANTS['LookHeroProgressTop']) == 3
+    assert offset(VIDEO, control(VIDEO, '5400'))[1] == CONSTANTS['LookPageRowsTop']

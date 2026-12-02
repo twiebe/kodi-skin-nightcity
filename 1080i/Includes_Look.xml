@@ -37,11 +37,11 @@
     <constant name="LookHeroRatingsTop">325</constant>
     <constant name="LookHeroPlotTop">367</constant>
     <constant name="LookHeroPlotHeight">116</constant>
-    <constant name="LookHeroFocusTop">497</constant>
+    <constant name="LookHeroFocusTop">507</constant>
     <constant name="LookHeroPillsLeft">384</constant>
-    <constant name="LookHeroPillsTop">487</constant>
-    <constant name="LookHeroProgressTop">569</constant>
-    <constant name="LookPageRowsTop">619</constant>
+    <constant name="LookHeroPillsTop">497</constant>
+    <constant name="LookHeroProgressTop">579</constant>
+    <constant name="LookPageRowsTop">629</constant>
 
     <!-- The picture behind a page of Home. shown: the art is there -->
     <include name="LookHomeFanart">
