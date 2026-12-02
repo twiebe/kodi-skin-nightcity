@@ -54,7 +54,8 @@
                 <font>font_num</font>
                 <textcolor>text_dim</textcolor>
                 <label>-$INFO[Player.TimeRemaining]</label>
-                <!-- the OSD is gone before this dialog is: a person opened from the cast row would show the time for a moment -->
+                <!-- the OSD is gone before this dialog is: a person opened from the cast row
+                     showed the time for a moment (OSDCastShown, Includes_Player.xml) -->
                 <visible>!Window.IsVisible(videoosd) + !Window.IsVisible(fullscreeninfo) + !$EXP[OSDCastShown]</visible>
             </control>
         </control>
