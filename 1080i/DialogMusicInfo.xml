@@ -223,7 +223,7 @@
             <left>0</left>
             <top>619</top>
             <width>1920</width>
-            <height>480</height>
+            <height>468</height>
             <orientation>vertical</orientation>
             <itemgap>0</itemgap>
             <scrolltime tween="quadratic">200</scrolltime>

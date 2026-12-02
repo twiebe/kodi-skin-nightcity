@@ -348,6 +348,7 @@
                     <param name="label" value="$INFO[Container(9002).ListItem.Artist]"/>
                     <param name="left" value="LookHeroLeft"/>
                     <param name="top" value="116"/>
+                    <param name="width" value="1190"/>
                 </include>
                 <include content="GlitchTitle">
                     <param name="id" value="9860"/>
@@ -464,6 +465,7 @@
                 <param name="label" value="$VAR[MusicCardLine]"/>
                 <param name="left" value="LookHeroLeft"/>
                 <param name="top" value="116"/>
+                <param name="width" value="1190"/>
             </include>
             <include content="GlitchTitle">
                 <param name="id" value="9330"/>

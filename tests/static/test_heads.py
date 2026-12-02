@@ -127,3 +127,31 @@ def test_the_pills_stand_where_the_video_heads_pills_do(name, root, scope, pill)
 
 def test_the_rows_of_the_music_info_page_start_where_the_video_info_pages_do():
     assert offset(INFO, control(INFO, '5400')) == offset(VIDEO, control(VIDEO, '5400')) == (0, 619)
+
+
+def kickers(root):
+    """The Kicker labels of the music heads on Home: 34 high, at the text column's left and top 116.
+    Labels in a grouplist are not placed by offset(), so they are left out."""
+    found = []
+    for c in root.iter('control'):
+        if c.get('type') != 'label' or c.findtext('height') != '34':
+            continue
+        try:
+            if offset(root, c) == (CONSTANTS['LookHeroLeft'], 116):
+                found.append(c)
+        except AssertionError:
+            pass
+    return found
+
+
+def test_the_music_kickers_end_where_they_did_before_the_head_grid():
+    """The kicker is 1190 wide, not the Kicker include's 1200 default: its right edge stays at 1584."""
+    found = [c for c in kickers(HOME) if 'Artist' in c.findtext('label') or 'MusicCardLine' in c.findtext('label')]
+    assert len(found) == 2, found
+    for c in found:
+        assert offset(HOME, c)[0] + number(c.findtext('width'), c) == 1584, (c.get('id'), c.findtext('width'))
+
+
+def test_the_music_info_rows_are_as_tall_as_the_video_info_rows():
+    """The rows grouplist is 468 high on both info pages, the music one reached 1099 at 480."""
+    assert control(INFO, '5400').findtext('height') == control(VIDEO, '5400').findtext('height') == '468'

@@ -93,8 +93,9 @@
         </definition>
     </include>
 
-    <!-- Time bubble over the head while seeking: jump and target time. Kodi cannot place a
-         control by a value, so SeekBubbles holds one copy per 4 % of the line. -->
+    <!-- Time bubble over the head while seeking: jump and target time. The bubbles at the two ends
+         are held inside the line. Kodi cannot place a control by a value, so SeekBubbles holds one
+         copy per 4 % of the line. -->
     <include name="SeekBubble">
         <param name="left"/>
         <param name="visible"/>
