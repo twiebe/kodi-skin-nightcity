@@ -315,9 +315,23 @@ def test_home_notes_what_it_was_built_with():
     (scripts/nightcity.py home_library)."""
     window = load('Home.xml')
     onloads = [(o.get('condition'), o.text) for o in window.findall('onload')]
-    for kind in ('movies', 'tvshows'):
+    for kind in ('movies', 'tvshows', 'music'):
         assert ('Library.HasContent({})'.format(kind), 'SetProperty(nc.built.{},1,home)'.format(kind)) in onloads
         assert ('!Library.HasContent({})'.format(kind), 'ClearProperty(nc.built.{},home)'.format(kind)) in onloads
+
+
+def test_music_lists_are_built_only_with_music():
+    """Kodi refills a list after a library scan only for the kinds it already holds, and opening
+    Home again builds it anew only when one of its include conditions changed. So the lists of the
+    Music page come with the library's first albums: Home opened again (nightcity.py home_library)
+    builds them anew, not left empty as they loaded."""
+    root = parse(ROOT / '1080i' / 'Home.xml')
+    includes = {(i.get('content') or i.text, i.get('condition')) for i in root.iter('include')}
+    for name in ('MusicLoaders', 'MusicRows'):
+        assert (name, 'Library.HasContent(music)') in includes
+    spotlight = next(i for i in root.iter('include')
+                     if any(p.get('name') == 'id' and p.get('value') == '9002' for p in i.findall('param')))
+    assert spotlight.get('condition') == 'Library.HasContent(music)'
 
 
 def test_an_empty_page_says_so():
