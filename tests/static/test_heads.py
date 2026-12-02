@@ -183,3 +183,24 @@ def test_the_music_player_head_follows_the_head_grid():
     # the seek line and the next track stay on the page edge
     bar = next(c for c in block.findall('control') if c.get('type') == 'group' and c.findtext('top') == '340')
     assert offset(player, bar)[0] == 64
+
+
+def test_an_album_without_a_description_pulls_pills_and_rows_up_by_its_height():
+    """No empty band under the head (owner D8): the description's box (116 tall) is gone, so
+    the pills and the rows below slide up as one by its height, on an album only."""
+    desc = next(c for c in INFO.iter('control') if c.get('id') == '9022')
+    height = int(desc.findtext('height'))
+    pill_list, rows = control(INFO, '9000'), control(INFO, '5400')
+    parents = {child: parent for parent in INFO.iter() for child in parent}
+    group = parents[pill_list]
+    assert group is parents[rows] and group.get('type') == 'group', 'pills and rows share one group'
+    assert group.findtext('left') is None and group.findtext('top') is None, 'the group adds no offset'
+    anim = next(a for a in group.findall('animation') if a.get('type') == 'Conditional')
+    effect = anim.find('effect')
+    assert (effect.get('type'), effect.get('start'), effect.get('end'), effect.get('time')) == \
+        ('slide', '0,0', '0,-%d' % height, '0')
+    cond = anim.get('condition')
+    assert 'String.IsEqual(ListItem.DBType,album)' in cond
+    for part in ('Album_Description', 'Artist_Description', 'ListItem.Comment'):
+        assert 'String.IsEmpty(ListItem.Property(%s))' % part in cond or part == 'ListItem.Comment' and \
+            'String.IsEmpty(ListItem.Comment)' in cond, part

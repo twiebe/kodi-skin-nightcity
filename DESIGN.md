@@ -342,6 +342,10 @@ wide, the text column at `LookHeroLeft` (394), the pills at `LookHeroPillsLeft` 
 (as you see them 394 and 497 to 551), the rows below at 619. Square art (music) is 290 by 290, its pills
 stay on the video poster's bottom line (551). `tests/static/test_heads.py` holds it.
 
+An album without a description leaves no empty band: its pills and rows slide up as one by the
+description's height (116) in `DialogMusicInfo.xml`; artist and song pages stay as they are.
+`tests/static/test_heads.py` holds it.
+
 A page keeps 64 on both sides: what it shows lies between x 64 and 1856, the clock and the counters
 end at 1856. Panels in the top right (notifications, the progress and volume toasts, the quick menu) end
 at 1856 too. The libraries' side column and rail (1431 to 1870, the rail at 1898) are the exception: they
