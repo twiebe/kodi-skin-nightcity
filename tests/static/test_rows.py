@@ -48,3 +48,32 @@ def test_the_clear_pill_stands_24_right_of_the_search_field():
     root = load('Home.xml')
     field, pill = visual_box(root, '9750'), visual_box(root, '9776')
     assert pill[0] - field[2] == 24
+
+
+def _keyboard_right_edges():
+    """{what: visual right edge in the frame} of the keyboard's edit field, its key rows, its
+    function row and its Done/Cancel row. The rows are grouplists: the keys' widths and the gap."""
+    root = load('DialogKeyboard.xml')
+    edges = {}
+    field = visual_box(root, '312')
+    edges['edit'] = field[2] + GLOW
+    frame = next(g for g in root.iter('control') if g.get('type') == 'group' and g.findtext('width') in ('1060', '1080'))
+    for gid in ('9001', '9002', '9003', '9004', '9005', '9006'):
+        row = next(c for c in frame.iter('control') if c.get('id') == gid)
+        widths = [int(c.findtext('width')) for c in row.findall('control')]
+        used = sum(widths) + int(row.findtext('itemgap')) * (len(widths) - 1)
+        left = int(row.findtext('left'))
+        if row.findtext('align') == 'right':
+            left += int(row.findtext('width')) - used
+        edges[gid] = left + used - GLOW
+    return edges, int(frame.findtext('width'))
+
+
+def test_the_keyboard_rows_share_one_right_edge():
+    edges, _ = _keyboard_right_edges()
+    assert len(set(edges.values())) == 1, edges
+
+
+def test_the_keyboard_keeps_40_right_of_its_rows():
+    edges, width = _keyboard_right_edges()
+    assert width - edges['9001'] == 40

@@ -9,22 +9,20 @@
         <control type="group">
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
-            <width>1080</width>
+            <width>1060</width>
             <height>576</height>
             <include>DialogFrame</include>
-            <control type="label" id="311">
-                <left>40</left>
-                <top>38</top>
-                <width>1000</width>
-                <height>48</height>
-                <font>font_label</font>
-                <textcolor>accent2</textcolor>
-                <aligny>center</aligny>
-            </control>
+            <include content="Kicker">
+                <param name="id" value="311"/>
+                <param name="label" value=""/>
+                <param name="left" value="40"/>
+                <param name="top" value="30"/>
+                <param name="width" value="980"/>
+            </include>
             <control type="edit" id="312">
                 <left>40</left>
                 <top>98</top>
-                <width>1000</width>
+                <width>980</width>
                 <height>56</height>
                 <font>font_body</font>
                 <textcolor>text</textcolor>
@@ -593,7 +591,7 @@
                 <include content="Button">
                     <param name="id" value="309"/>
                     <param name="label" value=""/>
-                    <param name="width" value="280"/>
+                    <param name="width" value="312"/>
                 </include>
             </control>
             <control type="grouplist" id="9006">
@@ -601,7 +599,7 @@
                 <ondown>noop</ondown>
                 <left>30</left>
                 <top>472</top>
-                <width>1020</width>
+                <width>1000</width>
                 <height>74</height>
                 <orientation>horizontal</orientation>
                 <align>right</align>

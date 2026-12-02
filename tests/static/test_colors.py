@@ -157,7 +157,7 @@ def _control(path, cid):
 
 # the headings Kodi sets in its own dialogs (label ids), pink
 DIALOG_HEADINGS = [('DialogVideoManager.xml', '2'), ('DialogSlider.xml', '10'), ('DialogExtendedProgressBar.xml', '30'),
-                   ('DialogKeyboard.xml', '311'), ('DialogSubtitles.xml', '100')]
+                   ('DialogSubtitles.xml', '100')]
 
 
 def test_pink_is_order_and_identity():
@@ -168,7 +168,7 @@ def test_pink_is_order_and_identity():
     screen (the user's wish: pink there, the other clocks stay white)."""
     assert _uses('accent2') == {'Includes_Look.xml': 4, 'Includes_Settings.xml': 1, 'Includes_Home.xml': 1,
                                 'Variables.xml': 1, 'DialogVideoManager.xml': 1, 'DialogSlider.xml': 1,
-                                'DialogExtendedProgressBar.xml': 1, 'DialogKeyboard.xml': 1,
+                                'DialogExtendedProgressBar.xml': 1,
                                 'DialogSubtitles.xml': 1, 'DialogAddonInfo.xml': 1,
                                 'DialogNotification.xml': 1,
                                 # the tour's drawings and its lit hints on page 3 (DESIGN.md: the

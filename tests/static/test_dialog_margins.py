@@ -19,7 +19,7 @@ OFF = {'nc.hints.off': True}
 # you see starts 40 below the frame (measured)
 HEADING_TOP = 8
 # a kicker's caps sit about 10 below its group's top
-KICKER_TOP = {'Custom_1180_News.xml': 30, 'Custom_1120_Onboarding.xml': 30}
+KICKER_TOP = {'Custom_1180_News.xml': 30, 'Custom_1120_Onboarding.xml': 30, 'DialogKeyboard.xml': 30}
 
 # dialog: the bottom row of buttons
 DIALOGS = {
@@ -180,6 +180,17 @@ def test_the_kickers_of_the_own_dialogs_stand_40_below_the_frame():
     (kicker,) = [i for i in frame.findall('include') if i.get('content') == 'Kicker']
     top = {p.get('name'): p.get('value') for p in kicker.findall('param')}['top']
     assert top == str(KICKER_TOP['Custom_1120_Onboarding.xml'])
+
+
+def test_the_keyboard_heading_is_a_kicker():
+    """Kodi sets the heading text into control 311, so the Kicker include carries that id and an
+    empty label."""
+    frame = _frame('DialogKeyboard.xml')
+    (kicker,) = [i for i in frame.findall('include') if i.get('content') == 'Kicker']
+    params = {p.get('name'): p.get('value') for p in kicker.findall('param')}
+    assert params['id'] == '311' and params['label'] == ''
+    assert params['left'] == str(MARGIN)
+    assert params['top'] == str(KICKER_TOP['DialogKeyboard.xml'])
 
 
 def test_the_rule_is_written_down():
