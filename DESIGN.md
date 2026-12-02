@@ -339,7 +339,10 @@ stay on the poster's line. `tests/static/test_heads.py` holds it (owner review).
 A page keeps 64 on both sides: what it shows lies between x 64 and 1856, the clock and the counters
 end at 1856. Panels in the top right (notifications, the progress and volume toasts, the quick menu) end
 at 1856 too. The libraries' side column and rail (1431 to 1870, the rail at 1898) are the exception: they
-belong to the bar beside them. `tests/static/test_page_edges.py` holds it (owner review).
+belong to the bar beside them. Panels over the video sit on the page's edges too and cover whole
+blocks, never half of one: the stats for nerds plate (`StatsForNerds`) is 64 to 1856, its content
+starts at 88, and the seek bar's info block (`PlayerDetails`) is hidden while it shows.
+`tests/static/test_page_edges.py` holds it (owner review).
 
 ## What the colours say
 
