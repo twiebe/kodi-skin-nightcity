@@ -2381,11 +2381,11 @@ def rewind_choice(props, wanted, fallback, names):
 REWIND_BUFFER = 5.0  # s past the point the jump started from
 REWIND_CHECK = 0.25  # s between checks of the subtitle state
 REWIND_APPLY = 2.0   # s Kodi gets to show our switch
-REWIND_JUMP = 1.0    # s of play time that only a jump (or a fast forward) moves between two checks
+REWIND_JUMP = 1.0    # s more play time than wall time between two checks: a jump (or a fast forward)
 REWIND_MAX_STEPS = (10, 20, 30, 45, 60, 90, 120, 150, 200, 250, 300, 400, 500, 600)
 REWIND_MAX_DEFAULT = 200
 REWIND = {'end': None, 'before': None, 'shown': None, 'expected': None, 'set_at': 0.0, 'matched': False,
-          'checked': 0.0, 'path': '', 'seen': None}
+          'checked': 0.0, 'path': '', 'seen': None, 'seen_at': 0.0}
 REWIND_LOCK = threading.Lock()
 # Player.SetSubtitle(index) makes Kodi close and open the subtitle stream again, even the current
 # one; CoreELEC's Kodi then seeks to the play time to read the stream's packets again, and the
@@ -2573,11 +2573,14 @@ def rewind_tick(now, playtime, ctl):
             return
         if REWIND['path'] and ctl.path() != REWIND['path']:  # another file or none: player_notice ends it
             return
-        seen, REWIND['seen'] = REWIND['seen'], playtime
+        seen, seen_at = REWIND['seen'], REWIND['seen_at']
+        REWIND.update(seen=playtime, seen_at=now)
         if playtime is not None and playtime >= REWIND['end']:
             ctl.log('nightcity: rewind ends at {:.1f} s'.format(playtime))
-            # moved far since the last check: a jump forward, seen here before Kodi reports its seek
-            _rewind_end(ctl, True, seen is not None and playtime - seen > REWIND_JUMP)
+            # moved further than the time since the last check: a jump forward (or a fast forward),
+            # seen here before Kodi reports its seek
+            jump = seen is not None and (playtime - seen) - (now - seen_at) > REWIND_JUMP
+            _rewind_end(ctl, True, jump)
             return
         if now - REWIND['checked'] < REWIND_CHECK:
             return
@@ -2626,7 +2629,7 @@ def _rewind_end(ctl, restore, at_seek=False):
 
 def _rewind_clear():
     REWIND.update(end=None, before=None, shown=None, expected=None, set_at=0.0, matched=False, checked=0.0,
-                  path='', seen=None)
+                  path='', seen=None, seen_at=0.0)
 
 
 # A stop or the next item during a run: Kodi keeps the subtitle state per file when playback stops,

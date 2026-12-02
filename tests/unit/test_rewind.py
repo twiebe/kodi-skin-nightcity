@@ -163,7 +163,8 @@ class FakeCtl:
         return self.state['index'], self.state['enabled']
 
 
-BLANK = {'end': None, 'before': None, 'shown': None, 'expected': None, 'set_at': 0.0, 'matched': False, 'checked': 0.0, 'path': ''}
+BLANK = {'end': None, 'before': None, 'shown': None, 'expected': None, 'set_at': 0.0, 'matched': False, 'checked': 0.0, 'path': '',
+         'seen': None, 'seen_at': 0.0}
 LATER = {'path': '', 'index': None, 'left': None}
 
 
@@ -776,4 +777,13 @@ def test_playing_past_the_end_is_no_jump():
     nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
     nightcity.rewind_tick(0.3, 134.98, ctl)
     nightcity.rewind_tick(0.35, 135.03, ctl)
+    assert ctl.calls == [('stream', 3), ('show', True), ('show', False)]
+
+
+def test_a_late_check_while_playing_is_no_jump():
+    """Play time that moved as much as the wall time between two checks is play, not a jump."""
+    ctl = FakeCtl(1, False)
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_tick(10.0, 134.0, ctl)
+    nightcity.rewind_tick(11.5, 135.5, ctl)
     assert ctl.calls == [('stream', 3), ('show', True), ('show', False)]
