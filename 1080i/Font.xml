@@ -65,6 +65,12 @@
             <size>24</size>
         </font>
         <font>
+            <name>font_caps_small_upper</name>
+            <filename>RetroUIWide-SemiBold.ttf</filename>
+            <size>24</size>
+            <style>uppercase</style>
+        </font>
+        <font>
             <name>font_num</name>
             <filename>RetroUIMono-Regular.ttf</filename>
             <size>28</size>
@@ -175,6 +181,12 @@
             <size>21</size>
         </font>
         <font>
+            <name>font_caps_small_upper</name>
+            <filename>arial.ttf</filename>
+            <size>21</size>
+            <style>uppercase</style>
+        </font>
+        <font>
             <name>font_num</name>
             <filename>arial.ttf</filename>
             <size>27</size>
@@ -280,6 +292,12 @@
             <size>24</size>
         </font>
         <font>
+            <name>font_caps_small_upper</name>
+            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
+            <size>24</size>
+            <style>uppercase</style>
+        </font>
+        <font>
             <name>font_num</name>
             <filename>NightcityHybridJPMono-Regular.ttf</filename>
             <size>28</size>
@@ -378,6 +396,12 @@
             <size>24</size>
         </font>
         <font>
+            <name>font_caps_small_upper</name>
+            <filename>NightcityHybridSCWide-SemiBold.ttf</filename>
+            <size>24</size>
+            <style>uppercase</style>
+        </font>
+        <font>
             <name>font_num</name>
             <filename>NightcityHybridSCMono-Regular.ttf</filename>
             <size>28</size>
@@ -474,6 +498,12 @@
             <name>font_caps_small</name>
             <filename>NightcityHybridTCWide-SemiBold.ttf</filename>
             <size>24</size>
+        </font>
+        <font>
+            <name>font_caps_small_upper</name>
+            <filename>NightcityHybridTCWide-SemiBold.ttf</filename>
+            <size>24</size>
+            <style>uppercase</style>
         </font>
         <font>
             <name>font_num</name>

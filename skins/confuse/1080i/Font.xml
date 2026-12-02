@@ -66,6 +66,12 @@
             <size>22</size>
         </font>
         <font>
+            <name>font_caps_small_upper</name>
+            <filename>ConfuseUI-SemiBold.ttf</filename>
+            <size>22</size>
+            <style>uppercase</style>
+        </font>
+        <font>
             <name>font_num</name>
             <filename>ConfuseUI-SemiBold.ttf</filename>
             <size>26</size>
@@ -174,6 +180,12 @@
             <name>font_caps_small</name>
             <filename>arial.ttf</filename>
             <size>21</size>
+        </font>
+        <font>
+            <name>font_caps_small_upper</name>
+            <filename>arial.ttf</filename>
+            <size>21</size>
+            <style>uppercase</style>
         </font>
         <font>
             <name>font_num</name>

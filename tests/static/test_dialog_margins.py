@@ -183,14 +183,14 @@ def test_the_kickers_of_the_own_dialogs_stand_40_below_the_frame():
 
 
 def test_the_keyboard_heading_is_a_kicker():
-    """Kodi sets the heading text into control 311, so the Kicker include carries that id and an
-    empty label."""
+    """Kodi sets the heading text into control 311 and drops any [UPPERCASE] of the label, so the
+    kicker's look is written out here with a font that sets the caps itself."""
     frame = _frame('DialogKeyboard.xml')
-    (kicker,) = [i for i in frame.findall('include') if i.get('content') == 'Kicker']
-    params = {p.get('name'): p.get('value') for p in kicker.findall('param')}
-    assert params['id'] == '311' and params['label'] == ''
-    assert params['left'] == str(MARGIN)
-    assert params['top'] == str(KICKER_TOP['DialogKeyboard.xml'])
+    (head,) = [c for c in _path(frame, '311')]
+    assert head.findtext('font') == 'font_caps_small_upper'
+    assert head.findtext('textcolor') == 'accent2'
+    assert (head.findtext('left'), head.findtext('top')) == (str(MARGIN), str(KICKER_TOP['DialogKeyboard.xml']))
+    assert not (head.findtext('label') or '').strip()
 
 
 def test_the_rule_is_written_down():

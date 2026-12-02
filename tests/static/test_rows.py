@@ -56,7 +56,7 @@ def _keyboard_right_edges():
     root = load('DialogKeyboard.xml')
     edges = {}
     field = visual_box(root, '312')
-    edges['edit'] = field[2] + GLOW
+    edges['edit'] = field[2] + GLOW  # the edit's texture is not padded: its rect is what you see
     frame = next(g for g in root.iter('control') if g.get('type') == 'group' and g.findtext('width') in ('1060', '1080'))
     for gid in ('9001', '9002', '9003', '9004', '9005', '9006'):
         row = next(c for c in frame.iter('control') if c.get('id') == gid)
