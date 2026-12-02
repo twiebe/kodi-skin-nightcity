@@ -105,8 +105,8 @@ def changed_pixels(before, after, box):
 
 # with the OSD up: the plot (textbox 420 of the seek bar dialog, which JSON-RPC cannot ask
 # about: Control.IsVisible looks at the OSD) and the title above it
-PLOT = (296, 634, 296 + 900, 634 + 192)
-TITLE = (296, 472, 296 + 900, 472 + 60)
+PLOT = (336, 584, 336 + 900, 584 + 192)
+TITLE = (336, 422, 336 + 900, 422 + 60)
 
 
 def test_plot_follows_its_switch(playing):

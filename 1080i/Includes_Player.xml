@@ -304,7 +304,8 @@
         <definition>
             <control type="group">
                 <left>64</left>
-                <top>572</top>
+                <!-- the seek bubble (SeekBubble, 70 above the line) keeps its own lane under the plot -->
+                <top>522</top>
                 <!-- the OSD's chapter panel and cast row take this space; paused over the bare
                      video (the OSD closed, no info asked for) the picture stays clear -->
                 <visible>!$EXP[OSDChaptersShown] + !$EXP[OSDCastShown]</visible>
@@ -318,24 +319,33 @@
                 <animation effect="slide" end="0,-130" time="150" condition="Window.IsVisible(videoosd)">Conditional</animation>
                 <!-- second step, after the controls and the seek line -->
                 <include content="PlayerFade"/>
-                <include content="CutCard">
-                    <param name="image" value="$VAR[PlayerPoster]"/>
-                </include>
+                <!-- 2:3 from the kicker's cap top to the bottom of the plot's fifth line -->
+                <control type="group">
+                    <top>12</top>
+                    <include content="CutCard">
+                        <param name="width" value="240"/>
+                        <param name="height" value="360"/>
+                        <param name="mask" value="ui/mask_240x360.png"/>
+                        <param name="glowwidth" value="288"/>
+                        <param name="glowheight" value="408"/>
+                        <param name="image" value="$VAR[PlayerPoster]"/>
+                    </include>
+                </control>
                 <include content="Kicker">
                     <param name="label" value="$VAR[PlayerKicker]"/>
-                    <param name="left" value="232"/>
+                    <param name="left" value="272"/>
                     <param name="width" value="900"/>
                 </include>
                 <include content="GlitchTitle">
                     <param name="label" value="$INFO[VideoPlayer.Title]"/>
-                    <param name="left" value="232"/>
+                    <param name="left" value="272"/>
                     <param name="top" value="32"/>
                     <param name="width" value="900"/>
                     <param name="height" value="60"/>
                     <param name="font" value="font_title"/>
                 </include>
                 <control type="grouplist">
-                    <left>232</left>
+                    <left>272</left>
                     <top>104</top>
                     <width>900</width>
                     <height>36</height>
@@ -360,7 +370,7 @@
                     <param name="id" value="421"/>
                     <param name="item" value="VideoPlayer"/>
                     <param name="tmdb" value="String.IsEqual(Player.FilenameAndPath,Window(Home).Property(nc.kept.player.file))"/>
-                    <param name="left" value="232"/>
+                    <param name="left" value="272"/>
                     <param name="top" value="150"/>
                     <param name="width" value="900"/>
                     <param name="prefix" value="nc.kept.player."/>
@@ -369,7 +379,7 @@
                     <param name="fade" value="true"/>
                 </include>
                 <control type="textbox" id="420">
-                    <left>232</left>
+                    <left>272</left>
                     <top>192</top>
                     <width>900</width>
                     <!-- five whole lines of font_body (38 px each): a taller box shows
