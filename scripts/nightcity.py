@@ -376,23 +376,23 @@ def combo():
 
 
 # Home builds a spotlight only with titles of its kind in the library (Includes_Home.xml), and
-# the lists of the Music page only with music (Home.xml); its onload notes what it was built
-# with in nc.built.<kind>
-BUILT_KINDS = ('movies', 'tvshows', 'music')
+# the lists of the Music and Music videos pages only with their kind (Home.xml); its onload notes
+# what it was built with in nc.built.<kind>
+BUILT_KINDS = ('movies', 'tvshows', 'music', 'musicvideos')
 
 
 def home_outdated(has, built):
     """HAS: Library.HasContent of each kind now, BUILT: the nc.built.<kind> Home noted when it was
-    built ('1' or ''). True when a spotlight or the music came or went since."""
+    built ('1' or ''). True when a spotlight, the music or the music videos came or went since."""
     return any(bool(has[kind]) != bool(built.get(kind)) for kind in BUILT_KINDS)
 
 
 def home_library():
     """After a library change (scan, clean, a sync of jellyfin-kodi or Jellybear, which ends in a
-    scan): the library got its first movies, shows or albums, or lost its last, while Home stays
-    open. Kodi builds a window anew only when it opens, so open Home again, through JSON-RPC: the
-    builtin ActivateWindow leaves an open window alone. Not over a dialog or another window: Home
-    is built when it comes back."""
+    scan): the library got its first movies, shows, albums or music videos, or lost its last, while
+    Home stays open. Kodi builds a window anew only when it opens, so open Home again, through
+    JSON-RPC: the builtin ActivateWindow leaves an open window alone. Not over a dialog or another
+    window: Home is built when it comes back."""
     import xbmc
     home = _home()
     has = {kind: xbmc.getCondVisibility('Library.HasContent({})'.format(kind)) for kind in BUILT_KINDS}

@@ -1520,14 +1520,20 @@ def test_service_keeps_the_combo_row_current(monkeypatch):
 
 
 def test_home_is_outdated_when_a_spotlight_came_or_went():
-    built = {'movies': '1', 'tvshows': '1', 'music': '1'}
-    assert not nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, built)
-    assert nightcity.home_outdated({'movies': False, 'tvshows': True, 'music': True}, built)
-    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, {'movies': '1', 'tvshows': '', 'music': '1'})
-    assert not nightcity.home_outdated({'movies': False, 'tvshows': False, 'music': False}, {})
+    kinds = ('movies', 'tvshows', 'music', 'musicvideos')
+    all_there = {kind: True for kind in kinds}
+    built = {kind: '1' for kind in kinds}
+    assert not nightcity.home_outdated(all_there, built)
+    assert nightcity.home_outdated(dict(all_there, movies=False), built)
+    assert nightcity.home_outdated(all_there, dict(built, tvshows=''))
+    assert not nightcity.home_outdated({kind: False for kind in kinds}, {})
     # the last albums gone, or the first ones come: the Music page was built for the other case
-    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': False}, built)
-    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, {'movies': '1', 'tvshows': '1'})
+    assert nightcity.home_outdated(dict(all_there, music=False), built)
+    assert nightcity.home_outdated(all_there, {'movies': '1', 'tvshows': '1'})
+    # the same for the music videos
+    assert nightcity.home_outdated(dict(all_there, musicvideos=False), built)
+    assert nightcity.home_outdated(all_there, dict(built, musicvideos=''))
+    assert not nightcity.home_outdated(dict(all_there, musicvideos=False), dict(built, musicvideos=''))
 
 
 def test_service_checks_home_after_a_music_scan(monkeypatch):
@@ -1568,6 +1574,7 @@ def test_home_library_opens_home_again(monkeypatch, has, shown, opened):
     window.getProperty = lambda key: window.props.get(key, '')
     window.props['nc.built.tvshows'] = '1'
     window.props['nc.built.music'] = '1'
+    window.props['nc.built.musicvideos'] = '1'
     calls = []
 
     def cond(condition):
@@ -1575,6 +1582,27 @@ def test_home_library_opens_home_again(monkeypatch, has, shown, opened):
             return has if 'movies' in condition else True
         return shown
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', types.SimpleNamespace(getCondVisibility=cond))
+    monkeypatch.setattr(nightcity, '_home', lambda: window)
+    monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append((method, params)))
+    nightcity.home_library()
+    assert calls == ([('GUI.ActivateWindow', {'window': 'home'})] if opened else [])
+
+
+@pytest.mark.parametrize('has, built, opened', [
+    (True, '', True),      # the first music videos came while Home is open
+    (False, '1', True),    # the last ones went
+    (True, '1', False),    # as Home was built
+    (False, '', False),
+])
+def test_home_library_opens_home_again_for_music_videos(monkeypatch, has, built, opened):
+    import types
+    window = FakeWindow()
+    window.getProperty = lambda key: window.props.get(key, '')
+    window.props.update({'nc.built.movies': '1', 'nc.built.tvshows': '1', 'nc.built.music': '1',
+                         'nc.built.musicvideos': built})
+    calls = []
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', types.SimpleNamespace(
+        getCondVisibility=lambda c: has if 'musicvideos' in c else True))
     monkeypatch.setattr(nightcity, '_home', lambda: window)
     monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append((method, params)))
     nightcity.home_library()

@@ -39,7 +39,7 @@
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetFocus(9104)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetProperty(nc.page,search,home)</onload>
     <!-- what Home was built with: a spotlight needs titles of its kind (Includes_Home.xml), the
-         Music page's lists need music; the service opens Home again when that changes while it is
+         Music and Music videos pages' lists need their kind; the service opens Home again when that changes while it is
          open (nightcity.py home_library) -->
     <onload condition="Library.HasContent(movies)">SetProperty(nc.built.movies,1,home)</onload>
     <onload condition="!Library.HasContent(movies)">ClearProperty(nc.built.movies,home)</onload>
@@ -47,6 +47,8 @@
     <onload condition="!Library.HasContent(tvshows)">ClearProperty(nc.built.tvshows,home)</onload>
     <onload condition="Library.HasContent(music)">SetProperty(nc.built.music,1,home)</onload>
     <onload condition="!Library.HasContent(music)">ClearProperty(nc.built.music,home)</onload>
+    <onload condition="Library.HasContent(musicvideos)">SetProperty(nc.built.musicvideos,1,home)</onload>
+    <onload condition="!Library.HasContent(musicvideos)">ClearProperty(nc.built.musicvideos,home)</onload>
     <!-- one script for genre tabs and search history: two interpreters starting at once can
          crash Kodi -->
     <!-- the skin service (scripts/nightcity.py service) starts with the Startup screen; after a
@@ -148,15 +150,16 @@
             <param name="back" value="9853"/>
             <param name="interval" value="SpotlightInterval"/>
         </include>
-        <!-- the spotlight of the Music videos page (music videos of the video library) -->
-        <include content="SpotlightList">
+        <!-- the spotlight of the Music videos page (music videos of the video library), built
+             only with them like the album spotlight -->
+        <include content="SpotlightList" condition="Library.HasContent(musicvideos)">
             <param name="id" value="9005"/>
             <param name="content" value="special://skin/playlists/MusicVideoSpotlight.xsp"/>
             <param name="back" value="9953"/>
             <param name="interval" value="SpotlightInterval"/>
         </include>
         <include condition="Library.HasContent(music)">MusicSlotLoaders</include>
-        <include>MusicvideosSlotLoaders</include>
+        <include condition="Library.HasContent(musicvideos)">MusicvideosSlotLoaders</include>
         <include>HomeSlotLoaders</include>
         <include>MoviesSlotLoaders</include>
         <include>ShowsSlotLoaders</include>
@@ -259,7 +262,7 @@
             <param name="id" value="9910"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),musicvideos)"/>
             <param name="up" value="9950"/>
-            <include content="MusicvideosSlots">
+            <include content="MusicvideosSlots" condition="Library.HasContent(musicvideos)">
                 <param name="up" value="9950"/>
             </include>
         </include>
