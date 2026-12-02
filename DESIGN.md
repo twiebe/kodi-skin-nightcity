@@ -332,7 +332,7 @@ the description 24 above the first. While the music bar's cursor has the focus, 
 as in the library grid. `tests/static/test_library_column.py` holds it.
 
 Every head (a Home page's hero, an info page's head) has the same grid: the art at 64, 116 and 290
-wide, the text column at 394 (`LookHeroLeft` on Home), the pills at `LookHeroPillsLeft` and `LookHeroPillsTop`
+wide, the text column at `LookHeroLeft` (394), the pills at `LookHeroPillsLeft` and `LookHeroPillsTop`
 (as you see them 394 and 497 to 551), the rows below at 619. Square art (music) is 290 by 290, its pills
 stay on the video poster's bottom line (551). `tests/static/test_heads.py` holds it.
 
