@@ -121,11 +121,11 @@
         <control type="group">
             <visible>Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</visible>
         <include content="SeekBubble">
-            <param name="left" value="-48"/>
+            <param name="left" value="0"/>
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,0) + Integer.IsLess(Player.SeekBar,4)"/>
         </include>
         <include content="SeekBubble">
-            <param name="left" value="-22"/>
+            <param name="left" value="0"/>
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,4) + Integer.IsLess(Player.SeekBar,8)"/>
         </include>
         <include content="SeekBubble">
@@ -213,11 +213,11 @@
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,88) + Integer.IsLess(Player.SeekBar,92)"/>
         </include>
         <include content="SeekBubble">
-            <param name="left" value="1554"/>
+            <param name="left" value="1532"/>
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,92) + Integer.IsLess(Player.SeekBar,96)"/>
         </include>
         <include content="SeekBubble">
-            <param name="left" value="1580"/>
+            <param name="left" value="1532"/>
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,96) + Integer.IsLess(Player.SeekBar,101)"/>
         </include>
         </control>

@@ -63,3 +63,21 @@ def test_seek_bar_info_is_hidden_under_the_stats_plate():
     details = next(i for i in tree.iter('include') if i.get('name') == 'PlayerDetails')
     group = details.find('definition/control')
     assert '!Window.IsVisible(playerprocessinfo)' in [v.text for v in group.findall('visible')]
+
+
+SEEK_LINE = 1792  # the progress bar in PlayerBar, 64 to 1856; SeekBubbles sits in the group at 64
+BUBBLE = 260
+
+
+def test_seek_bubbles_stay_on_the_seek_line():
+    """Each bubble's box lies between the line's two ends, so it stays between x 64 and 1856."""
+    tree = parse(ROOT / '1080i' / 'Includes_Player.xml')
+    lefts = [int(i.find('param[@name="left"]').get('value'))
+             for i in tree.iter('include') if i.get('content') == 'SeekBubble']
+    assert len(lefts) == 25  # one per 4 % bucket of SeekBar 0 to 100
+    assert lefts[:2] == [0, 0]
+    assert lefts[-2:] == [1532, 1532]
+    assert lefts[2:-2] == [49, 121, 193, 264, 336, 408, 479, 551, 623, 694, 766, 838,
+                           909, 981, 1053, 1124, 1196, 1268, 1339, 1411, 1483]
+    for left in lefts:
+        assert 0 <= left and left + BUBBLE <= SEEK_LINE, left
