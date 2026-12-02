@@ -107,7 +107,8 @@ def test_info_line_gives_way_to_the_seek_bubble():
     shows, the line fades out and comes back after it: one condition (SeekBubbleShown) on the
     group's own visible, shared with SeekBubbles so they cannot drift; nothing inside repeats it."""
     info = parse(ROOT / '1080i' / 'DialogFullScreenInfo.xml')
-    group = next(c for c in info.iter('control') if c.get('type') == 'group')
+    group = next(c for c in info.iter('control') if c.get('type') == 'group'
+                 and any('SeekBubbleShown' in (v.text or '') for v in c.findall('visible')))
     assert [v.text for v in group.findall('visible')] == ['!$EXP[SeekBubbleShown]']
     assert [a.get('effect') for a in group.findall('animation') if a.text == 'VisibleChange'] == ['fade']
     assert len(group.findall('control')) == 2 and all(c.get('type') == 'grouplist' for c in group.findall('control'))
