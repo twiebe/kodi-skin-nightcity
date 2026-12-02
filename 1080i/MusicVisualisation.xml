@@ -150,7 +150,8 @@
                 <font>font_label</font>
                 <textcolor>text_dim</textcolor>
                 <label>$VAR[MusicNextLine]</label>
-                <visible>!Window.IsActive(musicosd)</visible>
+                <!-- IsVisible, not IsActive: the closing queue is still fading out for 150 ms -->
+                <visible>!Window.IsVisible(musicosd)</visible>
                 <animation effect="fade" time="150">VisibleChange</animation>
             </control>
         </control>
