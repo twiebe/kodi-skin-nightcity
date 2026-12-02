@@ -211,31 +211,3 @@ def test_player_plot_is_cut_off():
     box = next(c for c in parse(ROOT / '1080i' / 'Includes_Player.xml').iter('control') if c.get('id') == '420')
     assert box.find('autoscroll') is None
     assert box.get('type') == 'textbox'
-
-
-@pytest.mark.parametrize('kind', sorted(PLOTS))
-def test_dots_stand_right_after_the_text(info_page, kind):
-    """Kodi 21 draws no mark of its own when a textbox cuts its text, and no info label tells
-    where a wrapped line ends, so the dots stand at a fixed place. A justified textbox runs every
-    line that goes on (all but a paragraph's last) to its right edge: with more text the last
-    line shown ends there too, and the dots stand right after it, not past a short line."""
-    box, _, _ = _plot(kind)
-    textbox = info_page.controls[box]
-    assert textbox.findtext('align') == 'justify'
-    page = parse(ROOT / '1080i' / INFO)
-    [call] = [i for i in page.iter('include') if i.get('content') == 'PlotHints' and any(
-        p.get('name') == 'more' and 'Container({}).HasNext'.format(box) in p.get('value')
-        for p in i.findall('param'))]
-    params = {p.get('name'): p.get('value') for p in call.findall('param')}
-    # the text starts where the hint does (the episode head's group shifts its textbox)
-    right = int(params['hintleft']) + int(textbox.findtext('width'))
-    assert int(params['moreleft']) - right == 4, (right, params['moreleft'])
-
-
-def test_the_home_hero_has_no_dots_and_stays_ragged():
-    """The hero on Home cuts its plot without dots, so its lines keep their natural ends."""
-    home = (ROOT / '1080i' / 'Includes_Home.xml').read_text(encoding='utf-8')
-    assert 'content="PlotHints"' not in home
-    inc = next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include')
-               if i.get('name') == 'HeroBody')
-    assert inc.find("param[@name='plotalign']").get('default') == 'left'

@@ -169,7 +169,6 @@
                 <param name="shift" value="-330"/>
                 <param name="titlewidth" value="1250"/>
                 <param name="plotwidth" value="1176"/>
-                <param name="plotalign" value="justify"/>
             </include>
             <!-- Kodi 22: on the season tabs the season's plot, where the episode's stands -->
             <control type="textbox" id="9053">
@@ -241,7 +240,6 @@
                 <param name="titlewidth" value="960"/>
                 <param name="titlefont" value="font_title"/>
                 <param name="plotwidth" value="936"/>
-                <param name="plotalign" value="justify"/>
             </include>
             <!-- a movie's from its own list (InfoOwnItem), the page's item until that loaded -->
             <include content="ProgressLine">
@@ -376,7 +374,6 @@
                 <top>325</top>
                 <width>1438</width>
                 <height>160</height>
-                <align>justify</align>
                 <font>font_body</font>
                 <textcolor>text_dim</textcolor>
                 <label>$INFO[ListItem.Plot]</label>
