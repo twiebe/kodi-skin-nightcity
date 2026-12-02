@@ -51,17 +51,17 @@
             <left>64</left>
             <top>116</top>
             <include content="CutCard">
-                <param name="width" value="280"/>
-                <param name="height" value="280"/>
-                <param name="mask" value="ui/mask_280x280.png"/>
-                <param name="glowheight" value="328"/>
-                <param name="glowwidth" value="328"/>
+                <param name="width" value="290"/>
+                <param name="height" value="290"/>
+                <param name="mask" value="ui/mask_290x290.png"/>
+                <param name="glowheight" value="338"/>
+                <param name="glowwidth" value="338"/>
                 <param name="image" value="$INFO[ListItem.Art(thumb)]"/>
                 <control type="textbox">
                     <left>20</left>
                     <top>20</top>
-                    <width>240</width>
-                    <height>240</height>
+                    <width>250</width>
+                    <height>250</height>
                     <font>font_label</font>
                     <textcolor>text_mute</textcolor>
                     <label>$VAR[MusicInfoTitle]</label>
@@ -72,22 +72,22 @@
         <include content="Kicker">
             <param name="id" value="9027"/>
             <param name="label" value="$VAR[MusicInfoKicker]"/>
-            <param name="left" value="384"/>
+            <param name="left" value="LookHeroLeft"/>
             <param name="top" value="116"/>
-            <param name="width" value="960"/>
+            <param name="width" value="950"/>
         </include>
         <include content="GlitchTitle">
             <param name="id" value="9030"/>
             <param name="label" value="$VAR[MusicInfoTitle]"/>
-            <param name="left" value="384"/>
+            <param name="left" value="LookHeroLeft"/>
             <param name="top" value="160"/>
-            <param name="width" value="960"/>
+            <param name="width" value="950"/>
             <param name="font" value="font_title"/>
         </include>
         <control type="grouplist" id="9040">
-            <left>384</left>
+            <left>LookHeroLeft</left>
             <top>272</top>
-            <width>960</width>
+            <width>950</width>
             <height>36</height>
             <orientation>horizontal</orientation>
             <itemgap>10</itemgap>
@@ -105,9 +105,9 @@
             </include>
         </control>
         <control type="label">
-            <left>384</left>
+            <left>LookHeroLeft</left>
             <top>318</top>
-            <width>600</width>
+            <width>590</width>
             <height>34</height>
             <font>font_caps_small</font>
             <textcolor>text_mute</textcolor>
@@ -115,9 +115,9 @@
             <visible>!String.IsEmpty(ListItem.Rating) + !String.IsEqual(ListItem.Rating,0.0)</visible>
         </control>
         <control type="textbox" id="9022">
-            <left>384</left>
+            <left>LookHeroLeft</left>
             <top>360</top>
-            <width>960</width>
+            <width>950</width>
             <height>116</height>
             <font>font_body</font>
             <textcolor>text_dim</textcolor>
@@ -179,9 +179,9 @@
         <!-- the buttons: play and the artist (song: the album). Up leaves the page, Down goes to
              the tracks (artist: the albums) -->
         <control type="grouplist" id="9000">
-            <left>374</left>
-            <top>480</top>
-            <width>1020</width>
+            <left>LookHeroPillsLeft</left>
+            <top>LookHeroPillsTop</top>
+            <width>1010</width>
             <height>74</height>
             <orientation>horizontal</orientation>
             <itemgap>-4</itemgap>
@@ -221,7 +221,7 @@
         <!-- below: the tracks (artist: the albums), then more by the artist, one row at a time -->
         <control type="grouplist" id="5400">
             <left>0</left>
-            <top>600</top>
+            <top>619</top>
             <width>1920</width>
             <height>480</height>
             <orientation>vertical</orientation>
