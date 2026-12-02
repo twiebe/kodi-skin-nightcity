@@ -219,7 +219,7 @@ def test_albums_that_come_bring_the_music_page(empty_home):
 def add_music_videos():
     """Two music videos made by the generator of the skin's own test library, registered in the
     empty video database as a musicvideos source and scanned with local information only. Written
-    into the Kodi profile: the pool's media are hard links to its template."""
+    into the Kodi profile, which the container sees as /home/kodi/.kodi."""
     folder = _data() / 'kodi' / MUSICVIDEOS / 'Neon Drift'
     folder.mkdir(parents=True, exist_ok=True)
     genre, hue, videos = make_musicvideos.ARTISTS['Neon Drift']
