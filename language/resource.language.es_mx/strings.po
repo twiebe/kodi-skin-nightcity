@@ -792,16 +792,16 @@ msgid "Free slot. OK picks a section from the catalogue."
 msgstr "Posición libre. OK elige una sección del catálogo."
 
 msgctxt "#31255"
-msgid "Large artwork with title and plot, in random order. OK or Right picks the source."
-msgstr "Ilustraciones grandes con título y argumento, en orden aleatorio. OK o Derecha elige la fuente."
+msgid "Large artwork with title and plot, in random order."
+msgstr "Ilustraciones grandes con título y argumento, en orden aleatorio."
 
 msgctxt "#31256"
 msgid "No spotlight: the page starts with the first row."
 msgstr "Sin destacado: la página empieza con la primera fila."
 
 msgctxt "#31257"
-msgid "How often the spotlight moves on by itself. OK or Right: 10, 15, 30, 60 s or still (then only by hand)."
-msgstr "Cada cuánto cambia el destacado por sí solo. OK o Derecha: 10, 15, 30, 60 s o fijo (entonces solo a mano)."
+msgid "How often the spotlight moves on by itself. Still: only by hand."
+msgstr "Cada cuánto cambia el destacado por sí solo. Fijo: solo a mano."
 
 msgctxt "#31258"
 msgid "Home and movies show the same spotlight, so they share this setting."
@@ -948,8 +948,8 @@ msgid "Hide after"
 msgstr "Ocultar después de"
 
 msgctxt "#31363"
-msgid "Time without a key press before the player controls close, 3 to 30 seconds. OK takes the slider, left and right move it, OK lets go."
-msgstr "Tiempo sin presionar ninguna tecla antes de que se cierren los controles del reproductor, de 3 a 30 segundos. OK toma el control deslizante, izquierda y derecha lo mueven, OK lo suelta."
+msgid "Time without a key press before the player controls close, 3 to 30 seconds."
+msgstr "Tiempo sin presionar ninguna tecla antes de que se cierren los controles del reproductor, de 3 a 30 segundos."
 
 msgctxt "#31364"
 msgid "The video player: its controls and what it shows while they are up."
@@ -1646,3 +1646,15 @@ msgstr "saltar avance"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "saltar comercial"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "deshacer salto"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Deshacer un salto con Atrás"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
+msgstr "Tras un salto en el video (un capítulo, un paso grande, una búsqueda) Atrás regresa a donde empezó, durante este tiempo una vez que el video se reanuda. Desactivado: Atrás detiene el video de inmediato."

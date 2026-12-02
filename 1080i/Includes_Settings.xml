@@ -607,12 +607,15 @@
         </definition>
     </include>
 
-    <!-- The rows of a category on the right; left goes back to its category -->
+    <!-- The rows of a category on the right; left goes back to its category. Up on the first row
+         goes to UP, Down on the last to DOWN, as in Kodi's settings (the last row's own way down
+         when it sits in a group) -->
     <include name="SkinSettingsArea">
         <param name="id"/>
         <param name="tab"/>
         <param name="category"/>
         <param name="height" default="800"/>
+        <param name="up" default="noop"/>
         <param name="down" default="noop"/>
         <definition>
             <control type="grouplist" id="$PARAM[id]">
@@ -622,7 +625,7 @@
                 <height>$PARAM[height]</height>
                 <orientation>vertical</orientation>
                 <itemgap>-20</itemgap>
-                <onup>noop</onup>
+                <onup>$PARAM[up]</onup>
                 <ondown>$PARAM[down]</ondown>
                 <onleft>$PARAM[category]</onleft>
                 <onright>noop</onright>
@@ -636,8 +639,10 @@
     <include name="SkinSettingsHeading">
         <param name="label"/>
         <param name="top" default="0"/>
+        <!-- in a grouplist an id: its way past the heading (Kodi navigates through a label by its id) -->
+        <param name="id" default="0"/>
         <definition>
-            <control type="label">
+            <control type="label" id="$PARAM[id]">
                 <top>$PARAM[top]</top>
                 <width>1260</width>
                 <height>72</height>

@@ -19,6 +19,8 @@
          on the way back to the cast row the dim stays until the row opens (VideoFullScreen.xml
          5098) -->
     <onload condition="String.IsEmpty(Window(Home).Property(nc.osd.chain))">ClearProperty(nc.osd.dim,home)</onload>
+    <!-- left with the chapter panel (OSDChaptersShown, Includes_Player.xml) -->
+    <onload>ClearProperty(nc.osd.leave,home)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(nc.osd.chain))">SetProperty(nc.osd.rows,1,home)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(nc.osd.chain))">SetFocus(699)</onload>
     <onunload>ClearProperty(nc.audio.rows,home)</onunload>
@@ -68,7 +70,7 @@
             <textcolor>text_dim</textcolor>
             <label>[UPPERCASE]$LOCALIZE[31059][/UPPERCASE] [COLOR text]$INFO[Player.FinishTime][/COLOR]</label>
             <!-- the chapter panel covers it -->
-            <visible>!Window.IsActive(1141) + !Window.IsActive(videobookmarks)</visible>
+            <visible>!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown]</visible>
         </control>
         <control type="grouplist" id="600">
             <left>54</left>
@@ -86,7 +88,7 @@
             <!-- Down: the cast and crew row of a library title; the chapters are a button -->
             <ondown condition="VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)">ActivateWindow(1141)</ondown>
             <!-- the cast row replaces the controls; the chapter panel opens above them -->
-            <visible>!Window.IsActive(1141)</visible>
+            <visible>!$EXP[OSDCastShown]</visible>
             <!-- the two rows wrap around: far left and far right lead to each other; far right is
                  stats when it is switched on, else chapters -->
             <onleft condition="Skin.HasSetting(nc.osd.stats)">609</onleft>
@@ -130,7 +132,7 @@
             <!-- Down: the cast and crew row of a library title; the chapters are a button -->
             <ondown condition="VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)">ActivateWindow(1141)</ondown>
             <!-- the cast row replaces the controls; the chapter panel opens above them -->
-            <visible>!Window.IsActive(1141)</visible>
+            <visible>!$EXP[OSDCastShown]</visible>
             <onleft>600</onleft>
             <onright>601</onright>
             <!-- no info button: the plot shows on the OSD, the page of what plays is one Back away -->
@@ -243,14 +245,14 @@
             <param name="label" value="$VAR[HintOsdUp]"/>
             <param name="top" value="140"/>
             <param name="align" value="center"/>
-            <param name="visible" value="!Window.IsActive(1141) + !Window.IsVisible(videobookmarks) + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]"/>
+            <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]"/>
         </include>
         <!-- Down from the bar, the bottom of the controls: the cast row of a library title; also
              while a panel above a button is open (per page, not per element) -->
         <include content="LevelHint">
             <param name="id" value="690"/>
             <param name="label" value="$LOCALIZE[31702]"/>
-            <param name="visible" value="!Window.IsActive(1141) + [VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + !Control.HasFocus(605) + !Control.HasFocus(606) + !Control.HasFocus(607)"/>
+            <param name="visible" value="!$EXP[OSDCastShown] + [VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + !Control.HasFocus(605) + !Control.HasFocus(606) + !Control.HasFocus(607)"/>
         </include>
         <!-- in its place while subtitles, audio or video has the focus: OK there opens the full
              settings. The one hint of the controls that follows the focus, as the footer of an
@@ -259,17 +261,18 @@
         <include content="LevelHint">
             <param name="id" value="691"/>
             <param name="label" value="$VAR[HintTrackSettings]"/>
-            <param name="visible" value="!Window.IsActive(1141) + [VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + [Control.HasFocus(605) | Control.HasFocus(606) | Control.HasFocus(607)]"/>
+            <param name="visible" value="!$EXP[OSDCastShown] + [VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + [Control.HasFocus(605) | Control.HasFocus(606) | Control.HasFocus(607)]"/>
         </include>
         <include content="LevelHint">
             <param name="id" value="692"/>
             <param name="key" value="OK"/>
             <param name="label" value="$LOCALIZE[31139]"/>
-            <param name="visible" value="!Window.IsActive(1141) + ![VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + [Control.HasFocus(605) | Control.HasFocus(606) | Control.HasFocus(607)]"/>
+            <param name="visible" value="!$EXP[OSDCastShown] + ![VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)] + [Control.HasFocus(605) | Control.HasFocus(606) | Control.HasFocus(607)]"/>
         </include>
         <!-- the stats for nerds while their button has the focus; on top of all -->
         <control type="group">
-            <visible>Control.HasFocus(609)</visible>
+            <!-- the cast row opens over the OSD, which keeps its focus on the button -->
+            <visible>Control.HasFocus(609) + !$EXP[OSDCastShown]</visible>
             <include>StatsForNerds</include>
         </control>
     </controls>

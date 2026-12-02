@@ -792,16 +792,16 @@ msgid "Free slot. OK picks a section from the catalogue."
 msgstr "空き枠です。OKでカタログからセクションを選びます。"
 
 msgctxt "#31255"
-msgid "Large artwork with title and plot, in random order. OK or Right picks the source."
-msgstr "タイトルとストーリー付きの大きなアートワークを、ランダムな順で表示します。OKまたは右でソースを選びます。"
+msgid "Large artwork with title and plot, in random order."
+msgstr "タイトルとストーリー付きの大きなアートワークを、ランダムな順で表示します。"
 
 msgctxt "#31256"
 msgid "No spotlight: the page starts with the first row."
 msgstr "スポットライトなし：ページは最初の列から始まります。"
 
 msgctxt "#31257"
-msgid "How often the spotlight moves on by itself. OK or Right: 10, 15, 30, 60 s or still (then only by hand)."
-msgstr "スポットライトが自動で切り替わる間隔です。OKまたは右：10、15、30、60秒、または固定（手動でのみ切り替え）。"
+msgid "How often the spotlight moves on by itself. Still: only by hand."
+msgstr "スポットライトが自動で切り替わる間隔です。固定：手動でのみ切り替え。"
 
 msgctxt "#31258"
 msgid "Home and movies show the same spotlight, so they share this setting."
@@ -948,8 +948,8 @@ msgid "Hide after"
 msgstr "隠すまでの時間"
 
 msgctxt "#31363"
-msgid "Time without a key press before the player controls close, 3 to 30 seconds. OK takes the slider, left and right move it, OK lets go."
-msgstr "キー操作がない状態でプレーヤーコントロールが閉じるまでの時間です（3から30秒）。OKでスライダーをつかみ、左右で動かし、OKで離します。"
+msgid "Time without a key press before the player controls close, 3 to 30 seconds."
+msgstr "キー操作がない状態でプレーヤーコントロールが閉じるまでの時間です（3から30秒）。"
 
 msgctxt "#31364"
 msgid "The video player: its controls and what it shows while they are up."
@@ -1646,3 +1646,15 @@ msgstr "予告をスキップ"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "CMをスキップ"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "ジャンプを取り消す"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "戻るでジャンプを取り消す"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
+msgstr "動画内でジャンプした後（チャプター、大きなスキップ、シーク）、再生再開からこの時間内は戻るでジャンプ前の位置に戻ります。オフ：戻るですぐに停止します。"

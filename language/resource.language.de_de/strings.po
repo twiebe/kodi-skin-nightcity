@@ -792,16 +792,16 @@ msgid "Free slot. OK picks a section from the catalogue."
 msgstr "Freier Platz. OK wählt einen Bereich aus dem Katalog."
 
 msgctxt "#31255"
-msgid "Large artwork with title and plot, in random order. OK or Right picks the source."
-msgstr "Großes Artwork mit Titel und Handlung, in zufälliger Reihenfolge. OK oder Rechts wählt die Quelle."
+msgid "Large artwork with title and plot, in random order."
+msgstr "Großes Artwork mit Titel und Handlung, in zufälliger Reihenfolge."
 
 msgctxt "#31256"
 msgid "No spotlight: the page starts with the first row."
 msgstr "Kein Spotlight: Die Seite beginnt mit der ersten Reihe."
 
 msgctxt "#31257"
-msgid "How often the spotlight moves on by itself. OK or Right: 10, 15, 30, 60 s or still (then only by hand)."
-msgstr "Wie oft das Spotlight von selbst weiterwechselt. OK oder Rechts: 10, 15, 30, 60 s oder kein Wechsel (dann nur von Hand)."
+msgid "How often the spotlight moves on by itself. Still: only by hand."
+msgstr "Wie oft das Spotlight von selbst weiterwechselt. Kein Wechsel: nur von Hand."
 
 msgctxt "#31258"
 msgid "Home and movies show the same spotlight, so they share this setting."
@@ -948,8 +948,8 @@ msgid "Hide after"
 msgstr "Ausblenden nach"
 
 msgctxt "#31363"
-msgid "Time without a key press before the player controls close, 3 to 30 seconds. OK takes the slider, left and right move it, OK lets go."
-msgstr "Zeit ohne Tastendruck, bevor sich die Player-Steuerung schließt, 3 bis 30 Sekunden. OK greift den Regler, Links und Rechts verschieben ihn, OK lässt los."
+msgid "Time without a key press before the player controls close, 3 to 30 seconds."
+msgstr "Zeit ohne Tastendruck, bevor sich die Player-Steuerung schließt, 3 bis 30 Sekunden."
 
 msgctxt "#31364"
 msgid "The video player: its controls and what it shows while they are up."
@@ -1646,3 +1646,15 @@ msgstr "Vorschau überspringen"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "Werbung überspringen"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "Sprung zurücknehmen"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Sprung mit Zurück zurücknehmen"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
+msgstr "Nach einem Sprung im Video (Kapitel, großer Schritt, Spulen) springt Zurück an den Ausgangspunkt, so lange, nachdem das Video wieder läuft. Aus: Zurück stoppt das Video sofort."

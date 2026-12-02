@@ -9,6 +9,24 @@
          episode prompt comes up at the credits (Custom_1151_NextEpisode.xml). Integer.* reads 12.5
          as 12. A button hidden by OK or Back (nc.seg.hide.<kind>; nc.seg.done for the credits and
          the prompt) stays hidden until the next file has started. -->
+    <!-- the cast and crew row (Custom_1141_OSDCast.xml) is up: what it hides on the OSD and the
+         seek bar dialog stays hidden. Also once a person is opened from it, while the row and the
+         OSD fade out: a closing dialog is no longer active, and Kodi runs the click's two
+         Dialog.Close a frame apart, so the plot, title, cover and controls flashed up twice. The
+         click sets the chain's dim (nc.osd.dim) before both; the next OSD or row clears it. Up or
+         Back closes the row alone: the controls come back at once -->
+    <expression name="OSDCastShown">Window.IsActive(1141) | !String.IsEmpty(Window(Home).Property(nc.osd.dim))</expression>
+    <!-- the chapter panel (VideoOSDBookmarks.xml) is up: what it covers stays hidden. Also while
+         the OSD leaves with it (Back there, nc.osd.leave: the panel closes at once, the OSD a frame
+         later) and while the cast row opened from it comes up or goes back to it (nc.osd.chapters:
+         the panel closes a frame before the row opens); else the plot, title, cover and finish
+         time flashed up in between -->
+    <expression name="OSDChaptersShown">Window.IsActive(videobookmarks) | !String.IsEmpty(Window(Home).Property(nc.osd.leave)) | !String.IsEmpty(Window(Home).Property(nc.osd.chapters))</expression>
+    <!-- after a jump in the video (a chapter, a big step, a seek; a run of them from where its
+         first started) Back goes back, until 3 s after the video plays again (scripts/nightcity.py
+         seek_notice, seek_tick, seek_undo; Custom_1158_PlayerBack.xml); the seek bar dialog says so
+         (491). At most 30 s after the jump, should the service that ends it be gone -->
+    <expression name="SeekUndo">!String.IsEmpty(Window(Home).Property(nc.undo.time)) + Player.HasPerformedSeek(30)</expression>
     <expression name="SegmentInIntro">!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))</expression>
     <expression name="SegmentInRecap">!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))</expression>
     <expression name="SegmentInPreview">!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))</expression>
@@ -252,6 +270,35 @@
         </definition>
     </include>
 
+    <!-- The undo hint's countdown (DialogSeekBar.xml 491) for SECS of the setting nc.undo.secs:
+         Kodi's animations have a fixed time, so a bar pair for each. WHEN: the setting holds SECS.
+         One bar for odd starts (nc.undo.n), one for even: each start shows the other, whose
+         shrink starts anew. -->
+    <include name="UndoCountdown">
+        <param name="secs"/>
+        <param name="when"/>
+        <definition>
+            <control type="image">
+                <left>840</left>
+                <top>38</top>
+                <width>240</width>
+                <height>3</height>
+                <texture colordiffuse="accent">ui/white.png</texture>
+                <visible>$PARAM[when] + String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.IsOdd(Window(Home).Property(nc.undo.n))</visible>
+                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="$PARAM[secs]000">Visible</animation>
+            </control>
+            <control type="image">
+                <left>840</left>
+                <top>38</top>
+                <width>240</width>
+                <height>3</height>
+                <texture colordiffuse="accent">ui/white.png</texture>
+                <visible>$PARAM[when] + String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.IsEven(Window(Home).Property(nc.undo.n))</visible>
+                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="$PARAM[secs]000">Visible</animation>
+            </control>
+        </definition>
+    </include>
+
     <include name="PlayerDetails">
         <definition>
             <control type="group">
@@ -259,7 +306,10 @@
                 <top>572</top>
                 <!-- the OSD's chapter panel and cast row take this space; paused over the bare
                      video (the OSD closed, no info asked for) the picture stays clear -->
-                <visible>!Window.IsActive(videobookmarks) + !Window.IsActive(1141)</visible>
+                <visible>!$EXP[OSDChaptersShown] + !$EXP[OSDCastShown]</visible>
+                <!-- under the stats for nerds (VideoOSD.xml): hidden, else it faded out in sight
+                     when they go with the OSD or under the cast row -->
+                <visible>![Window.IsVisible(videoosd) + Integer.IsEqual(System.CurrentControlId,609)]</visible>
                 <visible>![Player.Paused + !Window.IsVisible(videoosd) + !Player.ShowInfo + !Window.IsActive(fullscreeninfo) + !Window.IsActive(playerprocessinfo)]</visible>
                 <animation effect="slide" end="0,-130" time="150" condition="Window.IsVisible(videoosd)">Conditional</animation>
                 <!-- second step, after the controls and the seek line -->
@@ -349,7 +399,7 @@
                 <visible>Control.HasFocus($PARAM[button]) | Control.HasFocus($PARAM[id])</visible>
                 <!-- the chapter panel and the cast row open over the OSD, which keeps its focus
                      on the button: the panel goes with them -->
-                <visible>!Window.IsActive(videobookmarks) + !Window.IsActive(1141)</visible>
+                <visible>!$EXP[OSDChaptersShown] + !$EXP[OSDCastShown]</visible>
                 <visible>!String.IsEmpty(Window(Home).Property(nc.$PARAM[prefix].rows))</visible>
                 <animation effect="fade" time="120">VisibleChange</animation>
                 <animation effect="slide" start="0,0" end="0,364" time="0" condition="String.IsEqual(Window(Home).Property(nc.$PARAM[prefix].rows),1)">Conditional</animation>
@@ -660,7 +710,7 @@
                 <visible>Control.HasFocus($PARAM[button]) | Control.HasFocus($PARAM[id])</visible>
                 <!-- the chapter panel and the cast row open over the OSD, which keeps its focus
                      on the button: the panel goes with them -->
-                <visible>!Window.IsActive(videobookmarks) + !Window.IsActive(1141)</visible>
+                <visible>!$EXP[OSDChaptersShown] + !$EXP[OSDCastShown]</visible>
                 <animation effect="fade" time="120">VisibleChange</animation>
                 <!-- without a bitrate one row less, the panel keeps its bottom edge -->
                 <animation effect="slide" start="0,0" end="0,52" time="0" condition="String.IsEmpty(VideoPlayer.VideoBitrate)">Conditional</animation>

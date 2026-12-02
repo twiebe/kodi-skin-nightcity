@@ -375,23 +375,24 @@ def combo():
         home.setProperty(COMBO_NEXTUP, path)
 
 
-# Home builds a spotlight only with titles of its kind in the library (Includes_Home.xml); its
-# onload notes what it was built with in nc.built.<kind>
-BUILT_KINDS = ('movies', 'tvshows')
+# Home builds a spotlight only with titles of its kind in the library (Includes_Home.xml), and
+# the lists of the Music page only with music (Home.xml); its onload notes what it was built
+# with in nc.built.<kind>
+BUILT_KINDS = ('movies', 'tvshows', 'music')
 
 
 def home_outdated(has, built):
     """HAS: Library.HasContent of each kind now, BUILT: the nc.built.<kind> Home noted when it was
-    built ('1' or ''). True when a spotlight came or went since."""
+    built ('1' or ''). True when a spotlight or the music came or went since."""
     return any(bool(has[kind]) != bool(built.get(kind)) for kind in BUILT_KINDS)
 
 
 def home_library():
-    """After a library change (scan, clean, a sync of jellyfin-kodi, which ends in a scan): the
-    library got its first movies or shows, or lost its last, while Home stays open. Kodi builds a
-    window anew only when it opens, so open Home again, through JSON-RPC: the builtin ActivateWindow
-    leaves an open window alone. Not over a dialog or another window: Home is built when it comes
-    back."""
+    """After a library change (scan, clean, a sync of jellyfin-kodi or Jellybear, which ends in a
+    scan): the library got its first movies, shows or albums, or lost its last, while Home stays
+    open. Kodi builds a window anew only when it opens, so open Home again, through JSON-RPC: the
+    builtin ActivateWindow leaves an open window alone. Not over a dialog or another window: Home
+    is built when it comes back."""
     import xbmc
     home = _home()
     has = {kind: xbmc.getCondVisibility('Library.HasContent({})'.format(kind)) for kind in BUILT_KINDS}
@@ -916,15 +917,48 @@ def _labels(container, info):
 
 def info_select():
     """On the info page of an episode, select its season tab and the episode itself, then
-    give focus back to the play button. nc.info.ready (Home) is set once that is done."""
+    give focus back to the play button. nc.info.ready (Home) is set once that is done. An
+    episode of an add-on folder has no library id: its library copy's page stands in, or
+    without one the page shows the add-on's episode alone (_foreign_episode)."""
     import xbmc
     home = _home()
     home.clearProperty('nc.info.ready')
+    if _foreign_episode(home):
+        return
     try:
         _info_show()
         _select_episode()
     finally:
         home.setProperty('nc.info.ready', '1')
+
+
+# the info page of an episode an add-on listed (a custom row of a Jellyfin folder): no library id,
+# no TMDb id, not a page of a chain. Its season and episode lists have no show to list.
+FOREIGN_EPISODE = ('Window.IsActive(movieinformation) + String.IsEqual(ListItem.DBType,episode) + '
+                   'String.IsEmpty(ListItem.DBID) + String.IsEmpty(ListItem.Property(tmdb_id)) + '
+                   'String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))')
+
+
+def _foreign_episode(home):
+    """On the page of an add-on's episode: open the page of its library copy instead (same show
+    title, season and episode), or mark the page as one of the episode alone (nc.info.own, the
+    page then shows the item itself, InfoForeignEpisode in Includes_Info.xml). Kodi keeps the
+    lists of the page before, which the page showed as this episode. False on any other page."""
+    import xbmc
+    if not xbmc.getCondVisibility(FOREIGN_EPISODE):
+        return False
+    title = xbmc.getInfoLabel('ListItem.Title')
+    copy = _library_copy_of_page()
+    if not xbmc.getCondVisibility(FOREIGN_EPISODE) or xbmc.getInfoLabel('ListItem.Title') != title:
+        return True  # closed or replaced meanwhile
+    if not copy:
+        home.setProperty('nc.info.own', '1')
+        return True
+    _log('info: the library copy {} stands in for the add-on episode {!r}'.format(copy, title))
+    _claim_info()
+    xbmc.executebuiltin('Dialog.Close(movieinformation,true)', True)
+    _episode_info(int(copy))
+    return True
 
 
 def _info_show():
@@ -1319,6 +1353,107 @@ def play(mediatype, dbid, mode='resume', back=''):
         return
     if mediatype == 'episode' and back != 'home':
         _return_to_episode(int(dbid))
+
+
+# The remote's Play key (DESIGN.md: OK shows, Play starts). Kodi starts the focused title only
+# in some lists, and not as the info page's Play button does: a row with two contents is a
+# CMultiProvider, which has no OnPlay, so on most rows of Home it did nothing; the buttons of an
+# info page have no item; a show or a season it played from its first episode; with a resume
+# point it asked; and an info page stayed over the video, as Kodi's busy dialog was the topmost
+# dialog when the player switched to full screen (CGUIWindowManager::SwitchToFullScreen closes the
+# info page only when it is topmost). PLAY_KEY_WINDOWS take the keys (BACK_KEYMAP, play_key).
+PLAY_KEY_WINDOWS = ('home', 'movieinformation', 'window1110')
+PLAY_KEYS = {'keyboard': (('p', 'play'), ('play_pause', 'playpause')),
+             'remote': (('play', 'playpause'),)}
+KODI_PLAY_ACTIONS = {'play': 'Play', 'playpause': 'PlayPause'}
+
+
+def play_key_choice(dbtype, dbid, path, is_folder):
+    """What the Play key starts for the focused item: ('play', mediatype, dbid) for a library
+    movie or episode, ('next', kind, dbid) for a library show or season (its next episode),
+    ('file', path) for any other file, None for anything else (Kodi's own action then)."""
+    if dbid and str(dbid).isdigit() and int(dbid) > 0:
+        if dbtype in ('movie', 'episode'):
+            return 'play', dbtype, int(dbid)
+        if dbtype in ('tvshow', 'season'):
+            return 'next', dbtype, int(dbid)
+    if path and not is_folder:
+        return 'file', path
+    return None
+
+
+def _focused_item():
+    """(dbtype, dbid, path, is_folder) of what has the focus: the item of a focused list, or on
+    an info page's buttons what its Play button plays (the episode the episode row is on, a TMDb
+    title's library copy)."""
+    import xbmc
+
+    def label(name):
+        return xbmc.getInfoLabel(name)
+
+    focus = label('System.CurrentControlId')
+    if focus.isdigit() and xbmc.getCondVisibility('Integer.IsGreater(Container({}).NumItems,0)'.format(focus)):
+        prefix = 'Container({}).ListItem.'.format(focus)
+    elif xbmc.getCondVisibility('Window.IsActive(movieinformation)'):
+        dbtype = label('ListItem.DBType')
+        if dbtype == 'episode' and xbmc.getCondVisibility('!String.IsEmpty(Window(Home).Property(nc.info.ready))'):
+            return dbtype, label('Container(5100).ListItem.DBID'), label('Container(5100).ListItem.FileNameAndPath'), False
+        if not label('ListItem.DBID') and label('ListItem.Property(tmdb_type)'):
+            return dbtype, label('Container(5901).ListItem.DBID'), '', True
+        prefix = 'ListItem.'
+    else:
+        return None
+    return (label(prefix + 'DBType'), label(prefix + 'DBID'), label(prefix + 'FileNameAndPath'),
+            xbmc.getCondVisibility(prefix + 'IsFolder'))
+
+
+def _next_of(kind, dbid):
+    """The episode the Play key starts on a show or a season: its next one (pick_next_episode)."""
+    properties = ['season', 'episode', 'playcount', 'resume']
+    if kind == 'season':
+        season = _rpc('VideoLibrary.GetSeasonDetails', seasonid=dbid, properties=['tvshowid', 'season'])['seasondetails']
+        episodes = _rpc('VideoLibrary.GetEpisodes', tvshowid=season['tvshowid'], season=season['season'],
+                        properties=properties).get('episodes', [])
+    else:
+        episodes = _rpc('VideoLibrary.GetEpisodes', tvshowid=dbid, properties=properties).get('episodes', [])
+    found = pick_next_episode(episodes)
+    return found['episodeid'] if found else None
+
+
+def play_key(key='playpause'):
+    """The Play key on a card or an info page: start the focused title as the info page's Play
+    button does (resume without asking, the following episodes behind an episode), in full
+    screen; a show or a season its next episode. An info page closes once the video is up, and
+    an episode started from it brings it back after the stop, as from its Play button. While
+    something plays, and where the focus is on no title, the key keeps Kodi's own action."""
+    import xbmc
+    kodi = 'Action({})'.format(KODI_PLAY_ACTIONS.get(key, 'PlayPause'))
+    if xbmc.getCondVisibility('Player.HasMedia'):
+        xbmc.executebuiltin(kodi)
+        return
+    from_info = xbmc.getCondVisibility('Window.IsActive(movieinformation)')
+    focused = _focused_item()
+    choice = play_key_choice(*focused) if focused else None
+    _log('play key: {} on {} -> {}'.format(key, focused, choice))
+    if choice is None:
+        xbmc.executebuiltin(kodi)
+        return
+    if choice[0] == 'file':
+        xbmc.executebuiltin('PlayMedia({})'.format(_quoted(choice[1])))
+        if from_info and _wait_for_video():
+            xbmc.executebuiltin('Dialog.Close(movieinformation,true)')
+        return
+    mediatype, dbid = choice[1], choice[2]
+    if choice[0] == 'next':
+        mediatype, dbid = 'episode', _next_of(choice[1], dbid)
+        if dbid is None:
+            return
+    play(mediatype, dbid, 'resume', '' if from_info else 'home')
+
+
+def _quoted(path):
+    """PATH as one argument of a built-in: in quotes, its quotes and backslashes escaped."""
+    return '"{}"'.format(path.replace('\\', '\\\\').replace('"', '\\"'))
 
 
 def _queue_following(episodeid):
@@ -1938,6 +2073,28 @@ def osd_hide_values(current, step):
     return secs, secs - 1, start, start + OSD_HIDE_NIB
 
 
+SEEK_UNDO_MIN, SEEK_UNDO_MAX, SEEK_UNDO_DEFAULT = 0, 15, 3  # 0: off
+
+
+def seek_undo_values(current, step):
+    """(seconds, nib from, nib to) after moving the undo slider of the skin settings (Player) by
+    STEP from CURRENT (default 3 s), off (0) or 1 to 15 s; the nib as osd_hide_values'."""
+    try:
+        secs = int(current)
+    except ValueError:
+        secs = SEEK_UNDO_DEFAULT
+    secs = max(SEEK_UNDO_MIN, min(SEEK_UNDO_MAX, secs + int(step)))
+    start = int((secs - SEEK_UNDO_MIN) * (100 - OSD_HIDE_NIB) / (SEEK_UNDO_MAX - SEEK_UNDO_MIN) + 0.5)
+    return secs, start, start + OSD_HIDE_NIB
+
+
+def undo_secs(current, step):
+    """The undo slider in the skin settings (Player): move it by STEP seconds."""
+    import xbmc
+    for name, value in zip(('secs', 'from', 'to'), seek_undo_values(current, step)):
+        xbmc.executebuiltin('Skin.SetString(nc.undo.{},{})'.format(name, value))
+
+
 def osd_hide(current, step):
     """The delay slider in the skin settings (Player): move it by STEP seconds."""
     import xbmc
@@ -2053,10 +2210,119 @@ def player_notice(home, method):
     if method in ('Player.OnPlay', 'Player.OnStop'):
         for key in _segment_keys(SEGMENT_COPY):
             home.clearProperty(key)
+        seek_forget(home)
     if method in ('Player.OnAVStart', 'Player.OnStop'):
         home.clearProperty(SEGMENT_DONE)
         for kind in SEGMENT_KINDS:
             home.clearProperty('nc.seg.hide.' + kind)
+
+
+# Undo of a jump in the video: a chapter, a big step or a seek arms it at once (nc.undo.time, the
+# point before the jump in seconds; Back then goes back, Custom_1158_PlayerBack.xml). The
+# seconds to decide (the skin setting nc.undo.secs, SEEK_UNDO_DEFAULT; 0 is off) start once the
+# video plays again (seek_tick): a slow server may take
+# seconds to send it. Meanwhile nc.undo.wait is set (the hint's bar stands full,
+# DialogSeekBar.xml); nc.undo.n changes when the countdown starts (the bar runs out anew). A jump
+# while undo is armed is part of the same run: Back goes back to where its first started.
+# the play time first seen after the last jump, not caching (Kodi's OnSeek names the time asked
+# for, the video goes on from the key frame before it); when its countdown ends; when the undo's
+# own seek was asked for (Kodi tells of it as of any)
+SEEK_UNDO = {'seen': None, 'until': 0.0, 'undoing': 0.0, 'secs': 3}
+# the video plays again once its time moved this far from there
+SEEK_UNDO_MOVED = 0.3
+
+
+def _now():
+    import time
+    return time.time()
+
+
+def _time_ms(t):
+    """Milliseconds of a JSON-RPC time object (all its parts negative for a seek backwards)."""
+    return ((t.get('hours', 0) * 60 + t.get('minutes', 0)) * 60 + t.get('seconds', 0)) * 1000 + t.get('milliseconds', 0)
+
+
+def seek_forget(home):
+    """End undo: only its trigger goes. The hint fades out on it, and its bar must keep its look
+    meanwhile: clearing nc.undo.n or nc.undo.wait would swap the bar for one at full length. The
+    next jump sets them anew."""
+    home.clearProperty('nc.undo.time')
+    SEEK_UNDO['until'] = 0.0
+
+
+def seek_undo_secs():
+    """The skin setting: seconds to undo a jump in, 0 for off."""
+    import xbmc
+    return seek_undo_values(xbmc.getInfoLabel('Skin.String(nc.undo.secs)'), 0)[0]
+
+
+def seek_notice(home, data, now, secs=3):
+    """Kodi's Player.OnSeek (DATA: its JSON) at NOW: the point before the jump, for Back within
+    SECS (0: off); the countdown waits until the video plays again (seek_tick)."""
+    player = (data or {}).get('player') or {}
+    try:
+        time_ms, offset_ms = _time_ms(player['time']), _time_ms(player['seekoffset'])
+    except (KeyError, TypeError, AttributeError):
+        return
+    if SEEK_UNDO['undoing'] and now - SEEK_UNDO['undoing'] < 2:
+        SEEK_UNDO['undoing'] = 0.0
+        return
+    if not offset_ms or not secs:
+        return
+    SEEK_UNDO['secs'] = secs
+    if not home.getProperty('nc.undo.time'):
+        origin = max(0, time_ms - offset_ms) / 1000.0
+        home.setProperty('nc.undo.time', '{:.3f}'.format(origin))
+    SEEK_UNDO['seen'], SEEK_UNDO['until'] = None, 0.0
+    home.setProperty('nc.undo.wait', '1')
+
+
+def seek_tick(home, now, caching, paused, playtime):
+    """Every few frames while undo is armed: start the countdown once the video plays again (no
+    longer caching and its time moving, or paused), end undo once it ran out."""
+    if not home.getProperty('nc.undo.time'):
+        return
+    if home.getProperty('nc.undo.wait'):
+        if caching or playtime is None:
+            SEEK_UNDO['seen'] = None
+            return
+        if SEEK_UNDO['seen'] is None:
+            SEEK_UNDO['seen'] = playtime
+        if paused or abs(playtime - SEEK_UNDO['seen']) >= SEEK_UNDO_MOVED:
+            home.clearProperty('nc.undo.wait')
+            home.setProperty('nc.undo.n', str(int(home.getProperty('nc.undo.n') or 0) + 1))
+            SEEK_UNDO['until'] = now + SEEK_UNDO['secs']
+    elif now >= SEEK_UNDO['until']:
+        seek_forget(home)
+
+
+def seek_watch(monitor, stop):
+    """The service's thread for seek_tick: idle unless undo is armed."""
+    import xbmc
+    home = _home()
+    player = xbmc.Player()
+    while not stop.is_set() and not monitor.waitForAbort(0.05):
+        if not home.getProperty('nc.undo.time'):
+            continue
+        try:
+            playtime = player.getTime()
+        except RuntimeError:  # nothing plays
+            playtime = None
+        seek_tick(home, _now(), xbmc.getCondVisibility('Player.Caching'),
+                  xbmc.getCondVisibility('Player.Paused'), playtime)
+
+
+def seek_undo():
+    """Back while undo is armed (Custom_1158_PlayerBack.xml): back to where the jump started."""
+    import xbmc
+    home = _home()
+    origin = home.getProperty('nc.undo.time')
+    seek_forget(home)
+    if not origin:
+        return
+    SEEK_UNDO['undoing'] = _now()
+    xbmc.log('nightcity: seek undo to {}'.format(origin), xbmc.LOGINFO)
+    xbmc.Player().seekTime(float(origin))
 
 
 def segments_accept(home, sender=None):
@@ -2291,7 +2557,7 @@ HOME_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
 # the Home key setting.
 BACK_KEYMAP_NAME = '0_skin.nightcity.back.xml'
 BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
-<!-- Written by the Nightcity skin: on info pages and the library grid the keys of PreviousMenu are Back, Back held on an info page goes back to where the browsing started, in the player's chapter panel and cast row to the player's controls; Back over the bare video stops it. -->
+<!-- Written by the Nightcity skin: on info pages and the library grid the keys of PreviousMenu are Back, Back held on an info page goes back to where the browsing started, in the player's chapter panel and cast row to the player's controls; Back over the bare video stops it; on Home, info pages and the library grid the Play key starts the focused title. -->
 <keymap>
   <movieinformation>
     <keyboard>
@@ -2300,8 +2566,8 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <backspace mod="longpress">NotifyAll(nightcity,back_to_start)</backspace>
       <browser_back mod="longpress">NotifyAll(nightcity,back_to_start)</browser_back>
       <escape mod="longpress">NotifyAll(nightcity,back_to_start)</escape>
-    </keyboard>
-    <gamepad>
+@@PLAY_KEYBOARD@@    </keyboard>
+@@PLAY_REMOTE@@    <gamepad>
       <back>Back</back>
     </gamepad>
     <mouse>
@@ -2329,8 +2595,8 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
   <window1110>
     <keyboard>
       <escape>Back</escape>
-    </keyboard>
-    <gamepad>
+@@PLAY_KEYBOARD@@    </keyboard>
+@@PLAY_REMOTE@@    <gamepad>
       <back>Back</back>
     </gamepad>
     <mouse>
@@ -2343,8 +2609,8 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <backspace mod="longpress">NotifyAll(nightcity,settings_return:backspace)</backspace>
       <browser_back mod="longpress">NotifyAll(nightcity,settings_return:browser_back)</browser_back>
       <escape mod="longpress">NotifyAll(nightcity,settings_return:escape)</escape>
-    </keyboard>
-  </home>
+@@PLAY_KEYBOARD@@    </keyboard>
+@@PLAY_REMOTE@@  </home>
   <music>
     <keyboard>
       <escape>NotifyAll(nightcity,music_bar:escape)</escape>
@@ -2356,18 +2622,20 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <rightclick>NotifyAll(nightcity,music_bar:escape)</rightclick>
     </mouse>
   </music>
-  <!-- over the bare video Back stops it (Kodi: Fullscreen, the video ran on behind the menus);
+  <!-- over the bare video Back stops it (Kodi: Fullscreen, the video ran on behind the menus),
+       through the skin (Custom_1158_PlayerBack.xml): less than 3 s after a jump it goes back to
+       where the jump started instead (seek_undo);
        held it stops as in Kodi, escape too (Kodi: Back held, out of the video). With the player
        keys switched on (PLAYER_KEYS) also Up, Down and OK -->
   <fullscreenvideo>
     <keyboard>
-      <backspace>Stop</backspace>
-      <browser_back>Stop</browser_back>
-      <escape>Stop</escape>
+      <backspace>ActivateWindow(1158)</backspace>
+      <browser_back>ActivateWindow(1158)</browser_back>
+      <escape>ActivateWindow(1158)</escape>
       <escape mod="longpress">Stop</escape>
 @@KEYBOARD@@    </keyboard>
     <remote>
-      <back>Stop</back>
+      <back>ActivateWindow(1158)</back>
 @@REMOTE@@    </remote>
   </fullscreenvideo>
 @@SETTINGS@@</keymap>
@@ -2379,6 +2647,13 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
 SETTINGS_WINDOWS = ('settings', 'systemsettings', 'servicesettings', 'playersettings', 'mediasettings',
                     'interfacesettings', 'pvrsettings', 'gamesettings', 'profiles', 'skinsettings', 'systeminfo',
                     'addonbrowser', 'addonsettings', 'addoninformation', 'eventlog')
+# the Play key on cards and info pages (play_key, PLAY_KEYS): Kodi's keyboard.xml and remote.xml
+# map them in their global sections, so these window sections win
+BACK_KEYMAP = BACK_KEYMAP.replace('@@PLAY_KEYBOARD@@', ''.join(
+    '      <{0}>NotifyAll(nightcity,play_key:{1})</{0}>\n'.format(button, key) for button, key in PLAY_KEYS['keyboard']))
+BACK_KEYMAP = BACK_KEYMAP.replace('@@PLAY_REMOTE@@', '    <remote>\n' + ''.join(
+    '      <{0}>NotifyAll(nightcity,play_key:{1})</{0}>\n'.format(button, key) for button, key in PLAY_KEYS['remote'])
+    + '    </remote>\n')
 BACK_KEYMAP = BACK_KEYMAP.replace('@@SETTINGS@@', ''.join(
     '  <{0}>\n    <keyboard>\n'
     '      <backspace mod="longpress">NotifyAll(nightcity,settings_return:backspace)</backspace>\n'
@@ -4013,13 +4288,13 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
             'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'han_form': han_form, 'tint_art': tint_art,
-            'streams_watch': streams_watch, 'section_pick': section_pick, 'home_library': home_library,
+            'streams_watch': streams_watch, 'seek_undo': seek_undo, 'undo_secs': undo_secs, 'section_pick': section_pick, 'home_library': home_library,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
             'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo,
-            'segment_skip': segment_skip, 'play_next': play_next}
+            'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key}
 
 
 # --- the skin service -------------------------------------------------------------------------
@@ -4033,6 +4308,9 @@ _threads = []
 # what changes the started episodes and shows (Player.OnStop comes before the resume point is saved)
 LIBRARY_CHANGES = ('VideoLibrary.OnUpdate', 'VideoLibrary.OnRemove', 'VideoLibrary.OnScanFinished',
                    'VideoLibrary.OnCleanFinished')
+# what fills or empties the music library (Jellybear's music sync ends in an empty scan); not
+# AudioLibrary.OnUpdate, which every play count sends
+MUSIC_CHANGES = ('AudioLibrary.OnScanFinished', 'AudioLibrary.OnCleanFinished')
 
 
 def parse_message(sender, method):
@@ -4124,7 +4402,9 @@ def service(*first):
 
     music_start = MusicStart()
     queue_watch = Debounce(lambda: run_command('music_queue', []))
-    library_watch = Debounce(lambda: (run_command('combo', []), run_command('home_library', []), run_command('mv_artists', [])), COMBO_DELAY)
+    library_watch = Debounce(lambda: (run_command('combo', []), run_command('mv_artists', [])), COMBO_DELAY)
+    # one for both libraries: a sync of videos and music opens Home again once
+    home_watch = Debounce(lambda: run_command('home_library', []), COMBO_DELAY)
     stop = threading.Event()
 
     class Listener(xbmc.Monitor):
@@ -4144,10 +4424,17 @@ def service(*first):
                     queue_watch.changed()
             if sender == 'xbmc' and method in ('Player.OnPlay', 'Player.OnStop', 'Player.OnAVStart'):
                 player_notice(home, method)
+            if sender == 'xbmc' and method == 'Player.OnSeek':
+                try:
+                    seek_notice(home, json.loads(data), _now(), seek_undo_secs())
+                except ValueError:
+                    pass
             if method == 'Other.segments':
                 segments_accept(home, sender)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():
                 library_watch.changed()
+            if sender == 'xbmc' and method in LIBRARY_CHANGES + MUSIC_CHANGES and not stop.is_set():
+                home_watch.changed()
             message = parse_message(sender, method)
             if message and not stop.is_set():
                 run_command(*message)
@@ -4181,6 +4468,7 @@ def service(*first):
     _run('home_keymap', [])
     run_command('combo', [])
     threading.Thread(target=hero_watch, args=(monitor, stop), daemon=True).start()
+    threading.Thread(target=seek_watch, args=(monitor, stop), daemon=True).start()
     version = home.getProperty('nc.service.version')
     while not monitor.waitForAbort(1):
         update_seen(home, version, xbmc.getInfoLabel('System.AddonVersion({})'.format(started)))

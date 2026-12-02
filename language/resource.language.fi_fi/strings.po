@@ -792,16 +792,16 @@ msgid "Free slot. OK picks a section from the catalogue."
 msgstr "Vapaa paikka. OK valitsee osion luettelosta."
 
 msgctxt "#31255"
-msgid "Large artwork with title and plot, in random order. OK or Right picks the source."
-msgstr "Suuri kuva nimen ja juonen kanssa, satunnaisessa järjestyksessä. OK tai Oikea valitsee lähteen."
+msgid "Large artwork with title and plot, in random order."
+msgstr "Suuri kuva nimen ja juonen kanssa, satunnaisessa järjestyksessä."
 
 msgctxt "#31256"
 msgid "No spotlight: the page starts with the first row."
 msgstr "Ei spotlightia: sivu alkaa ensimmäisestä rivistä."
 
 msgctxt "#31257"
-msgid "How often the spotlight moves on by itself. OK or Right: 10, 15, 30, 60 s or still (then only by hand)."
-msgstr "Kuinka usein spotlight vaihtuu itsestään. OK tai Oikea: 10, 15, 30, 60 s tai pysyvä (silloin vain käsin)."
+msgid "How often the spotlight moves on by itself. Still: only by hand."
+msgstr "Kuinka usein spotlight vaihtuu itsestään. Pysyvä: vain käsin."
 
 msgctxt "#31258"
 msgid "Home and movies show the same spotlight, so they share this setting."
@@ -948,8 +948,8 @@ msgid "Hide after"
 msgstr "Piilota ajan jälkeen"
 
 msgctxt "#31363"
-msgid "Time without a key press before the player controls close, 3 to 30 seconds. OK takes the slider, left and right move it, OK lets go."
-msgstr "Aika ilman näppäinpainallusta ennen kuin soittimen säätimet sulkeutuvat, 3-30 sekuntia. OK tarttuu liukusäätimeen, vasen ja oikea siirtävät sitä, OK vapauttaa."
+msgid "Time without a key press before the player controls close, 3 to 30 seconds."
+msgstr "Aika ilman näppäinpainallusta ennen kuin soittimen säätimet sulkeutuvat, 3-30 sekuntia."
 
 msgctxt "#31364"
 msgid "The video player: its controls and what it shows while they are up."
@@ -1646,3 +1646,15 @@ msgstr "ohita ennakko"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "ohita mainos"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "kumoa hyppy"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Kumoa hyppy Takaisin-näppäimellä"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
+msgstr "Hypyn jälkeen videossa (kappale, iso askel, kelaus) Takaisin palaa kohtaan, josta se alkoi, näin kauan sen jälkeen kun video jatkuu. Pois: Takaisin pysäyttää videon heti."

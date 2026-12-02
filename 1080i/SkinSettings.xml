@@ -15,6 +15,7 @@
     <onload>ClearProperty(nc.hp.grab)</onload>
     <!-- the delay slider of the Player category: the default delay, and let go of the slider -->
     <onload condition="String.IsEmpty(Skin.String(nc.osd.hide.secs))">NotifyAll(nightcity,osd_hide:8:0)</onload>
+    <onload condition="String.IsEmpty(Skin.String(nc.undo.to))">NotifyAll(nightcity,undo_secs:$INFO[Skin.String(nc.undo.secs)]:0)</onload>
     <onload>ClearProperty(nc.hp.slide)</onload>
     <include>HomePagesDefaults</include>
     <controls>
@@ -59,8 +60,6 @@
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),player)">700</onright>
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),news)">900</onright>
                 <onright>500</onright>
-                <onup>noop</onup>
-                <ondown>noop</ondown>
                 <include content="SkinSettingsCategory">
                     <param name="id" value="9005"/>
                     <param name="tab" value="menu"/>
@@ -112,9 +111,11 @@
                 <param name="tab" value="home"/>
                 <param name="category" value="9002"/>
                 <param name="height" value="176"/>
+                <param name="up" value="232"/>
                 <param name="down" value="221"/>
                 <include content="SkinSettingsHeading">
                     <param name="label" value="$LOCALIZE[31225]"/>
+                    <param name="id" value="201"/>
                 </include>
                 <include>HomePagesHeaderHome</include>
             </include>
@@ -124,9 +125,11 @@
                 <param name="tab" value="movies"/>
                 <param name="category" value="9003"/>
                 <param name="height" value="176"/>
+                <param name="up" value="332"/>
                 <param name="down" value="321"/>
                 <include content="SkinSettingsHeading">
                     <param name="label" value="$LOCALIZE[31225]"/>
+                    <param name="id" value="301"/>
                 </include>
                 <include>HomePagesHeaderMovies</include>
             </include>
@@ -136,9 +139,11 @@
                 <param name="tab" value="shows"/>
                 <param name="category" value="9004"/>
                 <param name="height" value="176"/>
+                <param name="up" value="432"/>
                 <param name="down" value="421"/>
                 <include content="SkinSettingsHeading">
                     <param name="label" value="$LOCALIZE[31225]"/>
+                    <param name="id" value="401"/>
                 </include>
                 <include>HomePagesHeaderShows</include>
             </include>
@@ -151,6 +156,7 @@
                 <param name="id" value="500"/>
                 <param name="tab" value="menu"/>
                 <param name="category" value="9005"/>
+                <param name="up" value="605"/>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="510"/>
                     <param name="label" value="$LOCALIZE[31477]"/>
@@ -283,7 +289,7 @@
                         <onclick>NotifyAll(nightcity,all_scripts)</onclick>
                         <onup>607</onup>
                         <ondown condition="Control.IsVisible(605)">605</ondown>
-                        <ondown condition="!Control.IsVisible(605)">noop</ondown>
+                        <ondown condition="!Control.IsVisible(605)">510</ondown>
                         <onleft>9005</onleft>
                         <onright>Action(Select)</onright>
                     </control>
@@ -298,7 +304,7 @@
                         <label2>$VAR[HanFormLabel]</label2>
                         <onclick>NotifyAll(nightcity,han_form)</onclick>
                         <onup>604</onup>
-                        <ondown>noop</ondown>
+                        <ondown>510</ondown>
                         <onleft>9005</onleft>
                         <onright>Action(Select)</onright>
                     </control>
@@ -313,6 +319,7 @@
                 <param name="id" value="800"/>
                 <param name="tab" value="ratings"/>
                 <param name="category" value="9007"/>
+                <param name="up" value="638"/>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="621"/>
                     <param name="label" value="$LOCALIZE[31441]"/>
@@ -430,7 +437,7 @@
                         <selected>Skin.HasSetting(nc.ratings.show.mdb)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.show.mdb)</onclick>
                         <onup>637</onup>
-                        <ondown>noop</ondown>
+                        <ondown>621</ondown>
                         <onleft>9007</onleft>
                         <onright>Action(Select)</onright>
                     </control>
@@ -443,6 +450,7 @@
                 <param name="id" value="700"/>
                 <param name="tab" value="player"/>
                 <param name="category" value="9006"/>
+                <param name="up" value="715"/>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="711"/>
                     <param name="label" value="$LOCALIZE[31360]"/>
@@ -509,6 +517,48 @@
                     <param name="label" value="$LOCALIZE[31367]"/>
                     <param name="setting" value="nc.osd.stats"/>
                 </include>
+                <!-- undo of a jump with Back (scripts/nightcity.py seek_notice): off or 1 to 15 s,
+                     3 by default; a slider as the delay above (script undo_secs) -->
+                <control type="group" id="721">
+                    <width>1260</width>
+                    <height>72</height>
+                    <control type="button" id="715">
+                        <width>1260</width>
+                        <include>SettingsRowLook</include>
+                        <label>$LOCALIZE[31813]</label>
+                        <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
+                        <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
+                        <onleft condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,undo_secs:$INFO[Skin.String(nc.undo.secs)]:-1)</onleft>
+                        <onleft condition="!String.IsEmpty(Window.Property(nc.hp.slide))">715</onleft>
+                        <onleft>9006</onleft>
+                        <onright condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,undo_secs:$INFO[Skin.String(nc.undo.secs)]:1)</onright>
+                        <onright condition="String.IsEmpty(Window.Property(nc.hp.slide))">Action(Select)</onright>
+                        <onup>714</onup>
+                        <ondown>711</ondown>
+                        <onunfocus>ClearProperty(nc.hp.slide)</onunfocus>
+                    </control>
+                    <control type="label">
+                        <left>10</left>
+                        <top>10</top>
+                        <width>896</width>
+                        <height>52</height>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>font_label</font>
+                        <textcolor>$VAR[UndoSecsValueColor]</textcolor>
+                        <label>$VAR[UndoSecsLabel]</label>
+                    </control>
+                    <control type="progress">
+                        <left>930</left>
+                        <top>30</top>
+                        <width>300</width>
+                        <height>12</height>
+                        <info>Skin.Numeric(nc.undo.to)</info>
+                        <info2>Skin.Numeric(nc.undo.from)</info2>
+                        <texturebg colordiffuse="surface_alt">ui/white.png</texturebg>
+                        <midtexture colordiffuse="$VAR[OsdHideNibColor]">ui/white.png</midtexture>
+                    </control>
+                </control>
             </include>
             <!-- what's new: the news after an update at Kodi's start (on by default, the skin bool
                  stores off; Custom_1180_News.xml Don't show again sets it), and all news -->
@@ -516,6 +566,8 @@
                 <param name="id" value="900"/>
                 <param name="tab" value="news"/>
                 <param name="category" value="9008"/>
+                <param name="up" value="913"/>
+                <param name="down" value="911"/>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="911"/>
                     <param name="label" value="$LOCALIZE[31728]"/>

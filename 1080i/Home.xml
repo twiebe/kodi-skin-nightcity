@@ -38,12 +38,15 @@
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstMusicVideos]">SetProperty(nc.page,musicvideos,home)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetFocus(9104)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetProperty(nc.page,search,home)</onload>
-    <!-- what Home was built with: a spotlight needs titles of its kind (Includes_Home.xml); the
-         service opens Home again when that changes while it is open (nightcity.py home_library) -->
+    <!-- what Home was built with: a spotlight needs titles of its kind (Includes_Home.xml), the
+         Music page's lists need music; the service opens Home again when that changes while it is
+         open (nightcity.py home_library) -->
     <onload condition="Library.HasContent(movies)">SetProperty(nc.built.movies,1,home)</onload>
     <onload condition="!Library.HasContent(movies)">ClearProperty(nc.built.movies,home)</onload>
     <onload condition="Library.HasContent(tvshows)">SetProperty(nc.built.tvshows,1,home)</onload>
     <onload condition="!Library.HasContent(tvshows)">ClearProperty(nc.built.tvshows,home)</onload>
+    <onload condition="Library.HasContent(music)">SetProperty(nc.built.music,1,home)</onload>
+    <onload condition="!Library.HasContent(music)">ClearProperty(nc.built.music,home)</onload>
     <!-- one script for genre tabs and search history: two interpreters starting at once can
          crash Kodi -->
     <!-- the skin service (scripts/nightcity.py service) starts with the Startup screen; after a
@@ -134,8 +137,11 @@
             <param name="interval" value="nc.shows.interval"/>
             <param name="follow" value="String.IsEmpty(Skin.String(nc.shows.interval))"/>
         </include>
-        <!-- the album spotlight of the Music page, only while music is in the library -->
-        <include content="SpotlightList">
+        <!-- the album spotlight of the Music page, only while music is in the library. Its lists
+             are built only then: Kodi refills a list after a scan only for the kinds it already
+             holds, and Home opened again (nightcity.py home_library) builds them anew only when
+             an include condition changed -->
+        <include content="SpotlightList" condition="Library.HasContent(music)">
             <param name="id" value="9002"/>
             <param name="content" value="special://skin/playlists/MusicSpotlight.xsp"/>
             <param name="target" value="music"/>
@@ -149,7 +155,7 @@
             <param name="back" value="9953"/>
             <param name="interval" value="SpotlightInterval"/>
         </include>
-        <include>MusicSlotLoaders</include>
+        <include condition="Library.HasContent(music)">MusicSlotLoaders</include>
         <include>MusicvideosSlotLoaders</include>
         <include>HomeSlotLoaders</include>
         <include>MoviesSlotLoaders</include>
@@ -245,7 +251,7 @@
             <param name="id" value="9810"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),music)"/>
             <param name="up" value="9850"/>
-            <include content="MusicSlots">
+            <include content="MusicSlots" condition="Library.HasContent(music)">
                 <param name="up" value="9850"/>
             </include>
         </include>

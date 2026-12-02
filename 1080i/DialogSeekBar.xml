@@ -9,7 +9,10 @@
     <zorder>0</zorder>
     <visible>Window.IsActive(fullscreenvideo)</visible>
     <visible>!Window.IsActive(sliderdialog)</visible>
-    <visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Player.ShowTime | Window.IsActive(fullscreeninfo) | Window.IsActive(videoosd) | Window.IsActive(1141) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric)</visible>
+    <visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Player.ShowTime | Window.IsActive(fullscreeninfo) | Window.IsActive(videoosd) | Window.IsActive(1141) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric) | $EXP[SeekUndo]</visible>
+    <!-- the OSD left with the chapter panel: its plot and title stay hidden until this dialog,
+         closing after the OSD, is gone (OSDChaptersShown, Includes_Player.xml) -->
+    <onunload>ClearProperty(nc.osd.leave,home)</onunload>
     <animation effect="fade" time="150">WindowOpen</animation>
     <!-- closing is the opening backwards: what plays (PlayerFade) fades out first, the controls
          and the seek line PlayerFadeStep later; 300 ms in all, as Kodi drops keys while the OSD
@@ -51,7 +54,7 @@
                 <font>font_num</font>
                 <textcolor>text_dim</textcolor>
                 <label>-$INFO[Player.TimeRemaining]</label>
-                <visible>!Window.IsVisible(videoosd) + !Window.IsActive(fullscreeninfo)</visible>
+                <visible>!Window.IsVisible(videoosd) + !Window.IsVisible(fullscreeninfo)</visible>
             </control>
         </control>
         <!-- over the bare video the player keys (scripts/nightcity.py PLAYER_KEYS): "↓ controls
@@ -59,7 +62,97 @@
         <include content="LevelHint">
             <param name="id" value="490"/>
             <param name="label" value="$VAR[HintSeekBar]"/>
-            <param name="visible" value="!Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)"/>
+            <param name="visible" value="!$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)"/>
         </include>
+        <!-- in its place after a jump: Back goes back (SeekUndo, Includes_Player.xml). Brighter
+             than a hint and shown with the hints switched off too: it says what Back does now.
+             The bar below stands full until the video plays again (nc.undo.wait), then runs out
+             in the seconds set (nc.undo.secs, UndoCountdown in Includes_Player.xml); each start
+             shows the other running bar (nc.undo.n odd or even), whose shrink starts anew -->
+        <control type="group" id="491">
+            <top>1030</top>
+            <visible>$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)</visible>
+            <include content="LevelHintFade">
+                <param name="animate" value="true"/>
+            </include>
+            <control type="label">
+                <width>1920</width>
+                <height>36</height>
+                <align>center</align>
+                <textcolor>text</textcolor>
+                <include>LevelHintText</include>
+                <include content="LookLabelCase">
+                    <param name="text" value="[COLOR accent]$LOCALIZE[31762][/COLOR] $LOCALIZE[31812]"/>
+                </include>
+            </control>
+            <include content="UndoCountdown">
+                <param name="secs" value="1"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),1)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="2"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),2)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="3"/>
+                <param name="when" value="[String.IsEqual(Skin.String(nc.undo.secs),3) | String.IsEmpty(Skin.String(nc.undo.secs))]"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="4"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),4)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="5"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),5)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="6"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),6)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="7"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),7)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="8"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),8)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="9"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),9)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="10"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),10)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="11"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),11)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="12"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),12)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="13"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),13)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="14"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),14)"/>
+            </include>
+            <include content="UndoCountdown">
+                <param name="secs" value="15"/>
+                <param name="when" value="String.IsEqual(Skin.String(nc.undo.secs),15)"/>
+            </include>
+            <control type="image">
+                <left>840</left>
+                <top>38</top>
+                <width>240</width>
+                <height>3</height>
+                <texture colordiffuse="accent">ui/white.png</texture>
+                <visible>!String.IsEmpty(Window(Home).Property(nc.undo.wait))</visible>
+            </control>
+        </control>
     </controls>
 </window>

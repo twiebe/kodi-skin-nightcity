@@ -194,6 +194,7 @@
         <value condition="Control.HasFocus(9006)">$LOCALIZE[31364]</value>
         <value condition="Control.HasFocus(713)">$LOCALIZE[31366]</value>
         <value condition="Control.HasFocus(714)">$LOCALIZE[31368]</value>
+        <value condition="Control.HasFocus(715)">$LOCALIZE[31814]</value>
         <value condition="Control.HasFocus(911) | Control.HasFocus(9008)">$LOCALIZE[31729]</value>
         <value condition="Control.HasFocus(912)">$LOCALIZE[31731]</value>
         <value condition="Control.HasFocus(913)">$LOCALIZE[31741]</value>
@@ -234,6 +235,16 @@
     </variable>
     <variable name="OsdHideValueColor">
         <value condition="Control.HasFocus(712)">focus_text</value>
+        <value>text_dim</value>
+    </variable>
+    <!-- the undo slider (SkinSettings.xml 715): off, or seconds; 3 s until it was moved -->
+    <variable name="UndoSecsLabel">
+        <value condition="String.IsEqual(Skin.String(nc.undo.secs),0)">$LOCALIZE[351]</value>
+        <value condition="!String.IsEmpty(Skin.String(nc.undo.secs))">$INFO[Skin.String(nc.undo.secs)] s</value>
+        <value>3 s</value>
+    </variable>
+    <variable name="UndoSecsValueColor">
+        <value condition="Control.HasFocus(715)">focus_text</value>
         <value>text_dim</value>
     </variable>
     <variable name="OsdHideNibColor">
@@ -1118,16 +1129,28 @@
         <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$LOCALIZE[557]</value>
         <value>$LOCALIZE[31124]</value>
     </variable>
-    <variable name="InfoKicker">
-        <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$INFO[ListItem.Artist]</value>
-        <value>$INFO[ListItem.Genre]</value>
-    </variable>
     <variable name="InfoPath">
+        <value condition="$EXP[InfoForeignEpisode]">$LOCALIZE[31031] [COLOR state_text]·[/COLOR] $INFO[ListItem.TVShowTitle] [COLOR state_text]·[/COLOR] $VAR[InfoOwnSeasonNum] $VAR[InfoOwnEpisodeNum]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode)">$LOCALIZE[31031] [COLOR state_text]·[/COLOR] $INFO[ListItem.TVShowTitle] [COLOR state_text]·[/COLOR] $VAR[InfoSeasonNum] $VAR[InfoEpisodeNum]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[31031] [COLOR state_text]·[/COLOR] $INFO[ListItem.Title]</value>
         <value condition="String.IsEqual(ListItem.Property(tmdb_type),person)">$LOCALIZE[31302] [COLOR state_text]·[/COLOR] $INFO[ListItem.Label]</value>
         <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$LOCALIZE[31482] [COLOR state_text]·[/COLOR] $INFO[ListItem.Title]</value>
         <value>$LOCALIZE[31030] [COLOR state_text]·[/COLOR] $INFO[ListItem.Title]</value>
+    </variable>
+    <!-- the head of a page of the item itself (InfoOwnHead): an add-on's episode names its show,
+         season and episode, a music video its artist, a movie or show its genres -->
+    <variable name="InfoOwnKicker">
+        <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$INFO[ListItem.Artist]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle] · $LOCALIZE[31131] $INFO[ListItem.Season] · $LOCALIZE[31132] $INFO[ListItem.Episode]</value>
+        <value>$INFO[ListItem.Genre]</value>
+    </variable>
+    <variable name="InfoOwnSeasonNum">
+        <value condition="Integer.IsLess(ListItem.Season,10)">S0$INFO[ListItem.Season]</value>
+        <value>S$INFO[ListItem.Season]</value>
+    </variable>
+    <variable name="InfoOwnEpisodeNum">
+        <value condition="Integer.IsLess(ListItem.Episode,10)">E0$INFO[ListItem.Episode]</value>
+        <value>E$INFO[ListItem.Episode]</value>
     </variable>
     <!-- S01 / E05 of the episode shown in the head -->
     <variable name="InfoSeasonNum">

@@ -341,7 +341,7 @@ def test_seek_bar_hint():
     on: "↓ controls   OK play". The OSD and the stats dialog bring their own keys."""
     key, label, top, visible = _hint('DialogSeekBar.xml', '490')
     assert (key, label, top) == ('↓', '$VAR[HintSeekBar]', BOTTOM)
-    assert visible == '!Window.IsVisible(videoosd) + !Window.IsActive(playerprocessinfo)'
+    assert visible == '!$EXP[SeekUndo] + !Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)'
     variables = (ROOT / '1080i' / 'Variables.xml').read_text(encoding='utf-8')
     assert ('<value condition="Player.Paused">$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31732]</value>\n'
             '        <value>$LOCALIZE[31478]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31733]</value>') in variables
@@ -359,7 +359,7 @@ def test_osd_hint():
     key, label, top, visible = _hint('VideoOSD.xml', '690')
     assert (key, label, top) == ('↓', '$LOCALIZE[31702]', BOTTOM)
     assert _string('31702') == 'cast & crew' and _string('31702', 'de_de') == 'Besetzung & Crew'
-    assert visible == '!Window.IsActive(1141) + [{}] + {}'.format(CAST, ' + '.join('!Control.HasFocus({})'.format(b) for b in TRACK_BUTTONS))
+    assert visible == '!$EXP[OSDCastShown] + [{}] + {}'.format(CAST, ' + '.join('!Control.HasFocus({})'.format(b) for b in TRACK_BUTTONS))
     assert '693' not in _controls('VideoOSD.xml')  # no hint of the panels' own
     controls = _controls('VideoOSD.xml')
     for row in ('600', '620'):
@@ -387,11 +387,11 @@ def test_osd_hint_on_subtitles_audio_and_video():
     focus = '[' + ' | '.join('Control.HasFocus({})'.format(b) for b in TRACK_BUTTONS) + ']'
     key, label, top, visible = _hint('VideoOSD.xml', '691')
     assert (key, label, top) == ('↓', '$VAR[HintTrackSettings]', BOTTOM)
-    assert visible == '!Window.IsActive(1141) + [{}] + {}'.format(CAST, focus)
+    assert visible == '!$EXP[OSDCastShown] + [{}] + {}'.format(CAST, focus)
     assert _variable('HintTrackSettings') == [(None, '$LOCALIZE[31702]   [COLOR state_text]OK[/COLOR] $LOCALIZE[31139]')]
     key, label, top, visible = _hint('VideoOSD.xml', '692')
     assert (key, label, top) == (OK, '$LOCALIZE[31139]', BOTTOM)
-    assert visible == '!Window.IsActive(1141) + ![{}] + {}'.format(CAST, focus)
+    assert visible == '!$EXP[OSDCastShown] + ![{}] + {}'.format(CAST, focus)
     assert _string('31139') == 'all settings'
 
 
@@ -701,6 +701,6 @@ def test_osd_up_hint_on_the_play_controls():
     edge names what plays; not on the buttons whose Up opens a panel, nor over the cast row."""
     key, label, top, visible = _hint('VideoOSD.xml', '695')
     assert (key, label, top) == ('↑', '$VAR[HintOsdUp]', '140')
-    assert visible == ('!Window.IsActive(1141) + !Window.IsVisible(videobookmarks) + '
+    assert visible == ('!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + '
                        '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]')
     assert [v for _, v in _variable('HintOsdUp')] == ['$LOCALIZE[20338]', '$LOCALIZE[20359]', '$LOCALIZE[31055]']

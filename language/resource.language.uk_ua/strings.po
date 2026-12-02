@@ -792,16 +792,16 @@ msgid "Free slot. OK picks a section from the catalogue."
 msgstr "Вільне місце. OK вибирає розділ із каталогу."
 
 msgctxt "#31255"
-msgid "Large artwork with title and plot, in random order. OK or Right picks the source."
-msgstr "Великі зображення з назвою і сюжетом у випадковому порядку. OK або Вправо вибирає джерело."
+msgid "Large artwork with title and plot, in random order."
+msgstr "Великі зображення з назвою і сюжетом у випадковому порядку."
 
 msgctxt "#31256"
 msgid "No spotlight: the page starts with the first row."
 msgstr "Без вітрини: сторінка починається з першого ряду."
 
 msgctxt "#31257"
-msgid "How often the spotlight moves on by itself. OK or Right: 10, 15, 30, 60 s or still (then only by hand)."
-msgstr "Як часто вітрина змінюється сама. OK або Вправо: 10, 15, 30, 60 с або без зміни (тоді лише вручну)."
+msgid "How often the spotlight moves on by itself. Still: only by hand."
+msgstr "Як часто вітрина змінюється сама. Без зміни: лише вручну."
 
 msgctxt "#31258"
 msgid "Home and movies show the same spotlight, so they share this setting."
@@ -948,8 +948,8 @@ msgid "Hide after"
 msgstr "Сховати через"
 
 msgctxt "#31363"
-msgid "Time without a key press before the player controls close, 3 to 30 seconds. OK takes the slider, left and right move it, OK lets go."
-msgstr "Час без натискання кнопок до закриття керування програвачем, від 3 до 30 секунд. OK бере повзунок, вліво і вправо рухають його, OK відпускає."
+msgid "Time without a key press before the player controls close, 3 to 30 seconds."
+msgstr "Час без натискання кнопок до закриття керування програвачем, від 3 до 30 секунд."
 
 msgctxt "#31364"
 msgid "The video player: its controls and what it shows while they are up."
@@ -1646,3 +1646,15 @@ msgstr "пропустити анонс"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "пропустити рекламу"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "скасувати перехід"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Скасувати перехід кнопкою Назад"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
+msgstr "Після переходу у відео (розділ, великий крок, перемотка) Назад повертає туди, звідки він почався, протягом цього часу після відновлення відтворення. Вимк.: Назад одразу зупиняє відео."

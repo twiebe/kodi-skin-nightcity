@@ -238,8 +238,8 @@ def test_chapters_button_opens_the_chapter_panel():
     assert '"#31056"' not in text
     # the rows stay under the panel, the cast row replaces them
     for cid in ('600', '620'):
-        assert osd[cid].findtext('visible') == '!Window.IsActive(1141)', cid
-    assert osd['650'].findtext('visible') == '!Window.IsActive(1141) + !Window.IsActive(videobookmarks)'
+        assert osd[cid].findtext('visible') == '!$EXP[OSDCastShown]', cid
+    assert osd['650'].findtext('visible') == '!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown]'
     for path in (ROOT / '1080i').glob('*.xml'):
         assert 'nc.chapters.panel' not in path.read_text(encoding='utf-8'), path.name
 
@@ -288,7 +288,8 @@ def test_chapter_panel_shows_with_the_focus_on_its_button():
     cast = 'VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)'
     assert actions('ondown')[:3] == [(cast, 'SetProperty(nc.osd.chapters,1,home)'),
                                      (cast, 'Dialog.Close(videobookmarks,true)'), (cast, 'ActivateWindow(1141)')]
-    assert actions('onback') == [('', 'Dialog.Close(videobookmarks,true)'), ('', 'Dialog.Close(videoosd)')]
+    assert actions('onback') == [('', 'SetProperty(nc.osd.leave,1,home)'), ('', 'Dialog.Close(videobookmarks,true)'),
+                                 ('', 'Dialog.Close(videoosd)')]
     unloads = [(o.get('condition'), o.text) for o in load('Custom_1141_OSDCast.xml').findall('onunload')]
     assert unloads[0] == ('!String.IsEmpty(Window(Home).Property(nc.osd.chapters)) + String.IsEmpty(Window(Home).Property(nc.osd.ret))'
                           ' + Window.IsActive(videoosd)', 'ActivateWindow(videobookmarks)')
@@ -422,6 +423,6 @@ def test_stats_show_in_the_osd_while_their_button_has_the_focus():
     """As a track panel: the focus on stats shows them, Left or Right off it hides them; the
     dialog is the same panel."""
     osd = (ROOT / '1080i' / 'VideoOSD.xml').read_text(encoding='utf-8')
-    assert '<visible>Control.HasFocus(609)</visible>\n            <include>StatsForNerds</include>' in osd
+    assert '<visible>Control.HasFocus(609) + !$EXP[OSDCastShown]</visible>\n            <include>StatsForNerds</include>' in osd
     dialog = (ROOT / '1080i' / 'DialogPlayerProcessInfo.xml').read_text(encoding='utf-8')
     assert '<include>StatsForNerds</include>' in dialog

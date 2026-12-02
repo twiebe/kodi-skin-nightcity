@@ -8,6 +8,7 @@ builds it (tests/static/navigation.py) and ask Kodi for them.
 """
 import json
 import pathlib
+import re
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -55,7 +56,16 @@ def _visible_of(cid):
     while control is not None:
         parts += ['[{}]'.format(v.text) for v in control.findall('visible')]
         control = parents.get(control)
-    return ' + '.join(parts)
+    return _spelled(' + '.join(parts))
+
+
+def _spelled(condition):
+    """CONDITION with the info page's expressions spelled out: JSON-RPC knows no skin expression."""
+    expressions = {e.get('name'): e.text for e in ET.parse(navigation.LAYOUT / 'Includes_Info.xml').iter('expression')
+                   if e.get('name', '').startswith('Info')}
+    for _ in range(3):
+        condition = re.sub(r'\$EXP\[(Info\w+)\]', lambda m: '[' + expressions[m.group(1)] + ']', condition)
+    return condition
 
 
 def _shown(condition):

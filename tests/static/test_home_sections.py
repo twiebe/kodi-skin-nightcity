@@ -315,9 +315,23 @@ def test_home_notes_what_it_was_built_with():
     (scripts/nightcity.py home_library)."""
     window = load('Home.xml')
     onloads = [(o.get('condition'), o.text) for o in window.findall('onload')]
-    for kind in ('movies', 'tvshows'):
+    for kind in ('movies', 'tvshows', 'music'):
         assert ('Library.HasContent({})'.format(kind), 'SetProperty(nc.built.{},1,home)'.format(kind)) in onloads
         assert ('!Library.HasContent({})'.format(kind), 'ClearProperty(nc.built.{},home)'.format(kind)) in onloads
+
+
+def test_music_lists_are_built_only_with_music():
+    """Kodi refills a list after a library scan only for the kinds it already holds, and opening
+    Home again builds it anew only when one of its include conditions changed. So the lists of the
+    Music page come with the library's first albums: Home opened again (nightcity.py home_library)
+    builds them anew, not left empty as they loaded."""
+    root = parse(ROOT / '1080i' / 'Home.xml')
+    includes = {(i.get('content') or i.text, i.get('condition')) for i in root.iter('include')}
+    for name in ('MusicSlotLoaders', 'MusicSlots'):
+        assert (name, 'Library.HasContent(music)') in includes
+    spotlight = next(i for i in root.iter('include')
+                     if any(p.get('name') == 'id' and p.get('value') == '9002' for p in i.findall('param')))
+    assert spotlight.get('condition') == 'Library.HasContent(music)'
 
 
 def test_an_empty_page_says_so():
@@ -623,13 +637,13 @@ def test_main_menu_category_switches_the_fonts_for_all_languages():
     assert switch.findtext('visible') == '$EXP[LookAllScripts]'
     assert [switch.findtext(d) for d in ('onup', 'onleft')] == ['607', '9005']
     assert [(o.get('condition'), o.text) for o in switch.findall('ondown')] == \
-           [('Control.IsVisible(605)', '605'), ('!Control.IsVisible(605)', 'noop')]
+           [('Control.IsVisible(605)', '605'), ('!Control.IsVisible(605)', '510')]  # wraps to the first row
     assert form.get('type') == 'button'
     assert form.findtext('label') == '$LOCALIZE[31810]'
     assert form.findtext('label2') == '$VAR[HanFormLabel]'
     assert form.findtext('onclick') == 'NotifyAll(nightcity,han_form)'
     assert form.findtext('visible') == '$EXP[LookAllScripts] + ' + ALL_LANGUAGES_ON
-    assert [form.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['604', 'noop', '9005']
+    assert [form.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['604', '510', '9005']
     ids = {fs.get('id') for fs in parse(ROOT / '1080i' / 'Font.xml').iter('fontset')}
     assert {'Nightcity all languages JP', 'Nightcity all languages SC', 'Nightcity all languages TC'} <= ids
 

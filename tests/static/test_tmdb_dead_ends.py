@@ -22,6 +22,9 @@ KINDS = {
     'tmdb movie': dict(dbtype='movie', tmdb_type='movie'),
     'tmdb show': dict(dbtype='tvshow', tmdb_type='tv'),
     'person': dict(dbtype='video', tmdb_type='person'),
+    # an add-on's episode without a library copy (nc.info.own): the season and episode lists
+    # keep the page before, hidden
+    'add-on episode': dict(dbtype='episode', own=True),
 }
 LOADS = ('items', 'updating', 'empty')
 # infobools of the play and resume buttons and of Kodi's own cast list on an episode page
@@ -43,20 +46,23 @@ EXTRA = {
 
 def _info_states():
     for kind, item in KINDS.items():
+        item = dict(item)
+        own = item.pop('own', False)
         person = item.get('tmdb_type') == 'person'
         tabs = ('', 'movies', 'tv', 'crew') if person else ('', 'cast', 'crew')
         episode = item['dbtype'] == 'episode'
         # a person page only opens in a chain
-        chains = ('True',) if person else ('', 'True')
+        chains = ('True',) if person else ('',) if own else ('', 'True')
         # the credits list of the other kind of page is hidden but keeps the items of the page
         # before (a page opens in the same dialog): Container(5500).NumItems on a person page
         for credits, other, kodi_cast, tab, chain in itertools.product(
                 LOADS, ('stale', 'empty'), ('items', 'empty'), tabs, chains):
             containers = {'5510' if person else '5500': credits, '5500' if person else '5510': other,
-                          '50': kodi_cast, '5901': 'empty', '5100': 'items' if episode else 'empty',
-                          '5200': 'items' if episode else 'empty'}
-            props = {'nc.info.tab': tab, 'TMDbHelper.Instance': chain,
-                     'nc.info.ep.query': 'season=1&episode=1' if episode else ''}
+                          '50': kodi_cast, '5901': 'empty',
+                          '5100': 'stale' if own else 'items' if episode else 'empty',
+                          '5200': 'stale' if own else 'items' if episode else 'empty'}
+            props = {'nc.info.tab': tab, 'TMDbHelper.Instance': chain, 'nc.info.own': '1' if own else '',
+                     'nc.info.ep.query': 'season=1&episode=1' if episode and not own else ''}
             yield '{} {} other {} {} {} {}'.format(kind, credits, other, kodi_cast, tab or '-', chain or '-'), \
                 State(containers=containers, props=props, extra=EXTRA, **item)
 

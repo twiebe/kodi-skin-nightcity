@@ -4219,7 +4219,7 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">SetProperty(nc.hp.grab,home.11)</onup>
                 <onup>231</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">232</ondown>
-                <ondown>232</ondown>
+                <ondown>211</ondown>
             </control>
         </control>
     </include>
@@ -5056,7 +5056,7 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">SetProperty(nc.hp.grab,movies.11)</onup>
                 <onup>331</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">332</ondown>
-                <ondown>332</ondown>
+                <ondown>311</ondown>
             </control>
         </control>
     </include>
@@ -5869,7 +5869,7 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">SetProperty(nc.hp.grab,shows.11)</onup>
                 <onup>431</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">432</ondown>
-                <ondown>432</ondown>
+                <ondown>411</ondown>
             </control>
         </control>
     </include>

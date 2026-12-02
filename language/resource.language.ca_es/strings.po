@@ -792,16 +792,16 @@ msgid "Free slot. OK picks a section from the catalogue."
 msgstr "Posició lliure. OK tria una secció del catàleg."
 
 msgctxt "#31255"
-msgid "Large artwork with title and plot, in random order. OK or Right picks the source."
-msgstr "Imatges grans amb títol i trama, en ordre aleatori. OK o Dreta tria la font."
+msgid "Large artwork with title and plot, in random order."
+msgstr "Imatges grans amb títol i trama, en ordre aleatori."
 
 msgctxt "#31256"
 msgid "No spotlight: the page starts with the first row."
 msgstr "Sense destacat: la pàgina comença amb la primera fila."
 
 msgctxt "#31257"
-msgid "How often the spotlight moves on by itself. OK or Right: 10, 15, 30, 60 s or still (then only by hand)."
-msgstr "Cada quant canvia el destacat tot sol. OK o Dreta: 10, 15, 30, 60 s o fix (llavors només a mà)."
+msgid "How often the spotlight moves on by itself. Still: only by hand."
+msgstr "Cada quant canvia el destacat tot sol. Fix: només a mà."
 
 msgctxt "#31258"
 msgid "Home and movies show the same spotlight, so they share this setting."
@@ -948,8 +948,8 @@ msgid "Hide after"
 msgstr "Amaga després de"
 
 msgctxt "#31363"
-msgid "Time without a key press before the player controls close, 3 to 30 seconds. OK takes the slider, left and right move it, OK lets go."
-msgstr "Temps sense prémer cap tecla abans que es tanquin els controls del reproductor, de 3 a 30 segons. OK agafa el control lliscant, esquerra i dreta el mouen, OK el deixa anar."
+msgid "Time without a key press before the player controls close, 3 to 30 seconds."
+msgstr "Temps sense prémer cap tecla abans que es tanquin els controls del reproductor, de 3 a 30 segons."
 
 msgctxt "#31364"
 msgid "The video player: its controls and what it shows while they are up."
@@ -1646,3 +1646,15 @@ msgstr "omet l'avançament"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "omet l'anunci"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "desfés el salt"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Desfés un salt amb Enrere"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
+msgstr "Després d'un salt al vídeo (un capítol, un pas gran, una cerca) Enrere torna on va començar, durant aquest temps un cop el vídeo torna a reproduir-se. Desactivat: Enrere atura el vídeo de seguida."

@@ -254,8 +254,8 @@ def test_episode_info_page_points_tmdb_helper_at_its_episode_list():
     episode's page the focused episode of the list (5100), on any other none (the property
     stays on the window from one page to the next)."""
     onloads = [(o.get('condition'), o.text) for o in parse(SKIN / 'DialogVideoInfo.xml').findall('onload')]
-    assert ('String.IsEqual(ListItem.DBType,episode)', 'SetProperty(TMDbHelper.WidgetContainer,5100)') in onloads
-    assert ('!String.IsEqual(ListItem.DBType,episode)', 'ClearProperty(TMDbHelper.WidgetContainer)') in onloads
+    assert ('$EXP[InfoEpisodeLists]', 'SetProperty(TMDbHelper.WidgetContainer,5100)') in onloads
+    assert ('!$EXP[InfoEpisodeLists]', 'ClearProperty(TMDbHelper.WidgetContainer)') in onloads
 
 
 def test_episode_head_reads_the_ratings_kept_for_the_focused_episode():

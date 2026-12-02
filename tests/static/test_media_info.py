@@ -23,11 +23,11 @@ def _variable(name):
 
 def _head(episode):
     """The movie or episode head of the info page, expanded."""
-    want = 'String.IsEqual(ListItem.DBType,episode)'
+    want = '$EXP[InfoEpisodeLists]' if episode else '$EXP[InfoOwnHead]'
     for group in navigation.load('DialogVideoInfo.xml').find('controls'):
         visible = group.findtext('visible') or ''
         plot = [c for c in group.iter('control') if '.Plot]' in (c.findtext('label') or '')]
-        if plot and (visible == want if episode else visible.startswith('!' + want + ' +')):
+        if plot and visible == want:
             return group
     raise AssertionError('no head')
 

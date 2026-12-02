@@ -792,16 +792,16 @@ msgid "Free slot. OK picks a section from the catalogue."
 msgstr "空位置。按 OK 从目录中选择区块。"
 
 msgctxt "#31255"
-msgid "Large artwork with title and plot, in random order. OK or Right picks the source."
-msgstr "带标题和剧情的大幅图片，随机顺序。按 OK 或右键选择来源。"
+msgid "Large artwork with title and plot, in random order."
+msgstr "带标题和剧情的大幅图片，随机顺序。"
 
 msgctxt "#31256"
 msgid "No spotlight: the page starts with the first row."
 msgstr "无精选：页面从第一行开始。"
 
 msgctxt "#31257"
-msgid "How often the spotlight moves on by itself. OK or Right: 10, 15, 30, 60 s or still (then only by hand)."
-msgstr "精选自动切换的间隔。OK 或右键：10、15、30、60 秒或固定（此时只能手动切换）。"
+msgid "How often the spotlight moves on by itself. Still: only by hand."
+msgstr "精选自动切换的间隔。固定：只能手动切换。"
 
 msgctxt "#31258"
 msgid "Home and movies show the same spotlight, so they share this setting."
@@ -948,8 +948,8 @@ msgid "Hide after"
 msgstr "隐藏时间"
 
 msgctxt "#31363"
-msgid "Time without a key press before the player controls close, 3 to 30 seconds. OK takes the slider, left and right move it, OK lets go."
-msgstr "播放器控制栏关闭前无按键的时间，3 到 30 秒。按 OK 抓住滑块，左右移动，再按 OK 放开。"
+msgid "Time without a key press before the player controls close, 3 to 30 seconds."
+msgstr "播放器控制栏关闭前无按键的时间，3 到 30 秒。"
 
 msgctxt "#31364"
 msgid "The video player: its controls and what it shows while they are up."
@@ -1646,3 +1646,15 @@ msgstr "跳过预告"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "跳过广告"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "撤销跳转"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "用返回撤销跳转"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
+msgstr "在视频中跳转后（章节、大步跳转、快进快退），视频恢复播放后的这段时间内按返回可回到跳转前的位置。关闭：返回立即停止视频。"

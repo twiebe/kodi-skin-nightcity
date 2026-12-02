@@ -87,6 +87,16 @@ the zip carries the next version with a counter, `skin.nightcity-0.4.79~beta1.zi
 on the next build, which Kodi orders below the release. Build a new one after every change the
 user should see before the release.
 
+## Fades
+
+Something fading out keeps its look until it is gone. Kodi plays the fade on what the controls
+show in each frame, so whatever changes in it while it fades is seen: a bar back at full length,
+a label gone empty, a control that steps in for another. So when a state ends, clear only what
+the window's or group's own `<visible>` hangs on; leave the properties and skin strings that
+decide what is shown inside it as they are, and set them anew when it next comes up. Conditions
+of the controls inside do not repeat the condition the fade runs on.
+`tests/static/test_fade_content.py` checks that no Python function or action list clears both.
+
 ## Writing
 
 - Strings go to `language/resource.language.en_gb/strings.po` and, in the same order, to the 29

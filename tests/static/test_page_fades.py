@@ -317,5 +317,5 @@ def test_seek_line_keeps_its_osd_place_while_the_osd_fades_out():
                    if i.get('name') == 'PlayerDetails')
     slides = [a for a in details.iter('animation') if a.get('effect') == 'slide']
     assert [a.get('condition') for a in slides] == ['Window.IsVisible(videoosd)']
-    assert seekbar.count('Window.IsVisible(videoosd)') == 3
+    assert seekbar.count('Window.IsVisible(videoosd)') == 4  # 491, the undo of a jump, like 490
     assert seekbar.count('Window.IsActive(videoosd)') == 1

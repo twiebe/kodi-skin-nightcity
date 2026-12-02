@@ -792,16 +792,16 @@ msgid "Free slot. OK picks a section from the catalogue."
 msgstr "Slot kosong. OK memilih bagian dari katalog."
 
 msgctxt "#31255"
-msgid "Large artwork with title and plot, in random order. OK or Right picks the source."
-msgstr "Gambar besar dengan judul dan plot, dalam urutan acak. OK atau Kanan memilih sumber."
+msgid "Large artwork with title and plot, in random order."
+msgstr "Gambar besar dengan judul dan plot, dalam urutan acak."
 
 msgctxt "#31256"
 msgid "No spotlight: the page starts with the first row."
 msgstr "Tanpa sorotan: halaman dimulai dengan baris pertama."
 
 msgctxt "#31257"
-msgid "How often the spotlight moves on by itself. OK or Right: 10, 15, 30, 60 s or still (then only by hand)."
-msgstr "Seberapa sering sorotan berganti sendiri. OK atau Kanan: 10, 15, 30, 60 dtk atau diam (lalu hanya secara manual)."
+msgid "How often the spotlight moves on by itself. Still: only by hand."
+msgstr "Seberapa sering sorotan berganti sendiri. Diam: hanya secara manual."
 
 msgctxt "#31258"
 msgid "Home and movies show the same spotlight, so they share this setting."
@@ -948,8 +948,8 @@ msgid "Hide after"
 msgstr "Sembunyikan setelah"
 
 msgctxt "#31363"
-msgid "Time without a key press before the player controls close, 3 to 30 seconds. OK takes the slider, left and right move it, OK lets go."
-msgstr "Waktu tanpa tekan tombol sebelum kontrol pemutar menutup, 3 hingga 30 detik. OK memegang slider, kiri dan kanan menggesernya, OK melepasnya."
+msgid "Time without a key press before the player controls close, 3 to 30 seconds."
+msgstr "Waktu tanpa tekan tombol sebelum kontrol pemutar menutup, 3 hingga 30 detik."
 
 msgctxt "#31364"
 msgid "The video player: its controls and what it shows while they are up."
@@ -1646,3 +1646,15 @@ msgstr "lewati pratinjau"
 msgctxt "#31807"
 msgid "skip commercial"
 msgstr "lewati iklan"
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr "urungkan lompatan"
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr "Urungkan lompatan dengan Kembali"
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
+msgstr "Setelah lompatan dalam video (bab, langkah besar, pencarian) Kembali kembali ke tempat awalnya, selama ini setelah video diputar lagi. Mati: Kembali langsung menghentikan video."

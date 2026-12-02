@@ -899,7 +899,7 @@ def test_back_keymap_turns_previous_menu_into_back_on_info_pages():
     assert [w.tag for w in root] == ['movieinformation', 'videobookmarks', 'window1141', 'window1110', 'home', 'music',
                                      'fullscreenvideo'] + SETTINGS_WINDOWS
     keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('movieinformation') for key in device}
-    assert {k: v for k, v in keys.items() if not k[2]} == {
+    assert {k: v for k, v in keys.items() if not k[2] and 'play_key' not in v} == {
         ('keyboard', 'escape', None): 'Back', ('gamepad', 'back', None): 'Back', ('mouse', 'rightclick', None): 'Back'}
     name = nightcity.BACK_KEYMAP_NAME
     assert name < 'gen.xml' and name < 'keyboard.xml' and name != nightcity.HOME_KEYMAP_NAME
@@ -931,18 +931,49 @@ def test_back_keymap_long_back_in_the_player_rows(window):
     assert keys == ({**held, ('keyboard', 'escape', None): 'Back'} if window == 'videobookmarks' else held)
 
 
-def test_back_keymap_back_over_the_bare_video_stops_it():
-    """Leaving the video stops it: over the bare video (no OSD or other dialog in front, Kodi's
-    FullscreenVideo section) Back stops instead of leaving the video running behind the menus
-    (Kodi: Fullscreen on keyboards, Back on remotes). Back held stops as in Kodi. Tab
-    (Fullscreen) still leaves it running, and with the OSD or a row open their own sections
-    apply."""
+@pytest.mark.parametrize('window', ['home', 'movieinformation', 'window1110'])
+def test_play_key_starts_the_focused_title(window):
+    """OK shows, Play starts (DESIGN.md): on Home, info pages and the library window a remote's
+    Play (remote.xml: PlayPause), a keyboard's play/pause media key and P go to play_key, which
+    knows the key Kodi would have sent."""
     import xml.etree.ElementTree as ET
     root = ET.fromstring(nightcity.BACK_KEYMAP)
-    keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('fullscreenvideo') for key in device}
-    assert keys == {('keyboard', 'backspace', None): 'Stop', ('keyboard', 'browser_back', None): 'Stop',
-                    ('keyboard', 'escape', None): 'Stop', ('keyboard', 'escape', 'longpress'): 'Stop',
-                    ('remote', 'back', None): 'Stop'}
+    keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find(window) for key in device
+            if 'play_key' in key.text}
+    assert keys == {('keyboard', 'p', None): 'NotifyAll(nightcity,play_key:play)',
+                    ('keyboard', 'play_pause', None): 'NotifyAll(nightcity,play_key:playpause)',
+                    ('remote', 'play', None): 'NotifyAll(nightcity,play_key:playpause)'}
+    assert nightcity.COMMANDS['play_key'] is nightcity.play_key
+    assert set(nightcity.KODI_PLAY_ACTIONS) == {'play', 'playpause'}
+
+
+def test_play_key_keeps_the_keys_over_the_video():
+    """The player's own sections keep Kodi's play/pause: only cards and info pages take them."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(nightcity.back_keymap(True))
+    taken = {w.tag for w in root if any('play_key' in (key.text or '') for device in w for key in device)}
+    assert taken == set(nightcity.PLAY_KEY_WINDOWS)
+
+
+@pytest.mark.parametrize('item, choice', [
+    (('movie', '7', 'videodb://movies/titles/7', False), ('play', 'movie', 7)),
+    (('episode', '12', '/media/e.mkv', False), ('play', 'episode', 12)),
+    (('tvshow', '3', 'videodb://tvshows/titles/3/', True), ('next', 'tvshow', 3)),
+    (('season', '5', 'videodb://tvshows/titles/3/1/', True), ('next', 'season', 5)),
+    # no library copy: the file itself, a folder (a person, a set without an id) not
+    (('movie', '', 'plugin://plugin.video.themoviedb.helper/?info=play', False),
+     ('file', 'plugin://plugin.video.themoviedb.helper/?info=play')),
+    (('', '', 'plugin://plugin.video.jellyfin/?mode=play&id=1', False), ('file', 'plugin://plugin.video.jellyfin/?mode=play&id=1')),
+    (('', '', 'plugin://plugin.video.themoviedb.helper/?info=details&type=person', True), None),
+    (('set', '', 'videodb://movies/sets/2/', True), None),
+    (('', '', '', False), None),
+])
+def test_play_key_choice(item, choice):
+    assert nightcity.play_key_choice(*item) == choice
+
+
+def test_play_key_quotes_the_path():
+    assert nightcity._quoted('plugin://x/?a="b"\\c') == '"plugin://x/?a=\\"b\\"\\\\c"'
 
 
 def test_ok_held_on_home_is_kodis():
@@ -1489,11 +1520,41 @@ def test_service_keeps_the_combo_row_current(monkeypatch):
 
 
 def test_home_is_outdated_when_a_spotlight_came_or_went():
-    built = {'movies': '1', 'tvshows': '1'}
-    assert not nightcity.home_outdated({'movies': True, 'tvshows': True}, built)
-    assert nightcity.home_outdated({'movies': False, 'tvshows': True}, built)
-    assert nightcity.home_outdated({'movies': True, 'tvshows': True}, {'movies': '1', 'tvshows': ''})
-    assert not nightcity.home_outdated({'movies': False, 'tvshows': False}, {})
+    built = {'movies': '1', 'tvshows': '1', 'music': '1'}
+    assert not nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, built)
+    assert nightcity.home_outdated({'movies': False, 'tvshows': True, 'music': True}, built)
+    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, {'movies': '1', 'tvshows': '', 'music': '1'})
+    assert not nightcity.home_outdated({'movies': False, 'tvshows': False, 'music': False}, {})
+    # the last albums gone, or the first ones come: the Music page was built for the other case
+    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': False}, built)
+    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, {'movies': '1', 'tvshows': '1'})
+
+
+def test_service_checks_home_after_a_music_scan(monkeypatch):
+    """A music scan or clean (Jellybear's music sync ends in an empty scan) checks Home, once the
+    burst is over; the combo row is of videos and stays."""
+    _, ran = _service_env(monkeypatch, [('xbmc', 'AudioLibrary.OnScanFinished'), ('xbmc', 'AudioLibrary.OnCleanFinished')])
+    monkeypatch.setattr(nightcity, 'COMBO_DELAY', 0.05)
+    monkeypatch.setitem(nightcity.COMMANDS, 'combo', lambda *a: ran.append(('combo',) + a))
+    monkeypatch.setitem(nightcity.COMMANDS, 'home_library', lambda *a: ran.append(('home_library',) + a))
+    nightcity.service()
+    import time
+    time.sleep(0.3)
+    nightcity.wait_for_commands()
+    assert sorted(ran) == [('combo',), ('home_library',)]  # the combo at the start only
+
+
+def test_service_opens_home_again_once_after_a_video_and_a_music_scan(monkeypatch):
+    """Videos and music synced together: one check of Home, not one per library."""
+    _, ran = _service_env(monkeypatch, [('xbmc', 'VideoLibrary.OnScanFinished'), ('xbmc', 'AudioLibrary.OnScanFinished')])
+    monkeypatch.setattr(nightcity, 'COMBO_DELAY', 0.05)
+    monkeypatch.setitem(nightcity.COMMANDS, 'combo', lambda *a: ran.append(('combo',) + a))
+    monkeypatch.setitem(nightcity.COMMANDS, 'home_library', lambda *a: ran.append(('home_library',) + a))
+    nightcity.service()
+    import time
+    time.sleep(0.3)
+    nightcity.wait_for_commands()
+    assert sorted(ran) == [('combo',), ('combo',), ('home_library',)]
 
 
 @pytest.mark.parametrize('has, shown, opened', [
@@ -1506,6 +1567,7 @@ def test_home_library_opens_home_again(monkeypatch, has, shown, opened):
     window = FakeWindow()
     window.getProperty = lambda key: window.props.get(key, '')
     window.props['nc.built.tvshows'] = '1'
+    window.props['nc.built.music'] = '1'
     calls = []
 
     def cond(condition):
@@ -3933,3 +3995,143 @@ def test_artist_cards_take_a_wide_picture_without_the_music_library():
                      (3, 'Plain', 'plain-thumb'), (4, 'Photo', 'plain-thumb'), (5, 'Nothing', '')]
     assert '/m/Local/' in folders and 'smb://nas/mv/' in folders
     assert len(nightcity.artist_cards(artists, videos, local, n=2)) == 2
+
+
+def _seek(time_ms, offset_ms):
+    def obj(ms):
+        sign = -1 if ms < 0 else 1
+        ms = abs(ms)
+        return {'hours': sign * (ms // 3600000), 'minutes': sign * (ms // 60000 % 60),
+                'seconds': sign * (ms // 1000 % 60), 'milliseconds': sign * (ms % 1000)}
+    return {'item': {}, 'player': {'playerid': 1, 'speed': 1, 'time': obj(time_ms), 'seekoffset': obj(offset_ms)}}
+
+
+@pytest.fixture
+def seek_state():
+    nightcity.SEEK_UNDO.update(seen=None, until=0.0, undoing=0.0)
+    yield
+    nightcity.SEEK_UNDO.update(seen=None, until=0.0, undoing=0.0)
+
+
+def test_seek_notice_arms_at_once_and_waits_for_the_video(seek_state):
+    """A jump arms undo at once; the countdown waits while the video caches or has not moved on
+    from where the jump landed, then runs 3 s."""
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0)   # 2:34 -> 12:34
+    assert home.props['nc.undo.time'] == '154.000'
+    assert home.props['nc.undo.wait'] == '1' and 'nc.undo.n' not in home.props
+    nightcity.seek_tick(home, 101.0, True, False, 750.0)         # the server is slow
+    nightcity.seek_tick(home, 104.0, False, False, 750.0)        # in, from the key frame before
+    nightcity.seek_tick(home, 104.5, False, False, 750.1)        # not playing yet
+    assert home.props['nc.undo.wait'] == '1'
+    nightcity.seek_tick(home, 105.0, False, False, 750.4)        # plays: the countdown starts
+    assert 'nc.undo.wait' not in home.props and home.props['nc.undo.n'] == '1'
+    nightcity.seek_tick(home, 107.9, False, False, 753.3)
+    assert home.props['nc.undo.time'] == '154.000'
+    nightcity.seek_tick(home, 108.0, False, False, 753.4)        # ran out
+    assert 'nc.undo.time' not in home.props
+    # the hint fades out on that alone: its bar keeps its look, not swapped for a full one
+    assert home.props['nc.undo.n'] == '1' and 'nc.undo.wait' not in home.props
+
+
+def test_a_run_of_jumps_keeps_its_start_and_restarts_the_countdown(seek_state):
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0)
+    nightcity.seek_tick(home, 100.2, False, False, 754.0)
+    nightcity.seek_tick(home, 100.5, False, False, 754.5)
+    nightcity.seek_notice(home, _seek(1354000, 600000), 102.0)  # one more within the countdown
+    assert home.props['nc.undo.time'] == '154.000' and home.props['nc.undo.wait'] == '1'
+    nightcity.seek_tick(home, 103.6, False, False, 1354.0)       # its countdown has not started
+    assert home.props['nc.undo.time'] == '154.000'
+    assert home.props['nc.undo.time'] == '154.000'
+    nightcity.seek_tick(home, 104.0, False, False, 1354.5)
+    assert home.props['nc.undo.n'] == '2'
+    nightcity.seek_tick(home, 107.0, False, False, 1357.5)
+    assert 'nc.undo.time' not in home.props
+    nightcity.seek_notice(home, _seek(4300000, 600000), 109.0)  # a new run
+    assert home.props['nc.undo.time'] == '3700.000'
+
+
+def test_seek_tick_counts_down_at_once_when_paused(seek_state):
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0)
+    nightcity.seek_tick(home, 100.1, False, True, 754.0)
+    assert 'nc.undo.wait' not in home.props
+
+
+def test_seek_notice_ignores_a_seek_to_nowhere(seek_state):
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(5000, 0), 100.0)
+    assert 'nc.undo.time' not in home.props
+    nightcity.seek_notice(home, _seek(2000, -9000), 100.0)  # before the start: from 0
+    assert home.props['nc.undo.time'] == '11.000'
+
+
+def test_seek_undo_goes_back_and_forgets_its_own_seek(monkeypatch, seek_state):
+    import types
+    home = FakeHome()
+    monkeypatch.setattr(nightcity, '_home', lambda: home)
+    seeks = []
+    fake = FakeXbmc(set(), {})
+    fake.Player = lambda: types.SimpleNamespace(seekTime=seeks.append)
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_now', lambda: 200.0)
+    nightcity.seek_notice(home, _seek(754000, 600000), 199.0)
+    nightcity.seek_undo()
+    assert seeks == [154.0]
+    assert 'nc.undo.time' not in home.props
+    nightcity.seek_notice(home, _seek(154000, -600000), 200.3)  # Kodi tells of the undo's seek
+    assert 'nc.undo.time' not in home.props
+    nightcity.seek_notice(home, _seek(754000, 600000), 201.0)   # the next jump arms again
+    assert home.props['nc.undo.time'] == '154.000'
+
+
+def test_seek_undo_is_forgotten_when_the_file_changes(seek_state):
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0)
+    nightcity.player_notice(home, 'Player.OnStop')
+    assert 'nc.undo.time' not in home.props
+
+
+def test_back_keymap_back_over_the_bare_video_asks_for_undo_first():
+    """Back over the bare video goes to the skin (Custom_1158_PlayerBack.xml): back to where a
+    jump started when one was less than 3 s ago, else Stop."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(nightcity.BACK_KEYMAP)
+    keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('fullscreenvideo') for key in device}
+    back = 'ActivateWindow(1158)'
+    assert keys == {('keyboard', 'backspace', None): back, ('keyboard', 'browser_back', None): back,
+                    ('keyboard', 'escape', None): back, ('keyboard', 'escape', 'longpress'): 'Stop',
+                    ('remote', 'back', None): back}
+
+
+@pytest.mark.parametrize('current, step, values', [
+    ('3', '1', (4, 25, 33)), ('3', '-1', (2, 12, 20)), ('1', '-1', (0, 0, 8)), ('0', '-1', (0, 0, 8)),
+    ('0', '1', (1, 6, 14)), ('15', '1', (15, 92, 100)),
+    # never set or broken: the default 3 s
+    ('', '0', (3, 18, 26)), ('abc', '0', (3, 18, 26)), ('99', '0', (15, 92, 100)),
+])
+def test_seek_undo_values(current, step, values):
+    """(seconds, the nib's span in percent) for the undo slider: off (0) and 1 to 15 s."""
+    assert nightcity.seek_undo_values(current, step) == values
+
+
+def test_seek_undo_secs_writes_the_skin_strings(monkeypatch):
+    fake = FakeXbmc(set(), {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.COMMANDS['undo_secs']('3', '-1')
+    assert fake.builtins == ['Skin.SetString(nc.undo.secs,2)', 'Skin.SetString(nc.undo.from,12)',
+                             'Skin.SetString(nc.undo.to,20)']
+
+
+def test_seek_undo_takes_the_setting(seek_state):
+    """Off: a jump arms nothing, Back stops. Else the countdown runs the seconds set."""
+    home = FakeHome()
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0, secs=0)
+    assert not home.props
+    nightcity.seek_notice(home, _seek(754000, 600000), 100.0, secs=10)
+    nightcity.seek_tick(home, 101.0, False, True, 750.0)
+    nightcity.seek_tick(home, 110.9, False, True, 750.0)
+    assert home.props['nc.undo.time'] == '154.000'
+    nightcity.seek_tick(home, 111.0, False, True, 750.0)
+    assert 'nc.undo.time' not in home.props

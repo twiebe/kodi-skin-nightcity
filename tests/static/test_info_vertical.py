@@ -10,6 +10,8 @@ from navigation import load
 
 SKIN = ROOT / '1080i'
 EPISODE = 'String.IsEqual(ListItem.DBType,episode)'
+# an episode page built on its season and episode lists: not an add-on's episode alone
+LISTS = '$EXP[InfoEpisodeLists]'
 FOCUSED_EP = 'Container(5100).ListItem.DBID'
 
 
@@ -52,7 +54,7 @@ def test_episode_rows_scroll_with_the_credits():
     assert rows.findtext('orientation') == 'vertical'
     assert 'String.IsEqual(ListItem.DBType,episode)' not in (rows.findtext('visible') or '')
     first = rows.findall('control')[0]
-    assert first.findtext('visible') == EPISODE
+    assert first.findtext('visible') == LISTS
     for cid in ('5200', '5100'):
         assert first.find('.//control[@id="{}"]'.format(cid)) is not None, cid
 
@@ -83,7 +85,7 @@ def test_down_from_the_episodes_opens_their_credits():
 
 def test_down_from_the_buttons_skips_the_credits_tabs():
     nav = _nav(9000, 'ondown')
-    assert nav[0] == ('String.IsEqual(ListItem.DBType,episode)', '5100')
+    assert nav[0] == (LISTS, '5100')
     assert nav[1:] == _credits('5510', '$INFO[System.CurrentControlId]', PERSON + ' + ') + \
         _credits('5500', '$INFO[System.CurrentControlId]', '!' + PERSON + ' + ') + [
         ('!' + PERSON + ' + !Control.IsVisible(5403)', '50')]
@@ -95,7 +97,7 @@ def test_up_from_the_credits_returns_to_the_episodes():
         # Kodi's own cast can sit below an empty tab row: up to the tabs first
         if cid == '50':
             assert nav.pop(0) == ('Control.IsVisible(5403)', '5520')
-        assert nav[0] == (EPISODE, '5100'), cid
+        assert nav[0] == (LISTS, '5100'), cid
         assert nav[-1] == ('', '9000'), cid
     # a list goes up to the tab it shows, not to the tab focused last time
     tab = 'String.IsEqual(Window(Home).Property(nc.info.tab),{})'
@@ -158,7 +160,7 @@ def test_kodi_cast_of_an_episode_only_for_the_opened_one():
     TMDb has none for it and that episode is selected."""
     visible = _control(5401).findtext('visible')
     assert '[!{} | [String.IsEqual({},ListItem.DBID) + String.IsEqual(Window(Home).Property(nc.info.ep.id),{})]]'.format(
-        EPISODE, FOCUSED_EP, FOCUSED_EP) in visible
+        LISTS, FOCUSED_EP, FOCUSED_EP) in visible
 
 
 def test_episode_person_click_returns_to_the_selected_episode():
@@ -183,4 +185,4 @@ def test_episode_hint_names_the_cast_row():
 def test_down_from_the_buttons_skips_the_season_tabs():
     """Like the cast and crew tabs: down lands on the episodes, the season tabs above them are
     reached with up from there."""
-    assert _nav(9000, 'ondown')[0] == ('String.IsEqual(ListItem.DBType,episode)', '5100')
+    assert _nav(9000, 'ondown')[0] == (LISTS, '5100')

@@ -792,7 +792,7 @@ msgid "Free slot. OK picks a section from the catalogue."
 msgstr ""
 
 msgctxt "#31255"
-msgid "Large artwork with title and plot, in random order. OK or Right picks the source."
+msgid "Large artwork with title and plot, in random order."
 msgstr ""
 
 msgctxt "#31256"
@@ -800,7 +800,7 @@ msgid "No spotlight: the page starts with the first row."
 msgstr ""
 
 msgctxt "#31257"
-msgid "How often the spotlight moves on by itself. OK or Right: 10, 15, 30, 60 s or still (then only by hand)."
+msgid "How often the spotlight moves on by itself. Still: only by hand."
 msgstr ""
 
 msgctxt "#31258"
@@ -950,7 +950,7 @@ msgid "Hide after"
 msgstr ""
 
 msgctxt "#31363"
-msgid "Time without a key press before the player controls close, 3 to 30 seconds. OK takes the slider, left and right move it, OK lets go."
+msgid "Time without a key press before the player controls close, 3 to 30 seconds."
 msgstr ""
 
 msgctxt "#31364"
@@ -1647,4 +1647,16 @@ msgstr ""
 
 msgctxt "#31807"
 msgid "skip commercial"
+msgstr ""
+
+msgctxt "#31812"
+msgid "undo jump"
+msgstr ""
+
+msgctxt "#31813"
+msgid "Undo a jump with Back"
+msgstr ""
+
+msgctxt "#31814"
+msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr ""
