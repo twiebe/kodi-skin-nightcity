@@ -174,6 +174,8 @@ def test_the_music_player_head_follows_the_head_grid():
     group = next(g for g in block.findall('control') if g.get('type') == 'group' and any(
         'mask_' in (t.get('diffuse') or '') for t in g.iter('texture')))
     assert offset(player, group)[0] == 64
+    kicker = next(c for c in block.iter('control') if c.get('id') == '9027')
+    assert offset(player, group)[1] == offset(player, kicker)[1] + CAP   # art top on the kicker's cap top
     masks = [i for i in group.iter('control') if i.get('type') == 'image'
              and any('mask_' in (t.get('diffuse') or '') for t in i.iter('texture'))]
     assert masks and all((i.findtext('width'), i.findtext('height')) == (str(ART), str(ART)) for i in masks)

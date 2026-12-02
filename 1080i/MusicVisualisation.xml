@@ -47,6 +47,7 @@
             <animation effect="slide" end="0,240" time="200" tween="quadratic" condition="!Window.IsActive(musicosd)">Conditional</animation>
             <control type="group">
                 <left>64</left>
+                <top>12</top>
                 <include content="CutCard">
                     <param name="width" value="290"/>
                     <param name="height" value="290"/>
