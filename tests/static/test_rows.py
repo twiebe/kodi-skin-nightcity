@@ -98,3 +98,27 @@ def test_the_first_home_tab_starts_at_the_page_edge():
             lead.append(int(next(p.get('value') for p in inc.findall('param') if p.get('name') == 'width')))
     assert lead == [44, 44, 44]
     assert left + sum(lead) - 20 * len(lead) + GLOW == 64
+
+
+SEARCH_GAP = 36  # the field's visual bottom to the RECENT heading, the page's gap between blocks
+
+
+def test_search_results_start_the_page_gap_under_the_recent_terms():
+    """The rows of the results do not hang on LookPageRowsTop (the other pages' rows): their
+    heading stands 36 under the recent terms, and 36 under the field with no terms (the group
+    around the rows slides up then)."""
+    root = load('Home.xml')
+    rows = next(c for c in root.iter('control') if c.get('id') == '9710')
+    assert rows.findtext('top').isdigit()  # not LookPageRowsTop
+    heading = next(c for c in next(g for g in root.iter('control') if g.get('id') == '9711').iter('control')
+                   if c.get('type') == 'label').findtext('top')
+    header = int(rows.findtext('top')) + int(heading)
+    terms = visual_box(root, '9750')
+    recent = next(c for c in root.iter('control') if c.get('id') == '9770')
+    terms_bottom = int(recent.findtext('top')) + int(recent.findtext('height'))
+    assert header - terms_bottom == SEARCH_GAP
+    wrapper = next(g for g in root.iter('control') if g.get('type') == 'group' and rows in list(g))
+    slide = next(a for a in wrapper.findall('animation') if a.get('type') == 'Conditional')
+    assert 'nc.search.recent.1' in slide.get('condition')
+    shift = int(slide.find('effect').get('end').split(',')[1])
+    assert header + shift - terms[3] == SEARCH_GAP

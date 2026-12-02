@@ -324,6 +324,11 @@ Controls side by side in one row are equally tall: a pill next to a field takes 
 height, and both share top and bottom edges. `PillButton` takes a `height` (default 74); the
 search page's Clear pill gives 84, the field's. `tests/static/test_rows.py` holds it.
 
+The search page's results start the page's gap of 36 under the last block above them: under the
+recent terms, or under the field when no terms are kept (the group around the rows slides up 114
+then). Their top is 498 in `Home.xml`, not `LookPageRowsTop`, which the other pages share.
+`tests/static/test_rows.py` holds it.
+
 A library's side column (the focused title, its art, its text and the menu of pills under them) has one
 left edge, the visual edge of the pills: the art, the text and the pills' frames start at 1431, in the
 video and the music library alike. A menu beside a list is pills, not rows with check boxes. Kodi's
