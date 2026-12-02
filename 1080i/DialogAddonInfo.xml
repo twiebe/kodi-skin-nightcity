@@ -118,12 +118,12 @@
                 <font>font_small</font>
                 <textoffsetx>30</textoffsetx>
                 <textcolor>text_dim</textcolor>
-                <focusedcolor>focus_text</focusedcolor>
+                <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
                 <!-- Kodi disables auto-update where the add-on can't have it: greyed like the pills -->
                 <disabledcolor>text_mute</disabledcolor>
-                <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+                <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
+                <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
                 <texturenofocus/>
-                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(13)"/></include>
                 <radiowidth>42</radiowidth>
                 <radioheight>32</radioheight>
                 <textureradioonfocus colordiffuse="focus_text">ui/check_on_pad.png</textureradioonfocus>

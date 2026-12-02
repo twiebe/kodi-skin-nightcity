@@ -522,10 +522,10 @@
             <aligny>center</aligny>
             <font>font_caps_small</font>
             <textcolor>text_dim</textcolor>
-            <focusedcolor>focus_text</focusedcolor>
-            <texturefocus border="22" colordiffuse="accent">ui/cut_btn_glow.png</texturefocus>
+            <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
+            <colordiffuse>$VAR[AccentFillColor]</colordiffuse>
+            <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
             <texturenofocus/>
-            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(9108)"/></include>
             <label>$VAR[MusicNowPlayingLabel]</label>
             <visible>Player.HasAudio</visible>
             <!-- Right (the grouplist) goes to the icon: Back there comes back here -->

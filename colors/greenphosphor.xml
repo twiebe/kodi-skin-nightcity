@@ -15,10 +15,11 @@
     <color name="text_dim">FF8FD9A3</color>
     <color name="text_mute">FF66B07C</color>
     <color name="accent">FF33FF66</color>
+    <color name="accent_dim">4D33FF66</color>
     <color name="accent2">FFFFB000</color>
     <color name="accent3">FFE6FF7A</color>
     <color name="focus">FF33FF66</color>
-    <color name="focus_dim">5933FF66</color>
+    <color name="focus_dim">4D33FF66</color>
     <color name="focus_text">FF030A05</color>
     <color name="glow">8033FF66</color>
     <color name="glitch_a">88FFB000</color>

@@ -534,20 +534,20 @@
                     <param name="button" value="$PARAM[play]"/>
                     <param name="label" value="$PARAM[playlabel]"/>
                     <param name="layer" value="SpotlightPillFill"/>
-                    <param name="textcolor" value="focus_text"/>
+                    <param name="textcolor" value="$VAR[FocusTextColor]"/>
                 </include>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[info]"/>
                     <param name="label" value="$LOCALIZE[31011]"/>
                     <param name="layer" value="SpotlightPillFill"/>
-                    <param name="textcolor" value="focus_text"/>
+                    <param name="textcolor" value="$VAR[FocusTextColor]"/>
                 </include>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[all]"/>
                     <param name="label" value="$PARAM[alllabel]"/>
                     <param name="layer" value="SpotlightPillFill"/>
                     <param name="visible" value="$PARAM[allvisible]"/>
-                    <param name="textcolor" value="focus_text"/>
+                    <param name="textcolor" value="$VAR[FocusTextColor]"/>
                 </include>
             </control>
         </definition>
@@ -564,7 +564,7 @@
         <param name="label"/>
         <param name="layer"/>
         <param name="color" default="border_dim"/>
-        <!-- the fills pass focus_text -->
+        <!-- the fills pass the focus's text colour (FocusTextColor) -->
         <param name="textcolor" default="text"/>
         <param name="visible" default="true"/>
         <definition>
@@ -599,7 +599,6 @@
         <definition>
             <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
             <include>LookButtonFillNoFocus</include>
-            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus($PARAM[button])"/></include>
         </definition>
     </include>
     <!-- Three small chevrons after the spotlight buttons, a step darker each to the right, like
@@ -1072,11 +1071,10 @@
                 <aligny>center</aligny>
                 <label>$VAR[SearchFieldLabel]</label>
                 <textcolor>text</textcolor>
-                <focusedcolor>focus_text</focusedcolor>
+                <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
                 <include content="LookButtonTextures">
                     <param name="color" value="accent"/>
                 </include>
-                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(9750)"/></include>
                 <onclick>NotifyAll(nightcity,search)</onclick>
                 <onup>9100</onup>
                 <!-- past the recent terms onto the results (DESIGN.md: a selector is skipped from

@@ -680,9 +680,10 @@
         <textoffsetx>30</textoffsetx>
         <aligny>center</aligny>
         <textcolor>text</textcolor>
-        <focusedcolor>focus_text</focusedcolor>
+        <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
         <disabledcolor>text_mute</disabledcolor>
-        <texturefocus border="22" colordiffuse="$VAR[HomePagesFocusColor]">ui/cut_btn_glow.png</texturefocus>
+        <colordiffuse>$VAR[HomePagesFocusColor]</colordiffuse>
+        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>
     </include>
 

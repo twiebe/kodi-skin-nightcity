@@ -751,10 +751,11 @@ def test_grab_turns_the_slot_dark_blue():
     variables = {v.get('name'): v for v in parse(ROOT / '1080i' / 'Variables.xml').iter('variable')}
     values = [(v.get('condition') or '', v.text) for v in variables['HomePagesFocusColor'].findall('value')]
     # under a dialog the focused slot dims like every setting row (test_one_cursor.py)
-    assert values == [('$EXP[RowUnderDialog]', 'focus_dim'),
+    assert values == [('$EXP[FocusUnderDialog]', 'focus_dim'),
                       ('!String.IsEmpty(Window.Property(nc.hp.grab))', 'state_text'), ('', 'focus')]
     button = slot_button('home', 1)
-    assert button.find('texturefocus').get('colordiffuse') == '$VAR[HomePagesFocusColor]'
+    assert button.findtext('colordiffuse') == '$VAR[HomePagesFocusColor]'
+    assert not button.find('texturefocus').get('colordiffuse')
 
 
 def test_header_rows():

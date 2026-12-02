@@ -32,9 +32,9 @@
                 <focusedcolor>text</focusedcolor>
                 <textoffsetx>24</textoffsetx>
                 <aligny>center</aligny>
-                <texturefocus border="16" colordiffuse="focus">ui/cut.png</texturefocus>
+                <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
+                <texturefocus border="16">ui/cut.png</texturefocus>
                 <texturenofocus border="16" colordiffuse="border_dim">ui/cut.png</texturenofocus>
-                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(312)"/></include>
                 <ondown>9001</ondown>
             </control>
             <control type="grouplist" id="9001">

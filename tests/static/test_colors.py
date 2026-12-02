@@ -7,7 +7,7 @@ from conftest import ROOT, layout_files, parse
 from navigation import with_look
 
 NAMES = {'bg', 'bg_alt', 'petrol', 'surface', 'surface_alt', 'border', 'border_dim', 'text', 'text_dim',
-         'text_mute', 'accent', 'accent2', 'accent3', 'focus', 'focus_dim', 'focus_text', 'glow', 'glitch_a', 'glitch_b',
+         'text_mute', 'accent', 'accent_dim', 'accent2', 'accent3', 'focus', 'focus_dim', 'focus_text', 'glow', 'glitch_a', 'glitch_b',
          'fanart', 'ok', 'warn', 'error', 'scrim', 'video_scrim', 'dim', 'state', 'state_text', 'state_fade', 'state_faint',
          'art_plain', 'art_tint', 'art_soft'}
 PALETTES = ['defaults.xml', 'tokyonight.xml', 'catppuccin.xml']

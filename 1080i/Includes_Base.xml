@@ -11,26 +11,23 @@
     <expression name="KodiPiers">!String.StartsWith(System.BuildVersion,21)</expression>
     <!-- One cursor on screen (DESIGN.md, What the colours say): true in a window under the topmost
          modal dialog, false in that dialog itself, so its focus stays the cursor and the page's
-         dims (FocusDimFade). Kodi's busy dialog is modal but has no cursor, nor have the two that
+         dims (FocusDimFade, FocusFillColor). Kodi's busy dialog is modal but has no cursor, nor have the two that
          close as they open. The chapter panel (VideoOSDBookmarks.xml) is the OSD's own: its
          chapters pill stays the cursor until a key moves into the panel, then looks unfocused
          (VideoOSD.xml). The window is told by its file: Window.Property(xmlfile) is the file of
          the window a control stands in. Every dialog of the skin is named here
          (tests/static/test_one_cursor.py). -->
     <expression name="FocusUnderDialog">System.HasActiveModalDialog + !Window.IsModalDialogTopmost(Custom_1158_PlayerBack.xml) + !Window.IsModalDialogTopmost(Custom_1160_HomeKey.xml) + !Window.IsModalDialogTopmost(DialogBusy.xml) + ![[Window.IsModalDialogTopmost(Custom_1120_Onboarding.xml) + String.IsEqual(Window.Property(xmlfile),Custom_1120_Onboarding.xml)] | [Window.IsModalDialogTopmost(Custom_1141_OSDCast.xml) + String.IsEqual(Window.Property(xmlfile),Custom_1141_OSDCast.xml)] | [Window.IsModalDialogTopmost(Custom_1150_PauseOSD.xml) + String.IsEqual(Window.Property(xmlfile),Custom_1150_PauseOSD.xml)] | [Window.IsModalDialogTopmost(Custom_1151_NextEpisode.xml) + String.IsEqual(Window.Property(xmlfile),Custom_1151_NextEpisode.xml)] | [Window.IsModalDialogTopmost(Custom_1155_SkipSegment.xml) + String.IsEqual(Window.Property(xmlfile),Custom_1155_SkipSegment.xml)] | [Window.IsModalDialogTopmost(Custom_1170_QuickMenu.xml) + String.IsEqual(Window.Property(xmlfile),Custom_1170_QuickMenu.xml)] | [Window.IsModalDialogTopmost(Custom_1180_News.xml) + String.IsEqual(Window.Property(xmlfile),Custom_1180_News.xml)] | [Window.IsModalDialogTopmost(Custom_1181_Update.xml) + String.IsEqual(Window.Property(xmlfile),Custom_1181_Update.xml)] | [Window.IsModalDialogTopmost(DialogAddonInfo.xml) + String.IsEqual(Window.Property(xmlfile),DialogAddonInfo.xml)] | [Window.IsModalDialogTopmost(DialogAddonSettings.xml) + String.IsEqual(Window.Property(xmlfile),DialogAddonSettings.xml)] | [Window.IsModalDialogTopmost(DialogButtonMenu.xml) + String.IsEqual(Window.Property(xmlfile),DialogButtonMenu.xml)] | [Window.IsModalDialogTopmost(DialogConfirm.xml) + String.IsEqual(Window.Property(xmlfile),DialogConfirm.xml)] | [Window.IsModalDialogTopmost(DialogContextMenu.xml) + String.IsEqual(Window.Property(xmlfile),DialogContextMenu.xml)] | [Window.IsModalDialogTopmost(DialogExtendedProgressBar.xml) + String.IsEqual(Window.Property(xmlfile),DialogExtendedProgressBar.xml)] | [Window.IsModalDialogTopmost(DialogFullScreenInfo.xml) + String.IsEqual(Window.Property(xmlfile),DialogFullScreenInfo.xml)] | [Window.IsModalDialogTopmost(DialogKeyboard.xml) + String.IsEqual(Window.Property(xmlfile),DialogKeyboard.xml)] | [Window.IsModalDialogTopmost(DialogMediaSource.xml) + String.IsEqual(Window.Property(xmlfile),DialogMediaSource.xml)] | [Window.IsModalDialogTopmost(DialogMusicInfo.xml) + String.IsEqual(Window.Property(xmlfile),DialogMusicInfo.xml)] | [Window.IsModalDialogTopmost(DialogNotification.xml) + String.IsEqual(Window.Property(xmlfile),DialogNotification.xml)] | [Window.IsModalDialogTopmost(DialogNumeric.xml) + String.IsEqual(Window.Property(xmlfile),DialogNumeric.xml)] | [Window.IsModalDialogTopmost(DialogPlayerProcessInfo.xml) + String.IsEqual(Window.Property(xmlfile),DialogPlayerProcessInfo.xml)] | [Window.IsModalDialogTopmost(DialogSeekBar.xml) + String.IsEqual(Window.Property(xmlfile),DialogSeekBar.xml)] | [Window.IsModalDialogTopmost(DialogSelect.xml) + String.IsEqual(Window.Property(xmlfile),DialogSelect.xml)] | [Window.IsModalDialogTopmost(DialogSettings.xml) + String.IsEqual(Window.Property(xmlfile),DialogSettings.xml)] | [Window.IsModalDialogTopmost(DialogSlider.xml) + String.IsEqual(Window.Property(xmlfile),DialogSlider.xml)] | [Window.IsModalDialogTopmost(DialogSubtitles.xml) + String.IsEqual(Window.Property(xmlfile),DialogSubtitles.xml)] | [Window.IsModalDialogTopmost(DialogTextViewer.xml) + String.IsEqual(Window.Property(xmlfile),DialogTextViewer.xml)] | [Window.IsModalDialogTopmost(DialogVideoInfo.xml) + String.IsEqual(Window.Property(xmlfile),DialogVideoInfo.xml)] | [Window.IsModalDialogTopmost(DialogVideoManager.xml) + String.IsEqual(Window.Property(xmlfile),DialogVideoManager.xml)] | [Window.IsModalDialogTopmost(DialogVolumeBar.xml) + String.IsEqual(Window.Property(xmlfile),DialogVolumeBar.xml)] | [Window.IsModalDialogTopmost(FileBrowser.xml) + String.IsEqual(Window.Property(xmlfile),FileBrowser.xml)] | [Window.IsModalDialogTopmost(MusicOSD.xml) + String.IsEqual(Window.Property(xmlfile),MusicOSD.xml)] | [Window.IsModalDialogTopmost(SmartPlaylistEditor.xml) + String.IsEqual(Window.Property(xmlfile),SmartPlaylistEditor.xml)] | [Window.IsModalDialogTopmost(SmartPlaylistRule.xml) + String.IsEqual(Window.Property(xmlfile),SmartPlaylistRule.xml)] | [Window.IsModalDialogTopmost(VideoOSD.xml) + String.IsEqual(Window.Property(xmlfile),VideoOSD.xml)] | [Window.IsModalDialogTopmost(VideoOSDBookmarks.xml) + String.IsEqual(Window.Property(xmlfile),VideoOSDBookmarks.xml)] | [Window.IsModalDialogTopmost(VideoOSDBookmarks.xml) + String.IsEqual(Window.Property(xmlfile),VideoOSD.xml)]]</expression>
-    <!-- The page's focus under a dialog: the control fades while `focused` (it, or the control
-         whose focus it shows, has the focus) -->
+    <!-- The page's focus under a dialog, for a control without a label: it fades while `focused`
+         (it, or the control whose focus it shows, has the focus). A control with a label dims
+         its fill by its own colour instead (FocusFillColor, Variables.xml): a fade would dim the
+         label with it. -->
     <include name="FocusDimFade">
         <param name="focused"/>
         <definition>
-            <animation effect="fade" start="100" end="35" time="200" condition="$EXP[FocusUnderDialog] + $PARAM[focused]">Conditional</animation>
+            <animation effect="fade" start="100" end="30" time="200" condition="$EXP[FocusUnderDialog] + $PARAM[focused]">Conditional</animation>
         </definition>
     </include>
-    <!-- The same for the setting rows: Kodi clones the rows of a settings window under ids of its
-         own, so no fade can ask for their focus, and a texture's colour is worked out without
-         its window. So their fill takes focus_dim (RowFocusColor) while the topmost modal dialog
-         is one without setting rows: a page of rows under a dialog of rows keeps its fill. -->
-    <expression name="RowUnderDialog">System.HasActiveModalDialog + !Window.IsModalDialogTopmost(Custom_1158_PlayerBack.xml) + !Window.IsModalDialogTopmost(Custom_1160_HomeKey.xml) + !Window.IsModalDialogTopmost(DialogBusy.xml) + !Window.IsModalDialogTopmost(DialogAddonSettings.xml) + !Window.IsModalDialogTopmost(DialogMediaSource.xml) + !Window.IsModalDialogTopmost(DialogSettings.xml) + !Window.IsModalDialogTopmost(SmartPlaylistEditor.xml) + !Window.IsModalDialogTopmost(SmartPlaylistRule.xml)</expression>
     <!-- Startup.xml: online once the startup script is done, but not before a second ahead of
          the hand-over to Home (nc_startup in Timers.xml, 4 s minimum) -->
     <expression name="StartupOnline">!String.IsEmpty(Window(Home).Property(nc.startup.ready)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_startup),2)</expression>
@@ -1005,7 +1002,7 @@
         <!-- togglebutton for a pill that keeps the focus while it looks unfocused: its alt textures
              (nested) and its text with the focus (the OSD's chapters button) -->
         <param name="type" default="button"/>
-        <param name="focustext" default="focus_text"/>
+        <param name="focustext" default="$VAR[FocusTextColor]"/>
         <definition>
             <control type="$PARAM[type]" id="$PARAM[id]">
                 <visible>$PARAM[visible]</visible>
@@ -1026,7 +1023,6 @@
                     <param name="rest" value="$PARAM[rest]"/>
                     <param name="plate" value="$PARAM[plate]"/>
                 </include>
-                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus($PARAM[id])"/></include>
                 <onclick>$PARAM[onclick]</onclick>
                 <onclick>$PARAM[onclick2]</onclick>
                 <onfocus>$PARAM[onfocus]</onfocus>
@@ -1447,7 +1443,6 @@
                     <param name="font" value="$PARAM[font]"/>
                 </include>
                 <include>LookTabTextures</include>
-                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus($PARAM[id])"/></include>
                 <usealttexture>$PARAM[active]</usealttexture>
                 <onfocus>$PARAM[onfocus]</onfocus>
                 <onclick>$PARAM[onclick]</onclick>
@@ -1475,7 +1470,6 @@
                     <param name="label" value="$PARAM[label]"/>
                 </include>
                 <include>LookMenuTextures</include>
-                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus($PARAM[id])"/></include>
                 <usealttexture>$PARAM[active]</usealttexture>
                 <onfocus>$PARAM[onfocus]</onfocus>
                 <onclick>$PARAM[onclick]</onclick>

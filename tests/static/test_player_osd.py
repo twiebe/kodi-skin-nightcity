@@ -312,7 +312,8 @@ def test_chapters_button_looks_unfocused_while_a_key_is_in_its_panel():
         assert (alt.text, alt.get('colordiffuse')) == ('ui/cut_btn_fill_pad.png', 'surface_alt'), tag
     assert button.find('texturefocus').text == 'ui/cut_btn_glow.png'
     assert button.findtext('focusedcolor') == '$VAR[ChaptersFocusText]'
-    assert _variable('ChaptersFocusText') == [(inside, 'text'), (None, 'focus_text')]
+    # under another dialog the dimmed fill takes a light label (test_one_cursor.py)
+    assert _variable('ChaptersFocusText') == [('$EXP[FocusUnderDialog]', 'text'), (inside, 'text'), (None, 'focus_text')]
     assert _actions(button, 'altclick') == _actions(button, 'onclick')[:1]
     dialog = load('VideoOSDBookmarks.xml')
     controls = {c.get('id'): c for c in dialog.iter('control') if c.get('id')}

@@ -385,11 +385,14 @@ starts at 88, and the seek bar's info block (`PlayerDetails`) is hidden while it
 - The cursor glows: a soft cyan halo around the focused card, button, pill, row or tile. Kodi
   draws a control only inside its own rect, so a glowing button is 10 px larger on each side
   than it looks (padded textures, `tests/static/test_glow.py`).
-- One cursor on screen. While a modal dialog is open over a page, the page's focus dims to 35 %,
+- One cursor on screen. While a modal dialog is open over a page, the page's focus dims to 30 %,
   so only the dialog's focus reads as the cursor; the rest of the page stays as it is. The dialog
-  on top keeps its focus, and Kodi's busy spinner dims nothing. A focused control fades
-  (`FocusDimFade` on `FocusUnderDialog`), a setting row's fill takes `focus_dim` (`RowFocusColor`)
-  (`tests/static/test_one_cursor.py`).
+  on top keeps its focus, and Kodi's busy spinner dims nothing. The dimmed focus keeps its label
+  readable: the fill dims (`focus_dim`, `accent_dim`) and the label turns to `text`, at least
+  4.5:1 on it. A control with a label takes the fill from its own colour (`FocusFillColor`,
+  `AccentFillColor`, `FocusTextColor`), one without a label fades (`FocusDimFade`), both on
+  `FocusUnderDialog` (`tests/static/test_one_cursor.py`). Kodi gives no window to what a list
+  draws in its rows, so the focus inside a list doesn't dim.
 - A button Kodi disables (the add-on dialog's Configure, Uninstall, Dependencies where the add-on
   has none) greys its label out to `text_mute`; the focus skips it. A button that can be chosen
   never shows in `text_mute`, so the two tell apart at a glance (`PillButton`, `LookPillDisabled`).
