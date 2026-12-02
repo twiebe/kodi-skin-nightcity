@@ -39,8 +39,8 @@
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetFocus(9104)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetProperty(nc.page,search,home)</onload>
     <!-- what Home was built with: a spotlight needs titles of its kind (Includes_Home.xml), the
-         Music and Music videos pages' lists need their kind; the service opens Home again when that changes while it is
-         open (nightcity.py home_library) -->
+         Music and Music videos pages' lists need their kind; the service opens Home again when
+         that changes while it is open (nightcity.py home_library) -->
     <onload condition="Library.HasContent(movies)">SetProperty(nc.built.movies,1,home)</onload>
     <onload condition="!Library.HasContent(movies)">ClearProperty(nc.built.movies,home)</onload>
     <onload condition="Library.HasContent(tvshows)">SetProperty(nc.built.tvshows,1,home)</onload>

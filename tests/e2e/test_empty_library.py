@@ -4,7 +4,7 @@ The Kodi under test starts on a video and a music database of its own, empty (ad
 videodatabase, musicdatabase), with two favourites and a favourites row on Home; the module restarts
 it twice. Titles that come while Home is open (a scan, a sync of jellyfin-kodi or Jellybear, which
 ends in one) build Home again with its spotlight, without a page switch; the first albums bring the
-Music page with its rows."""
+Music page with its rows, the first music videos theirs."""
 import glob
 import pathlib
 import re
@@ -15,6 +15,9 @@ import sys
 import pytest
 
 from conftest import POOL, _data, _wait_for_service, action, builtin, builtins, cond, info, kdev, rpc, screenshot, wait_for
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'tools'))
+import make_musicvideos  # noqa: E402
 
 pytestmark = [pytest.mark.e2e, pytest.mark.skipif(not POOL, reason='restarts Kodi: on a pool only')]
 
@@ -217,8 +220,6 @@ def add_music_videos():
     """Two music videos made by the generator of the skin's own test library, registered in the
     empty video database as a musicvideos source and scanned with local information only. Written
     into the Kodi profile: the pool's media are hard links to its template."""
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'tools'))
-    import make_musicvideos
     folder = _data() / 'kodi' / MUSICVIDEOS / 'Neon Drift'
     folder.mkdir(parents=True, exist_ok=True)
     genre, hue, videos = make_musicvideos.ARTISTS['Neon Drift']
