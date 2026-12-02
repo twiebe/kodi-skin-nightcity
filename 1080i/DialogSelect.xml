@@ -19,15 +19,21 @@
                 <left>24</left>
                 <width>1100</width>
                 <height>834</height>
-                <include content="DialogHeading">
-                    <param name="id" value="1"/>
-                    <param name="width" value="760"/>
-                </include>
+                <!-- The kicker's look; Kodi sets this text itself and drops the label's [UPPERCASE], so
+                     the caps come from the font. -->
+                <control type="label" id="1">
+                    <left>40</left>
+                    <top>30</top>
+                    <width>760</width>
+                    <height>34</height>
+                    <font>font_caps_small_upper</font>
+                    <textcolor>accent2</textcolor>
+                </control>
                 <control type="label" id="2">
                     <left>800</left>
-                    <top>16</top>
+                    <top>30</top>
                     <width>260</width>
-                    <height>48</height>
+                    <height>34</height>
                     <font>font_small</font>
                     <textcolor>text_mute</textcolor>
                     <aligny>center</aligny>

@@ -303,7 +303,8 @@ well: the frame is 24 narrower on each side and stays centred, the content stays
 | confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news, update prompt | 40 | 40 |
 
 `DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
-puts the kicker's caps there.
+puts the kicker's caps there. The keyboard's and the select dialogs' headings are kickers (pink caps
+from `font_caps_small_upper`), as Kodi sets their text itself.
 
 The tour's focus starts on its pages: Left and Right turn them, which ← and → inside the frame
 name, and OK does nothing there, so it has no hint. Down leads to the buttons and Up back; the
