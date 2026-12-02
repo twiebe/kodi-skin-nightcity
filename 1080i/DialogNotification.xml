@@ -6,7 +6,7 @@
     <animation effect="slide" start="0,0" end="700,0" time="200">WindowClose</animation>
     <controls>
         <control type="group">
-            <left>1240</left>
+            <left>1216</left>
             <top>80</top>
             <width>640</width>
             <height>130</height>

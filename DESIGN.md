@@ -336,6 +336,11 @@ wide, the text column at `LookHeroLeft` (394), the pills at `LookHeroPillsLeft` 
 (as you see them 394 and 497 to 551), the rows below at 619. Square art (music) is 290 by 290, its pills
 stay on the poster's line. `tests/static/test_heads.py` holds it (owner review).
 
+A page keeps 64 on both sides: what it shows lies between x 64 and 1856, the clock and the counters
+end at 1856. Panels in the top right (notifications, the progress and volume toasts, the quick menu) end
+at 1856 too. The libraries' side column and rail (1431 to 1870, the rail at 1898) are the exception: they
+belong to the bar beside them. `tests/static/test_page_edges.py` holds it (owner review).
+
 ## What the colours say
 
 | Colour | Role | Examples |
