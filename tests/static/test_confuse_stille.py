@@ -267,7 +267,7 @@ def test_info_page_keeps_its_poster_and_place(confuse_root):
 def test_nightcity_keeps_every_value():
     root = parse(ROOT / '1080i' / 'Includes_Look.xml')
     c = {x.get('name'): x.text for x in root.iter('constant')}
-    assert (c['LookMenuLeft'], c['LookMenuWidth'], c['LookPageRowsTop'], c['LookHeroLeft']) == ('-28', '1520', '619', '394')
+    assert (c['LookMenuLeft'], c['LookMenuWidth'], c['LookPageRowsTop'], c['LookHeroLeft']) == ('-18', '1520', '619', '394')
     include = {i.get('name'): i for i in root.iter('include') if i.get('name')}
     assert len(include['LookHomeLogo'].find('definition')) == 0
     assert len(include['LookMenuAlign'].find('definition')) == 0

@@ -1,8 +1,11 @@
 """Sizes and edges (DESIGN.md): controls side by side in one row are equally tall, a pill next to
 a field takes the field's height, and both share top and bottom edges. Boxes are visual: the rect
 of the control inset by the glow Kodi draws in its padded textures."""
+import xml.etree.ElementTree as ET
+
 import pytest
 
+from conftest import ROOT
 from navigation import load
 
 GLOW = 10
@@ -77,3 +80,21 @@ def test_the_keyboard_rows_share_one_right_edge():
 def test_the_keyboard_keeps_40_right_of_its_rows():
     edges, width = _keyboard_right_edges()
     assert width - edges['9001'] == 40
+
+
+def test_the_first_home_tab_starts_at_the_page_edge():
+    """The top menu's first tab: its pill, not its padded rect, starts at 64 like the head and the rows
+    (owner D4). The three gaps before it are 44 wide with a gap of -20 between."""
+    root = ET.parse(ROOT / '1080i' / 'Includes_Look.xml').getroot()
+    left = int(next(c.text for c in root.iter('constant') if c.get('name') == 'LookMenuLeft'))
+    menu = next(i for i in ET.parse(ROOT / '1080i' / 'Includes_Home.xml').getroot().iter('include') if i.get('name') == 'MainMenu')
+    group = next(g for g in menu.iter('control') if g.get('id') == '9100')
+    assert group.findtext('itemgap') == '-20'
+    lead = []
+    for inc in group.findall('include'):
+        if inc.get('content') == 'MenuButton':
+            break
+        if inc.get('content') == 'TabGap':
+            lead.append(int(next(p.get('value') for p in inc.findall('param') if p.get('name') == 'width')))
+    assert lead == [44, 44, 44]
+    assert left + sum(lead) - 20 * len(lead) + GLOW == 64

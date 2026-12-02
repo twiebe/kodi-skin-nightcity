@@ -18,7 +18,7 @@
          only as a $PARAM: what a control does stays in the file that uses these. -->
 
     <!-- Where the top menu stands and how it lines up -->
-    <constant name="LookMenuLeft">-28</constant>
+    <constant name="LookMenuLeft">-18</constant>
     <constant name="LookMenuWidth">1520</constant>
     <include name="LookMenuAlign">
         <definition/>
