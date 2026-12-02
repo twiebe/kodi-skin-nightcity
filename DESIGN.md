@@ -323,6 +323,14 @@ Controls side by side in one row are equally tall: a pill next to a field takes 
 height, and both share top and bottom edges. `PillButton` takes a `height` (default 74); the
 search page's Clear pill gives 84, the field's. `tests/static/test_rows.py` holds it (owner review).
 
+A library's side column (the focused title, its art, its text and the menu of pills under them) has one
+left edge, the visual edge of the pills: the art, the text and the pills' frames start at 1431, in the
+video and the music library alike. A menu beside a list is pills, not rows with check boxes. Kodi's
+menu of view and sort (9060 in `MyMusicNav.xml` and `MyVideoNav.xml`) is `PillButton`s 439 wide as you
+see them, the direction a pill like the library's, the last pill level with the list's last row and
+the description 24 above the first. While the music bar's cursor has the focus, pills and text narrow
+as in the library grid. `tests/static/test_library_column.py` holds it (owner review).
+
 ## What the colours say
 
 | Colour | Role | Examples |

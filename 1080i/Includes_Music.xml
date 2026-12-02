@@ -60,6 +60,30 @@
         </definition>
     </include>
 
+    <!-- The text under the cover in the music library's pane (MyMusicNav.xml): artist and year, the
+         description; it ends 24 above the first pill of the menu below it -->
+    <include name="MusicNavText">
+        <param name="width"/>
+        <definition>
+            <control type="label">
+                <top>376</top>
+                <width>$PARAM[width]</width>
+                <height>36</height>
+                <font>font_small</font>
+                <textcolor>state_text</textcolor>
+                <label>$VAR[MusicNavMeta]</label>
+            </control>
+            <control type="textbox">
+                <top>420</top>
+                <width>$PARAM[width]</width>
+                <height>188</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[ListItem.Property(Album_Description)]$INFO[ListItem.Property(Artist_Description)]</label>
+            </control>
+        </definition>
+    </include>
+
     <!-- Click on a music card: albums and artists open their info page, a genre opens the
          library on it, anything else Kodi runs (a song plays) -->
     <include name="MusicClick">

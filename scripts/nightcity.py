@@ -3511,6 +3511,7 @@ LIB_MENU_BUTTON = 'SetFocus(5100)'
 MUSIC_WINDOW = 10502  # MyMusicNav.xml, one of Kodi's own: no offset
 MUSIC_LIST, MUSIC_WALL = 50, 51
 MUSIC_MENU_BUTTON = 'SetFocus(9060)'
+MUSIC_MENU_BUTTONS = (2, 3, 4, 9061)  # MyMusicNav.xml 9060: Kodi's view, sort and direction, the filter
 BAR_BUTTON_ID = 5200
 BAR_TOP = 98  # px, the rail
 BAR_HEIGHT = 900
@@ -3782,7 +3783,7 @@ def _music_keys():
 
 
 _lib_bar = LibBar(LIB_WINDOW, LIB_WINDOW_PYTHON, LIB_MENU_BUTTON, lambda: LIB_GRID, _library_keys, BAR_MENU_BUTTONS)
-_music_bar = LibBar(MUSIC_WINDOW, MUSIC_WINDOW, MUSIC_MENU_BUTTON, _music_grid, _music_keys)
+_music_bar = LibBar(MUSIC_WINDOW, MUSIC_WINDOW, MUSIC_MENU_BUTTON, _music_grid, _music_keys, MUSIC_MENU_BUTTONS)
 
 
 # --- the filter of the library grid ---------------------------------------------------------------

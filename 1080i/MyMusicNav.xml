@@ -190,60 +190,57 @@
                 <param name="glowwidth" value="408"/>
                 <param name="image" value="$INFO[ListItem.Art(thumb)]"/>
             </include>
-            <control type="label">
-                <top>376</top>
-                <width>360</width>
-                <height>36</height>
-                <font>font_small</font>
-                <textcolor>state_text</textcolor>
-                <label>$VAR[MusicNavMeta]</label>
+            <!-- as wide as the pills, narrow with them while the bar's cursor has the focus -->
+            <control type="group">
+                <description>text wide</description>
+                <visible>!Control.HasFocus(5200)</visible>
+                <include content="MusicNavText">
+                    <param name="width" value="439"/>
+                </include>
             </control>
-            <control type="textbox">
-                <top>420</top>
-                <width>360</width>
-                <height>260</height>
-                <font>font_tiny</font>
-                <textcolor>text_dim</textcolor>
-                <label>$INFO[ListItem.Property(Album_Description)]$INFO[ListItem.Property(Artist_Description)]</label>
+            <control type="group">
+                <description>text narrow</description>
+                <visible>Control.HasFocus(5200)</visible>
+                <include content="MusicNavText">
+                    <param name="width" value="360"/>
+                </include>
             </control>
         </control>
-        <!-- View and sort: Kodi ids 2 view (Kodi labels it), 3 sort by (Kodi labels it), 4 descending;
-             on all albums, artists or songs the genre filter (scripts/nightcity.py music_filter) -->
+        <!-- View and sort as pills, like the library's (MyVideoNav.xml 9070): Kodi ids 2 view and 3 sort
+             by (Kodi labels them), 4 the direction; on all albums, artists or songs the genre filter
+             (scripts/nightcity.py music_filter). The last pill level with the list's last row: "right"
+             is the bottom in a vertical grouplist. Narrow while the bar's cursor has the focus
+             (scripts/nightcity.py MUSIC_MENU_BUTTONS). -->
         <control type="grouplist" id="9060">
             <left>1421</left>
-            <top>818</top>
-            <width>380</width>
-            <height>248</height>
-            <itemgap>-20</itemgap>
+            <top>750</top>
+            <width>459</width>
+            <height>284</height>
+            <orientation>vertical</orientation>
+            <align>right</align>
+            <itemgap>-4</itemgap>
             <onleft condition="Control.IsVisible(51)">51</onleft>
             <onleft>50</onleft>
             <onright condition="!String.IsEmpty(Window(Home).Property(nc.lib.bar))">5200</onright>
-            <include content="ListButton">
+            <include content="PillButton">
                 <param name="id" value="2"/>
-                <param name="width" value="380"/>
+                <param name="width" value="459"/>
                 <param name="onclick" value="NotifyAll(nightcity,music_bar:changed)"/>
             </include>
-            <include content="ListButton">
+            <include content="PillButton">
                 <param name="id" value="3"/>
-                <param name="width" value="380"/>
+                <param name="width" value="459"/>
                 <param name="onclick" value="NotifyAll(nightcity,music_bar:changed)"/>
             </include>
-            <control type="radiobutton" id="4">
-                <width>380</width>
-                <include>SettingsRowLook</include>
-                <font>font_label</font>
-                <label>$LOCALIZE[31096]</label>
-                <onclick>NotifyAll(nightcity,music_bar:changed)</onclick>
-                <radiowidth>42</radiowidth>
-                <radioheight>32</radioheight>
-                <textureradioonfocus colordiffuse="focus_text">ui/check_on_pad.png</textureradioonfocus>
-                <textureradioonnofocus colordiffuse="state_text">ui/check_on_pad.png</textureradioonnofocus>
-                <textureradiooffnofocus colordiffuse="text_mute">ui/check_off_pad.png</textureradiooffnofocus>
-                <textureradioofffocus colordiffuse="focus_text">ui/check_off_pad.png</textureradioofffocus>
-            </control>
-            <include content="ListButton">
+            <include content="PillButton">
+                <param name="id" value="4"/>
+                <param name="width" value="459"/>
+                <param name="label" value="$VAR[VideoNavDirectionLabel]"/>
+                <param name="onclick" value="NotifyAll(nightcity,music_bar:changed)"/>
+            </include>
+            <include content="PillButton">
                 <param name="id" value="9061"/>
-                <param name="width" value="380"/>
+                <param name="width" value="459"/>
                 <param name="label" value="$LOCALIZE[31502]: $VAR[MusicFilterLabel]"/>
                 <param name="visible" value="$EXP[MusicFilterable]"/>
                 <param name="onclick" value="NotifyAll(nightcity,music_filter)"/>
@@ -262,6 +259,7 @@
             <param name="textcolor" value="00FFFFFF"/>
             <param name="onclick" value="NotifyAll(nightcity,music_bar:ok)"/>
             <param name="onfocus" value="NotifyAll(nightcity,music_bar:enter)"/>
+            <onunfocus>NotifyAll(nightcity,music_bar:leave)</onunfocus>
             <onup>NotifyAll(nightcity,music_bar:step:-1)</onup>
             <ondown>NotifyAll(nightcity,music_bar:step:1)</ondown>
             <onleft>9060</onleft>
