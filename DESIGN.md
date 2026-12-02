@@ -358,7 +358,14 @@ at 1856 too. The libraries' side column and rail (1431 to 1870, the rail at 1898
 belong to the bar beside them. Panels over the video sit on the page's edges too and cover whole
 blocks, never half of one: the stats for nerds plate (`StatsForNerds`) is 64 to 1856, its content
 starts at 88, and the seek bar's info block (`PlayerDetails`) is hidden while it shows.
-`tests/static/test_page_edges.py` holds it.
+A notification slides down to 16 below the volume bar while that shows. `tests/static/test_page_edges.py`
+holds it.
+
+The player's pill rows stand 16 apart, like the pages' rows. `tests/static/test_rows.py` holds it.
+
+The seek bubble keeps its own lane: the info block (`PlayerDetails`) stands above it, and the info key's
+line (title and tags) fades out while the bubble shows. `tests/static/test_windows.py` and
+`tests/static/test_osd_rows.py` hold it.
 
 ## What the colours say
 
