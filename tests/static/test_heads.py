@@ -55,10 +55,10 @@ def has(el, text):
     return any(text in (c.findtext('label') or '') or text in (c.findtext('texture') or '') for c in el.iter('control'))
 
 
-def hero_scopes():
+def hero_scopes(layout=None):
     """The music hero's two blocks on Home, the spotlight and the follow hero, each the group that
     holds the cover and the text."""
-    home = load('Home.xml')
+    home = load('Home.xml', layout=layout) if layout else load('Home.xml')
     follow = control(home, '9303')
     spot = next(g for g in home.iter('control') if g.get('type') == 'group' and has(g, 'Container(9002).ListItem.Art(thumb)')
                 and not has(g, 'ListItem.Property(Plot)') and g.find('control') is not None
@@ -80,16 +80,19 @@ def heads():
 def test_the_cover_is_290_square_at_64_116(name, root, scope, pill):
     group = cover(scope)
     assert offset(root, group) == (64, 116)
+    seen = 0
     for image in group.iter('control'):
         if image.get('type') == 'image' and image.findtext('width') in ('280', '290', '328', '338'):
             diffuse = ' '.join((t.get('diffuse') or '') + t.get('colordiffuse', '') for t in image.iter('texture'))
             size = (image.findtext('width'), image.findtext('height'))
             if 'mask_' in diffuse:
+                seen += 1
                 assert size == (str(ART), str(ART)) and 'mask_290x290.png' in diffuse, (size, diffuse)
             elif 'cut_glow' in diffuse:
                 assert size == (str(ART + 48), str(ART + 48)), size
             elif 'ui/cut.png' in diffuse:
                 assert size == (str(ART), str(ART)), size
+    assert seen, 'no mask image seen'
 
 
 @pytest.mark.parametrize('name,root,scope,pill', heads(), ids=[h[0] for h in heads()])
@@ -155,3 +158,32 @@ def test_the_music_kickers_end_where_they_did_before_the_head_grid():
 def test_the_music_info_rows_are_as_tall_as_the_video_info_rows():
     """The rows grouplist is 468 high on both info pages, the music one reached 1099 at 480."""
     assert control(INFO, '5400').findtext('height') == control(VIDEO, '5400').findtext('height') == '468'
+
+
+def placed(root, el):
+    try:
+        offset(root, el)
+    except AssertionError:
+        return False
+    return True
+
+
+def test_the_music_heads_keep_their_text_off_the_cover_in_confuse_too(confuse_root, monkeypatch):
+    """Confuse overrides LookHeroLeft, LookHeroPillsLeft and LookHeroPillsTop for its fanart hero: the
+    music heads use literals (as DialogVideoInfo does), so their text stays right of the cover (64 to
+    354) and the info page's pills end above its rows."""
+    layout = confuse_root / '1080i'
+    monkeypatch.setitem(CONSTANTS, 'LookHeroLeft', 112)
+    monkeypatch.setitem(CONSTANTS, 'LookHeroPillsLeft', 102)
+    monkeypatch.setitem(CONSTANTS, 'LookHeroPillsTop', 580)
+    home, scopes = hero_scopes(layout)
+    info = load('DialogMusicInfo.xml', layout=layout)
+    for name, root, scope in [('home ' + n, home, s) for n, s in scopes.items()] + [('info', info, info)]:
+        art = list(cover(scope).iter('control'))
+        text = [c for c in scope.iter('control') if c not in art and c.get('type') in ('textbox', 'grouplist')
+                and c.get('id') != '9000' and placed(root, c) and 100 <= offset(root, c)[1] < 480 and offset(root, c)[0] < 1000]
+        assert text, name
+        assert all(offset(root, c)[0] >= 64 + ART for c in text), (name, [offset(root, c) for c in text])
+    left, top = offset(info, control(info, '9000'))
+    assert left >= 64 + ART
+    assert top + 74 <= offset(info, control(info, '5400'))[1]
