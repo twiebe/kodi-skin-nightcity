@@ -1123,7 +1123,6 @@
         <value condition="!String.IsEmpty(Window(Home).Property(nc.info.ready))">$INFO[Container(5100).ListItem.DBID]</value>
         <value>$INFO[ListItem.DBID]</value>
     </variable>
-    <!-- the kicker of a title's info page: the genre, a music video's artist -->
     <!-- the heading of Kodi's cast row on the info page: a music video's cast is its artist -->
     <variable name="InfoCastHeading">
         <value condition="String.IsEqual(ListItem.DBType,musicvideo)">$LOCALIZE[557]</value>
