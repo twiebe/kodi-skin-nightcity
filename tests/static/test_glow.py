@@ -269,7 +269,8 @@ def test_more_pill_list_grows_by_the_margin():
 # their items on every side, and their layouts draw their items GLOW px further in, so the items
 # stay where they were. Old rects (left, top, width, height):
 CONTAINERS = {
-    ('DialogMusicInfo.xml', '5050'): (40, 48, 1840, 420),
+    # 5050: six rows of 60 (360), so the last stays on the screen under the rows at 629 (test_heads.py)
+    ('DialogMusicInfo.xml', '5050'): (40, 48, 1840, 360),
     ('DialogSubtitles.xml', '150'): (40, 106, 420, 600),
     ('DialogSubtitles.xml', '120'): (500, 106, 1060, 680),
     ('DialogVideoManager.xml', '50'): (40, 106, 960, 560),

@@ -252,6 +252,25 @@ def test_the_info_pages_literals_follow_the_constants():
     """The video info page sets the pills, the progress line and the rows by number: the same as
     the constants."""
     info = (ROOT / '1080i' / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
-    assert info.count('<top>%d</top>' % CONSTANTS['LookHeroPillsTop']) == 2
+    more = next(c for c in VIDEO.iter('control') if c.get('id') == '9006')
+    assert offset(VIDEO, control(VIDEO, '9000')) == offset(VIDEO, more) == \
+        (CONSTANTS['LookHeroPillsLeft'], CONSTANTS['LookHeroPillsTop'])
     assert info.count('<param name="top" value="%d"/>' % CONSTANTS['LookHeroProgressTop']) == 3
     assert offset(VIDEO, control(VIDEO, '5400'))[1] == CONSTANTS['LookPageRowsTop']
+
+
+@pytest.mark.parametrize('slide', [0, 116], ids=['with description', 'without description'])
+def test_no_track_row_of_the_album_page_crosses_the_screen_bottom(slide):
+    """The tracks (5050) under the rows at 629: every row the panel draws, its last full one and the
+    part of the next it clips, stays above 1080, with the description and without it (the pills and
+    rows slid up by its height). A row is 60, its box 56 from 10 in (MusicTrackRow)."""
+    panel = next(c for c in INFO.iter('control') if c.get('id') == '5050')
+    item = int(panel.find('itemlayout').get('height'))
+    rows_list, tracks = control(INFO, '5400'), control(INFO, '5410')
+    # the tracks' group is the first in the rows grouplist: it stands at the grouplist's top
+    assert rows_list.find('control') is tracks and tracks.findtext('top') is None
+    top = offset(INFO, rows_list)[1] + int(panel.findtext('top')) - slide
+    height = int(panel.findtext('height'))
+    rows = height // item
+    assert rows == 6, rows
+    assert top + GLOW + (rows - 1) * item + 56 <= top + height <= 1080, (top, height)

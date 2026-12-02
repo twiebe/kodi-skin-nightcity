@@ -338,11 +338,15 @@ the description 24 above the first. While the music bar's cursor has the focus, 
 as in the library grid. `tests/static/test_library_column.py` holds it.
 
 Every head (a Home page's hero, an info page's head) has the same grid: the poster (and a person's
-photo) 290 by 435 at 64, 126, the text column at `LookHeroLeft` (394), the plot 3 lines from 367 with
-24 to the pills, the pills at `LookHeroPillsLeft` and `LookHeroPillsTop` (as you see them 394 and 507
-to 561), the rows below at 629 (`LookPageRowsTop`). The poster's bottom is the pills' visual bottom
-(561). Square art (music) is 290 by 290 at 64, 128, its top on the kicker's cap top; its pills stay on
-the video poster's bottom line (561). `tests/static/test_heads.py` holds it.
+photo) 290 by 435 at 64, 126, the text column at `LookHeroLeft` (394), the pills at `LookHeroPillsLeft`
+and `LookHeroPillsTop` (as you see them 394 and 507 to 561), the rows below at 629 (`LookPageRowsTop`).
+The poster's bottom is the pills' visual bottom (561). The video heads' plot is 3 lines from 367 with 24
+to the pills; the music heads' plots stand higher. Square art (music) is 290 by 290 at 64, 128, its top
+on the kicker's cap top; its pills stay on the video poster's bottom line (561).
+`tests/static/test_heads.py` holds it.
+
+On an album's page the tracks show 6 rows at a time (panel 5050, 380 high): the last ends at 1033, above
+the screen bottom, also with the description. `tests/static/test_heads.py` holds it.
 
 An album without a description leaves no empty band: its pills and rows slide up as one by the
 description's height (116) in `DialogMusicInfo.xml`; artist and song pages stay as they are.

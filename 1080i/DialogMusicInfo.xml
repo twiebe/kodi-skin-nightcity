@@ -255,11 +255,12 @@
                         <textcolor>state_text</textcolor>
                         <label>$INFO[Container(5050).CurrentItem]/$INFO[Container(5050).NumItems]</label>
                     </control>
+                    <!-- six rows of 60: the last ends above the screen bottom (rows at 629) -->
                     <control type="panel" id="5050">
                         <left>30</left>
                         <top>38</top>
                         <width>1860</width>
-                        <height>440</height>
+                        <height>380</height>
                         <orientation>vertical</orientation>
                         <scrolltime tween="quadratic">200</scrolltime>
                         <onup>9000</onup>
