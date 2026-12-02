@@ -27,6 +27,9 @@
          seek_notice, seek_tick, seek_undo; Custom_1158_PlayerBack.xml); the seek bar dialog says so
          (491). At most 30 s after the jump, should the service that ends it be gone -->
     <expression name="SeekUndo">!String.IsEmpty(Window(Home).Property(nc.undo.time)) + Player.HasPerformedSeek(30)</expression>
+    <!-- the seek bubble shows (SeekBubbles); the info key's line stands in its lane and gives way
+         (DialogFullScreenInfo.xml) -->
+    <expression name="SeekBubbleShown">Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</expression>
     <expression name="SegmentInIntro">!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))</expression>
     <expression name="SegmentInRecap">!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))</expression>
     <expression name="SegmentInPreview">!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))</expression>
@@ -120,7 +123,7 @@
 
     <include name="SeekBubbles">
         <control type="group">
-            <visible>Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</visible>
+            <visible>$EXP[SeekBubbleShown]</visible>
         <include content="SeekBubble">
             <param name="left" value="0"/>
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,0) + Integer.IsLess(Player.SeekBar,4)"/>

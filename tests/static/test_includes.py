@@ -248,7 +248,7 @@ def test_settings_dialog_has_no_category_template():
 
 def test_seek_bubble_only_while_seeking():
     bubbles = include('SeekBubbles').find('control')
-    assert 'Player.Seeking' in bubbles.findtext('visible')
+    assert bubbles.findtext('visible') == '$EXP[SeekBubbleShown]'
 
 
 OLD_TEXTURES = ('box.png', 'box_fill.png', 'box_small.png', 'box_small_fill.png', 'frame', 'segment', 'glow.png')
