@@ -10,6 +10,8 @@
             <top>80</top>
             <width>640</width>
             <height>130</height>
+            <!-- the volume bar keeps its place: below its bottom (160) plus the pill gap 16 -->
+            <animation effect="slide" end="0,96" time="150" condition="Window.IsVisible(volumebar)">Conditional</animation>
             <include>DialogFrame</include>
             <!-- the icon: an add-on's own picture as it is; the skin's type icons (info,
                  warning, error) as a dimmed blue hint, through a tinted copy -->

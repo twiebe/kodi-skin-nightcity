@@ -81,3 +81,20 @@ def test_seek_bubbles_stay_on_the_seek_line():
                            909, 981, 1053, 1124, 1196, 1268, 1339, 1411, 1483]
     for left in lefts:
         assert 0 <= left and left + BUBBLE <= SEEK_LINE, left
+
+
+def test_a_notification_sits_below_the_volume_bar_while_it_shows():
+    """The volume bar keeps its place (owner decision): while it shows, the notification slides
+    down to the bar's bottom plus the pill gap, so they never overlap; otherwise it stays at 80."""
+    bar = panel('DialogVolumeBar.xml')
+    bottom = int(bar.findtext('top')) + int(bar.findtext('height'))
+    group = panel('DialogNotification.xml')
+    top = int(group.findtext('top'))
+    assert top == 80
+    slides = [a for a in group.findall('animation')
+              if a.get('effect') == 'slide' and a.text == 'Conditional'
+              and 'Window.IsVisible(volumebar)' in a.get('condition', '')]
+    assert len(slides) == 1
+    assert top + int(slides[0].get('end').split(',')[1]) == bottom + 16
+    assert slides[0].get('end').split(',')[0] == '0'
+    assert 0 < int(slides[0].get('time')) <= 200
