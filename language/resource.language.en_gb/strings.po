@@ -1634,7 +1634,7 @@ msgid "Auto"
 msgstr ""
 
 msgctxt "#31825"
-msgid "Also instead of other subtitles"
+msgid "Allow switching subtitles"
 msgstr ""
 
 msgctxt "#31826"
@@ -1643,8 +1643,4 @@ msgstr ""
 
 msgctxt "#31827"
 msgid "Like settings"
-msgstr ""
-
-msgctxt "#31828"
-msgid "on"
 msgstr ""

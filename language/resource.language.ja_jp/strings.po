@@ -1632,8 +1632,8 @@ msgid "Auto"
 msgstr "自動"
 
 msgctxt "#31825"
-msgid "Also instead of other subtitles"
-msgstr "他の字幕の代わりにも"
+msgid "Allow switching subtitles"
+msgstr "字幕の切り替えを許可"
 
 msgctxt "#31826"
 msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
@@ -1642,7 +1642,3 @@ msgstr "オフ: 強制字幕など、すでに表示中の他の字幕は、後�
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "設定に従う"
-
-msgctxt "#31828"
-msgid "on"
-msgstr "オン"

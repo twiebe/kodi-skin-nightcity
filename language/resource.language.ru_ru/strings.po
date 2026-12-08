@@ -1632,8 +1632,8 @@ msgid "Auto"
 msgstr "Авто"
 
 msgctxt "#31825"
-msgid "Also instead of other subtitles"
-msgstr "Также вместо других субтитров"
+msgid "Allow switching subtitles"
+msgstr "Разрешить смену субтитров"
 
 msgctxt "#31826"
 msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
@@ -1642,7 +1642,3 @@ msgstr "Выкл.: другие уже включённые субтитры, н
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Как в настройках"
-
-msgctxt "#31828"
-msgid "on"
-msgstr "вкл."

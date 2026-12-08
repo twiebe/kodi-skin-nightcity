@@ -2417,7 +2417,7 @@ def rewind_candidates(props, wanted, fallback, names):
 
 
 def rewind_rows(props, names, words, pick, over, over_setting, wanted, fallback):
-    """(value of the row After a jump back, value of the row Also instead of other subtitles) in
+    """(value of the row After a jump back, value of the row Allow switching subtitles) in
     the subtitle settings (DialogSettings.xml). PICK is this playback's (auto, off, a stream
     index); Auto names the stream it would take now, OVER and OVER_SETTING as rewind_over."""
     labels = _rewind_labels(props, names)
@@ -2449,10 +2449,24 @@ def rewind_choices(props, names, words, pick, wanted, fallback):
     return items, picks.index(pick) if pick in picks else 0
 
 
+def rewind_label(sub, names):
+    """SUB's name in the picks for a jump back: as the OSD's subtitle panel names it (subtitle_rows),
+    without a part that repeats the language or a part before it ("English · SDH", not
+    "English · SDH · SDH")."""
+    language = _language(sub, names)[0]
+    parts = [language or '#{}'.format(sub['index'] + 1), sub.get('name') or '']
+    parts += ['forced'] if sub.get('isforced') else []
+    parts += ['SDH'] if sub.get('isimpaired') else []
+    kept = []
+    for part in parts:
+        if part and part.lower() not in {k.lower() for k in kept}:
+            kept.append(part)
+    return ' · '.join(kept)
+
+
 def _rewind_labels(props, names):
-    """{stream index: label} as the OSD's subtitle panel names the streams."""
-    subs = props.get('subtitles') or []
-    return {s['index']: r['label'] for s, r in zip(subs, subtitle_rows(subs, {}, False, names))}
+    """{stream index: label} of the streams (rewind_label)."""
+    return {s['index']: rewind_label(s, names) for s in props.get('subtitles') or []}
 
 
 def rewind_active():
@@ -2718,7 +2732,7 @@ def _rewind_stash_save(stash):
 def _rewind_words():
     import xbmc
     return {key: xbmc.getInfoLabel('$LOCALIZE[{}]'.format(sid)) for key, sid in (
-        ('off', 31138), ('auto', 31824), ('like', 31827), ('on', 31828))}
+        ('off', 351), ('auto', 31824), ('like', 31827), ('on', 16041))}  # Off and On: Kodi's
 
 
 def rewind_dialog():
@@ -2750,7 +2764,7 @@ def rewind_pick():
 
 
 def rewind_over_pick():
-    """Also instead of other subtitles: the next pick for this playback (rewind_over_next)."""
+    """Allow switching subtitles: the next pick for this playback (rewind_over_next)."""
     import xbmc
     home = _home()
     pick = rewind_over_next(home.getProperty('nc.rewind.over.pick'))

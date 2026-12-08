@@ -421,7 +421,7 @@ def _choose(steps):
 
 def test_the_subtitle_settings_set_the_picks(clip_playing):
     """Kodi's subtitle settings during playback: down past Kodi's list into the block, the chooser
-    picks German, Back keeps it, Auto again; Also instead of other subtitles cycles."""
+    picks German, Back keeps it, Auto again; Allow switching subtitles cycles."""
     builtin('ActivateWindow(osdsubtitlesettings)')
     wait_for('Window.IsActive(osdsubtitlesettings) + Control.IsVisible(9099)')
     wait_for('String.StartsWith(Window(Home).Property(nc.rewind.row.pick),Auto)')
