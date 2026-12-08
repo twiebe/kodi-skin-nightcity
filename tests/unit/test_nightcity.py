@@ -4073,58 +4073,65 @@ def test_seek_undo_takes_the_setting(seek_state):
     assert 'nc.undo.time' not in home.props
 
 
-def test_rewind_next():
-    assert nightcity.rewind_next('auto', 3) == 'off'
-    assert nightcity.rewind_next('off', 3) == '0'
-    assert nightcity.rewind_next('0', 3) == '1'
-    assert nightcity.rewind_next('2', 3) == 'auto'
-    assert nightcity.rewind_next('7', 3) == 'auto'
-    assert nightcity.rewind_next('off', 0) == 'auto'
-
-
-def test_sub_panel_has_the_rewind_row():
-    props = {'subtitles': _many(4), 'currentsubtitle': {'index': 1}, 'subtitleenabled': True}
-    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto')
-    assert rows[-1]['action'][0] == 'settings'
-    assert rows[-3] == {'label': 'After a jump back · Auto', 'tag': '', 'current': '', 'action': ('rewind', 'off')}
-    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='3')
-    assert rows[-3]['label'] == 'After a jump back · English · Track 3'
-    assert rows[-3]['action'] == ('rewind', 'auto')
-    assert nightcity.panel('sub', props, NAMES, WORDS, rewind='off')[-3]['label'] == 'After a jump back · off'
-    assert nightcity.panel('sub', props, NAMES, WORDS, rewind='off')[-3]['action'] == ('rewind', '0')
-
-
-def test_sub_panel_has_the_over_row_after_the_rewind_row():
-    """Ruling: a row of its own for the option over other subtitles, per playback as the
-    rewind row: Like settings, on, off, Like settings."""
-    props = {'subtitles': _many(4), 'currentsubtitle': {'index': 1}, 'subtitleenabled': True}
-    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto')
-    assert rows[-2] == {'label': 'Also instead of other subtitles · Like settings (off)', 'tag': '', 'current': '',
-                        'action': ('over', 'on')}
-    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto', over_setting=True)
-    assert rows[-2]['label'] == 'Also instead of other subtitles · Like settings (on)'
-    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto', over='on')
-    assert rows[-2]['label'] == 'Also instead of other subtitles · on' and rows[-2]['action'] == ('over', 'off')
-    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto', over='off')
-    assert rows[-2]['label'] == 'Also instead of other subtitles · off' and rows[-2]['action'] == ('over', '')
-    assert not any(r['action'][0] == 'over' for r in nightcity.panel('sub', props, NAMES, WORDS))
-
-
-def test_rewind_row_keeps_the_total_in_the_slots():
-    props = {'subtitles': _many(20), 'currentsubtitle': {'index': 17}, 'subtitleenabled': True}
-    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind='auto')
-    assert len(rows) == nightcity.PANEL_SLOTS
-    assert [r['action'] for r in rows if r['current']] == [('subtitle', 17)]
-
-
-def test_sub_panel_without_rewind_is_as_before():
+def test_sub_panel_has_no_rows_for_a_jump_back():
+    """The picks for a jump back moved to Kodi's subtitle settings (rewind_rows): the panel keeps
+    off, the tracks and all settings."""
     props = {'subtitles': SUBS, 'currentsubtitle': {'index': 0}, 'subtitleenabled': False}
-    rows = nightcity.panel('sub', props, NAMES, WORDS, rewind=None)
+    rows = nightcity.panel('sub', props, NAMES, WORDS)
     assert [r['action'] for r in rows] == [('subtitle', 'off'), ('subtitle', 0), ('subtitle', 1),
                                            ('settings', 'osdsubtitlesettings')]
+    assert not hasattr(nightcity, 'rewind_next')
 
 
-def test_audio_panel_has_no_rewind_row():
-    props = {'audiostreams': AUDIO, 'currentaudiostream': {'index': 1}}
-    rows = nightcity.panel('audio', props, NAMES, WORDS, rewind='auto')
-    assert all(r['action'][0] != 'rewind' for r in rows)
+# the e2e clip's streams: 0 eng Signs & Songs, 1 eng Forced (forced), 2 eng SDH (impaired),
+# 3 eng English, 4 ger Deutsch, 5 eng Commentary
+CLIP_SUBS = [{'index': 0, 'language': 'eng', 'name': 'Signs & Songs', 'isforced': False, 'isimpaired': False},
+             {'index': 1, 'language': 'eng', 'name': 'Forced', 'isforced': True, 'isimpaired': False},
+             {'index': 2, 'language': 'eng', 'name': 'SDH', 'isforced': False, 'isimpaired': True},
+             {'index': 3, 'language': 'eng', 'name': 'English', 'isforced': False, 'isimpaired': False},
+             {'index': 4, 'language': 'ger', 'name': 'Deutsch', 'isforced': False, 'isimpaired': False},
+             {'index': 5, 'language': 'eng', 'name': 'Commentary', 'isforced': False, 'isimpaired': False}]
+REWIND_WORDS = {'off': 'off', 'auto': 'Auto', 'like': 'Like settings', 'on': 'on'}
+
+
+def _clip(current=1, enabled=True):
+    return {'subtitles': CLIP_SUBS, 'currentsubtitle': CLIP_SUBS[current], 'subtitleenabled': enabled}
+
+
+def test_rewind_candidates_are_the_full_streams_wanted_language_first():
+    """No forced, signs or commentary; the language wanted first, ranked as the run ranks."""
+    order = [s['index'] for s in nightcity.rewind_candidates(_clip(), 'English', '', NAMES)]
+    assert order == [3, 2, 4]
+    order = [s['index'] for s in nightcity.rewind_candidates(_clip(), 'German', 'English', NAMES)]
+    assert order == [4, 3, 2]
+
+
+def test_rewind_rows_name_what_auto_takes_and_the_picks():
+    rows = nightcity.rewind_rows(_clip(), NAMES, REWIND_WORDS, 'auto', '', False, 'English', '')
+    assert rows == ('Auto (English · English)', 'Like settings (off)')
+    # the full stream already shown: Auto keeps it
+    rows = nightcity.rewind_rows(_clip(2), NAMES, REWIND_WORDS, 'auto', '', True, 'English', '')
+    assert rows == ('Auto (English · SDH · SDH)', 'Like settings (on)')
+    # nothing in the language: Auto alone
+    assert nightcity.rewind_rows(_clip(), NAMES, REWIND_WORDS, 'auto', 'on', False, 'French', '')[0] == 'Auto'
+    assert nightcity.rewind_rows(_clip(), NAMES, REWIND_WORDS, 'off', 'off', False, 'English', '') == ('off', 'off')
+    assert nightcity.rewind_rows(_clip(), NAMES, REWIND_WORDS, '4', 'on', False, 'English', '') == (
+        'German · Deutsch', 'on')
+    # a pick the file does not have: as Auto
+    assert nightcity.rewind_rows(_clip(), NAMES, REWIND_WORDS, '9', '', False, 'English', '')[0].startswith('Auto')
+
+
+def test_rewind_choices_offer_auto_off_and_the_candidates():
+    items, at = nightcity.rewind_choices(_clip(), NAMES, REWIND_WORDS, 'auto', 'English', '')
+    assert items == [('auto', 'Auto (English · English)'), ('off', 'off'), ('3', 'English · English'),
+                     ('2', 'English · SDH · SDH'), ('4', 'German · Deutsch')]
+    assert at == 0
+    assert nightcity.rewind_choices(_clip(), NAMES, REWIND_WORDS, 'off', 'English', '')[1] == 1
+    assert nightcity.rewind_choices(_clip(), NAMES, REWIND_WORDS, '4', 'English', '')[1] == 4
+    # a stream picked before that is no candidate (forced) stays in the list, marked
+    items, at = nightcity.rewind_choices(_clip(), NAMES, REWIND_WORDS, '1', 'English', '')
+    assert items[at] == ('1', 'English · Forced · forced')
+
+
+def test_rewind_over_next_cycles_like_settings_on_off():
+    assert [nightcity.rewind_over_next(p) for p in ('', 'on', 'off')] == ['on', 'off', '']

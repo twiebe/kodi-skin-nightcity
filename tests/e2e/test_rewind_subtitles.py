@@ -398,26 +398,72 @@ def test_override_in_the_panel(clip_playing):
     wait_state((2, True))
 
 
-def test_the_panel_row_sets_the_override(clip_playing):
-    action('osd')
-    wait_for('Window.IsActive(VideoOSD.xml)')
-    builtin('SetFocus(605)')
-    wait_for('Control.HasFocus(605)')
-    action('up')
-    wait_for('Control.HasFocus(651)')
-    # the row before the last (all settings): up from the first row wraps onto the last
-    builtin('SetFocus(651,0,absolute)')
-    wait_for('Integer.IsEqual(Container(651).CurrentItem,1)')
-    action('up', 'up')
-    count = info('Window(Home).Property(nc.sub.count)')['Window(Home).Property(nc.sub.count)']
-    wait_for('Integer.IsEqual(Container(651).CurrentItem,{})'.format(int(count) - 1))
-    row = info('Container(651).ListItem.Label', '$LOCALIZE[31825]')
-    assert row['Container(651).ListItem.Label'].startswith(row['$LOCALIZE[31825]'])  # Also instead of other subtitles
+def _to_block_row():
+    """Down through Kodi's list until the block's first row has the focus."""
+    for _ in range(20):
+        if info('System.CurrentControlId')['System.CurrentControlId'] == '9101':
+            return
+        action('down')
+    raise AssertionError('the block was not reached from Kodi\'s list')
+
+
+def _choose(steps):
+    """In the chooser of After a jump back: STEPS down (up if negative) from the preselected
+    entry, then select."""
+    action('select')
+    wait_for('Window.IsActive(selectdialog) + Control.HasFocus(3)')
+    start = int(info('Container(3).CurrentItem')['Container(3).CurrentItem'])
+    action(*(['down'] * steps if steps > 0 else ['up'] * -steps))
+    wait_for('Integer.IsEqual(Container(3).CurrentItem,{})'.format(start + steps))
+    action('select')
+    wait_for('!Window.IsActive(selectdialog) + Control.HasFocus(9101)')
+
+
+def test_the_subtitle_settings_set_the_picks(clip_playing):
+    """Kodi's subtitle settings during playback: down past Kodi's list into the block, the chooser
+    picks German, Back keeps it, Auto again; Also instead of other subtitles cycles."""
+    builtin('ActivateWindow(osdsubtitlesettings)')
+    wait_for('Window.IsActive(osdsubtitlesettings) + Control.IsVisible(9099)')
+    wait_for('String.StartsWith(Window(Home).Property(nc.rewind.row.pick),Auto)')
+    _to_block_row()
+    # Auto, off, English, SDH, German: German is four down from Auto
+    _choose(4)
+    wait_for('String.IsEqual(Window(Home).Property(nc.rewind.pick),4)', timeout=5)
+    wait_for('String.Contains(Window(Home).Property(nc.rewind.row.pick),Deutsch)', timeout=5)
+    # Back leaves the pick
+    action('select')
+    wait_for('Window.IsActive(selectdialog) + Integer.IsEqual(Container(3).CurrentItem,5)')
+    action('back')
+    wait_for('!Window.IsActive(selectdialog) + Control.HasFocus(9101)')
+    assert info('Window(Home).Property(nc.rewind.pick)')['Window(Home).Property(nc.rewind.pick)'] == '4'
+    # back to Auto: the first entry
+    _choose(-4)
+    wait_for('String.IsEqual(Window(Home).Property(nc.rewind.pick),auto)', timeout=5)
+    wait_for('String.StartsWith(Window(Home).Property(nc.rewind.row.pick),Auto)', timeout=5)
+    # the second row: Like settings, on
+    action('down')
+    wait_for('Control.HasFocus(9102)')
     action('select')
     wait_for('String.IsEqual(Window(Home).Property(nc.rewind.over.pick),on)', timeout=5)
+    action('down')
+    wait_for('Control.HasFocus(28) | Control.HasFocus(29) | Control.HasFocus(30)')
     action('up')
-    wait_for('Integer.IsEqual(Container(651).CurrentItem,{})'.format(int(count) - 2))
-    row = info('Container(651).ListItem.Label', '$LOCALIZE[31823]')
-    assert row['Container(651).ListItem.Label'].startswith(row['$LOCALIZE[31823]'])  # After a jump back
-    action('select')
-    wait_for('String.IsEqual(Window(Home).Property(nc.rewind.pick),off)', timeout=5)
+    wait_for('Control.HasFocus(9102)')
+    action('back')
+    wait_for('!Window.IsActive(osdsubtitlesettings)')
+    # the audio settings keep Kodi's dialog as it was
+    builtin('ActivateWindow(osdaudiosettings)')
+    wait_for('Window.IsActive(osdaudiosettings)')
+    assert not cond_visible('Control.IsVisible(9099)')
+    for _ in range(12):  # down from Kodi's list goes to the buttons, as before
+        action('down')
+        if info('System.CurrentControlId')['System.CurrentControlId'] in ('28', '29', '30'):
+            break
+    else:
+        raise AssertionError('down from Kodi\'s audio list did not reach the buttons')
+    action('back')
+    wait_for('!Window.IsActive(osdaudiosettings)')
+
+
+def cond_visible(condition):
+    return rpc('XBMC.GetInfoBooleans', {'booleans': [condition]})[condition]

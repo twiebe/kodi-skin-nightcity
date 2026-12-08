@@ -145,24 +145,12 @@ def _window(rows, n):
     return rows[start:start + n]
 
 
-def rewind_next(value, count):
-    """The override after `value` (auto, off, a stream index as text) when the file has `count`
-    subtitle streams: auto, off, 0 .. count - 1, auto."""
-    if value == 'auto':
-        return 'off'
-    if value == 'off':
-        return '0' if count else 'auto'
-    return str(int(value) + 1) if value.isdigit() and int(value) + 1 < count else 'auto'
-
-
-def panel(kind, props, names, words, rewind=None, over='', over_setting=False):
+def panel(kind, props, names, words):
     """All rows of the OSD track panel `kind` (audio or sub) from Player.GetProperties: tracks,
     for subtitles an "off" row first, and a last row that opens Kodi's full settings. Each row
     has label, tag, current ('1' or '') and the action a click runs. Long lists keep the
-    playing track and fit PANEL_SLOTS; the full settings show the rest. For subtitles `rewind`
-    (the override for a jump back, None while the feature is off) adds a row before the last,
-    and one for OVER, this playback's pick of the option over other subtitles (rewind_over); for
-    Like settings it names the setting's value, OVER_SETTING."""
+    playing track and fit PANEL_SLOTS; the full settings show the rest (also the picks for a
+    jump back, rewind_rows)."""
     if kind == 'audio':
         tracks = props.get('audiostreams', [])
         rows = audio_rows(tracks, props.get('currentaudiostream') or {}, names)
@@ -175,19 +163,9 @@ def panel(kind, props, names, words, rewind=None, over='', over_setting=False):
         rows = subtitle_rows(tracks, props.get('currentsubtitle') or {}, enabled, names)
         for row, track in zip(rows, tracks):
             row['action'] = ('subtitle', track['index'])
-        labels = {track['index']: row['label'] for row, track in zip(rows, tracks)}
-        rows = _window(rows, PANEL_SLOTS - (4 if rewind is not None else 2))
+        rows = _window(rows, PANEL_SLOTS - 2)
         rows.insert(0, {'label': words['off'], 'tag': '', 'current': '' if enabled else '1',
                         'action': ('subtitle', 'off')})
-    if kind == 'sub' and rewind is not None:
-        shown = words['auto'] if rewind == 'auto' else words['off'] if rewind == 'off' else \
-            labels.get(int(rewind), words['auto'])
-        rows.append({'label': '{} · {}'.format(words['rewind'], shown), 'tag': '', 'current': '',
-                     'action': ('rewind', rewind_next(rewind, len(tracks)))})
-        shown = {'on': words['on'], 'off': words['off']}.get(over) or '{} ({})'.format(
-            words['like'], words['on'] if over_setting else words['off'])
-        rows.append({'label': '{} · {}'.format(words['over'], shown), 'tag': '', 'current': '',
-                     'action': ('over', rewind_over_next(over))})
     rows.append({'label': '… ' + words['more'], 'tag': '', 'current': '', 'action': ('settings', SETTINGS[kind])})
     return rows
 
@@ -1772,14 +1750,8 @@ def _player_streams():
 
 def _panel(kind):
     import xbmc
-    words = {'off': xbmc.getInfoLabel('$LOCALIZE[31138]'), 'more': xbmc.getInfoLabel('$LOCALIZE[31139]'),
-             'rewind': xbmc.getInfoLabel('$LOCALIZE[31823]'), 'auto': xbmc.getInfoLabel('$LOCALIZE[31824]'),
-             'over': xbmc.getInfoLabel('$LOCALIZE[31825]'), 'like': xbmc.getInfoLabel('$LOCALIZE[31827]'),
-             'on': xbmc.getInfoLabel('$LOCALIZE[31828]')}
-    rewind = None if xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.off)') else \
-        _home().getProperty('nc.rewind.pick') or 'auto'
-    return panel(kind, _player_streams(), _language_name, words, rewind, _home().getProperty('nc.rewind.over.pick'),
-                 xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.over)'))
+    words = {'off': xbmc.getInfoLabel('$LOCALIZE[31138]'), 'more': xbmc.getInfoLabel('$LOCALIZE[31139]')}
+    return panel(kind, _player_streams(), _language_name, words)
 
 
 def _set_rows(home, kind, rows):
@@ -1905,12 +1877,6 @@ def row(kind, n):
         _rpc('Player.SetSubtitle', playerid=1, subtitle='off')
     elif what == 'subtitle':
         _rpc('Player.SetSubtitle', playerid=1, subtitle=value, enable=True)
-    elif what in ('rewind', 'over'):
-        _home().setProperty('nc.rewind.pick' if what == 'rewind' else 'nc.rewind.over.pick', value)
-        xbmc.log('nightcity: rewind {} set to {} in the panel'.format(
-            'override' if what == 'rewind' else 'over other subtitles', value), xbmc.LOGINFO)
-        streams()
-        return
     else:
         xbmc.executebuiltin('ActivateWindow({})'.format(value))
         return
@@ -2340,14 +2306,28 @@ def rewind_wanted(mode, audio_code, kodi_setting, ui_language, names):
     return kodi or audio, ''
 
 
+def _rewind_rank(sub):
+    """How well SUB fits among full streams of one language, lower first: plain before SDH, then
+    the default flag."""
+    name = sub.get('name') or ''
+    sdh = (sub.get('isimpaired') or REWIND_SDH.search(name)) and not REWIND_STRIPPED.search(name)
+    return (bool(sdh), not sub.get('isdefault'))
+
+
+def _rewind_speaks(stream, name, names):
+    """STREAM is in the language NAME (an English name; '' never matches). Kodi 22 names
+    'German' as 'german' but 'de' as 'German'."""
+    return bool(name) and (names(stream.get('language') or '') or '').lower() == name.lower()
+
+
 def rewind_choice(props, wanted, fallback, names):
     """(stream index to show or None, reason for the log). PROPS: Player.GetProperties subtitles,
     currentsubtitle and subtitleenabled."""
     subs = props.get('subtitles') or []
     current = props.get('currentsubtitle') or {}
 
-    def speaks(stream, name):  # Kodi 22 names 'German' as 'german' but 'de' as 'German'
-        return bool(name) and names(stream.get('language') or '').lower() == name.lower()
+    def speaks(stream, name):
+        return _rewind_speaks(stream, name, names)
     if wanted and props.get('subtitleenabled') and current and rewind_full(current) and speaks(current, wanted):
         return None, 'shown'
     prefix = ''
@@ -2363,10 +2343,7 @@ def rewind_choice(props, wanted, fallback, names):
             return None, 'only forced'
         return None, 'no fitting stream'
 
-    def rank(s):
-        name = s.get('name') or ''
-        sdh = (s.get('isimpaired') or REWIND_SDH.search(name)) and not REWIND_STRIPPED.search(name)
-        return (bool(sdh), not s.get('isdefault'))
+    rank = _rewind_rank
     best = min(full, key=lambda s: (rank(s), s.get('index', 0)))
     ties = sum(1 for s in full if rank(s) == rank(best)) > 1
     reason = prefix + ('sdh' if rank(best)[0] else 'plain') + (', tie, file order' if ties else '')
@@ -2426,8 +2403,56 @@ def rewind_over(pick, setting):
 
 
 def rewind_over_next(pick):
-    """The panel row's next PICK: Like settings, on, off, Like settings."""
+    """The row's next PICK (subtitle settings, rewind_rows): Like settings, on, off, Like settings."""
     return {'': 'on', 'on': 'off'}.get(pick, '')
+
+
+def rewind_candidates(props, wanted, fallback, names):
+    """The streams a pick for a jump back offers: the full ones (rewind_full), those in the wanted
+    language first, then the fallback's, then the rest; in each the order rewind_choice ranks by."""
+    def group(s):
+        return 0 if _rewind_speaks(s, wanted, names) else 1 if _rewind_speaks(s, fallback, names) else 2
+    full = [s for s in props.get('subtitles') or [] if rewind_full(s)]
+    return sorted(full, key=lambda s: (group(s), _rewind_rank(s), s.get('index', 0)))
+
+
+def rewind_rows(props, names, words, pick, over, over_setting, wanted, fallback):
+    """(value of the row After a jump back, value of the row Also instead of other subtitles) in
+    the subtitle settings (DialogSettings.xml). PICK is this playback's (auto, off, a stream
+    index); Auto names the stream it would take now, OVER and OVER_SETTING as rewind_over."""
+    labels = _rewind_labels(props, names)
+    if pick == 'off':
+        shown = words['off']
+    elif pick.isdigit() and int(pick) in labels:
+        shown = labels[int(pick)]
+    else:
+        index, reason = rewind_choice(props, wanted, fallback, names)
+        if reason == 'shown':
+            index = (props.get('currentsubtitle') or {}).get('index')
+        shown = '{} ({})'.format(words['auto'], labels[index]) if index in labels else words['auto']
+    over_shown = {'on': words['on'], 'off': words['off']}.get(over) or '{} ({})'.format(
+        words['like'], words['on'] if over_setting else words['off'])
+    return shown, over_shown
+
+
+def rewind_choices(props, names, words, pick, wanted, fallback):
+    """([(pick, label)], preselect) of the chooser for After a jump back: Auto (with the stream it
+    would take), off, then rewind_candidates; a picked stream outside them stays in the list."""
+    labels = _rewind_labels(props, names)
+    auto = rewind_rows(props, names, words, 'auto', '', False, wanted, fallback)[0]
+    items = [('auto', auto), ('off', words['off'])]
+    streams = [s['index'] for s in rewind_candidates(props, wanted, fallback, names)]
+    if pick.isdigit() and int(pick) in labels and int(pick) not in streams:
+        streams.append(int(pick))
+    items += [(str(i), labels[i]) for i in streams]
+    picks = [value for value, _ in items]
+    return items, picks.index(pick) if pick in picks else 0
+
+
+def _rewind_labels(props, names):
+    """{stream index: label} as the OSD's subtitle panel names the streams."""
+    subs = props.get('subtitles') or []
+    return {s['index']: r['label'] for s, r in zip(subs, subtitle_rows(subs, {}, False, names))}
 
 
 def rewind_active():
@@ -2686,6 +2711,53 @@ def _rewind_stash_load():
 def _rewind_stash_save(stash):
     with open(_rewind_stash_file(), 'w', encoding='utf-8') as f:
         json.dump(stash, f)
+
+
+# The two picks for a jump back live in Kodi's subtitle settings (DialogSettings.xml, a block under
+# Kodi's list): the dialog shows nc.rewind.row.pick and nc.rewind.row.over, these set them.
+def _rewind_words():
+    import xbmc
+    return {key: xbmc.getInfoLabel('$LOCALIZE[{}]'.format(sid)) for key, sid in (
+        ('off', 31138), ('auto', 31824), ('like', 31827), ('on', 31828))}
+
+
+def rewind_dialog():
+    """Fill the values of the block's two rows."""
+    import xbmc
+    ctl, home = RewindKodi(), _home()
+    props = ctl.props()
+    wanted, fallback = ctl.wanted(props)
+    shown, over = rewind_rows(props, _language_name, _rewind_words(), ctl.override(),
+                              home.getProperty('nc.rewind.over.pick'),
+                              xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.over)'), wanted, fallback)
+    home.setProperty('nc.rewind.row.pick', shown)
+    home.setProperty('nc.rewind.row.over', over)
+
+
+def rewind_pick():
+    """After a jump back: choose Auto, off or a stream for this playback; Back keeps the pick."""
+    import xbmc
+    ctl = RewindKodi()
+    props = ctl.props()
+    wanted, fallback = ctl.wanted(props)
+    items, preselect = rewind_choices(props, _language_name, _rewind_words(), ctl.override(), wanted, fallback)
+    chosen = _select(xbmc.getInfoLabel('$LOCALIZE[31823]'), [label for _, label in items], preselect)
+    if 0 <= chosen < len(items):
+        _home().setProperty('nc.rewind.pick', items[chosen][0])
+        xbmc.log('nightcity: rewind override set to {} in the subtitle settings'.format(items[chosen][0]),
+                 xbmc.LOGINFO)
+    rewind_dialog()
+
+
+def rewind_over_pick():
+    """Also instead of other subtitles: the next pick for this playback (rewind_over_next)."""
+    import xbmc
+    home = _home()
+    pick = rewind_over_next(home.getProperty('nc.rewind.over.pick'))
+    home.setProperty('nc.rewind.over.pick', pick)
+    xbmc.log('nightcity: rewind over other subtitles set to {!r} in the subtitle settings'.format(pick),
+             xbmc.LOGINFO)
+    rewind_dialog()
 
 
 class RewindKodi:
@@ -4707,7 +4779,8 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
             'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo,
-            'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key}
+            'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key,
+            'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick}
 
 
 # --- the skin service -------------------------------------------------------------------------

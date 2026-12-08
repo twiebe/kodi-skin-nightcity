@@ -261,6 +261,11 @@
         <value condition="!String.IsEmpty(Skin.String(nc.rewind.max.secs))">$INFO[Skin.String(nc.rewind.max.secs)] s</value>
         <value>200 s</value>
     </variable>
+    <!-- the help line of the jump back block in the subtitle settings (DialogSettings.xml) -->
+    <variable name="RewindSettingsHelp">
+        <value condition="Control.HasFocus(9102)">$LOCALIZE[31826]</value>
+        <value>$LOCALIZE[31816]</value>
+    </variable>
     <variable name="RewindMaxValueColor">
         <value condition="Control.HasFocus(718)">focus_text</value>
         <value>text_dim</value>
