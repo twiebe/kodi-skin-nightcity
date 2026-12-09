@@ -110,8 +110,9 @@ def thumb(path, video_path, hue):
 
 
 def fanart(path, artist, hue):
+    # no text: a name in the backdrop stands behind the hero's buttons
     ffmpeg('-f', 'lavfi', '-i', 'gradients=size=1920x1080:c0=0x{:06x}:c1=0x101018:duration=1:speed=0'.format(hue_rgb(hue, 0.6)),
-           '-frames:v', '1', '-vf', draw(artist[:40], 120, '(h-text_h)/2', '0xFFFFFF@0.35'), '-q:v', '3', str(path))
+           '-frames:v', '1', '-q:v', '3', str(path))
 
 
 def clearlogo(path, artist, hue):
