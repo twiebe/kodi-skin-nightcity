@@ -1710,3 +1710,7 @@ msgstr "Desactivat: els altres subtítols ja actius, com els forçats, es queden
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Com a la configuració"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "protagonistes"

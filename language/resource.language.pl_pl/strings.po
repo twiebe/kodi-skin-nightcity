@@ -1710,3 +1710,7 @@ msgstr "Wyłączone: inne napisy, które są już włączone, np. wymuszone, po 
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Jak w ustawieniach"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "główne role"

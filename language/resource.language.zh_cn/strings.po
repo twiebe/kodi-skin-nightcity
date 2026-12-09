@@ -1710,3 +1710,7 @@ msgstr "关：已开启的其他字幕（例如强制字幕）在向后跳转后
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "按设置"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "主演"

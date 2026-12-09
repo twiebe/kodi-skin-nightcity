@@ -248,7 +248,7 @@ def test_play_only_for_library_titles():
     """Play on a TMDb page plays (or resumes) the library copy; without one there is no play
     button, TMDb Helper's players are not offered."""
     buttons = {}
-    for c in _info_control('9000').findall('include'):
+    for c in _info_control('9000').findall("include[@content='PillButton']"):
         params = {p.get('name'): p.get('value') for p in c.findall('param')}
         buttons[params['id']] = (params, [(o.get('condition') or '', o.text or '') for o in c.iter('onclick')])
     play, clicks = buttons['9001']

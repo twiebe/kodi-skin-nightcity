@@ -1710,3 +1710,7 @@ msgstr "Av: andra undertexter som redan är på, till exempel tvingade, förblir
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Som inställt"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "huvudroller"

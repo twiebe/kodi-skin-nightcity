@@ -1710,3 +1710,7 @@ msgstr "Af: ander onderskrifte wat reeds aan is, soos gedwonge onderskrifte, bly
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Soos ingestel"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "hoofrolle"

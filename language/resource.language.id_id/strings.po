@@ -1710,3 +1710,7 @@ msgstr "Mati: subtitel lain yang sudah menyala, seperti subtitel paksa, tetap se
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Sesuai pengaturan"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "pemeran utama"

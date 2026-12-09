@@ -363,6 +363,14 @@ The heroes of the Music and Music videos pages show their art as high as a poste
 40 right of it (`LookMusicHeroLeft`, `LookMusicVideoHeroLeft`), the kickers still end at 1584.
 `tests/static/test_heads.py` and `tests/static/test_musicvideos.py` hold it.
 
+The info page of a movie or show with a poster shows it twice as large, 580 by 870 at 64, 126, its
+bottom at 996 above the footer hint. Text, pills and progress line stand 290 further right (684),
+40 from it as on every head. The details sit under the pills in two columns with the cast's first
+three across both, stacked from the poster's bottom up. The credits stay out of sight until Down:
+then the poster zooms to half (the head's 290 by 435), the text moves back to 394, pills and details
+fade and the credits come up at 629, the grid above. A page without a poster keeps that grid all
+along. `tests/static/test_info_poster.py` holds it.
+
 On an album's page the tracks show 6 rows at a time (panel 5050, 380 high): the last ends at 1033, above
 the screen bottom, also with the description. `tests/static/test_heads.py` holds it.
 

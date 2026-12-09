@@ -1710,3 +1710,7 @@ msgstr "Desactivado: otros subtítulos ya activos, como los forzados, se quedan 
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Según la configuración"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "protagonistas"

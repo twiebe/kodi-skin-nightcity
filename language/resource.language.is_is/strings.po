@@ -1710,3 +1710,7 @@ msgstr "Af: aðrir skjátextar sem eru þegar á, til dæmis þvingaðir, haldas
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Eins og í stillingum"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "aðalhlutverk"

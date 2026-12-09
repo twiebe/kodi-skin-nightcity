@@ -1710,3 +1710,7 @@ msgstr "Désactivé : les autres sous-titres déjà affichés, comme les sous-ti
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Comme dans les paramètres"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "avec"

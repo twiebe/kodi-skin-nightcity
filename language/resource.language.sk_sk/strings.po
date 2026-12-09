@@ -1710,3 +1710,7 @@ msgstr "Vyp.: iné titulky, ktoré už bežia, napríklad vynútené, zostanú p
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Podľa nastavení"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "hrajú"

@@ -1710,3 +1710,7 @@ msgstr "Aus: Sind schon andere Untertitel an, etwa erzwungene, bleiben sie nach 
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Wie eingestellt"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "Hauptrollen"

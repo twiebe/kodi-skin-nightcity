@@ -1710,3 +1710,7 @@ msgstr "Выкл.: іншыя субтытры, якія ўжо ўключаны
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Як у наладах"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "у галоўных ролях"
