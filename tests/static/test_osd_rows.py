@@ -82,6 +82,16 @@ def test_seek_bar_times_wait_for_closing_dialogs():
     assert '!Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo)' in text
 
 
+def test_remaining_time_stays_hidden_while_a_person_opens_from_the_cast_row():
+    """A person opened from the cast row closes the row and the OSD, and the OSD is gone a little
+    before the seek bar dialog is: the remaining time (visible while the OSD is not) came up at
+    full brightness for about 70 ms, bottom right. It waits on OSDCastShown like the OSD does."""
+    seek = parse(ROOT / '1080i' / 'DialogSeekBar.xml')
+    label = next(c for c in seek.iter('control')
+                 if 'Player.TimeRemaining' in (c.findtext('label') or ''))
+    assert '!$EXP[OSDCastShown]' in label.findtext('visible')
+
+
 def test_info_stays_visible_while_the_seek_bar_closes():
     """The info closes in 150 ms, the seek bar dialog under it in 300 (DialogSeekBar.xml): the
     info counts as visible for 300 ms, with nothing more on screen, so the remaining time does

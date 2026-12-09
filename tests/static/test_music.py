@@ -366,3 +366,11 @@ def test_up_next_heading_keeps_clear_of_the_playing_line():
     assert {p.get('name'): p.get('value') for p in header.findall('param')}['top'] == '-12'
     counter = next(c for c in group.findall('control') if c.findtext('label') == '$VAR[MusicQueueCounter]')
     assert counter.findtext('top') == '-12'
+
+
+def test_music_next_track_waits_for_the_queue_to_fade_out():
+    """A closing OSD is no longer active but stays visible until its 150 ms fade ends. The next track
+    line came back on !IsActive and overlapped the fading queue; it waits for !IsVisible instead."""
+    c = controls(load('MusicVisualisation.xml'))
+    label = next(e for e in c['9100'].iter('control') if e.findtext('label') == '$VAR[MusicNextLine]')
+    assert label.findtext('visible') == '!Window.IsVisible(musicosd)'
