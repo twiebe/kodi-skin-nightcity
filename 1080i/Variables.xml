@@ -548,9 +548,16 @@
     </variable>
     <!-- the header of the video window: a plugin's name of its list (JellyCon's "Movies - Show All"),
          else the folder's, which for a plugin is the add-on's -->
+    <!-- the choice of a plugin's filter (scripts/nightcity.py plugin_filter) while its folder shows -->
     <variable name="VideoNavTitle">
+        <value condition="!String.IsEmpty(Container.PluginCategory) + $EXP[PluginFiltered]">$INFO[Container.PluginCategory]$INFO[Window(Home).Property(nc.pluginfilter.label),  ·  ,]</value>
         <value condition="!String.IsEmpty(Container.PluginCategory)">$INFO[Container.PluginCategory]</value>
+        <value condition="$EXP[PluginFiltered]">$INFO[Container.FolderName]$INFO[Window(Home).Property(nc.pluginfilter.label),  ·  ,]</value>
         <value>$INFO[Container.FolderName]</value>
+    </variable>
+    <variable name="PluginFilterLabel">
+        <value condition="$EXP[PluginFiltered] + !String.IsEmpty(Window(Home).Property(nc.pluginfilter.label))">$INFO[Window(Home).Property(nc.pluginfilter.label)]</value>
+        <value>$LOCALIZE[31503]</value>
     </variable>
     <variable name="VideoNavTitlePoster">
         <value condition="!String.IsEmpty(Container(50).ListItem.Art(poster))">$INFO[Container(50).ListItem.Art(poster)]</value>
