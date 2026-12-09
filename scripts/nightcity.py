@@ -5033,14 +5033,17 @@ def lib_bar(action, *args):
 
 
 def _escaping_bar(bar, action, args):
-    """escape: the keys of PreviousMenu (BACK_KEYMAP), which stay what they were off the bar."""
+    """escape: the keys of PreviousMenu (BACK_KEYMAP). On the bar they cancel it, off it they are
+    Back, as on info pages and the library grid: PreviousMenu left the window from any folder,
+    so with a remote whose back key sends escape there was no way up a plugin's folders, and its
+    favourite opened the same folder again (Kodi keeps it with ",return")."""
     import xbmc
     if action != 'escape':
         _bar_command(bar, action, args)
     elif xbmc.getCondVisibility('Control.HasFocus({})'.format(BAR_BUTTON_ID)):
         _bar_command(bar, 'cancel', ())
     else:
-        xbmc.executebuiltin('Action(PreviousMenu)')
+        xbmc.executebuiltin('Action(Back)')
 
 
 def music_bar(action, *args):

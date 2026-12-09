@@ -91,3 +91,20 @@ def test_the_favourite_opens_where_it_was_left_and_back_still_goes_up(no_parent_
     _path_is(drama)
     _back_to(LIB)
     _back_to(ROOT_URL)
+
+
+def _escape_to(path):
+    builtin('SetFocus(50)')
+    rpc('Input.ButtonEvent', {'button': 'escape', 'keymap': 'KB'})
+    _path_is(path)
+
+
+def test_escape_goes_up_as_back_does(no_parent_items):
+    """A remote whose back key sends escape (PreviousMenu): one folder up, not out of the window
+    from any folder; at the favourite's folder out."""
+    _open('Videos', ROOT_URL, 5)
+    _into('lib movies')
+    _path_is(LIB)
+    _escape_to(ROOT_URL)
+    rpc('Input.ButtonEvent', {'button': 'escape', 'keymap': 'KB'})
+    wait_for('Window.IsActive(home)', timeout=10)
