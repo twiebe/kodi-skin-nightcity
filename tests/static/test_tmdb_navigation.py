@@ -509,8 +509,7 @@ def test_info_lists_start_once_per_page():
               if 'WindowClose' in ((a.text or '') + (a.get('type') or ''))]
     assert closes
     expressions = {e.get('name'): e.text for e in parse(SKIN / 'Includes_Info.xml').iter('expression')}
-    assert all(c.get('condition').startswith(('$EXP[InfoFades]', '$EXP[InfoFromSpotlight]')) for c in closes)
-    assert expressions['InfoFromSpotlight'].startswith('$EXP[InfoFades] + ')
+    assert all(c.get('condition').startswith('$EXP[InfoFades]') for c in closes)
     for chain in ('TMDbHelper.Instance', 'nc.chain.claim'):
         assert 'String.IsEmpty(Window(Home).Property({}))'.format(chain) in expressions['InfoFades']
     root = parse(SKIN / 'DialogVideoInfo.xml')

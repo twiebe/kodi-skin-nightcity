@@ -253,8 +253,6 @@
                 <visible>$EXP[InfoPosterBig]</visible>
                 <!-- the centre is the poster's top left corner, in the group's coordinates -->
                 <animation effect="zoom" end="50" center="64,126" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
-                <!-- out of the spotlight's poster and back onto it -->
-                <include>InfoPosterGrow</include>
                 <include content="CutCard">
                     <param name="width" value="580"/>
                     <param name="height" value="870"/>

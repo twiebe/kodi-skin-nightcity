@@ -149,21 +149,6 @@
         <onstop condition="[Control.HasFocus(9000) | Control.HasFocus(9001) | Control.HasFocus(9002) | Control.HasFocus(9003) | ControlGroup(9210).HasFocus() | ControlGroup(9410).HasFocus() | ControlGroup(9510).HasFocus()]">SetFocus($INFO[Window(Home).Property(nc.spot.back)])</onstop>
         <onstop>ClearProperty(nc.spot.back,home)</onstop>
     </timer>
-    <!-- While Home shows the poster of the title the focus is on at the spotlight's place (64,126):
-         on a spotlight's buttons (movies 9050, shows 9550), and on a row card of a page whose
-         spotlight follows the cards (SpotlightFollows, FollowHero). An info page opened now, by OK,
-         the Info key or the context menu, grows its large poster out of that one and shrinks back
-         onto it (Includes_Info.xml InfoPosterGrow). It goes when Home is in front again and the
-         focus has left them, not on the info page's close, which reads it while it fades out.
-         Kodi resolves no $EXP here: the conditions are SpotlightRotates* written out -->
-    <timer>
-        <name>nc_info_grow</name>
-        <description>Home shows the focused title's poster at the spotlight's place</description>
-        <start reset="true">Window.IsActive(home) + !System.HasActiveModalDialog + [ControlGroup(9050).HasFocus() | ControlGroup(9550).HasFocus() | [ControlGroup(9210).HasFocus() + ![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + !String.IsEqual(Skin.String(SpotlightInterval),off)] | [ControlGroup(9410).HasFocus() + ![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + ![String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]] | [ControlGroup(9510).HasFocus() + ![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + ![String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]]] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]</start>
-        <stop>!Window.IsActive(home) | [!System.HasActiveModalDialog + !Window.IsVisible(movieinformation) + ![[ControlGroup(9050).HasFocus() | ControlGroup(9550).HasFocus() | [ControlGroup(9210).HasFocus() + ![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + !String.IsEqual(Skin.String(SpotlightInterval),off)] | [ControlGroup(9410).HasFocus() + ![String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + ![String.IsEqual(Skin.String(nc.movies.interval),off) | [String.IsEmpty(Skin.String(nc.movies.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]] | [ControlGroup(9510).HasFocus() + ![String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + ![String.IsEqual(Skin.String(nc.shows.interval),off) | [String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEqual(Skin.String(SpotlightInterval),off)]]]] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]]]</stop>
-        <onstart>SetProperty(nc.info.grow,64-126,home)</onstart>
-        <onstop>ClearProperty(nc.info.grow,home)</onstop>
-    </timer>
     <!-- The play button of a TMDb page appears once the library copy is found (DialogVideoInfo
          list 5901), after the page has put the focus on the next button: move it to play, once
          per page (nc.info.twinfocus, set on load) and only while the focus is still on the
