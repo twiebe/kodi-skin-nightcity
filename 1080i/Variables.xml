@@ -1040,6 +1040,9 @@
          lists the genre's artists); nothing before the service chose one -->
     <variable name="MusicGenreAlbums">
         <value condition="!String.IsEmpty(Window(Home).Property(nc.musicgenre.id))">musicdb://genres/$INFO[Window(Home).Property(nc.musicgenre.id)]/-1/</value>
+        <!-- until the service picked a genre: the genres, so the row is not hidden while empty (a
+             hidden list never loads its items again) -->
+        <value>musicdb://genres/</value>
     </variable>
     <variable name="MusicGenrePickLabel">
         <value condition="!String.IsEmpty(Window(Home).Property(nc.musicgenre.id)) + !String.IsEqual(Window(Home).Property(nc.musicgenre.id),Window(Home).Property(nc.musicgenre.1.id)) + !String.IsEqual(Window(Home).Property(nc.musicgenre.id),Window(Home).Property(nc.musicgenre.2.id)) + !String.IsEqual(Window(Home).Property(nc.musicgenre.id),Window(Home).Property(nc.musicgenre.3.id))">$INFO[Window(Home).Property(nc.musicgenre.label)] ▼</value>
