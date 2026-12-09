@@ -9,6 +9,54 @@
     <include name="InfoPosterSlide">
         <animation effect="slide" end="290,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
+    <!-- The head beside the large poster, the same in both states (owner 2026-12-10): the logo
+         720 by 180 from 150 to 330 (the other pages' is 760 by 100 from 161 to 261), so the
+         title without a logo, the tags, the ratings and the plot stand 69 lower
+         (InfoPosterHeadDrop) and the plot has four lines (9054), 436 to 592, above the credits
+         at 629. The buttons and the progress line stand under the plot: 108 lower than on the
+         other pages; on the credits the buttons are gone and the progress line sits under the
+         plot, 20 lower. -->
+    <constant name="InfoPosterLogoTop">150</constant>
+    <constant name="InfoPosterLogoHeight">180</constant>
+    <constant name="InfoPosterPlotHeight">156</constant>
+    <include name="InfoPosterHeadDrop">
+        <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
+    </include>
+    <include name="InfoPosterSlideDown">
+        <animation effect="slide" end="290,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+    </include>
+    <include name="InfoPosterDrop">
+        <animation effect="slide" end="0,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="0,20" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
+    </include>
+    <!-- Overview to detail and back (owner 2026-12-10, the cut was hard next to the large
+         poster): an info page fades in over the page it was opened from and fades out to it.
+         Kodi draws a dialog over its window, so this is a crossfade; the backdrop is mostly the
+         same picture on both. Closing a dialog runs its close animation before it unloads, so
+         nothing on the page changes while it fades (CLAUDE.md, Fades). Not between the pages of
+         a TMDb chain, which lie over TMDb Helper's window: its background would show between
+         them. Not over a playing video. A page replaced by script closes forced, without it. -->
+    <constant name="InfoOpenTime">180</constant>
+    <constant name="InfoCloseTime">150</constant>
+    <include name="InfoWindowFade">
+        <animation effect="fade" start="0" end="100" time="InfoOpenTime" condition="$EXP[InfoFades]">WindowOpen</animation>
+        <animation effect="fade" start="100" end="0" time="InfoCloseTime" condition="$EXP[InfoFades]">WindowClose</animation>
+    </include>
+    <!-- Opened by the Info button of a spotlight (nc.spot.back, set by the button, cleared once
+         Home is in front again: Timers.xml nc_spot_back) the large poster grows out of the
+         spotlight's: both stand at 64,126, the spotlight's 290 by 435 is the large one at half.
+         Closing it shrinks back onto the spotlight's while the page fades; from the credits the
+         poster is small already and only the page fades. From a row or a list the place of the
+         card is not known: the page only fades. -->
+    <constant name="InfoGrowTime">240</constant>
+    <include name="InfoPosterGrow">
+        <animation type="WindowOpen" condition="$EXP[InfoFromSpotlight]">
+            <effect type="zoom" start="50" end="100" center="64,126" time="InfoGrowTime" tween="cubic" easing="out"/>
+        </animation>
+        <animation type="WindowClose" condition="$EXP[InfoFromSpotlight] + !$EXP[InfoPosterDown]">
+            <effect type="zoom" start="100" end="50" center="64,126" time="InfoCloseTime" tween="cubic" easing="in"/>
+        </animation>
+    </include>
     <include name="InfoPosterFade">
         <animation effect="fade" start="100" end="0" time="150" condition="$EXP[InfoPosterDown]">Conditional</animation>
     </include>
@@ -28,9 +76,9 @@
         <definition>
             <control type="grouplist">
                 <left>684</left>
-                <top>561</top>
+                <top>695</top>
                 <width>1172</width>
-                <height>435</height>
+                <height>301</height>
                 <orientation>vertical</orientation>
                 <align>right</align>
                 <itemgap>4</itemgap>
@@ -369,6 +417,11 @@
          page without a poster keeps that head all along: a large card with its title only would
          look empty. -->
     <expression name="InfoPosterBig">$EXP[InfoOwnHead] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEmpty(ListItem.Art(poster))</expression>
+    <!-- an info page fades in and out (InfoWindowFade): not over a video, not in a chain nor as
+         one starts (nc.chain.claim: the page closes as TMDb Helper takes over, and the next page
+         must not load while this one still closes, test_info_lists_start_once_per_page) -->
+    <expression name="InfoFades">!Player.HasVideo + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim))</expression>
+    <expression name="InfoFromSpotlight">$EXP[InfoFades] + !String.IsEmpty(Window(Home).Property(nc.spot.back))</expression>
     <expression name="InfoPosterDown">$EXP[InfoPosterBig] + ControlGroup(5400).HasFocus</expression>
     <expression name="InfoStarringTmdb">$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0) + !String.IsEqual(Window(Home).Property(nc.info.tab),crew)</expression>
     <expression name="InfoStarringShown">Integer.IsGreater(Container(50).NumItems,0) | $EXP[InfoStarringTmdb]</expression>

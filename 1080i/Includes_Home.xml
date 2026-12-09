@@ -337,6 +337,10 @@
         <param name="endsown" default="false"/>
         <param name="endsownitem" default="ListItem"/>
         <param name="posterlook" default="HeroPoster"/>
+        <!-- the info page's large-poster head draws a larger logo of its own (logovisible) and
+             moves title, tags, ratings and plot down under it (drop: an include of animations) -->
+        <param name="logovisible" default="true"/>
+        <param name="drop" default="HeroNoDrop"/>
         <definition>
             <control type="group">
                 <left>64</left>
@@ -382,78 +386,84 @@
                     <fadetime>400</fadetime>
                     <texture colordiffuse="$VAR[ArtTint]" background="true" mipmap="true">$INFO[$PARAM[item].Art(clearlogo)]</texture>
                     <!-- a music video's logo is its artist's: the song's title stays -->
-                    <visible>!String.IsEmpty($PARAM[item].Art(clearlogo)) + !String.IsEqual($PARAM[item].DBType,musicvideo)</visible>
+                    <visible>!String.IsEmpty($PARAM[item].Art(clearlogo)) + !String.IsEqual($PARAM[item].DBType,musicvideo) + [$PARAM[logovisible]]</visible>
                 </control>
-                <include content="GlitchTitle">
-                    <param name="id" value="$PARAM[titleid]"/>
-                    <param name="label" value="$INFO[$PARAM[item].Title]"/>
-                    <param name="left" value="$PARAM[textleft]"/>
-                    <param name="top" value="$PARAM[titletop]"/>
-                    <param name="width" value="$PARAM[titlewidth]"/>
-                    <param name="font" value="$PARAM[titlefont]"/>
-                    <param name="visible" value="String.IsEmpty($PARAM[item].Art(clearlogo)) | String.IsEqual($PARAM[item].DBType,musicvideo)"/>
-                </include>
-                <control type="grouplist" id="$PARAM[metaid]">
-                    <left>$PARAM[textleft]</left>
-                    <top>$PARAM[metatop]</top>
-                    <width>1400</width>
-                    <height>36</height>
-                    <orientation>horizontal</orientation>
-                    <itemgap>10</itemgap>
-                    <include content="Tag">
-                        <param name="label" value="$INFO[$PARAM[item].Year]"/>
-                        <param name="visible" value="!String.IsEmpty($PARAM[item].Year)"/>
+                <control type="group">
+                    <include content="$PARAM[drop]"/>
+                    <include content="GlitchTitle">
+                        <param name="id" value="$PARAM[titleid]"/>
+                        <param name="label" value="$INFO[$PARAM[item].Title]"/>
+                        <param name="left" value="$PARAM[textleft]"/>
+                        <param name="top" value="$PARAM[titletop]"/>
+                        <param name="width" value="$PARAM[titlewidth]"/>
+                        <param name="font" value="$PARAM[titlefont]"/>
+                        <param name="visible" value="String.IsEmpty($PARAM[item].Art(clearlogo)) | String.IsEqual($PARAM[item].DBType,musicvideo)"/>
                     </include>
-                    <include content="Tag">
-                        <param name="label" value="$INFO[$PARAM[item].Duration(mins)] $LOCALIZE[31012]"/>
-                        <param name="visible" value="!String.IsEmpty($PARAM[item].Duration(mins)) + !String.IsEqual($PARAM[item].DBType,musicvideo)"/>
-                    </include>
-                    <!-- a music video is minutes and seconds long (4:05) -->
-                    <include content="Tag">
-                        <param name="label" value="$INFO[$PARAM[item].Duration]"/>
-                        <param name="visible" value="String.IsEqual($PARAM[item].DBType,musicvideo) + !String.IsEmpty($PARAM[item].Duration)"/>
-                    </include>
-                    <include content="EndsAtTags">
+                    <control type="grouplist" id="$PARAM[metaid]">
+                        <left>$PARAM[textleft]</left>
+                        <top>$PARAM[metatop]</top>
+                        <width>1400</width>
+                        <height>36</height>
+                        <orientation>horizontal</orientation>
+                        <itemgap>10</itemgap>
+                        <include content="Tag">
+                            <param name="label" value="$INFO[$PARAM[item].Year]"/>
+                            <param name="visible" value="!String.IsEmpty($PARAM[item].Year)"/>
+                        </include>
+                        <include content="Tag">
+                            <param name="label" value="$INFO[$PARAM[item].Duration(mins)] $LOCALIZE[31012]"/>
+                            <param name="visible" value="!String.IsEmpty($PARAM[item].Duration(mins)) + !String.IsEqual($PARAM[item].DBType,musicvideo)"/>
+                        </include>
+                        <!-- a music video is minutes and seconds long (4:05) -->
+                        <include content="Tag">
+                            <param name="label" value="$INFO[$PARAM[item].Duration]"/>
+                            <param name="visible" value="String.IsEqual($PARAM[item].DBType,musicvideo) + !String.IsEmpty($PARAM[item].Duration)"/>
+                        </include>
+                        <include content="EndsAtTags">
+                            <param name="item" value="$PARAM[item]"/>
+                            <param name="own" value="$PARAM[endsown]"/>
+                            <param name="ownitem" value="$PARAM[endsownitem]"/>
+                        </include>
+                        <include content="Tag">
+                            <param name="label" value="$INFO[$PARAM[item].Genre]"/>
+                            <param name="visible" value="[!$PARAM[tech] | String.IsEqual($PARAM[item].DBType,musicvideo)] + !String.IsEmpty($PARAM[item].Genre)"/>
+                        </include>
+                        <include content="Tag">
+                            <param name="label" value="$PARAM[techlabel]"/>
+                            <param name="visible" value="$PARAM[tech] + !String.IsEmpty($PARAM[item].VideoResolution)"/>
+                        </include>
+                        <include content="Tag">
+                            <param name="label" value="$PARAM[audiolabel]"/>
+                            <param name="visible" value="$PARAM[tech] + !String.IsEmpty($PARAM[item].AudioCodec)"/>
+                        </include>
+                    </control>
+                    <include content="RatingsLine">
+                        <param name="id" value="$PARAM[ratingid]"/>
                         <param name="item" value="$PARAM[item]"/>
-                        <param name="own" value="$PARAM[endsown]"/>
-                        <param name="ownitem" value="$PARAM[endsownitem]"/>
+                        <param name="tmdb" value="$PARAM[tmdb]"/>
+                        <param name="left" value="$PARAM[textleft]"/>
+                        <param name="top" value="$PARAM[ratingstop]"/>
+                        <param name="width" value="$PARAM[ratingswidth]"/>
+                        <param name="prefix" value="$PARAM[ratingsprefix]"/>
+                        <param name="wait" value="$PARAM[ratingswait]"/>
+                        <param name="library" value="$PARAM[library]"/>
                     </include>
-                    <include content="Tag">
-                        <param name="label" value="$INFO[$PARAM[item].Genre]"/>
-                        <param name="visible" value="[!$PARAM[tech] | String.IsEqual($PARAM[item].DBType,musicvideo)] + !String.IsEmpty($PARAM[item].Genre)"/>
-                    </include>
-                    <include content="Tag">
-                        <param name="label" value="$PARAM[techlabel]"/>
-                        <param name="visible" value="$PARAM[tech] + !String.IsEmpty($PARAM[item].VideoResolution)"/>
-                    </include>
-                    <include content="Tag">
-                        <param name="label" value="$PARAM[audiolabel]"/>
-                        <param name="visible" value="$PARAM[tech] + !String.IsEmpty($PARAM[item].AudioCodec)"/>
-                    </include>
-                </control>
-                <include content="RatingsLine">
-                    <param name="id" value="$PARAM[ratingid]"/>
-                    <param name="item" value="$PARAM[item]"/>
-                    <param name="tmdb" value="$PARAM[tmdb]"/>
-                    <param name="left" value="$PARAM[textleft]"/>
-                    <param name="top" value="$PARAM[ratingstop]"/>
-                    <param name="width" value="$PARAM[ratingswidth]"/>
-                    <param name="prefix" value="$PARAM[ratingsprefix]"/>
-                    <param name="wait" value="$PARAM[ratingswait]"/>
-                    <param name="library" value="$PARAM[library]"/>
-                </include>
-                <control type="textbox" id="$PARAM[plotid]">
-                    <left>$PARAM[textleft]</left>
-                    <top>$PARAM[plottop]</top>
-                    <width>$PARAM[plotwidth]</width>
-                    <height>$PARAM[plotheight]</height>
-                    <font>font_body</font>
-                    <textcolor>text_dim</textcolor>
-                    <label>$PARAM[plotprefix]$INFO[$PARAM[item].Plot]</label>
-                    <visible>$PARAM[plotvisible]</visible>
+                    <control type="textbox" id="$PARAM[plotid]">
+                        <left>$PARAM[textleft]</left>
+                        <top>$PARAM[plottop]</top>
+                        <width>$PARAM[plotwidth]</width>
+                        <height>$PARAM[plotheight]</height>
+                        <font>font_body</font>
+                        <textcolor>text_dim</textcolor>
+                        <label>$PARAM[plotprefix]$INFO[$PARAM[item].Plot]</label>
+                        <visible>$PARAM[plotvisible]</visible>
+                    </control>
                 </control>
             </control>
         </definition>
+    </include>
+    <include name="HeroNoDrop">
+        <definition/>
     </include>
 
     <!-- Up and down from the movie spotlight buttons; a still page's down lands on the title its

@@ -369,7 +369,15 @@ bottom at 996 above the footer hint. Text, pills and progress line stand 290 fur
 three across both, stacked from the poster's bottom up. The credits stay out of sight until Down:
 then the poster zooms to half (the head's 290 by 435), the text moves back to 394, pills and details
 fade and the credits come up at 629, the grid above. A page without a poster keeps that grid all
-along. `tests/static/test_info_poster.py` holds it.
+along. Beside the large poster the logo is larger, 720 by 180 from 150 to 330 (wide logos held by
+the width, tall ones by the height), and the plot has four lines; both stay the same on the
+credits, so nothing resizes or reflows while the poster zooms. Tags, ratings and plot stand 69
+lower, the buttons under the plot. `tests/static/test_info_poster.py` holds it.
+
+An info page (video or music) fades in over the page it was opened from and fades out to it,
+180 and 150 ms: a dialog lies over its window, so this is a crossfade. Not in a TMDb chain or as
+one starts, not over a video. Opened from a spotlight's Info button the large poster grows out of
+the spotlight's (same corner, half the size) and shrinks back onto it on the way out.
 
 On an album's page the tracks show 6 rows at a time (panel 5050, 380 high): the last ends at 1033, above
 the screen bottom, also with the description. `tests/static/test_heads.py` holds it.

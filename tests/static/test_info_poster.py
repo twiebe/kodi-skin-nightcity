@@ -33,7 +33,7 @@ def test_only_movies_and_shows_with_a_poster_get_it():
 
 
 def test_one_poster_twice_the_head_zooms_to_half_on_the_credits():
-    groups = [g for g in INFO.iter('control') if g.findtext('visible') == '$EXP[InfoPosterBig]']
+    groups = [g for g in INFO.iter('control') if g.get('type') == 'group' and g.findtext('visible') == '$EXP[InfoPosterBig]']
     assert len(groups) == 1
     poster = groups[0]
     assert (poster.findtext('left'), poster.findtext('top')) == ('64', '126')
@@ -55,9 +55,11 @@ def test_text_buttons_and_menu_move_right_by_the_extra_width():
     assert slide == [('slide', '290,0', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')]
     # 64 + 580 + 40: the text starts as far from the large poster as from the small one
     assert 394 + 290 == 64 + 580 + 40
+    # the buttons and the title menu on them also go down under the five lines of the plot
+    assert anims(include('InfoPosterSlideDown')) == [('slide', '290,108', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')]
     for cid in ('9000', '9006'):
         ctl = next(c for c in INFO.iter('control') if c.get('id') == cid)
-        assert 'InfoPosterSlide' in [i.text for i in ctl.findall('include')], cid
+        assert 'InfoPosterSlideDown' in [i.text for i in ctl.findall('include')], cid
     text = next(g for g in INFO.iter('control') if 'InfoPosterSlide' in [i.text for i in g.findall('include')]
                 and g.get('type') == 'group')
     assert any(i.get('content') == 'HeroBody' for i in text.findall('include'))
@@ -79,8 +81,8 @@ def test_the_details_stand_under_the_buttons_and_name_three_of_the_cast():
     # stacked from the bottom: the last line on the poster's bottom edge
     assert (details.findtext('orientation'), details.findtext('align')) == ('vertical', 'right')
     assert (details.findtext('left'), details.findtext('width')) == ('684', '1172')
-    # between the pills' visual bottom and the poster's bottom
-    assert int(details.findtext('top')) == 561
+    # between the buttons (497 + 108 + 74) with their progress line and the poster's bottom
+    assert int(details.findtext('top')) == 695
     assert int(details.findtext('top')) + int(details.findtext('height')) == 126 + 870
     assert 'InfoPosterFade' in [i.text for i in details.findall('include')]
     keys = [params(i).get('key') for i in details.iter('include') if i.get('content') in ('InfoDetail', 'InfoDetailIcon')]
@@ -109,3 +111,57 @@ def test_the_right_column_waits_for_pages_without_the_large_poster():
 def test_a_footer_hint_names_the_credits_below():
     hint = next(i for i in INFO.iter('include') if i.get('content') == 'LevelHint' and params(i).get('id') == '9056')
     assert '$EXP[InfoPosterBig]' in params(hint)['visible'] and 'ControlGroup(9000).HasFocus' in params(hint)['visible']
+
+
+def constant(name):
+    return int(next(c.text for c in INCLUDES.iter('constant') if c.get('name') == name))
+
+
+def test_a_larger_logo_and_four_lines_of_plot_beside_the_large_poster():
+    """Owner 2026-12-10: the logo got lost next to the poster, now 720 by 180 instead of 760 by
+    100; the plot four lines instead of three. Both the same in both states, so nothing resizes
+    or reflows while the poster zooms. The other pages keep theirs (9050, three lines)."""
+    hero = next(i for i in INFO.iter('include') if i.get('content') == 'HeroBody' and params(i).get('titleid') == '9030')
+    assert params(hero)['plotvisible'] == '!$EXP[InfoPosterBig]'
+    assert params(hero)['logovisible'] == '!$EXP[InfoPosterBig]'
+    assert params(hero)['drop'] == 'InfoPosterHeadDrop'
+    logo = next(c for c in INFO.iter('control') if c.get('id') == '9055')
+    assert (logo.findtext('width'), constant(logo.findtext('height'))) == ('720', 180)
+    assert logo.find('aspectratio').attrib == {'aligny': 'bottom', 'align': 'left'}
+    assert not logo.findall('animation')
+    logo_bottom = constant(logo.findtext('top')) + 180
+    # the head's own logo ends at 261 (161 + 100), tags, ratings and plot go down by the difference
+    drop = anims(include('InfoPosterHeadDrop'))
+    assert drop == [('slide', '0,{}'.format(logo_bottom - 261), '$EXP[InfoPosterBig]')]
+    box = next(c for c in INFO.iter('control') if c.get('id') == '9054')
+    assert box.findtext('visible') == '$EXP[InfoPosterBig]'
+    top, height, line = int(box.findtext('top')), constant(box.findtext('height')), 116 / 3
+    assert top == 367 + logo_bottom - 261
+    assert int(height / line) == 4
+    # the buttons (497, 74 high) under the plot; on the credits the plot ends above them (629)
+    assert top + height + 13 <= 497 + 108
+    assert top + height < 629
+
+
+def test_info_pages_fade_in_and_out():
+    """Overview to detail and back: a crossfade, as a dialog lies over its window."""
+    for name in ('DialogVideoInfo.xml', 'DialogMusicInfo.xml'):
+        window = parse(SKIN / name)
+        assert 'InfoWindowFade' in [i.text for i in window.findall('include')], name
+    fade = [(a.get('effect'), a.get('start'), a.get('end'), a.text) for a in include('InfoWindowFade').findall('animation')]
+    assert fade == [('fade', '0', '100', 'WindowOpen'), ('fade', '100', '0', 'WindowClose')]
+    times = {c.get('name'): int(c.text) for c in INCLUDES.iter('constant')}
+    assert times['InfoOpenTime'] <= 200 and times['InfoCloseTime'] <= 150
+
+
+def test_from_a_spotlight_the_poster_grows_out_of_its_own():
+    """The spotlight's poster (290 by 435 at 64,126) is the large one at half: it grows from
+    there, and shrinks back onto it unless it is small already (on the credits)."""
+    poster = next(g for g in INFO.iter('control') if g.get('type') == 'group' and g.findtext('visible') == '$EXP[InfoPosterBig]')
+    assert 'InfoPosterGrow' in [i.text for i in poster.findall('include')]
+    grow = {a.get('type'): (a.get('condition'), [(e.get('type'), e.get('start'), e.get('end'), e.get('center'))
+                                                for e in a.findall('effect')])
+            for a in include('InfoPosterGrow').findall('animation')}
+    assert grow['WindowOpen'] == ('$EXP[InfoFromSpotlight]', [('zoom', '50', '100', '64,126')])
+    assert grow['WindowClose'] == ('$EXP[InfoFromSpotlight] + !$EXP[InfoPosterDown]', [('zoom', '100', '50', '64,126')])
+    assert 'Window(Home).Property(nc.spot.back)' in expression('InfoFromSpotlight')

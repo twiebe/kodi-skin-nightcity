@@ -50,3 +50,29 @@ def test_large_poster_names_the_cast_and_goes_down_and_back(poster_movie):
             break
         action('up', delay=0.5)
     wait_for('Integer.IsEqual(System.CurrentControlId,9001)')
+
+
+def test_spotlight_info_fades_in_and_back_to_its_button(home):
+    """The page fades in over Home and out to it (InfoWindowFade), its poster grows out of the
+    spotlight's (InfoPosterGrow): Back still lands on the spotlight's Info button once the page
+    has faded out (nc_spot_back)."""
+    builtin('SetFocus(9011)')
+    wait_for('Integer.IsEqual(System.CurrentControlId,9011)')
+    action('select')
+    wait_for('Window.IsActive(movieinformation)')
+    wait_for('Integer.IsEqual(System.CurrentControlId,9001)')
+    # the way back is a skin timer (nc_spot_back): it has to see the page open first
+    wait_for('Skin.TimerIsRunning(nc_spot_back)')
+    action('back')
+    wait_for('Window.IsActive(home) + !Window.IsVisible(movieinformation)')
+    wait_for('Integer.IsEqual(System.CurrentControlId,9011)')
+
+
+def test_the_large_head_has_its_own_logo_and_plot(poster_movie):
+    """Beside the large poster: the larger logo (9055) and the four-line plot (9054)."""
+    builtin('NotifyAll(nightcity,info:movie:{})'.format(poster_movie))
+    wait_for('Window.IsActive(movieinformation)')
+    wait_for('Integer.IsEqual(System.CurrentControlId,9001)')
+    if not info('ListItem.Plot')['ListItem.Plot']:
+        pytest.skip('no plot')
+    wait_for('!String.IsEmpty(Control.GetLabel(9054))')

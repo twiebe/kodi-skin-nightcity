@@ -9,6 +9,8 @@
      click them. A click in 5050 plays the album from that track (scripts/nightcity.py
      music_play). A click on a card of 5301 opens that album's page (music_info). -->
 <window>
+    <!-- fades in over the page it was opened from and out to it (InfoWindowFade, Includes_Info.xml) -->
+    <include>InfoWindowFade</include>
     <!-- the item of this page, for the way back from the settings opened over it (SettingsFromInfo) -->
     <onload>SetProperty(nc.info.item,"$INFO[ListItem.DBType]|$INFO[ListItem.DBID]",home)</onload>
     <defaultcontrol always="true">9000</defaultcontrol>
