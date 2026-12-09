@@ -44,6 +44,9 @@ def test_down_goes_from_kodis_list_to_the_block_and_on_to_the_buttons():
     controls = _controls()
     downs = {d.get('condition'): d.text for d in controls['5'].findall('ondown')}
     assert downs == {'$EXP[RewindSettingsBlock]': '9100', '!$EXP[RewindSettingsBlock]': '9002'}
+    # up wraps to the block's last row; without the block Kodi wraps inside its list as before
+    ups = {u.get('condition'): u.text for u in controls['5'].findall('onup')}
+    assert ups == {'$EXP[RewindSettingsBlock]': '9102'}
     assert (controls['9100'].findtext('onup'), controls['9100'].findtext('ondown')) == ('5', '9002')
     ups = {u.get('condition'): u.text for u in controls['9002'].findall('onup')}
     assert ups == {'$EXP[RewindSettingsBlock]': '9100', '!$EXP[RewindSettingsBlock]': '5'}

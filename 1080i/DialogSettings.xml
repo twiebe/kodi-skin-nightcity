@@ -22,6 +22,9 @@
                 <width>1340</width>
                 <height>660</height>
                 <itemgap>-20</itemgap>
+                <!-- up from Kodi's first row wraps to the block's last row (without, Kodi wraps
+                     inside list 5 and skips the block) -->
+                <onup condition="$EXP[RewindSettingsBlock]">9102</onup>
                 <ondown condition="$EXP[RewindSettingsBlock]">9100</ondown>
                 <ondown condition="!$EXP[RewindSettingsBlock]">9002</ondown>
             </control>

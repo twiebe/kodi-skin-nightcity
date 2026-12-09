@@ -449,6 +449,13 @@ def test_the_subtitle_settings_set_the_picks(clip_playing):
     wait_for('Control.HasFocus(28) | Control.HasFocus(29) | Control.HasFocus(30)')
     action('up')
     wait_for('Control.HasFocus(9102)')
+    # up from the top of Kodi's list wraps to the block's last row, not to Kodi's last row
+    for _ in range(20):
+        action('up')
+        if info('System.CurrentControlId')['System.CurrentControlId'] == '9102':
+            break
+    else:
+        raise AssertionError('up from the top of Kodi\'s list did not wrap to the block')
     action('back')
     wait_for('!Window.IsActive(osdsubtitlesettings)')
     # the audio settings keep Kodi's dialog as it was
