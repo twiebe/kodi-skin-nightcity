@@ -98,7 +98,19 @@ def test_follows_an_artist(music_page):
     screenshot('music-follow-artist')
 
 
-def test_genre_card_leaves_the_spotlight(music_page):
+@pytest.fixture
+def genre_cards(home):
+    """The genre row as cards: by default it shows the albums of a genre under tabs (a slot like
+    the other pages' genre rows), whose cards follow like any album."""
+    builtin('Skin.SetString(nc.music.slot5.opt,cards)')
+    reopen_home()
+    open_page()
+    yield
+    builtin('Skin.Reset(nc.music.slot5.opt)')
+    reopen_home()
+
+
+def test_genre_card_leaves_the_spotlight(genre_cards, music_page):
     focus_row(9805)
     assert label('ListItem.DBType') == 'genre'
     assert not true(FOLLOWS)
