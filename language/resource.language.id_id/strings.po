@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "semua album"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "video musik"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Video musik baru"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "semua video musik"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Tab"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Kartu"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Album yang terakhir ditambahkan ke pustaka, yang terbaru dulu."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Album yang terakhir diputar."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Pilihan album baru setiap kali Beranda dibuka."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Artis pustaka musik, menurut nama."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Video musik yang terakhir ditambahkan, yang terbaru dulu."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Video musik yang belum ditonton, pilihan baru setiap kali Beranda dibuka."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Video lain dari artis sorotan: yang ditampilkannya saat Anda turun ke baris."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Genre sebagai tab, tiga terbesar dan pemilih untuk yang lain, atau sebagai satu kartu per genre."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Artis video musik dengan gambar lebar: latar mereka, jika tidak, cuplikan dari video terbaru mereka."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Baris halaman musik."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Baris halaman video musik."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Lainnya dari artis"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "sedang ditonton"

@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "Alle Alben"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "Musikvideos"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Neue Musikvideos"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "Alle Musikvideos"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Reiter"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Karten"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Zuletzt zur Bibliothek hinzugefügte Alben, die neuesten zuerst."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Zuletzt gespielte Alben."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Bei jedem Öffnen der Startseite eine neue Auswahl an Alben."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Interpreten der Musikbibliothek, nach Name."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Zuletzt hinzugefügte Musikvideos, die neuesten zuerst."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Noch nicht gesehene Musikvideos, bei jedem Öffnen der Startseite neu ausgewählt."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Weitere Videos des Interpreten im Spotlight: der, den es zeigte, als es nach unten in die Reihen ging."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Genres als Reiter, die drei größten und eine Auswahl für alle anderen, oder als eine Karte je Genre."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Interpreten der Musikvideos mit breitem Bild: ihr Hintergrundbild, sonst ein Standbild ihres neuesten Videos."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Reihen der Musikseite."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Reihen der Musikvideoseite."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Mehr vom Interpreten"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "Begonnen"

@@ -93,6 +93,12 @@ def test_player_open_params_from_start_movie():
         'item': {'movieid': 3}, 'options': {'resume': False}}
 
 
+def test_player_open_params_music_video():
+    """OK on a card of the Music videos page plays it (play:musicvideo:<id>:resume:home)."""
+    assert nightcity.player_open_params('musicvideo', '12', 'resume') == {
+        'item': {'musicvideoid': 12}, 'options': {'resume': True}}
+
+
 class FakeXbmc:
     """Stands in for the xbmc module: conditions in `true` hold, labels come from `labels`."""
     LOGINFO, LOGWARNING = 1, 2
@@ -502,7 +508,14 @@ def test_catalogue_per_page():
                  'toprated', 'favourites', 'trending', 'recent', 'custom'],
         'movies': ['continue', 'newmovies', 'random', 'toprated', 'genres', 'sets', 'trending', 'custom'],
         'shows': ['nextup', 'combo', 'newepisodes', 'inprogress', 'genres', 'trending', 'custom'],
+        # today's fixed rows of the Music and Music videos pages, now in slots
+        'music': ['newalbums', 'playedalbums', 'randomalbums', 'artists', 'musicgenres'],
+        'musicvideos': ['newmusicvideos', 'mvunwatched', 'mvartists', 'moreby', 'musicgenres'],
     }
+    # a genre row of the media pages: tabs first, so tabs is the default
+    assert [value for value, _ in dict(nightcity.CATALOGUE['music'])['musicgenres']] == ['tabs', 'cards']
+    assert nightcity.default_slots('musicvideos')[:5] == ['newmusicvideos', 'mvunwatched', 'mvartists', 'moreby', 'musicgenres']
+    assert nightcity.default_slots('music')[:5] == ['newalbums', 'playedalbums', 'randomalbums', 'artists', 'musicgenres']
     assert 'unwatched' not in nightcity.SECTIONS  # new movies and new episodes have it as option
     options = {key: [value for value, _ in opts] for key, opts in nightcity.CATALOGUE['home']}
     assert options['continue'] == ['both', 'movies', 'shows']
@@ -1507,14 +1520,20 @@ def test_service_keeps_the_combo_row_current(monkeypatch):
 
 
 def test_home_is_outdated_when_a_spotlight_came_or_went():
-    built = {'movies': '1', 'tvshows': '1', 'music': '1'}
-    assert not nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, built)
-    assert nightcity.home_outdated({'movies': False, 'tvshows': True, 'music': True}, built)
-    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, {'movies': '1', 'tvshows': '', 'music': '1'})
-    assert not nightcity.home_outdated({'movies': False, 'tvshows': False, 'music': False}, {})
+    kinds = ('movies', 'tvshows', 'music', 'musicvideos')
+    all_there = {kind: True for kind in kinds}
+    built = {kind: '1' for kind in kinds}
+    assert not nightcity.home_outdated(all_there, built)
+    assert nightcity.home_outdated(dict(all_there, movies=False), built)
+    assert nightcity.home_outdated(all_there, dict(built, tvshows=''))
+    assert not nightcity.home_outdated({kind: False for kind in kinds}, {})
     # the last albums gone, or the first ones come: the Music page was built for the other case
-    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': False}, built)
-    assert nightcity.home_outdated({'movies': True, 'tvshows': True, 'music': True}, {'movies': '1', 'tvshows': '1'})
+    assert nightcity.home_outdated(dict(all_there, music=False), built)
+    assert nightcity.home_outdated(all_there, {'movies': '1', 'tvshows': '1'})
+    # the same for the music videos
+    assert nightcity.home_outdated(dict(all_there, musicvideos=False), built)
+    assert nightcity.home_outdated(all_there, dict(built, musicvideos=''))
+    assert not nightcity.home_outdated(dict(all_there, musicvideos=False), dict(built, musicvideos=''))
 
 
 def test_service_checks_home_after_a_music_scan(monkeypatch):
@@ -1555,6 +1574,7 @@ def test_home_library_opens_home_again(monkeypatch, has, shown, opened):
     window.getProperty = lambda key: window.props.get(key, '')
     window.props['nc.built.tvshows'] = '1'
     window.props['nc.built.music'] = '1'
+    window.props['nc.built.musicvideos'] = '1'
     calls = []
 
     def cond(condition):
@@ -1562,6 +1582,27 @@ def test_home_library_opens_home_again(monkeypatch, has, shown, opened):
             return has if 'movies' in condition else True
         return shown
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', types.SimpleNamespace(getCondVisibility=cond))
+    monkeypatch.setattr(nightcity, '_home', lambda: window)
+    monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append((method, params)))
+    nightcity.home_library()
+    assert calls == ([('GUI.ActivateWindow', {'window': 'home'})] if opened else [])
+
+
+@pytest.mark.parametrize('has, built, opened', [
+    (True, '', True),      # the first music videos came while Home is open
+    (False, '1', True),    # the last ones went
+    (True, '1', False),    # as Home was built
+    (False, '', False),
+])
+def test_home_library_opens_home_again_for_music_videos(monkeypatch, has, built, opened):
+    import types
+    window = FakeWindow()
+    window.getProperty = lambda key: window.props.get(key, '')
+    window.props.update({'nc.built.movies': '1', 'nc.built.tvshows': '1', 'nc.built.music': '1',
+                         'nc.built.musicvideos': built})
+    calls = []
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', types.SimpleNamespace(
+        getCondVisibility=lambda c: has if 'musicvideos' in c else True))
     monkeypatch.setattr(nightcity, '_home', lambda: window)
     monkeypatch.setattr(nightcity, '_rpc', lambda method, **params: calls.append((method, params)))
     nightcity.home_library()
@@ -3953,6 +3994,35 @@ def test_play_next_ready(time, total, ready):
 
 def test_play_next_is_a_command():
     assert nightcity.parse_message('nightcity', 'Other.play_next') == ('play_next', [])
+
+
+def test_artist_cards_take_a_wide_picture_without_the_music_library():
+    """The artists row of the Music videos page: the artist's fanart (from the music library),
+    else a fanart.jpg next to the newest video, else that video's fanart, else its thumb, else the
+    artist's own thumb (square, last)."""
+    artists = [{'id': 1, 'label': 'Known', 'art': {'fanart': 'known-fanart', 'thumb': 'known-thumb'}},
+               {'id': 2, 'label': 'Local', 'art': {}},
+               {'id': 3, 'label': 'Plain', 'art': {}},
+               {'id': 4, 'label': 'Photo', 'art': {'thumb': 'photo-thumb'}},
+               {'id': 5, 'label': 'Nothing'}]
+    videos = [{'artist': ['Local'], 'file': '/m/Local/old.mkv', 'dateadded': '2024-01-01 10:00:00',
+               'art': {'thumb': 'local-old'}},
+              {'artist': ['Local'], 'file': '/m/Local/new.mkv', 'dateadded': '2025-01-01 10:00:00',
+               'art': {'thumb': 'local-new'}},
+              {'artist': ['Plain', 'Photo'], 'file': 'smb://nas/mv/plain.mkv', 'dateadded': '2025-02-01 10:00:00',
+               'art': {'thumb': 'plain-thumb'}},
+              {'artist': ['plain'], 'file': 'smb://nas/mv/plain2.mkv', 'dateadded': '2023-02-01 10:00:00',
+               'art': {'fanart': 'plain2-fanart', 'thumb': 'plain2-thumb'}}]
+    folders = []
+
+    def local(folder):
+        folders.append(folder)
+        return folder + 'fanart.jpg' if folder == '/m/Local/' else ''
+    cards = nightcity.artist_cards(artists, videos, local)
+    assert cards == [(1, 'Known', 'known-fanart'), (2, 'Local', '/m/Local/fanart.jpg'),
+                     (3, 'Plain', 'plain-thumb'), (4, 'Photo', 'plain-thumb'), (5, 'Nothing', '')]
+    assert '/m/Local/' in folders and 'smb://nas/mv/' in folders
+    assert len(nightcity.artist_cards(artists, videos, local, n=2)) == 2
 
 
 def _seek(time_ms, offset_ms):

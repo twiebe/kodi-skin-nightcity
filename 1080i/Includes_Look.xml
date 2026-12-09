@@ -42,6 +42,13 @@
     <constant name="LookHeroPillsTop">497</constant>
     <constant name="LookHeroProgressTop">579</constant>
     <constant name="LookPageRowsTop">629</constant>
+    <!-- The Music page's album cover stands as high as a video poster (435, top and bottom on the
+         poster's lines), its text and buttons right of it -->
+    <constant name="LookMusicHeroLeft">539</constant>
+    <constant name="LookMusicHeroPillsLeft">529</constant>
+    <!-- The Music videos page's 16:9 thumb as high as a video poster, its text and buttons right of it -->
+    <constant name="LookMusicVideoHeroLeft">877</constant>
+    <constant name="LookMusicVideoHeroPillsLeft">867</constant>
 
     <!-- The picture behind a page of Home. shown: the art is there -->
     <include name="LookHomeFanart">

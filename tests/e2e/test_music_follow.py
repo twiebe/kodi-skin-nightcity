@@ -98,12 +98,44 @@ def test_follows_an_artist(music_page):
     screenshot('music-follow-artist')
 
 
-def test_genre_card_leaves_the_spotlight(music_page):
+@pytest.fixture
+def genre_cards(home):
+    """The genre row as cards: by default it shows the albums of a genre under tabs (a slot like
+    the other pages' genre rows), whose cards follow like any album."""
+    builtin('Skin.SetString(nc.music.slot5.opt,cards)')
+    reopen_home()
+    open_page()
+    yield
+    builtin('Skin.Reset(nc.music.slot5.opt)')
+    reopen_home()
+
+
+def test_genre_card_leaves_the_spotlight(genre_cards, music_page):
     focus_row(9805)
     assert label('ListItem.DBType') == 'genre'
     assert not true(FOLLOWS)
     assert label('Container(9002).ListItem.Label').upper() in label('Control.GetLabel(9860)').upper()
     screenshot('music-follow-genre')
+
+
+def test_genre_tabs_fill_when_the_genre_comes_late(music_page):
+    """By default the genre row has tabs over the albums of the chosen genre. At startup the
+    service chooses that genre after Home is open: the row still fills."""
+    first = label('Window(Home).Property(nc.musicgenre.1.id)')
+    if not first:
+        pytest.skip('no music genres in this Kodi')
+    # Home loads with no genre, the service sets one while it loads (scripts/nightcity.py home)
+    builtin('ClearProperty(nc.musicgenre.id,home)')
+    builtin('ReloadSkin()')
+    time.sleep(3)
+    wait_for('Window.IsActive(home)', timeout=20)
+    open_page()
+    builtin('SetProperty(nc.musicgenre.id,{},home)'.format(first))
+    focus_row(9805)
+    assert label('ListItem.DBType') == 'album'
+    assert true('Control.IsVisible(9830)')
+    assert label('Window(Home).Property(nc.musicgenre.1.label)').upper() in label('Control.GetLabel(9831)').upper()
+    screenshot('music-genre-tabs')
 
 
 def test_up_from_a_row_reaches_the_buttons(music_page):

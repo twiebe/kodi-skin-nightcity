@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "kõik albumid"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "muusikavideod"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Uued muusikavideod"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "kõik muusikavideod"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Sakid"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Kaardid"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Viimati kogusse lisatud albumid, uusimad eespool."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Viimati mängitud albumid."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Uus valik albumeid iga kord, kui avaleht avaneb."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Muusikakogu esitajad nime järgi."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Viimati lisatud muusikavideod, uusimad eespool."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Veel vaatamata muusikavideod, uus valik iga kord, kui avaleht avaneb."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Esiletõstu esitaja teised videod: see, keda see näitas, kui läksid alla ridadesse."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Žanrid sakkidena, kolm suurimat ja valija ülejäänutele, või kaardina iga žanri kohta."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Muusikavideote esitajad laia pildiga: nende taustapilt, muidu kaader nende uusimast videost."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Muusikalehe read."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Muusikavideote lehe read."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Veel esitajalt"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "pooleli"

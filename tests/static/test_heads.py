@@ -2,7 +2,8 @@
 same grid: the poster 290 by 435 at 64, 126, its bottom on the pills' visual bottom (561), the text
 column at LookHeroLeft, the pills at LookHeroPillsLeft and LookHeroPillsTop, the rows below at 629.
 Square art (music) is 290 by 290 with its top on the kicker's cap top (128), its pills stay on the
-poster's line. The music heads are read against the video info page."""
+poster's line. The music heads are read against the video info page. The Music page's hero on Home
+has the cover as high as the poster: 435 square at 64, 126, its text and pills right of it."""
 import pytest
 import xml.etree.ElementTree as ET
 
@@ -12,6 +13,7 @@ from test_rows import GLOW
 
 ART = 290
 POSTER = 435
+HOME_ART = 435
 # the Kicker's capitals start 12 under its label's top
 CAP = 12
 CONSTANTS = {c.get('name'): int(c.text) for c in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('constant')
@@ -51,7 +53,7 @@ def pills(root, cid):
 def cover(scope):
     """The group of the art at the head's corner, in the music heads the one with a mask."""
     groups = [g for g in scope.iter('control') if g.get('type') == 'group' and g.findtext('left') == '64'
-              and g.findtext('top') == '128' and any('mask_' in (t.get('diffuse') or '') for t in g.iter('texture'))]
+              and g.findtext('top') in ('126', '128') and any('mask_' in (t.get('diffuse') or '') for t in g.iter('texture'))]
     assert groups, 'no cover'
     return groups[0]
 
@@ -81,24 +83,38 @@ def heads():
     return [('home ' + n, HOME, s, '9850') for n, s in SCOPES.items()] + [('info', INFO, INFO, '9000')]
 
 
+def grid(name):
+    """The art's size and top, the text column's and the pills' left constant of a head."""
+    if name.startswith('home'):
+        return HOME_ART, 126, 'LookMusicHeroLeft', 'LookMusicHeroPillsLeft'
+    return ART, CONSTANTS['LookHeroKickerTop'] + CAP, 'LookHeroLeft', 'LookHeroPillsLeft'
+
+
 @pytest.mark.parametrize('name,root,scope,pill', heads(), ids=[h[0] for h in heads()])
-def test_the_cover_is_290_square_at_64_128(name, root, scope, pill):
-    """The square art's top is on the kicker's cap top (owner D5), not on the label's top."""
+def test_the_cover_is_square_at_its_place(name, root, scope, pill):
+    """The info page's square art has its top on the kicker's cap top (owner D5), not on the
+    label's top. The Home hero's is as high as the poster, on its lines (126 to 561)."""
+    art, top, left, _ = grid(name)
     group = cover(scope)
-    assert offset(root, group) == (64, CONSTANTS['LookHeroKickerTop'] + CAP) == (64, 128)
+    assert offset(root, group) == (64, top)
+    assert CONSTANTS[left] == 64 + art + 40
     seen = 0
     for image in group.iter('control'):
-        if image.get('type') == 'image' and image.findtext('width') in ('280', '290', '328', '338'):
+        if image.get('type') == 'image' and image.findtext('width') in {str(art), str(art + 38), str(art + 48)}:
             diffuse = ' '.join((t.get('diffuse') or '') + t.get('colordiffuse', '') for t in image.iter('texture'))
             size = (image.findtext('width'), image.findtext('height'))
             if 'mask_' in diffuse:
                 seen += 1
-                assert size == (str(ART), str(ART)) and 'mask_290x290.png' in diffuse, (size, diffuse)
+                assert size == (str(art), str(art)) and 'mask_%dx%d.png' % (art, art) in diffuse, (size, diffuse)
             elif 'cut_glow' in diffuse:
-                assert size == (str(ART + 48), str(ART + 48)), size
+                assert size == (str(art + 48), str(art + 48)), size
             elif 'ui/cut.png' in diffuse:
-                assert size == (str(ART), str(ART)), size
+                assert size == (str(art), str(art)), size
     assert seen, 'no mask image seen'
+
+
+def test_the_home_cover_ends_on_the_pills_visual_bottom():
+    assert 126 + HOME_ART == pills_bottom() == 561
 
 
 @pytest.mark.parametrize('name,root,scope,pill', heads(), ids=[h[0] for h in heads()])
@@ -118,9 +134,10 @@ def test_the_text_column_starts_at_the_video_heads_left(name, root, scope, pill)
 
     # the head's own text, right of the art: not the tags inside a grouplist, not the details on the right (left of
     # 1000 or more) nor the rows below
-    column = [c for c in column if not in_list(c) and 64 + ART <= offset(root, c)[0] < 1000 and 100 <= offset(root, c)[1] < 480]
+    art, _, left, _ = grid(name)
+    column = [c for c in column if not in_list(c) and 64 + art <= offset(root, c)[0] < 1000 and 100 <= offset(root, c)[1] < 480]
     assert len(column) >= 3, column
-    left = CONSTANTS['LookHeroLeft']
+    left = CONSTANTS[left]
     # a title's glitch layers stand 2 px either side of it, the title itself on the column
     wrong = [(c.get('type'), c.get('id'), offset(root, c)[0]) for c in column if offset(root, c)[0] not in (left - 2, left, left + 2)]
     assert not wrong, wrong
@@ -128,10 +145,11 @@ def test_the_text_column_starts_at_the_video_heads_left(name, root, scope, pill)
 
 
 @pytest.mark.parametrize('name,root,scope,pill', heads(), ids=[h[0] for h in heads()])
-def test_the_pills_stand_where_the_video_heads_pills_do(name, root, scope, pill):
-    assert pills(root, pill) == (394, 507)
-    assert pills(root, pill) == pills(VIDEO, '9000') == (CONSTANTS['LookHeroPillsLeft'] + GLOW,
-                                                         CONSTANTS['LookHeroPillsTop'] + GLOW)
+def test_the_pills_stand_under_the_text_column_on_the_video_heads_line(name, root, scope, pill):
+    _, _, left, pills_left = grid(name)
+    assert pills(root, pill) == (CONSTANTS[left], 507)
+    assert pills(root, pill) == (CONSTANTS[pills_left] + GLOW, CONSTANTS['LookHeroPillsTop'] + GLOW)
+    assert pills(root, pill)[1] == pills(VIDEO, '9000')[1]
 
 
 def test_the_rows_of_the_music_info_page_start_where_the_video_info_pages_do():
@@ -146,7 +164,7 @@ def kickers(root):
         if c.get('type') != 'label' or c.findtext('height') != '34':
             continue
         try:
-            if offset(root, c) == (CONSTANTS['LookHeroLeft'], 116):
+            if offset(root, c) == (CONSTANTS['LookMusicHeroLeft'], 116):
                 found.append(c)
         except AssertionError:
             pass
@@ -154,7 +172,7 @@ def kickers(root):
 
 
 def test_the_music_kickers_end_where_they_did_before_the_head_grid():
-    """The kicker is 1190 wide, not the Kicker include's 1200 default: its right edge stays at 1584."""
+    """The kicker's right edge stays at 1584 (1190 wide at 394 then, 1045 at 539 beside the big cover)."""
     found = [c for c in kickers(HOME) if 'Artist' in c.findtext('label') or 'MusicCardLine' in c.findtext('label')]
     assert len(found) == 2, found
     for c in found:

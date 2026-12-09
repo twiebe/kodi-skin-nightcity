@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "allar plötur"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "tónlistarmyndbönd"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Ný tónlistarmyndbönd"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "öll tónlistarmyndbönd"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Flipar"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Spjöld"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Plötur sem síðast var bætt í safnið, nýjustu fyrst."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Plötur sem síðast voru spilaðar."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Nýtt úrval af plötum í hvert sinn sem Heim opnast."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Flytjendur tónlistarsafnsins eftir nafni."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Tónlistarmyndbönd sem síðast var bætt við, nýjustu fyrst."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Tónlistarmyndbönd sem ekki hefur verið horft á, nýtt úrval í hvert sinn sem Heim opnast."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Fleiri myndbönd flytjandans í kastljósinu: þess sem það sýndi þegar þú fórst niður í raðirnar."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Tegundir sem flipar, þær þrjár stærstu og val fyrir allar hinar, eða sem eitt spjald á tegund."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Flytjendur tónlistarmyndbandanna með breiðri mynd: bakgrunnur þeirra, annars kyrrmynd úr nýjasta myndbandi þeirra."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Raðir tónlistarsíðunnar."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Raðir tónlistarmyndbandasíðunnar."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Meira frá flytjandanum"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "í gangi"
