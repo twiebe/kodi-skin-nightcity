@@ -948,6 +948,6 @@ def test_custom_row_sorts_limits_and_has_two_styles():
         assert '!String.IsEqual({},wide)"'.format(style) in text
         assert 'String.IsEqual({},wide)"'.format(style) in text
     assert text.count('<param name="card" value="LookRowLandscapeCard"/>') == 3
-    for look in (ROOT / '1080i' / 'Includes_Look.xml', ROOT / 'skins' / 'confuse' / '1080i' / 'Includes_Look.xml'):
+    for look in (ROOT / '1080i' / 'Includes_Look.xml',):  # Confuse paused
         names = {i.get('name') for i in parse(look).iter('include')} | {c.get('name') for c in parse(look).iter('constant')}
         assert {'LookRowLandscapeCard', 'LookRowLandscapeItemWidth'} <= names

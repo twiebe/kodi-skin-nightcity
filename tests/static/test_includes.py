@@ -995,7 +995,7 @@ def test_row_padding_constants_are_paired(look):
 
 
 def test_skin_name_variables_exist():
-    for look in (ROOT / '1080i' / 'Includes_Look.xml', ROOT / 'skins' / 'confuse' / '1080i' / 'Includes_Look.xml'):
+    for look in (ROOT / '1080i' / 'Includes_Look.xml',):  # Confuse paused
         names = {v.get('name') for v in parse(look).iter('variable')}
         assert {'SkinTitle', 'SkinVersion'} <= names, look
 

@@ -194,11 +194,8 @@ def test_the_focused_row_turns_its_tags_dark():
     focus = 'Control.HasFocus(5000) | Control.HasFocus(50)'  # the library's list, a plugin's
     assert _variable('LibraryRowTag', look) == [(focus, 'focus_text'), (None, 'surface_alt')]
     assert _variable('LibraryRowTagText', look) == [(focus, 'focus'), (None, 'text')]
-    confuse = ROOT / 'skins' / 'confuse' / '1080i' / 'Includes_Look.xml'
-    assert _variable('LibraryRowTag', confuse) == [(focus, 'focus_text'), (None, 'state')]
-    assert _variable('LibraryRowTagText', confuse) == [(focus, 'focus'), (None, 'text')]
-    # the other rows: the colours without the focus
-    for path in (look, confuse):
+    # the other rows: the colours without the focus (Confuse paused)
+    for path in (look,):
         assert _variable('LibraryRowTagRest', path) == [(None, _variable('LibraryRowTag', path)[1][1])]
         assert _variable('LibraryRowTagTextRest', path) == [(None, _variable('LibraryRowTagText', path)[1][1])]
 

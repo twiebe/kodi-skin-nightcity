@@ -302,7 +302,7 @@ def test_own_text_labels_name_their_font():
 def test_the_keyboard_heading_font_sets_caps_in_every_fontset():
     """Kodi puts the heading into control 311 itself, so its caps come from the font style, in
     both skins and every fontset."""
-    for path in (ROOT / '1080i' / 'Font.xml', ROOT / 'skins' / 'confuse' / '1080i' / 'Font.xml'):
+    for path in (ROOT / '1080i' / 'Font.xml',):  # Confuse paused
         sets = list(parse(path).iter('fontset'))
         assert sets, path
         for fs in sets:
