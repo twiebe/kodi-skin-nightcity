@@ -164,4 +164,27 @@ def test_from_a_spotlight_the_poster_grows_out_of_its_own():
             for a in include('InfoPosterGrow').findall('animation')}
     assert grow['WindowOpen'] == ('$EXP[InfoFromSpotlight]', [('zoom', '50', '100', '64,126')])
     assert grow['WindowClose'] == ('$EXP[InfoFromSpotlight] + !$EXP[InfoPosterDown]', [('zoom', '100', '50', '64,126')])
-    assert 'Window(Home).Property(nc.spot.back)' in expression('InfoFromSpotlight')
+    assert expression('InfoFromSpotlight') == '$EXP[InfoFades] + !String.IsEmpty(Window(Home).Property(nc.info.grow))'
+
+
+def test_home_says_while_its_spotlight_shows_the_focused_titles_poster():
+    """nc.info.grow stands while the focus is on a spotlight's buttons or on a row card of a page
+    whose spotlight follows the cards, for a movie or a show: OK, Info and the context menu on any
+    of them open a page that grows out of that poster. A still spotlight's rows show the hero's
+    title, not the card's: they only fade. The timer writes SpotlightRotates* out (Kodi resolves
+    no $EXP in Timers.xml), so they must say the same."""
+    home = parse(SKIN / 'Includes_Home.xml')
+    exp = {e.get('name'): e.text for e in home.iter('expression')}
+    timer = next(t for t in parse(SKIN / 'Timers.xml').iter('timer') if t.findtext('name') == 'nc_info_grow')
+    cond = ('[ControlGroup(9050).HasFocus() | ControlGroup(9550).HasFocus() | [ControlGroup(9210).HasFocus() + {}] | '
+            '[ControlGroup(9410).HasFocus() + {}] | [ControlGroup(9510).HasFocus() + {}]] + '
+            '[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]').format(
+        exp['SpotlightRotatesHome'], exp['SpotlightRotatesMovies'], exp['SpotlightRotatesShows'])
+    assert timer.findtext('start') == 'Window.IsActive(home) + !System.HasActiveModalDialog + ' + cond
+    # kept while a dialog (the context menu, the info page itself) is up: the close reads it
+    assert timer.findtext('stop') == ('!Window.IsActive(home) | [!System.HasActiveModalDialog + '
+                                      '!Window.IsVisible(movieinformation) + ![{}]]'.format(cond))
+    assert [o.text for o in timer.findall('onstart')] == ['SetProperty(nc.info.grow,64-126,home)']
+    assert [o.text for o in timer.findall('onstop')] == ['ClearProperty(nc.info.grow,home)']
+    # the rows the spotlight follows are those of these groups
+    assert '[ControlGroup(9210).HasFocus() + $EXP[SpotlightRotatesHome]]' in exp['SpotlightFollows']

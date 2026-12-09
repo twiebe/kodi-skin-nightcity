@@ -376,8 +376,11 @@ lower, the buttons under the plot. `tests/static/test_info_poster.py` holds it.
 
 An info page (video or music) fades in over the page it was opened from and fades out to it,
 180 and 150 ms: a dialog lies over its window, so this is a crossfade. Not in a TMDb chain or as
-one starts, not over a video. Opened from a spotlight's Info button the large poster grows out of
-the spotlight's (same corner, half the size) and shrinks back onto it on the way out.
+one starts, not over a video. Opened while Home shows the title's poster at the spotlight's place
+(on a spotlight's buttons, or on a row card the spotlight follows: OK, Info or the context menu)
+the large poster grows out of that one (same corner, half the size) and shrinks back onto it on
+the way out (Timers.xml nc_info_grow). A still spotlight's rows, the library's lists and posters
+and plugin lists have no poster of the title at a fixed place: there the page only fades.
 
 On an album's page the tracks show 6 rows at a time (panel 5050, 380 high): the last ends at 1033, above
 the screen bottom, also with the description. `tests/static/test_heads.py` holds it.

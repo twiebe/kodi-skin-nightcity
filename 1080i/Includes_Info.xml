@@ -42,12 +42,13 @@
         <animation effect="fade" start="0" end="100" time="InfoOpenTime" condition="$EXP[InfoFades]">WindowOpen</animation>
         <animation effect="fade" start="100" end="0" time="InfoCloseTime" condition="$EXP[InfoFades]">WindowClose</animation>
     </include>
-    <!-- Opened by the Info button of a spotlight (nc.spot.back, set by the button, cleared once
-         Home is in front again: Timers.xml nc_spot_back) the large poster grows out of the
-         spotlight's: both stand at 64,126, the spotlight's 290 by 435 is the large one at half.
-         Closing it shrinks back onto the spotlight's while the page fades; from the credits the
-         poster is small already and only the page fades. From a row or a list the place of the
-         card is not known: the page only fades. -->
+    <!-- Opened while Home shows the title's poster at the spotlight's place (nc.info.grow,
+         Timers.xml nc_info_grow: on a spotlight's buttons, or on a row card the spotlight follows)
+         the large poster grows out of that one: both stand at 64,126, the spotlight's 290 by 435
+         is the large one at half. Closing it shrinks back onto it while the page fades; from the
+         credits the poster is small already and only the page fades. Elsewhere (a still
+         spotlight's rows, the library's lists and posters, plugin lists) no poster of the title
+         stands at a fixed place: the page only fades. -->
     <constant name="InfoGrowTime">240</constant>
     <include name="InfoPosterGrow">
         <animation type="WindowOpen" condition="$EXP[InfoFromSpotlight]">
@@ -421,7 +422,7 @@
          one starts (nc.chain.claim: the page closes as TMDb Helper takes over, and the next page
          must not load while this one still closes, test_info_lists_start_once_per_page) -->
     <expression name="InfoFades">!Player.HasVideo + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim))</expression>
-    <expression name="InfoFromSpotlight">$EXP[InfoFades] + !String.IsEmpty(Window(Home).Property(nc.spot.back))</expression>
+    <expression name="InfoFromSpotlight">$EXP[InfoFades] + !String.IsEmpty(Window(Home).Property(nc.info.grow))</expression>
     <expression name="InfoPosterDown">$EXP[InfoPosterBig] + ControlGroup(5400).HasFocus</expression>
     <expression name="InfoStarringTmdb">$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0) + !String.IsEqual(Window(Home).Property(nc.info.tab),crew)</expression>
     <expression name="InfoStarringShown">Integer.IsGreater(Container(50).NumItems,0) | $EXP[InfoStarringTmdb]</expression>
