@@ -3122,6 +3122,17 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <rightclick>NotifyAll(nightcity,music_bar:escape)</rightclick>
     </mouse>
   </music>
+  <videos>
+    <keyboard>
+      <escape>NotifyAll(nightcity,video_bar:escape)</escape>
+    </keyboard>
+    <gamepad>
+      <back>NotifyAll(nightcity,video_bar:escape)</back>
+    </gamepad>
+    <mouse>
+      <rightclick>NotifyAll(nightcity,video_bar:escape)</rightclick>
+    </mouse>
+  </videos>
   <!-- over the bare video Back stops it (Kodi: Fullscreen, the video ran on behind the menus),
        through the skin (Custom_1158_PlayerBack.xml): less than 3 s after a jump it goes back to
        where the jump started instead (seek_undo);
@@ -4102,6 +4113,11 @@ MUSIC_WINDOW = 10502  # MyMusicNav.xml, one of Kodi's own: no offset
 MUSIC_LIST, MUSIC_WALL = 50, 51
 MUSIC_MENU_BUTTON = 'SetFocus(9060)'
 MUSIC_MENU_BUTTONS = (2, 3, 4, 9061)  # MyMusicNav.xml 9060: Kodi's view, sort and direction, the filter
+VIDEO_WINDOW = 10025  # MyVideoNav.xml, one of Kodi's own: no offset
+VIDEO_LIST, VIDEO_WALL = 50, 51
+# MyVideoNav.xml: the pills of the library's list (9070), else Kodi's view, sort and direction (9060),
+# each with the filter of a plugin that filters itself
+VIDEO_MENU_BUTTONS = (9071, 9072, 9073, 9074, 9075, 2, 3, 4, 9061)
 BAR_BUTTON_ID = 5200
 BAR_TOP = 98  # px, the rail
 BAR_HEIGHT = 900
@@ -4155,6 +4171,10 @@ def bar_rating(value):
 
 # Container.SortMethod(id): (the item's info label, what makes its group of it). The letter follows
 # the sort: Kodi labels the items by it. Any other sort (track, duration...) has no groups to name.
+# A plugin's video list (Kodi's SortBy): none is the plugin's own order, which has no sort label
+VIDEO_BAR_SORTS = {0: ('Label', bar_letter), 1: ('SortLetter', bar_letter), 7: ('SortLetter', bar_letter),
+                   29: ('SortLetter', bar_letter), 16: ('Year', bar_year), 17: ('Rating', bar_rating),
+                   9: ('Duration(mins)', bar_runtime)}
 MUSIC_BAR_SORTS = {7: ('SortLetter', bar_letter), 10: ('SortLetter', bar_letter), 11: ('SortLetter', bar_letter),
                    12: ('SortLetter', bar_letter), 14: ('SortLetter', bar_letter), 16: ('Year', bar_year)}
 
@@ -4294,7 +4314,7 @@ class LibBar:
         import xbmc
         self.prepare()
         if len(self.groups) < BAR_MIN_GROUPS:
-            xbmc.executebuiltin(self.menu)
+            xbmc.executebuiltin(self.menu() if callable(self.menu) else self.menu)
             return
         self._menu_width(BAR_MENU_NARROW)
         grid = 'Container({})'.format(self.grid())
@@ -4372,8 +4392,35 @@ def _music_keys():
             for i in range(count)]
 
 
+def _video_grid():
+    import xbmc
+    return VIDEO_WALL if xbmc.getCondVisibility('Control.IsVisible({})'.format(VIDEO_WALL)) else VIDEO_LIST
+
+
+def _video_menu():
+    import xbmc
+    return 'SetFocus(9070)' if xbmc.getCondVisibility('Control.IsVisible(9070)') else 'SetFocus(9060)'
+
+
+def _video_keys():
+    """As _music_keys, for a plugin's list only: Kodi's own video lists have the library window."""
+    import xbmc
+    grid = 'Container({})'.format(_video_grid())
+    count = int(xbmc.getInfoLabel(grid + '.NumAllItems') or 0)
+    if not xbmc.getInfoLabel('Container.FolderPath').startswith('plugin://'):
+        return [None] * count
+    method = next((m for m in VIDEO_BAR_SORTS if xbmc.getCondVisibility('Container.SortMethod({})'.format(m))), None)
+    if method is None:
+        return [None] * count
+    label, group = VIDEO_BAR_SORTS[method]
+    item = grid + '.ListItemAbsolute({}).'
+    return [None if xbmc.getCondVisibility(item.format(i) + 'IsParentFolder') else group(xbmc.getInfoLabel(item.format(i) + label))
+            for i in range(count)]
+
+
 _lib_bar = LibBar(LIB_WINDOW, LIB_WINDOW_PYTHON, LIB_MENU_BUTTON, lambda: LIB_GRID, _library_keys, BAR_MENU_BUTTONS)
 _music_bar = LibBar(MUSIC_WINDOW, MUSIC_WINDOW, MUSIC_MENU_BUTTON, _music_grid, _music_keys, MUSIC_MENU_BUTTONS)
+_video_bar = LibBar(VIDEO_WINDOW, VIDEO_WINDOW, _video_menu, _video_grid, _video_keys, VIDEO_MENU_BUTTONS)
 
 
 # --- the filter of the library grid ---------------------------------------------------------------
@@ -4427,9 +4474,13 @@ def lib_filter_groups(library):
 
 
 def _lib_filter_chosen(library, choice):
-    """(group, [(key, label, values)]) of the choice, in the order of the dialog."""
+    return _filter_chosen(lib_filter_groups(library), choice)
+
+
+def _filter_chosen(groups, choice):
+    """(group, [(key, label, values)]) of the choice, in the order of GROUPS."""
     chosen = []
-    for group in lib_filter_groups(library):
+    for group in groups:
         keys = choice.get(group) or []
         if group in LIB_FILTER_FREE:
             options = [(k, k, [k]) for k in keys]
@@ -4518,6 +4569,91 @@ def _lib_filter_apply(library, choice):
     run_command('lib_bar', ['changed'])  # the grid reloads: the bar's groups anew
 
 
+# --- the filter of a plugin's list -----------------------------------------------------------------
+# A plugin folder that can filter itself says so in container properties (docs/plugin-filter.md):
+# filter.groups its groups, filter.genre and filter.studio the values of the unfiltered folder,
+# filter.base its URL, filter.active the query of the current filter. The skin opens the library's
+# dialog for it and asks the plugin for base?query: the keys and values are the library filter's
+# (LIB_FILTER_OPTIONS). No add-on is named, the properties are the only signal. Home's
+# nc.pluginfilter.path is the URL last chosen, .label names its choice in the header while it shows.
+
+PLUGIN_FILTER_ORDER = LIB_FILTER_GROUPS['movies']  # every group, in the dialog's order
+
+
+def plugin_filter_groups(text):
+    offered = {g.strip() for g in (text or '').split(',')}
+    return [g for g in PLUGIN_FILTER_ORDER if g in offered]
+
+
+def plugin_filter_values(text):
+    return [v for v in (text or '').split('|') if v]
+
+
+def plugin_filter_load(active, groups):
+    """The choice of a query: groups the folder offers, values the group knows (any of a free one)."""
+    choice = {}
+    for key, value in urllib.parse.parse_qsl(active or ''):
+        if key not in groups:
+            continue
+        if key not in LIB_FILTER_FREE and value not in [o[0] for o in LIB_FILTER_OPTIONS[key]]:
+            continue
+        if value not in choice.setdefault(key, []):
+            choice[key].append(value)
+    return choice
+
+
+def plugin_filter_query(groups, choice):
+    return urllib.parse.urlencode([(group, key) for group, options in _filter_chosen(groups, choice)
+                                   for key, _, _ in options])
+
+
+def plugin_filter_url(base, query):
+    if not query:
+        return base
+    return base + ('&' if '?' in base else '?') + query
+
+
+def plugin_filter_label(groups, choice):
+    return '  ·  '.join(', '.join(_lib_filter_text(label) for _, label, _ in options)
+                        for _, options in _filter_chosen(groups, choice))
+
+
+def _container_filter():
+    """(groups, base, choice, values) of the shown folder."""
+    import xbmc
+    prop = lambda name: xbmc.getInfoLabel('Container.Property(filter.{})'.format(name))  # noqa: E731
+    groups = plugin_filter_groups(prop('groups'))
+    values = {g: plugin_filter_values(prop(g)) for g in LIB_FILTER_FREE}
+    return groups, prop('base'), plugin_filter_load(prop('active'), groups), values
+
+
+def _plugin_filter_apply(groups, base, choice, bar):
+    import xbmc
+    url = plugin_filter_url(base, plugin_filter_query(groups, choice))
+    _home().setProperty('nc.pluginfilter.path', url)
+    _home().setProperty('nc.pluginfilter.label', plugin_filter_label(groups, choice))
+    xbmc.executebuiltin('Container.Update({},replace)'.format(url))
+    run_command(bar, ['changed'])
+
+
+def plugin_filter():
+    """The library's filter dialog for a plugin's list (MyVideoNav.xml): every change asks the
+    plugin for its folder anew, behind the dialog."""
+    import xbmc
+    groups, base, choice, values = _container_filter()
+    if not groups or not base:
+        return
+    text = lambda string_id: _capital(xbmc.getLocalizedString(string_id))  # noqa: E731
+    _home().setProperty('nc.select.ok', '1')
+    _home().setProperty('nc.select.groups', '1')
+    lists = {g: (lambda g=g: values[g]) for g in LIB_FILTER_FREE}
+    try:
+        _filter_dialogs(groups, choice, text, lists, lambda c: _plugin_filter_apply(groups, base, c, 'video_bar'))
+    finally:
+        for prop in ('nc.select.ok', 'nc.select.groups', 'nc.select.clear', 'nc.select.cleared'):
+            _home().clearProperty(prop)
+
+
 LIB_LAYOUT_WAIT = 0.1  # s: the window draws once without a layout that holds
 
 
@@ -4545,15 +4681,17 @@ def lib_filter():
     # names the list of groups above it (nc.select.groups, Variables.xml HintSelectBack)
     _home().setProperty('nc.select.ok', '1')
     _home().setProperty('nc.select.groups', '1')
+    values = {'genre': lambda: _lib_genres(library), 'studio': lambda: _lib_studios(library)}
     try:
-        _lib_filter_dialogs(library, choice, groups, text)
+        _filter_dialogs(groups, choice, text, values, lambda c: _lib_filter_apply(library, c))
     finally:
         for prop in ('nc.select.ok', 'nc.select.groups', 'nc.select.clear', 'nc.select.cleared'):
             _home().clearProperty(prop)
 
 
-def _lib_filter_dialogs(library, choice, groups, text):
-    """The list of groups and their multi-selects, until the list closes."""
+def _filter_dialogs(groups, choice, text, values, apply):
+    """The list of groups and their multi-selects, until the list closes. VALUES: group: what
+    lists the values of a free group; APPLY gets every new choice. Returns the last choice."""
     import xbmcgui
     free = {}  # group: the library's values, asked once a dialog
     current = 0
@@ -4561,12 +4699,12 @@ def _lib_filter_dialogs(library, choice, groups, text):
         items = []
         for group in groups:
             item = xbmcgui.ListItem(text(LIB_FILTER_NAMES[group]))
-            chosen = dict(_lib_filter_chosen(library, {group: choice.get(group)}))
+            chosen = dict(_filter_chosen([group], {group: choice.get(group)}))
             item.setLabel2(', '.join(_lib_filter_text(label) for _, label, _ in chosen.get(group, [])) or text(31503))
             items.append(item)
         # the Clear button while a filter is set (DialogSelect.xml): it marks the click and closes
         home = _home()
-        if lib_filter_path(library, choice):
+        if _filter_chosen(groups, choice):
             home.setProperty('nc.select.clear', '1')
         else:
             home.clearProperty('nc.select.clear')
@@ -4574,15 +4712,15 @@ def _lib_filter_dialogs(library, choice, groups, text):
         picked = xbmcgui.Dialog().select(text(31502), items, preselect=current, useDetails=True)
         if home.getProperty('nc.select.cleared'):
             choice, current = {}, 0
-            _lib_filter_apply(library, choice)
+            apply(choice)
             continue
         if picked < 0:
-            return
+            return choice
         current = picked
         group = groups[picked]
         if group in LIB_FILTER_FREE:
             if group not in free:
-                free[group] = _lib_genres(library) if group == 'genre' else _lib_studios(library)
+                free[group] = values[group]()
             options = [(v, v) for v in free[group]]
         else:
             options = [(key, _lib_filter_text(label)) for key, label, _ in LIB_FILTER_OPTIONS[group]]
@@ -4596,7 +4734,7 @@ def _lib_filter_dialogs(library, choice, groups, text):
             continue
         choice = dict(choice)
         choice[group] = [options[i][0] for i in selected]
-        _lib_filter_apply(library, choice)
+        apply(choice)
 
 
 # --- the details of a row of the list -------------------------------------------------------------
@@ -4724,6 +4862,7 @@ def music_filter():
     import xbmcgui
     parsed = music_filter_parse(xbmc.getInfoLabel('Container.FolderPath'))
     if parsed is None:
+        _music_plugin_filter()
         return
     node, rules, chosen = parsed
     found = _rpc('AudioLibrary.GetGenres')
@@ -4743,6 +4882,31 @@ def music_filter():
     _home().setProperty('nc.musicfilter.path', path if picked else '')
     _home().setProperty('nc.musicfilter.label', ', '.join(picked))
     xbmc.executebuiltin('Container.Update({},replace)'.format(path))
+    run_command('music_bar', ['changed'])
+
+
+def _music_plugin_filter():
+    """A plugin's music folder that filters itself by genre (plugin_filter): the same multi-select,
+    of the genres the plugin names; the other groups of its filter stay."""
+    import xbmc
+    import xbmcgui
+    groups, base, choice, values = _container_filter()
+    genres = values['genre']
+    if 'genre' not in groups or not base or not genres:
+        return
+    _home().setProperty('nc.select.ok', '1')
+    try:
+        selected = xbmcgui.Dialog().multiselect(_capital(xbmc.getLocalizedString(31601)), genres,
+                                                preselect=[i for i, g in enumerate(genres) if g in choice.get('genre', [])])
+    finally:
+        _home().clearProperty('nc.select.ok')
+    if selected is None:
+        return
+    choice = dict(choice, genre=[genres[i] for i in selected])
+    url = plugin_filter_url(base, plugin_filter_query(groups, choice))
+    _home().setProperty('nc.musicfilter.path', url if url != base else '')
+    _home().setProperty('nc.musicfilter.label', plugin_filter_label(groups, choice))
+    xbmc.executebuiltin('Container.Update({},replace)'.format(url))
     run_command('music_bar', ['changed'])
 
 
@@ -4772,18 +4936,26 @@ def lib_bar(action, *args):
     _bar_command(_lib_bar, action, args)
 
 
-def music_bar(action, *args):
+def _escaping_bar(bar, action, args):
     """escape: the keys of PreviousMenu (BACK_KEYMAP), which stay what they were off the bar."""
     import xbmc
     if action != 'escape':
-        _bar_command(_music_bar, action, args)
+        _bar_command(bar, action, args)
     elif xbmc.getCondVisibility('Control.HasFocus({})'.format(BAR_BUTTON_ID)):
-        _bar_command(_music_bar, 'cancel', ())
+        _bar_command(bar, 'cancel', ())
     else:
         xbmc.executebuiltin('Action(PreviousMenu)')
 
 
-COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped, 'lib_bar': lib_bar, 'music_bar': music_bar, 'next_episode': next_episode, 'startup': startup, 'genres': genres, 'genre_pick': genre_pick,
+def music_bar(action, *args):
+    _escaping_bar(_music_bar, action, args)
+
+
+def video_bar(action, *args):
+    _escaping_bar(_video_bar, action, args)
+
+
+COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped, 'lib_bar': lib_bar, 'music_bar': music_bar, 'video_bar': video_bar, 'next_episode': next_episode, 'startup': startup, 'genres': genres, 'genre_pick': genre_pick,
             'info_select': info_select, 'info_leave': info_leave, 'info_back': info_back, 'info_forget': info_forget, 'info_origin': info_origin,
             'back_to_start': back_to_start, 'settings_return': settings_return, 'trailer': trailer,
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
@@ -4794,7 +4966,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
-            'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo,
+            'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'plugin_filter': plugin_filter, 'combo': combo,
             'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key,
             'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick}
 

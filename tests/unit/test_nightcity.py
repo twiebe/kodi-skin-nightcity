@@ -884,7 +884,7 @@ def test_back_keymap_turns_previous_menu_into_back_on_info_pages():
     root = ET.fromstring(nightcity.BACK_KEYMAP)
     # the library grid: test_library_bar.py; the player's chapter and cast rows: Back held only
     assert [w.tag for w in root] == ['movieinformation', 'videobookmarks', 'window1141', 'window1110', 'home', 'music',
-                                     'fullscreenvideo'] + SETTINGS_WINDOWS
+                                     'videos', 'fullscreenvideo'] + SETTINGS_WINDOWS
     keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('movieinformation') for key in device}
     assert {k: v for k, v in keys.items() if not k[2] and 'play_key' not in v} == {
         ('keyboard', 'escape', None): 'Back', ('gamepad', 'back', None): 'Back', ('mouse', 'rightclick', None): 'Back'}

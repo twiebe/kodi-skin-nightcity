@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A video and music add-on whose folders filter themselves (docs/plugin-filter.md), for the e2e
+     tests of the filter and the jump bar of a plugin's list (tests/e2e/test_plugin_filter.py) -->
+<addon id="plugin.video.nightcity.filter" name="Nightcity filter test" version="1.0.0" provider-name="Nightcity">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video audio</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Folders that filter themselves, for the skin's tests</summary>
+        <platform>all</platform>
+    </extension>
+</addon>

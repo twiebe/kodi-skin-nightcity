@@ -40,6 +40,9 @@
     <!-- whose details: the shows' in the library window showing them, in the video window (a plugin's
          list, MyVideoNav.xml) by the content of the list -->
     <!-- a plugin's list of movies or shows as a list in the video window (MyVideoNav.xml): the library's -->
+    <!-- a plugin folder that filters itself (scripts/nightcity.py plugin_filter, docs/plugin-filter.md) -->
+    <expression name="PluginFilterable">String.StartsWith(Container.FolderPath,plugin://) + !String.IsEmpty(Container.Property(filter.groups))</expression>
+    <expression name="PluginFiltered">!String.IsEmpty(Window(Home).Property(nc.pluginfilter.path)) + String.IsEqual(Container.FolderPath,Window(Home).Property(nc.pluginfilter.path))</expression>
     <expression name="VideoNavLibrary">Control.IsVisible(50) + [Container.Content(movies) | Container.Content(tvshows)]</expression>
     <expression name="LibraryShows">[Window.IsActive(1110) + String.IsEqual(Window(Home).Property(nc.library),tvshows)] | [!Window.IsActive(1110) + Container.Content(tvshows)]</expression>
     <expression name="LibraryDetailYear">[$EXP[LibraryShows] + [String.IsEmpty(Skin.String(nc.libdetails.tvshows)) | String.Contains(Skin.String(nc.libdetails.tvshows),year)]] | [!$EXP[LibraryShows] + String.Contains(Skin.String(nc.libdetails.movies),year)]</expression>

@@ -320,8 +320,8 @@ def test_the_genre_group_is_named_and_its_genres_come_from_the_library():
     nc = _nightcity()
     assert nc.LIB_FILTER_NAMES['genre'] == 31601 and nc.LIB_FILTER_FIELDS['genre'] == 'genre'
     source = (ROOT / 'scripts' / 'nightcity.py').read_text(encoding='utf-8')
-    body = source[source.index('def _lib_filter_dialogs('):source.index('def _bar_command(')]
-    assert '_lib_genres(library)' in body
+    body = source[source.index('def lib_filter('):source.index('def _filter_dialogs(')]
+    assert "'genre': lambda: _lib_genres(library)" in body
 
 
 # --- the genre filter of the music library ---------------------------------------------------------
@@ -353,6 +353,9 @@ def test_the_filter_shows_on_the_lists_the_script_filters():
     """The skin's condition and the script's parse agree on the paths."""
     nc = _nightcity()
     condition = _expressions()['MusicFilterable']
+    plugin = ' | [$EXP[PluginFilterable] + String.Contains(Container.Property(filter.groups),genre)]'
+    assert condition.endswith(plugin)  # a plugin's folder (test_plugin_filter.py)
+    condition = condition[:-len(plugin)]
     paths = re.findall(r'String\.(IsEqual|StartsWith)\(Container\.FolderPath,([^)]+)\)', condition)
     assert sorted(paths) == sorted([('IsEqual', 'musicdb://{}/'.format(n)) for n in nc.MUSIC_FILTER_NODES]
                                    + [('StartsWith', 'musicdb://{}/?xsp='.format(n)) for n in nc.MUSIC_FILTER_NODES])
@@ -454,13 +457,15 @@ def test_a_plugin_list_has_the_column_of_the_library():
 
 def test_the_pills_of_a_plugin_list_act_through_kodi():
     """Sort and direction as the plugin offers them, the view to the posters (Kodi's menu there,
-    on its view button), the details as in the library. No filter: it needs Kodi's library."""
+    on its view button), the details as in the library, the filter of a plugin that filters itself
+    (test_plugin_filter.py)."""
     _, pills = _nav_pills()
     assert [(p['label'], p['onclick']) for p in pills] == [
         ('$LOCALIZE[31116]: $INFO[Container.SortMethod]', 'Container.NextSortMethod'),
         ('$VAR[VideoNavDirectionLabel]', 'Container.SetSortDirection'),
         ('$LOCALIZE[31500]: $LOCALIZE[31501]', 'Container.NextViewMode'),
         ('$LOCALIZE[31602]: $VAR[LibraryDetailsLabel]', 'NotifyAll(nightcity,lib_details)'),
+        ('$LOCALIZE[31502]: $VAR[PluginFilterLabel]', 'NotifyAll(nightcity,plugin_filter)'),
     ]
     assert pills[2]['onclick2'] == 'SetFocus(2)'
     view = next(i for i in _nav().iter('include') if i.get('content') == 'PillButton' and _params(i)['id'] == '2')
@@ -480,10 +485,16 @@ def test_kodis_menu_and_pane_give_way_to_the_column():
     pane = next(c for c in nav.iter('control') if c.get('type') == 'group' and (c.findtext('visible') or '').startswith('Control.IsVisible(50)'))
     assert pane.findtext('visible').endswith(' + !$EXP[VideoNavLibrary]')
     assert [(o.get('condition'), o.text) for o in _nav_list().findall('onright')] == [
-        ('$EXP[VideoNavLibrary]', '9070'), ('!$EXP[VideoNavLibrary]', '9060')]
+        (None, 'NotifyAll(nightcity,video_bar:prepare)'), ('$EXP[VideoNavLibrary]', '9070'),
+        ('!$EXP[VideoNavLibrary]', '9060')]
 
 
 def test_the_header_names_a_plugins_list():
-    """JellyCon names its list (setPluginCategory); Kodi's folder name is the add-on's then."""
-    assert _variable('VideoNavTitle') == [('!String.IsEmpty(Container.PluginCategory)', '$INFO[Container.PluginCategory]'),
-                                          (None, '$INFO[Container.FolderName]')]
+    """JellyCon names its list (setPluginCategory); Kodi's folder name is the add-on's then. The
+    choice of a plugin's filter follows while its folder shows (test_plugin_filter.py)."""
+    label = '$INFO[Window(Home).Property(nc.pluginfilter.label),  ·  ,]'
+    assert _variable('VideoNavTitle') == [
+        ('!String.IsEmpty(Container.PluginCategory) + $EXP[PluginFiltered]', '$INFO[Container.PluginCategory]' + label),
+        ('!String.IsEmpty(Container.PluginCategory)', '$INFO[Container.PluginCategory]'),
+        ('$EXP[PluginFiltered]', '$INFO[Container.FolderName]' + label),
+        (None, '$INFO[Container.FolderName]')]
