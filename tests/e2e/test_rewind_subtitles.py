@@ -462,6 +462,11 @@ def test_the_subtitle_settings_set_the_picks(clip_playing):
     builtin('ActivateWindow(osdaudiosettings)')
     wait_for('Window.IsActive(osdaudiosettings)')
     assert not cond_visible('Control.IsVisible(9099)')
+    # up from Kodi's first row wraps inside its list, as before
+    first = info('System.CurrentControlId')['System.CurrentControlId']
+    action('up')
+    wait_for('!Control.HasFocus({})'.format(first))
+    assert info('System.CurrentControlId')['System.CurrentControlId'] not in ('28', '29', '30', '9101', '9102')
     for _ in range(12):  # down from Kodi's list goes to the buttons, as before
         action('down')
         if info('System.CurrentControlId')['System.CurrentControlId'] in ('28', '29', '30'):

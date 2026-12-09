@@ -16,53 +16,64 @@
                 <param name="id" value="2"/>
                 <param name="width" value="1320"/>
             </include>
-            <control type="grouplist" id="5">
+            <!-- Kodi's list and under it the picks for a jump back, in one flow: a vertical grouplist
+                 is as high as its rows (up to its height), so the block starts where Kodi's list
+                 ends, however many rows Kodi adds (CoreELEC adds five bitmap subtitle rows). When
+                 both do not fit, this list scrolls: Kodi's list into view, or the block. Kodi fills
+                 list 5 itself, a skin adds no rows to it.
+                 It ends at 694, above the help of the block's rows (four lines from 698).
+                 The grouplist sets the up and down of its children: list 5 gets its onup below,
+                 down goes to the block and from the hidden block on to the buttons (Kodi skips a
+                 control it cannot focus by that control's own direction) -->
+            <control type="grouplist" id="9098">
                 <left>30</left>
                 <top>74</top>
                 <width>1340</width>
-                <height>660</height>
-                <itemgap>-20</itemgap>
-                <!-- up from Kodi's first row wraps to the block's last row (without, Kodi wraps
-                     inside list 5 and skips the block) -->
+                <height>620</height>
+                <itemgap>0</itemgap>
+                <!-- up from Kodi's first row wraps to the block's last row; without the block the
+                     navigation is list 5's own id, so Kodi wraps inside its list as before -->
                 <onup condition="$EXP[RewindSettingsBlock]">9102</onup>
-                <ondown condition="$EXP[RewindSettingsBlock]">9100</ondown>
-                <ondown condition="!$EXP[RewindSettingsBlock]">9002</ondown>
-            </control>
-            <!-- The subtitle settings: the picks for a jump back of this playback, under Kodi's list
-                 (Kodi fills list 5 itself, a skin adds no rows to it). Kodi's subtitle list ends far
-                 above: a skin cannot change list 5's height by a condition -->
-            <control type="group" id="9099">
-                <top>549</top>
-                <visible>$EXP[RewindSettingsBlock]</visible>
-                <control type="image">
-                    <left>30</left>
+                <onup>5</onup>
+                <ondown>9002</ondown>
+                <control type="grouplist" id="5">
                     <width>1340</width>
-                    <height>21</height>
-                    <texture colordiffuse="border_dim">ui/line_pad.png</texture>
-                </control>
-                <control type="grouplist" id="9100">
-                    <left>30</left>
-                    <top>21</top>
-                    <width>1340</width>
-                    <height>124</height>
+                    <height>620</height>
                     <itemgap>-20</itemgap>
-                    <onup>5</onup>
-                    <ondown>9002</ondown>
-                    <control type="button" id="9101">
+                </control>
+                <control type="group" id="9099">
+                    <width>1340</width>
+                    <height>145</height>
+                    <defaultcontrol>9100</defaultcontrol>
+                    <visible>$EXP[RewindSettingsBlock]</visible>
+                    <control type="image">
                         <width>1340</width>
-                        <include>SettingsRowLook</include>
-                        <label>$LOCALIZE[31823]</label>
-                        <label2>$INFO[Window(Home).Property(nc.rewind.row.pick)]</label2>
-                        <onclick>NotifyAll(nightcity,rewind_pick)</onclick>
-                        <onright>Action(Select)</onright>
+                        <height>21</height>
+                        <texture colordiffuse="border_dim">ui/line_pad.png</texture>
                     </control>
-                    <control type="button" id="9102">
+                    <control type="grouplist" id="9100">
+                        <top>21</top>
                         <width>1340</width>
-                        <include>SettingsRowLook</include>
-                        <label>$LOCALIZE[31825]</label>
-                        <label2>$INFO[Window(Home).Property(nc.rewind.row.over)]</label2>
-                        <onclick>NotifyAll(nightcity,rewind_over_pick)</onclick>
-                        <onright>Action(Select)</onright>
+                        <height>124</height>
+                        <itemgap>-20</itemgap>
+                        <onup>5</onup>
+                        <ondown>9002</ondown>
+                        <control type="button" id="9101">
+                            <width>1340</width>
+                            <include>SettingsRowLook</include>
+                            <label>$LOCALIZE[31823]</label>
+                            <label2>$INFO[Window(Home).Property(nc.rewind.row.pick)]</label2>
+                            <onclick>NotifyAll(nightcity,rewind_pick)</onclick>
+                            <onright>Action(Select)</onright>
+                        </control>
+                        <control type="button" id="9102">
+                            <width>1340</width>
+                            <include>SettingsRowLook</include>
+                            <label>$LOCALIZE[31825]</label>
+                            <label2>$INFO[Window(Home).Property(nc.rewind.row.over)]</label2>
+                            <onclick>NotifyAll(nightcity,rewind_over_pick)</onclick>
+                            <onright>Action(Select)</onright>
+                        </control>
                     </control>
                 </control>
             </control>
