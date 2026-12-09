@@ -119,6 +119,11 @@
     <constant name="LookHeroPillsTop">580</constant>
     <constant name="LookHeroProgressTop">660</constant>
     <constant name="LookPageRowsTop">674</constant>
+    <!-- the Music and Music videos heroes as before: music on the hero's text column, music videos beside their thumb -->
+    <constant name="LookMusicHeroLeft">112</constant>
+    <constant name="LookMusicHeroPillsLeft">102</constant>
+    <constant name="LookMusicVideoHeroLeft">877</constant>
+    <constant name="LookMusicVideoHeroPillsLeft">867</constant>
 
     <!-- The picture of the hero, sharp and round by its mask, and over it the fade that carries the
          text. The shadow under it is the one of a focused card -->

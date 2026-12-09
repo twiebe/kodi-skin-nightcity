@@ -254,15 +254,15 @@
             <include>HeroSwapFade</include>
             <control type="group">
                 <left>64</left>
-                <top>128</top>
+                <top>126</top>
                 <visible>String.IsEqual(Window(Home).Property(nc.page),music)</visible>
                 <include content="PageFade"/>
                 <include content="CutCard">
-                    <param name="width" value="290"/>
-                    <param name="height" value="290"/>
-                    <param name="mask" value="ui/mask_290x290.png"/>
-                    <param name="glowheight" value="338"/>
-                    <param name="glowwidth" value="338"/>
+                    <param name="width" value="435"/>
+                    <param name="height" value="435"/>
+                    <param name="mask" value="ui/mask_435x435.png"/>
+                    <param name="glowheight" value="483"/>
+                    <param name="glowwidth" value="483"/>
                     <param name="image" value="$INFO[Container(9002).ListItem.Art(thumb)]"/>
                     <param name="fadetime" value="400"/>
                 </include>
@@ -274,21 +274,21 @@
                 </include>
                 <include content="Kicker">
                     <param name="label" value="$INFO[Container(9002).ListItem.Artist]"/>
-                    <param name="left" value="LookHeroLeft"/>
+                    <param name="left" value="LookMusicHeroLeft"/>
                     <param name="top" value="116"/>
-                    <param name="width" value="1190"/>
+                    <param name="width" value="1045"/>
                 </include>
                 <include content="GlitchTitle">
                     <param name="id" value="9860"/>
                     <param name="label" value="$INFO[Container(9002).ListItem.Label]"/>
-                    <param name="left" value="LookHeroLeft"/>
+                    <param name="left" value="LookMusicHeroLeft"/>
                     <param name="top" value="160"/>
-                    <param name="width" value="1430"/>
+                    <param name="width" value="1285"/>
                 </include>
                 <control type="grouplist">
-                    <left>LookHeroLeft</left>
+                    <left>LookMusicHeroLeft</left>
                     <top>272</top>
-                    <width>1390</width>
+                    <width>1245</width>
                     <height>36</height>
                     <orientation>horizontal</orientation>
                     <itemgap>10</itemgap>
@@ -302,7 +302,7 @@
                     </include>
                 </control>
                 <control type="textbox">
-                    <left>LookHeroLeft</left>
+                    <left>LookMusicHeroLeft</left>
                     <top>330</top>
                     <width>970</width>
                     <height>116</height>
@@ -315,9 +315,9 @@
         <!-- 9850: Now playing while music plays, play, info, the library. Left on the first
              button the album before, right on the last the next one (like the movie spotlight). -->
         <control type="grouplist" id="9850">
-            <left>LookHeroPillsLeft</left>
+            <left>LookMusicHeroPillsLeft</left>
             <top>LookHeroPillsTop</top>
-            <width>1410</width>
+            <width>1265</width>
             <height>74</height>
             <orientation>horizontal</orientation>
             <itemgap>-4</itemgap>
@@ -377,13 +377,13 @@
             </animation>
             <control type="group">
                 <left>64</left>
-                <top>128</top>
+                <top>126</top>
                 <include content="CutCard">
-                    <param name="width" value="290"/>
-                    <param name="height" value="290"/>
-                    <param name="mask" value="ui/mask_290x290.png"/>
-                    <param name="glowheight" value="338"/>
-                    <param name="glowwidth" value="338"/>
+                    <param name="width" value="435"/>
+                    <param name="height" value="435"/>
+                    <param name="mask" value="ui/mask_435x435.png"/>
+                    <param name="glowheight" value="483"/>
+                    <param name="glowwidth" value="483"/>
                     <param name="image" value="$INFO[ListItem.Art(thumb)]"/>
                     <param name="fadetime" value="400"/>
                 </include>
@@ -391,21 +391,21 @@
             <include content="Kicker">
                 <param name="id" value="9332"/>
                 <param name="label" value="$VAR[MusicCardLine]"/>
-                <param name="left" value="LookHeroLeft"/>
+                <param name="left" value="LookMusicHeroLeft"/>
                 <param name="top" value="116"/>
-                <param name="width" value="1190"/>
+                <param name="width" value="1045"/>
             </include>
             <include content="GlitchTitle">
                 <param name="id" value="9330"/>
                 <param name="label" value="$INFO[ListItem.Label]"/>
-                <param name="left" value="LookHeroLeft"/>
+                <param name="left" value="LookMusicHeroLeft"/>
                 <param name="top" value="160"/>
-                <param name="width" value="1430"/>
+                <param name="width" value="1285"/>
             </include>
             <control type="grouplist">
-                <left>LookHeroLeft</left>
+                <left>LookMusicHeroLeft</left>
                 <top>272</top>
-                <width>1390</width>
+                <width>1245</width>
                 <height>36</height>
                 <orientation>horizontal</orientation>
                 <itemgap>10</itemgap>
@@ -419,7 +419,7 @@
                 </include>
             </control>
             <control type="textbox" id="9333">
-                <left>LookHeroLeft</left>
+                <left>LookMusicHeroLeft</left>
                 <top>330</top>
                 <width>970</width>
                 <height>116</height>

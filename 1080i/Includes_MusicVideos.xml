@@ -169,10 +169,10 @@
          random self. -->
     <expression name="MusicVideoFollows">ControlGroup(9910).HasFocus() + String.IsEqual(ListItem.DBType,musicvideo)</expression>
 
-    <!-- What the hero shows of a music video: its 16:9 thumb on the left, its top on the kicker's
-         cap top like the music cover (128), the artist in the kicker (its right edge at 1584 like
+    <!-- What the hero shows of a music video: its 16:9 thumb on the left, as high as a video
+         poster (773 by 435 at 64, 126), the artist in the kicker (its right edge at 1584 like
          the music kickers), the title, year, genre, album and length as tags, the plot. The text
-         column stands right of the thumb at 584, the pills under it on the heads' pill line. item: the list item
+         column stands right of the thumb (LookMusicVideoHeroLeft), the pills under it on the heads' pill line. item: the list item
          (Container(9005).ListItem for the spotlight, ListItem for a card). -->
     <include name="MusicVideoHeroBody">
         <param name="item"/>
@@ -181,34 +181,34 @@
         <definition>
             <control type="group">
                 <left>64</left>
-                <top>128</top>
+                <top>126</top>
                 <include content="CutCard">
-                    <param name="width" value="480"/>
-                    <param name="height" value="270"/>
-                    <param name="mask" value="ui/mask_480x270.png"/>
-                    <param name="glowwidth" value="528"/>
-                    <param name="glowheight" value="318"/>
+                    <param name="width" value="773"/>
+                    <param name="height" value="435"/>
+                    <param name="mask" value="ui/mask_773x435.png"/>
+                    <param name="glowwidth" value="821"/>
+                    <param name="glowheight" value="483"/>
                     <param name="image" value="$INFO[$PARAM[item].Art(thumb)]"/>
                     <param name="fadetime" value="400"/>
                 </include>
             </control>
             <include content="Kicker">
                 <param name="label" value="$INFO[$PARAM[item].Artist]"/>
-                <param name="left" value="584"/>
+                <param name="left" value="LookMusicVideoHeroLeft"/>
                 <param name="top" value="116"/>
-                <param name="width" value="1000"/>
+                <param name="width" value="707"/>
             </include>
             <include content="GlitchTitle">
                 <param name="id" value="$PARAM[titleid]"/>
                 <param name="label" value="$INFO[$PARAM[item].Label]"/>
-                <param name="left" value="584"/>
+                <param name="left" value="LookMusicVideoHeroLeft"/>
                 <param name="top" value="160"/>
-                <param name="width" value="1240"/>
+                <param name="width" value="947"/>
             </include>
             <control type="grouplist">
-                <left>584</left>
+                <left>LookMusicVideoHeroLeft</left>
                 <top>272</top>
-                <width>1200</width>
+                <width>907</width>
                 <height>36</height>
                 <orientation>horizontal</orientation>
                 <itemgap>10</itemgap>
@@ -230,9 +230,9 @@
                 </include>
             </control>
             <control type="textbox">
-                <left>584</left>
+                <left>LookMusicVideoHeroLeft</left>
                 <top>330</top>
-                <width>1000</width>
+                <width>707</width>
                 <height>116</height>
                 <font>font_body</font>
                 <textcolor>text_dim</textcolor>
@@ -259,9 +259,9 @@
         <!-- 9950: play, info, the library. Left on the first button the video before, right on
              the last the next one (like the other spotlights). -->
         <control type="grouplist" id="9950">
-            <left>574</left>
+            <left>LookMusicVideoHeroPillsLeft</left>
             <top>LookHeroPillsTop</top>
-            <width>1282</width>
+            <width>989</width>
             <height>74</height>
             <orientation>horizontal</orientation>
             <itemgap>-4</itemgap>

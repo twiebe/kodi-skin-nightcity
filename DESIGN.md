@@ -358,7 +358,10 @@ and `LookHeroPillsTop` (as you see them 394 and 507 to 561), the rows below at 6
 The poster's bottom is the pills' visual bottom (561). The video heads' plot is 3 lines from 367 with 24
 to the pills; the music heads' plots stand higher. Square art (music) is 290 by 290 at 64, 128, its top
 on the kicker's cap top; its pills stay on the video poster's bottom line (561).
-`tests/static/test_heads.py` holds it.
+The heroes of the Music and Music videos pages show their art as high as a poster, on its lines (126 to
+561): the album cover 435 square, the music video's thumb 773 by 435. Their text column and pills stand
+40 right of it (`LookMusicHeroLeft`, `LookMusicVideoHeroLeft`), the kickers still end at 1584.
+`tests/static/test_heads.py` and `tests/static/test_musicvideos.py` hold it.
 
 On an album's page the tracks show 6 rows at a time (panel 5050, 380 high): the last ends at 1033, above
 the screen bottom, also with the description. `tests/static/test_heads.py` holds it.

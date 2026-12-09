@@ -188,14 +188,21 @@ def test_playlists_are_of_music_videos():
 
 
 def test_the_hero_stands_on_the_heads_grid():
-    """Since the head grid (DESIGN.md, test_heads.py): the 16:9 thumb's top on the kicker's cap top
-    like the music cover (128), the kicker's right edge at 1584 like the music kickers, the pills
-    on the heads' pill line (LookHeroPillsTop), under the text column."""
+    """The 16:9 thumb as high as a video poster: 773 by 435 at 64, 126, its bottom on the pills'
+    visual bottom (561). The kicker's right edge at 1584 like the music kickers, the pills on the
+    heads' pill line (LookHeroPillsTop), under the text column 40 right of the thumb."""
+    look = {c.get('name'): int(c.text) for c in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('constant')
+            if c.text.strip().isdigit()}
     body = include('MusicVideoHeroBody').find('definition')
     thumb = body.find('control')
-    assert (thumb.findtext('left'), thumb.findtext('top')) == ('64', '128')
+    assert (thumb.findtext('left'), thumb.findtext('top')) == ('64', '126')
+    card = {p.get('name'): p.get('value') for p in thumb.find('include[@content="CutCard"]').findall('param')}
+    assert (card['width'], card['height'], card['mask']) == ('773', '435', 'ui/mask_773x435.png')
+    assert 126 + 435 == look['LookHeroPillsTop'] + 74 - 10
+    left = look['LookMusicVideoHeroLeft']
+    assert left == 64 + 773 + 40
     kicker = {p.get('name'): p.get('value') for p in body.find('include[@content="Kicker"]').findall('param')}
-    assert int(kicker['left']) + int(kicker['width']) == 1584
+    assert kicker['left'] == 'LookMusicVideoHeroLeft' and left + int(kicker['width']) == 1584
     pills = controls(include('MusicVideoHero'))['9950']
     assert pills.findtext('top') == 'LookHeroPillsTop'
-    assert int(pills.findtext('left')) + 10 == int(kicker['left'])
+    assert pills.findtext('left') == 'LookMusicVideoHeroPillsLeft' and look['LookMusicVideoHeroPillsLeft'] + 10 == left
