@@ -26,6 +26,7 @@
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.go)) + $EXP[PageFirstMovies]">SetFocus(9102)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.go)) + $EXP[PageFirstShows]">SetFocus(9103)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.go)) + $EXP[PageFirstMusic]">SetFocus(9107)</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.go)) + $EXP[PageFirstMusicVideos]">SetFocus(9120)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.go)) + $EXP[PageFirstSearch]">SetFocus(9104)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEqual(Window(Home).Property(nc.go),system)">SetProperty(nc.page,system,home)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEqual(Window(Home).Property(nc.go),system)">SetFocus(9601)</onload>

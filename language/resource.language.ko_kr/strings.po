@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "모든 앨범"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "뮤직 비디오"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "새 뮤직 비디오"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "모든 뮤직 비디오"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "탭"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "카드"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "라이브러리에 마지막으로 추가된 앨범, 최신순."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "마지막으로 재생한 앨범."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "홈을 열 때마다 새로 고른 앨범."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "음악 라이브러리의 아티스트, 이름순."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "마지막으로 추가된 뮤직 비디오, 최신순."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "아직 보지 않은 뮤직 비디오, 홈을 열 때마다 새로 고릅니다."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "스포트라이트 아티스트의 다른 비디오: 줄로 내려갈 때 보여 주던 아티스트."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "장르를 탭(가장 큰 세 개와 나머지 선택)이나 장르별 카드로 표시."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "뮤직 비디오 아티스트를 넓은 그림으로: 팬아트, 없으면 최신 비디오의 장면."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "음악 페이지의 줄."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "뮤직 비디오 페이지의 줄."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "이 아티스트의 다른 작품"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "보는 중"

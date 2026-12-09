@@ -233,7 +233,14 @@ SECTIONS = {  # key: (name, description) string ids
     'toprated': (31238, 31248), 'favourites': (1036, 31249),
     'trending': (31239, 31250), 'recent': (31240, 31251), 'sets': (20434, 31252),
     'inprogress': (575, 31253), 'combo': (31700, 31701), 'custom': (31703, 31704),
+    # the Music and Music videos pages
+    'newalbums': (31400, 31487), 'playedalbums': (31401, 31488), 'randomalbums': (31402, 31489),
+    'artists': (31403, 31490), 'mvartists': (31403, 31495), 'musicgenres': (135, 31494),
+    'newmusicvideos': (31483, 31491), 'mvunwatched': (16101, 31492), 'moreby': (31498, 31493),
 }
+# a genre row of the Music and Music videos pages: tabs (the biggest genres and a picker) or a
+# card per genre
+TABS, CARDS = ('tabs', 31485), ('cards', 31486)
 CATALOGUE = {
     'home': [('continue', (BOTH, MOVIES, SHOWS)), ('nextup', ()), ('combo', (BOTH, SHOWS)), ('newmovies', (ALL, UNWATCHED)),
              ('newepisodes', (ALL, UNWATCHED)), ('genres', (MOVIES, SHOWS)), ('random', (ALL, UNWATCHED)),
@@ -243,6 +250,10 @@ CATALOGUE = {
                ('toprated', ()), ('genres', ()), ('sets', ()), ('trending', ()), ('custom', ())],
     'shows': [('nextup', ()), ('combo', ()), ('newepisodes', (ALL, UNWATCHED)), ('inprogress', ()), ('genres', ()),
               ('trending', ()), ('custom', ())],
+    'music': [('newalbums', ()), ('playedalbums', ()), ('randomalbums', ()), ('artists', ()),
+              ('musicgenres', (TABS, CARDS))],
+    'musicvideos': [('newmusicvideos', ()), ('mvunwatched', ()), ('mvartists', ()), ('moreby', ()),
+                    ('musicgenres', (TABS, CARDS))],
 }
 # sections a page can show on several slots: a pick of one never swaps
 MULTI = ('custom',)
@@ -267,7 +278,9 @@ CUSTOM_STYLES = (('', 31715), ('wide', 31716))
 # the rows of a page that nobody changed: what an empty Skin.String stands for
 DEFAULTS = {'home': ('combo', 'newmovies', 'newepisodes'),
             'movies': ('newmovies', 'continue', 'genres'),
-            'shows': ('combo', 'newepisodes')}
+            'shows': ('combo', 'newepisodes'),
+            'music': ('newalbums', 'playedalbums', 'randomalbums', 'artists', 'musicgenres'),
+            'musicvideos': ('newmusicvideos', 'mvunwatched', 'mvartists', 'moreby', 'musicgenres')}
 
 
 def default_slots(page):
@@ -298,7 +311,7 @@ def unwatched_writes(page, raw):
     for n, (key, opt) in enumerate(raw, 1):
         if key != 'unwatched':
             continue
-        target = UNWATCHED_AS[page].get(opt, 'newmovies')
+        target = UNWATCHED_AS.get(page, {}).get(opt, 'newmovies')
         writes[n] = ('none', '') if target in shown else (target, 'unwatched')
         shown.add(target)
     return writes
@@ -364,23 +377,23 @@ def combo():
 
 
 # Home builds a spotlight only with titles of its kind in the library (Includes_Home.xml), and
-# the lists of the Music page only with music (Home.xml); its onload notes what it was built
-# with in nc.built.<kind>
-BUILT_KINDS = ('movies', 'tvshows', 'music')
+# the lists of the Music and Music videos pages only with their kind (Home.xml); its onload notes
+# what it was built with in nc.built.<kind>
+BUILT_KINDS = ('movies', 'tvshows', 'music', 'musicvideos')
 
 
 def home_outdated(has, built):
     """HAS: Library.HasContent of each kind now, BUILT: the nc.built.<kind> Home noted when it was
-    built ('1' or ''). True when a spotlight or the music came or went since."""
+    built ('1' or ''). True when a spotlight, the music or the music videos came or went since."""
     return any(bool(has[kind]) != bool(built.get(kind)) for kind in BUILT_KINDS)
 
 
 def home_library():
     """After a library change (scan, clean, a sync of jellyfin-kodi or Jellybear, which ends in a
-    scan): the library got its first movies, shows or albums, or lost its last, while Home stays
-    open. Kodi builds a window anew only when it opens, so open Home again, through JSON-RPC: the
-    builtin ActivateWindow leaves an open window alone. Not over a dialog or another window: Home
-    is built when it comes back."""
+    scan): the library got its first movies, shows, albums or music videos, or lost its last, while
+    Home stays open. Kodi builds a window anew only when it opens, so open Home again, through
+    JSON-RPC: the builtin ActivateWindow leaves an open window alone. Not over a dialog or another
+    window: Home is built when it comes back."""
     import xbmc
     home = _home()
     has = {kind: xbmc.getCondVisibility('Library.HasContent({})'.format(kind)) for kind in BUILT_KINDS}
@@ -476,14 +489,20 @@ def _home():
     return xbmcgui.Window(10000)
 
 
-# genre rows: media type -> (library method, result key, Window(Home) property prefix)
+# genre rows: media type -> (library method, result key, Window(Home) property prefix); music
+# counts albums
 GENRE_KINDS = {'movie': ('VideoLibrary.GetMovies', 'movies', 'nc.genre'),
-               'tvshow': ('VideoLibrary.GetTVShows', 'tvshows', 'nc.tvgenre')}
+               'tvshow': ('VideoLibrary.GetTVShows', 'tvshows', 'nc.tvgenre'),
+               'musicvideo': ('VideoLibrary.GetMusicVideos', 'musicvideos', 'nc.mvgenre'),
+               'album': ('AudioLibrary.GetAlbums', 'albums', 'nc.musicgenre')}
 
 
 def _genres(kind='movie'):
     method, key, _ = GENRE_KINDS[kind]
-    genres = _rpc('VideoLibrary.GetGenres', type=kind).get('genres', [])
+    if kind == 'album':
+        genres = _rpc('AudioLibrary.GetGenres').get('genres', [])
+    else:
+        genres = _rpc('VideoLibrary.GetGenres', type=kind).get('genres', [])
     items = _rpc(method, properties=['genre']).get(key, [])
     return genre_counts(items, genres)
 
@@ -495,11 +514,15 @@ def _set_genre(home, genreid, label, kind='movie'):
 
 
 def genres():
-    """Fill the genre tabs of movies (nc.genre.1-3.id/label) and shows (nc.tvgenre...) with the
-    biggest genres and pick the first one unless a genre is already chosen."""
+    """Fill the genre tabs of movies (nc.genre.1-3.id/label), shows (nc.tvgenre...), music videos
+    (nc.mvgenre...) and albums (nc.musicgenre...) with the biggest genres and pick the first one
+    unless a genre is already chosen. A library that fails (no music) leaves its tabs empty."""
     home = _home()
     for kind, (_, _, prop) in GENRE_KINDS.items():
-        top = top_genres(_genres(kind))
+        try:
+            top = top_genres(_genres(kind))
+        except RuntimeError:
+            top = []
         for n in range(1, 4):
             genreid, label = top[n - 1] if n <= len(top) else ('', '')
             home.setProperty('{}.{}.id'.format(prop, n), str(genreid))
@@ -509,7 +532,7 @@ def genres():
 
 
 def genre_pick(kind='movie'):
-    """Offer every genre of movies or shows; the chosen one fills the genre row."""
+    """Offer every genre of movies, shows, music videos or albums; the chosen one fills the genre row."""
     import xbmc
     home = _home()
     ranked = sorted(_genres(kind).items(), key=lambda kv: kv[0].lower())
@@ -520,6 +543,70 @@ def genre_pick(kind='movie'):
     if chosen >= 0:
         label, (genreid, _) = ranked[chosen]
         _set_genre(home, genreid, label, kind)
+
+
+# The artists row of the Music videos page (MusicVideoArtistRow): Kodi's artist list of music
+# videos (videodb://musicvideos/artists/) has a picture only for an artist the music library
+# knows by name (VideoThumbLoader FillLibraryArt); the video library itself stores none for them.
+# So the service fills the row: per artist, in Kodi's order, the first 16:9 picture of its
+# fanart, a fanart.jpg next to its newest video, the newest video's fanart, its thumb, and last
+# the artist's own thumb. Window(Home) properties nc.mva.<i>.id/.label/.art, i from 1 to
+# MV_ARTISTS, and nc.mva.count.
+MV_ARTISTS = 40
+
+
+def artist_cards(artists, videos, local_fanart, n=MV_ARTISTS):
+    """[(artist id, name, picture)] of the first n of ARTISTS (Files.GetDirectory items: id,
+    label, art), VIDEOS (music videos: artist, art, dateadded, file), LOCAL_FANART(folder) the
+    fanart.jpg of a folder or ''."""
+    newest = {}
+    for video in sorted(videos, key=lambda v: v.get('dateadded') or '', reverse=True):
+        for name in video.get('artist') or []:
+            newest.setdefault(name.lower(), video)
+    cards = []
+    for artist in artists[:n]:
+        art = artist.get('art') or {}
+        video = newest.get((artist.get('label') or '').lower(), {})
+        video_art = video.get('art') or {}
+        path = (video.get('file') or '').replace('\\', '/')
+        folder = path.rsplit('/', 1)[0] + '/' if '/' in path else ''
+        candidates = [art.get('fanart'), lambda: local_fanart(folder) if folder else '',
+                      video_art.get('fanart'), video_art.get('thumb'), art.get('thumb')]
+        picture = ''
+        for candidate in candidates:
+            picture = candidate() if callable(candidate) else candidate or ''
+            if picture:
+                break
+        cards.append((artist.get('id'), artist.get('label', ''), picture))
+    return cards
+
+
+def _local_fanart(folder):
+    """FOLDER's fanart.jpg, only for a folder of the file system or a share: an add-on's path or a
+    web address has no files to look at."""
+    import xbmcvfs
+    if folder.startswith(('plugin://', 'http://', 'https://')):
+        return ''
+    path = folder + 'fanart.jpg'
+    return path if xbmcvfs.exists(path) else ''
+
+
+def mv_artists():
+    """Fill the artists row of the Music videos page (artist_cards)."""
+    home = _home()
+    try:
+        artists = _rpc('Files.GetDirectory', directory='videodb://musicvideos/artists/', media='video',
+                       properties=['art']).get('files') or []
+        videos = _rpc('VideoLibrary.GetMusicVideos', properties=['artist', 'art', 'dateadded', 'file']).get('musicvideos') or []
+    except RuntimeError:
+        artists, videos = [], []
+    cards = artist_cards(artists, videos, _local_fanart)
+    for i in range(1, MV_ARTISTS + 1):
+        artistid, label, picture = cards[i - 1] if i <= len(cards) else ('', '', '')
+        home.setProperty('nc.mva.{}.id'.format(i), str(artistid))
+        home.setProperty('nc.mva.{}.label'.format(i), label)
+        home.setProperty('nc.mva.{}.art'.format(i), picture)
+    home.setProperty('nc.mva.count', str(len(cards)))
 
 
 def section_pick(page, n):
@@ -3001,8 +3088,10 @@ def search_init():
 
 
 def home():
-    """Everything Home needs when it loads, in one script run: genre tabs and search history."""
+    """Everything Home needs when it loads, in one script run: genre tabs, the artists of the
+    music videos and search history."""
     genres()
+    mv_artists()
     search_init()
 
 
@@ -4783,7 +4872,7 @@ def music_bar(action, *args):
         xbmc.executebuiltin('Action(PreviousMenu)')
 
 
-COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped, 'lib_bar': lib_bar, 'music_bar': music_bar, 'next_episode': next_episode, 'startup': startup, 'genres': genres, 'genre_pick': genre_pick,
+COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped, 'lib_bar': lib_bar, 'music_bar': music_bar, 'next_episode': next_episode, 'startup': startup, 'genres': genres, 'genre_pick': genre_pick, 'mv_artists': mv_artists,
             'info_select': info_select, 'info_leave': info_leave, 'info_back': info_back, 'info_forget': info_forget, 'info_origin': info_origin,
             'back_to_start': back_to_start, 'settings_return': settings_return, 'trailer': trailer,
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
@@ -4904,7 +4993,7 @@ def service(*first):
 
     music_start = MusicStart()
     queue_watch = Debounce(lambda: run_command('music_queue', []))
-    library_watch = Debounce(lambda: run_command('combo', []), COMBO_DELAY)
+    library_watch = Debounce(lambda: (run_command('combo', []), run_command('mv_artists', [])), COMBO_DELAY)
     # one for both libraries: a sync of videos and music opens Home again once
     home_watch = Debounce(lambda: run_command('home_library', []), COMBO_DELAY)
     stop = threading.Event()

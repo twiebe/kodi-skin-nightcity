@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Skin settings, laid out like Kodi's settings pages (SettingsCategory.xml): categories on the
      left, the rows of the focused category on the right, its description at the bottom. Home,
-     Movies and Shows hold the spotlight and 8 slots of their page: OK on a slot picks a section
+     Movies and Shows hold the spotlight and 12 slots of their page, Music and Music videos the
+     12 slots only: OK on a slot picks a section
      (script section_pick, Kodi's select dialog), right cycles the option, "move" in the dialog
      grabs the slot (dark blue), up/down carry it, OK drops it. Slot rows come from
      Includes_Sections.xml (tools/make_sections.py). Window properties: nc.hp.tab (category
@@ -53,6 +54,8 @@
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),home)">200</onright>
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),movies)">300</onright>
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),shows)">400</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.tab),music)">1021</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.tab),musicvideos)">1321</onright>
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),menu)">500</onright>
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),ratings)">800</onright>
                 <onright condition="String.IsEqual(Window.Property(nc.hp.tab),player)">700</onright>
@@ -77,6 +80,16 @@
                     <param name="id" value="9004"/>
                     <param name="tab" value="shows"/>
                     <param name="label" value="$LOCALIZE[20343]"/>
+                </include>
+                <include content="SkinSettingsCategory">
+                    <param name="id" value="9009"/>
+                    <param name="tab" value="music"/>
+                    <param name="label" value="$LOCALIZE[2]"/>
+                </include>
+                <include content="SkinSettingsCategory">
+                    <param name="id" value="9010"/>
+                    <param name="tab" value="musicvideos"/>
+                    <param name="label" value="$LOCALIZE[20389]"/>
                 </include>
                 <include content="SkinSettingsCategory">
                     <param name="id" value="9007"/>
@@ -136,6 +149,9 @@
                 <include>HomePagesHeaderShows</include>
             </include>
             <include>HomePagesSlotsShows</include>
+            <!-- Music and Music videos: only their rows, their spotlight has no settings -->
+            <include>HomePagesSlotsMusic</include>
+            <include>HomePagesSlotsMusicvideos</include>
             <!-- entries of the main menu that can go, all but the last page shown -->
             <include content="SkinSettingsArea">
                 <param name="id" value="500"/>
@@ -146,31 +162,37 @@
                     <param name="id" value="510"/>
                     <param name="label" value="$LOCALIZE[31477]"/>
                     <param name="setting" value="nc.menu.hide.home"/>
-                    <param name="changeable" value="!$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownSearch]"/>
+                    <param name="changeable" value="!$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownSearch] | $EXP[PageShownMusicVideos]"/>
                 </include>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="511"/>
                     <param name="label" value="$LOCALIZE[342]"/>
                     <param name="setting" value="nc.menu.hide.movies"/>
-                    <param name="changeable" value="!$EXP[PageShownMovies] | $EXP[PageShownHome] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownSearch]"/>
+                    <param name="changeable" value="!$EXP[PageShownMovies] | $EXP[PageShownHome] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownSearch] | $EXP[PageShownMusicVideos]"/>
                 </include>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="512"/>
                     <param name="label" value="$LOCALIZE[20343]"/>
                     <param name="setting" value="nc.menu.hide.shows"/>
-                    <param name="changeable" value="!$EXP[PageShownShows] | $EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownMusic] | $EXP[PageShownSearch]"/>
+                    <param name="changeable" value="!$EXP[PageShownShows] | $EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownMusic] | $EXP[PageShownSearch] | $EXP[PageShownMusicVideos]"/>
                 </include>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="516"/>
                     <param name="label" value="$LOCALIZE[2]"/>
                     <param name="setting" value="nc.menu.hide.music"/>
-                    <param name="changeable" value="!$EXP[PageShownMusic] | $EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownSearch]"/>
+                    <param name="changeable" value="!$EXP[PageShownMusic] | $EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownSearch] | $EXP[PageShownMusicVideos]"/>
+                </include>
+                <include content="SkinSettingsToggle">
+                    <param name="id" value="517"/>
+                    <param name="label" value="$LOCALIZE[20389]"/>
+                    <param name="setting" value="nc.menu.hide.musicvideos"/>
+                    <param name="changeable" value="!$EXP[PageShownMusicVideos] | $EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownSearch]"/>
                 </include>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="513"/>
                     <param name="label" value="$LOCALIZE[137]"/>
                     <param name="setting" value="nc.menu.hide.search"/>
-                    <param name="changeable" value="!$EXP[PageShownSearch] | $EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic]"/>
+                    <param name="changeable" value="!$EXP[PageShownSearch] | $EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownMusicVideos]"/>
                 </include>
                 <!-- the script forgets the remembered terms when the switch goes off -->
                 <include content="SkinSettingsToggle">

@@ -187,6 +187,21 @@ The Music page's album spotlight does the same on an album or an artist card, wi
 an album as far as the card has it; a genre leaves it alone. All of it from the library, no online
 lookups, and no ratings since that spotlight has none. Its buttons are out of sight meanwhile.
 
+The Music videos page (only with music videos in the video library) is built like the Music page:
+a spotlight of random music videos (16:9 thumb, the artist as kicker, year, genre, length, album),
+rows of 16:9 cards with the artist under the title, and the same follow on a music video card.
+Music videos are watched, not read: OK on a card plays it, Info opens its page. An artist or a genre
+card opens the video library on that artist's or genre's videos, one level.
+
+The rows of the Music and Music videos pages are slots like those of Home, Movies and Shows, with
+their own catalogue and today's rows as defaults; their categories in the skin settings hold only
+the slots, as their spotlights have no settings. A genre row is tabs (the three biggest genres and a
+picker, like Movies) or a card per genre, tabs by default. The artists of the music videos show a
+wide picture that does not need the music library: Kodi has pictures for a music video artist only
+when the music library knows the artist by name, so the service picks the artist's fanart, a
+fanart.jpg next to the newest video, that video's fanart, its thumb, and the artist's own photo
+last.
+
 Home, movies and shows each have their own spotlight, with its source and change interval. A page
 whose spotlight is off has no hero: its rows start at the top, Down from the menu goes into them, Up
 from the first row back to the menu. A spotlight with nothing to show (no movies or no shows in the

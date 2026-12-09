@@ -1,7 +1,8 @@
 """The home page can be hidden like the other pages of the main menu (movies, shows, music, search),
 and the last page shown cannot: its switch is off limits. Where Kodi opens Home without a page
 (startup, the Home key, the icon next to the clock wrapping round) the first page shown takes the
-place of home. Checked for every combination of hidden pages, with and without music."""
+place of home. Checked for every combination of hidden pages, with and without music and music
+videos."""
 import itertools
 import re
 
@@ -10,9 +11,12 @@ import pytest
 from conftest import ROOT, parse, parse_shared
 from navigation import evaluate
 
-PAGES = ('home', 'movies', 'shows', 'music', 'search')  # in the order of the menu
-TABS = {'home': '9101', 'movies': '9102', 'shows': '9103', 'music': '9107', 'search': '9104'}
-TOGGLES = {'home': '510', 'movies': '511', 'shows': '512', 'music': '516', 'search': '513'}
+PAGES = ('home', 'movies', 'shows', 'music', 'musicvideos', 'search')  # in the order of the menu
+TABS = {'home': '9101', 'movies': '9102', 'shows': '9103', 'music': '9107', 'musicvideos': '9120', 'search': '9104'}
+TOGGLES = {'home': '510', 'movies': '511', 'shows': '512', 'music': '516', 'musicvideos': '517', 'search': '513'}
+NAMES = {'musicvideos': 'MusicVideos'}  # in expression names (PageFirst<name>)
+# pages that also need their content in the library
+LIBRARY = {'music': 'test.music', 'musicvideos': 'test.musicvideos'}
 
 
 def expressions():
@@ -24,19 +28,20 @@ def expressions():
 
 
 def resolve(condition):
-    """$EXP[...] spelled out, the music library as a skin bool the evaluator knows."""
+    """$EXP[...] spelled out, the music and music video libraries as skin bools the evaluator knows."""
     exps = expressions()
     for _ in range(5):
         condition = re.sub(r'\$EXP\[(\w+)\]', lambda m: '[' + exps[m.group(1)] + ']', condition)
-    return condition.replace('Library.HasContent(music)', 'Skin.HasSetting(test.music)')
+    return condition.replace('Library.HasContent(musicvideos)', 'Skin.HasSetting(test.musicvideos)').replace(
+        'Library.HasContent(music)', 'Skin.HasSetting(test.music)')
 
 
 def states():
     for hidden in itertools.product((False, True), repeat=len(PAGES)):
-        for music in (True, False):
+        for music, videos in itertools.product((True, False), repeat=2):
             skin = {'nc.menu.hide.' + p: h for p, h in zip(PAGES, hidden)}
-            skin['test.music'] = music
-            shown = [p for p, h in zip(PAGES, hidden) if not h and (p != 'music' or music)]
+            skin.update({'test.music': music, 'test.musicvideos': videos})
+            shown = [p for p, h in zip(PAGES, hidden) if not h and skin.get(LIBRARY.get(p), True)]
             if shown:
                 yield skin, shown
 
@@ -113,7 +118,7 @@ def test_gaps_stay_even_without_home():
 def test_first_page_expressions():
     exps = expressions()
     for skin, shown in states():
-        firsts = [p for p in PAGES if holds(exps['PageFirst' + p.capitalize()], skin)]
+        firsts = [p for p in PAGES if holds(exps['PageFirst' + NAMES.get(p, p.capitalize())], skin)]
         assert firsts == [shown[0]], skin
 
 

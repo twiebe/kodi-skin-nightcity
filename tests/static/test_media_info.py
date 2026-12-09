@@ -113,11 +113,12 @@ def test_resolutions_name_8k(name):
 
 
 def test_movie_head_drops_the_genre_tag_for_the_tech_tags():
-    """The genre is the kicker above the title already."""
+    """The genre is the kicker above the title already; a music video's kicker is its artist, so
+    it keeps the genre tag."""
     head = _head(False)
     genre = [visible for label, visible, c in _labels(head)
              if c.get('type') == 'button' and label == '[UPPERCASE]$INFO[ListItem.Genre][/UPPERCASE]']
-    assert genre and all(visible.startswith('!true + ') for visible in genre)
+    assert genre and all(visible.startswith('[!true | String.IsEqual(ListItem.DBType,musicvideo)] + ') for visible in genre)
 
 
 @pytest.mark.parametrize('episode, item', HEADS)

@@ -4,15 +4,20 @@ The Kodi under test starts on a video and a music database of its own, empty (ad
 videodatabase, musicdatabase), with two favourites and a favourites row on Home; the module restarts
 it twice. Titles that come while Home is open (a scan, a sync of jellyfin-kodi or Jellybear, which
 ends in one) build Home again with its spotlight, without a page switch; the first albums bring the
-Music page with its rows."""
+Music page with its rows, the first music videos theirs."""
 import glob
+import pathlib
 import re
 import shutil
 import sqlite3
+import sys
 
 import pytest
 
 from conftest import POOL, _data, _wait_for_service, action, builtin, builtins, cond, info, kdev, rpc, screenshot, wait_for
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'tools'))
+import make_musicvideos  # noqa: E402
 
 pytestmark = [pytest.mark.e2e, pytest.mark.skipif(not POOL, reason='restarts Kodi: on a pool only')]
 
@@ -20,6 +25,8 @@ EMPTY_DB = 'MyVideosEmpty'
 EMPTY_MUSIC_DB = 'MyMusicEmpty'
 # a movie folder in the Kodi profile (/home/kodi/.kodi in the container), scanned with local information only
 MEDIA = 'nc-empty-media'
+# two music videos made by tools/make_musicvideos.py, scanned from there
+MUSICVIDEOS = 'nc-empty-musicvideos'
 # an album of the pool's music, copied there for a music scan
 MUSIC = 'nc-empty-music'
 ALBUM = ('The Low Orbit', 'Blue Satellite')
@@ -71,6 +78,7 @@ def empty_library():
             db.unlink()
         shutil.rmtree(_data() / 'kodi' / MEDIA, ignore_errors=True)
         shutil.rmtree(_data() / 'kodi' / MUSIC, ignore_errors=True)
+        shutil.rmtree(_data() / 'kodi' / MUSICVIDEOS, ignore_errors=True)
 
 
 def empty_dbs(userdata):
@@ -207,3 +215,47 @@ def test_albums_that_come_bring_the_music_page(empty_home):
     shutil.rmtree(_data() / 'kodi' / MUSIC)
     rpc('AudioLibrary.Clean', {'showdialogs': False})
     wait_for('!Library.HasContent(music) + !Control.IsVisible(9107) + String.IsEmpty(Window(Home).Property(nc.built.music))', timeout=30)
+
+
+def add_music_videos():
+    """Two music videos made by the generator of the skin's own test library, registered in the
+    empty video database as a musicvideos source and scanned with local information only. Written
+    into the Kodi profile, which the container sees as /home/kodi/.kodi."""
+    folder = _data() / 'kodi' / MUSICVIDEOS / 'Neon Drift'
+    folder.mkdir(parents=True, exist_ok=True)
+    genre, hue, videos = make_musicvideos.ARTISTS['Neon Drift']
+    for freq, (title, album, year, size, seconds, runtime, plot) in enumerate(videos[:2], 1):
+        name = 'Neon Drift - ' + title
+        make_musicvideos.video(folder / (name + '.mkv'), 'Neon Drift', title, hue, '640x360', 4, 300 + 40 * freq)
+        (folder / (name + '.nfo')).write_text(make_musicvideos.nfo(title, 'Neon Drift', album, year, genre, runtime, plot),
+                                              encoding='utf-8')
+        make_musicvideos.thumb(folder / (name + '-thumb.jpg'), folder / (name + '.mkv'), hue)
+    assert len(list(folder.glob('*.mkv'))) == 2 and len(list(folder.glob('*-thumb.jpg'))) == 2, \
+        'the generator made no videos: is ffmpeg installed?'
+    path = '/home/kodi/.kodi/{}/'.format(MUSICVIDEOS)
+    database = glob.glob(str(_data() / 'kodi' / 'userdata' / 'Database' / (EMPTY_DB + '*.db')))[0]
+    with sqlite3.connect(database, timeout=30) as connection:
+        if not connection.execute('SELECT 1 FROM path WHERE strPath = ?', (path,)).fetchone():
+            connection.execute('INSERT INTO path (strPath, strContent, strScraper, scanRecursive, useFolderNames,'
+                               ' strSettings, noUpdate, exclude) VALUES (?, ?, ?, ?, 0, ?, 0, 0)',
+                               (path, 'musicvideos', 'metadata.local', 2147483647, ''))
+    connection.close()
+    rpc('VideoLibrary.Scan', {'directory': path, 'showdialogs': False})
+
+
+def test_music_videos_that_come_bring_their_page(empty_home):
+    """The first music videos come while Home is open: the Music videos tab comes, and its page is
+    built with its spotlight and first row, not empty. Gone again, the tab goes and Home is built
+    without the page."""
+    add_music_videos()
+    wait_for('Library.HasContent(musicvideos) + Control.IsVisible(9120)', timeout=60)
+    builtin('SetFocus(9120)')
+    wait_for('Control.HasFocus(9120) + String.IsEqual(Window(Home).Property(nc.page),musicvideos)')
+    wait_for('Integer.IsGreater(Container(9005).NumItems,0) + Integer.IsGreater(Container(9901).NumItems,0)', timeout=15)
+    screenshot('empty-musicvideos-filled')
+    builtin('SetFocus(9101)')
+    wait_for('Control.HasFocus(9101)')
+    for video in rpc('VideoLibrary.GetMusicVideos').get('musicvideos', []):
+        rpc('VideoLibrary.RemoveMusicVideo', {'musicvideoid': video['musicvideoid']})
+    wait_for('!Library.HasContent(musicvideos) + !Control.IsVisible(9120) + String.IsEmpty(Window(Home).Property(nc.built.musicvideos))',
+             timeout=30)

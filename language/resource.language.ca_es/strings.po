@@ -187,6 +187,74 @@ msgctxt "#31481"
 msgid "all albums"
 msgstr "tots els àlbums"
 
+msgctxt "#31482"
+msgid "music videos"
+msgstr "vídeos musicals"
+
+msgctxt "#31483"
+msgid "New music videos"
+msgstr "Vídeos musicals nous"
+
+msgctxt "#31484"
+msgid "all music videos"
+msgstr "tots els vídeos musicals"
+
+msgctxt "#31485"
+msgid "Tabs"
+msgstr "Pestanyes"
+
+msgctxt "#31486"
+msgid "Cards"
+msgstr "Targetes"
+
+msgctxt "#31487"
+msgid "Albums added to the library last, the newest first."
+msgstr "Àlbums afegits a la biblioteca darrerament, primer els més nous."
+
+msgctxt "#31488"
+msgid "Albums that played last."
+msgstr "Àlbums que s'han reproduït darrerament."
+
+msgctxt "#31489"
+msgid "A new choice of albums every time Home opens."
+msgstr "Una selecció nova d'àlbums cada vegada que s'obre l'inici."
+
+msgctxt "#31490"
+msgid "Artists of the music library, by name."
+msgstr "Artistes de la biblioteca de música, per nom."
+
+msgctxt "#31491"
+msgid "Music videos added last, the newest first."
+msgstr "Vídeos musicals afegits darrerament, primer els més nous."
+
+msgctxt "#31492"
+msgid "Music videos not watched yet, a new choice every time Home opens."
+msgstr "Vídeos musicals encara no vistos, una selecció nova cada vegada que s'obre l'inici."
+
+msgctxt "#31493"
+msgid "More videos by the artist of the spotlight: the one it showed when you went down into the rows."
+msgstr "Més vídeos de l'artista del destacat: el que mostrava quan vau baixar a les files."
+
+msgctxt "#31494"
+msgid "Genres as tabs, the three biggest and a picker for all others, or as a card per genre."
+msgstr "Gèneres com a pestanyes, els tres més grans i un selector per a la resta, o com una targeta per gènere."
+
+msgctxt "#31495"
+msgid "Artists of the music videos with a wide picture: their fanart, else a still of their newest video."
+msgstr "Artistes dels vídeos musicals amb una imatge ampla: el seu fons, si no un fotograma del seu vídeo més nou."
+
+msgctxt "#31496"
+msgid "Rows of the music page."
+msgstr "Files de la pàgina de música."
+
+msgctxt "#31497"
+msgid "Rows of the music videos page."
+msgstr "Files de la pàgina de vídeos musicals."
+
+msgctxt "#31498"
+msgid "More by the artist"
+msgstr "Més de l'artista"
+
 msgctxt "#31103"
 msgid "in progress"
 msgstr "en curs"
