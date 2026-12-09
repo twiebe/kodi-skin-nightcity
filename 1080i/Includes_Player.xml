@@ -27,6 +27,9 @@
          seek_notice, seek_tick, seek_undo; Custom_1158_PlayerBack.xml); the seek bar dialog says so
          (491). At most 30 s after the jump, should the service that ends it be gone -->
     <expression name="SeekUndo">!String.IsEmpty(Window(Home).Property(nc.undo.time)) + Player.HasPerformedSeek(30)</expression>
+    <!-- the seek bubble shows (SeekBubbles); the info key's line stands in its lane and gives way
+         (DialogFullScreenInfo.xml) -->
+    <expression name="SeekBubbleShown">Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</expression>
     <expression name="SegmentInIntro">!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))</expression>
     <expression name="SegmentInRecap">!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))</expression>
     <expression name="SegmentInPreview">!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))</expression>
@@ -93,8 +96,9 @@
         </definition>
     </include>
 
-    <!-- Time bubble over the head while seeking: jump and target time. Kodi cannot place a
-         control by a value, so SeekBubbles holds one copy per 4 % of the line. -->
+    <!-- Time bubble over the head while seeking: jump and target time. The bubbles at the two ends
+         are held inside the line. Kodi cannot place a control by a value, so SeekBubbles holds one
+         copy per 4 % of the line. -->
     <include name="SeekBubble">
         <param name="left"/>
         <param name="visible"/>
@@ -119,13 +123,13 @@
 
     <include name="SeekBubbles">
         <control type="group">
-            <visible>Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</visible>
+            <visible>$EXP[SeekBubbleShown]</visible>
         <include content="SeekBubble">
-            <param name="left" value="-48"/>
+            <param name="left" value="0"/>
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,0) + Integer.IsLess(Player.SeekBar,4)"/>
         </include>
         <include content="SeekBubble">
-            <param name="left" value="-22"/>
+            <param name="left" value="0"/>
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,4) + Integer.IsLess(Player.SeekBar,8)"/>
         </include>
         <include content="SeekBubble">
@@ -213,11 +217,11 @@
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,88) + Integer.IsLess(Player.SeekBar,92)"/>
         </include>
         <include content="SeekBubble">
-            <param name="left" value="1554"/>
+            <param name="left" value="1532"/>
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,92) + Integer.IsLess(Player.SeekBar,96)"/>
         </include>
         <include content="SeekBubble">
-            <param name="left" value="1580"/>
+            <param name="left" value="1532"/>
             <param name="visible" value="Integer.IsGreaterOrEqual(Player.SeekBar,96) + Integer.IsLess(Player.SeekBar,101)"/>
         </include>
         </control>
@@ -303,35 +307,48 @@
         <definition>
             <control type="group">
                 <left>64</left>
-                <top>572</top>
+                <!-- the seek bubble (SeekBubble, 70 above the line) keeps its own lane under the plot -->
+                <top>522</top>
                 <!-- the OSD's chapter panel and cast row take this space; paused over the bare
                      video (the OSD closed, no info asked for) the picture stays clear -->
                 <visible>!$EXP[OSDChaptersShown] + !$EXP[OSDCastShown]</visible>
                 <!-- under the stats for nerds (VideoOSD.xml): hidden, else it faded out in sight
                      when they go with the OSD or under the cast row -->
                 <visible>![Window.IsVisible(videoosd) + Integer.IsEqual(System.CurrentControlId,609)]</visible>
+                <!-- under the stats for nerds' plate (StatsForNerds): the plate covers whole blocks, not
+                     the top of this one -->
+                <visible>!Window.IsVisible(playerprocessinfo)</visible>
                 <visible>![Player.Paused + !Window.IsVisible(videoosd) + !Player.ShowInfo + !Window.IsActive(fullscreeninfo) + !Window.IsActive(playerprocessinfo)]</visible>
                 <animation effect="slide" end="0,-130" time="150" condition="Window.IsVisible(videoosd)">Conditional</animation>
                 <!-- second step, after the controls and the seek line -->
                 <include content="PlayerFade"/>
-                <include content="CutCard">
-                    <param name="image" value="$VAR[PlayerPoster]"/>
-                </include>
+                <!-- 2:3 from the kicker's cap top to the bottom of the plot's fifth line -->
+                <control type="group">
+                    <top>12</top>
+                    <include content="CutCard">
+                        <param name="width" value="240"/>
+                        <param name="height" value="360"/>
+                        <param name="mask" value="ui/mask_240x360.png"/>
+                        <param name="glowwidth" value="288"/>
+                        <param name="glowheight" value="408"/>
+                        <param name="image" value="$VAR[PlayerPoster]"/>
+                    </include>
+                </control>
                 <include content="Kicker">
                     <param name="label" value="$VAR[PlayerKicker]"/>
-                    <param name="left" value="232"/>
+                    <param name="left" value="272"/>
                     <param name="width" value="900"/>
                 </include>
                 <include content="GlitchTitle">
                     <param name="label" value="$INFO[VideoPlayer.Title]"/>
-                    <param name="left" value="232"/>
+                    <param name="left" value="272"/>
                     <param name="top" value="32"/>
                     <param name="width" value="900"/>
                     <param name="height" value="60"/>
                     <param name="font" value="font_title"/>
                 </include>
                 <control type="grouplist">
-                    <left>232</left>
+                    <left>272</left>
                     <top>104</top>
                     <width>900</width>
                     <height>36</height>
@@ -356,7 +373,7 @@
                     <param name="id" value="421"/>
                     <param name="item" value="VideoPlayer"/>
                     <param name="tmdb" value="String.IsEqual(Player.FilenameAndPath,Window(Home).Property(nc.kept.player.file))"/>
-                    <param name="left" value="232"/>
+                    <param name="left" value="272"/>
                     <param name="top" value="150"/>
                     <param name="width" value="900"/>
                     <param name="prefix" value="nc.kept.player."/>
@@ -365,7 +382,7 @@
                     <param name="fade" value="true"/>
                 </include>
                 <control type="textbox" id="420">
-                    <left>232</left>
+                    <left>272</left>
                     <top>192</top>
                     <width>900</width>
                     <!-- five whole lines of font_body (38 px each): a taller box shows
@@ -776,7 +793,7 @@
                         <textoffsetx>22</textoffsetx>
                         <aligny>center</aligny>
                         <textcolor>text_dim</textcolor>
-                        <focusedcolor>focus_text</focusedcolor>
+                        <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
                         <include>LookListFocusButton</include>
                         <onclick>ActivateWindow(osdvideosettings)</onclick>
                         <onleft>SetFocus($PARAM[left])</onleft>
@@ -827,24 +844,24 @@
          stats button has the focus (VideoOSD.xml) -->
     <include name="StatsForNerds">
             <control type="group">
-                <left>80</left>
+                <left>88</left>
                 <top>340</top>
                 <control type="image">
                     <left>-24</left>
                     <top>-24</top>
-                    <width>1808</width>
+                    <width>1792</width>
                     <height>536</height>
                     <texture colordiffuse="bg_alt">ui/white.png</texture>
                 </control>
                 <!-- source -->
                 <control type="grouplist">
                     <left>0</left>
-                    <width>560</width>
+                    <width>554</width>
                     <height>396</height>
                     <orientation>vertical</orientation>
                     <itemgap>0</itemgap>
                     <control type="label">
-                        <width>560</width>
+                        <width>554</width>
                         <height>44</height>
                         <font>font_caps_small</font>
                         <textcolor>state_text</textcolor>
@@ -855,7 +872,7 @@
                     <include content="FactLine">
                         <param name="key" value="video"/>
                         <param name="value" value="$INFO[VideoPlayer.VideoCodec]$INFO[Player.Process(videowidth), · ,x]$INFO[Player.Process(videoheight)]$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videofps), · , fps]$INFO[Player.Process(videodar), · ,]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -865,7 +882,7 @@
                     <include content="FactLine">
                         <param name="key" value="hdr"/>
                         <param name="value" value="$VAR[StatsHdr]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -875,7 +892,7 @@
                     <include content="FactLine">
                         <param name="key" value="dv"/>
                         <param name="value" value="$VAR[StatsDovi]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -885,7 +902,7 @@
                     <include content="FactLine">
                         <param name="key" value="dv meta"/>
                         <param name="value" value="$INFO[Player.Process(video.dovi.meta.version)]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -895,7 +912,7 @@
                     <include content="FactLine">
                         <param name="key" value="audio"/>
                         <param name="value" value="$INFO[VideoPlayer.AudioCodec]$INFO[VideoPlayer.AudioChannels, · , ch]$INFO[Player.Process(audiosamplerate), · , Hz]$INFO[Player.Process(audiobitspersample), · , bit]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -905,7 +922,7 @@
                     <include content="FactLine">
                         <param name="key" value="language"/>
                         <param name="value" value="$INFO[VideoPlayer.AudioLanguage]$INFO[VideoPlayer.SubtitlesLanguage, · sub ,]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -915,13 +932,13 @@
                 </control>
                 <!-- playback -->
                 <control type="grouplist">
-                    <left>600</left>
-                    <width>560</width>
+                    <left>595</left>
+                    <width>554</width>
                     <height>396</height>
                     <orientation>vertical</orientation>
                     <itemgap>0</itemgap>
                     <control type="label">
-                        <width>560</width>
+                        <width>554</width>
                         <height>44</height>
                         <font>font_caps_small</font>
                         <textcolor>state_text</textcolor>
@@ -932,7 +949,7 @@
                     <include content="FactLine">
                         <param name="key" value="decoder"/>
                         <param name="value" value="$INFO[Player.Process(videodecoder)]$INFO[Player.Process(videohwdecoder), (hw:,)]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -942,7 +959,7 @@
                     <include content="FactLine">
                         <param name="key" value="pixels"/>
                         <param name="value" value="$INFO[Player.Process(pixformat)]$VAR[StatsDvTunnel]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -952,7 +969,7 @@
                     <include content="FactLine">
                         <param name="key" value="deinterlace"/>
                         <param name="value" value="$INFO[Player.Process(deintmethod)]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -962,7 +979,7 @@
                     <include content="FactLine">
                         <param name="key" value="audio"/>
                         <param name="value" value="$INFO[Player.Process(audiodecoder)]$INFO[Player.Process(audiochannels), · ,]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -972,7 +989,7 @@
                     <include content="FactLine">
                         <param name="key" value="vs10"/>
                         <param name="value" value="$INFO[Player.Process(amlogic.vs10.mode)]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -982,7 +999,7 @@
                     <include content="FactLine">
                         <param name="key" value="dv backend"/>
                         <param name="value" value="$INFO[Player.Process(amlogic.dv.backend)]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -992,7 +1009,7 @@
                     <include content="FactLine">
                         <param name="key" value="speed"/>
                         <param name="value" value="$INFO[Player.PlaySpeed]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -1002,13 +1019,13 @@
                 </control>
                 <!-- output -->
                 <control type="grouplist">
-                    <left>1200</left>
-                    <width>560</width>
+                    <left>1190</left>
+                    <width>554</width>
                     <height>396</height>
                     <orientation>vertical</orientation>
                     <itemgap>0</itemgap>
                     <control type="label">
-                        <width>560</width>
+                        <width>554</width>
                         <height>44</height>
                         <font>font_caps_small</font>
                         <textcolor>state_text</textcolor>
@@ -1019,7 +1036,7 @@
                     <include content="FactLine">
                         <param name="key" value="display"/>
                         <param name="value" value="$VAR[StatsDisplay]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -1029,7 +1046,7 @@
                     <include content="FactLine">
                         <param name="key" value="eotf"/>
                         <param name="value" value="$INFO[Player.Process(amlogic.eoft_gamut)]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -1039,7 +1056,7 @@
                     <include content="FactLine">
                         <param name="key" value="colour"/>
                         <param name="value" value="$VAR[StatsColour]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -1049,7 +1066,7 @@
                     <include content="FactLine">
                         <param name="key" value="aml fps"/>
                         <param name="value" value="$INFO[Player.Process(amlogic.video.fps.info)]$INFO[Player.Process(amlogic.video.fps.drop), · drop ,]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -1059,7 +1076,7 @@
                     <include content="FactLine">
                         <param name="key" value="cpu clock"/>
                         <param name="value" value="$INFO[System.CpuFrequency]$VAR[StatsCpuTemp]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -1069,7 +1086,7 @@
                     <include content="FactLine">
                         <param name="key" value="memory"/>
                         <param name="value" value="$INFO[System.Memory(used.percent)]"/>
-                        <param name="width" value="560"/>
+                        <param name="width" value="554"/>
                         <param name="keywidth" value="150"/>
                         <param name="height" value="44"/>
                         <param name="font" value="font_small"/>
@@ -1081,7 +1098,7 @@
                      fork), Kodi's cache everywhere -->
                 <control type="grouplist">
                     <top>404</top>
-                    <width>1760</width>
+                    <width>1744</width>
                     <height>44</height>
                     <orientation>horizontal</orientation>
                     <itemgap>32</itemgap>

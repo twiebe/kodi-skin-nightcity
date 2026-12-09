@@ -35,8 +35,8 @@ BEFORE = {
     ('Custom_1120_Onboarding.xml', '1140'): ('64', '758', '1352', '54', '24'),
     ('Custom_1180_News.xml', '1183'): ('40', '838', '1320', '54', '24'),
     ('Custom_1181_Update.xml', '1183'): ('40', '268', '1020', '54', '24'),
-    ('Custom_1151_NextEpisode.xml', '1153'): ('856', '952', '1000', '54', '12'),
-    ('Custom_1155_SkipSegment.xml', '1157'): ('856', '952', '1000', '54', '12'),
+    ('Custom_1151_NextEpisode.xml', '1153'): ('856', '952', '1000', '54', '16'),
+    ('Custom_1155_SkipSegment.xml', '1157'): ('856', '952', '1000', '54', '16'),
     ('DialogAddonInfo.xml', '9000'): ('40', '760', '1520', '54', '16'),
     ('DialogAddonSettings.xml', '3'): ('64', '84', '400', '720', '0'),
     ('DialogAddonSettings.xml', '5'): ('504', '84', '1080', '720', '0'),
@@ -48,10 +48,10 @@ BEFORE = {
     ('DialogKeyboard.xml', '9003'): ('40', '292', '1000', '54', '8'),
     ('DialogKeyboard.xml', '9004'): ('40', '352', '1000', '54', '8'),
     ('DialogKeyboard.xml', '9005'): ('40', '412', '1000', '54', '8'),
-    ('DialogKeyboard.xml', '9006'): ('40', '482', '1000', '54', '24'),
+    ('DialogKeyboard.xml', '9006'): ('40', '482', '980', '54', '24'),
     ('DialogMediaSource.xml', '9000'): ('940', '84', '320', '400', '12'),
     ('DialogMediaSource.xml', '9001'): ('40', '676', '1220', '54', '24'),
-    ('DialogMusicInfo.xml', '9000'): ('384', '490', '1000', '54', '16'),
+    ('DialogMusicInfo.xml', '9000'): ('394', '507', '990', '54', '16'),
     ('DialogNumeric.xml', '9010'): ('40', '160', '400', '56', '20'),
     ('DialogNumeric.xml', '9011'): ('40', '228', '400', '56', '20'),
     ('DialogNumeric.xml', '9012'): ('40', '296', '400', '56', '20'),
@@ -61,20 +61,20 @@ BEFORE = {
     ('DialogSettings.xml', '5'): ('40', '84', '1320', '640', '0'),
     ('DialogSettings.xml', '9002'): ('40', '0', '1320', '54', '24'),
     ('DialogSubtitles.xml', '9003'): ('40', '734', '420', '52', None),
-    ('DialogVideoInfo.xml', '9000'): ('394', '497', '1452', '54', '16'),
+    ('DialogVideoInfo.xml', '9000'): ('394', '507', '1452', '54', '16'),
     ('DialogVideoManager.xml', '9000'): ('1040', '106', '320', '600', '12'),
     ('EventLog.xml', '9000'): ('1440', '100', '400', '600', '0'),
     ('FileBrowser.xml', '9000'): ('40', '820', '1320', '54', '24'),
-    ('Includes_Home.xml', '#3'): ('394', '497', '1400', '54', '16'),
-    ('Includes_Home.xml', '#4'): ('394', '497', '1400', '54', '16'),
-    ('Includes_Home.xml', '9100'): ('-18', '22', '1500', '44', '0'),
-    ('Includes_Music.xml', '9850'): ('384', '490', '1400', '54', '16'),
+    ('Includes_Home.xml', '#3'): ('394', '507', '1400', '54', '16'),
+    ('Includes_Home.xml', '#4'): ('394', '507', '1400', '54', '16'),
+    ('Includes_Home.xml', '9100'): ('-8', '22', '1500', '44', '0'),
+    ('Includes_Music.xml', '9850'): ('394', '507', '1390', '54', '16'),
     ('Includes_Player.xml', '#2'): ('12', '56', '576', '364', '0'),
     ('Includes_Settings.xml', '$PARAM[id]'): ('560', '100', '1240', '$PARAM[height]', '0'),
-    ('MusicOSD.xml', '600'): ('64', '590', '1000', '54', '12'),
-    ('MusicOSD.xml', '620'): ('1056', '590', '800', '54', '12'),
-    ('MyMusicNav.xml', '9060'): ('1431', '828', '360', '228', '0'),
-    ('MyVideoNav.xml', '9060'): ('1440', '880', '400', '176', '0'),
+    ('MusicOSD.xml', '600'): ('64', '590', '1000', '54', '16'),
+    ('MusicOSD.xml', '620'): ('1056', '590', '800', '54', '16'),
+    ('MyMusicNav.xml', '9060'): ('1431', '760', '439', '264', '16'),  # like 9070 in MyVideoNav
+    ('MyVideoNav.xml', '9060'): ('1431', '830', '439', '194', '16'),  # like 9070
     ('MyVideoNav.xml', '9070'): ('1431', '719', '439', '334', '16'),  # the library's menu (1110 5100)
     ('Settings.xml', '9200'): ('64', '90', '520', '900', '0'),
     ('SettingsCategory.xml', '3'): ('120', '100', '400', '840', '0'),
@@ -87,8 +87,8 @@ BEFORE = {
     ('SmartPlaylistEditor.xml', '9002'): ('940', '84', '420', '760', '12'),
     ('SmartPlaylistRule.xml', '9001'): ('40', '84', '920', '200', '0'),
     ('SmartPlaylistRule.xml', '9000'): ('40', '360', '920', '54', '24'),
-    ('VideoOSD.xml', '600'): ('64', '952', '760', '54', '12'),
-    ('VideoOSD.xml', '620'): ('856', '952', '1000', '54', '12'),
+    ('VideoOSD.xml', '600'): ('64', '952', '760', '54', '16'),
+    ('VideoOSD.xml', '620'): ('856', '952', '1000', '54', '16'),
     ('VideoOSDBookmarks.xml', '9000'): ('836', '454', '1000', '54', '12'),
 }
 # The top line of Home only grows up and down: its entries keep their widths and gap (a glow
@@ -244,8 +244,9 @@ def test_pills_grow_by_the_margin():
     """Visible pill sizes as before (54 and 44 px high, text inset 24 and 16), now with the
     margin around them."""
     pill = control_of('PillButton')
-    assert pill.findtext('height') == str(54 + 2 * GLOW)
     params = {p.get('name'): p.get('default') for p in definitions()['PillButton'].findall('param')}
+    assert pill.findtext('height') == '$PARAM[height]'
+    assert params['height'] == str(54 + 2 * GLOW)
     assert params['textoffsetx'] == str(24 + GLOW)
     menu = control_of('MenuButton')
     assert (menu.findtext('height'), menu.findtext('textoffsetx')) == (str(44 + 2 * GLOW), str(16 + GLOW))
@@ -268,7 +269,8 @@ def test_more_pill_list_grows_by_the_margin():
 # their items on every side, and their layouts draw their items GLOW px further in, so the items
 # stay where they were. Old rects (left, top, width, height):
 CONTAINERS = {
-    ('DialogMusicInfo.xml', '5050'): (40, 48, 1840, 420),
+    # 5050: six rows of 60 (360), so the last stays on the screen under the rows at 629 (test_heads.py)
+    ('DialogMusicInfo.xml', '5050'): (40, 48, 1840, 360),
     ('DialogSubtitles.xml', '150'): (40, 106, 420, 600),
     ('DialogSubtitles.xml', '120'): (500, 106, 1060, 680),
     ('DialogVideoManager.xml', '50'): (40, 106, 960, 560),

@@ -5,7 +5,7 @@
     <visible>Window.IsActive(volumebar)</visible>
     <controls>
         <control type="group">
-            <left>1340</left>
+            <left>1316</left>
             <top>80</top>
             <width>540</width>
             <height>80</height>

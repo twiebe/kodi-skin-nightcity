@@ -57,34 +57,62 @@ def test_both_views_go_to_the_menu_and_show_on_the_rail():
     assert _actions(controls['9060'], 'onright') == [(READY, BAR)]
 
 
+def _pill(cid):
+    return next(i for i in _root().iter('include') if i.get('content') == 'PillButton'
+                and any(p.get('name') == 'id' and p.get('value') == cid for p in i.findall('param')))
+
+
+def _params(call):
+    return {p.get('name'): p.get('value') for p in call.findall('param')}
+
+
 def test_the_menu_tells_the_service_about_a_new_sort():
     changed = 'NotifyAll(nightcity,music_bar:changed)'
     assert changed in [o.text for o in _root().findall('onload')]
-    for cid in ('2', '3'):
-        call = next(i for i in _root().iter('include') if i.get('content') == 'ListButton'
-                    and any(p.get('name') == 'id' and p.get('value') == cid for p in i.findall('param')))
-        assert {p.get('name'): p.get('value') for p in call.findall('param')}['onclick'] == changed
-    assert changed in [e.text for e in _controls()['4'].findall('onclick')]
+    for cid in ('2', '3', '4'):
+        assert _params(_pill(cid))['onclick'] == changed
 
 
-def test_the_column_stands_clear_of_the_widest_cursor_with_no_animation():
+def _text(description):
+    group = next(c for c in _root().iter('control')
+                 if c.get('type') == 'group' and c.findtext('description') == description)
+    call = next(i for i in group.iter('include') if i.get('content') == 'MusicNavText')
+    return group.findtext('visible'), int(_params(call)['width'])
+
+
+def test_the_column_is_wide_until_the_bar_has_the_focus():
+    """As in the library grid (test_library_bar.py): the left edge stays, the pills and the text
+    come in as far as the widest cursor needs while it has the focus. Pills and cursor are padded
+    10 px for their glow."""
     nc = _nightcity()
     controls = _controls()
     root = _root()
     limit = nc.BAR_RIGHT - nc.bar_width('Nov 26') + 10
     menu = controls['9060']
+    left = int(menu.findtext('left')) + 10
     panel_end = int(controls['51'].findtext('left')) + int(controls['51'].findtext('width'))
     assert int(menu.findtext('left')) >= panel_end
-    assert int(menu.findtext('left')) + int(menu.findtext('width')) - 10 <= limit
-    for row in menu.findall('control'):
-        assert int(row.findtext('width')) == int(menu.findtext('width'))
-    for call in menu.findall('include'):
-        width = next(p.get('value') for p in call.findall('param') if p.get('name') == 'width')
-        assert width == menu.findtext('width')
+    assert int(menu.findtext('width')) == nc.BAR_MENU_WIDE
+    assert left + nc.BAR_MENU_NARROW - 20 <= limit
+    assert nc.MUSIC_MENU_BUTTONS == (2, 3, 4, 9061)
+    assert nc._music_bar.menu_buttons == nc.MUSIC_MENU_BUTTONS
+    for cid in nc.MUSIC_MENU_BUTTONS:
+        assert _params(_pill(str(cid)))['width'] == str(nc.BAR_MENU_WIDE)
     pane = next(c for c in root.iter('control') if c.get('type') == 'group' and c.find('left') is not None
                 and 'Control.IsVisible(50)' in (c.findtext('visible') or ''))
-    assert int(pane.findtext('left')) + 360 <= limit
+    assert int(pane.findtext('left')) == left
+    assert left + 360 <= limit  # the cover
+    visible, wide = _text('text wide')
+    assert visible == '!Control.HasFocus({})'.format(BAR)
+    assert wide == nc.BAR_MENU_WIDE - 20
+    visible, narrow = _text('text narrow')
+    assert visible == 'Control.HasFocus({})'.format(BAR)
+    assert narrow == nc.BAR_MENU_NARROW - 20 and left + narrow <= limit
     assert not [a for a in root.iter('animation') if '5200' in (a.get('condition') or '')]
+
+
+def test_the_menu_grows_back_when_the_bar_loses_the_focus():
+    assert _actions(_call(), 'onunfocus') == [(None, 'NotifyAll(nightcity,music_bar:leave)')]
 
 
 def test_every_back_key_reaches_the_bar_and_leaves_the_window_elsewhere():

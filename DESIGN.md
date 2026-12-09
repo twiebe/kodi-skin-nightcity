@@ -303,7 +303,8 @@ well: the frame is 24 narrower on each side and stays centred, the content stays
 | confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news, update prompt | 40 | 40 |
 
 `DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
-puts the kicker's caps there.
+puts the kicker's caps there. The keyboard's and the select dialogs' headings are kickers (pink caps
+from `font_caps_small_upper`), as Kodi sets their text itself.
 
 The tour's focus starts on its pages: Left and Right turn them, which ← and → inside the frame
 name, and OK does nothing there, so it has no hint. Down leads to the buttons and Up back; the
@@ -316,6 +317,55 @@ A dialog of the skin's own (the tour) fades in and rises 10 as a page does, and 
 way back (`DialogFade`); the dim under it only fades (`DialogDimFade`). Kodi's own dialogs open
 without one: they are often opened from one another. The context menu has no frame of fixed size and keeps its own
 inset (`MENU_HINTS`): a strip of 28 left of its entries for the ←, gone with the key hints off.
+
+## Sizes and edges
+
+Controls side by side in one row are equally tall: a pill next to a field takes the field's
+height, and both share top and bottom edges. `PillButton` takes a `height` (default 74); the
+search page's Clear pill gives 84, the field's. `tests/static/test_rows.py` holds it.
+
+The search page's results start the page's gap of 36 under the last block above them: under the
+recent terms, or under the field when no terms are kept (the group around the rows slides up 114
+then). Their top is 498 in `Home.xml`, not `LookPageRowsTop`, which the other pages share.
+`tests/static/test_rows.py` holds it.
+
+A library's side column (the focused title, its art, its text and the menu of pills under them) has one
+left edge, the visual edge of the pills: the art, the text and the pills' frames start at 1431, in the
+video and the music library alike. A menu beside a list is pills, not rows with check boxes. Kodi's
+menu of view and sort (9060 in `MyMusicNav.xml` and `MyVideoNav.xml`) is `PillButton`s 439 wide as you
+see them, the direction a pill like the library's, the last pill level with the list's last row and
+the description 24 above the first. While the music bar's cursor has the focus, pills and text narrow
+as in the library grid. `tests/static/test_library_column.py` holds it.
+
+Every head (a Home page's hero, an info page's head) has the same grid: the poster (and a person's
+photo) 290 by 435 at 64, 126, the text column at `LookHeroLeft` (394), the pills at `LookHeroPillsLeft`
+and `LookHeroPillsTop` (as you see them 394 and 507 to 561), the rows below at 629 (`LookPageRowsTop`).
+The poster's bottom is the pills' visual bottom (561). The video heads' plot is 3 lines from 367 with 24
+to the pills; the music heads' plots stand higher. Square art (music) is 290 by 290 at 64, 128, its top
+on the kicker's cap top; its pills stay on the video poster's bottom line (561).
+`tests/static/test_heads.py` holds it.
+
+On an album's page the tracks show 6 rows at a time (panel 5050, 380 high): the last ends at 1033, above
+the screen bottom, also with the description. `tests/static/test_heads.py` holds it.
+
+An album without a description leaves no empty band: its pills and rows slide up as one by the
+description's height (116) in `DialogMusicInfo.xml`; artist and song pages stay as they are.
+`tests/static/test_heads.py` holds it.
+
+A page keeps 64 on both sides: what it shows lies between x 64 and 1856, the clock and the counters
+end at 1856. Panels in the top right (notifications, the progress and volume toasts, the quick menu) end
+at 1856 too. The libraries' side column and rail (1431 to 1870, the rail at 1898) are the exception: they
+belong to the bar beside them. Panels over the video sit on the page's edges too and cover whole
+blocks, never half of one: the stats for nerds plate (`StatsForNerds`) is 64 to 1856, its content
+starts at 88, and the seek bar's info block (`PlayerDetails`) is hidden while it shows.
+A notification slides down to 16 below the volume bar while that shows. `tests/static/test_page_edges.py`
+holds it.
+
+The player's pill rows stand 16 apart, like the pages' rows. `tests/static/test_rows.py` holds it.
+
+The seek bubble keeps its own lane: the info block (`PlayerDetails`) stands above it, and the info key's
+line (title and tags) fades out while the bubble shows. `tests/static/test_windows.py` and
+`tests/static/test_osd_rows.py` hold it.
 
 ## What the colours say
 
@@ -358,6 +408,14 @@ inset (`MENU_HINTS`): a strip of 28 left of its entries for the ←, gone with t
 - The cursor glows: a soft cyan halo around the focused card, button, pill, row or tile. Kodi
   draws a control only inside its own rect, so a glowing button is 10 px larger on each side
   than it looks (padded textures, `tests/static/test_glow.py`).
+- One cursor on screen. While a modal dialog is open over a page, the page's focus dims to 30 %,
+  so only the dialog's focus reads as the cursor; the rest of the page stays as it is. The dialog
+  on top keeps its focus, and Kodi's busy spinner dims nothing. The dimmed focus keeps its label
+  readable: the fill dims (`focus_dim`, `accent_dim`) and the label turns to `text`, at least
+  4.5:1 on it. A control with a label takes the fill from its own colour (`FocusFillColor`,
+  `AccentFillColor`, `FocusTextColor`), one without a label fades (`FocusDimFade`), both on
+  `FocusUnderDialog` (`tests/static/test_one_cursor.py`). Kodi gives no window to what a list
+  draws in its rows, so the focus inside a list doesn't dim.
 - A button Kodi disables (the add-on dialog's Configure, Uninstall, Dependencies where the add-on
   has none) greys its label out to `text_mute`; the focus skips it. A button that can be chosen
   never shows in `text_mute`, so the two tell apart at a glance (`PillButton`, `LookPillDisabled`).

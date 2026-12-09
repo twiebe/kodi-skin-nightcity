@@ -176,6 +176,7 @@
                     <width>76</width>
                     <height>64</height>
                     <include>LookMenuIconFocus</include>
+                    <include content="FocusDimFade"><param name="focused" value="true"/></include>
                     <visible>Control.HasFocus(9109)</visible>
                 </control>
                 <!-- the icon is the radio texture: a button has no room for an icon -->
@@ -335,7 +336,7 @@
         <definition>
             <control type="group">
                 <left>64</left>
-                <top>116</top>
+                <top>126</top>
                 <visible>[$PARAM[page]] + [$PARAM[poster]]</visible>
                 <include content="PageFade" condition="$PARAM[fade] + !$PARAM[shared]"/>
                 <include content="SharedPageFade" condition="$PARAM[fade] + $PARAM[shared]">
@@ -533,20 +534,20 @@
                     <param name="button" value="$PARAM[play]"/>
                     <param name="label" value="$PARAM[playlabel]"/>
                     <param name="layer" value="SpotlightPillFill"/>
-                    <param name="textcolor" value="focus_text"/>
+                    <param name="textcolor" value="$VAR[FocusTextColor]"/>
                 </include>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[info]"/>
                     <param name="label" value="$LOCALIZE[31011]"/>
                     <param name="layer" value="SpotlightPillFill"/>
-                    <param name="textcolor" value="focus_text"/>
+                    <param name="textcolor" value="$VAR[FocusTextColor]"/>
                 </include>
                 <include content="SpotlightPill">
                     <param name="button" value="$PARAM[all]"/>
                     <param name="label" value="$PARAM[alllabel]"/>
                     <param name="layer" value="SpotlightPillFill"/>
                     <param name="visible" value="$PARAM[allvisible]"/>
-                    <param name="textcolor" value="focus_text"/>
+                    <param name="textcolor" value="$VAR[FocusTextColor]"/>
                 </include>
             </control>
         </definition>
@@ -563,7 +564,7 @@
         <param name="label"/>
         <param name="layer"/>
         <param name="color" default="border_dim"/>
-        <!-- the fills pass focus_text -->
+        <!-- the fills pass the focus's text colour (FocusTextColor) -->
         <param name="textcolor" default="text"/>
         <param name="visible" default="true"/>
         <definition>
@@ -933,7 +934,7 @@
             <!-- an episode has the poster of its show (CardArt) -->
             <control type="group">
                 <left>64</left>
-                <top>116</top>
+                <top>126</top>
                 <include content="LookHeroPoster">
                     <param name="image" value="$VAR[CardArt]"/>
                     <param name="item" value="ListItem"/>
@@ -1070,7 +1071,7 @@
                 <aligny>center</aligny>
                 <label>$VAR[SearchFieldLabel]</label>
                 <textcolor>text</textcolor>
-                <focusedcolor>focus_text</focusedcolor>
+                <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
                 <include content="LookButtonTextures">
                     <param name="color" value="accent"/>
                 </include>
@@ -1088,12 +1089,13 @@
             <!-- right of the field, while terms are remembered: forgets them all, as the skin
                  settings' Clear search history (Main menu); Right from the field, Left back to it.
                  The terms' row hides, the focus goes to the field (search_clear home). 10 px
-                 larger on each side for the glow, centred on the field's line -->
+                 larger on each side for the glow, as tall as the field and level with it -->
             <control type="group">
                 <left>1038</left>
-                <top>285</top>
+                <top>280</top>
                 <include content="PillButton">
                     <param name="id" value="9776"/>
+                    <param name="height" value="84"/>
                     <param name="label" value="$LOCALIZE[192]"/>
                     <param name="onclick" value="NotifyAll(nightcity,search_clear:home)"/>
                     <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))"/>
@@ -2060,7 +2062,7 @@
             <onright>9100</onright>
         </control>
         <control type="group" id="9180">
-            <left>1232</left>
+            <left>1216</left>
             <top>96</top>
             <width>640</width>
             <height>788</height>
@@ -2108,6 +2110,7 @@
             <height>132</height>
             <label/>
             <include>LookTileButtonTextures</include>
+            <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(1210)"/></include>
             <!-- Kodi opens no window while a modal dialog is open -->
             <onclick>Dialog.Close(1170,true)</onclick>
             <!-- on Home first onto the icon: Back from the weather lands there, menu shown -->

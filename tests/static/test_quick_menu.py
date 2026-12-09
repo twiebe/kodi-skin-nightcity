@@ -37,7 +37,7 @@ def test_opening_starts_no_script():
 def test_slides_in_from_the_top_right():
     root = load(WINDOW)
     panel = controls(root)['1200']
-    assert int(panel.findtext('left')) + int(panel.findtext('width')) == 1920 - 48
+    assert int(panel.findtext('left')) + int(panel.findtext('width')) == 1856
     assert panel.findtext('top') == '96'
     opens = [a for a in panel.iter('animation') if (a.get('type') or a.text) == 'WindowOpen']
     assert {a.get('effect') for a in opens} == {'slide', 'fade'}
@@ -193,7 +193,7 @@ def test_same_menu_on_home_and_as_dialog():
     panel = controls(load('Home.xml'))['9180']
     assert body(dialog)[1:] == body(panel)[1:]
     for el in (dialog, panel):
-        assert [el.findtext(k) for k in ('left', 'top', 'width', 'height')] == ['1232', '96', '640', '788']
+        assert [el.findtext(k) for k in ('left', 'top', 'width', 'height')] == ['1216', '96', '640', '788']
 
 
 def test_menu_on_home_over_the_page():

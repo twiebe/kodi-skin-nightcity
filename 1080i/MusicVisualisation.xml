@@ -43,34 +43,37 @@
 
         <!-- what plays; drawn for the open OSD, moved down while it is closed -->
         <control type="group" id="9100">
-            <left>64</left>
             <top>130</top>
             <animation effect="slide" end="0,240" time="200" tween="quadratic" condition="!Window.IsActive(musicosd)">Conditional</animation>
-            <include content="CutCard">
-                <param name="width" value="280"/>
-                <param name="height" value="280"/>
-                <param name="mask" value="ui/mask_280x280.png"/>
-                <param name="glowheight" value="328"/>
-                <param name="glowwidth" value="328"/>
-                <param name="image" value="$INFO[Player.Art(thumb)]"/>
-            </include>
+            <control type="group">
+                <left>64</left>
+                <top>12</top>
+                <include content="CutCard">
+                    <param name="width" value="290"/>
+                    <param name="height" value="290"/>
+                    <param name="mask" value="ui/mask_290x290.png"/>
+                    <param name="glowheight" value="338"/>
+                    <param name="glowwidth" value="338"/>
+                    <param name="image" value="$INFO[Player.Art(thumb)]"/>
+                </include>
+            </control>
             <include content="Kicker">
                 <param name="id" value="9027"/>
                 <param name="label" value="$INFO[MusicPlayer.Artist]"/>
-                <param name="left" value="320"/>
+                <param name="left" value="LookHeroLeft"/>
                 <param name="top" value="0"/>
                 <param name="width" value="1400"/>
             </include>
             <include content="GlitchTitle">
                 <param name="id" value="9030"/>
                 <param name="label" value="$INFO[MusicPlayer.Title]"/>
-                <param name="left" value="320"/>
+                <param name="left" value="LookHeroLeft"/>
                 <param name="top" value="44"/>
                 <param name="width" value="1400"/>
                 <param name="font" value="font_title"/>
             </include>
             <control type="label">
-                <left>320</left>
+                <left>LookHeroLeft</left>
                 <top>160</top>
                 <width>1400</width>
                 <height>40</height>
@@ -82,7 +85,7 @@
                  not apply): the user's rating of the song, the song's, its album's. Jellyfin for
                  Kodi syncs none, the user's own rating from Kodi stays. -->
             <control type="group" id="9029">
-                <left>320</left>
+                <left>LookHeroLeft</left>
                 <top>210</top>
                 <visible>!String.IsEmpty(MusicPlayer.UserRating) | !String.IsEmpty(MusicPlayer.Rating) | !String.IsEmpty(MusicPlayer.Property(Album_Rating))</visible>
                 <animation effect="fade" start="0" end="100" time="200">Visible</animation>
@@ -113,7 +116,7 @@
                 </control>
             </control>
             <control type="label">
-                <left>320</left>
+                <left>LookHeroLeft</left>
                 <top>256</top>
                 <width>800</width>
                 <height>36</height>
@@ -122,6 +125,7 @@
                 <label>[UPPERCASE]$VAR[PlayerState][/UPPERCASE]</label>
             </control>
             <control type="group">
+                <left>64</left>
                 <top>340</top>
                 <include content="PlayerBar"/>
                 <control type="label">
@@ -144,6 +148,7 @@
                 </control>
             </control>
             <control type="label">
+                <left>64</left>
                 <top>416</top>
                 <width>1792</width>
                 <height>40</height>

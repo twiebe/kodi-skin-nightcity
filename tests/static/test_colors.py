@@ -7,7 +7,7 @@ from conftest import ROOT, layout_files, parse
 from navigation import with_look
 
 NAMES = {'bg', 'bg_alt', 'petrol', 'surface', 'surface_alt', 'border', 'border_dim', 'text', 'text_dim',
-         'text_mute', 'accent', 'accent2', 'accent3', 'focus', 'focus_text', 'glow', 'glitch_a', 'glitch_b',
+         'text_mute', 'accent', 'accent_dim', 'accent2', 'accent3', 'focus', 'focus_dim', 'focus_text', 'glow', 'glitch_a', 'glitch_b',
          'fanart', 'ok', 'warn', 'error', 'scrim', 'video_scrim', 'dim', 'state', 'state_text', 'state_fade', 'state_faint',
          'art_plain', 'art_tint', 'art_soft'}
 PALETTES = ['defaults.xml', 'tokyonight.xml', 'catppuccin.xml']
@@ -157,7 +157,7 @@ def _control(path, cid):
 
 # the headings Kodi sets in its own dialogs (label ids), pink
 DIALOG_HEADINGS = [('DialogVideoManager.xml', '2'), ('DialogSlider.xml', '10'), ('DialogExtendedProgressBar.xml', '30'),
-                   ('DialogKeyboard.xml', '311'), ('DialogSubtitles.xml', '100')]
+                   ('DialogKeyboard.xml', '311'), ('DialogSelect.xml', '1'), ('DialogSubtitles.xml', '100')]
 
 
 def test_pink_is_order_and_identity():
@@ -168,7 +168,7 @@ def test_pink_is_order_and_identity():
     screen (the user's wish: pink there, the other clocks stay white)."""
     assert _uses('accent2') == {'Includes_Look.xml': 4, 'Includes_Settings.xml': 1, 'Includes_Home.xml': 1,
                                 'Variables.xml': 1, 'DialogVideoManager.xml': 1, 'DialogSlider.xml': 1,
-                                'DialogExtendedProgressBar.xml': 1, 'DialogKeyboard.xml': 1,
+                                'DialogExtendedProgressBar.xml': 1, 'DialogKeyboard.xml': 1, 'DialogSelect.xml': 1,
                                 'DialogSubtitles.xml': 1, 'DialogAddonInfo.xml': 1,
                                 'DialogNotification.xml': 1,
                                 # the tour's drawings and its lit hints on page 3 (DESIGN.md: the

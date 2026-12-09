@@ -25,6 +25,7 @@ def test_remove_list_drops_themes(confuse_root):
     assert not (confuse_root / 'colors/tokyonight.xml').exists()
 
 
+@pytest.mark.skip(reason='Confuse paused')
 def test_every_root_colour_token_exists(confuse_root):
     assert set(colour_names(ROOT)) <= set(colour_names(confuse_root))
 

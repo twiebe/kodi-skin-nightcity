@@ -15,8 +15,8 @@ from test_ratings_source import breaking_bad  # noqa: F401 (fixture)
 pytestmark = pytest.mark.e2e
 
 # with the OSD up: the ratings line and the plot under it
-LINE = (296, 592, 296 + 900, 592 + 34)
-PLOT = (296, 634, 296 + 900, 634 + 192)
+LINE = (336, 542, 336 + 900, 542 + 34)
+PLOT = (336, 584, 336 + 900, 584 + 192)
 MUSIC_LINE = 9029
 KEPT = 'Window(Home).Property(nc.kept.player.{})'
 

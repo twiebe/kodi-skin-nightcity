@@ -1,6 +1,8 @@
 """The track panels of the OSD (subtitles 651, audio 652, video 653) show while their button or
 the panel has the focus. The chapter and cast rows below the controls open as dialogs over the
 OSD, which keeps its focus on the button: the panels hide with the controls then."""
+import xml.etree.ElementTree as ET
+
 import pytest
 
 from conftest import ROOT, parse
@@ -108,3 +110,22 @@ def test_player_details_hide_under_the_stats():
     seek = load('DialogSeekBar.xml')
     group = next(c for c in seek.iter('control') if any('OSDChaptersShown' in (v.text or '') for v in c.findall('visible')))
     assert '![Window.IsVisible(videoosd) + Integer.IsEqual(System.CurrentControlId,609)]' in [v.text for v in group.findall('visible')]
+
+
+def test_info_line_gives_way_to_the_seek_bubble():
+    """The info key's line (title and tags) stands in the seek bubble's lane. While the bubble
+    shows, the line fades out and comes back after it: one condition (SeekBubbleShown) on the
+    group's own visible, shared with SeekBubbles so they cannot drift; nothing inside repeats it."""
+    info = parse(ROOT / '1080i' / 'DialogFullScreenInfo.xml')
+    group = next(c for c in info.iter('control') if c.get('type') == 'group'
+                 and any('SeekBubbleShown' in (v.text or '') for v in c.findall('visible')))
+    assert [v.text for v in group.findall('visible')] == ['!$EXP[SeekBubbleShown]']
+    assert [a.get('effect') for a in group.findall('animation') if a.text == 'VisibleChange'] == ['fade']
+    assert len(group.findall('control')) == 2 and all(c.get('type') == 'grouplist' for c in group.findall('control'))
+    assert 'SeekBubbleShown' not in ''.join(
+        ET.tostring(c, encoding='unicode') for c in group.iter('control') if c is not group)
+    player = (ROOT / '1080i' / 'Includes_Player.xml').read_text(encoding='utf-8')
+    assert '<expression name="SeekBubbleShown">Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</expression>' in player
+    bubbles = parse(ROOT / '1080i' / 'Includes_Player.xml')
+    shown = next(i for i in bubbles.iter('include') if i.get('name') == 'SeekBubbles').find('control')
+    assert shown.findtext('visible') == '$EXP[SeekBubbleShown]'

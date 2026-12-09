@@ -23,10 +23,11 @@
                 <textoffsetx>30</textoffsetx>
                 <aligny>center</aligny>
                 <textcolor>text_dim</textcolor>
-                <focusedcolor>focus_text</focusedcolor>
+                <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
                 <!-- e.g. clear in an empty event log -->
                 <disabledcolor>text_mute</disabledcolor>
-                <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+                <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
+                <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
                 <texturenofocus/>
                 <onclick>$PARAM[onclick]</onclick>
                 <onclick>$PARAM[onclick2]</onclick>
@@ -313,7 +314,7 @@
                 <spinposx>22</spinposx>
                 <spinwidth>34</spinwidth>
                 <spinheight>34</spinheight>
-                <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+                <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
                 <texturenofocus/>
                 <texturedown colordiffuse="text_dim">ui/spin_minus.png</texturedown>
                 <texturedownfocus colordiffuse="focus_text">ui/spin_minus_focus.png</texturedownfocus>
@@ -368,7 +369,9 @@
     </include>
 
     <!-- A category button: the focused one a cyan cut fill, the shown one (alt texture) grey;
-         padded for the glow like the setting rows -->
+         padded for the glow like the setting rows. Their fill takes the control's colour, which
+         dims under a dialog (FocusFillColor); Kodi clones the rows and buttons of a settings
+         window under ids of their own, so no fade could ask for their focus. -->
     <include name="SettingsCategoryLook">
         <width>420</width>
         <height>72</height>
@@ -376,10 +379,11 @@
         <textoffsetx>30</textoffsetx>
         <aligny>center</aligny>
         <textcolor>text_dim</textcolor>
-        <focusedcolor>focus_text</focusedcolor>
-        <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+        <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
+        <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
+        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>
-        <alttexturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</alttexturefocus>
+        <alttexturefocus border="22">ui/cut_btn_glow.png</alttexturefocus>
         <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
     </include>
 
@@ -392,9 +396,10 @@
         <textoffsetx>30</textoffsetx>
         <aligny>center</aligny>
         <textcolor>text</textcolor>
-        <focusedcolor>focus_text</focusedcolor>
+        <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
         <disabledcolor>text_mute</disabledcolor>
-        <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+        <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
+        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>
     </include>
 

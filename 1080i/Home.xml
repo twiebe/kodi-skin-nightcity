@@ -217,13 +217,21 @@
             <param name="up" value="9100"/>
             <include>SystemWidgets</include>
         </include>
-        <include content="PageRows">
-            <param name="id" value="9710"/>
-            <param name="delay" value="FadeStep2"/>
-            <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),search)"/>
-            <param name="up" value="9750"/>
-            <include>SearchWidgets</include>
-        </include>
+        <!-- the results' heading stands 36 under the recent terms (top 498, not the other pages'
+             LookPageRowsTop); with no terms the group slides the rows up 114 to 36 under the field -->
+        <control type="group">
+            <animation type="Conditional" condition="String.IsEmpty(Window(Home).Property(nc.search.recent.1))">
+                <effect type="slide" start="0,0" end="0,-114" time="0"/>
+            </animation>
+            <include content="PageRows">
+                <param name="id" value="9710"/>
+                <param name="top" value="498"/>
+                <param name="delay" value="FadeStep2"/>
+                <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),search)"/>
+                <param name="up" value="9750"/>
+                <include>SearchWidgets</include>
+            </include>
+        </control>
         <include content="PageRows">
             <param name="id" value="9810"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),music)"/>

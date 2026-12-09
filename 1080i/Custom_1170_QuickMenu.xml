@@ -26,7 +26,7 @@
             <animation effect="fade" start="55" end="0" time="160">WindowClose</animation>
         </control>
         <control type="group" id="1200">
-            <left>1232</left>
+            <left>1216</left>
             <top>96</top>
             <width>640</width>
             <height>788</height>
@@ -42,7 +42,7 @@
             <param name="id" value="1290"/>
             <param name="key" value="↑"/>
             <param name="label" value="$VAR[HintQuickMenuBack]"/>
-            <param name="left" value="1232"/>
+            <param name="left" value="1216"/>
             <param name="top" value="62"/>
             <param name="width" value="640"/>
             <param name="height" value="30"/>

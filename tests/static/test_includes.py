@@ -157,12 +157,14 @@ def test_pill_button_fill_only_on_focus():
     of the fill (test_glow.py)."""
     button = include('PillButton').find('.//control')
     focus, nofocus = button.find('texturefocus'), button.find('texturenofocus')
-    assert focus.text == 'ui/cut_btn_glow.png' and focus.get('colordiffuse') == 'focus'
+    # the fill in the control's colour, which dims under a dialog (test_one_cursor.py)
+    assert focus.text == 'ui/cut_btn_glow.png' and not focus.get('colordiffuse')
+    assert button.findtext('colordiffuse') == '$VAR[FocusFillColor]'
     assert nofocus.text == 'ui/cut_btn_fill_pad.png' and nofocus.get('colordiffuse') == '$PARAM[plate]'
     assert params(include('PillButton'))['plate'] == 'surface_alt'
     assert button.findtext('textcolor') == '$PARAM[textcolor]'
     assert button.findtext('focusedcolor') == '$PARAM[focustext]'
-    assert params(include('PillButton'))['focustext'] == 'focus_text'
+    assert params(include('PillButton'))['focustext'] == '$VAR[FocusTextColor]'
     assert button.get('type') == '$PARAM[type]' and params(include('PillButton'))['type'] == 'button'
     assert params(include('PillButton'))['color'] == 'border_dim'
     for path in layout_files():
@@ -246,7 +248,7 @@ def test_settings_dialog_has_no_category_template():
 
 def test_seek_bubble_only_while_seeking():
     bubbles = include('SeekBubbles').find('control')
-    assert 'Player.Seeking' in bubbles.findtext('visible')
+    assert bubbles.findtext('visible') == '$EXP[SeekBubbleShown]'
 
 
 OLD_TEXTURES = ('box.png', 'box_fill.png', 'box_small.png', 'box_small_fill.png', 'frame', 'segment', 'glow.png')
@@ -350,8 +352,10 @@ def test_tab_focus_differs_from_active(name):
     the cyan line, the active one without focus the same line in dark blue (state), in the same place (one
     texture), so the label does not move; the label stays as it is."""
     tab = include(name).find('.//control')
-    for tag, colour in (('texturefocus', 'accent'), ('alttexturefocus', 'accent'), ('alttexturenofocus', 'state')):
-        assert (tab.findtext(tag), tab.find(tag).get('colordiffuse')) == ('ui/tab_line.png', colour), tag
+    # the line with the focus in the control's colour, which dims under a dialog (test_one_cursor.py)
+    for tag, colour in (('texturefocus', '$VAR[AccentFillColor]'), ('alttexturefocus', '$VAR[AccentFillColor]'), ('alttexturenofocus', 'state')):
+        drawn = tab.find(tag).get('colordiffuse') or tab.findtext('colordiffuse')
+        assert (tab.findtext(tag), drawn) == ('ui/tab_line.png', colour), tag
         # the ends of the texture are clear and keep their size: the line leaves out the
         # padding (textoffsetx) up to TAB_LINE_OVERHANG, it fits the text
         assert tab.find(tag).get('border') == '{0},0,{0},0'.format(TAB_LINE_INSET), tag
@@ -577,11 +581,13 @@ def test_main_menu_entries_are_buttons():
     calls = [c for c in include('MainMenu').iter('include') if c.get('content') in ('TabButton', 'MenuButton')]
     assert calls and all(c.get('content') == 'MenuButton' for c in calls)
     button = include('MenuButton').find('.//control')
-    assert button.find('texturefocus').text == 'ui/cut_btn_glow.png' and button.find('texturefocus').get('colordiffuse') == 'accent'
+    # the fill in the control's colour, which dims under a dialog (test_one_cursor.py)
+    assert button.find('texturefocus').text == 'ui/cut_btn_glow.png' and not button.find('texturefocus').get('colordiffuse')
+    assert button.findtext('colordiffuse') == '$VAR[AccentFillColor]'
     assert button.find('alttexturefocus').text == 'ui/cut_btn_glow.png'
     assert button.find('alttexturenofocus').text == 'ui/cut_btn_fill_pad.png' and button.find('alttexturenofocus').get('colordiffuse') == 'surface_alt'
     assert not button.find('texturenofocus').text
-    assert button.findtext('focusedcolor') == 'focus_text'
+    assert button.findtext('focusedcolor') == '$VAR[FocusTextColor]'
     assert '◢' not in button.findtext('altlabel') and 'tab_line' not in ''.join(button.itertext())
 
 

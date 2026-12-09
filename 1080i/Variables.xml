@@ -173,12 +173,36 @@
          with a key in the panel (nc.osd.inchapters) it looks unfocused, as a track button does
          while its list has the focus -->
     <variable name="ChaptersFocusText">
+        <value condition="$EXP[FocusUnderDialog]">text</value>
         <value condition="Window.IsActive(videobookmarks) + !String.IsEmpty(Window(Home).Property(nc.osd.inchapters))">text</value>
         <value>focus_text</value>
+    </variable>
+    <!-- One cursor on screen (DESIGN.md, What the colours say): the focus fill of a control with a
+         label, dimmed in a window under a dialog (FocusUnderDialog, Includes_Base.xml). Set as the
+         control's colordiffuse, which knows its window, on focus textures without a colour of
+         their own; a texture's own colour is worked out without its window. The focused label
+         turns light on the dimmed fill. -->
+    <variable name="FocusFillColor">
+        <value condition="$EXP[FocusUnderDialog]">focus_dim</value>
+        <value>focus</value>
+    </variable>
+    <variable name="AccentFillColor">
+        <value condition="$EXP[FocusUnderDialog]">accent_dim</value>
+        <value>accent</value>
+    </variable>
+    <variable name="FocusTextColor">
+        <value condition="$EXP[FocusUnderDialog]">text</value>
+        <value>focus_text</value>
+    </variable>
+    <!-- a focused tab's label stands on the page, not on a fill -->
+    <variable name="TabFocusTextColor">
+        <value condition="$EXP[FocusUnderDialog]">text</value>
+        <value>accent</value>
     </variable>
     <!-- Skin settings: a grabbed slot is dark blue; the keys of the rows of the page categories
          (ids 211 to 428) show under the description -->
     <variable name="HomePagesFocusColor">
+        <value condition="$EXP[FocusUnderDialog]">focus_dim</value>
         <value condition="!String.IsEmpty(Window.Property(nc.hp.grab))">state_text</value>
         <value>focus</value>
     </variable>
@@ -230,7 +254,7 @@
         <value>8 s</value>
     </variable>
     <variable name="OsdHideValueColor">
-        <value condition="Control.HasFocus(712)">focus_text</value>
+        <value condition="Control.HasFocus(712) + !$EXP[FocusUnderDialog]">focus_text</value>
         <value>text_dim</value>
     </variable>
     <!-- the undo slider (SkinSettings.xml 715): off, or seconds; 3 s until it was moved -->
@@ -240,7 +264,7 @@
         <value>3 s</value>
     </variable>
     <variable name="UndoSecsValueColor">
-        <value condition="Control.HasFocus(715)">focus_text</value>
+        <value condition="Control.HasFocus(715) + !$EXP[FocusUnderDialog]">focus_text</value>
         <value>text_dim</value>
     </variable>
     <variable name="OsdHideNibColor">
@@ -953,11 +977,11 @@
     </variable>
     <!-- the weather tile fills when focused -->
     <variable name="QuickWeatherText">
-        <value condition="Control.HasFocus(1210)">focus_text</value>
+        <value condition="Control.HasFocus(1210) + !$EXP[FocusUnderDialog]">focus_text</value>
         <value>text</value>
     </variable>
     <variable name="QuickWeatherSub">
-        <value condition="Control.HasFocus(1210)">focus_text</value>
+        <value condition="Control.HasFocus(1210) + !$EXP[FocusUnderDialog]">focus_text</value>
         <value>text_dim</value>
     </variable>
     <variable name="QuickWeatherIcon">

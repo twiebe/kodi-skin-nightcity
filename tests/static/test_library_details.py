@@ -334,7 +334,7 @@ def _music():
 
 
 def _music_filter_button():
-    return next(i for i in _music().iter('include') if i.get('content') == 'ListButton'
+    return next(i for i in _music().iter('include') if i.get('content') == 'PillButton'
                 and any(p.get('name') == 'id' and p.get('value') == '9061' for p in i.findall('param')))
 
 
@@ -463,7 +463,7 @@ def test_the_pills_of_a_plugin_list_act_through_kodi():
         ('$LOCALIZE[31602]: $VAR[LibraryDetailsLabel]', 'NotifyAll(nightcity,lib_details)'),
     ]
     assert pills[2]['onclick2'] == 'SetFocus(2)'
-    view = next(i for i in _nav().iter('include') if i.get('content') == 'ListButton' and _params(i)['id'] == '2')
+    view = next(i for i in _nav().iter('include') if i.get('content') == 'PillButton' and _params(i)['id'] == '2')
     assert [(o.get('condition'), o.text) for o in view.findall('onclick')] == [
         ('Container.Content(movies) | Container.Content(tvshows)', 'SetFocus(9073)')]
     for library in ('movies', 'tvshows'):

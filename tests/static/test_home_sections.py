@@ -255,7 +255,7 @@ def test_spotlight_off_removes_the_hero_and_lifts_the_rows():
     from the first goes to the menu."""
     on = controls(load('Home.xml'))
     assert on['9210'].findtext('top') == 'LookPageRowsTop' and on['9210'].findtext('onup') == '9050'
-    assert '<constant name="LookPageRowsTop">619</constant>' in (ROOT / '1080i' / 'Includes_Look.xml').read_text(encoding='utf-8')
+    assert '<constant name="LookPageRowsTop">629</constant>' in (ROOT / '1080i' / 'Includes_Look.xml').read_text(encoding='utf-8')
     off = controls(load('Home.xml', {'SpotlightSource': 'off', 'nc.movies.spotlight': 'off', 'nc.shows.spotlight': 'off'}))
     for gone in ('9000', '9001', '9003', '9050', '9550', '9300', '9301'):
         assert gone not in off
@@ -764,9 +764,12 @@ def test_move_carries_the_slot():
 def test_grab_turns_the_slot_dark_blue():
     variables = {v.get('name'): v for v in parse(ROOT / '1080i' / 'Variables.xml').iter('variable')}
     values = [(v.get('condition') or '', v.text) for v in variables['HomePagesFocusColor'].findall('value')]
-    assert values == [('!String.IsEmpty(Window.Property(nc.hp.grab))', 'state_text'), ('', 'focus')]
+    # under a dialog the focused slot dims like every setting row (test_one_cursor.py)
+    assert values == [('$EXP[FocusUnderDialog]', 'focus_dim'),
+                      ('!String.IsEmpty(Window.Property(nc.hp.grab))', 'state_text'), ('', 'focus')]
     button = slot_button('home', 1)
-    assert button.find('texturefocus').get('colordiffuse') == '$VAR[HomePagesFocusColor]'
+    assert button.findtext('colordiffuse') == '$VAR[HomePagesFocusColor]'
+    assert not button.find('texturefocus').get('colordiffuse')
 
 
 def test_header_rows():

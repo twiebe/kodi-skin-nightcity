@@ -58,6 +58,7 @@
                 <texturesliderbackground colordiffuse="surface_alt">ui/white.png</texturesliderbackground>
                 <texturesliderbar colordiffuse="accent">ui/white.png</texturesliderbar>
                 <texturesliderbarfocus colordiffuse="focus">ui/white.png</texturesliderbarfocus>
+                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(60)"/></include>
                 <!-- the mouse can focus it; Up and Down page, Up at the top falls through to onup -->
                 <onup>Action(Back)</onup>
                 <onleft>Action(Back)</onleft>

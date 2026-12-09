@@ -18,7 +18,7 @@
          only as a $PARAM: what a control does stays in the file that uses these. -->
 
     <!-- Where the top menu stands and how it lines up -->
-    <constant name="LookMenuLeft">-28</constant>
+    <constant name="LookMenuLeft">-18</constant>
     <constant name="LookMenuWidth">1520</constant>
     <include name="LookMenuAlign">
         <definition/>
@@ -37,11 +37,11 @@
     <constant name="LookHeroRatingsTop">325</constant>
     <constant name="LookHeroPlotTop">367</constant>
     <constant name="LookHeroPlotHeight">116</constant>
-    <constant name="LookHeroFocusTop">497</constant>
+    <constant name="LookHeroFocusTop">507</constant>
     <constant name="LookHeroPillsLeft">384</constant>
-    <constant name="LookHeroPillsTop">487</constant>
-    <constant name="LookHeroProgressTop">569</constant>
-    <constant name="LookPageRowsTop">619</constant>
+    <constant name="LookHeroPillsTop">497</constant>
+    <constant name="LookHeroProgressTop">579</constant>
+    <constant name="LookPageRowsTop">629</constant>
 
     <!-- The picture behind a page of Home. shown: the art is there -->
     <include name="LookHomeFanart">
@@ -380,7 +380,9 @@
         </definition>
     </include>
     <include name="LookButtonFill">
-        <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+        <!-- the control's colour, which dims under a dialog (FocusFillColor, Variables.xml) -->
+        <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
+        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
     </include>
     <!-- A button without the focus: a dark plate, light text on it (a primary one cyan); only the
          tags are outlines. The name stays from when it was the outline. -->
@@ -393,7 +395,8 @@
     </include>
     <!-- The fill for a button that shows another one's focus: it has no focus itself -->
     <include name="LookButtonFillNoFocus">
-        <texturenofocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturenofocus>
+        <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
+        <texturenofocus border="22">ui/cut_btn_glow.png</texturenofocus>
     </include>
 
     <!-- The focused row of a list: the fill as an image of the row, and as the textures of a row
@@ -402,7 +405,8 @@
         <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
     </include>
     <include name="LookListFocusButton">
-        <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+        <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
+        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>
     </include>
 
@@ -480,9 +484,10 @@
     <!-- A tab: the line under the label, cyan with the focus, dark blue while active. tab_line.png's
          clear ends (border 8) leave out the padding but 2 px. -->
     <include name="LookTabTextures">
-        <texturefocus colordiffuse="accent" border="8,0,8,0">ui/tab_line.png</texturefocus>
+        <colordiffuse>$VAR[AccentFillColor]</colordiffuse>
+        <texturefocus border="8,0,8,0">ui/tab_line.png</texturefocus>
         <texturenofocus/>
-        <alttexturefocus colordiffuse="accent" border="8,0,8,0">ui/tab_line.png</alttexturefocus>
+        <alttexturefocus border="8,0,8,0">ui/tab_line.png</alttexturefocus>
         <alttexturenofocus colordiffuse="state" border="8,0,8,0">ui/tab_line.png</alttexturenofocus>
     </include>
 
@@ -535,9 +540,10 @@
 
     <!-- An entry of the top menu: focused a filled accent button, the shown page a dark blue plate -->
     <include name="LookMenuTextures">
-        <texturefocus border="22" colordiffuse="accent">ui/cut_btn_glow.png</texturefocus>
+        <colordiffuse>$VAR[AccentFillColor]</colordiffuse>
+        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>
-        <alttexturefocus border="22" colordiffuse="accent">ui/cut_btn_glow.png</alttexturefocus>
+        <alttexturefocus border="22">ui/cut_btn_glow.png</alttexturefocus>
         <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
     </include>
 
@@ -576,7 +582,7 @@
         <param name="label"/>
         <param name="textcolor"/>
         <param name="textoffsetx"/>
-        <param name="focustext" default="focus_text"/>
+        <param name="focustext" default="$VAR[FocusTextColor]"/>
         <definition>
             <label>$PARAM[label]</label>
             <font>font_caps_pill</font>
@@ -604,7 +610,7 @@
             <textoffsetx>10</textoffsetx>
             <aligny>center</aligny>
             <textcolor>text_mute</textcolor>
-            <focusedcolor>accent</focusedcolor>
+            <focusedcolor>$VAR[TabFocusTextColor]</focusedcolor>
             <label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
             <altlabel>[UPPERCASE]$PARAM[label][/UPPERCASE]</altlabel>
         </definition>
@@ -617,7 +623,7 @@
             <textoffsetx>26</textoffsetx>
             <aligny>center</aligny>
             <textcolor>text_mute</textcolor>
-            <focusedcolor>focus_text</focusedcolor>
+            <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
             <label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
             <altlabel>[UPPERCASE]$PARAM[label][/UPPERCASE]</altlabel>
         </definition>

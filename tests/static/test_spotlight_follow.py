@@ -204,16 +204,17 @@ def test_hero_logo_keeps_its_distance_from_the_tags():
 
 
 def test_hero_poster_ends_with_the_buttons():
-    """The poster keeps 2:3 and ends where the button pills end: the padded row stands at 487,
-    its pills from 497 for 54 px. The text column keeps its 40 px from the poster."""
+    """The poster keeps 2:3 and ends where the button pills end: the padded row stands at 497,
+    its pills from 507 for 54 px, the poster from 126 (owner D5). The text column keeps its 40 px
+    from the poster."""
     body = _include('HeroPoster')
     assert '<param name="width" value="290"/>' in body and '<param name="height" value="435"/>' in body
     assert 'ui/mask_290x435.png' in body
-    assert 116 + 435 == 497 + 54 and 64 + 290 + 40 == 394
+    assert 126 + 435 == 507 + 54 and 64 + 290 + 40 == 394
     home = (ROOT / '1080i' / 'Includes_Home.xml').read_text(encoding='utf-8')
     info = (ROOT / '1080i' / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
     assert len(re.findall(r'<left>LookHeroPillsLeft</left>\s*<top>LookHeroPillsTop</top>', home)) == 2
     look = (ROOT / '1080i' / 'Includes_Look.xml').read_text(encoding='utf-8')
-    assert '<constant name="LookHeroPillsLeft">384</constant>' in look and '<constant name="LookHeroPillsTop">487</constant>' in look
+    assert '<constant name="LookHeroPillsLeft">384</constant>' in look and '<constant name="LookHeroPillsTop">497</constant>' in look
     assert 'mask_280x420' not in home and 'mask_280x420' not in info
-    assert re.search(r'<control type="grouplist" id="9000">\s*<left>384</left>\s*<top>487</top>\s*<width>1472</width>', info)
+    assert re.search(r'<control type="grouplist" id="9000">\s*<left>384</left>\s*<top>497</top>\s*<width>1472</width>', info)

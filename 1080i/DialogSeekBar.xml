@@ -23,9 +23,9 @@
     <controls>
         <control type="image">
             <left>0</left>
-            <top>340</top>
+            <top>290</top>
             <width>1920</width>
-            <height>740</height>
+            <height>790</height>
             <texture colordiffuse="scrim">ui/fade_b.png</texture>
         </control>
         <include>PlayerDetails</include>

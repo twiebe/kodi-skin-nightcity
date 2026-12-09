@@ -19,7 +19,8 @@ OFF = {'nc.hints.off': True}
 # you see starts 40 below the frame (measured)
 HEADING_TOP = 8
 # a kicker's caps sit about 10 below its group's top
-KICKER_TOP = {'Custom_1180_News.xml': 30, 'Custom_1120_Onboarding.xml': 30}
+KICKER_TOP = {'Custom_1180_News.xml': 30, 'Custom_1120_Onboarding.xml': 30, 'DialogKeyboard.xml': 30,
+               'DialogSelect.xml': 30}
 
 # dialog: the bottom row of buttons
 DIALOGS = {
@@ -180,6 +181,31 @@ def test_the_kickers_of_the_own_dialogs_stand_40_below_the_frame():
     (kicker,) = [i for i in frame.findall('include') if i.get('content') == 'Kicker']
     top = {p.get('name'): p.get('value') for p in kicker.findall('param')}['top']
     assert top == str(KICKER_TOP['Custom_1120_Onboarding.xml'])
+
+
+def test_the_keyboard_heading_is_a_kicker():
+    """Kodi sets the heading text into control 311 and drops any [UPPERCASE] of the label, so the
+    kicker's look is written out here with a font that sets the caps itself."""
+    frame = _frame('DialogKeyboard.xml')
+    (head,) = [c for c in _path(frame, '311')]
+    assert head.findtext('font') == 'font_caps_small_upper'
+    assert head.findtext('textcolor') == 'accent2'
+    assert (head.findtext('left'), head.findtext('top')) == (str(MARGIN), str(KICKER_TOP['DialogKeyboard.xml']))
+    assert not (head.findtext('label') or '').strip()
+
+
+def test_the_select_heading_is_a_kicker():
+    """Kodi sets the heading text into control 1 of the select dialog, as in the keyboard: the
+    kicker's look written out with the font that sets the caps itself, 40 below the frame and
+    64 from its left edge (the hints' room)."""
+    frame = _frame('DialogSelect.xml')
+    trail = _path(frame, '1')
+    head = trail[-1]
+    assert head.findtext('font') == 'font_caps_small_upper'
+    assert head.findtext('textcolor') == 'accent2'
+    assert sum(int(c.findtext('left') or 0) for c in trail) == HINTS
+    assert sum(int(c.findtext('top') or 0) for c in trail) == KICKER_TOP['DialogSelect.xml']
+    assert not (head.findtext('label') or '').strip()
 
 
 def test_the_rule_is_written_down():

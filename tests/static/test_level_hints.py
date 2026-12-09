@@ -203,8 +203,8 @@ def test_every_hint_is_a_glyph():
 
 
 # where a hint's container does not start at the top of the screen: the episodes' footer lies
-# in the info page's lower grouplist (5400, top 619)
-OFFSET = {('DialogVideoInfo.xml', '5190'): 619}
+# in the info page's lower grouplist (5400, top 629)
+OFFSET = {('DialogVideoInfo.xml', '5190'): 629}
 FOCUS = re.compile(r'HasFocus|System\.CurrentControl|Container\.HasFocus')
 # the hints that show the keys of the focused row (DESIGN.md: an exception, open for now)
 FOCUSED_ROW = {('DialogVideoInfo.xml', '5190'),

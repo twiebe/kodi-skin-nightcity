@@ -4,7 +4,7 @@
     <depth>DepthDialog</depth>
     <controls>
         <control type="group">
-            <left>1240</left>
+            <left>1216</left>
             <top>940</top>
             <width>640</width>
             <height>110</height>

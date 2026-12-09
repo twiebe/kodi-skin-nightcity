@@ -7,7 +7,7 @@ from conftest import ROOT, layout_files, parse
 from test_confuse_look import fontset_of
 
 NAMES = {'font_tiny', 'font_small', 'font_body', 'font_label', 'font_title', 'font_hero', 'font_wordmark',
-         'font_caps', 'font_caps_pill', 'font_caps_line', 'font_caps_small', 'font_num', 'font_num_small', 'font_clock', 'font_temp', 'font10', 'font12', 'font13', 'font14'}
+         'font_caps', 'font_caps_pill', 'font_caps_line', 'font_caps_small', 'font_caps_small_upper', 'font_num', 'font_num_small', 'font_clock', 'font_temp', 'font10', 'font12', 'font13', 'font14'}
 UI_FONTS = ['RetroUI-Medium.ttf', 'RetroUI-SemiBold.ttf', 'RetroUI-Bold.ttf',
             'RetroUIWide-SemiBold.ttf', 'RetroUIWide-Bold.ttf']
 MONO_FONT = 'RetroUIMono-Regular.ttf'
@@ -297,3 +297,15 @@ def test_own_text_labels_name_their_font():
         for el in load(path.name).iter('control'):
             if el.get('type') in ('label', 'fadelabel', 'textbox'):
                 assert el.findtext('font'), (path.name, el.get('id'), el.findtext('label'))
+
+
+def test_the_keyboard_heading_font_sets_caps_in_every_fontset():
+    """Kodi puts the heading into control 311 itself, so its caps come from the font style, in
+    both skins and every fontset."""
+    for path in (ROOT / '1080i' / 'Font.xml', ROOT / 'skins' / 'confuse' / '1080i' / 'Font.xml'):
+        sets = list(parse(path).iter('fontset'))
+        assert sets, path
+        for fs in sets:
+            fonts = {f.findtext('name'): f for f in fs.iter('font')}
+            assert fonts['font_caps_small_upper'].findtext('style') == 'uppercase', (path, fs.get('id'))
+            assert fonts['font_caps_small_upper'].findtext('size') == fonts['font_caps_small'].findtext('size')

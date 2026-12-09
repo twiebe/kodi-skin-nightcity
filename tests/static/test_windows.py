@@ -325,6 +325,71 @@ def test_player_plot_shows_whole_lines():
     assert plot.find('autoscroll') is None
 
 
+def _player_details():
+    root = parse(ROOT / '1080i' / 'Includes_Player.xml')
+    return next(i for i in root.iter('include') if i.get('name') == 'PlayerDetails').find('definition/control')
+
+
+def _seek_line_group():
+    """The group of the seek line in DialogSeekBar.xml: its top and its OSD slide."""
+    seekbar = parse(ROOT / '1080i' / 'DialogSeekBar.xml')
+    return next(g for g in seekbar.iter('control') if g.get('type') == 'group'
+                and 'PlayerBar' in [i.get('content') for i in g.findall('include')])
+
+
+def test_player_details_leave_the_seek_bubble_its_lane():
+    """Owner decision D10: the info block stands 50 higher (522), so the seek bubble (50 high, 70
+    above the line) has a lane of its own between the plot's box and the line, with and without
+    the OSD (both slide up 130)."""
+    details = _player_details()
+    assert details.findtext('top') == '522'
+    plot = next(t for t in details.iter('control') if t.get('type') == 'textbox')
+    plot_bottom = int(details.findtext('top')) + int(plot.findtext('top')) + int(plot.findtext('height'))
+    line = _seek_line_group()
+    bubble = next(i for i in parse(ROOT / '1080i' / 'Includes_Player.xml').iter('include')
+                  if i.get('name') == 'SeekBubble').find('definition/control')
+    bubble_top = int(line.findtext('top')) + int(bubble.findtext('top'))
+    assert plot_bottom < bubble_top, (plot_bottom, bubble_top)
+    slide = lambda group: [a.get('end') for a in group.findall('animation') if a.get('effect') == 'slide']
+    assert slide(details) == slide(line) == ['0,-130']
+
+
+def test_player_poster_spans_the_text():
+    """The poster is 240 by 360 (2:3) from the kicker's cap top (12) to the bottom of the plot's
+    fifth line, with a mask of its own; the text column stands 40 right of it (272)."""
+    from PIL import Image
+    details = _player_details()
+    holder = next(g for g in details.findall('control')
+                  if 'CutCard' in [i.get('content') for i in g.findall('include')])
+    assert holder.findtext('top') == '12' and holder.findtext('left') in (None, '0')
+    card = next(i for i in holder.findall('include') if i.get('content') == 'CutCard')
+    params = {p.get('name'): p.get('value') for p in card.findall('param')}
+    assert (params['width'], params['height'], params['mask']) == ('240', '360', 'ui/mask_240x360.png')
+    assert (params['glowwidth'], params['glowheight']) == ('288', '408')
+    plot = next(t for t in details.iter('control') if t.get('type') == 'textbox')
+    fifth = int(plot.findtext('top')) + 4 * 38
+    assert fifth < 12 + 360 <= fifth + 38
+    assert Image.open(ROOT / 'media' / 'ui' / 'mask_240x360.png').size == (240, 360)
+    lefts = [p.get('value') for i in details.iter('include') for p in i.findall('param')
+             if p.get('name') == 'left' and i.get('content') != 'CutCard']
+    lefts += [c.findtext('left') for c in details.findall('control')
+              if c.get('type') in ('grouplist', 'textbox')]
+    assert len(lefts) == 5 and set(lefts) == {'272'}, lefts
+
+
+def test_player_details_stay_clear_of_the_osd_controls():
+    """With the OSD the block slides up 130: the plot ends above the seek bubble, the seek line and
+    "ends at" (650), and the text column ends left of the panels over the right buttons (1256)."""
+    details = _player_details()
+    plot = next(t for t in details.iter('control') if t.get('type') == 'textbox')
+    bottom = int(details.findtext('top')) - 130 + int(plot.findtext('top')) + int(plot.findtext('height'))
+    osd = parse(ROOT / '1080i' / 'VideoOSD.xml')
+    ends_at = next(c for c in osd.iter('control') if c.get('id') == '650')
+    assert bottom < 1000 - 130 - 70 < int(ends_at.findtext('top'))
+    right = int(details.findtext('left')) + 272 + 900
+    assert right < 1256
+
+
 def test_windows_over_a_playing_video_keep_it_rendering():
     """Kodi takes the next video frame only once the last one was rendered, by the player
     screen or a videowindow control. A window that replaces the player screen while a video

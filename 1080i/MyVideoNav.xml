@@ -149,9 +149,9 @@
                 </control>
             </focusedlayout>
         </control>
-        <!-- Detail pane next to the list -->
+        <!-- Detail pane next to the list, at the pills' edge -->
         <control type="group">
-            <left>1440</left>
+            <left>1431</left>
             <top>128</top>
             <visible>Control.IsVisible(50) + !ListItem.IsParentFolder + !$EXP[VideoNavLibrary]</visible>
             <include content="CutCard">
@@ -171,7 +171,8 @@
             <control type="textbox">
                 <top>600</top>
                 <width>360</width>
-                <height>150</height>
+                <!-- ends 24 above the first pill of the menu below -->
+                <height>78</height>
                 <font>font_tiny</font>
                 <textcolor>text_dim</textcolor>
                 <label>$INFO[ListItem.Plot]</label>
@@ -214,39 +215,35 @@
                 </control>
             </focusedlayout>
         </control>
-        <!-- View and sort: Kodi ids 2 view (Kodi labels it), 3 sort by (Kodi labels it), 4 descending;
-             the pills of the library's list instead in a plugin's list of movies or shows -->
+        <!-- View and sort as pills, like the library's (9070 below): Kodi ids 2 view and 3 sort by (Kodi
+             labels them), 4 the direction; the pills of the library's list instead in a plugin's list
+             of movies or shows. The last pill level with the list's last row. -->
         <control type="grouplist" id="9060">
-            <left>1430</left>
-            <top>870</top>
-            <width>420</width>
-            <height>196</height>
-            <itemgap>-20</itemgap>
+            <left>1421</left>
+            <top>820</top>
+            <width>459</width>
+            <height>214</height>
+            <orientation>vertical</orientation>
+            <align>right</align>
+            <itemgap>-4</itemgap>
             <visible>!$EXP[VideoNavLibrary]</visible>
             <onleft condition="Control.IsVisible(51)">51</onleft>
             <onleft>50</onleft>
-            <include content="ListButton">
+            <include content="PillButton">
                 <param name="id" value="2"/>
-                <param name="width" value="420"/>
+                <param name="width" value="459"/>
                 <!-- from the posters of movies or shows to their list: its menu is the pills, on the view pill -->
                 <onclick condition="Container.Content(movies) | Container.Content(tvshows)">SetFocus(9073)</onclick>
             </include>
-            <include content="ListButton">
+            <include content="PillButton">
                 <param name="id" value="3"/>
-                <param name="width" value="420"/>
+                <param name="width" value="459"/>
             </include>
-            <control type="radiobutton" id="4">
-                <width>420</width>
-                <include>SettingsRowLook</include>
-                <font>font_label</font>
-                <label>$LOCALIZE[31096]</label>
-                <radiowidth>42</radiowidth>
-                <radioheight>32</radioheight>
-                <textureradioonfocus colordiffuse="focus_text">ui/check_on_pad.png</textureradioonfocus>
-                <textureradioonnofocus colordiffuse="state_text">ui/check_on_pad.png</textureradioonnofocus>
-                <textureradiooffnofocus colordiffuse="text_mute">ui/check_off_pad.png</textureradiooffnofocus>
-                <textureradioofffocus colordiffuse="focus_text">ui/check_off_pad.png</textureradioofffocus>
-            </control>
+            <include content="PillButton">
+                <param name="id" value="4"/>
+                <param name="width" value="459"/>
+                <param name="label" value="$VAR[VideoNavDirectionLabel]"/>
+            </include>
         </control>
         <!-- The library's column: the focused title, its poster, and the pills of the library's menu,
              acting on the list through Kodi's builtins (its ids 2, 3 and 4 serve the menu above) -->

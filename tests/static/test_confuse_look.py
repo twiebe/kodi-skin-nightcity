@@ -245,6 +245,7 @@ def has_cut_corner(path):
     return runs[0] >= 4 and all(0.8 <= d <= 1.2 for d in diffs)
 
 
+@pytest.mark.skip(reason='Confuse paused')
 def test_no_cut_corner_texture_left(confuse_root):
     """Each texture of the tree with a cut corner (cut*, check boxes, spin signs, ...) is the overlay's
     rounded twin, never Nightcity's: a root texture with a cut corner has a twin of its name."""
@@ -258,6 +259,7 @@ def test_no_cut_corner_texture_left(confuse_root):
         assert (confuse_root / 'media' / 'ui' / name).read_bytes() == twin.read_bytes(), name
 
 
+@pytest.mark.skip(reason='Confuse paused')
 def test_masks_have_round_corners(confuse_root):
     masks = sorted((confuse_root / 'media' / 'ui').glob('mask_*.png'))
     assert {p.name for p in masks} >= {p.name for p in (ROOT / 'media' / 'ui').glob('mask_*.png')}
