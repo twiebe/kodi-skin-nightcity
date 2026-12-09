@@ -278,7 +278,7 @@
         <value>$LOCALIZE[31819]</value>
     </variable>
     <variable name="RewindLanguageValueColor">
-        <value condition="Control.HasFocus(717)">focus_text</value>
+        <value condition="Control.HasFocus(717) + !$EXP[FocusUnderDialog]">focus_text</value>
         <value>text_dim</value>
     </variable>
     <variable name="RewindMaxLabel">
@@ -291,7 +291,7 @@
         <value>$LOCALIZE[31816]</value>
     </variable>
     <variable name="RewindMaxValueColor">
-        <value condition="Control.HasFocus(718)">focus_text</value>
+        <value condition="Control.HasFocus(718) + !$EXP[FocusUnderDialog]">focus_text</value>
         <value>text_dim</value>
     </variable>
     <variable name="OsdHideNibColor">
