@@ -120,7 +120,8 @@ def test_an_empty_page_says_so(empty_home, tab, counter):
     wait_for('Control.IsVisible(9198)')
     assert not true('Control.IsVisible(9300)') and not true('Control.IsVisible(9301)')
     assert info('Container({}).NumItems'.format(counter))['Container({}).NumItems'.format(counter)] == '0'
-    assert not true('Control.IsVisible(9195)')  # no Down hint, there is nowhere to go
+    # no Down hint, there is nowhere to go (Home's hint fades out as the focus comes from Home)
+    wait_for('!Control.IsVisible(9195)', timeout=3)
     screenshot('empty-page-{}'.format(tab))
     action('down')
     assert true('Control.HasFocus({})'.format(tab))

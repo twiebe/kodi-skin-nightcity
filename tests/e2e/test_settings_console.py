@@ -166,7 +166,7 @@ def test_rail_skips_headings(home):
         seen.append(label('System.CurrentControlID'))
         action('down')
     assert seen == entries
-    assert cond('Control.HasFocus(9252)')['Control.HasFocus(9252)']  # no wrap at the end
+    wait_for('Control.HasFocus(9211)')  # Down on the last entry wraps to the first, as in Kodi
 
 
 def test_event_log_from_the_rail(home):
