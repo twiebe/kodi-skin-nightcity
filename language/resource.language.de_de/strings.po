@@ -1590,3 +1590,55 @@ msgstr "Sprung mit Zurück zurücknehmen"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Nach einem Sprung im Video (Kapitel, großer Schritt, Spulen) springt Zurück an den Ausgangspunkt, so lange, nachdem das Video wieder läuft. Aus: Zurück stoppt das Video sofort."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Untertitel nach einem Sprung zurück"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Ein kurzer Sprung zurück schaltet Untertitel in der gehörten Sprache ein, bis das Video die Stelle passiert, an der der Sprung begann. Danach ist alles wie vorher."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Untertitelsprache nach einem Sprung zurück"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Wie die Tonspur: die Sprache der laufenden Tonspur. Wie Kodi: Kodis bevorzugte Untertitelsprache, oder die der Tonspur, wo Kodi keine nennt."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Wie die Tonspur"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Wie Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Längster Sprung zurück mit Untertiteln"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Ein Sprung zurück bis zu dieser Länge schaltet die Untertitel ein, ein längerer lässt sie, wie sie sind."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Nach einem Sprung zurück"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Auto"
+
+msgctxt "#31825"
+msgid "Allow switching subtitles"
+msgstr "Untertitelwechsel erlauben"
+
+msgctxt "#31826"
+msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
+msgstr "Aus: Sind schon andere Untertitel an, etwa erzwungene, bleiben sie nach einem Sprung zurück, wie sie sind. An: Die vollen Untertitel erscheinen, am Ende kommen die anderen zurück. Dafür öffnet Kodi die Untertitelspur neu, Bild und Ton setzen kurz aus, und das kann der Skin nicht verhindern. Bei ausgeschalteten Untertiteln erscheinen sie nach einem Sprung zurück immer, ohne diese Unterbrechung."
+
+msgctxt "#31827"
+msgid "Like settings"
+msgstr "Wie eingestellt"

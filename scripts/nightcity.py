@@ -149,7 +149,8 @@ def panel(kind, props, names, words):
     """All rows of the OSD track panel `kind` (audio or sub) from Player.GetProperties: tracks,
     for subtitles an "off" row first, and a last row that opens Kodi's full settings. Each row
     has label, tag, current ('1' or '') and the action a click runs. Long lists keep the
-    playing track and fit PANEL_SLOTS; the full settings show the rest."""
+    playing track and fit PANEL_SLOTS; the full settings show the rest (also the picks for a
+    jump back, rewind_rows)."""
     if kind == 'audio':
         tracks = props.get('audiostreams', [])
         rows = audio_rows(tracks, props.get('currentaudiostream') or {}, names)
@@ -2118,12 +2119,36 @@ def _segment_keys(prefix):
     return ['{}.{}.{}'.format(prefix, kind, end) for kind in SEGMENT_KINDS for end in ('start', 'end')]
 
 
+def _rewind_notice(method):
+    """Stash or put back the subtitle state of a file (rewind_stop, rewind_restart); a failure is
+    logged and goes no further."""
+    try:
+        ctl = RewindKodi()
+        stash = _rewind_stash_load()
+        if method == 'Player.OnAVStart':
+            if not stash:
+                return
+            new = rewind_restart(ctl, stash, ctl.path())
+        else:
+            new = rewind_stop(ctl, stash)
+        if new != stash:
+            _rewind_stash_save(new)
+    except Exception as e:
+        import xbmc
+        xbmc.log('nightcity: rewind stash failed: {!r}'.format(e), xbmc.LOGERROR)
+
+
 def player_notice(home, method):
     """A Player.* notification of Kodi: a file starts (OnPlay), has started (OnAVStart) or stops."""
     if method in ('Player.OnPlay', 'Player.OnStop'):
         for key in _segment_keys(SEGMENT_COPY):
             home.clearProperty(key)
         seek_forget(home)
+        home.clearProperty('nc.rewind.pick')
+        home.clearProperty('nc.rewind.over.pick')
+        _rewind_notice(method)
+    if method == 'Player.OnAVStart':
+        _rewind_notice(method)
     if method in ('Player.OnAVStart', 'Player.OnStop'):
         home.clearProperty(SEGMENT_DONE)
         for kind in SEGMENT_KINDS:
@@ -2214,15 +2239,23 @@ def seek_watch(monitor, stop):
     import xbmc
     home = _home()
     player = xbmc.Player()
+    ctl = RewindKodi()
     while not stop.is_set() and not monitor.waitForAbort(0.05):
-        if not home.getProperty('nc.undo.time'):
+        undo, run = bool(home.getProperty('nc.undo.time')), rewind_active()
+        if not undo and not run:
             continue
         try:
             playtime = player.getTime()
         except RuntimeError:  # nothing plays
             playtime = None
-        seek_tick(home, _now(), xbmc.getCondVisibility('Player.Caching'),
-                  xbmc.getCondVisibility('Player.Paused'), playtime)
+        if undo:
+            seek_tick(home, _now(), xbmc.getCondVisibility('Player.Caching'),
+                      xbmc.getCondVisibility('Player.Paused'), playtime)
+        if run:
+            try:
+                rewind_tick(_now(), playtime, ctl)
+            except Exception as e:  # the run must not stop the undo's watch
+                xbmc.log('nightcity: rewind tick failed: {!r}'.format(e), xbmc.LOGERROR)
 
 
 def seek_undo():
@@ -2233,9 +2266,565 @@ def seek_undo():
     seek_forget(home)
     if not origin:
         return
+    if rewind_active():
+        try:
+            rewind_end(RewindKodi(), True, True)  # the undo's seek hides the switch
+        except Exception as e:  # the undo's own seek goes on
+            xbmc.log('nightcity: rewind restore failed: {!r}'.format(e), xbmc.LOGERROR)
     SEEK_UNDO['undoing'] = _now()
     xbmc.log('nightcity: seek undo to {}'.format(origin), xbmc.LOGINFO)
     xbmc.Player().seekTime(float(origin))
+
+
+# Subtitles after a jump back (docs/rewind-subtitles-design.md, "Which stream"): which stream to show.
+# Forced streams (flag or name) and commentary never fit dialogue. A plain stream goes before SDH
+# ("[Stripped]" makes one plain), then the default flag, then file order. The language is compared by
+# its English name, since the codes differ in form (ger, deu, de). A language with no stream at all
+# falls back to Kodi's preferred one; with only forced streams nothing is done.
+REWIND_FORCED = re.compile(r'forced|signs|songs|erzwungen|foreign', re.I)
+REWIND_COMMENTARY = re.compile(r'commentary|kommentar', re.I)
+REWIND_SDH = re.compile(r'\bsdh\b|\bcc\b|hearing', re.I)
+REWIND_STRIPPED = re.compile(r'stripped', re.I)
+
+
+def rewind_full(sub):
+    """SUB (a Kodi subtitle stream) is a full one: not forced, not commentary."""
+    name = sub.get('name') or ''
+    return not (sub.get('isforced') or REWIND_FORCED.search(name) or REWIND_COMMENTARY.search(name))
+
+
+def rewind_wanted(mode, audio_code, kodi_setting, ui_language, names):
+    """(wanted, fallback) language names, '' for none. MODE is audio (like the audio) or kodi."""
+    if kodi_setting == 'default':
+        kodi = ui_language
+    elif kodi_setting in ('original', 'forced_only', 'none'):
+        kodi = ''
+    else:
+        kodi = names(kodi_setting)
+    audio = names(audio_code) if audio_code else ''
+    if mode == 'audio':
+        return audio, kodi
+    return kodi or audio, ''
+
+
+def _rewind_rank(sub):
+    """How well SUB fits among full streams of one language, lower first: plain before SDH, then
+    the default flag."""
+    name = sub.get('name') or ''
+    sdh = (sub.get('isimpaired') or REWIND_SDH.search(name)) and not REWIND_STRIPPED.search(name)
+    return (bool(sdh), not sub.get('isdefault'))
+
+
+def _rewind_speaks(stream, name, names):
+    """STREAM is in the language NAME (an English name; '' never matches). Kodi 22 names
+    'German' as 'german' but 'de' as 'German'."""
+    return bool(name) and (names(stream.get('language') or '') or '').lower() == name.lower()
+
+
+def rewind_choice(props, wanted, fallback, names):
+    """(stream index to show or None, reason for the log). PROPS: Player.GetProperties subtitles,
+    currentsubtitle and subtitleenabled."""
+    subs = props.get('subtitles') or []
+    current = props.get('currentsubtitle') or {}
+
+    def speaks(stream, name):
+        return _rewind_speaks(stream, name, names)
+    if wanted and props.get('subtitleenabled') and current and rewind_full(current) and speaks(current, wanted):
+        return None, 'shown'
+    prefix = ''
+    own = [s for s in subs if speaks(s, wanted)]
+    if not own:
+        own = [s for s in subs if speaks(s, fallback)]
+        if not own:
+            return None, 'no stream'
+        prefix = 'fallback '
+    full = [s for s in own if rewind_full(s)]
+    if not full:
+        if any(s.get('isforced') or REWIND_FORCED.search(s.get('name') or '') for s in own):
+            return None, 'only forced'
+        return None, 'no fitting stream'
+
+    rank = _rewind_rank
+    best = min(full, key=lambda s: (rank(s), s.get('index', 0)))
+    ties = sum(1 for s in full if rank(s) == rank(best)) > 1
+    reason = prefix + ('sdh' if rank(best)[0] else 'plain') + (', tie, file order' if ties else '')
+    return best['index'], reason
+
+
+# The run: a jump back of at most the skin's maximum shows the chosen stream until the video
+# passes the point the jump started from, plus REWIND_BUFFER s; then the state from before comes
+# back. Jumps back during a run extend it; a jump forward past its end ends it early. Once Kodi
+# shows our switch, any other state seen is the user's: the run lets go without restoring. Kodi
+# reports seeks on the notification thread and the play time on seek_watch's: REWIND_LOCK guards.
+REWIND_BUFFER = 5.0  # s past the point the jump started from
+REWIND_CHECK = 0.25  # s between checks of the subtitle state
+REWIND_APPLY = 2.0   # s Kodi gets to show our switch
+REWIND_JUMP = 1.0    # s more play time than wall time between two checks: a jump (or a fast forward)
+REWIND_MAX_STEPS = (10, 20, 30, 45, 60, 90, 120, 150, 200, 250, 300, 400, 500, 600)
+REWIND_MAX_DEFAULT = 200
+REWIND = {'end': None, 'before': None, 'shown': None, 'expected': None, 'set_at': 0.0, 'matched': False,
+          'checked': 0.0, 'path': '', 'seen': None, 'seen_at': 0.0}
+REWIND_LOCK = threading.Lock()
+# Player.SetSubtitle(index) makes Kodi close and open the subtitle stream again, even the current
+# one; CoreELEC's Kodi then seeks to the play time to read the stream's packets again, and the
+# picture goes black and the sound drops for a moment. Turning the subtitles on or off costs
+# nothing (the remote's toggle). So the run switches the stream only where it must: to show
+# another stream, and back to a stream that was on before. A stream from before whose subtitles
+# were off waits here, with the stream the run left, for the next seek in that file (a seek
+# blanks the picture anyway), across a stop through the stash. Until then the subtitle toggle
+# shows the run's full stream; once the user turns it on, the stream from before is dropped. A
+# run that ends at a seek puts all back at once, the switch hidden in the seek.
+REWIND_LATER = {'path': '', 'index': None, 'left': None}
+
+
+def rewind_max_values(current, step):
+    """(seconds, nib from, nib to) after moving the slider of the longest jump back (skin settings,
+    Player) by STEP positions in REWIND_MAX_STEPS from CURRENT (not a step: the default); the nib as
+    seek_undo_values'."""
+    try:
+        pos = REWIND_MAX_STEPS.index(int(current))
+    except ValueError:
+        pos = REWIND_MAX_STEPS.index(REWIND_MAX_DEFAULT)
+    pos = max(0, min(len(REWIND_MAX_STEPS) - 1, pos + int(step)))
+    start = round(pos * (100 - OSD_HIDE_NIB) / (len(REWIND_MAX_STEPS) - 1))
+    return REWIND_MAX_STEPS[pos], start, start + OSD_HIDE_NIB
+
+
+def rewind_max(current, step):
+    """The slider of the longest jump back in the skin settings (Player): move it by STEP."""
+    import xbmc
+    for name, value in zip(('secs', 'from', 'to'), rewind_max_values(current, step)):
+        xbmc.executebuiltin('Skin.SetString(nc.rewind.max.{},{})'.format(name, value))
+
+
+def rewind_over(pick, setting):
+    """Whether a run may go over another subtitle shown: the panel's PICK for this playback (on,
+    off, '' for the skin SETTING, nc.rewind.over)."""
+    return {'on': True, 'off': False}.get(pick, setting)
+
+
+def rewind_over_next(pick):
+    """The row's next PICK (subtitle settings, rewind_rows): Like settings, on, off, Like settings."""
+    return {'': 'on', 'on': 'off'}.get(pick, '')
+
+
+def rewind_candidates(props, wanted, fallback, names):
+    """The streams a pick for a jump back offers: the full ones (rewind_full), those in the wanted
+    language first, then the fallback's, then the rest; in each the order rewind_choice ranks by."""
+    def group(s):
+        return 0 if _rewind_speaks(s, wanted, names) else 1 if _rewind_speaks(s, fallback, names) else 2
+    full = [s for s in props.get('subtitles') or [] if rewind_full(s)]
+    return sorted(full, key=lambda s: (group(s), _rewind_rank(s), s.get('index', 0)))
+
+
+def rewind_rows(props, names, words, pick, over, over_setting, wanted, fallback):
+    """(value of the row After a jump back, value of the row Allow switching subtitles) in
+    the subtitle settings (DialogSettings.xml). PICK is this playback's (auto, off, a stream
+    index); Auto names the stream it would take now, OVER and OVER_SETTING as rewind_over."""
+    labels = _rewind_labels(props, names)
+    if pick == 'off':
+        shown = words['off']
+    elif pick.isdigit() and int(pick) in labels:
+        shown = labels[int(pick)]
+    else:
+        index, reason = rewind_choice(props, wanted, fallback, names)
+        if reason == 'shown':
+            index = (props.get('currentsubtitle') or {}).get('index')
+        shown = '{} ({})'.format(words['auto'], labels[index]) if index in labels else words['auto']
+    over_shown = {'on': words['on'], 'off': words['off']}.get(over) or '{} ({})'.format(
+        words['like'], words['on'] if over_setting else words['off'])
+    return shown, over_shown
+
+
+def rewind_choices(props, names, words, pick, wanted, fallback):
+    """([(pick, label)], preselect) of the chooser for After a jump back: Auto (with the stream it
+    would take), off, then rewind_candidates; a picked stream outside them stays in the list."""
+    labels = _rewind_labels(props, names)
+    auto = rewind_rows(props, names, words, 'auto', '', False, wanted, fallback)[0]
+    items = [('auto', auto), ('off', words['off'])]
+    streams = [s['index'] for s in rewind_candidates(props, wanted, fallback, names)]
+    if pick.isdigit() and int(pick) in labels and int(pick) not in streams:
+        streams.append(int(pick))
+    items += [(str(i), labels[i]) for i in streams]
+    picks = [value for value, _ in items]
+    return items, picks.index(pick) if pick in picks else 0
+
+
+def rewind_label(sub, names):
+    """SUB's name in the picks for a jump back: as the OSD's subtitle panel names it (subtitle_rows),
+    without a part that repeats the language or a part before it ("English · SDH", not
+    "English · SDH · SDH")."""
+    language = _language(sub, names)[0]
+    parts = [language or '#{}'.format(sub['index'] + 1), sub.get('name') or '']
+    parts += ['forced'] if sub.get('isforced') else []
+    parts += ['SDH'] if sub.get('isimpaired') else []
+    kept = []
+    for part in parts:
+        if part and part.lower() not in {k.lower() for k in kept}:
+            kept.append(part)
+    return ' · '.join(kept)
+
+
+def _rewind_labels(props, names):
+    """{stream index: label} of the streams (rewind_label)."""
+    return {s['index']: rewind_label(s, names) for s in props.get('subtitles') or []}
+
+
+def rewind_active():
+    return REWIND['end'] is not None
+
+
+def _rewind_shows(props):
+    """(index or None, enabled) Kodi shows, from Player.GetProperties."""
+    current = props.get('currentsubtitle') or {}
+    return current.get('index'), bool(props.get('subtitleenabled'))
+
+
+def _rewind_move(ctl, shows, index, enabled):
+    """Take Kodi from SHOWS ((index, enabled)) to stream INDEX (None: keep it) and ENABLED with
+    the fewest calls: no stream switch to the stream shown, no on or off to the state shown. Off
+    goes before a switch, on after it: the stream left or coming is never seen shown."""
+    if not enabled and shows[1]:
+        ctl.show(False)
+    if index is not None and index != shows[0]:
+        ctl.stream(index)
+    if enabled and not shows[1]:
+        ctl.show(True)
+
+
+def _rewind_back(ctl, shows, path, index, enabled):
+    """Put back the state from before (INDEX, ENABLED) of the file PATH where Kodi shows SHOWS.
+    Off before only turns the subtitles off; the stream from before goes to REWIND_LATER."""
+    if enabled:
+        _rewind_move(ctl, shows, index, True)
+        return
+    _rewind_move(ctl, shows, None, False)
+    if index is not None and index != shows[0]:
+        REWIND_LATER.update(path=path, index=index, left=shows[0])
+        ctl.log('nightcity: rewind puts stream {} back at the next seek'.format(index))
+
+
+def _rewind_later(ctl):
+    """Take the stream waiting in REWIND_LATER: its index while Kodi still shows what the run
+    left in the same file, else None (the user has chosen since)."""
+    index, left, path = REWIND_LATER['index'], REWIND_LATER['left'], REWIND_LATER['path']
+    REWIND_LATER.update(path='', index=None, left=None)
+    if index is None:
+        return None
+    shows = _rewind_shows(ctl.props())
+    if path != ctl.path() or shows != (left, False):
+        ctl.log('nightcity: rewind drops stream {}: Kodi shows {}'.format(index, shows))
+        return None
+    return index
+
+
+def _rewind_pick(ctl, props):
+    """(stream index or None, reason) for a jump back."""
+    override = ctl.override()
+    if override == 'off':
+        return None, 'override off'
+    if override == 'auto':
+        wanted, fallback = ctl.wanted(props)
+        index, reason = rewind_choice(props, wanted, fallback, _language_name)
+    else:
+        try:
+            index, reason = int(override), 'override'
+        except ValueError:
+            return None, 'override {!r} unknown'.format(override)
+        if index not in [s.get('index') for s in props.get('subtitles') or []]:
+            return None, 'override {} unknown'.format(index)
+    shows = _rewind_shows(props)
+    if index is not None and shows == (index, True):
+        return None, 'shown'
+    if index is not None and shows[1] and shows[0] is not None and not ctl.over():
+        # the switch back at the end reopens the stream: picture and sound drop out (REWIND_LATER)
+        return None, 'another subtitle shown'
+    return index, reason
+
+
+def rewind_seek(data, now, undoing, ctl):
+    """Kodi's Player.OnSeek (DATA: its JSON) at NOW. UNDOING: the undo of a jump's own seek. Any
+    seek puts back a stream waiting in REWIND_LATER, unless a run it starts takes it over."""
+    with REWIND_LOCK:
+        later = None
+        if REWIND_LATER['index'] is not None:
+            try:
+                later = _rewind_later(ctl)
+            except Exception as e:  # the jump goes on without the waiting stream
+                ctl.log('nightcity: rewind drops the waiting stream: {!r}'.format(e))
+        if not undoing:
+            later = _rewind_jump(data, now, ctl, later)
+        if later is not None:
+            ctl.log('nightcity: rewind puts back stream {} at a seek'.format(later))
+            ctl.stream(later)
+
+
+def _rewind_jump(data, now, ctl, later):
+    """rewind_seek for a seek of the user's; returns LATER, or None when a new run takes it over
+    as its state from before."""
+    player = (data or {}).get('player') or {}
+    try:
+        target_ms, offset_ms = _time_ms(player['time']), _time_ms(player['seekoffset'])
+    except (KeyError, TypeError, AttributeError):
+        return later
+    target, origin = target_ms / 1000.0, (target_ms - offset_ms) / 1000.0
+    if offset_ms > 0:
+        if rewind_active() and target >= REWIND['end']:
+            ctl.log('nightcity: rewind ends: jump forward to {:.1f} s past {:.1f} s'.format(target, REWIND['end']))
+            _rewind_end(ctl, True, True)
+        return later
+    if not offset_ms:
+        return later
+    if not ctl.enabled():
+        ctl.log('nightcity: rewind off')
+        return later
+    if -offset_ms / 1000.0 > ctl.max_secs():
+        ctl.log('nightcity: rewind skipped: jump back of {:.1f} s over {} s'.format(
+            -offset_ms / 1000.0, ctl.max_secs()))
+        if rewind_active():
+            _rewind_end(ctl, True, True)
+        return later
+    if rewind_active():
+        REWIND['end'] = max(REWIND['end'], origin + REWIND_BUFFER)
+        ctl.log('nightcity: rewind goes on until {:.1f} s'.format(REWIND['end']))
+        return later
+    props = ctl.props()
+    index, reason = _rewind_pick(ctl, props)
+    if index is None:
+        ctl.log('nightcity: rewind does nothing: {}'.format(reason))
+        return later
+    name = next((s.get('name') or s.get('language') or '' for s in props.get('subtitles') or []
+                 if s.get('index') == index), '')
+    shows = _rewind_shows(props)
+    before = shows if later is None else (later, False)
+    ctl.log('nightcity: rewind shows stream {} ({}): {}, until {:.1f} s, before {}'.format(
+        index, name, reason, origin + REWIND_BUFFER, before))
+    REWIND.update(end=origin + REWIND_BUFFER, before=before, shown=shows, expected=(index, True), set_at=now,
+                  matched=False, checked=now, path=ctl.path())
+    _rewind_move(ctl, shows, index, True)
+    return None
+
+
+def rewind_tick(now, playtime, ctl):
+    """Often while a run is on (seek_watch): end it once the video passes its end; let go when the
+    user changes the subtitles or Kodi does not show our switch."""
+    with REWIND_LOCK:
+        if not rewind_active():
+            return
+        if REWIND['path'] and ctl.path() != REWIND['path']:  # another file or none: player_notice ends it
+            return
+        seen, seen_at = REWIND['seen'], REWIND['seen_at']
+        REWIND.update(seen=playtime, seen_at=now)
+        if playtime is not None and playtime >= REWIND['end']:
+            ctl.log('nightcity: rewind ends at {:.1f} s'.format(playtime))
+            # moved further than the time since the last check: a jump forward (or a fast forward),
+            # seen here before Kodi reports its seek
+            jump = seen is not None and (playtime - seen) - (now - seen_at) > REWIND_JUMP
+            _rewind_end(ctl, True, jump)
+            return
+        if now - REWIND['checked'] < REWIND_CHECK:
+            return
+        REWIND['checked'] = now
+        shows = _rewind_shows(ctl.props())
+        if shows == REWIND['expected']:
+            REWIND['matched'] = True
+        elif REWIND['matched']:
+            ctl.log('nightcity: rewind lets go: the user chose {}'.format(shows))
+            _rewind_end(ctl, False)
+        elif now - REWIND['set_at'] >= REWIND_APPLY:
+            if shows == tuple(REWIND['shown']):
+                # Kodi may still apply our queued switch: the restore queues after it and wins
+                ctl.log('nightcity: rewind restores: Kodi still shows {}, not {}'.format(shows, REWIND['expected']))
+                _rewind_end(ctl, True)
+            else:
+                ctl.log('nightcity: rewind lets go: Kodi shows {}, not {}'.format(shows, REWIND['expected']))
+                _rewind_end(ctl, False)
+
+
+def rewind_end(ctl, restore, at_seek=False):
+    """End the run; RESTORE puts back the subtitle state from before it (AT_SEEK: _rewind_end)."""
+    with REWIND_LOCK:
+        _rewind_end(ctl, restore, at_seek)
+
+
+def _rewind_end(ctl, restore, at_seek=False):
+    """Kodi is taken to show what the run asked for (expected): a switch Kodi shows late comes
+    before the restore and loses to it. So a restore where Kodi never showed the switch sends
+    the stream from before again, a reopen at no gain, but the only order that wins; with off
+    before, it waits in REWIND_LATER and is dropped at the next seek if the switch never came.
+    AT_SEEK: the run ends at a seek, which hides a switch: all goes back at once."""
+    if not rewind_active():
+        return
+    index, enabled = REWIND['before']
+    try:
+        if restore:
+            ctl.log('nightcity: rewind restores {}'.format(REWIND['before']))
+            if at_seek:
+                _rewind_move(ctl, REWIND['expected'], index, enabled)
+            else:
+                _rewind_back(ctl, REWIND['expected'], REWIND['path'], index, enabled)
+    finally:
+        _rewind_clear()
+
+
+def _rewind_clear():
+    REWIND.update(end=None, before=None, shown=None, expected=None, set_at=0.0, matched=False, checked=0.0,
+                  path='', seen=None, seen_at=0.0)
+
+
+# A stop or the next item during a run: Kodi keeps the subtitle state per file when playback stops,
+# and would keep ours. The state from before goes to a file, keyed by the file's path, and is put
+# back at the next start of that file (Player.OnAVStart).
+def rewind_stop(ctl, stash):
+    """The player stops or moves on: a run on puts its state from before into STASH (returned)
+    and ends without a call; so does a stream waiting in REWIND_LATER, as off."""
+    with REWIND_LOCK:
+        if not rewind_active():
+            index, path = REWIND_LATER['index'], REWIND_LATER['path']
+            REWIND_LATER.update(path='', index=None, left=None)
+            if index is None or not path:
+                return stash
+            ctl.log('nightcity: rewind stops with the file: keeps stream {} of {}'.format(index, path))
+            return dict(stash, **{path: [index, False]})
+        stash = dict(stash)
+        if REWIND['path']:
+            stash[REWIND['path']] = list(REWIND['before'])
+            ctl.log('nightcity: rewind stops with the file: keeps {} of {}'.format(REWIND['before'], REWIND['path']))
+        _rewind_clear()
+    return stash
+
+
+def rewind_restart(ctl, stash, path):
+    """A file starts: put back the state STASH holds for PATH, as at a run's end; returns STASH
+    without it."""
+    if path not in stash:
+        return stash
+    stash = dict(stash)
+    index, enabled = stash.pop(path)
+    ctl.log('nightcity: rewind puts back {} for {}'.format((index, enabled), path))
+    with REWIND_LOCK:
+        _rewind_back(ctl, _rewind_shows(ctl.props()), path, index, bool(enabled))
+    return stash
+
+
+def _rewind_stash_file():
+    import xbmcvfs
+    folder = xbmcvfs.translatePath('special://profile/addon_data/{}/'.format(skin_id()))
+    xbmcvfs.mkdirs(folder)
+    return folder + 'rewind.json'
+
+
+def _rewind_stash_load():
+    try:
+        with open(_rewind_stash_file(), encoding='utf-8') as f:
+            stash = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return stash if isinstance(stash, dict) else {}
+
+
+def _rewind_stash_save(stash):
+    with open(_rewind_stash_file(), 'w', encoding='utf-8') as f:
+        json.dump(stash, f)
+
+
+# The two picks for a jump back live in Kodi's subtitle settings (DialogSettings.xml, a block under
+# Kodi's list): the dialog shows nc.rewind.row.pick and nc.rewind.row.over, these set them.
+def _rewind_words():
+    import xbmc
+    return {key: xbmc.getInfoLabel('$LOCALIZE[{}]'.format(sid)) for key, sid in (
+        ('off', 351), ('auto', 31824), ('like', 31827), ('on', 16041))}  # Off and On: Kodi's
+
+
+def rewind_dialog():
+    """Fill the values of the block's two rows."""
+    import xbmc
+    ctl, home = RewindKodi(), _home()
+    props = ctl.props()
+    wanted, fallback = ctl.wanted(props)
+    shown, over = rewind_rows(props, _language_name, _rewind_words(), ctl.override(),
+                              home.getProperty('nc.rewind.over.pick'),
+                              xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.over)'), wanted, fallback)
+    home.setProperty('nc.rewind.row.pick', shown)
+    home.setProperty('nc.rewind.row.over', over)
+
+
+def rewind_pick():
+    """After a jump back: choose Auto, off or a stream for this playback; Back keeps the pick."""
+    import xbmc
+    ctl = RewindKodi()
+    props = ctl.props()
+    wanted, fallback = ctl.wanted(props)
+    items, preselect = rewind_choices(props, _language_name, _rewind_words(), ctl.override(), wanted, fallback)
+    chosen = _select(xbmc.getInfoLabel('$LOCALIZE[31823]'), [label for _, label in items], preselect)
+    if 0 <= chosen < len(items):
+        _home().setProperty('nc.rewind.pick', items[chosen][0])
+        xbmc.log('nightcity: rewind override set to {} in the subtitle settings'.format(items[chosen][0]),
+                 xbmc.LOGINFO)
+    rewind_dialog()
+
+
+def rewind_over_pick():
+    """Allow switching subtitles: the next pick for this playback (rewind_over_next)."""
+    import xbmc
+    home = _home()
+    pick = rewind_over_next(home.getProperty('nc.rewind.over.pick'))
+    home.setProperty('nc.rewind.over.pick', pick)
+    xbmc.log('nightcity: rewind over other subtitles set to {!r} in the subtitle settings'.format(pick),
+             xbmc.LOGINFO)
+    rewind_dialog()
+
+
+class RewindKodi:
+    """The run's view of Kodi (tests use a fake with the same methods)."""
+
+    def enabled(self):
+        import xbmc
+        return not xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.off)')
+
+    def max_secs(self):
+        import xbmc
+        return rewind_max_values(xbmc.getInfoLabel('Skin.String(nc.rewind.max.secs)'), 0)[0]
+
+    def props(self):
+        return _rpc('Player.GetProperties', playerid=1, properties=[
+            'subtitles', 'currentsubtitle', 'subtitleenabled', 'currentaudiostream'])
+
+    def wanted(self, props):
+        import xbmc
+        mode = 'kodi' if xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.kodi)') else 'audio'
+        audio = (props.get('currentaudiostream') or {}).get('language') or ''
+        setting = _rpc('Settings.GetSettingValue', setting='locale.subtitlelanguage').get('value') or ''
+        return rewind_wanted(mode, audio, setting, xbmc.getLanguage(xbmc.ENGLISH_NAME), _language_name)
+
+    def override(self):
+        return _home().getProperty('nc.rewind.pick') or 'auto'
+
+    def over(self):
+        import xbmc
+        return rewind_over(_home().getProperty('nc.rewind.over.pick'),
+                           xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.over)'))
+
+    def stream(self, index):
+        """Switch to stream INDEX; Kodi keeps the visibility. The log line is the e2e's count."""
+        self.log('nightcity: rewind Player.SetSubtitle {}'.format(index))
+        _rpc('Player.SetSubtitle', playerid=1, subtitle=index)
+
+    def show(self, enabled):
+        value = 'on' if enabled else 'off'
+        self.log('nightcity: rewind Player.SetSubtitle {}'.format(value))
+        _rpc('Player.SetSubtitle', playerid=1, subtitle=value)
+
+    def path(self):
+        import xbmc
+        try:
+            return xbmc.Player().getPlayingFile()
+        except RuntimeError:
+            return ''
+
+    def log(self, text):
+        import xbmc
+        xbmc.log(text, xbmc.LOGINFO)
 
 
 def segments_accept(home, sender=None):
@@ -4200,13 +4789,14 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'osd_back': osd_back, 'play': play, 'info': info, 'plot': plot,
             'streams': streams, 'row': row, 'search': search, 'search_recent': search_recent,
             'search_init': search_init, 'search_clear': search_clear, 'search_forget': search_forget, 'colours': colours, 'all_scripts': all_scripts, 'han_form': han_form, 'tint_art': tint_art,
-            'streams_watch': streams_watch, 'seek_undo': seek_undo, 'undo_secs': undo_secs, 'section_pick': section_pick, 'home_library': home_library,
+            'streams_watch': streams_watch, 'seek_undo': seek_undo, 'undo_secs': undo_secs, 'rewind_max': rewind_max, 'section_pick': section_pick, 'home_library': home_library,
             'home': home, 'home_keymap': home_keymap, 'osd_hide': osd_hide,
             'music_play': music_play, 'music_goto': music_goto, 'music_info': music_info, 'settings_open': settings_open,
             'music_back': music_back, 'now_playing': now_playing, 'music_queue': music_queue,
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
             'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'combo': combo,
-            'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key}
+            'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key,
+            'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick}
 
 
 # --- the skin service -------------------------------------------------------------------------
@@ -4338,9 +4928,17 @@ def service(*first):
                 player_notice(home, method)
             if sender == 'xbmc' and method == 'Player.OnSeek':
                 try:
-                    seek_notice(home, json.loads(data), _now(), seek_undo_secs())
+                    seek = json.loads(data)
                 except ValueError:
-                    pass
+                    seek = None
+                now = _now()
+                undoing = bool(SEEK_UNDO['undoing']) and now - SEEK_UNDO['undoing'] < 2
+                try:
+                    rewind_seek(seek, now, undoing, RewindKodi())
+                except Exception as e:  # seek_notice must still run
+                    xbmc.log('nightcity: rewind failed: {!r}'.format(e), xbmc.LOGERROR)
+                if seek is not None:
+                    seek_notice(home, seek, now, seek_undo_secs())
             if method == 'Other.segments':
                 segments_accept(home, sender)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():

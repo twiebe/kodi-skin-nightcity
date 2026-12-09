@@ -1590,3 +1590,55 @@ msgstr "Annuler un saut avec Retour"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Après un saut dans la vidéo (un chapitre, un grand pas, une recherche), Retour revient là où il a commencé, pendant cette durée une fois la lecture reprise. Désactivé : Retour arrête la vidéo aussitôt."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Sous-titres après un saut en arrière"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Un court saut en arrière active les sous-titres dans la langue que vous entendez, jusqu'à ce que la vidéo dépasse le point où le saut a commencé. Ensuite tout redevient comme avant."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Langue des sous-titres après un saut en arrière"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Comme l'audio : la langue de l'audio en cours. Comme Kodi : la langue de sous-titres préférée de Kodi, ou celle de l'audio là où Kodi n'en indique aucune."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Comme l'audio"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Comme Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Saut en arrière le plus long avec sous-titres"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Un saut en arrière jusqu'à cette durée active les sous-titres, un plus long les laisse tels quels."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Après un saut en arrière"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Auto"
+
+msgctxt "#31825"
+msgid "Allow switching subtitles"
+msgstr "Autoriser le changement de sous-titres"
+
+msgctxt "#31826"
+msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
+msgstr "Désactivé : les autres sous-titres déjà affichés, comme les sous-titres forcés, restent tels quels après un saut en arrière. Activé : les sous-titres complets s'affichent, et à la fin les autres reviennent. Pour cela Kodi rouvre le flux de sous-titres, l'image et le son se coupent donc un instant, ce que le skin ne peut pas empêcher. Avec les sous-titres désactivés, un saut en arrière les affiche toujours, sans cette coupure."
+
+msgctxt "#31827"
+msgid "Like settings"
+msgstr "Comme dans les paramètres"

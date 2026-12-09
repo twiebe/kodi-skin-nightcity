@@ -1590,3 +1590,55 @@ msgstr "用返回撤销跳转"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "在视频中跳转后（章节、大步跳转、快进快退），视频恢复播放后的这段时间内按返回可回到跳转前的位置。关闭：返回立即停止视频。"
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "向后跳转后的字幕"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "短暂向后跳转会以你听到的语言打开字幕，直到视频越过跳转开始的位置。之后恢复原样。"
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "向后跳转后的字幕语言"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "与音频相同：正在播放的音频的语言。与 Kodi 相同：Kodi 的首选字幕语言，Kodi 未指定时使用音频的语言。"
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "与音频相同"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "与 Kodi 相同"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "带字幕的最长向后跳转"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "不超过此时长的向后跳转会打开字幕，更长的跳转则保持原样。"
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "向后跳转之后"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "自动"
+
+msgctxt "#31825"
+msgid "Allow switching subtitles"
+msgstr "允许切换字幕"
+
+msgctxt "#31826"
+msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
+msgstr "关：已开启的其他字幕（例如强制字幕）在向后跳转后保持原样。开：显示完整字幕，结束时恢复其他字幕。为此 Kodi 会重新打开字幕流，因此画面和声音会短暂中断，皮肤无法避免。字幕关闭时，向后跳转总会显示字幕，且没有这种中断。"
+
+msgctxt "#31827"
+msgid "Like settings"
+msgstr "按设置"

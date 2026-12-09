@@ -4,6 +4,7 @@
 <window>
     <depth>DepthDialog</depth>
     <defaultcontrol always="true">5</defaultcontrol>
+    <onload condition="$EXP[RewindSettingsBlock]">NotifyAll(nightcity,rewind_dialog)</onload>
     <controls>
         <control type="group">
             <centerleft>50%</centerleft>
@@ -21,7 +22,49 @@
                 <width>1340</width>
                 <height>660</height>
                 <itemgap>-20</itemgap>
-                <ondown>9002</ondown>
+                <!-- up from Kodi's first row wraps to the block's last row (without, Kodi wraps
+                     inside list 5 and skips the block) -->
+                <onup condition="$EXP[RewindSettingsBlock]">9102</onup>
+                <ondown condition="$EXP[RewindSettingsBlock]">9100</ondown>
+                <ondown condition="!$EXP[RewindSettingsBlock]">9002</ondown>
+            </control>
+            <!-- The subtitle settings: the picks for a jump back of this playback, under Kodi's list
+                 (Kodi fills list 5 itself, a skin adds no rows to it). Kodi's subtitle list ends far
+                 above: a skin cannot change list 5's height by a condition -->
+            <control type="group" id="9099">
+                <top>549</top>
+                <visible>$EXP[RewindSettingsBlock]</visible>
+                <control type="image">
+                    <left>30</left>
+                    <width>1340</width>
+                    <height>21</height>
+                    <texture colordiffuse="border_dim">ui/line_pad.png</texture>
+                </control>
+                <control type="grouplist" id="9100">
+                    <left>30</left>
+                    <top>21</top>
+                    <width>1340</width>
+                    <height>124</height>
+                    <itemgap>-20</itemgap>
+                    <onup>5</onup>
+                    <ondown>9002</ondown>
+                    <control type="button" id="9101">
+                        <width>1340</width>
+                        <include>SettingsRowLook</include>
+                        <label>$LOCALIZE[31823]</label>
+                        <label2>$INFO[Window(Home).Property(nc.rewind.row.pick)]</label2>
+                        <onclick>NotifyAll(nightcity,rewind_pick)</onclick>
+                        <onright>Action(Select)</onright>
+                    </control>
+                    <control type="button" id="9102">
+                        <width>1340</width>
+                        <include>SettingsRowLook</include>
+                        <label>$LOCALIZE[31825]</label>
+                        <label2>$INFO[Window(Home).Property(nc.rewind.row.over)]</label2>
+                        <onclick>NotifyAll(nightcity,rewind_over_pick)</onclick>
+                        <onright>Action(Select)</onright>
+                    </control>
+                </control>
             </control>
             <control type="label" id="6">
                 <left>40</left>
@@ -32,11 +75,26 @@
                 <textcolor>text_dim</textcolor>
                 <aligny>center</aligny>
                 <label></label>
+                <visible>!ControlGroup(9100).HasFocus</visible>
+            </control>
+            <!-- the help of the block's rows, where Kodi shows its own (label 6); up to four lines -->
+            <control type="label">
+                <left>40</left>
+                <top>698</top>
+                <width>1320</width>
+                <height>114</height>
+                <font>font_tiny</font>
+                <textcolor>text_dim</textcolor>
+                <aligny>center</aligny>
+                <wrapmultiline>true</wrapmultiline>
+                <label>$VAR[RewindSettingsHelp]</label>
+                <visible>ControlGroup(9100).HasFocus</visible>
             </control>
             <control type="group">
                 <top>820</top>
                 <control type="grouplist" id="9002">
-                    <onup>5</onup>
+                    <onup condition="$EXP[RewindSettingsBlock]">9100</onup>
+                    <onup condition="!$EXP[RewindSettingsBlock]">5</onup>
                     <left>30</left>
                     <top>-10</top>
                     <width>1340</width>

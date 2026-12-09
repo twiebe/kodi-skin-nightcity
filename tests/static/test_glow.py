@@ -60,6 +60,7 @@ BEFORE = {
     ('DialogSelect.xml', '9001'): ('40', '740', '1020', '54', '24'),
     ('DialogSettings.xml', '5'): ('40', '84', '1320', '640', '0'),
     ('DialogSettings.xml', '9002'): ('40', '0', '1320', '54', '24'),
+    ('DialogSettings.xml', '9100'): ('40', '31', '1320', '104', '0'),
     ('DialogSubtitles.xml', '9003'): ('40', '734', '420', '52', None),
     ('DialogVideoInfo.xml', '9000'): ('394', '507', '1452', '54', '16'),
     ('DialogVideoManager.xml', '9000'): ('1040', '106', '320', '600', '12'),

@@ -3,6 +3,9 @@
     <!-- A notification that warns (DialogNotification.xml): a warning or error toast without a
          picture of its own gets Kodi's DefaultIconWarning.png or DefaultIconError.png in its icon
          400 (GUIDialogKaiToast.cpp); an image's label is its file. -->
+    <!-- Kodi's subtitle settings during a video, with subtitles after a jump back on: the block of
+         its picks for this playback (DialogSettings.xml) -->
+    <expression name="RewindSettingsBlock">Window.IsActive(osdsubtitlesettings) + Player.HasVideo + !Skin.HasSetting(nc.rewind.off)</expression>
     <expression name="NotificationWarns">String.IsEqual(Control.GetLabel(400),DefaultIconWarning.png) | String.IsEqual(Control.GetLabel(400),DefaultIconError.png)</expression>
     <!-- Left-aligned menu row: plain text, the focused row a cyan cut fill. For context and button
          menus. Padded for the glow like PillButton: width is the row's + 20, the grouplist puts

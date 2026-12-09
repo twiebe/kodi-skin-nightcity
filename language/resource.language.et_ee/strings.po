@@ -1590,3 +1590,55 @@ msgstr "Võta hüpe Tagasi-nupuga tagasi"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Pärast hüpet videos (peatükk, suur samm, kerimine) viib Tagasi sinna, kust see algas, nii kaua pärast video jätkumist. Väljas: Tagasi peatab video kohe."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Subtiitrid tagasihüppe järel"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Lühike tagasihüpe lülitab subtiitrid sisse keeles, mida kuuled, kuni video on möödunud kohast, kust hüpe algas. Seejärel on kõik nagu enne."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Subtiitrite keel tagasihüppe järel"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Nagu heli: esitatava heli keel. Nagu Kodi: Kodi eelistatud subtiitrite keel või heli keel, kui Kodi ühtegi ei nimeta."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Nagu heli"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Nagu Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Pikim tagasihüpe subtiitritega"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Selle pikkuseni tagasihüpe lülitab subtiitrid sisse, pikem jätab need nii, nagu nad on."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Pärast tagasihüpet"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Automaatne"
+
+msgctxt "#31825"
+msgid "Allow switching subtitles"
+msgstr "Luba subtiitrite vahetamine"
+
+msgctxt "#31826"
+msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
+msgstr "Väljas: juba sees olevad muud subtiitrid, näiteks sunnitud, jäävad pärast tagasihüpet nii, nagu nad on. Sees: kuvatakse täissubtiitrid ja lõpus tulevad teised tagasi. Selleks avab Kodi subtiitrite voo uuesti, nii et pilt ja heli katkevad hetkeks, ja seda ei saa rüü takistada. Kui subtiitrid on väljas, näitab tagasihüpe neid alati, ilma selle katkestuseta."
+
+msgctxt "#31827"
+msgid "Like settings"
+msgstr "Nagu seadetes"

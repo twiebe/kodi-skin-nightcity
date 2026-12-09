@@ -1590,3 +1590,55 @@ msgstr "Vrátiť skok tlačidlom Späť"
 msgctxt "#31814"
 msgid "After a jump in the video (a chapter, a big step, a seek) Back goes back to where it started, for this long once the video plays again. Off: Back stops the video at once."
 msgstr "Po skoku vo videu (kapitola, veľký krok, posun) vráti Späť na miesto, kde začal, počas tohto času od chvíle, keď sa video znova prehráva. Vypnuté: Späť video hneď zastaví."
+
+msgctxt "#31815"
+msgid "Subtitles after a jump back"
+msgstr "Titulky po skoku späť"
+
+msgctxt "#31816"
+msgid "A short jump back turns subtitles on in the language you hear, until the video is past where the jump started. Then they are as before."
+msgstr "Krátky skok späť zapne titulky v jazyku, ktorý počujete, kým video neprejde miesto, odkiaľ skok začal. Potom je všetko ako predtým."
+
+msgctxt "#31817"
+msgid "Subtitle language after a jump back"
+msgstr "Jazyk titulkov po skoku späť"
+
+msgctxt "#31818"
+msgid "Like the audio: the language of the audio that plays. Like Kodi: Kodi's preferred subtitle language, or the audio's where Kodi names none."
+msgstr "Ako zvuk: jazyk prehrávaného zvuku. Ako Kodi: uprednostňovaný jazyk titulkov Kodi, alebo jazyk zvuku, kde Kodi žiadny neuvádza."
+
+msgctxt "#31819"
+msgid "Like the audio"
+msgstr "Ako zvuk"
+
+msgctxt "#31820"
+msgid "Like Kodi"
+msgstr "Ako Kodi"
+
+msgctxt "#31821"
+msgid "Longest jump back with subtitles"
+msgstr "Najdlhší skok späť s titulkami"
+
+msgctxt "#31822"
+msgid "A jump back up to this long turns the subtitles on, a longer one leaves them as they are."
+msgstr "Skok späť do tejto dĺžky zapne titulky, dlhší ich nechá, ako sú."
+
+msgctxt "#31823"
+msgid "After a jump back"
+msgstr "Po skoku späť"
+
+msgctxt "#31824"
+msgid "Auto"
+msgstr "Automaticky"
+
+msgctxt "#31825"
+msgid "Allow switching subtitles"
+msgstr "Povoliť prepínanie titulkov"
+
+msgctxt "#31826"
+msgid "Off: other subtitles already on, such as forced ones, stay as they are after a jump back. On: the full subtitles show, and at the end the others come back. For that Kodi opens the subtitle stream anew, so picture and sound drop out for a moment, which the skin cannot prevent. With subtitles off, a jump back always shows them, without that break."
+msgstr "Vyp.: iné titulky, ktoré už bežia, napríklad vynútené, zostanú po skoku späť, ako sú. Zap.: zobrazia sa úplné titulky a na konci sa vrátia tie predchádzajúce. Kodi na to znova otvorí stopu titulkov, takže obraz a zvuk na okamih vypadnú, čomu vzhľad nemôže zabrániť. S vypnutými titulkami ich skok späť zobrazí vždy, bez tohto prerušenia."
+
+msgctxt "#31827"
+msgid "Like settings"
+msgstr "Podľa nastavení"
