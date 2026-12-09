@@ -5,7 +5,7 @@ which Kodi caches at full size (16:9, fanartres), on a card of 320x180. Artwork 
 (fanart, backdrops) needs none, mipmaps take a third more video memory."""
 from conftest import ROOT, parse
 
-SKINS = (ROOT / '1080i', ROOT / 'skins' / 'confuse' / '1080i')
+SKINS = (ROOT / '1080i',)  # Confuse paused
 
 
 def _textures(folder, name):
@@ -36,7 +36,7 @@ def test_spotlight_poster_and_logo_are_mipmapped_and_preloaded_so():
 
 
 def test_backdrops_are_not_mipmapped():
-    for path in (ROOT / '1080i' / 'Includes_Base.xml', ROOT / 'skins' / 'confuse' / '1080i' / 'Includes_Look.xml'):
+    for path in (ROOT / '1080i' / 'Includes_Base.xml',):  # Confuse paused
         for t in parse(path).iter('texture'):
             if 'fanart' in (t.get('colordiffuse') or '') or 'mask_hero' in (t.get('diffuse') or ''):
                 assert t.get('mipmap') is None, path

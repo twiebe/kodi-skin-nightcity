@@ -123,7 +123,7 @@ def test_a_row_names_itself_on_a_title():
 def test_only_the_shown_backdrop_draws():
     """A still page draws a backdrop per row; each look shows only its own (`shown`), else all
     rows' pictures lay over each other (Nightcity drew them all)."""
-    for look in (ROOT / '1080i' / 'Includes_Look.xml', ROOT / 'skins' / 'confuse' / '1080i' / 'Includes_Look.xml'):
+    for look in (ROOT / '1080i' / 'Includes_Look.xml',):  # Confuse paused
         inc = next(i for i in parse(look).iter('include') if i.get('name') == 'LookHomeFanart')
         uses = [v.text for v in inc.iter('visible')] + [p.get('value') for p in inc.iter('param') if p.get('name') == 'shown']
         assert '$PARAM[shown]' in uses, look

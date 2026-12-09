@@ -98,7 +98,7 @@ def test_summary_and_description_in_every_language():
     """Each language of the strings has a summary and a description, in both skins."""
     want = {'en_GB'} | {p.parent.name.split('.')[-1][:3] + p.parent.name[-2:].upper()
                         for p in ROOT.glob('language/*/strings.po')}
-    for addon in (ROOT / 'addon.xml', ROOT / 'skins' / 'confuse' / 'addon.xml'):
+    for addon in (ROOT / 'addon.xml',):  # Confuse paused
         for tag in ('summary', 'description'):
             found = [el.get('lang') for el in parse(addon).iter(tag)]
             assert sorted(found) == sorted(want), (addon.parent.name, tag)

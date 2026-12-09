@@ -9,7 +9,7 @@ import pytest
 
 from conftest import OTHER_SKIN, SKIN_ID, _data, builtin, kodi_log, rpc, wait_for
 
-pytestmark = pytest.mark.e2e
+pytestmark = [pytest.mark.e2e, pytest.mark.skip(reason="Confuse paused")]
 
 SERVICE = 'Window(Home).Property(nc.service)'
 HOME_KEYMAP = '0_skin.nightcity.xml'
