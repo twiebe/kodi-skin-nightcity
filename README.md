@@ -6,6 +6,8 @@ Movies, shows and music: home with a spotlight and widget rows, the video and mu
 
 The look is only half of it. The other half is easy use with a remote: few key presses to everything, pages and tabs that switch as the cursor moves, Back that returns to where you came from, and the same key doing the same thing on every page.
 
+<p align="center"><a href="https://github.com/sponsors/twiebe"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub"></a> <a href="https://ko-fi.com/thomaswiebe"><img src="https://img.shields.io/badge/Support-Ko--fi-ff5e5b?logo=kofi&logoColor=white" alt="Support on Ko-fi"></a></p>
+
 ## Screenshots
 
 | Home with the spotlight | Info page with cast and crew |
@@ -118,6 +120,12 @@ MDBLIST_API_KEY=... make screenshots                   # with IMDb and the other
 The container runs on the host network, since kdev publishes the instance's ports on 127.0.0.1 of the Docker host, and mounts both checkouts at their own paths, since kdev hands them to the same Docker daemon.
 
 The player tests write a clip with two audio tracks, two subtitles and three chapters with `tools/make_tracks_clip.py` (needs ffmpeg).
+
+## Support Nightcity
+
+Nightcity is free, and it will stay that way. If it makes your evenings with Kodi a little
+better, you can say thanks on [GitHub Sponsors](https://github.com/sponsors/twiebe) or with a
+coffee on [Ko-fi](https://ko-fi.com/thomaswiebe). Every bit helps keep it going.
 
 ## Credits
 
