@@ -362,23 +362,24 @@ def combo():
         home.setProperty(COMBO_NEXTUP, path)
 
 
-# Home builds a spotlight only with titles of its kind in the library (Includes_Home.xml); its
-# onload notes what it was built with in nc.built.<kind>
-BUILT_KINDS = ('movies', 'tvshows')
+# Home builds a spotlight only with titles of its kind in the library (Includes_Home.xml), and
+# the lists of the Music page only with music (Home.xml); its onload notes what it was built
+# with in nc.built.<kind>
+BUILT_KINDS = ('movies', 'tvshows', 'music')
 
 
 def home_outdated(has, built):
     """HAS: Library.HasContent of each kind now, BUILT: the nc.built.<kind> Home noted when it was
-    built ('1' or ''). True when a spotlight came or went since."""
+    built ('1' or ''). True when a spotlight or the music came or went since."""
     return any(bool(has[kind]) != bool(built.get(kind)) for kind in BUILT_KINDS)
 
 
 def home_library():
-    """After a library change (scan, clean, a sync of jellyfin-kodi, which ends in a scan): the
-    library got its first movies or shows, or lost its last, while Home stays open. Kodi builds a
-    window anew only when it opens, so open Home again, through JSON-RPC: the builtin ActivateWindow
-    leaves an open window alone. Not over a dialog or another window: Home is built when it comes
-    back."""
+    """After a library change (scan, clean, a sync of jellyfin-kodi or Jellybear, which ends in a
+    scan): the library got its first movies, shows or albums, or lost its last, while Home stays
+    open. Kodi builds a window anew only when it opens, so open Home again, through JSON-RPC: the
+    builtin ActivateWindow leaves an open window alone. Not over a dialog or another window: Home
+    is built when it comes back."""
     import xbmc
     home = _home()
     has = {kind: xbmc.getCondVisibility('Library.HasContent({})'.format(kind)) for kind in BUILT_KINDS}
@@ -4218,6 +4219,9 @@ _threads = []
 # what changes the started episodes and shows (Player.OnStop comes before the resume point is saved)
 LIBRARY_CHANGES = ('VideoLibrary.OnUpdate', 'VideoLibrary.OnRemove', 'VideoLibrary.OnScanFinished',
                    'VideoLibrary.OnCleanFinished')
+# what fills or empties the music library (Jellybear's music sync ends in an empty scan); not
+# AudioLibrary.OnUpdate, which every play count sends
+MUSIC_CHANGES = ('AudioLibrary.OnScanFinished', 'AudioLibrary.OnCleanFinished')
 
 
 def parse_message(sender, method):
@@ -4309,7 +4313,9 @@ def service(*first):
 
     music_start = MusicStart()
     queue_watch = Debounce(lambda: run_command('music_queue', []))
-    library_watch = Debounce(lambda: (run_command('combo', []), run_command('home_library', [])), COMBO_DELAY)
+    library_watch = Debounce(lambda: run_command('combo', []), COMBO_DELAY)
+    # one for both libraries: a sync of videos and music opens Home again once
+    home_watch = Debounce(lambda: run_command('home_library', []), COMBO_DELAY)
     stop = threading.Event()
 
     class Listener(xbmc.Monitor):
@@ -4338,6 +4344,8 @@ def service(*first):
                 segments_accept(home, sender)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():
                 library_watch.changed()
+            if sender == 'xbmc' and method in LIBRARY_CHANGES + MUSIC_CHANGES and not stop.is_set():
+                home_watch.changed()
             message = parse_message(sender, method)
             if message and not stop.is_set():
                 run_command(*message)
