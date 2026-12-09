@@ -4696,6 +4696,13 @@ def plugin_filter_query(groups, choice):
                                    for key, _, _ in options])
 
 
+# A plugin's filtered folder opens as a step of its own. With replace Kodi builds the history
+# anew from the URL's path, whose parents need not be folders of the plugin (Jellybear's
+# browse/<cid>/<id>): Back then failed and left the window, no way up with the parent item
+# hidden. Without it Back steps through the filters tried, then up the way the user came.
+PLUGIN_FILTER_UPDATE = 'Container.Update({})'
+
+
 def plugin_filter_url(base, query):
     if not query:
         return base
@@ -4721,7 +4728,7 @@ def _plugin_filter_apply(groups, base, choice, bar):
     url = plugin_filter_url(base, plugin_filter_query(groups, choice))
     _home().setProperty('nc.pluginfilter.path', url)
     _home().setProperty('nc.pluginfilter.label', plugin_filter_label(groups, choice))
-    xbmc.executebuiltin('Container.Update({},replace)'.format(url))
+    xbmc.executebuiltin(PLUGIN_FILTER_UPDATE.format(url))
     run_command(bar, ['changed'])
 
 
@@ -4995,7 +5002,7 @@ def _music_plugin_filter():
     url = plugin_filter_url(base, plugin_filter_query(groups, choice))
     _home().setProperty('nc.musicfilter.path', url if url != base else '')
     _home().setProperty('nc.musicfilter.label', plugin_filter_label(groups, choice))
-    xbmc.executebuiltin('Container.Update({},replace)'.format(url))
+    xbmc.executebuiltin(PLUGIN_FILTER_UPDATE.format(url))
     run_command('music_bar', ['changed'])
 
 

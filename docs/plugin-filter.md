@@ -27,7 +27,9 @@ the key repeated for several. The values of one group are OR, the groups AND.
   shows, in Kodi's menu (9061) for any other content, visible on `$EXP[PluginFilterable]`. OK
   opens the library's dialog (`plugin_filter`): the groups the plugin names, the values of
   genre and studio from its properties, the choice from `filter.active`. Every change runs
-  `Container.Update(<base>?<query>,replace)`.
+  `Container.Update(<base>?<query>)`, a step of its own: with `replace` Kodi would build the
+  history anew from the URL's path, whose parents need not be folders of the plugin, and Back
+  would leave the window. Back steps through the filters tried, then up.
 - Music window (MyMusicNav.xml): the genre pill (9061) also on a plugin folder whose
   `filter.groups` names genre; a multi-select of `filter.genre`, the other groups of the
   filter kept.

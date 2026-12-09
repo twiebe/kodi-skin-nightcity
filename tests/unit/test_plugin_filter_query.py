@@ -74,3 +74,13 @@ def test_the_video_bar_names_the_groups_of_these_sorts(method, label, group):
     has no groups to name."""
     assert nightcity.VIDEO_BAR_SORTS[method] == (label, getattr(nightcity, group))
     assert 40 not in nightcity.VIDEO_BAR_SORTS  # the added date: a plugin's has no database row to ask
+
+
+def test_a_filter_opens_as_a_step_of_its_own():
+    """No replace: Kodi would build the history from the URL's path (browse/c1/, browse/), no
+    folders of the plugin, and Back would leave the window (docs/plugin-filter.md)."""
+    assert nightcity.PLUGIN_FILTER_UPDATE.format(BASE + '?genre=Drama') == 'Container.Update({}?genre=Drama)'.format(BASE)
+    source = (ROOT / 'scripts' / 'nightcity.py').read_text(encoding='utf-8')
+    for name in ('_plugin_filter_apply', '_music_plugin_filter'):
+        body = source.split('def {}('.format(name), 1)[1].split('\ndef ', 1)[0]
+        assert 'PLUGIN_FILTER_UPDATE' in body and 'replace' not in body, name

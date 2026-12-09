@@ -1,6 +1,8 @@
 """Folders that filter themselves as docs/plugin-filter.md says: ?folder=movies (watched, genre,
 res, studio), ?folder=episodes (watched), ?folder=albums (genre) and ?folder=mixed (no filter).
-Each takes its filter as query parameters, values of a key or, keys and. Nothing plays."""
+Each takes its filter as query parameters, values of a key or, keys and. Nothing plays.
+lib/movies is the movies folder at a path, as Jellybear's folders are (browse/<cid>/<id>): the
+parents of its path (lib/) are no folders, the add-on fails them."""
 import sys
 import urllib.parse
 
@@ -20,15 +22,22 @@ EPISODES = [('Pilot', 1, 1), ('Second', 0, 2), ('Third', 0, 3)]  # name, play co
 ALBUMS = [('Night Drive', 'Synthwave'), ('Blue Hour', 'Jazz'), ('Static Sky', 'Synthwave'), ('Iron Garden', 'Rock')]
 RES = {2160: '2160', 1080: '1080', 720: '720', 480: '480'}
 
+ROOT = 'plugin://plugin.video.nightcity.filter/'
+PATH = BASE[len(ROOT):].rstrip('/') if BASE.startswith(ROOT) else ''
 folder, _, _ = QUERY.lstrip('?').partition('&')
 folder = dict(urllib.parse.parse_qsl(folder)).get('folder', '')
+if PATH == 'lib/movies':
+    folder = 'movies'
+elif PATH:
+    xbmcplugin.endOfDirectory(HANDLE, False)
+    sys.exit()
 params = urllib.parse.parse_qsl(QUERY.lstrip('?'))
 wanted = {}
 for key, value in params:
     if key != 'folder':
         wanted.setdefault(key, []).append(value)
 active = urllib.parse.urlencode([(k, v) for k, v in params if k != 'folder'])
-base = '{}?folder={}'.format(BASE, folder)
+base = BASE if PATH else '{}?folder={}'.format(BASE, folder)
 
 
 def watched_state(count):
@@ -101,4 +110,5 @@ elif folder == 'mixed':
 else:
     for name in ('movies', 'episodes', 'albums', 'mixed'):
         xbmcplugin.addDirectoryItem(HANDLE, BASE + '?folder=' + name, xbmcgui.ListItem(name), isFolder=True)
+    xbmcplugin.addDirectoryItem(HANDLE, BASE + 'lib/movies', xbmcgui.ListItem('lib movies'), isFolder=True)
 xbmcplugin.endOfDirectory(HANDLE)
