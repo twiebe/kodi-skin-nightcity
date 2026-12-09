@@ -185,3 +185,17 @@ def test_playlists_are_of_music_videos():
         pl = parse(ROOT / 'playlists' / name)
         assert pl.get('type') == 'musicvideos', name
         assert pl.findtext('order') == 'random', name
+
+
+def test_the_hero_stands_on_the_heads_grid():
+    """Since the head grid (DESIGN.md, test_heads.py): the 16:9 thumb's top on the kicker's cap top
+    like the music cover (128), the kicker's right edge at 1584 like the music kickers, the pills
+    on the heads' pill line (LookHeroPillsTop), under the text column."""
+    body = include('MusicVideoHeroBody').find('definition')
+    thumb = body.find('control')
+    assert (thumb.findtext('left'), thumb.findtext('top')) == ('64', '128')
+    kicker = {p.get('name'): p.get('value') for p in body.find('include[@content="Kicker"]').findall('param')}
+    assert int(kicker['left']) + int(kicker['width']) == 1584
+    pills = controls(include('MusicVideoHero'))['9950']
+    assert pills.findtext('top') == 'LookHeroPillsTop'
+    assert int(pills.findtext('left')) + 10 == int(kicker['left'])

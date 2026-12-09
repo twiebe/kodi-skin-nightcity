@@ -169,8 +169,10 @@
          random self. -->
     <expression name="MusicVideoFollows">ControlGroup(9910).HasFocus() + String.IsEqual(ListItem.DBType,musicvideo)</expression>
 
-    <!-- What the hero shows of a music video: its 16:9 thumb on the left, the artist in the
-         kicker, the title, year, genre, album and length as tags, the plot. item: the list item
+    <!-- What the hero shows of a music video: its 16:9 thumb on the left, its top on the kicker's
+         cap top like the music cover (128), the artist in the kicker (its right edge at 1584 like
+         the music kickers), the title, year, genre, album and length as tags, the plot. The text
+         column stands right of the thumb at 584, the pills under it on the heads' pill line. item: the list item
          (Container(9005).ListItem for the spotlight, ListItem for a card). -->
     <include name="MusicVideoHeroBody">
         <param name="item"/>
@@ -179,7 +181,7 @@
         <definition>
             <control type="group">
                 <left>64</left>
-                <top>116</top>
+                <top>128</top>
                 <include content="CutCard">
                     <param name="width" value="480"/>
                     <param name="height" value="270"/>
@@ -194,18 +196,19 @@
                 <param name="label" value="$INFO[$PARAM[item].Artist]"/>
                 <param name="left" value="584"/>
                 <param name="top" value="116"/>
+                <param name="width" value="1000"/>
             </include>
             <include content="GlitchTitle">
                 <param name="id" value="$PARAM[titleid]"/>
                 <param name="label" value="$INFO[$PARAM[item].Label]"/>
                 <param name="left" value="584"/>
                 <param name="top" value="160"/>
-                <param name="width" value="1272"/>
+                <param name="width" value="1240"/>
             </include>
             <control type="grouplist">
                 <left>584</left>
                 <top>272</top>
-                <width>1272</width>
+                <width>1200</width>
                 <height>36</height>
                 <orientation>horizontal</orientation>
                 <itemgap>10</itemgap>
@@ -257,8 +260,8 @@
              the last the next one (like the other spotlights). -->
         <control type="grouplist" id="9950">
             <left>574</left>
-            <top>480</top>
-            <width>1300</width>
+            <top>LookHeroPillsTop</top>
+            <width>1282</width>
             <height>74</height>
             <orientation>horizontal</orientation>
             <itemgap>-4</itemgap>
