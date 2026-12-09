@@ -14,7 +14,9 @@ GAP = 24  # between the description and the first pill, visually
 
 # window: (the menu's ids in order, width of the pane's text)
 MENUS = {'MyMusicNav.xml': (['2', '3', '4', '9061'], 439),
-         'MyVideoNav.xml': (['2', '3', '4'], 360)}
+         'MyVideoNav.xml': (['2', '3', '4', '9061'], 360)}
+# the filter of a plugin that filters itself (test_plugin_filter.py): its pill takes the plot's place
+PLUGIN_FILTER = 'String.IsEmpty(Container.Property(filter.groups))'
 
 
 def _parents(root):
@@ -71,13 +73,14 @@ def _last_row_bottom(root):
     return item_top + trail_top + _number(glow, 'height') - GLOW
 
 
-def _menu_boxes(root):
-    """(left, top, right, bottom) of each pill of the menu as you see it, all pills shown: a
-    vertical grouplist aligned right stacks them from its bottom."""
+def _menu_boxes(root, plugin_filter=True):
+    """(left, top, right, bottom) of each pill of the menu as you see it, all pills shown (but a
+    plugin's filter without PLUGIN_FILTER): a vertical grouplist aligned right stacks them from
+    its bottom."""
     menu = _control(root, '9060')
     assert menu.findtext('orientation') in (None, 'vertical')
     assert menu.findtext('align') == 'right', 'the last pill at the bottom'
-    pills = menu.findall('control')
+    pills = [p for p in menu.findall('control') if plugin_filter or 'PluginFilterable' not in (p.findtext('visible') or '')]
     gap = int(menu.findtext('itemgap') or 0)
     left, top = _number(menu, 'left'), _number(menu, 'top')
     bottom = top + _number(menu, 'height')
@@ -150,7 +153,7 @@ def _ancestors_visible(root, el):
 @pytest.mark.parametrize('name', sorted(MENUS))
 def test_the_description_ends_clear_of_the_pills(name):
     root = load(name)
-    first = _menu_boxes(root)[0]
     for box in [c for c in _pane(root).iter('control') if c.get('type') == 'textbox']:
+        first = _menu_boxes(root, box.findtext('visible') != PLUGIN_FILTER)[0]
         bottom = _offset(root, box)[1] + _number(box, 'height')
         assert bottom <= first[1] - GAP, (bottom, first)
