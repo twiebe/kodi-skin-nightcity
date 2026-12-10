@@ -4249,3 +4249,14 @@ def test_rewind_label_drops_repeated_words():
     assert label(name='Deutsch', language='ger') == 'German · Deutsch'
     assert label(name='English SDH', isimpaired=True) == 'English · English SDH · SDH'
     assert label(language='') == '#1'
+
+
+@pytest.mark.parametrize('command', ['music_bar', 'video_bar'])
+def test_escape_off_the_bar_is_back(monkeypatch, command):
+    """Esc, a gamepad's back button and a right click in a video or music list: Back, as on info
+    pages and the library grid. PreviousMenu left the window from any folder of a plugin (an IR
+    remote whose back key sends escape), and its favourite opened that folder again (",return")."""
+    fake = FakeXbmc(set(), {})
+    monkeypatch.setitem(__import__('sys').modules, 'xbmc', fake)
+    getattr(nightcity, command)('escape')
+    assert fake.builtins == ['Action(Back)']

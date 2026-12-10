@@ -4696,6 +4696,13 @@ def plugin_filter_query(groups, choice):
                                    for key, _, _ in options])
 
 
+# A plugin's filtered folder opens as a step of its own. With replace Kodi builds the history
+# anew from the URL's path, whose parents need not be folders of the plugin (Jellybear's
+# browse/<cid>/<id>): Back then failed and left the window, no way up with the parent item
+# hidden. Without it Back steps through the filters tried, then up the way the user came.
+PLUGIN_FILTER_UPDATE = 'Container.Update({})'
+
+
 def plugin_filter_url(base, query):
     if not query:
         return base
@@ -4721,13 +4728,14 @@ def _plugin_filter_apply(groups, base, choice, bar):
     url = plugin_filter_url(base, plugin_filter_query(groups, choice))
     _home().setProperty('nc.pluginfilter.path', url)
     _home().setProperty('nc.pluginfilter.label', plugin_filter_label(groups, choice))
-    xbmc.executebuiltin('Container.Update({},replace)'.format(url))
+    xbmc.executebuiltin(PLUGIN_FILTER_UPDATE.format(url))
     run_command(bar, ['changed'])
 
 
 def plugin_filter():
-    """The library's filter dialog for a plugin's list (MyVideoNav.xml): every change asks the
-    plugin for its folder anew, behind the dialog."""
+    """The library's filter dialog for a plugin's list (MyVideoNav.xml). The plugin's folder is
+    asked for once, when the dialog closes: each update is a step of Kodi's history (never
+    replace, docs/plugin-filter.md), so one Back undoes one visit of the dialog."""
     import xbmc
     groups, base, choice, values = _container_filter()
     if not groups or not base:
@@ -4737,10 +4745,13 @@ def plugin_filter():
     _home().setProperty('nc.select.groups', '1')
     lists = {g: (lambda g=g: values[g]) for g in LIB_FILTER_FREE}
     try:
-        _filter_dialogs(groups, choice, text, lists, lambda c: _plugin_filter_apply(groups, base, c, 'video_bar'))
+        chosen, before = [], plugin_filter_query(groups, choice)
+        _filter_dialogs(groups, choice, text, lists, chosen.append)
     finally:
         for prop in ('nc.select.ok', 'nc.select.groups', 'nc.select.clear', 'nc.select.cleared'):
             _home().clearProperty(prop)
+    if chosen and plugin_filter_query(groups, chosen[-1]) != before:
+        _plugin_filter_apply(groups, base, chosen[-1], 'video_bar')
 
 
 LIB_LAYOUT_WAIT = 0.1  # s: the window draws once without a layout that holds
@@ -4995,7 +5006,7 @@ def _music_plugin_filter():
     url = plugin_filter_url(base, plugin_filter_query(groups, choice))
     _home().setProperty('nc.musicfilter.path', url if url != base else '')
     _home().setProperty('nc.musicfilter.label', plugin_filter_label(groups, choice))
-    xbmc.executebuiltin('Container.Update({},replace)'.format(url))
+    xbmc.executebuiltin(PLUGIN_FILTER_UPDATE.format(url))
     run_command('music_bar', ['changed'])
 
 
@@ -5026,14 +5037,17 @@ def lib_bar(action, *args):
 
 
 def _escaping_bar(bar, action, args):
-    """escape: the keys of PreviousMenu (BACK_KEYMAP), which stay what they were off the bar."""
+    """escape: the keys of PreviousMenu (BACK_KEYMAP). On the bar they cancel it, off it they are
+    Back, as on info pages and the library grid: PreviousMenu left the window from any folder,
+    so with a remote whose back key sends escape there was no way up a plugin's folders, and its
+    favourite opened the same folder again (Kodi keeps it with ",return")."""
     import xbmc
     if action != 'escape':
         _bar_command(bar, action, args)
     elif xbmc.getCondVisibility('Control.HasFocus({})'.format(BAR_BUTTON_ID)):
         _bar_command(bar, 'cancel', ())
     else:
-        xbmc.executebuiltin('Action(PreviousMenu)')
+        xbmc.executebuiltin('Action(Back)')
 
 
 def music_bar(action, *args):
