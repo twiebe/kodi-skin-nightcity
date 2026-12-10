@@ -1116,7 +1116,7 @@
             <height>483</height>
             <texturefocus/>
             <texturenofocus/>
-            <visible>$EXP[InfoPosterArt] + String.IsEmpty(Window(Home).Property(nc.artview))</visible>
+            <visible>$EXP[InfoPosterArt]</visible>
             <onright>9000</onright>
             <ondown>9000</ondown>
             <onup>Action(Back)</onup>
