@@ -2321,13 +2321,95 @@ def seek_tick(home, now, caching, paused, playtime):
         seek_forget(home)
 
 
+def on_seek(home, seek):
+    """A jump in the video (DATA: Player.OnSeek's JSON, or chapter_seek's): subtitles after a jump
+    back (rewind_seek), then undo (seek_notice)."""
+    import xbmc
+    now = _now()
+    undoing = bool(SEEK_UNDO['undoing']) and now - SEEK_UNDO['undoing'] < 2
+    try:
+        rewind_seek(seek, now, undoing, RewindKodi())
+    except Exception as e:  # seek_notice must still run
+        xbmc.log('nightcity: rewind failed: {!r}'.format(e), xbmc.LOGERROR)
+    if seek is not None:
+        seek_notice(home, seek, now, seek_undo_secs())
+
+
+# A chapter jump (chapter keys, the OSD's chapter buttons and panel, Next and Previous over a video
+# with chapters) is no Player.OnSeek: Kodi only calls Python's onPlayBackSeekChapter, with the
+# video already at the chapter. The point before it comes from the play times seek_watch keeps
+# while a video plays (CHAPTER_SAMPLE apart, the last CHAPTER_KEEP of them).
+CHAPTER_SAMPLE = 0.25
+CHAPTER_KEEP = 12
+# a sample is from before the jump when the time now is this far from where it would have got to
+CHAPTER_GAP = 1.5
+
+
+def chapter_origin(samples, now, playtime):
+    """The play time before a chapter jump that landed at PLAYTIME at NOW: the newest of SAMPLES
+    ((wall time, play time), oldest first) that the video at PLAYTIME does not go on from. None
+    when every sample does (a jump too short to tell, or no samples)."""
+    for wall, before in reversed(samples):
+        if abs(playtime - before) > CHAPTER_GAP and abs(playtime - (before + now - wall)) > CHAPTER_GAP:
+            return before
+    return None
+
+
+def _ms_time(ms):
+    """A JSON-RPC time object of MS milliseconds (all parts negative for a negative MS)."""
+    sign, ms = (-1 if ms < 0 else 1), int(round(abs(ms)))
+    return {'hours': sign * (ms // 3600000), 'minutes': sign * (ms // 60000 % 60),
+            'seconds': sign * (ms // 1000 % 60), 'milliseconds': sign * (ms % 1000)}
+
+
+def chapter_seek(origin, playtime):
+    """The Player.OnSeek data of a chapter jump from ORIGIN to PLAYTIME (seconds)."""
+    return {'player': {'time': _ms_time(playtime * 1000), 'seekoffset': _ms_time((playtime - origin) * 1000)}}
+
+
 def seek_watch(monitor, stop):
-    """The service's thread for seek_tick: idle unless undo is armed."""
+    """The service's thread for seek_tick, and for chapter jumps: it keeps play times while a
+    video plays and turns onPlayBackSeekChapter into a seek (on_seek)."""
+    import collections
     import xbmc
     home = _home()
-    player = xbmc.Player()
     ctl = RewindKodi()
+    samples = collections.deque(maxlen=CHAPTER_KEEP)
+    # Kodi 22's bindings make an xbmc.Player subclass' attributes read-only: the jump lives here
+    jumped = []
+
+    class Player(xbmc.Player):
+        # called on this thread, in its waits
+        def onPlayBackSeekChapter(self, chapter):
+            jumped.append(chapter)
+
+        def onAVStarted(self):
+            samples.clear()
+
+    player = Player()
+    last = 0.0
     while not stop.is_set() and not monitor.waitForAbort(0.05):
+        now = _now()
+        if jumped:
+            del jumped[:]
+            try:
+                playtime = player.getTime()
+            except RuntimeError:
+                playtime = None
+            origin = chapter_origin(list(samples), now, playtime) if playtime is not None else None
+            samples.clear()
+            if origin is not None:
+                xbmc.log('nightcity: chapter jump {:.1f} s -> {:.1f} s'.format(origin, playtime), xbmc.LOGINFO)
+                on_seek(home, chapter_seek(origin, playtime))
+        if now - last >= CHAPTER_SAMPLE:
+            last = now
+            try:
+                if xbmc.getCondVisibility('Player.HasVideo'):
+                    samples.append((now, player.getTime()))
+                else:
+                    samples.clear()
+            except RuntimeError:  # nothing plays
+                samples.clear()
         undo, run = bool(home.getProperty('nc.undo.time')), rewind_active()
         if not undo and not run:
             continue
@@ -5192,14 +5274,7 @@ def service(*first):
                     seek = json.loads(data)
                 except ValueError:
                     seek = None
-                now = _now()
-                undoing = bool(SEEK_UNDO['undoing']) and now - SEEK_UNDO['undoing'] < 2
-                try:
-                    rewind_seek(seek, now, undoing, RewindKodi())
-                except Exception as e:  # seek_notice must still run
-                    xbmc.log('nightcity: rewind failed: {!r}'.format(e), xbmc.LOGERROR)
-                if seek is not None:
-                    seek_notice(home, seek, now, seek_undo_secs())
+                on_seek(home, seek)
             if method == 'Other.segments':
                 segments_accept(home, sender)
             if sender == 'xbmc' and method in LIBRARY_CHANGES and not stop.is_set():

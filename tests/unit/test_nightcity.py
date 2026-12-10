@@ -4069,6 +4069,32 @@ def test_seek_notice_arms_at_once_and_waits_for_the_video(seek_state):
     assert home.props['nc.undo.n'] == '1' and 'nc.undo.wait' not in home.props
 
 
+def test_chapter_origin_is_the_last_time_before_the_jump():
+    """Kodi says no Player.OnSeek for a chapter jump: the point before it is the newest kept play
+    time the video at the chapter does not go on from, also when a sample after the jump came first."""
+    samples = [(100.0, 30.0), (100.25, 30.25), (100.5, 30.5), (100.75, 40.0)]  # jumped at ~100.6
+    assert nightcity.chapter_origin(samples, 100.8, 40.05) == 30.5
+    # backwards, paused: the times stand still
+    assert nightcity.chapter_origin([(100.0, 30.0), (100.25, 30.0)], 100.5, 20.0) == 30.0
+
+
+def test_chapter_origin_none_without_a_jump_to_tell():
+    assert nightcity.chapter_origin([], 100.0, 40.0) is None
+    # the video just went on: nothing to undo
+    assert nightcity.chapter_origin([(100.0, 30.0), (100.25, 30.25)], 100.5, 30.5) is None
+    # a chapter a second away: too short to tell from playing on
+    assert nightcity.chapter_origin([(100.0, 39.0)], 100.25, 40.0) is None
+
+
+def test_chapter_jump_arms_undo_like_a_seek(seek_state):
+    home = FakeHome()
+    nightcity.seek_notice(home, nightcity.chapter_seek(30.5, 40.0), 100.0)
+    assert home.props['nc.undo.time'] == '30.500' and home.props['nc.undo.wait'] == '1'
+    back = nightcity.chapter_seek(30.5, 20.0)
+    assert nightcity._time_ms(back['player']['seekoffset']) == -10500
+    assert nightcity._time_ms(back['player']['time']) == 20000
+
+
 def test_a_run_of_jumps_keeps_its_start_and_restarts_the_countdown(seek_state):
     home = FakeHome()
     nightcity.seek_notice(home, _seek(754000, 600000), 100.0)
