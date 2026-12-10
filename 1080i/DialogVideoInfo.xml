@@ -255,11 +255,11 @@
                 <top>126</top>
                 <visible>$EXP[InfoPosterBig]</visible>
                 <!-- the centre is the poster's top left corner, in the group's coordinates -->
-                <animation effect="zoom" end="50" center="64,126" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
+                <animation effect="zoom" end="60.4167" center="64,126" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
                 <include content="CutCard">
-                    <param name="width" value="580"/>
-                    <param name="height" value="870"/>
-                    <param name="mask" value="ui/mask_580x870.png"/>
+                    <param name="width" value="480"/>
+                    <param name="height" value="720"/>
+                    <param name="mask" value="ui/mask_480x720.png"/>
                     <param name="image" value="$INFO[ListItem.Art(poster)]"/>
                     <param name="fadetime" value="400"/>
                     <param name="item" value="ListItem"/>
@@ -291,10 +291,10 @@
                     <param name="endsown" value="$EXP[InfoOwnItem]"/>
                     <param name="endsownitem" value="Container(9003).ListItem"/>
                     <!-- up to the details on the right -->
-                    <param name="ratingswidth" value="990"/>
-                    <param name="titlewidth" value="960"/>
+                    <param name="ratingswidth" value="1090"/>
+                    <param name="titlewidth" value="1060"/>
                     <param name="titlefont" value="font_title"/>
-                    <param name="plotwidth" value="936"/>
+                    <param name="plotwidth" value="1036"/>
                 </include>
                 <!-- the logo beside the large poster: 720 by 180 instead of 760 by 100 (owner
                      2026-12-10, it got lost next to the poster), the same in both states. A wide
@@ -303,7 +303,7 @@
                 <control type="image" id="9055">
                     <left>394</left>
                     <top>InfoPosterLogoTop</top>
-                    <width>720</width>
+                    <width>820</width>
                     <height>InfoPosterLogoHeight</height>
                     <aspectratio aligny="bottom" align="left">keep</aspectratio>
                     <fadetime>400</fadetime>
@@ -317,7 +317,7 @@
                 <control type="textbox" id="9054">
                     <left>394</left>
                     <top>436</top>
-                    <width>936</width>
+                    <width>1036</width>
                     <height>InfoPosterPlotHeight</height>
                     <font>font_body</font>
                     <textcolor>text_dim</textcolor>
@@ -348,9 +348,9 @@
                     <param name="more" value="$EXP[InfoPosterBig] + Container(9054).HasNext"/>
                     <param name="item" value="ListItem"/>
                     <param name="hintleft" value="394"/>
-                    <param name="hintwidth" value="960"/>
+                    <param name="hintwidth" value="1060"/>
                     <param name="texttop" value="436"/>
-                    <param name="moreleft" value="1334"/>
+                    <param name="moreleft" value="1434"/>
                     <param name="moretop" value="559"/>
                 </include>
                 <include content="PlotHints">
@@ -358,9 +358,9 @@
                     <param name="more" value="$EXP[InfoOwnHead] + !$EXP[InfoPosterBig] + Container(9050).HasNext"/>
                     <param name="item" value="ListItem"/>
                     <param name="hintleft" value="394"/>
-                    <param name="hintwidth" value="960"/>
+                    <param name="hintwidth" value="1060"/>
                     <param name="texttop" value="367"/>
-                    <param name="moreleft" value="1334"/>
+                    <param name="moreleft" value="1434"/>
                     <param name="moretop" value="451"/>
                 </include>
             </control>
