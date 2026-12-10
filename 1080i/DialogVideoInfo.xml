@@ -133,7 +133,7 @@
                 <height>1080</height>
                 <aspectratio>scale</aspectratio>
                 <fadetime>300</fadetime>
-                <texture colordiffuse="D8FFFFFF" background="true">$INFO[ListItem.Art(fanart)]</texture>
+                <texture colordiffuse="B8FFFFFF" background="true">$INFO[ListItem.Art(fanart)]</texture>
             </control>
             <control type="image">
                 <left>0</left>
@@ -145,9 +145,16 @@
             <control type="image">
                 <left>0</left>
                 <top>0</top>
+                <width>1920</width>
+                <height>220</height>
+                <texture colordiffuse="90000000">ui/fade_t.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
                 <width>1500</width>
                 <height>1080</height>
-                <texture flipx="true" colordiffuse="A0000000">ui/fade_r.png</texture>
+                <texture flipx="true" colordiffuse="C8000000">ui/fade_r.png</texture>
             </control>
         </control>
         <include>LookInfoFade</include>
