@@ -146,7 +146,7 @@
                 <left>0</left>
                 <top>0</top>
                 <width>1920</width>
-                <height>220</height>
+                <height>540</height>
                 <texture colordiffuse="90000000">ui/fade_t.png</texture>
             </control>
             <control type="image">
