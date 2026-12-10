@@ -22,8 +22,9 @@ DOTS = 24  # px right of the text for the three dots
 # page kind: (its textbox, info prefix of the text, condition of that head)
 PLOTS = {
     'movie': ('9050', 'ListItem', '$EXP[InfoOwnHead] + !$EXP[InfoPosterBig]'),
-    # a movie's or show's beside the large poster: five lines (test_info_poster.py)
-    'poster': ('9054', 'ListItem', '$EXP[InfoPosterBig]'),
+    # a movie's or show's beside the large poster: eight lines, on the credits four (test_info_poster.py)
+    'poster top': ('9047', 'ListItem', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]'),
+    'poster': ('9054', 'ListItem', '$EXP[InfoPosterBig] + $EXP[InfoPosterDown]'),
     'episode': ('9051', 'Container(5100).ListItem', EPISODE),
     'person': ('9052', 'ListItem', PERSON),
 }
@@ -75,7 +76,7 @@ def test_each_head_names_its_text(info_page, kind):
     textbox = info_page.controls[box]
     assert textbox.get('type') == 'textbox'
     # a show's tag line (Kodi 22) opens the movie or show head's plot
-    prefix = '$VAR[InfoShowTagline]' if kind in ('movie', 'poster') else ''
+    prefix = '$VAR[InfoShowTagline]' if kind in ('movie', 'poster', 'poster top') else ''
     assert textbox.findtext('label') == prefix + '$INFO[{}.Plot]'.format(item)
 
 
