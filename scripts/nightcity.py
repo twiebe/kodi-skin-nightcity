@@ -4733,8 +4733,9 @@ def _plugin_filter_apply(groups, base, choice, bar):
 
 
 def plugin_filter():
-    """The library's filter dialog for a plugin's list (MyVideoNav.xml): every change asks the
-    plugin for its folder anew, behind the dialog."""
+    """The library's filter dialog for a plugin's list (MyVideoNav.xml). The plugin's folder is
+    asked for once, when the dialog closes: each update is a step of Kodi's history (never
+    replace, docs/plugin-filter.md), so one Back undoes one visit of the dialog."""
     import xbmc
     groups, base, choice, values = _container_filter()
     if not groups or not base:
@@ -4744,10 +4745,13 @@ def plugin_filter():
     _home().setProperty('nc.select.groups', '1')
     lists = {g: (lambda g=g: values[g]) for g in LIB_FILTER_FREE}
     try:
-        _filter_dialogs(groups, choice, text, lists, lambda c: _plugin_filter_apply(groups, base, c, 'video_bar'))
+        chosen, before = [], plugin_filter_query(groups, choice)
+        _filter_dialogs(groups, choice, text, lists, chosen.append)
     finally:
         for prop in ('nc.select.ok', 'nc.select.groups', 'nc.select.clear', 'nc.select.cleared'):
             _home().clearProperty(prop)
+    if chosen and plugin_filter_query(groups, chosen[-1]) != before:
+        _plugin_filter_apply(groups, base, chosen[-1], 'video_bar')
 
 
 LIB_LAYOUT_WAIT = 0.1  # s: the window draws once without a layout that holds
