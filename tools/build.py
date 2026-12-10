@@ -33,7 +33,7 @@ def unused_fonts(root=ROOT):
 
 
 def prerelease(addon_id, version, out_dir):
-    major, minor, patch = version.split('.')
+    major, minor, patch = version.split('.')[:3]
     nxt = '{}.{}.{}'.format(major, minor, int(patch) + 1)
     pattern = re.compile(re.escape('{}-{}~beta'.format(addon_id, nxt)) + r'(\d+)\.zip$')
     taken = [int(m.group(1)) for m in (pattern.match(p.name) for p in out_dir.iterdir()) if m]
