@@ -208,6 +208,8 @@ OFFSET = {('DialogVideoInfo.xml', '5190'): 629}
 FOCUS = re.compile(r'HasFocus|System\.CurrentControl|Container\.HasFocus')
 # the hints that show the keys of the focused row (DESIGN.md: an exception, open for now)
 FOCUSED_ROW = {('DialogVideoInfo.xml', '5190'),
+               # the info page's buttons over its large poster: the credits below are out of sight
+               ('DialogVideoInfo.xml', '9056'),
                # Home's footer while the focus is in the top line, OK on the movies and shows tabs
                ('Home.xml', '9195'),
                # the OSD's footer names OK on subtitles, audio and video, the full settings

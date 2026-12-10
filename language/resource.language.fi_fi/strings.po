@@ -1710,3 +1710,7 @@ msgstr "Pois: jo käytössä olevat muut tekstitykset, kuten pakotetut, pysyvät
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Kuten asetuksissa"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "pääosissa"

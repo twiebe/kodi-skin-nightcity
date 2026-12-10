@@ -1710,3 +1710,7 @@ msgstr "オフ: 強制字幕など、すでに表示中の他の字幕は、後�
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "設定に従う"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "主演"

@@ -1710,3 +1710,7 @@ msgstr "Uit: andere ondertitels die al aan staan, zoals geforceerde, blijven na 
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Zoals ingesteld"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "hoofdrollen"

@@ -1710,3 +1710,7 @@ msgstr "Išjungta: jau įjungti kiti subtitrai, pavyzdžiui, priverstiniai, po �
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Kaip nustatymuose"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "vaidina"

@@ -1710,3 +1710,7 @@ msgstr "Isklj.: drugi titlovi koji su već uključeni, npr. prisilni, ostaju kak
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Prema postavkama"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "glavne uloge"

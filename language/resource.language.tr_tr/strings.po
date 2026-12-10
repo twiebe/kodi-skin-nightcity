@@ -1710,3 +1710,7 @@ msgstr "Kapalı: zorunlu altyazılar gibi zaten açık olan diğer altyazılar, 
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Ayarlardaki gibi"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "başrollerde"

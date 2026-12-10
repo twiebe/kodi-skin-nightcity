@@ -29,7 +29,8 @@ def test_the_icon_line_has_the_height_of_a_text_line():
     inc = next(i for i in parse(ROOT / '1080i' / 'Includes_Info.xml').iter('include')
                if i.get('name') == 'InfoDetailIcon')
     group = inc.find('definition/control')
-    assert (group.findtext('width'), group.findtext('height')) == ('456', '40')
+    width = next(p.get('default') for p in inc.findall('param') if p.get('name') == 'width')
+    assert (group.findtext('width'), width, group.findtext('height')) == ('$PARAM[width]', '456', '40')
     image = group.find("control[@type='image']")
     assert image.findtext('texture') == '$INFO[$PARAM[icon]]' and image.findtext('aspectratio') == 'keep'
 
@@ -37,7 +38,8 @@ def test_the_icon_line_has_the_height_of_a_text_line():
 def _hero_body(head_visible):
     for group in _info().iter('control'):
         if group.findtext('visible') == head_visible:
-            inc = group.find("include[@content='HeroBody']")
+            # the head's text may stand in a group of its own (InfoPosterSlide)
+            inc = group.find(".//include[@content='HeroBody']")
             if inc is not None:
                 return group, dict((p.get('name'), p.get('value')) for p in inc.iter('param'))
 

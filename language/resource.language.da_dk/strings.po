@@ -1710,3 +1710,7 @@ msgstr "Fra: andre undertekster, der allerede er slået til, f.eks. tvungne, for
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Som indstillet"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "hovedroller"

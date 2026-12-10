@@ -10,6 +10,8 @@
      only shows when TMDb has no cast.
      There is no control 5, so Kodi leaves the visibility of 4 and 50 to the skin. -->
 <window>
+    <!-- fades in over the page it was opened from and out to it (InfoWindowFade) -->
+    <include>InfoWindowFade</include>
     <!-- the item of this page, for the way back from the settings opened over it (SettingsFromInfo) -->
     <onload>SetProperty(nc.info.item,"$INFO[ListItem.DBType]|$INFO[ListItem.DBID]",home)</onload>
     <!-- the button row: its first visible button (a person page has no play button) -->
@@ -75,9 +77,12 @@
          page loads its lists before its onload runs, so the list would start TMDb Helper with
          empty ids next to the page's own plugin lists (two at once crash Kodi) -->
     <onunload>ClearProperty(nc.info.more,home)</onunload>
+    <onunload>ClearProperty(nc.info.down,home)</onunload>
     <onunload>ClearProperty(nc.info.more.load,home)</onunload>
     <onload condition="String.IsEqual(ListItem.DBType,episode)">NotifyAll(nightcity,info_select)</onload>
     <!-- reopened on the way back in a chain: the tab and the item it was left from -->
+    <onload>ClearProperty(nc.info.down,home)</onload>
+    <onload condition="$EXP[InfoPosterBig] + $EXP[InfoPosterReturn]">SetProperty(nc.info.down,1,home)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEqual(Window(Home).Property(TMDbHelper.Position),Window(Home).Property(nc.ret.top))">SetFocus(9098)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))">NotifyAll(nightcity,info_back)</onload>
     <controls>
@@ -141,6 +146,13 @@
             <param name="id" value="9057"/>
             <param name="label" value="$VAR[HintDownOpen]"/>
             <param name="visible" value="Control.HasFocus(5500) | Control.HasFocus(5510)"/>
+        </include>
+
+        <!-- Down from the buttons to the credits, while the large poster keeps them out of sight -->
+        <include content="LevelHint">
+            <param name="id" value="9056"/>
+            <param name="label" value="$LOCALIZE[31124] &amp; $LOCALIZE[31300]"/>
+            <param name="visible" value="$EXP[InfoPosterBig] + ControlGroup(9000).HasFocus + [Control.IsVisible(5403) | Control.IsVisible(5401)]"/>
         </include>
 
         <!-- head: episode (follows the episode list), cast on the right -->
@@ -217,7 +229,11 @@
             </control>
         </control>
 
-        <!-- head: movie or show, or an add-on's episode alone (InfoOwnHead), details on the right -->
+        <!-- head: movie or show, or an add-on's episode alone (InfoOwnHead), details on the right.
+             A movie or show with a poster (InfoPosterBig): the poster twice as large, the text
+             right of it, the details under the buttons, the credits out of sight; Down onto the
+             credits (InfoPosterDown) zooms the poster back to 290 by 435 and moves the text with it,
+             to the head above. One poster control that zooms: no second texture, no double image. -->
         <control type="group">
             <visible>$EXP[InfoOwnHead]</visible>
             <!-- a music video: its 16:9 thumb at the top of the poster's column -->
@@ -234,53 +250,120 @@
                     <param name="image" value="$INFO[ListItem.Art(thumb)]"/>
                 </include>
             </control>
-            <include content="HeroBody">
-                <param name="item" value="ListItem"/>
-                <param name="kicker" value="$VAR[InfoOwnKicker]"/>
-                <param name="poster" value="!String.IsEqual(ListItem.DBType,musicvideo)"/>
-                <param name="tmdb" value="true"/>
-                <param name="titleid" value="9030"/>
-                <param name="kickerid" value="9027"/>
-                <!-- the genre is the kicker already -->
-                <param name="tech" value="true"/>
-                <param name="techlabel" value="$VAR[ItemResolution]$VAR[ItemHdr, ,]"/>
-                <param name="audiolabel" value="$VAR[ItemAudio]"/>
-                <param name="ratingid" value="9046"/>
-                <param name="plotid" value="9050"/>
-                <param name="plotprefix" value="$VAR[InfoShowTagline]"/>
-                <param name="endsown" value="$EXP[InfoOwnItem]"/>
-                <param name="endsownitem" value="Container(9003).ListItem"/>
-                <!-- up to the details on the right -->
-                <param name="ratingswidth" value="990"/>
-                <param name="titlewidth" value="960"/>
-                <param name="titlefont" value="font_title"/>
-                <param name="plotwidth" value="936"/>
-            </include>
-            <!-- a movie's from its own list (InfoOwnItem), the page's item until that loaded -->
-            <include content="ProgressLine">
-                <param name="left" value="394"/>
-                <param name="top" value="579"/>
-                <param name="width" value="420"/>
-                <param name="info" value="Container(9003).ListItem.PercentPlayed"/>
-                <param name="visible" value="$EXP[InfoOwnItem] + Container(9003).ListItem.IsResumable"/>
-            </include>
-            <include content="ProgressLine">
-                <param name="left" value="394"/>
-                <param name="top" value="579"/>
-                <param name="width" value="420"/>
-                <param name="info" value="ListItem.PercentPlayed"/>
-                <param name="visible" value="!$EXP[InfoOwnItem] + ListItem.IsResumable"/>
-            </include>
-            <include content="PlotHints">
-                <param name="visible" value="$EXP[InfoOwnHead]"/>
-                <param name="more" value="$EXP[InfoOwnHead] + Container(9050).HasNext"/>
-                <param name="item" value="ListItem"/>
-                <param name="hintleft" value="394"/>
-                <param name="hintwidth" value="960"/>
-                <param name="texttop" value="367"/>
-                <param name="moreleft" value="1334"/>
-                <param name="moretop" value="451"/>
-            </include>
+            <control type="group">
+                <left>64</left>
+                <top>126</top>
+                <visible>$EXP[InfoPosterBig]</visible>
+                <!-- the centre is the poster's top left corner, in the group's coordinates -->
+                <animation effect="zoom" end="50" center="64,126" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
+                <include content="CutCard">
+                    <param name="width" value="580"/>
+                    <param name="height" value="870"/>
+                    <param name="mask" value="ui/mask_580x870.png"/>
+                    <param name="image" value="$INFO[ListItem.Art(poster)]"/>
+                    <param name="fadetime" value="400"/>
+                    <param name="item" value="ListItem"/>
+                </include>
+            </control>
+            <!-- the text, its progress line and hints: right of the large poster, over 290 -->
+            <control type="group">
+                <include>InfoPosterSlide</include>
+                <include content="HeroBody">
+                    <param name="item" value="ListItem"/>
+                    <param name="kicker" value="$VAR[InfoOwnKicker]"/>
+                    <param name="tmdb" value="true"/>
+                    <param name="titleid" value="9030"/>
+                    <param name="kickerid" value="9027"/>
+                    <!-- the large poster stands in for it (above) -->
+                    <param name="poster" value="!String.IsEqual(ListItem.DBType,musicvideo) + !$EXP[InfoPosterBig]"/>
+                    <!-- the genre is the kicker already -->
+                    <param name="tech" value="true"/>
+                    <param name="techlabel" value="$VAR[ItemResolution]$VAR[ItemHdr, ,]"/>
+                    <param name="audiolabel" value="$VAR[ItemAudio]"/>
+                    <param name="ratingid" value="9046"/>
+                    <param name="plotid" value="9050"/>
+                    <param name="plotprefix" value="$VAR[InfoShowTagline]"/>
+                    <!-- beside the large poster: a larger logo, everything under it lower and the
+                         plot in a box of four lines (below) -->
+                    <param name="plotvisible" value="!$EXP[InfoPosterBig]"/>
+                    <param name="logovisible" value="!$EXP[InfoPosterBig]"/>
+                    <param name="drop" value="InfoPosterHeadDrop"/>
+                    <param name="endsown" value="$EXP[InfoOwnItem]"/>
+                    <param name="endsownitem" value="Container(9003).ListItem"/>
+                    <!-- up to the details on the right -->
+                    <param name="ratingswidth" value="990"/>
+                    <param name="titlewidth" value="960"/>
+                    <param name="titlefont" value="font_title"/>
+                    <param name="plotwidth" value="936"/>
+                </include>
+                <!-- the logo beside the large poster: 720 by 180 instead of 760 by 100 (owner
+                     2026-12-10, it got lost next to the poster), the same in both states. A wide
+                     logo is held by the width, a tall one by the height; on the box's bottom
+                     left like the small one. -->
+                <control type="image" id="9055">
+                    <left>394</left>
+                    <top>InfoPosterLogoTop</top>
+                    <width>720</width>
+                    <height>InfoPosterLogoHeight</height>
+                    <aspectratio aligny="bottom" align="left">keep</aspectratio>
+                    <fadetime>400</fadetime>
+                    <texture colordiffuse="$VAR[ArtTint]" background="true" mipmap="true">$INFO[ListItem.Art(clearlogo)]</texture>
+                    <visible>$EXP[InfoPosterBig] + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                </control>
+                <!-- the plot beside the large poster: four lines under the larger logo, the same
+                     in both states, so it never reflows while the poster zooms; the buttons
+                     stand under them (InfoPosterSlideDown), on the credits the buttons are gone
+                     and the lines end above the credits (629) -->
+                <control type="textbox" id="9054">
+                    <left>394</left>
+                    <top>436</top>
+                    <width>936</width>
+                    <height>InfoPosterPlotHeight</height>
+                    <font>font_body</font>
+                    <textcolor>text_dim</textcolor>
+                    <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
+                    <visible>$EXP[InfoPosterBig]</visible>
+                </control>
+                <!-- a movie's from its own list (InfoOwnItem), the page's item until that loaded;
+                     beside the large poster under its buttons, on the credits under the plot -->
+                <control type="group">
+                    <include>InfoPosterDrop</include>
+                    <include content="ProgressLine">
+                        <param name="left" value="394"/>
+                        <param name="top" value="579"/>
+                        <param name="width" value="420"/>
+                        <param name="info" value="Container(9003).ListItem.PercentPlayed"/>
+                        <param name="visible" value="$EXP[InfoOwnItem] + Container(9003).ListItem.IsResumable"/>
+                    </include>
+                    <include content="ProgressLine">
+                        <param name="left" value="394"/>
+                        <param name="top" value="579"/>
+                        <param name="width" value="420"/>
+                        <param name="info" value="ListItem.PercentPlayed"/>
+                        <param name="visible" value="!$EXP[InfoOwnItem] + ListItem.IsResumable"/>
+                    </include>
+                </control>
+                <include content="PlotHints">
+                    <param name="visible" value="$EXP[InfoPosterBig]"/>
+                    <param name="more" value="$EXP[InfoPosterBig] + Container(9054).HasNext"/>
+                    <param name="item" value="ListItem"/>
+                    <param name="hintleft" value="394"/>
+                    <param name="hintwidth" value="960"/>
+                    <param name="texttop" value="436"/>
+                    <param name="moreleft" value="1334"/>
+                    <param name="moretop" value="559"/>
+                </include>
+                <include content="PlotHints">
+                    <param name="visible" value="$EXP[InfoOwnHead] + !$EXP[InfoPosterBig]"/>
+                    <param name="more" value="$EXP[InfoOwnHead] + !$EXP[InfoPosterBig] + Container(9050).HasNext"/>
+                    <param name="item" value="ListItem"/>
+                    <param name="hintleft" value="394"/>
+                    <param name="hintwidth" value="960"/>
+                    <param name="texttop" value="367"/>
+                    <param name="moreleft" value="1334"/>
+                    <param name="moretop" value="451"/>
+                </include>
+            </control>
             <control type="grouplist">
                 <left>1400</left>
                 <top>116</top>
@@ -288,6 +371,7 @@
                 <height>440</height>
                 <orientation>vertical</orientation>
                 <itemgap>4</itemgap>
+                <visible>!$EXP[InfoPosterBig]</visible>
                 <include content="InfoDetail">
                     <param name="key" value="$LOCALIZE[31126]"/>
                     <param name="value" value="ListItem.Director"/>
@@ -340,6 +424,9 @@
                     <param name="visible" value="String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Revenue),$0) + [[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)] | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]]"/>
                 </include>
             </control>
+            <!-- the details under the buttons while the poster is large, on the poster's bottom;
+                 they go on Down with the buttons -->
+            <include>InfoPosterDetails</include>
         </control>
 
         <!-- head: person (TMDb), photo, birth, number of credits, biography -->
@@ -440,6 +527,9 @@
             <ondown condition="!String.IsEqual(ListItem.Property(tmdb_type),person) + !Control.IsVisible(5403)">50</ondown>
             <!-- an episode has no poster: the buttons sit under its text at the left margin -->
             <animation effect="slide" end="-330,0" time="0" condition="$EXP[InfoEpisodeLists]">Conditional</animation>
+            <!-- under the text right of a large poster; gone on the credits -->
+            <include>InfoPosterSlideDown</include>
+            <include>InfoPosterFade</include>
             <!-- No way-back button: Up from this row leaves the page, and the hint in the middle
                  of the path line names where to (9059, HintInfoBack). Only where the row would
                  be empty is there one, so something takes the focus: a person page without a
@@ -581,6 +671,7 @@
             <top>497</top>
             <width>96</width>
             <height>54</height>
+            <include>InfoPosterSlideDown</include>
             <visible>!String.IsEmpty(Window(Home).Property(nc.info.more.load))</visible>
             <onup>9005</onup>
             <ondown>9005</ondown>
@@ -601,6 +692,7 @@
             <orientation>vertical</orientation>
             <itemgap>0</itemgap>
             <scrolltime tween="quadratic">200</scrolltime>
+            <include>InfoPosterCredits</include>
             <!-- season tabs and episodes, the cast and crew of the selected episode below -->
             <control type="group" id="5199">
                 <height>468</height>

@@ -1,6 +1,192 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Building blocks of the info page (DialogVideoInfo.xml) -->
 <includes>
+    <!-- The large poster of a movie's or show's page (InfoPosterBig) and the way down to its
+         credits (InfoPosterDown): the poster zooms to half, the text moves left with it by the
+         poster's lost width, the buttons and the details fade out in the first half, the credits
+         come up from under the screen. -->
+    <constant name="InfoPosterTime">300</constant>
+    <include name="InfoPosterSlide">
+        <animation effect="slide" end="290,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+    </include>
+    <!-- The head beside the large poster, the same in both states (owner 2026-12-10): the logo
+         720 by 180 from 150 to 330 (the other pages' is 760 by 100 from 161 to 261), so the
+         title without a logo, the tags, the ratings and the plot stand 69 lower
+         (InfoPosterHeadDrop) and the plot has four lines (9054), 436 to 592, above the credits
+         at 629. The buttons and the progress line stand under the plot: 108 lower than on the
+         other pages; on the credits the buttons are gone and the progress line sits under the
+         plot, 20 lower. -->
+    <constant name="InfoPosterLogoTop">150</constant>
+    <constant name="InfoPosterLogoHeight">180</constant>
+    <constant name="InfoPosterPlotHeight">156</constant>
+    <include name="InfoPosterHeadDrop">
+        <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
+    </include>
+    <include name="InfoPosterSlideDown">
+        <animation effect="slide" end="290,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+    </include>
+    <include name="InfoPosterDrop">
+        <animation effect="slide" end="0,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="0,20" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
+    </include>
+    <!-- Overview to detail and back (owner 2026-12-10, the cut was hard next to the large
+         poster): an info page fades in over the page it was opened from and fades out to it.
+         Kodi draws a dialog over its window, so this is a crossfade; the backdrop is mostly the
+         same picture on both. Closing a dialog runs its close animation before it unloads, so
+         nothing on the page changes while it fades (CLAUDE.md, Fades). Not between the pages of
+         a TMDb chain, which lie over TMDb Helper's window: its background would show between
+         them. Not over a playing video. A page replaced by script closes forced, without it. -->
+    <constant name="InfoOpenTime">180</constant>
+    <constant name="InfoCloseTime">150</constant>
+    <include name="InfoWindowFade">
+        <animation effect="fade" start="0" end="100" time="InfoOpenTime" condition="$EXP[InfoFades]">WindowOpen</animation>
+        <animation effect="fade" start="100" end="0" time="InfoCloseTime" condition="$EXP[InfoFades]">WindowClose</animation>
+    </include>
+    <include name="InfoPosterFade">
+        <animation effect="fade" start="100" end="0" time="150" condition="$EXP[InfoPosterDown]">Conditional</animation>
+    </include>
+    <!-- the credits while the large poster stands: out of sight under the screen, still there for
+         the keys (Down from the buttons goes into them as on every page) -->
+    <include name="InfoPosterCredits">
+        <animation effect="fade" start="100" end="0" time="150" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="0,160" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+    </include>
+    <!-- The details under the buttons while the poster is large: director, writer, studio and
+         country on the left, age rating, budget and box office on the right, the first three of
+         the cast across both under them (InfoStarring). From the text's left edge (684) to the
+         right margin, standing on the poster's bottom (996): a vertical grouplist aligned right
+         stacks from its bottom, so do the columns, a missing line leaves no gap over the cast. Owner 2026-12-09: the block sat tight under the buttons; on the
+         poster's bottom it shares that edge, centred between buttons and poster it floated. -->
+    <include name="InfoPosterDetails">
+        <definition>
+            <control type="grouplist">
+                <left>684</left>
+                <top>695</top>
+                <width>1172</width>
+                <height>301</height>
+                <orientation>vertical</orientation>
+                <align>right</align>
+                <itemgap>4</itemgap>
+                <visible>$EXP[InfoPosterBig]</visible>
+                <include>InfoPosterFade</include>
+                <control type="group">
+                    <width>1172</width>
+                    <height>172</height>
+                    <control type="grouplist">
+                        <width>600</width>
+                        <height>172</height>
+                        <orientation>vertical</orientation>
+                        <align>right</align>
+                        <itemgap>4</itemgap>
+                        <include content="InfoDetail">
+                            <param name="key" value="$LOCALIZE[31126]"/>
+                            <param name="value" value="ListItem.Director"/>
+                            <param name="width" value="600"/>
+                            <param name="keywidth" value="200"/>
+                            <param name="valuewidth" value="400"/>
+                        </include>
+                        <include content="InfoDetail">
+                            <param name="key" value="$LOCALIZE[31127]"/>
+                            <param name="value" value="ListItem.Writer"/>
+                            <param name="width" value="600"/>
+                            <param name="keywidth" value="200"/>
+                            <param name="valuewidth" value="400"/>
+                        </include>
+                        <include content="InfoDetail">
+                            <param name="key" value="$LOCALIZE[31128]"/>
+                            <param name="value" value="ListItem.Studio"/>
+                            <param name="width" value="600"/>
+                            <param name="keywidth" value="200"/>
+                            <param name="valuewidth" value="400"/>
+                        </include>
+                        <include content="InfoDetail">
+                            <param name="key" value="$LOCALIZE[31129]"/>
+                            <param name="value" value="ListItem.Country"/>
+                            <param name="width" value="600"/>
+                            <param name="keywidth" value="200"/>
+                            <param name="valuewidth" value="400"/>
+                        </include>
+                    </control>
+                    <control type="grouplist">
+                        <left>640</left>
+                        <width>532</width>
+                        <height>172</height>
+                        <orientation>vertical</orientation>
+                        <align>right</align>
+                        <itemgap>4</itemgap>
+                        <include content="InfoDetail">
+                            <param name="key" value="$LOCALIZE[31136]"/>
+                            <param name="value" value="ListItem.Mpaa"/>
+                            <param name="visible" value="![$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)]"/>
+                            <param name="width" value="532"/>
+                            <param name="keywidth" value="200"/>
+                            <param name="valuewidth" value="332"/>
+                        </include>
+                        <include content="InfoDetailIcon">
+                            <param name="key" value="$LOCALIZE[31136]"/>
+                            <param name="icon" value="ListItem.ParentalRatingIcon"/>
+                            <param name="visible" value="$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)"/>
+                            <param name="width" value="532"/>
+                            <param name="keywidth" value="200"/>
+                        </include>
+                        <include content="InfoDetail">
+                            <param name="key" value="$LOCALIZE[31471]"/>
+                            <param name="value" value="ListItem.Property(budget)"/>
+                            <param name="visible" value="!String.IsEmpty(ListItem.Property(budget)) + !String.IsEqual(ListItem.Property(budget),$0)"/>
+                            <param name="width" value="532"/>
+                            <param name="keywidth" value="200"/>
+                            <param name="valuewidth" value="332"/>
+                        </include>
+                        <include content="InfoDetail">
+                            <param name="key" value="$LOCALIZE[31471]"/>
+                            <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Budget)"/>
+                            <param name="visible" value="String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0) + $EXP[InfoTmdbServiceItem]"/>
+                            <param name="width" value="532"/>
+                            <param name="keywidth" value="200"/>
+                            <param name="valuewidth" value="332"/>
+                        </include>
+                        <include content="InfoDetail">
+                            <param name="key" value="$LOCALIZE[31472]"/>
+                            <param name="value" value="ListItem.Property(revenue)"/>
+                            <param name="visible" value="!String.IsEmpty(ListItem.Property(revenue)) + !String.IsEqual(ListItem.Property(revenue),$0)"/>
+                            <param name="width" value="532"/>
+                            <param name="keywidth" value="200"/>
+                            <param name="valuewidth" value="332"/>
+                        </include>
+                        <include content="InfoDetail">
+                            <param name="key" value="$LOCALIZE[31472]"/>
+                            <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Revenue)"/>
+                            <param name="visible" value="String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Revenue),$0) + $EXP[InfoTmdbServiceItem]"/>
+                            <param name="width" value="532"/>
+                            <param name="keywidth" value="200"/>
+                            <param name="valuewidth" value="332"/>
+                        </include>
+                    </control>
+                </control>
+                <control type="group">
+                    <width>1172</width>
+                    <height>40</height>
+                    <visible>$EXP[InfoStarringShown]</visible>
+                    <control type="label">
+                        <width>200</width>
+                        <height>40</height>
+                        <font>font_caps_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>[UPPERCASE]$LOCALIZE[31828][/UPPERCASE]</label>
+                    </control>
+                    <control type="label" id="9048">
+                        <left>200</left>
+                        <width>972</width>
+                        <height>40</height>
+                        <font>font_small</font>
+                        <textcolor>text</textcolor>
+                        <label>$VAR[InfoStarring]</label>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
     <!-- One line of the details column on the right: key in muted caps, value beside it.
          Inside a vertical grouplist, so missing facts leave no gap. -->
     <include name="InfoDetail">
@@ -8,21 +194,25 @@
         <param name="value"/>
         <!-- more to hold than a value (a value of $0) -->
         <param name="visible" default="true"/>
+        <!-- the column of the details under the buttons is wider (InfoPosterBig) -->
+        <param name="width" default="456"/>
+        <param name="keywidth" default="150"/>
+        <param name="valuewidth" default="306"/>
         <definition>
             <control type="group">
-                <width>456</width>
+                <width>$PARAM[width]</width>
                 <height>40</height>
                 <visible>!String.IsEmpty($PARAM[value]) + $PARAM[visible]</visible>
                 <control type="label">
-                    <width>150</width>
+                    <width>$PARAM[keywidth]</width>
                     <height>40</height>
                     <font>font_caps_small</font>
                     <textcolor>text_mute</textcolor>
                     <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
                 </control>
                 <control type="label">
-                    <left>150</left>
-                    <width>306</width>
+                    <left>$PARAM[keywidth]</left>
+                    <width>$PARAM[valuewidth]</width>
                     <height>40</height>
                     <font>font_small</font>
                     <textcolor>text</textcolor>
@@ -38,20 +228,22 @@
         <param name="key"/>
         <param name="icon"/>
         <param name="visible" default="true"/>
+        <param name="width" default="456"/>
+        <param name="keywidth" default="150"/>
         <definition>
             <control type="group">
-                <width>456</width>
+                <width>$PARAM[width]</width>
                 <height>40</height>
                 <visible>!String.IsEmpty($PARAM[icon]) + $PARAM[visible]</visible>
                 <control type="label">
-                    <width>150</width>
+                    <width>$PARAM[keywidth]</width>
                     <height>40</height>
                     <font>font_caps_small</font>
                     <textcolor>text_mute</textcolor>
                     <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
                 </control>
                 <control type="image">
-                    <left>150</left>
+                    <left>$PARAM[keywidth]</left>
                     <top>4</top>
                     <width>96</width>
                     <height>32</height>
@@ -204,6 +396,30 @@
     <expression name="InfoForeignEpisode">String.IsEqual(ListItem.DBType,episode) + String.IsEmpty(ListItem.DBID) + String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))</expression>
     <expression name="InfoEpisodeLists">String.IsEqual(ListItem.DBType,episode) + !$EXP[InfoForeignEpisode]</expression>
     <expression name="InfoOwnHead">[!String.IsEqual(ListItem.DBType,episode) | [$EXP[InfoForeignEpisode] + !String.IsEmpty(Window(Home).Property(nc.info.own))]] + !String.IsEqual(ListItem.Property(tmdb_type),person)</expression>
+    <!-- A movie's or show's page with a poster: the poster stands large left of the text and the
+         details under the buttons; Down onto the credits (InfoPosterDown) brings back the head of
+         the other pages, the poster at 290 by 435, the text beside it, the credits under it. A
+         page without a poster keeps that head all along: a large card with its title only would
+         look empty. -->
+    <expression name="InfoPosterBig">$EXP[InfoOwnHead] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEmpty(ListItem.Art(poster))</expression>
+    <!-- an info page fades in and out (InfoWindowFade): not over a video, not in a chain nor as
+         one starts (nc.chain.claim: the page closes as TMDb Helper takes over, and the next page
+         must not load while this one still closes, test_info_lists_start_once_per_page) -->
+    <expression name="InfoFades">!Player.HasVideo + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim))</expression>
+    <!-- Back from a person to the credits it was opened from (owner 2026-12-10): the page opens
+         in the credits state, drawn so from its first frame, without the zoom. Kodi sets the
+         Conditional animations true at the window's start to their end at once; the focus is
+         still on the buttons then (defaultcontrol), so the start reads the chain's properties alone
+         (the onload's SetFocus(9098) asks the same; info_back moves nc.ret.top on at once), the
+         onload keeps it in nc.info.down until the focus is in the credits. Up to the buttons ends
+         it (nc_info_down, Timers.xml). -->
+    <expression name="InfoPosterReturn">!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + !String.IsEmpty(Window(Home).Property(nc.ret.top)) + String.IsEqual(Window(Home).Property(TMDbHelper.Position),Window(Home).Property(nc.ret.top))</expression>
+    <expression name="InfoPosterDown">$EXP[InfoPosterBig] + [ControlGroup(5400).HasFocus | $EXP[InfoPosterReturn] | [!ControlGroup(9000).HasFocus + !String.IsEmpty(Window(Home).Property(nc.info.down))]]</expression>
+    <expression name="InfoStarringTmdb">$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0) + !String.IsEqual(Window(Home).Property(nc.info.tab),crew)</expression>
+    <expression name="InfoStarringShown">Integer.IsGreater(Container(50).NumItems,0) | $EXP[InfoStarringTmdb]</expression>
+    <!-- TMDb Helper's service describes the page's item: a library movie by its id, else by its
+         title (it follows a moment late) -->
+    <expression name="InfoTmdbServiceItem">[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)] | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]</expression>
     <expression name="InfoOwnItem">String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID) + Integer.IsGreater(Container(9003).NumItems,0)</expression>
     <expression name="InfoResumable">[$EXP[InfoOwnItem] + Container(9003).ListItem.IsResumable] | [!$EXP[InfoOwnItem] + ListItem.IsResumable]</expression>
     <expression name="InfoPlaying">!String.IsEmpty(Window(Home).Property(nc.info.video)) + [[String.IsEqual(ListItem.DBType,movie) + [Player.HasVideo + !VideoPlayer.Content(livetv) + [[!String.IsEmpty(ListItem.FileNameAndPath) + String.IsEqual(ListItem.FileNameAndPath,Player.FileNameAndPath)] | [Integer.IsGreater(ListItem.DBID,0) + Integer.IsEqual(ListItem.DBID,VideoPlayer.DBID) + [[String.IsEqual(ListItem.DBType,movie) + VideoPlayer.Content(movies)] | [String.IsEqual(ListItem.DBType,episode) + VideoPlayer.Content(episodes)]] + !String.IsEmpty(ListItem.FileName) + String.IsEqual(ListItem.FileName,Player.Filename)] | [String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.themoviedb.helper/) + [[String.IsEqual(ListItem.DBType,movie) + VideoPlayer.Content(movies) + [[!String.IsEmpty(ListItem.IMDBNumber) + String.IsEqual(ListItem.IMDBNumber,VideoPlayer.IMDBNumber)] | [!String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(ListItem.UniqueID(tmdb),Window(Home).Property(TMDbHelper.Player.TMDb_ID))]]] | [String.IsEqual(ListItem.DBType,episode) + VideoPlayer.Content(episodes) + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb)) + String.IsEqual(ListItem.UniqueID(tvshow.tmdb),Window(Home).Property(TMDbHelper.Player.TVShow.TMDb_ID)) + Integer.IsEqual(ListItem.Season,VideoPlayer.Season) + Integer.IsEqual(ListItem.Episode,VideoPlayer.Episode)]]]]]] | [String.IsEqual(ListItem.DBType,episode) + [Player.HasVideo + !VideoPlayer.Content(livetv) + [[!String.IsEmpty(Container(5100).ListItem.FileNameAndPath) + String.IsEqual(Container(5100).ListItem.FileNameAndPath,Player.FileNameAndPath)] | [Integer.IsGreater(Container(5100).ListItem.DBID,0) + Integer.IsEqual(Container(5100).ListItem.DBID,VideoPlayer.DBID) + [[String.IsEqual(Container(5100).ListItem.DBType,movie) + VideoPlayer.Content(movies)] | [String.IsEqual(Container(5100).ListItem.DBType,episode) + VideoPlayer.Content(episodes)]] + !String.IsEmpty(Container(5100).ListItem.FileName) + String.IsEqual(Container(5100).ListItem.FileName,Player.Filename)] | [String.StartsWith(Container(5100).ListItem.FileNameAndPath,plugin://plugin.video.themoviedb.helper/) + [[String.IsEqual(Container(5100).ListItem.DBType,movie) + VideoPlayer.Content(movies) + [[!String.IsEmpty(Container(5100).ListItem.IMDBNumber) + String.IsEqual(Container(5100).ListItem.IMDBNumber,VideoPlayer.IMDBNumber)] | [!String.IsEmpty(Container(5100).ListItem.UniqueID(tmdb)) + String.IsEqual(Container(5100).ListItem.UniqueID(tmdb),Window(Home).Property(TMDbHelper.Player.TMDb_ID))]]] | [String.IsEqual(Container(5100).ListItem.DBType,episode) + VideoPlayer.Content(episodes) + !String.IsEmpty(Container(5100).ListItem.UniqueID(tvshow.tmdb)) + String.IsEqual(Container(5100).ListItem.UniqueID(tvshow.tmdb),Window(Home).Property(TMDbHelper.Player.TVShow.TMDb_ID)) + Integer.IsEqual(Container(5100).ListItem.Season,VideoPlayer.Season) + Integer.IsEqual(Container(5100).ListItem.Episode,VideoPlayer.Episode)]]]]]]]</expression>

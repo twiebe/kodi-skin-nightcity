@@ -1712,3 +1712,7 @@ msgstr ""
 msgctxt "#31827"
 msgid "Like settings"
 msgstr ""
+
+msgctxt "#31828"
+msgid "starring"
+msgstr ""

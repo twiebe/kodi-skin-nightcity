@@ -1710,3 +1710,7 @@ msgstr "끔: 강제 자막처럼 이미 켜져 있는 다른 자막은 뒤로 �
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "설정대로"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "주연"

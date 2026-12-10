@@ -1710,3 +1710,7 @@ msgstr "Ki: a már bekapcsolt más feliratok, például a kényszerítettek, vis
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Ahogy beállítva"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "főszereplők"

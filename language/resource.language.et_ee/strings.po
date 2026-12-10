@@ -1710,3 +1710,7 @@ msgstr "Väljas: juba sees olevad muud subtiitrid, näiteks sunnitud, jäävad p
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Nagu seadetes"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "peaosades"

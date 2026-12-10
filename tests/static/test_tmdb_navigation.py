@@ -248,7 +248,7 @@ def test_play_only_for_library_titles():
     """Play on a TMDb page plays (or resumes) the library copy; without one there is no play
     button, TMDb Helper's players are not offered."""
     buttons = {}
-    for c in _info_control('9000').findall('include'):
+    for c in _info_control('9000').findall("include[@content='PillButton']"):
         params = {p.get('name'): p.get('value') for p in c.findall('param')}
         buttons[params['id']] = (params, [(o.get('condition') or '', o.text or '') for o in c.iter('onclick')])
     play, clicks = buttons['9001']
@@ -503,7 +503,15 @@ def test_info_lists_start_once_per_page():
     for name in ('InfoPeoplePath', 'InfoPersonCreditsPath'):
         for cond, _ in _values(name):
             assert (LIVE in cond) == ('nc.info.tab' in cond), (name, cond)
-    assert not any('WindowClose' in (a.text or '') for a in parse(SKIN / 'DialogVideoInfo.xml').iter('animation'))
+    # a page that closes with a fade (InfoWindowFade) unloads after it: never as a chain starts
+    # or runs, where the next page opens right after
+    closes = [a for a in parse(SKIN / 'Includes_Info.xml').iter('animation')
+              if 'WindowClose' in ((a.text or '') + (a.get('type') or ''))]
+    assert closes
+    expressions = {e.get('name'): e.text for e in parse(SKIN / 'Includes_Info.xml').iter('expression')}
+    assert all(c.get('condition').startswith('$EXP[InfoFades]') for c in closes)
+    for chain in ('TMDbHelper.Instance', 'nc.chain.claim'):
+        assert 'String.IsEmpty(Window(Home).Property({}))'.format(chain) in expressions['InfoFades']
     root = parse(SKIN / 'DialogVideoInfo.xml')
     onloads = [o.text for o in root.findall('onload')]
     live = onloads.index('SetProperty(nc.info.live,1,home)')

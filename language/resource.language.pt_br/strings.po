@@ -1710,3 +1710,7 @@ msgstr "Desligado: outras legendas já ativas, como as forçadas, ficam como est
 msgctxt "#31827"
 msgid "Like settings"
 msgstr "Como nas configurações"
+
+msgctxt "#31828"
+msgid "starring"
+msgstr "estrelando"
