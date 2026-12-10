@@ -1172,9 +1172,17 @@
     </variable>
     <!-- the first three of the cast, for the details under the buttons (InfoPosterBig): Kodi's
          own cast list 50, else TMDb's (5500) once it belongs to this page and shows the cast -->
-    <variable name="InfoStarring">
-        <value condition="Integer.IsGreater(Container(50).NumItems,0)">$INFO[Container(50).ListItemAbsolute(0).Label]$INFO[Container(50).ListItemAbsolute(1).Label, / ]$INFO[Container(50).ListItemAbsolute(2).Label, / ]</value>
-        <value condition="$EXP[InfoStarringTmdb]">$INFO[Container(5500).ListItemAbsolute(0).Label]$INFO[Container(5500).ListItemAbsolute(1).Label, / ]$INFO[Container(5500).ListItemAbsolute(2).Label, / ]</value>
+    <variable name="InfoStarring0">
+        <value condition="Integer.IsGreater(Container(50).NumItems,0)">$INFO[Container(50).ListItemAbsolute(0).Label]</value>
+        <value condition="$EXP[InfoStarringTmdb]">$INFO[Container(5500).ListItemAbsolute(0).Label]</value>
+    </variable>
+    <variable name="InfoStarring1">
+        <value condition="Integer.IsGreater(Container(50).NumItems,0)">$INFO[Container(50).ListItemAbsolute(1).Label]</value>
+        <value condition="$EXP[InfoStarringTmdb]">$INFO[Container(5500).ListItemAbsolute(1).Label]</value>
+    </variable>
+    <variable name="InfoStarring2">
+        <value condition="Integer.IsGreater(Container(50).NumItems,0)">$INFO[Container(50).ListItemAbsolute(2).Label]</value>
+        <value condition="$EXP[InfoStarringTmdb]">$INFO[Container(5500).ListItemAbsolute(2).Label]</value>
     </variable>
     <variable name="InfoPlayLabel">
         <value condition="String.IsEqual(ListItem.DBType,episode) + Container(5100).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(5100).ListItem.PercentPlayed]%</value>
