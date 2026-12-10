@@ -401,7 +401,9 @@
          the other pages, the poster at 290 by 435, the text beside it, the credits under it. A
          page without a poster keeps that head all along: a large card with its title only would
          look empty. -->
-    <expression name="InfoPosterBig">$EXP[InfoOwnHead] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEmpty(ListItem.Art(poster))</expression>
+    <!-- artview draft: no large poster, the small one is a button that opens the art viewer -->
+    <expression name="InfoPosterBig">String.IsEqual(ListItem.DBType,none)</expression>
+    <expression name="InfoPosterArt">$EXP[InfoOwnHead] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEmpty(ListItem.Art(poster))</expression>
     <!-- an info page fades in and out (InfoWindowFade): not over a video, not in a chain nor as
          one starts (nc.chain.claim: the page closes as TMDb Helper takes over, and the next page
          must not load while this one still closes, test_info_lists_start_once_per_page) -->

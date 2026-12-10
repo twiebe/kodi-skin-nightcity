@@ -501,6 +501,7 @@
             <height>74</height>
             <orientation>horizontal</orientation>
             <itemgap>-4</itemgap>
+            <onleft condition="Control.IsVisible(9060)">9060</onleft>
             <onleft>noop</onleft>
             <onright>noop</onright>
             <!-- the top of the page: Up leaves it one level up, to the row it was opened from or
@@ -1086,6 +1087,216 @@
                         <font>font_num</font>
                         <textcolor>text_dim</textcolor>
                         <label>[COLOR accent]$VAR[PlayerTime][/COLOR] / $INFO[Player.Duration]</label>
+                    </control>
+                </control>
+            </control>
+        </control>
+
+        <!-- artview draft. The poster as a button (65 by 435 card at the left), OK opens the
+             art viewer: Left and Right cycle the art that exists, Back closes. Like the trailer
+             (9099) the key control is always there, so it takes the focus in the frame of the
+             click; its layout draws only while nc.artview is set. -->
+        <control type="button" id="9060">
+            <left>40</left>
+            <top>102</top>
+            <width>338</width>
+            <height>483</height>
+            <texturefocus border="40" colordiffuse="focus">ui/cut_glow.png</texturefocus>
+            <texturenofocus/>
+            <animation effect="fade" end="70" time="0" condition="true">Conditional</animation>
+            <visible>$EXP[InfoPosterArt] + String.IsEmpty(Window(Home).Property(nc.artview))</visible>
+            <onright>9000</onright>
+            <ondown>9000</ondown>
+            <onup>Action(Back)</onup>
+            <onleft>noop</onleft>
+            <onclick>SetProperty(nc.artview,1,home)</onclick>
+            <onclick>SetFocus(9070,0,absolute)</onclick>
+        </control>
+        <control type="group">
+            <visible>!String.IsEmpty(Window(Home).Property(nc.artview))</visible>
+            <animation effect="fade" time="200">VisibleChange</animation>
+            <control type="image">
+                <width>1920</width>
+                <height>1080</height>
+                <texture colordiffuse="F2060A10">ui/white.png</texture>
+            </control>
+            <control type="image">
+                <width>1920</width>
+                <height>1080</height>
+                <aspectratio>scale</aspectratio>
+                <texture colordiffuse="40FFFFFF" background="true">$INFO[ListItem.Art(fanart)]</texture>
+                <visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+            </control>
+        </control>
+        <control type="list" id="9070">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <orientation>horizontal</orientation>
+            <scrolltime tween="cubic" easing="out">250</scrolltime>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <onup>noop</onup>
+            <ondown>noop</ondown>
+            <onback>ClearProperty(nc.artview,home)</onback>
+            <onback>9060</onback>
+            <itemlayout width="1920" height="1080">
+                    <control type="image">
+                        <left>160</left>
+                        <top>90</top>
+                        <width>1600</width>
+                        <height>860</height>
+                        <aspectratio>keep</aspectratio>
+                        <fadetime>200</fadetime>
+                        <texture background="true">$INFO[ListItem.Property(art)]</texture>
+                        <visible>!String.IsEmpty(Window(Home).Property(nc.artview))</visible>
+                    </control>
+            </itemlayout>
+            <focusedlayout width="1920" height="1080">
+                    <control type="image">
+                        <left>160</left>
+                        <top>90</top>
+                        <width>1600</width>
+                        <height>860</height>
+                        <aspectratio>keep</aspectratio>
+                        <fadetime>200</fadetime>
+                        <texture background="true">$INFO[ListItem.Property(art)]</texture>
+                        <visible>!String.IsEmpty(Window(Home).Property(nc.artview))</visible>
+                    </control>
+            </focusedlayout>
+            <content>
+                <item>
+                    <label>Poster</label>
+                    <property name="art">$INFO[ListItem.Art(poster)]</property>
+                    <visible>!String.IsEmpty(ListItem.Art(poster))</visible>
+                </item>
+                <item>
+                    <label>Fanart</label>
+                    <property name="art">$INFO[ListItem.Art(fanart)]</property>
+                    <visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+                </item>
+                <item>
+                    <label>Clearart</label>
+                    <property name="art">$INFO[ListItem.Art(clearart)]</property>
+                    <visible>!String.IsEmpty(ListItem.Art(clearart))</visible>
+                </item>
+                <item>
+                    <label>Landscape</label>
+                    <property name="art">$INFO[ListItem.Art(landscape)]</property>
+                    <visible>!String.IsEmpty(ListItem.Art(landscape))</visible>
+                </item>
+                <item>
+                    <label>Banner</label>
+                    <property name="art">$INFO[ListItem.Art(banner)]</property>
+                    <visible>!String.IsEmpty(ListItem.Art(banner))</visible>
+                </item>
+            </content>
+        </control>
+        <control type="group">
+            <visible>!String.IsEmpty(Window(Home).Property(nc.artview))</visible>
+            <animation effect="fade" time="200">VisibleChange</animation>
+            <control type="label">
+                <left>0</left>
+                <top>960</top>
+                <width>1920</width>
+                <height>40</height>
+                <align>center</align>
+                <font>font_caps_small</font>
+                <textcolor>text</textcolor>
+                <label>‹    [UPPERCASE]$INFO[Container(9070).ListItem.Label][/UPPERCASE]    ›</label>
+            </control>
+            <control type="grouplist">
+                <left>760</left>
+                <top>1010</top>
+                <width>400</width>
+                <height>14</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>16</itemgap>
+                <control type="group">
+                    <width>14</width>
+                    <height>14</height>
+                    <visible>Integer.IsGreater(Container(9070).NumItems,0)</visible>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="text_mute">ui/white.png</texture>
+                        <visible>!Integer.IsEqual(Container(9070).CurrentItem,1)</visible>
+                    </control>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="focus">ui/white.png</texture>
+                        <visible>Integer.IsEqual(Container(9070).CurrentItem,1)</visible>
+                    </control>
+                </control>
+                <control type="group">
+                    <width>14</width>
+                    <height>14</height>
+                    <visible>Integer.IsGreater(Container(9070).NumItems,1)</visible>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="text_mute">ui/white.png</texture>
+                        <visible>!Integer.IsEqual(Container(9070).CurrentItem,2)</visible>
+                    </control>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="focus">ui/white.png</texture>
+                        <visible>Integer.IsEqual(Container(9070).CurrentItem,2)</visible>
+                    </control>
+                </control>
+                <control type="group">
+                    <width>14</width>
+                    <height>14</height>
+                    <visible>Integer.IsGreater(Container(9070).NumItems,2)</visible>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="text_mute">ui/white.png</texture>
+                        <visible>!Integer.IsEqual(Container(9070).CurrentItem,3)</visible>
+                    </control>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="focus">ui/white.png</texture>
+                        <visible>Integer.IsEqual(Container(9070).CurrentItem,3)</visible>
+                    </control>
+                </control>
+                <control type="group">
+                    <width>14</width>
+                    <height>14</height>
+                    <visible>Integer.IsGreater(Container(9070).NumItems,3)</visible>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="text_mute">ui/white.png</texture>
+                        <visible>!Integer.IsEqual(Container(9070).CurrentItem,4)</visible>
+                    </control>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="focus">ui/white.png</texture>
+                        <visible>Integer.IsEqual(Container(9070).CurrentItem,4)</visible>
+                    </control>
+                </control>
+                <control type="group">
+                    <width>14</width>
+                    <height>14</height>
+                    <visible>Integer.IsGreater(Container(9070).NumItems,4)</visible>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="text_mute">ui/white.png</texture>
+                        <visible>!Integer.IsEqual(Container(9070).CurrentItem,5)</visible>
+                    </control>
+                    <control type="image">
+                        <width>14</width>
+                        <height>14</height>
+                        <texture colordiffuse="focus">ui/white.png</texture>
+                        <visible>Integer.IsEqual(Container(9070).CurrentItem,5)</visible>
                     </control>
                 </control>
             </control>
