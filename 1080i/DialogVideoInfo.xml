@@ -251,15 +251,16 @@
                 </include>
             </control>
             <control type="group">
-                <left>64</left>
-                <top>126</top>
+                <left>232</left>
+                <top>226</top>
                 <visible>$EXP[InfoPosterBig]</visible>
                 <!-- the centre is the poster's top left corner, in the group's coordinates -->
-                <animation effect="zoom" end="50" center="64,126" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
+                <animation effect="slide" end="-168,-100" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
+                <animation effect="zoom" end="65.9091" center="232,226" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
                 <include content="CutCard">
-                    <param name="width" value="580"/>
-                    <param name="height" value="870"/>
-                    <param name="mask" value="ui/mask_580x870.png"/>
+                    <param name="width" value="440"/>
+                    <param name="height" value="660"/>
+                    <param name="mask" value="ui/mask_440x660.png"/>
                     <param name="image" value="$INFO[ListItem.Art(poster)]"/>
                     <param name="fadetime" value="400"/>
                     <param name="item" value="ListItem"/>

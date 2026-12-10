@@ -7,7 +7,7 @@
          come up from under the screen. -->
     <constant name="InfoPosterTime">300</constant>
     <include name="InfoPosterSlide">
-        <animation effect="slide" end="290,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="318,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <!-- The head beside the large poster, the same in both states (owner 2026-12-10): the logo
          720 by 180 from 150 to 330 (the other pages' is 760 by 100 from 161 to 261), so the
@@ -23,7 +23,7 @@
         <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
     </include>
     <include name="InfoPosterSlideDown">
-        <animation effect="slide" end="290,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="318,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <include name="InfoPosterDrop">
         <animation effect="slide" end="0,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
@@ -60,7 +60,7 @@
     <include name="InfoPosterDetails">
         <definition>
             <control type="grouplist">
-                <left>684</left>
+                <left>712</left>
                 <top>695</top>
                 <width>1172</width>
                 <height>301</height>
