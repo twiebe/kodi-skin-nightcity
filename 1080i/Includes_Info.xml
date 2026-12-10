@@ -406,7 +406,15 @@
          one starts (nc.chain.claim: the page closes as TMDb Helper takes over, and the next page
          must not load while this one still closes, test_info_lists_start_once_per_page) -->
     <expression name="InfoFades">!Player.HasVideo + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim))</expression>
-    <expression name="InfoPosterDown">$EXP[InfoPosterBig] + ControlGroup(5400).HasFocus</expression>
+    <!-- Back from a person to the credits it was opened from (owner 2026-12-10): the page opens
+         in the credits state, drawn so from its first frame, without the zoom. Kodi sets the
+         Conditional animations true at the window's start to their end at once; the focus is
+         still on the buttons then (defaultcontrol), so the start reads the chain's properties alone
+         (the onload's SetFocus(9098) asks the same; info_back moves nc.ret.top on at once), the
+         onload keeps it in nc.info.down until the focus is in the credits. Up to the buttons ends
+         it (nc_info_down, Timers.xml). -->
+    <expression name="InfoPosterReturn">!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + !String.IsEmpty(Window(Home).Property(nc.ret.top)) + String.IsEqual(Window(Home).Property(TMDbHelper.Position),Window(Home).Property(nc.ret.top))</expression>
+    <expression name="InfoPosterDown">$EXP[InfoPosterBig] + [ControlGroup(5400).HasFocus | $EXP[InfoPosterReturn] | [!ControlGroup(9000).HasFocus + !String.IsEmpty(Window(Home).Property(nc.info.down))]]</expression>
     <expression name="InfoStarringTmdb">$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0) + !String.IsEqual(Window(Home).Property(nc.info.tab),crew)</expression>
     <expression name="InfoStarringShown">Integer.IsGreater(Container(50).NumItems,0) | $EXP[InfoStarringTmdb]</expression>
     <!-- TMDb Helper's service describes the page's item: a library movie by its id, else by its

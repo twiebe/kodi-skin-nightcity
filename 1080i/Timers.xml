@@ -141,6 +141,15 @@
          chain or a playback started from it), the focus goes back to the button: on the hidden
          list left and right moved the spotlight, but no button showed the cursor. A still spotlight
          parks on the card of the title its hero shows (PeekInfo), the way back is the same. -->
+    <!-- The credits state a page reopened in (nc.info.down, InfoPosterReturn in Includes_Info.xml)
+         ends once the focus is on the buttons: from then on the state follows the focus. -->
+    <timer>
+        <name>nc_info_down</name>
+        <description>End the reopened credits state on the buttons</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.info.down)) + Window.IsActive(movieinformation) + ControlGroup(9000).HasFocus()</start>
+        <onstart>ClearProperty(nc.info.down,home)</onstart>
+        <stop>String.IsEmpty(Window(Home).Property(nc.info.down))</stop>
+    </timer>
     <timer>
         <name>nc_spot_back</name>
         <description>Back from a spotlight's info page returns to its info button</description>

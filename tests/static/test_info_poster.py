@@ -29,7 +29,29 @@ def test_only_movies_and_shows_with_a_poster_get_it():
     assert '$EXP[InfoOwnHead]' in big
     assert 'String.IsEqual(ListItem.DBType,movie)' in big and 'String.IsEqual(ListItem.DBType,tvshow)' in big
     assert '!String.IsEmpty(ListItem.Art(poster))' in big
-    assert expression('InfoPosterDown') == '$EXP[InfoPosterBig] + ControlGroup(5400).HasFocus'
+    assert expression('InfoPosterDown').startswith('$EXP[InfoPosterBig] + [ControlGroup(5400).HasFocus | ')
+
+
+def test_back_from_a_person_opens_in_the_credits_state():
+    """Reopened in a chain onto the credits it was left from: the credits state from the first
+    frame (Kodi sets Conditional animations true at the start to their end), so the start reads
+    the chain's properties, not the focus (still on the buttons, defaultcontrol); the onload
+    keeps it until the focus is in the credits, the buttons end it."""
+    down = expression('InfoPosterDown')
+    # the start: the chain's properties alone, the focus is on the buttons then
+    assert '| $EXP[InfoPosterReturn] |' in down
+    assert '[!ControlGroup(9000).HasFocus + !String.IsEmpty(Window(Home).Property(nc.info.down))]' in down
+    back = expression('InfoPosterReturn')
+    assert 'String.IsEqual(Window(Home).Property(TMDbHelper.Position),Window(Home).Property(nc.ret.top))' in back
+    assert 'Control.HasFocus' not in back and 'ControlGroup' not in back
+    text = (ROOT / '1080i' / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
+    clear = text.index('<onload>ClearProperty(nc.info.down,home)</onload>')
+    keep = text.index('<onload condition="$EXP[InfoPosterBig] + $EXP[InfoPosterReturn]">SetProperty(nc.info.down,1,home)</onload>')
+    park = text.index('>SetFocus(9098)</onload>')
+    assert clear < keep < park < text.index('NotifyAll(nightcity,info_back)')
+    assert '<onunload>ClearProperty(nc.info.down,home)</onunload>' in text
+    timers = (ROOT / '1080i' / 'Timers.xml').read_text(encoding='utf-8')
+    assert '<onstart>ClearProperty(nc.info.down,home)</onstart>' in timers
 
 
 def test_one_poster_twice_the_head_zooms_to_half_on_the_credits():
