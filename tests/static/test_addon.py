@@ -9,7 +9,7 @@ from conftest import ROOT, all_xml_files, parse
 def test_addon_xml_identity():
     addon = parse(ROOT / 'addon.xml')
     assert addon.get('id') == 'skin.nightcity'
-    assert addon.get('version') == '0.4.117'
+    assert addon.get('version') == '0.4.117.1'
     res = addon.find(".//extension[@point='xbmc.gui.skin']/res")
     assert res is not None
     assert res.attrib == {'width': '1920', 'height': '1080', 'aspect': '16:9',
@@ -51,7 +51,7 @@ def test_build_into_the_source_tree_leaves_its_output_out():
 def test_build_zip(tmp_path):
     from build import build
     out = build(tmp_path)
-    assert out.name == 'skin.nightcity-0.4.117.zip'
+    assert out.name == 'skin.nightcity-0.4.117.1.zip'
     names = zipfile.ZipFile(out).namelist()
     assert 'skin.nightcity/addon.xml' in names
     assert 'skin.nightcity/scripts/nightcity.py' in names
@@ -72,7 +72,7 @@ def test_build_zip(tmp_path):
 def test_prerelease_zip_counts_up_below_the_next_release(tmp_path):
     from build import build
     version = parse(ROOT / 'addon.xml').get('version')
-    major, minor, patch = version.split('.')
+    major, minor, patch = version.split('.')[:3]
     nxt = '{}.{}.{}'.format(major, minor, int(patch) + 1)
     first = build(tmp_path, pre=True)
     assert first.name == 'skin.nightcity-{}~beta1.zip'.format(nxt)
