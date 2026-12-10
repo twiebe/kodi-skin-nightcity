@@ -7,27 +7,27 @@
          under the screen. The details stand in the column on the right in both states. -->
     <constant name="InfoPosterTime">300</constant>
     <include name="InfoPosterSlide">
-        <animation effect="slide" end="170,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="230,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <!-- The head beside the large poster, the same in both states (owner 2026-12-10): the logo
          720 by 180 from 150 to 330 (the other pages' is 760 by 100 from 161 to 261), so the
          title without a logo, the tags, the ratings and the plot stand 69 lower
-         (InfoPosterHeadDrop). The plot is 820 wide, out from under the details column (1400): eight
-         lines (9047, 436 to 746) down to the buttons, whose bottom stands on the poster's (816,
-         255 lower than on the other pages); on the credits four lines (9054, 436 to 592), above
+         (InfoPosterHeadDrop). The plot is 760 wide, out from under the details column (1400): nine
+         lines (9047, 436 to 785), a free line above the buttons, whose bottom stands on the poster's (906,
+         345 lower than on the other pages); on the credits four lines (9054, 436 to 592), above
          the list at 629, the buttons are gone and the progress line sits under the plot, 20 lower. -->
     <constant name="InfoPosterLogoTop">150</constant>
     <constant name="InfoPosterLogoHeight">180</constant>
     <constant name="InfoPosterPlotHeight">156</constant>
-    <constant name="InfoPosterPlotTopHeight">310</constant>
+    <constant name="InfoPosterPlotTopHeight">349</constant>
     <include name="InfoPosterHeadDrop">
         <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
     </include>
     <include name="InfoPosterSlideDown">
-        <animation effect="slide" end="170,255" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="230,345" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <include name="InfoPosterDrop">
-        <animation effect="slide" end="0,255" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="0,345" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
         <animation effect="slide" end="0,20" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <!-- Overview to detail and back (owner 2026-12-10, the cut was hard next to the large

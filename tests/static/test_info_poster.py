@@ -1,6 +1,6 @@
 """The large poster of a movie's or show's info page (owner 2026-12-09, sketch 01 with 01c; 2026-12-10
-smaller, 460 by 690): the poster left of the text, the details in a band of three columns under
-poster and text with the cast's first three; Down onto the credits zooms it back to the head of
+smaller, 520 by 780): the poster left of the text, the details in a right column,
+Starring under them; Down onto the credits zooms it back to the head of
 the other pages."""
 from conftest import ROOT, parse
 
@@ -61,13 +61,13 @@ def test_one_poster_zooms_to_the_head_size_on_the_credits():
     poster = groups[0]
     assert (poster.findtext('left'), poster.findtext('top')) == ('64', '126')
     card = params(next(i for i in poster.findall('include') if i.get('content') == 'CutCard'))
-    assert (card['width'], card['height'], card['mask']) == ('460', '690', 'ui/mask_460x690.png')
-    assert (ROOT / 'media' / 'ui' / 'mask_460x690.png').exists()
+    assert (card['width'], card['height'], card['mask']) == ('520', '780', 'ui/mask_520x780.png')
+    assert (ROOT / 'media' / 'ui' / 'mask_520x780.png').exists()
     zoom = poster.find('animation')
     assert (zoom.get('effect'), zoom.get('end'), zoom.get('center'), zoom.get('condition')) == \
-        ('zoom', '63.0435', '64,126', '$EXP[InfoPosterDown]')
-    # 460 * 63.0435 % = 290 wide, 690 * 63.0435 % = 435 high: the head's poster
-    assert round(460 * 0.630435) == 290 and round(690 * 0.630435) == 435
+        ('zoom', '55.7692', '64,126', '$EXP[InfoPosterDown]')
+    # 460 * 55.7692 % = 290 wide, 690 * 55.7692 % = 435 high: the head's poster
+    assert round(520 * 0.557692) == 290 and round(780 * 0.557692) == 435
 
 
 def test_the_heads_own_poster_steps_aside():
@@ -77,13 +77,13 @@ def test_the_heads_own_poster_steps_aside():
 
 def test_text_buttons_and_menu_move_right_by_the_extra_width():
     slide = anims(include('InfoPosterSlide'))
-    assert slide == [('slide', '170,0', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')]
+    assert slide == [('slide', '230,0', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')]
     # 64 + 460 + 40: the text starts as far from the large poster as from the small one
-    assert 394 + 170 == 64 + 460 + 40
+    assert 394 + 230 == 64 + 520 + 40
     # the buttons and the title menu on them also go down under the eight lines of the plot, to
-    # the poster's bottom: the pills end at 561 (497 + 64) and slide 255 down = 126 + 690
-    assert anims(include('InfoPosterSlideDown')) == [('slide', '170,255', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')]
-    assert 561 + 255 == 126 + 690
+    # the poster's bottom: the pills end at 561 (497 + 64) and slide 345 down = 126 + 690
+    assert anims(include('InfoPosterSlideDown')) == [('slide', '230,345', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')]
+    assert 561 + 345 == 126 + 780
     for cid in ('9000', '9006'):
         ctl = next(c for c in INFO.iter('control') if c.get('id') == cid)
         assert 'InfoPosterSlideDown' in [i.text for i in ctl.findall('include')], cid
@@ -142,19 +142,19 @@ def constant(name):
 
 
 def test_a_larger_logo_and_a_tall_plot_beside_the_large_poster():
-    """Owner 2026-12-10: the logo got lost next to the poster, now 820 by 180 instead of 760 by
-    100. The plot (820 wide, so it stays out from under the details column at 1400) has eight
+    """Owner 2026-12-10: the logo got lost next to the poster, now 760 by 180 instead of 760 by
+    100. The plot (760 wide, so it stays out from under the details column at 1400) has nine
     lines from the meta line down to the buttons (9047), four on the credits (9054), where the
     list comes up under them. The other pages keep theirs (9050, three lines)."""
     hero = next(i for i in INFO.iter('include') if i.get('content') == 'HeroBody' and params(i).get('titleid') == '9030')
     assert params(hero)['plotvisible'] == '!$EXP[InfoPosterBig]'
     assert params(hero)['logovisible'] == '!$EXP[InfoPosterBig]'
     assert params(hero)['drop'] == 'InfoPosterHeadDrop'
-    # title and ratings beside the poster end before the details column too: 564 + 820 < 1400
-    assert params(hero)['titlewidth'] == params(hero)['ratingswidth'] == '820'
+    # title and ratings beside the poster end before the details column too: 624 + 760 + 16 <= 1400
+    assert params(hero)['titlewidth'] == params(hero)['ratingswidth'] == '760'
     logo = next(c for c in INFO.iter('control') if c.get('id') == '9055')
-    assert (logo.findtext('width'), constant(logo.findtext('height'))) == ('820', 180)
-    assert 394 + 170 + 820 <= 1400
+    assert (logo.findtext('width'), constant(logo.findtext('height'))) == ('760', 180)
+    assert 394 + 230 + 760 + 16 <= 1400
     assert logo.find('aspectratio').attrib == {'aligny': 'bottom', 'align': 'left'}
     assert not logo.findall('animation')
     logo_bottom = constant(logo.findtext('top')) + 180
@@ -163,21 +163,21 @@ def test_a_larger_logo_and_a_tall_plot_beside_the_large_poster():
     assert drop == [('slide', '0,{}'.format(logo_bottom - 261), '$EXP[InfoPosterBig]')]
     line = 116 / 3
     for cid, lines, state in (('9054', 4, '$EXP[InfoPosterBig] + $EXP[InfoPosterDown]'),
-                              ('9047', 8, '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')):
+                              ('9047', 9, '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')):
         box = next(c for c in INFO.iter('control') if c.get('id') == cid)
         assert box.findtext('visible') == state
         top, height = int(box.findtext('top')), constant(box.findtext('height'))
         assert top == 367 + logo_bottom - 261
-        assert box.findtext('width') == '820'
+        assert box.findtext('width') == '760'
         assert int(height / line) == lines, cid
         if cid == '9054':
             # on the credits the plot ends above the list (629)
             assert top + height < 629
         else:
-            # beside the poster the buttons stand under it, their bottom on the poster's (816)
-            assert top + height + 13 <= 508 + 255  # pill top
-    # the buttons: the poster's bottom edge, as before
-    assert 561 + 255 == 126 + 690
+            # beside the poster the buttons stand under it, their bottom on the poster's (906)
+            assert top + height + line <= 508 + 345  # an empty line above the pill top
+    # the buttons: the poster's bottom edge
+    assert 561 + 345 == 126 + 780
 
 
 def test_info_pages_fade_in_and_out():
