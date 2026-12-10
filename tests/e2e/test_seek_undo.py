@@ -1,5 +1,6 @@
 """Undo of a jump: less than 3 s after one, Back (through the skin's keymap) goes back to where it
 started; later Back stops, as it always did over the bare video."""
+import pathlib
 import time
 
 import pytest
@@ -90,3 +91,42 @@ def test_longer_setting_keeps_undo_longer(playing, undo_secs):
     assert cond(ARMED)[ARMED]
     key('back')
     wait_for('Integer.IsLess(Player.Time(secs),{})'.format(before + 15), timeout=5)
+
+
+ARMED_ANY = '!String.IsEmpty(Window(Home).Property(nc.undo.time))'
+
+
+@pytest.fixture
+def chapters(home):
+    """The three-chapter clip of the track tests (chapters at 0, 20 and 40 s), playing at 25 s."""
+    import subprocess
+    import sys
+    from conftest import _data, rpc as call
+    clip = _data() / 'kodi' / 'media' / 'nc-tracks.mkv'
+    if not clip.is_file():
+        clip.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run([sys.executable, str(pathlib.Path(__file__).parents[2] / 'tools' / 'make_tracks_clip.py'),
+                        str(clip)], check=True)
+    call('Player.Open', {'item': {'file': '/home/kodi/.kodi/media/nc-tracks.mkv'}})
+    wait_for('Player.HasVideo + Window.IsActive(fullscreenvideo)', timeout=15)
+    _seek_to(25)
+    wait_for('Integer.IsGreaterOrEqual(Player.Time(secs),26)', timeout=10)
+    # the seek's own undo is over and the play times before the chapter jump are kept
+    wait_for('String.IsEmpty(Window(Home).Property(nc.undo.time))', timeout=8)
+    yield
+    for player in call('Player.GetActivePlayers'):
+        call('Player.Stop', {'playerid': player['playerid']})
+
+
+@pytest.mark.parametrize('button, chapter', [('skipplus', '03'), ('skipminus', '02')])
+def test_back_after_a_chapter_jump_goes_back(chapters, button, chapter):
+    """Kodi says no Player.OnSeek for a chapter: undo still arms, Back goes back to before it."""
+    before = _secs()
+    key(button)
+    wait_for('String.IsEqual(Player.Chapter,{}) + {}'.format(chapter, ARMED_ANY), timeout=5)
+    origin = float(info('Window(Home).Property(nc.undo.time)')['Window(Home).Property(nc.undo.time)'])
+    assert abs(origin - before) < 2
+    key('back')
+    wait_for('Integer.IsGreaterOrEqual(Player.Time(secs),{}) + Integer.IsLess(Player.Time(secs),{})'.format(
+        before - 2, before + 4), timeout=5)
+    assert cond('Player.HasVideo')['Player.HasVideo']
