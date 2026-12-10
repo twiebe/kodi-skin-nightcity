@@ -1136,7 +1136,7 @@
                 <width>1920</width>
                 <height>1080</height>
                 <aspectratio>scale</aspectratio>
-                <texture colordiffuse="40FFFFFF" background="true">$INFO[ListItem.Art(fanart)]</texture>
+                <texture colordiffuse="1CFFFFFF" background="true">$INFO[ListItem.Art(fanart)]</texture>
                 <visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
             </control>
         </control>
