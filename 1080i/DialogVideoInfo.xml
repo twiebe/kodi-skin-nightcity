@@ -256,12 +256,26 @@
                 <visible>$EXP[InfoPosterBig]</visible>
                 <!-- the centre is the poster's top left corner, in the group's coordinates -->
                 <animation effect="zoom" end="72.5" center="64,126" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
+                <!-- accent: a dark soft shadow, offset down, and a faint cyan glow behind the poster -->
+                <control type="image">
+                    <left>-44</left>
+                    <top>-20</top>
+                    <width>488</width>
+                    <height>688</height>
+                    <texture border="40" colordiffuse="DD000000">ui/cut_glow.png</texture>
+                </control>
+                <control type="image">
+                    <left>-24</left>
+                    <top>-24</top>
+                    <width>448</width>
+                    <height>648</height>
+                    <texture border="40" colordiffuse="focus">ui/cut_glow.png</texture>
+                    <animation effect="fade" start="60" end="60" time="0" condition="true">Conditional</animation>
+                </control>
                 <include content="CutCard">
                     <param name="width" value="400"/>
                     <param name="height" value="600"/>
                     <param name="mask" value="ui/mask_400x600.png"/>
-                    <param name="glowwidth" value="520"/>
-                    <param name="glowheight" value="720"/>
                     <param name="image" value="$INFO[ListItem.Art(poster)]"/>
                     <param name="fadetime" value="400"/>
                     <param name="item" value="ListItem"/>
