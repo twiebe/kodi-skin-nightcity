@@ -229,6 +229,17 @@
             </control>
         </control>
 
+        <!-- artview draft: the poster's focus, a soft glow behind the poster (as a focused card's) -->
+        <control type="image">
+            <left>40</left>
+            <top>102</top>
+            <width>338</width>
+            <height>483</height>
+            <texture border="40" colordiffuse="focus">ui/cut_glow.png</texture>
+            <animation effect="fade" start="0" end="85" time="150">Conditional</animation>
+            <visible>Control.HasFocus(9060)</visible>
+        </control>
+
         <!-- head: movie or show, or an add-on's episode alone (InfoOwnHead), details on the right.
              A movie or show with a poster (InfoPosterBig): the poster twice as large, the text
              right of it, the details under the buttons, the credits out of sight; Down onto the
@@ -1101,9 +1112,8 @@
             <top>102</top>
             <width>338</width>
             <height>483</height>
-            <texturefocus border="40" colordiffuse="focus">ui/cut_glow.png</texturefocus>
+            <texturefocus/>
             <texturenofocus/>
-            <animation effect="fade" end="70" time="0" condition="true">Conditional</animation>
             <visible>$EXP[InfoPosterArt] + String.IsEmpty(Window(Home).Property(nc.artview))</visible>
             <onright>9000</onright>
             <ondown>9000</ondown>
