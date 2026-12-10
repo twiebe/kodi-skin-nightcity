@@ -7,7 +7,7 @@
          come up from under the screen. -->
     <constant name="InfoPosterTime">300</constant>
     <include name="InfoPosterSlide">
-        <animation effect="slide" end="290,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="-330,150" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <!-- The head beside the large poster, the same in both states (owner 2026-12-10): the logo
          720 by 180 from 150 to 330 (the other pages' is 760 by 100 from 161 to 261), so the
@@ -23,7 +23,7 @@
         <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
     </include>
     <include name="InfoPosterSlideDown">
-        <animation effect="slide" end="290,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="-330,258" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <include name="InfoPosterDrop">
         <animation effect="slide" end="0,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
@@ -58,130 +58,144 @@
          stacks from its bottom, so do the columns, a missing line leaves no gap over the cast. Owner 2026-12-09: the block sat tight under the buttons; on the
          poster's bottom it shares that edge, centred between buttons and poster it floated. -->
     <include name="InfoPosterDetails">
+        <!-- a band of up to three columns, each closes up when it is empty (horizontal grouplist) -->
         <definition>
             <control type="grouplist">
-                <left>684</left>
-                <top>695</top>
-                <width>1172</width>
-                <height>301</height>
-                <orientation>vertical</orientation>
-                <align>right</align>
-                <itemgap>4</itemgap>
+                <left>64</left>
+                <top>850</top>
+                <width>1792</width>
+                <height>172</height>
+                <orientation>horizontal</orientation>
+                <itemgap>40</itemgap>
                 <visible>$EXP[InfoPosterBig]</visible>
                 <include>InfoPosterFade</include>
-                <control type="group">
-                    <width>1172</width>
+                <control type="grouplist">
+                    <width>520</width>
                     <height>172</height>
-                    <control type="grouplist">
-                        <width>600</width>
-                        <height>172</height>
-                        <orientation>vertical</orientation>
-                        <align>right</align>
-                        <itemgap>4</itemgap>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31126]"/>
-                            <param name="value" value="ListItem.Director"/>
-                            <param name="width" value="600"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="400"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31127]"/>
-                            <param name="value" value="ListItem.Writer"/>
-                            <param name="width" value="600"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="400"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31128]"/>
-                            <param name="value" value="ListItem.Studio"/>
-                            <param name="width" value="600"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="400"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31129]"/>
-                            <param name="value" value="ListItem.Country"/>
-                            <param name="width" value="600"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="400"/>
-                        </include>
-                    </control>
-                    <control type="grouplist">
-                        <left>640</left>
-                        <width>532</width>
-                        <height>172</height>
-                        <orientation>vertical</orientation>
-                        <align>right</align>
-                        <itemgap>4</itemgap>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31136]"/>
-                            <param name="value" value="ListItem.Mpaa"/>
-                            <param name="visible" value="![$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)]"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                        <include content="InfoDetailIcon">
-                            <param name="key" value="$LOCALIZE[31136]"/>
-                            <param name="icon" value="ListItem.ParentalRatingIcon"/>
-                            <param name="visible" value="$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31471]"/>
-                            <param name="value" value="ListItem.Property(budget)"/>
-                            <param name="visible" value="!String.IsEmpty(ListItem.Property(budget)) + !String.IsEqual(ListItem.Property(budget),$0)"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31471]"/>
-                            <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Budget)"/>
-                            <param name="visible" value="String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0) + $EXP[InfoTmdbServiceItem]"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31472]"/>
-                            <param name="value" value="ListItem.Property(revenue)"/>
-                            <param name="visible" value="!String.IsEmpty(ListItem.Property(revenue)) + !String.IsEqual(ListItem.Property(revenue),$0)"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31472]"/>
-                            <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Revenue)"/>
-                            <param name="visible" value="String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Revenue),$0) + $EXP[InfoTmdbServiceItem]"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                    </control>
+                    <orientation>vertical</orientation>
+                    <itemgap>4</itemgap>
+                    <visible>[!String.IsEmpty(ListItem.Director)] | [!String.IsEmpty(ListItem.Writer)] | [!String.IsEmpty(ListItem.Studio)] | [!String.IsEmpty(ListItem.Country)]</visible>
+                    <include content="InfoDetail">
+                                                <param name="key" value="$LOCALIZE[31126]"/>
+                                                <param name="value" value="ListItem.Director"/>
+                                                <param name="width" value="520"/>
+                                                <param name="keywidth" value="170"/>
+                                                <param name="valuewidth" value="350"/>
+                                            </include>
+                    <include content="InfoDetail">
+                                                <param name="key" value="$LOCALIZE[31127]"/>
+                                                <param name="value" value="ListItem.Writer"/>
+                                                <param name="width" value="520"/>
+                                                <param name="keywidth" value="170"/>
+                                                <param name="valuewidth" value="350"/>
+                                            </include>
+                    <include content="InfoDetail">
+                                                <param name="key" value="$LOCALIZE[31128]"/>
+                                                <param name="value" value="ListItem.Studio"/>
+                                                <param name="width" value="520"/>
+                                                <param name="keywidth" value="170"/>
+                                                <param name="valuewidth" value="350"/>
+                                            </include>
+                    <include content="InfoDetail">
+                                                <param name="key" value="$LOCALIZE[31129]"/>
+                                                <param name="value" value="ListItem.Country"/>
+                                                <param name="width" value="520"/>
+                                                <param name="keywidth" value="170"/>
+                                                <param name="valuewidth" value="350"/>
+                                            </include>
+                </control>
+                <control type="grouplist">
+                    <width>480</width>
+                    <height>172</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>4</itemgap>
+                    <visible>[!String.IsEmpty(ListItem.Mpaa) + ![$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)]] | [!String.IsEmpty(ListItem.ParentalRatingIcon) + $EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)] | [!String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(ListItem.Property(budget)) + !String.IsEqual(ListItem.Property(budget),$0)] | [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget)) + String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0) + $EXP[InfoTmdbServiceItem]] | [!String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(ListItem.Property(revenue)) + !String.IsEqual(ListItem.Property(revenue),$0)] | [!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Revenue),$0) + $EXP[InfoTmdbServiceItem]]</visible>
+                    <include content="InfoDetail">
+                                                <param name="key" value="$LOCALIZE[31136]"/>
+                                                <param name="value" value="ListItem.Mpaa"/>
+                                                <param name="visible" value="![$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)]"/>
+                                                <param name="width" value="480"/>
+                                                <param name="keywidth" value="170"/>
+                                                <param name="valuewidth" value="310"/>
+                                            </include>
+                    <include content="InfoDetailIcon">
+                                                <param name="key" value="$LOCALIZE[31136]"/>
+                                                <param name="icon" value="ListItem.ParentalRatingIcon"/>
+                                                <param name="visible" value="$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)"/>
+                                                <param name="width" value="480"/>
+                                                <param name="keywidth" value="170"/>
+                                            </include>
+                    <include content="InfoDetail">
+                                                <param name="key" value="$LOCALIZE[31471]"/>
+                                                <param name="value" value="ListItem.Property(budget)"/>
+                                                <param name="visible" value="!String.IsEmpty(ListItem.Property(budget)) + !String.IsEqual(ListItem.Property(budget),$0)"/>
+                                                <param name="width" value="480"/>
+                                                <param name="keywidth" value="170"/>
+                                                <param name="valuewidth" value="310"/>
+                                            </include>
+                    <include content="InfoDetail">
+                                                <param name="key" value="$LOCALIZE[31471]"/>
+                                                <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Budget)"/>
+                                                <param name="visible" value="String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0) + $EXP[InfoTmdbServiceItem]"/>
+                                                <param name="width" value="480"/>
+                                                <param name="keywidth" value="170"/>
+                                                <param name="valuewidth" value="310"/>
+                                            </include>
+                    <include content="InfoDetail">
+                                                <param name="key" value="$LOCALIZE[31472]"/>
+                                                <param name="value" value="ListItem.Property(revenue)"/>
+                                                <param name="visible" value="!String.IsEmpty(ListItem.Property(revenue)) + !String.IsEqual(ListItem.Property(revenue),$0)"/>
+                                                <param name="width" value="480"/>
+                                                <param name="keywidth" value="170"/>
+                                                <param name="valuewidth" value="310"/>
+                                            </include>
+                    <include content="InfoDetail">
+                                                <param name="key" value="$LOCALIZE[31472]"/>
+                                                <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Revenue)"/>
+                                                <param name="visible" value="String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Revenue),$0) + $EXP[InfoTmdbServiceItem]"/>
+                                                <param name="width" value="480"/>
+                                                <param name="keywidth" value="170"/>
+                                                <param name="valuewidth" value="310"/>
+                                            </include>
                 </control>
                 <control type="group">
-                    <width>1172</width>
-                    <height>40</height>
+                    <width>712</width>
+                    <height>172</height>
                     <visible>$EXP[InfoStarringShown]</visible>
                     <control type="label">
-                        <width>200</width>
+                        <width>170</width>
                         <height>40</height>
                         <font>font_caps_small</font>
                         <textcolor>text_mute</textcolor>
                         <label>[UPPERCASE]$LOCALIZE[31828][/UPPERCASE]</label>
                     </control>
-                    <control type="label" id="9048">
-                        <left>200</left>
-                        <width>972</width>
-                        <height>40</height>
-                        <font>font_small</font>
-                        <textcolor>text</textcolor>
-                        <label>$VAR[InfoStarring]</label>
-                    </control>
+                        <control type="label" id="9048">
+                            <left>170</left>
+                            <top>0</top>
+                            <width>542</width>
+                            <height>40</height>
+                            <font>font_small</font>
+                            <textcolor>text</textcolor>
+                            <label>$VAR[InfoStarring0]</label>
+                        </control>
+                        <control type="label">
+                            <left>170</left>
+                            <top>40</top>
+                            <width>542</width>
+                            <height>40</height>
+                            <font>font_small</font>
+                            <textcolor>text</textcolor>
+                            <label>$VAR[InfoStarring1]</label>
+                        </control>
+                        <control type="label">
+                            <left>170</left>
+                            <top>80</top>
+                            <width>542</width>
+                            <height>40</height>
+                            <font>font_small</font>
+                            <textcolor>text</textcolor>
+                            <label>$VAR[InfoStarring2]</label>
+                        </control>
                 </control>
             </control>
         </definition>
