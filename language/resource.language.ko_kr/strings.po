@@ -1726,3 +1726,11 @@ msgstr "뒤로 건너뛰기"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "자막"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "메뉴 항목"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "표시"

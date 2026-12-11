@@ -1726,3 +1726,11 @@ msgstr "Hyppy taaksepäin"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Tekstitys"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Valikon kohdat"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Näyttö"

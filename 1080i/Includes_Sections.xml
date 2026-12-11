@@ -5883,7 +5883,7 @@
             <left>550</left>
             <top>90</top>
             <visible>String.IsEqual(Window.Property(nc.hp.tab),music)</visible>
-            <include>HomePagesRowsHeading</include>
+            <include>HomePagesRowsHeadingTop</include>
             <control type="button" id="1021">
                 <include>HomePagesRow</include>
                 <top>53</top>
@@ -6232,7 +6232,7 @@
             <left>550</left>
             <top>90</top>
             <visible>String.IsEqual(Window.Property(nc.hp.tab),musicvideos)</visible>
-            <include>HomePagesRowsHeading</include>
+            <include>HomePagesRowsHeadingTop</include>
             <control type="button" id="1321">
                 <include>HomePagesRow</include>
                 <top>53</top>

@@ -1726,3 +1726,11 @@ msgstr "Terugspringen"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Ondertitels"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menu-items"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Weergave"

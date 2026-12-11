@@ -1726,3 +1726,11 @@ msgstr "Skok späť"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Titulky"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Položky ponuky"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Zobrazenie"

@@ -582,7 +582,8 @@ def settings_slots(page):
     if page in VIDEO_PAGES:
         out += ['            <!-- up into the place of the hidden interval row -->',
                 '            <animation effect="slide" start="0,0" end="0,-52" time="0" condition="String.IsEqual(Skin.String({}),off)">Conditional</animation>'.format(SOURCE[page][0])]
-    out += ['            <include>HomePagesRowsHeading</include>']
+    # the rows are the first thing on Music and Music videos: no separator line over their heading
+    out += ['            <include>{}</include>'.format('HomePagesRowsHeading' if page in VIDEO_PAGES else 'HomePagesRowsHeadingTop')]
     for n in range(1, nightcity.SLOTS + 1):
         cid = base + 20 + n
         grab = 'String.IsEqual(Window.Property(nc.hp.grab),{}.{})'.format(page, n)

@@ -1726,3 +1726,11 @@ msgstr "Перамотка назад"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Субцітры"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Пункты меню"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Адлюстраванне"

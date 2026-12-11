@@ -699,6 +699,14 @@
         </include>
     </include>
 
+    <!-- The same where the rows are the first thing in the category (Music, Music videos): no line -->
+    <include name="HomePagesRowsHeadingTop">
+        <include content="SkinSettingsHeading">
+            <param name="label" value="$LOCALIZE[31224]"/>
+            <param name="top" value="1"/>
+        </include>
+    </include>
+
     <!-- A setting row: label left, value right, the focused row a cut fill (dark blue while grabbed),
          padded for its glow like SettingsRowLook -->
     <include name="HomePagesRow">

@@ -1726,3 +1726,11 @@ msgstr "Hoppa bakåt"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Undertexter"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menyposter"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Visning"

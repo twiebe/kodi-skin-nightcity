@@ -1726,3 +1726,11 @@ msgstr "Šuolis atgal"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Subtitrai"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Meniu įrašai"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Rodymas"
