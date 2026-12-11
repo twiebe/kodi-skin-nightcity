@@ -54,6 +54,70 @@
     </include>
         <!-- One line of the details column on the right: key in muted caps, value beside it.
          Inside a vertical grouplist, so missing facts leave no gap. -->
+    <include name="InfoStack">
+        <param name="key"/>
+        <param name="value"/>
+        <param name="visible" default="true"/>
+        <param name="width" default="380"/>
+        <param name="labh" default="28"/>
+        <param name="valh" default="36"/>
+        <param name="h" default="64"/>
+        <param name="icontop" default="32"/>
+        <definition>
+            <control type="group">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[h]</height>
+                <visible>!String.IsEmpty($PARAM[value]) + $PARAM[visible]</visible>
+                <control type="label">
+                    <width>$PARAM[width]</width>
+                    <height>$PARAM[labh]</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
+                </control>
+                <control type="label">
+                    <top>$PARAM[labh]</top>
+                    <width>$PARAM[width]</width>
+                    <height>$PARAM[valh]</height>
+                    <font>font_small</font>
+                    <textcolor>text</textcolor>
+                    <label>$INFO[$PARAM[value]]</label>
+                </control>
+            </control>
+        </definition>
+    </include>
+    <include name="InfoStackIcon">
+        <param name="key"/>
+        <param name="icon"/>
+        <param name="visible" default="true"/>
+        <param name="width" default="380"/>
+        <param name="labh" default="28"/>
+        <param name="valh" default="36"/>
+        <param name="h" default="64"/>
+        <param name="icontop" default="32"/>
+        <definition>
+            <control type="group">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[h]</height>
+                <visible>!String.IsEmpty($PARAM[icon]) + $PARAM[visible]</visible>
+                <control type="label">
+                    <width>$PARAM[width]</width>
+                    <height>$PARAM[labh]</height>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
+                </control>
+                <control type="image">
+                    <top>$PARAM[icontop]</top>
+                    <width>96</width>
+                    <height>32</height>
+                    <align>left</align>
+                    <aspectratio>keep</aspectratio>
+                    <texture>$INFO[$PARAM[icon]]</texture>
+                </control>
+            </control>
+        </definition>
+    </include>
     <include name="InfoDetail">
         <param name="key"/>
         <param name="value"/>

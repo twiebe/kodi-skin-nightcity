@@ -317,7 +317,7 @@
                 <control type="textbox" id="9047">
                     <left>394</left>
                     <top>436</top>
-                    <width>760</width>
+                    <width>736</width>
                     <height>InfoPosterPlotTopHeight</height>
                     <font>font_body</font>
                     <textcolor>text_dim</textcolor>
@@ -327,7 +327,7 @@
                 <control type="textbox" id="9054">
                     <left>394</left>
                     <top>436</top>
-                    <width>760</width>
+                    <width>736</width>
                     <height>InfoPosterPlotHeight</height>
                     <font>font_body</font>
                     <textcolor>text_dim</textcolor>
@@ -384,6 +384,7 @@
                     <param name="moretop" value="451"/>
                 </include>
             </control>
+            <!-- a page without a poster: label and value on one row -->
             <control type="grouplist">
                 <left>1400</left>
                 <top>116</top>
@@ -391,6 +392,7 @@
                 <height>440</height>
                 <orientation>vertical</orientation>
                 <itemgap>4</itemgap>
+                <visible>!$EXP[InfoPosterBig]</visible>
                 <include content="InfoDetail">
                     <param name="key" value="$LOCALIZE[31126]"/>
                     <param name="value" value="ListItem.Director"/>
@@ -454,7 +456,7 @@
                         <textcolor>text_mute</textcolor>
                         <label>[UPPERCASE]$LOCALIZE[31828][/UPPERCASE]</label>
                     </control>
-                    <control type="label" id="9048">
+                    <control type="label">
                         <left>150</left>
                         <top>0</top>
                         <width>306</width>
@@ -477,6 +479,155 @@
                         <top>80</top>
                         <width>306</width>
                         <height>40</height>
+                        <font>font_small</font>
+                        <textcolor>text</textcolor>
+                        <label>$VAR[InfoStarring2]</label>
+                    </control>
+                </control>
+            </control>
+            <!-- a poster page: the details stacked, label over value, 400 wide, faded out on the credits -->
+            <control type="grouplist">
+                <left>1456</left>
+                <top>116</top>
+                <width>400</width>
+                <height>790</height>
+                <orientation>vertical</orientation>
+                <itemgap>6</itemgap>
+                <visible>$EXP[InfoPosterBig]</visible>
+                <animation effect="fade" start="100" end="0" time="InfoPosterTime" condition="$EXP[InfoPosterDown]">Conditional</animation>
+                <include content="InfoStack">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31126]"/>
+                    <param name="value" value="ListItem.Director"/>
+                </include>
+                <include content="InfoStack">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31127]"/>
+                    <param name="value" value="ListItem.Writer"/>
+                </include>
+                <include content="InfoStack">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31128]"/>
+                    <param name="value" value="ListItem.Studio"/>
+                </include>
+                <include content="InfoStack">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31129]"/>
+                    <param name="value" value="ListItem.Country"/>
+                </include>
+                <!-- the rating: Kodi 22's icon where the item has one, else the code -->
+                <include content="InfoStack">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31136]"/>
+                    <param name="value" value="ListItem.Mpaa"/>
+                    <param name="visible" value="![$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)]"/>
+                </include>
+                <include content="InfoStackIcon">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31136]"/>
+                    <param name="icon" value="ListItem.ParentalRatingIcon"/>
+                    <param name="visible" value="$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)"/>
+                </include>
+                <!-- budget and box office from TMDb Helper ($63,000,000): a TMDb page carries them on
+                     its item, for a library movie its service has them, once they belong to the
+                     page (it follows a moment late: its library id, else its title); not when TMDb
+                     has none ($0) -->
+                <include content="InfoStack">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31471]"/>
+                    <param name="value" value="ListItem.Property(budget)"/>
+                    <param name="visible" value="!String.IsEmpty(ListItem.Property(budget)) + !String.IsEqual(ListItem.Property(budget),$0)"/>
+                </include>
+                <include content="InfoStack">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31471]"/>
+                    <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Budget)"/>
+                    <param name="visible" value="String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0) + [[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)] | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]]"/>
+                </include>
+                <include content="InfoStack">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31472]"/>
+                    <param name="value" value="ListItem.Property(revenue)"/>
+                    <param name="visible" value="!String.IsEmpty(ListItem.Property(revenue)) + !String.IsEqual(ListItem.Property(revenue),$0)"/>
+                </include>
+                <include content="InfoStack">
+                    <param name="width" value="400"/>
+                    <param name="labh" value="28"/>
+                    <param name="valh" value="36"/>
+                    <param name="h" value="64"/>
+                    <param name="icontop" value="30"/>
+                    <param name="key" value="$LOCALIZE[31472]"/>
+                    <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Revenue)"/>
+                    <param name="visible" value="String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Revenue),$0) + [[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)] | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]]"/>
+                </include>
+                <!-- under the details: Starring, the first three of the cast one a line -->
+                <control type="group">
+                    <width>400</width>
+                    <height>136</height>
+                    <visible>$EXP[InfoStarringShown]</visible>
+                    <control type="label">
+                        <width>400</width>
+                        <height>28</height>
+                        <font>font_caps_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>[UPPERCASE]$LOCALIZE[31828][/UPPERCASE]</label>
+                    </control>
+                    <control type="label" id="9048">
+                        <top>28</top>
+                        <width>400</width>
+                        <height>36</height>
+                        <font>font_small</font>
+                        <textcolor>text</textcolor>
+                        <label>$VAR[InfoStarring0]</label>
+                    </control>
+                    <control type="label">
+                        <top>64</top>
+                        <width>400</width>
+                        <height>36</height>
+                        <font>font_small</font>
+                        <textcolor>text</textcolor>
+                        <label>$VAR[InfoStarring1]</label>
+                    </control>
+                    <control type="label">
+                        <top>100</top>
+                        <width>400</width>
+                        <height>36</height>
                         <font>font_small</font>
                         <textcolor>text</textcolor>
                         <label>$VAR[InfoStarring2]</label>

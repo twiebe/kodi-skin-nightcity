@@ -1,5 +1,5 @@
 """The large poster of a movie's or show's info page (owner 2026-12-09, sketch 01 with 01c; 2026-12-10
-smaller, 520 by 780): the poster left of the text, the details in a right column,
+smaller, 520 by 780): the poster left of the text, the details stacked in a right column,
 Starring under them; Down onto the credits zooms it back to the head of
 the other pages."""
 from conftest import ROOT, parse
@@ -102,24 +102,34 @@ def test_buttons_and_details_fade_on_the_credits_which_come_up():
     assert {a[0] for a in anims(include('InfoPosterCredits')) if a[2] == hidden} == {'fade', 'slide'}
 
 
-def test_the_details_stand_in_the_right_column_with_the_cast_under_them():
-    """Owner 2026-12-11: the band under the poster overloaded the page. The details column on the
-    right as before the large poster (left 1400, 456 wide), the same in both states, with
-    Starring under it: the first three of the cast one name a line."""
-    right = next(c for c in INFO.iter('control') if c.get('type') == 'grouplist' and c.findtext('left') == '1400')
-    assert right.find('visible') is None
-    assert (right.findtext('top'), right.findtext('width')) == ('116', '456')
-    keys = [params(i).get('key') for i in right.iter('include') if i.get('content') in ('InfoDetail', 'InfoDetailIcon')]
+def test_the_details_stand_stacked_in_the_right_column_with_the_cast_under_them():
+    """Owner 2026-12-11: the details beside the poster as stacked pairs, the label on a line of
+    its own and the value under it, in a column 400 wide (1456 to 1856), 72 px from the plot,
+    with Starring under them: the first three of the cast one name a line. They fade out on the
+    credits, where the cast row comes up under them. A page without a poster keeps the rows."""
+    stack = next(c for c in INFO.iter('control') if c.get('type') == 'grouplist' and c.findtext('left') == '1456')
+    assert stack.findtext('visible') == '$EXP[InfoPosterBig]'
+    assert (stack.findtext('top'), stack.findtext('width'), stack.findtext('itemgap')) == ('116', '400', '6')
+    assert 1456 + 400 == 1856 and 394 + 230 + 760 + 72 == 1456
+    fade = [(a.get('effect'), a.get('start'), a.get('end'), a.get('condition')) for a in stack.findall('animation')]
+    assert fade == [('fade', '100', '0', '$EXP[InfoPosterDown]')]
+    keys = [params(i).get('key') for i in stack.iter('include') if i.get('content') in ('InfoStack', 'InfoStackIcon')]
     for key in ('31126', '31127', '31128', '31129', '31136', '31471', '31472'):
         assert '$LOCALIZE[{}]'.format(key) in keys, key
-    star = next(g for g in right.findall('control') if g.findtext('visible') == '$EXP[InfoStarringShown]')
+    for i in stack.iter('include'):
+        assert {k: v for k, v in params(i).items() if k in ('width', 'labh', 'valh', 'h')} == {'width': '400', 'labh': '28', 'valh': '36', 'h': '64'}
+    star = next(g for g in stack.findall('control') if g.findtext('visible') == '$EXP[InfoStarringShown]')
     names = [c.findtext('label') for c in star.findall('control') if c.findtext('label', '').startswith('$VAR[InfoStarring')]
     assert names == ['$VAR[InfoStarring0]', '$VAR[InfoStarring1]', '$VAR[InfoStarring2]']
-    assert [c.findtext('top') for c in star.findall('control')[1:]] == ['0', '40', '80']
+    assert [c.findtext('top') for c in star.findall('control')[1:]] == ['28', '64', '100']
     assert any(c.get('id') == '9048' for c in star.iter('control'))
-    # the column ends (116 + 440) above the credits (629), the text beside it ends before it
-    assert 116 + int(right.findtext('height')) < 629
-    # no band under the poster any more
+    # seven pairs and Starring (28 + 3 * 36) with the gaps stay above the poster's bottom (906)
+    assert 116 + 7 * (64 + 6) + 28 + 3 * 36 <= 126 + 780 and int(stack.findtext('height')) == 790
+    # a page without a poster keeps the one-row details, left 1400, 456 wide
+    rows = next(c for c in INFO.iter('control') if c.get('type') == 'grouplist' and c.findtext('left') == '1400')
+    assert rows.findtext('visible') == '!$EXP[InfoPosterBig]'
+    assert (rows.findtext('top'), rows.findtext('width')) == ('116', '456')
+    assert 116 + int(rows.findtext('height')) < 629
     assert 'InfoPosterDetails' not in (SKIN / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
 
 
@@ -168,7 +178,8 @@ def test_a_larger_logo_and_a_tall_plot_beside_the_large_poster():
         assert box.findtext('visible') == state
         top, height = int(box.findtext('top')), constant(box.findtext('height'))
         assert top == 367 + logo_bottom - 261
-        assert box.findtext('width') == '760'
+        # 24 px short of the logo's width: the "…" hint stands in that gutter, off the last word
+        assert box.findtext('width') == '736'
         assert int(height / line) == lines, cid
         if cid == '9054':
             # on the credits the plot ends above the list (629)
