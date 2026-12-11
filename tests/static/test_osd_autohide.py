@@ -177,8 +177,10 @@ def test_stats_strings_in_every_language():
 
 
 def test_player_rows_in_order():
+    """Three groups under headings (7301 to 7303, with an id so Kodi's list goes past them): the
+    controls, the undo of a jump, the subtitles after one."""
     area = controls(page())['700']
-    assert [k.get('id') for k in area.findall('control')] == ['711', '720', '713', '714', '721', '716', '722', '723', '719']
+    assert [k.get('id') for k in area.findall('control')] == ['7301', '711', '720', '713', '714', '7302', '721', '7303', '716', '722', '723', '719']
 
 
 def test_plot_in_the_player_follows_its_switch():
@@ -263,3 +265,15 @@ def test_player_category_navigation(skin):
     skin = dict(skin, **{'Window.Property(nc.hp.tab)': 'player'})
     assert dead_ends('SkinSettings.xml', skin) == []
     assert [i for i in unreachable('SkinSettings.xml', skin) if i[0] == '7'] == []
+
+
+def test_menu_and_ratings_groups_have_headings_with_ids():
+    """Owner 2026-12-11: the main menu rows, Search and its terms too, under Menu entries (7311), the first
+    two ratings options under Display (7321); a divider needs an id, or the list stops at it."""
+    window = page()
+    area = controls(window)['500']
+    ids = [k.get('id') for k in area.findall('control')]
+    assert ids[:8] == ['7311', '510', '511', '512', '516', '517', '513', '514']
+    assert '7312' not in ids
+    ratings = controls(window)['800']
+    assert [k.get('id') for k in ratings.findall('control')][:3] == ['7321', '621', '622']

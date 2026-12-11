@@ -1714,3 +1714,23 @@ msgstr "Com a la configuració"
 msgctxt "#31828"
 msgid "starring"
 msgstr "protagonistes"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Controls"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Salta enrere"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Subtítols"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Entrades del menú"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Pantalla"

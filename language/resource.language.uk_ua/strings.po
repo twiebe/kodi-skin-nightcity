@@ -1714,3 +1714,23 @@ msgstr "Як у налаштуваннях"
 msgctxt "#31828"
 msgid "starring"
 msgstr "у головних ролях"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Керування"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Перехід назад"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Субтитри"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Пункти меню"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Відображення"

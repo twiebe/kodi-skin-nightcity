@@ -1714,3 +1714,23 @@ msgstr "Prema postavkama"
 msgctxt "#31828"
 msgid "starring"
 msgstr "glavne uloge"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Kontrole"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Skok unatrag"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Titlovi"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Stavke izbornika"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Prikaz"

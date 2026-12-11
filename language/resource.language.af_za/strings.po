@@ -1714,3 +1714,23 @@ msgstr "Soos ingestel"
 msgctxt "#31828"
 msgid "starring"
 msgstr "hoofrolle"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Kontroles"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Spring terug"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Onderskrifte"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Kieslys-items"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Vertoon"

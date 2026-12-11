@@ -1714,3 +1714,23 @@ msgstr "Som indstillet"
 msgctxt "#31828"
 msgid "starring"
 msgstr "hovedroller"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Kontroller"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Spring tilbage"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Undertekster"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menupunkter"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Visning"

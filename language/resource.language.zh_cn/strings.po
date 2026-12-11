@@ -1714,3 +1714,23 @@ msgstr "按设置"
 msgctxt "#31828"
 msgid "starring"
 msgstr "主演"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "控制"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "向后跳转"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "菜单项"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "显示"

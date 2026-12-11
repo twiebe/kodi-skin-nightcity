@@ -1714,3 +1714,23 @@ msgstr "Nagu seadetes"
 msgctxt "#31828"
 msgid "starring"
 msgstr "peaosades"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Juhtnupud"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Hüppa tagasi"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Subtiitrid"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menüükirjed"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Kuva"

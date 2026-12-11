@@ -1714,3 +1714,23 @@ msgstr "設定に従う"
 msgctxt "#31828"
 msgid "starring"
 msgstr "主演"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "コントロール"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "後ろへジャンプ"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "メニュー項目"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "表示"

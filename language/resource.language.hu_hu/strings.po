@@ -1714,3 +1714,23 @@ msgstr "Ahogy beállítva"
 msgctxt "#31828"
 msgid "starring"
 msgstr "főszereplők"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Vezérlők"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Ugrás vissza"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Feliratok"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menübejegyzések"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Megjelenítés"

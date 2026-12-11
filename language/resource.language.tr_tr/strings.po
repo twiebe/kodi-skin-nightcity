@@ -1714,3 +1714,23 @@ msgstr "Ayarlardaki gibi"
 msgctxt "#31828"
 msgid "starring"
 msgstr "başrollerde"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Kontroller"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Geri atla"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Altyazılar"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menü öğeleri"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Görünüm"
