@@ -2,33 +2,71 @@
 <!-- Building blocks of the info page (DialogVideoInfo.xml) -->
 <includes>
     <!-- The large poster of a movie's or show's page (InfoPosterBig) and the way down to its
-         credits (InfoPosterDown): the poster zooms to half, the text moves left with it by the
-         poster's lost width, the buttons and the details fade out in the first half, the credits
-         come up from under the screen. -->
+         credits (InfoPosterDown): the poster zooms to 290 by 435, the text moves left with it by the
+         poster's lost width, the buttons fade out in the first half, the credits come up from
+         under the screen. The details stand in the column on the right in both states. -->
     <constant name="InfoPosterTime">300</constant>
     <include name="InfoPosterSlide">
-        <animation effect="slide" end="290,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="230,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <!-- The head beside the large poster, the same in both states (owner 2026-12-10): the logo
          720 by 180 from 150 to 330 (the other pages' is 760 by 100 from 161 to 261), so the
          title without a logo, the tags, the ratings and the plot stand 69 lower
-         (InfoPosterHeadDrop) and the plot has four lines (9054), 436 to 592, above the credits
-         at 629. The buttons and the progress line stand under the plot: 108 lower than on the
-         other pages; on the credits the buttons are gone and the progress line sits under the
-         plot, 20 lower. -->
+         (InfoPosterHeadDrop). The plot is 760 wide, out from under the details column (1400): nine
+         lines (9047, 436 to 785), a free line above the buttons, whose bottom stands on the poster's (906,
+         345 lower than on the other pages); on the credits four lines (9054, 436 to 592), above
+         the list at 629, the buttons are gone and the progress line sits under the plot, 20 lower. -->
     <constant name="InfoPosterLogoTop">150</constant>
     <constant name="InfoPosterLogoHeight">180</constant>
     <constant name="InfoPosterPlotHeight">156</constant>
+    <constant name="InfoPosterPlotTopHeight">349</constant>
     <include name="InfoPosterHeadDrop">
         <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
     </include>
+    <!-- The buttons under the plot, as on the spotlight: its plot box ends at 483 and its pills
+         stand at 508 (LookHeroPlotTop + LookHeroPlotHeight, LookHeroPillsTop), 25 below the last
+         line. Here the plot has as many lines as it has text (InfoPlotLines1 to 9, counted by
+         probe boxes, below), so the buttons follow: with nine lines they end above the poster's
+         bottom (906). Owner 2026-12-11: they never travel, they stand where they end up: every
+         slide is instant, and it holds on the credits too (InfoPosterBig only), where the
+         buttons are faded out (InfoPosterFade) and fade in again on the way back. -->
     <include name="InfoPosterSlideDown">
-        <animation effect="slide" end="290,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="230,0" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
+        <animation effect="slide" end="0,-8" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines1]">Conditional</animation>
+        <animation effect="slide" end="0,30" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines2]">Conditional</animation>
+        <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines3]">Conditional</animation>
+        <animation effect="slide" end="0,108" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines4]">Conditional</animation>
+        <animation effect="slide" end="0,146" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines5]">Conditional</animation>
+        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines6]">Conditional</animation>
+        <animation effect="slide" end="0,224" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines7]">Conditional</animation>
+        <animation effect="slide" end="0,262" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines8]">Conditional</animation>
+        <animation effect="slide" end="0,301" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines9]">Conditional</animation>
     </include>
+    <!-- the progress line under the buttons: under them beside the poster, 20 below the plot on
+         the credits, instantly -->
     <include name="InfoPosterDrop">
-        <animation effect="slide" end="0,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
-        <animation effect="slide" end="0,20" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="0,-8" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines1]">Conditional</animation>
+        <animation effect="slide" end="0,30" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines2]">Conditional</animation>
+        <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines3]">Conditional</animation>
+        <animation effect="slide" end="0,108" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines4]">Conditional</animation>
+        <animation effect="slide" end="0,146" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines5]">Conditional</animation>
+        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines6]">Conditional</animation>
+        <animation effect="slide" end="0,224" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines7]">Conditional</animation>
+        <animation effect="slide" end="0,262" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines8]">Conditional</animation>
+        <animation effect="slide" end="0,301" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines9]">Conditional</animation>
+        <animation effect="slide" end="0,20" time="0" condition="$EXP[InfoPosterDown]">Conditional</animation>
     </include>
+    <!-- the plot has n lines beside the large poster: the probe box k (9071 + k - 1, k lines
+         tall, in DialogVideoInfo.xml) has more to show when the plot is longer than k lines -->
+    <expression name="InfoPlotLines1">!Container(9071).HasNext</expression>
+    <expression name="InfoPlotLines2">Container(9071).HasNext + !Container(9072).HasNext</expression>
+    <expression name="InfoPlotLines3">Container(9072).HasNext + !Container(9073).HasNext</expression>
+    <expression name="InfoPlotLines4">Container(9073).HasNext + !Container(9074).HasNext</expression>
+    <expression name="InfoPlotLines5">Container(9074).HasNext + !Container(9075).HasNext</expression>
+    <expression name="InfoPlotLines6">Container(9075).HasNext + !Container(9076).HasNext</expression>
+    <expression name="InfoPlotLines7">Container(9076).HasNext + !Container(9077).HasNext</expression>
+    <expression name="InfoPlotLines8">Container(9077).HasNext + !Container(9078).HasNext</expression>
+    <expression name="InfoPlotLines9">Container(9078).HasNext</expression>
     <!-- Overview to detail and back (owner 2026-12-10, the cut was hard next to the large
          poster): an info page fades in over the page it was opened from and fades out to it.
          Kodi draws a dialog over its window, so this is a crossfade; the backdrop is mostly the
@@ -51,150 +89,83 @@
         <animation effect="fade" start="100" end="0" time="150" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
         <animation effect="slide" end="0,160" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
-    <!-- The details under the buttons while the poster is large: director, writer, studio and
-         country on the left, age rating, budget and box office on the right, the first three of
-         the cast across both under them (InfoStarring). From the text's left edge (684) to the
-         right margin, standing on the poster's bottom (996): a vertical grouplist aligned right
-         stacks from its bottom, so do the columns, a missing line leaves no gap over the cast. Owner 2026-12-09: the block sat tight under the buttons; on the
-         poster's bottom it shares that edge, centred between buttons and poster it floated. -->
-    <include name="InfoPosterDetails">
+        <!-- One line of the details column on the right: key in muted caps, value beside it.
+         Inside a vertical grouplist, so missing facts leave no gap. -->
+    <include name="InfoStack">
+        <param name="key"/>
+        <param name="value"/>
+        <param name="visible" default="true"/>
+        <param name="width" default="380"/>
+        <param name="labh" default="28"/>
+        <param name="valh" default="36"/>
+        <!-- the label sits on the bottom of its box, close above its value -->
+        <param name="labaligny" default="bottom"/>
+        <param name="h" default="64"/>
+        <param name="icontop" default="32"/>
         <definition>
-            <control type="grouplist">
-                <left>684</left>
-                <top>695</top>
-                <width>1172</width>
-                <height>301</height>
-                <orientation>vertical</orientation>
-                <align>right</align>
-                <itemgap>4</itemgap>
-                <visible>$EXP[InfoPosterBig]</visible>
-                <include>InfoPosterFade</include>
-                <control type="group">
-                    <width>1172</width>
-                    <height>172</height>
-                    <control type="grouplist">
-                        <width>600</width>
-                        <height>172</height>
-                        <orientation>vertical</orientation>
-                        <align>right</align>
-                        <itemgap>4</itemgap>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31126]"/>
-                            <param name="value" value="ListItem.Director"/>
-                            <param name="width" value="600"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="400"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31127]"/>
-                            <param name="value" value="ListItem.Writer"/>
-                            <param name="width" value="600"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="400"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31128]"/>
-                            <param name="value" value="ListItem.Studio"/>
-                            <param name="width" value="600"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="400"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31129]"/>
-                            <param name="value" value="ListItem.Country"/>
-                            <param name="width" value="600"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="400"/>
-                        </include>
-                    </control>
-                    <control type="grouplist">
-                        <left>640</left>
-                        <width>532</width>
-                        <height>172</height>
-                        <orientation>vertical</orientation>
-                        <align>right</align>
-                        <itemgap>4</itemgap>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31136]"/>
-                            <param name="value" value="ListItem.Mpaa"/>
-                            <param name="visible" value="![$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)]"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                        <include content="InfoDetailIcon">
-                            <param name="key" value="$LOCALIZE[31136]"/>
-                            <param name="icon" value="ListItem.ParentalRatingIcon"/>
-                            <param name="visible" value="$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31471]"/>
-                            <param name="value" value="ListItem.Property(budget)"/>
-                            <param name="visible" value="!String.IsEmpty(ListItem.Property(budget)) + !String.IsEqual(ListItem.Property(budget),$0)"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31471]"/>
-                            <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Budget)"/>
-                            <param name="visible" value="String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0) + $EXP[InfoTmdbServiceItem]"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31472]"/>
-                            <param name="value" value="ListItem.Property(revenue)"/>
-                            <param name="visible" value="!String.IsEmpty(ListItem.Property(revenue)) + !String.IsEqual(ListItem.Property(revenue),$0)"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                        <include content="InfoDetail">
-                            <param name="key" value="$LOCALIZE[31472]"/>
-                            <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Revenue)"/>
-                            <param name="visible" value="String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Revenue),$0) + $EXP[InfoTmdbServiceItem]"/>
-                            <param name="width" value="532"/>
-                            <param name="keywidth" value="200"/>
-                            <param name="valuewidth" value="332"/>
-                        </include>
-                    </control>
+            <control type="group">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[h]</height>
+                <visible>!String.IsEmpty($PARAM[value]) + $PARAM[visible]</visible>
+                <control type="label">
+                    <width>$PARAM[width]</width>
+                    <height>$PARAM[labh]</height>
+                    <aligny>$PARAM[labaligny]</aligny>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
                 </control>
-                <control type="group">
-                    <width>1172</width>
-                    <height>40</height>
-                    <visible>$EXP[InfoStarringShown]</visible>
-                    <control type="label">
-                        <width>200</width>
-                        <height>40</height>
-                        <font>font_caps_small</font>
-                        <textcolor>text_mute</textcolor>
-                        <label>[UPPERCASE]$LOCALIZE[31828][/UPPERCASE]</label>
-                    </control>
-                    <control type="label" id="9048">
-                        <left>200</left>
-                        <width>972</width>
-                        <height>40</height>
-                        <font>font_small</font>
-                        <textcolor>text</textcolor>
-                        <label>$VAR[InfoStarring]</label>
-                    </control>
+                <control type="label">
+                    <top>$PARAM[labh]</top>
+                    <width>$PARAM[width]</width>
+                    <height>$PARAM[valh]</height>
+                    <font>font_small</font>
+                    <textcolor>text</textcolor>
+                    <label>$INFO[$PARAM[value]]</label>
                 </control>
             </control>
         </definition>
     </include>
-
-    <!-- One line of the details column on the right: key in muted caps, value beside it.
-         Inside a vertical grouplist, so missing facts leave no gap. -->
+    <include name="InfoStackIcon">
+        <param name="key"/>
+        <param name="icon"/>
+        <param name="visible" default="true"/>
+        <param name="width" default="380"/>
+        <param name="labh" default="28"/>
+        <param name="valh" default="36"/>
+        <!-- the label sits on the bottom of its box, close above its value -->
+        <param name="labaligny" default="bottom"/>
+        <param name="h" default="64"/>
+        <param name="icontop" default="32"/>
+        <definition>
+            <control type="group">
+                <width>$PARAM[width]</width>
+                <height>$PARAM[h]</height>
+                <visible>!String.IsEmpty($PARAM[icon]) + $PARAM[visible]</visible>
+                <control type="label">
+                    <width>$PARAM[width]</width>
+                    <height>$PARAM[labh]</height>
+                    <aligny>$PARAM[labaligny]</aligny>
+                    <font>font_caps_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
+                </control>
+                <control type="image">
+                    <top>$PARAM[icontop]</top>
+                    <width>96</width>
+                    <height>32</height>
+                    <align>left</align>
+                    <aspectratio>keep</aspectratio>
+                    <texture>$INFO[$PARAM[icon]]</texture>
+                </control>
+            </control>
+        </definition>
+    </include>
     <include name="InfoDetail">
         <param name="key"/>
         <param name="value"/>
         <!-- more to hold than a value (a value of $0) -->
         <param name="visible" default="true"/>
-        <!-- the column of the details under the buttons is wider (InfoPosterBig) -->
         <param name="width" default="456"/>
         <param name="keywidth" default="150"/>
         <param name="valuewidth" default="306"/>
