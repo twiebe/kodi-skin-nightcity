@@ -1726,3 +1726,11 @@ msgstr "Ugrás vissza"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Feliratok"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menübejegyzések"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Megjelenítés"

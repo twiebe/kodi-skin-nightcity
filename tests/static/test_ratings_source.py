@@ -125,7 +125,7 @@ def test_ratings_have_a_category_of_their_own():
     area = _control(window, '800')
     assert 'String.IsEqual(Window.Property(nc.hp.tab),ratings)' in _visible(area)
     assert area.findtext('onleft') == '9007'
-    assert [c.get('id') for c in area if c.tag == 'control'] == ['621', '622', '630']
+    assert [c.get('id') for c in area if c.tag == 'control'] == ['7321', '621', '622', '630']
     rights = [(a.get('condition'), a.text) for a in _control(window, '9000').findall('onright')]
     assert ('String.IsEqual(Window.Property(nc.hp.tab),ratings)', '800') in rights
     # the main menu keeps only its own rows and the look

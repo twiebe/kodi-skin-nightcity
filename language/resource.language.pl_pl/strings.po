@@ -1726,3 +1726,11 @@ msgstr "Skok wstecz"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Napisy"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Pozycje menu"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Wyświetlanie"

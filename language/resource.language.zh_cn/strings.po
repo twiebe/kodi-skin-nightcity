@@ -1726,3 +1726,11 @@ msgstr "向后跳转"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "字幕"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "菜单项"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "显示"

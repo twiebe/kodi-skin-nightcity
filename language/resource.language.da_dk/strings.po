@@ -1726,3 +1726,11 @@ msgstr "Spring tilbage"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Undertekster"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menupunkter"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Visning"

@@ -1726,3 +1726,11 @@ msgstr "Geri atla"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Altyazılar"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menü öğeleri"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Görünüm"

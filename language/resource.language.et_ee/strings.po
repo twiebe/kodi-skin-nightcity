@@ -1726,3 +1726,11 @@ msgstr "Hüppa tagasi"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Subtiitrid"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Menüükirjed"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Kuva"

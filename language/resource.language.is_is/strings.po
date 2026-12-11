@@ -1726,3 +1726,11 @@ msgstr "Stökk til baka"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Skjátextar"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Valmyndarfærslur"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Birting"

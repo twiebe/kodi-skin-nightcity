@@ -1726,3 +1726,11 @@ msgstr "Lompat mundur"
 msgctxt "#31831"
 msgid "Subtitles"
 msgstr "Subjudul"
+
+msgctxt "#31832"
+msgid "Menu entries"
+msgstr "Entri menu"
+
+msgctxt "#31833"
+msgid "Display"
+msgstr "Tampilan"
