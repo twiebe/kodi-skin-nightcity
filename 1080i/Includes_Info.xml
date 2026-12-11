@@ -12,61 +12,35 @@
     <!-- The head beside the large poster, the same in both states (owner 2026-12-10): the logo
          720 by 180 from 150 to 330 (the other pages' is 760 by 100 from 161 to 261), so the
          title without a logo, the tags, the ratings and the plot stand 69 lower
-         (InfoPosterHeadDrop). The plot is 760 wide, out from under the details column (1400): nine
-         lines (9047, 436 to 785), a free line above the buttons, whose bottom stands on the poster's (906,
-         345 lower than on the other pages); on the credits four lines (9054, 436 to 592), above
+         (InfoPosterHeadDrop). The plot is 760 wide, out from under the details column (1400): six
+         lines (9047, 436 to 669), the buttons under them at a fixed place (693); on the credits
+         four lines (9054, 436 to 592), above
          the list at 629, the buttons are gone and the progress line sits under the plot, 20 lower. -->
     <constant name="InfoPosterLogoTop">150</constant>
     <constant name="InfoPosterLogoHeight">180</constant>
     <constant name="InfoPosterPlotHeight">156</constant>
-    <constant name="InfoPosterPlotTopHeight">349</constant>
+    <constant name="InfoPosterPlotTopHeight">233</constant>
     <include name="InfoPosterHeadDrop">
         <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
     </include>
-    <!-- The buttons under the plot, as on the spotlight: its plot box ends at 483 and its pills
-         stand at 508 (LookHeroPlotTop + LookHeroPlotHeight, LookHeroPillsTop), 25 below the last
-         line. Here the plot has as many lines as it has text (InfoPlotLines1 to 9, counted by
-         probe boxes, below), so the buttons follow: with nine lines they end above the poster's
-         bottom (906). Owner 2026-12-11: they never travel, they stand where they end up: every
-         slide is instant, and it holds on the credits too (InfoPosterBig only), where the
-         buttons are faded out (InfoPosterFade) and fade in again on the way back. -->
+    <!-- The buttons under the plot box of six lines: 25 below its last line, as the spotlight's
+         pills under its plot (LookHeroPlotTop + LookHeroPlotHeight, LookHeroPillsTop). They stand
+         at a fixed place (owner 2026-12-11: they never move). A place that follows the plot's
+         line count, counted by probe boxes, jumped on a TMDb page: its text and the count do not
+         arrive in the same frame, so the first frames showed the buttons over the plot. A
+         plot longer than six lines ends in its dots. The slide holds on the credits too
+         (InfoPosterBig only), where the buttons are faded out (InfoPosterFade) and fade in again
+         on the way back. -->
     <include name="InfoPosterSlideDown">
         <animation effect="slide" end="230,0" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
-        <animation effect="slide" end="0,-8" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines1]">Conditional</animation>
-        <animation effect="slide" end="0,30" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines2]">Conditional</animation>
-        <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines3]">Conditional</animation>
-        <animation effect="slide" end="0,108" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines4]">Conditional</animation>
-        <animation effect="slide" end="0,146" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines5]">Conditional</animation>
-        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines6]">Conditional</animation>
-        <animation effect="slide" end="0,224" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines7]">Conditional</animation>
-        <animation effect="slide" end="0,262" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines8]">Conditional</animation>
-        <animation effect="slide" end="0,301" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines9]">Conditional</animation>
+        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
     </include>
     <!-- the progress line under the buttons: under them beside the poster, 20 below the plot on
          the credits, instantly -->
     <include name="InfoPosterDrop">
-        <animation effect="slide" end="0,-8" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines1]">Conditional</animation>
-        <animation effect="slide" end="0,30" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines2]">Conditional</animation>
-        <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines3]">Conditional</animation>
-        <animation effect="slide" end="0,108" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines4]">Conditional</animation>
-        <animation effect="slide" end="0,146" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines5]">Conditional</animation>
-        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines6]">Conditional</animation>
-        <animation effect="slide" end="0,224" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines7]">Conditional</animation>
-        <animation effect="slide" end="0,262" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines8]">Conditional</animation>
-        <animation effect="slide" end="0,301" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines9]">Conditional</animation>
+        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
         <animation effect="slide" end="0,20" time="0" condition="$EXP[InfoPosterDown]">Conditional</animation>
     </include>
-    <!-- the plot has n lines beside the large poster: the probe box k (9071 + k - 1, k lines
-         tall, in DialogVideoInfo.xml) has more to show when the plot is longer than k lines -->
-    <expression name="InfoPlotLines1">!Container(9071).HasNext</expression>
-    <expression name="InfoPlotLines2">Container(9071).HasNext + !Container(9072).HasNext</expression>
-    <expression name="InfoPlotLines3">Container(9072).HasNext + !Container(9073).HasNext</expression>
-    <expression name="InfoPlotLines4">Container(9073).HasNext + !Container(9074).HasNext</expression>
-    <expression name="InfoPlotLines5">Container(9074).HasNext + !Container(9075).HasNext</expression>
-    <expression name="InfoPlotLines6">Container(9075).HasNext + !Container(9076).HasNext</expression>
-    <expression name="InfoPlotLines7">Container(9076).HasNext + !Container(9077).HasNext</expression>
-    <expression name="InfoPlotLines8">Container(9077).HasNext + !Container(9078).HasNext</expression>
-    <expression name="InfoPlotLines9">Container(9078).HasNext</expression>
     <!-- Overview to detail and back (owner 2026-12-10, the cut was hard next to the large
          poster): an info page fades in over the page it was opened from and fades out to it.
          Kodi draws a dialog over its window, so this is a crossfade; the backdrop is mostly the
