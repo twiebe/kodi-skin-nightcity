@@ -336,7 +336,7 @@
                         <font>font_body</font>
                         <textcolor>text_dim</textcolor>
                         <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
-                        <visible>$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]</visible>
+                        <visible>$EXP[InfoPosterBig]</visible>
                     </control>
                     <control type="textbox" id="9072">
                         <left>394</left>
@@ -346,7 +346,7 @@
                         <font>font_body</font>
                         <textcolor>text_dim</textcolor>
                         <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
-                        <visible>$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]</visible>
+                        <visible>$EXP[InfoPosterBig]</visible>
                     </control>
                     <control type="textbox" id="9073">
                         <left>394</left>
@@ -356,7 +356,7 @@
                         <font>font_body</font>
                         <textcolor>text_dim</textcolor>
                         <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
-                        <visible>$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]</visible>
+                        <visible>$EXP[InfoPosterBig]</visible>
                     </control>
                     <control type="textbox" id="9074">
                         <left>394</left>
@@ -366,7 +366,7 @@
                         <font>font_body</font>
                         <textcolor>text_dim</textcolor>
                         <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
-                        <visible>$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]</visible>
+                        <visible>$EXP[InfoPosterBig]</visible>
                     </control>
                     <control type="textbox" id="9075">
                         <left>394</left>
@@ -376,7 +376,7 @@
                         <font>font_body</font>
                         <textcolor>text_dim</textcolor>
                         <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
-                        <visible>$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]</visible>
+                        <visible>$EXP[InfoPosterBig]</visible>
                     </control>
                     <control type="textbox" id="9076">
                         <left>394</left>
@@ -386,7 +386,7 @@
                         <font>font_body</font>
                         <textcolor>text_dim</textcolor>
                         <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
-                        <visible>$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]</visible>
+                        <visible>$EXP[InfoPosterBig]</visible>
                     </control>
                     <control type="textbox" id="9077">
                         <left>394</left>
@@ -396,7 +396,7 @@
                         <font>font_body</font>
                         <textcolor>text_dim</textcolor>
                         <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
-                        <visible>$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]</visible>
+                        <visible>$EXP[InfoPosterBig]</visible>
                     </control>
                     <control type="textbox" id="9078">
                         <left>394</left>
@@ -406,7 +406,7 @@
                         <font>font_body</font>
                         <textcolor>text_dim</textcolor>
                         <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
-                        <visible>$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]</visible>
+                        <visible>$EXP[InfoPosterBig]</visible>
                     </control>
                 </control>
                 <control type="textbox" id="9054">

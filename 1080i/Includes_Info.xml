@@ -26,32 +26,35 @@
     <!-- The buttons under the plot, as on the spotlight: its plot box ends at 483 and its pills
          stand at 508 (LookHeroPlotTop + LookHeroPlotHeight, LookHeroPillsTop), 25 below the last
          line. Here the plot has as many lines as it has text (InfoPlotLines1 to 9, counted by
-         probe boxes, below), so the buttons follow: nine lines or fewer, they end above the
-         poster's bottom (906) with a long plot. The x slide is its own animation, so the buttons
-         keep to it while the height changes with the next text. -->
+         probe boxes, below), so the buttons follow: with nine lines they end above the poster's
+         bottom (906). Owner 2026-12-11: they never travel, they stand where they end up: every
+         slide is instant, and it holds on the credits too (InfoPosterBig only), where the
+         buttons are faded out (InfoPosterFade) and fade in again on the way back. -->
     <include name="InfoPosterSlideDown">
-        <animation effect="slide" end="230,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
-        <animation effect="slide" end="0,-8" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines1]">Conditional</animation>
-        <animation effect="slide" end="0,30" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines2]">Conditional</animation>
-        <animation effect="slide" end="0,69" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines3]">Conditional</animation>
-        <animation effect="slide" end="0,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines4]">Conditional</animation>
-        <animation effect="slide" end="0,146" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines5]">Conditional</animation>
-        <animation effect="slide" end="0,185" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines6]">Conditional</animation>
-        <animation effect="slide" end="0,224" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines7]">Conditional</animation>
-        <animation effect="slide" end="0,262" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines8]">Conditional</animation>
-        <animation effect="slide" end="0,301" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines9]">Conditional</animation>
+        <animation effect="slide" end="230,0" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
+        <animation effect="slide" end="0,-8" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines1]">Conditional</animation>
+        <animation effect="slide" end="0,30" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines2]">Conditional</animation>
+        <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines3]">Conditional</animation>
+        <animation effect="slide" end="0,108" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines4]">Conditional</animation>
+        <animation effect="slide" end="0,146" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines5]">Conditional</animation>
+        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines6]">Conditional</animation>
+        <animation effect="slide" end="0,224" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines7]">Conditional</animation>
+        <animation effect="slide" end="0,262" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines8]">Conditional</animation>
+        <animation effect="slide" end="0,301" time="0" condition="$EXP[InfoPosterBig] + $EXP[InfoPlotLines9]">Conditional</animation>
     </include>
+    <!-- the progress line under the buttons: under them beside the poster, 20 below the plot on
+         the credits, instantly -->
     <include name="InfoPosterDrop">
-        <animation effect="slide" end="0,-8" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines1]">Conditional</animation>
-        <animation effect="slide" end="0,30" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines2]">Conditional</animation>
-        <animation effect="slide" end="0,69" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines3]">Conditional</animation>
-        <animation effect="slide" end="0,108" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines4]">Conditional</animation>
-        <animation effect="slide" end="0,146" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines5]">Conditional</animation>
-        <animation effect="slide" end="0,185" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines6]">Conditional</animation>
-        <animation effect="slide" end="0,224" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines7]">Conditional</animation>
-        <animation effect="slide" end="0,262" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines8]">Conditional</animation>
-        <animation effect="slide" end="0,301" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines9]">Conditional</animation>
-        <animation effect="slide" end="0,20" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="0,-8" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines1]">Conditional</animation>
+        <animation effect="slide" end="0,30" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines2]">Conditional</animation>
+        <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines3]">Conditional</animation>
+        <animation effect="slide" end="0,108" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines4]">Conditional</animation>
+        <animation effect="slide" end="0,146" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines5]">Conditional</animation>
+        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines6]">Conditional</animation>
+        <animation effect="slide" end="0,224" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines7]">Conditional</animation>
+        <animation effect="slide" end="0,262" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines8]">Conditional</animation>
+        <animation effect="slide" end="0,301" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown] + $EXP[InfoPlotLines9]">Conditional</animation>
+        <animation effect="slide" end="0,20" time="0" condition="$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <!-- the plot has n lines beside the large poster: the probe box k (9071 + k - 1, k lines
          tall, in DialogVideoInfo.xml) has more to show when the plot is longer than k lines -->

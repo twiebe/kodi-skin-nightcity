@@ -83,22 +83,28 @@ def test_text_buttons_and_menu_move_right_by_the_extra_width():
     # the buttons and the title menu on them follow the plot: its last line + 25 is the pills' top,
     # as on the spotlight (box ends 483, pills 508); the x slide on its own, then one y slide per
     # line count, 1 to 9 (InfoPlotLinesN)
-    big = '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]'
+    # Owner 2026-12-11: they never travel, every slide is instant (time 0) and the buttons hold
+    # their place on the credits too (InfoPosterBig only), where they are faded out
     line = 116 / 3
     ys = [round(n * line + 436 + 25 - 508) for n in range(1, 10)]
+    big = '$EXP[InfoPosterBig]'
     want = [('slide', '230,0', big)] + [('slide', '0,{}'.format(y), big + ' + $EXP[InfoPlotLines{}]'.format(n)) for n, y in enumerate(ys, 1)]
     assert anims(include('InfoPosterSlideDown')) == want
-    assert anims(include('InfoPosterDrop'))[:9] == want[1:]
-    assert anims(include('InfoPosterDrop'))[9] == ('slide', '0,20', '$EXP[InfoPosterDown]')
+    top = '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]'
+    drop = [('slide', '0,{}'.format(y), top + ' + $EXP[InfoPlotLines{}]'.format(n)) for n, y in enumerate(ys, 1)]
+    assert anims(include('InfoPosterDrop')) == drop + [('slide', '0,20', '$EXP[InfoPosterDown]')]
+    for name in ('InfoPosterSlideDown', 'InfoPosterDrop'):
+        assert {a.get('time') for a in include(name).findall('animation')} == {'0'}, name
     # a plot of nine lines: the pills (508 + dy, 53 high) end above the poster's bottom, 906
     assert 508 + ys[8] + 53 <= 126 + 780
-    # the lines are counted by probe boxes of 1 to 8 lines (9071 to 9078): lines == n
+    # the lines are counted by probe boxes of 1 to 8 lines (9071 to 9078, shown whenever the poster is, so the count holds on the credits): lines == n
     assert expression('InfoPlotLines1') == '!Container(9071).HasNext'
     for n in range(2, 9):
         assert expression('InfoPlotLines{}'.format(n)) == 'Container({}).HasNext + !Container({}).HasNext'.format(9070 + n - 1, 9070 + n)
     assert expression('InfoPlotLines9') == 'Container(9078).HasNext'
     for k in range(1, 9):
         probe = next(c for c in INFO.iter('control') if c.get('id') == str(9070 + k))
+        assert probe.findtext('visible') == '$EXP[InfoPosterBig]'
         height = int(probe.findtext('height'))
         assert k * line < height < (k + 1) * line, k
         assert probe.findtext('width') == '736' and probe.findtext('label') == next(
