@@ -80,10 +80,29 @@ def test_text_buttons_and_menu_move_right_by_the_extra_width():
     assert slide == [('slide', '230,0', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')]
     # 64 + 460 + 40: the text starts as far from the large poster as from the small one
     assert 394 + 230 == 64 + 520 + 40
-    # the buttons and the title menu on them also go down under the eight lines of the plot, to
-    # the poster's bottom: the pills end at 561 (497 + 64) and slide 345 down = 126 + 690
-    assert anims(include('InfoPosterSlideDown')) == [('slide', '230,345', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')]
-    assert 561 + 345 == 126 + 780
+    # the buttons and the title menu on them follow the plot: its last line + 25 is the pills' top,
+    # as on the spotlight (box ends 483, pills 508); the x slide on its own, then one y slide per
+    # line count, 1 to 9 (InfoPlotLinesN)
+    big = '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]'
+    line = 116 / 3
+    ys = [round(n * line + 436 + 25 - 508) for n in range(1, 10)]
+    want = [('slide', '230,0', big)] + [('slide', '0,{}'.format(y), big + ' + $EXP[InfoPlotLines{}]'.format(n)) for n, y in enumerate(ys, 1)]
+    assert anims(include('InfoPosterSlideDown')) == want
+    assert anims(include('InfoPosterDrop'))[:9] == want[1:]
+    assert anims(include('InfoPosterDrop'))[9] == ('slide', '0,20', '$EXP[InfoPosterDown]')
+    # a plot of nine lines: the pills (508 + dy, 53 high) end above the poster's bottom, 906
+    assert 508 + ys[8] + 53 <= 126 + 780
+    # the lines are counted by probe boxes of 1 to 8 lines (9071 to 9078): lines == n
+    assert expression('InfoPlotLines1') == '!Container(9071).HasNext'
+    for n in range(2, 9):
+        assert expression('InfoPlotLines{}'.format(n)) == 'Container({}).HasNext + !Container({}).HasNext'.format(9070 + n - 1, 9070 + n)
+    assert expression('InfoPlotLines9') == 'Container(9078).HasNext'
+    for k in range(1, 9):
+        probe = next(c for c in INFO.iter('control') if c.get('id') == str(9070 + k))
+        height = int(probe.findtext('height'))
+        assert k * line < height < (k + 1) * line, k
+        assert probe.findtext('width') == '736' and probe.findtext('label') == next(
+            c for c in INFO.iter('control') if c.get('id') == '9047').findtext('label')
     for cid in ('9000', '9006'):
         ctl = next(c for c in INFO.iter('control') if c.get('id') == cid)
         assert 'InfoPosterSlideDown' in [i.text for i in ctl.findall('include')], cid
