@@ -1714,3 +1714,15 @@ msgstr "설정대로"
 msgctxt "#31828"
 msgid "starring"
 msgstr "주연"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "컨트롤"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "뒤로 건너뛰기"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "자막"

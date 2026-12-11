@@ -1714,3 +1714,15 @@ msgstr "Як у наладах"
 msgctxt "#31828"
 msgid "starring"
 msgstr "у галоўных ролях"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Кіраванне"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Перамотка назад"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Субцітры"

@@ -1714,3 +1714,15 @@ msgstr "Kuten asetuksissa"
 msgctxt "#31828"
 msgid "starring"
 msgstr "pääosissa"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Ohjaimet"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Hyppy taaksepäin"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Tekstitys"

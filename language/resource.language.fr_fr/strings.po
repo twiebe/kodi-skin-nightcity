@@ -1714,3 +1714,15 @@ msgstr "Comme dans les paramètres"
 msgctxt "#31828"
 msgid "starring"
 msgstr "avec"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Commandes"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Saut en arrière"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Sous-titres"

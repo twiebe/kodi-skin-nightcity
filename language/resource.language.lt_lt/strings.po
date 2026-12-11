@@ -1714,3 +1714,15 @@ msgstr "Kaip nustatymuose"
 msgctxt "#31828"
 msgid "starring"
 msgstr "vaidina"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Valdikliai"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Šuolis atgal"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Subtitrai"
