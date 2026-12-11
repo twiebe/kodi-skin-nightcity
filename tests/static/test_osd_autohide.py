@@ -268,12 +268,12 @@ def test_player_category_navigation(skin):
 
 
 def test_menu_and_ratings_groups_have_headings_with_ids():
-    """Owner 2026-12-11: the main menu rows under Menu entries and Search (7311, 7312), the first
+    """Owner 2026-12-11: the main menu rows, Search and its terms too, under Menu entries (7311), the first
     two ratings options under Display (7321); a divider needs an id, or the list stops at it."""
     window = page()
     area = controls(window)['500']
     ids = [k.get('id') for k in area.findall('control')]
-    assert ids[:6] == ['7311', '510', '511', '512', '516', '517']
-    assert ids[6:9] == ['7312', '513', '514']
+    assert ids[:8] == ['7311', '510', '511', '512', '516', '517', '513', '514']
+    assert '7312' not in ids
     ratings = controls(window)['800']
     assert [k.get('id') for k in ratings.findall('control')][:3] == ['7321', '621', '622']
