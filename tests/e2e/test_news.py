@@ -1,5 +1,6 @@
 """What's new (Custom_1180_News.xml): at Kodi's start after an update the news since the version
 seen before, a second after Home; from the skin settings all news."""
+import re
 import time
 import xml.etree.ElementTree as ET
 import pathlib
@@ -46,7 +47,8 @@ def test_start_shows_the_news_since_the_version_seen(clean):
     shown = text()
     assert '{}.{}.{}'.format(major, minor, patch) in shown
     assert '{}.{}.{}'.format(major, minor, patch - 1) in shown
-    assert before not in shown
+    # a hotfix of the seen version (0.4.117.1) is news, the seen version itself is not
+    assert not re.search(re.escape(before) + r'(?![.\d])', shown)
     assert cond('Control.HasFocus(1184)')['Control.HasFocus(1184)']
     assert cond('Control.IsVisible(1185)')['Control.IsVisible(1185)']
     screenshot('news-start')
