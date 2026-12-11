@@ -492,62 +492,62 @@
                 <width>400</width>
                 <height>790</height>
                 <orientation>vertical</orientation>
-                <itemgap>6</itemgap>
+                <itemgap>22</itemgap>
                 <visible>$EXP[InfoPosterBig]</visible>
                 <animation effect="fade" start="100" end="0" time="InfoPosterTime" condition="$EXP[InfoPosterDown]">Conditional</animation>
                 <include content="InfoStack">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31126]"/>
                     <param name="value" value="ListItem.Director"/>
                 </include>
                 <include content="InfoStack">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31127]"/>
                     <param name="value" value="ListItem.Writer"/>
                 </include>
                 <include content="InfoStack">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31128]"/>
                     <param name="value" value="ListItem.Studio"/>
                 </include>
                 <include content="InfoStack">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31129]"/>
                     <param name="value" value="ListItem.Country"/>
                 </include>
                 <!-- the rating: Kodi 22's icon where the item has one, else the code -->
                 <include content="InfoStack">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31136]"/>
                     <param name="value" value="ListItem.Mpaa"/>
                     <param name="visible" value="![$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)]"/>
                 </include>
                 <include content="InfoStackIcon">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31136]"/>
                     <param name="icon" value="ListItem.ParentalRatingIcon"/>
                     <param name="visible" value="$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)"/>
@@ -558,40 +558,40 @@
                      has none ($0) -->
                 <include content="InfoStack">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31471]"/>
                     <param name="value" value="ListItem.Property(budget)"/>
                     <param name="visible" value="!String.IsEmpty(ListItem.Property(budget)) + !String.IsEqual(ListItem.Property(budget),$0)"/>
                 </include>
                 <include content="InfoStack">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31471]"/>
                     <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Budget)"/>
                     <param name="visible" value="String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0) + [[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)] | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]]"/>
                 </include>
                 <include content="InfoStack">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31472]"/>
                     <param name="value" value="ListItem.Property(revenue)"/>
                     <param name="visible" value="!String.IsEmpty(ListItem.Property(revenue)) + !String.IsEqual(ListItem.Property(revenue),$0)"/>
                 </include>
                 <include content="InfoStack">
                     <param name="width" value="400"/>
-                    <param name="labh" value="28"/>
-                    <param name="valh" value="36"/>
-                    <param name="h" value="64"/>
-                    <param name="icontop" value="30"/>
+                    <param name="labh" value="30"/>
+                    <param name="valh" value="32"/>
+                    <param name="h" value="62"/>
+                    <param name="icontop" value="32"/>
                     <param name="key" value="$LOCALIZE[31472]"/>
                     <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Revenue)"/>
                     <param name="visible" value="String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Revenue),$0) + [[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)] | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]]"/>
@@ -603,13 +603,13 @@
                     <visible>$EXP[InfoStarringShown]</visible>
                     <control type="label">
                         <width>400</width>
-                        <height>28</height>
+                        <height>30</height>
                         <font>font_caps_small</font>
                         <textcolor>text_mute</textcolor>
                         <label>[UPPERCASE]$LOCALIZE[31828][/UPPERCASE]</label>
                     </control>
                     <control type="label" id="9048">
-                        <top>28</top>
+                        <top>30</top>
                         <width>400</width>
                         <height>36</height>
                         <font>font_small</font>
@@ -617,7 +617,7 @@
                         <label>$VAR[InfoStarring0]</label>
                     </control>
                     <control type="label">
-                        <top>64</top>
+                        <top>66</top>
                         <width>400</width>
                         <height>36</height>
                         <font>font_small</font>
@@ -625,7 +625,7 @@
                         <label>$VAR[InfoStarring1]</label>
                     </control>
                     <control type="label">
-                        <top>100</top>
+                        <top>102</top>
                         <width>400</width>
                         <height>36</height>
                         <font>font_small</font>

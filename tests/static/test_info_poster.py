@@ -104,12 +104,12 @@ def test_buttons_and_details_fade_on_the_credits_which_come_up():
 
 def test_the_details_stand_stacked_in_the_right_column_with_the_cast_under_them():
     """Owner 2026-12-11: the details beside the poster as stacked pairs, the label on a line of
-    its own and the value under it, in a column 400 wide (1456 to 1856), 72 px from the plot,
+    its own, bottom-aligned close above the value (pair 62, 22 between pairs), in a column 400 wide (1456 to 1856), 72 px from the plot,
     with Starring under them: the first three of the cast one name a line. They fade out on the
     credits, where the cast row comes up under them. A page without a poster keeps the rows."""
     stack = next(c for c in INFO.iter('control') if c.get('type') == 'grouplist' and c.findtext('left') == '1456')
     assert stack.findtext('visible') == '$EXP[InfoPosterBig]'
-    assert (stack.findtext('top'), stack.findtext('width'), stack.findtext('itemgap')) == ('116', '400', '6')
+    assert (stack.findtext('top'), stack.findtext('width'), stack.findtext('itemgap')) == ('116', '400', '22')
     assert 1456 + 400 == 1856 and 394 + 230 + 760 + 72 == 1456
     fade = [(a.get('effect'), a.get('start'), a.get('end'), a.get('condition')) for a in stack.findall('animation')]
     assert fade == [('fade', '100', '0', '$EXP[InfoPosterDown]')]
@@ -117,14 +117,14 @@ def test_the_details_stand_stacked_in_the_right_column_with_the_cast_under_them(
     for key in ('31126', '31127', '31128', '31129', '31136', '31471', '31472'):
         assert '$LOCALIZE[{}]'.format(key) in keys, key
     for i in stack.iter('include'):
-        assert {k: v for k, v in params(i).items() if k in ('width', 'labh', 'valh', 'h')} == {'width': '400', 'labh': '28', 'valh': '36', 'h': '64'}
+        assert {k: v for k, v in params(i).items() if k in ('width', 'labh', 'valh', 'h')} == {'width': '400', 'labh': '30', 'valh': '32', 'h': '62'}
     star = next(g for g in stack.findall('control') if g.findtext('visible') == '$EXP[InfoStarringShown]')
     names = [c.findtext('label') for c in star.findall('control') if c.findtext('label', '').startswith('$VAR[InfoStarring')]
     assert names == ['$VAR[InfoStarring0]', '$VAR[InfoStarring1]', '$VAR[InfoStarring2]']
-    assert [c.findtext('top') for c in star.findall('control')[1:]] == ['28', '64', '100']
+    assert [c.findtext('top') for c in star.findall('control')[1:]] == ['30', '66', '102']
     assert any(c.get('id') == '9048' for c in star.iter('control'))
     # seven pairs and Starring (28 + 3 * 36) with the gaps stay above the poster's bottom (906)
-    assert 116 + 7 * (64 + 6) + 28 + 3 * 36 <= 126 + 780 and int(stack.findtext('height')) == 790
+    assert 116 + 7 * (62 + 22) + 30 + 3 * 36 <= 126 + 780 and int(stack.findtext('height')) == 790
     # a page without a poster keeps the one-row details, left 1400, 456 wide
     rows = next(c for c in INFO.iter('control') if c.get('type') == 'grouplist' and c.findtext('left') == '1400')
     assert rows.findtext('visible') == '!$EXP[InfoPosterBig]'

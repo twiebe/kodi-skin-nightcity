@@ -61,6 +61,8 @@
         <param name="width" default="380"/>
         <param name="labh" default="28"/>
         <param name="valh" default="36"/>
+        <!-- the label sits on the bottom of its box, close above its value -->
+        <param name="labaligny" default="bottom"/>
         <param name="h" default="64"/>
         <param name="icontop" default="32"/>
         <definition>
@@ -71,6 +73,7 @@
                 <control type="label">
                     <width>$PARAM[width]</width>
                     <height>$PARAM[labh]</height>
+                    <aligny>$PARAM[labaligny]</aligny>
                     <font>font_caps_small</font>
                     <textcolor>text_mute</textcolor>
                     <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
@@ -93,6 +96,8 @@
         <param name="width" default="380"/>
         <param name="labh" default="28"/>
         <param name="valh" default="36"/>
+        <!-- the label sits on the bottom of its box, close above its value -->
+        <param name="labaligny" default="bottom"/>
         <param name="h" default="64"/>
         <param name="icontop" default="32"/>
         <definition>
@@ -103,6 +108,7 @@
                 <control type="label">
                     <width>$PARAM[width]</width>
                     <height>$PARAM[labh]</height>
+                    <aligny>$PARAM[labaligny]</aligny>
                     <font>font_caps_small</font>
                     <textcolor>text_mute</textcolor>
                     <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
