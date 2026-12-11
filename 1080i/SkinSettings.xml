@@ -193,11 +193,6 @@
                     <param name="setting" value="nc.menu.hide.musicvideos"/>
                     <param name="changeable" value="!$EXP[PageShownMusicVideos] | $EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownSearch]"/>
                 </include>
-                <include content="SkinSettingsDivider">
-                    <param name="label" value="$LOCALIZE[137]"/>
-                    <param name="id" value="7312"/>
-                    <param name="line" value="true"/>
-                </include>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="513"/>
                     <param name="label" value="$LOCALIZE[137]"/>
