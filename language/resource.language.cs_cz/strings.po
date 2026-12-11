@@ -1714,3 +1714,15 @@ msgstr "Podle nastavení"
 msgctxt "#31828"
 msgid "starring"
 msgstr "hrají"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Ovládání"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Skok zpět"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Titulky"

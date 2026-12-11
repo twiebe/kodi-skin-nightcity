@@ -1714,3 +1714,15 @@ msgstr "Eins og í stillingum"
 msgctxt "#31828"
 msgid "starring"
 msgstr "aðalhlutverk"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Stýringar"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Stökk til baka"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Skjátextar"

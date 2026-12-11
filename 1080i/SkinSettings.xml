@@ -446,13 +446,19 @@
             </include>
             <!-- the player: its controls hide by themselves after the delay of the slider below,
                  3 to 30 s (Timers.xml nc_osd_hide); the plot under the title. Both on by default,
-                 the skin bools store off. The stats button, off by default. First the player keys. -->
+                 the skin bools store off. The stats button, off by default. In three groups under headings:
+                 the controls, the undo of a jump, the subtitles after one. -->
             <include content="SkinSettingsArea">
                 <param name="id" value="700"/>
                 <param name="tab" value="player"/>
                 <param name="category" value="9006"/>
                 <param name="up" value="719"/>
                 <param name="down" value="711"/>
+                <include content="SkinSettingsDivider">
+                    <param name="label" value="$LOCALIZE[31829]"/>
+                    <param name="id" value="7301"/>
+                    <param name="line" value="false"/>
+                </include>
                 <include content="SkinSettingsToggle">
                     <param name="id" value="711"/>
                     <param name="label" value="$LOCALIZE[31360]"/>
@@ -519,6 +525,11 @@
                     <param name="label" value="$LOCALIZE[31367]"/>
                     <param name="setting" value="nc.osd.stats"/>
                 </include>
+                <include content="SkinSettingsDivider">
+                    <param name="label" value="$LOCALIZE[31830]"/>
+                    <param name="id" value="7302"/>
+                    <param name="line" value="true"/>
+                </include>
                 <!-- undo of a jump with Back (scripts/nightcity.py seek_notice): off or 1 to 15 s,
                      3 by default; a slider as the delay above (script undo_secs) -->
                 <control type="group" id="721">
@@ -561,6 +572,11 @@
                         <midtexture colordiffuse="$VAR[OsdHideNibColor]">ui/white.png</midtexture>
                     </control>
                 </control>
+                <include content="SkinSettingsDivider">
+                    <param name="label" value="$LOCALIZE[31831]"/>
+                    <param name="id" value="7303"/>
+                    <param name="line" value="true"/>
+                </include>
                 <!-- subtitles after a short jump back (scripts/nightcity.py rewind_seek): on by
                      default, the skin bool stores off; which language, and how long a jump -->
                 <include content="SkinSettingsToggle">

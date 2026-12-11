@@ -1714,3 +1714,15 @@ msgstr "Wie eingestellt"
 msgctxt "#31828"
 msgid "starring"
 msgstr "Hauptrollen"
+
+msgctxt "#31829"
+msgid "Controls"
+msgstr "Steuerung"
+
+msgctxt "#31830"
+msgid "Jump back"
+msgstr "Sprung zurück"
+
+msgctxt "#31831"
+msgid "Subtitles"
+msgstr "Untertitel"

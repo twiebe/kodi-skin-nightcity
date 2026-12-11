@@ -177,8 +177,10 @@ def test_stats_strings_in_every_language():
 
 
 def test_player_rows_in_order():
+    """Three groups under headings (7301 to 7303, with an id so Kodi's list goes past them): the
+    controls, the undo of a jump, the subtitles after one."""
     area = controls(page())['700']
-    assert [k.get('id') for k in area.findall('control')] == ['711', '720', '713', '714', '721', '716', '722', '723', '719']
+    assert [k.get('id') for k in area.findall('control')] == ['7301', '711', '720', '713', '714', '7302', '721', '7303', '716', '722', '723', '719']
 
 
 def test_plot_in_the_player_follows_its_switch():

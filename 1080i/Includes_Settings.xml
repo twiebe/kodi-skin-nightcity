@@ -655,6 +655,34 @@
         </definition>
     </include>
 
+    <!-- A group of rows in a category with its own heading, no focus of its own: a separator line
+         (not before the first group) and the heading, 73 high, in the rows' grouplist. Kodi's list goes past
+         it when it has an id (a control without one is skipped by the keys, and the list
+         stops there). -->
+    <include name="SkinSettingsDivider">
+        <param name="label"/>
+        <param name="id"/>
+        <param name="line" default="true"/>
+        <definition>
+            <control type="group" id="$PARAM[id]">
+                <width>1260</width>
+                <height>73</height>
+                <control type="image">
+                    <left>10</left>
+                    <top>10</top>
+                    <width>1240</width>
+                    <height>1</height>
+                    <texture colordiffuse="border_dim">ui/white.png</texture>
+                    <visible>$PARAM[line]</visible>
+                </control>
+                <include content="SkinSettingsHeading">
+                    <param name="label" value="$PARAM[label]"/>
+                    <param name="top" value="1"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+
     <!-- Top of the slot rows of a page category: a separator line, then the rows heading; 10 px
          in, the rows' group is 10 px out for their glow -->
     <include name="HomePagesRowsHeading">
