@@ -114,10 +114,12 @@
         </control>
         <!-- the cards wrap round: Left on the first card goes to the last one, Right on the last
              to the first (nothing set on Left and Right) -->
+        <!-- five whole cards: 356 an item (card 320, gap 36), so the last card ends 24 inside the
+             frame as the first starts, and no sliver of a sixth shows -->
         <control type="list" id="11">
             <left>64</left>
             <top>506</top>
-            <width>1792</width>
+            <width>1780</width>
             <height>300</height>
             <orientation>horizontal</orientation>
             <scrolltime tween="quadratic">200</scrolltime>
@@ -126,12 +128,12 @@
             <onup>9000</onup>
             <ondown>90</ondown>
             <onback>90</onback>
-            <itemlayout width="352" height="300">
+            <itemlayout width="356" height="300">
                 <include content="ChapterCard">
                     <param name="dim" value="Control.HasFocus(11)"/>
                 </include>
             </itemlayout>
-            <focusedlayout width="352" height="300">
+            <focusedlayout width="356" height="300">
                 <include content="ChapterCard">
                     <param name="focused" value="Control.HasFocus(11)"/>
                 </include>

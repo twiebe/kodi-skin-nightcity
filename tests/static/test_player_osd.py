@@ -450,3 +450,20 @@ def test_stats_show_in_the_osd_while_their_button_has_the_focus():
     assert '<visible>Control.HasFocus(609) + !$EXP[OSDCastShown]</visible>\n            <include>StatsForNerds</include>' in osd
     dialog = (ROOT / '1080i' / 'DialogPlayerProcessInfo.xml').read_text(encoding='utf-8')
     assert '<include>StatsForNerds</include>' in dialog
+
+
+def test_chapter_cards_fill_the_panel_evenly():
+    """The chapter panel shows whole cards only: the list is a whole number of items wide, and the
+    last card ends as far inside the frame as the first one starts (no sliver of a next card)."""
+    root = parse(ROOT / '1080i' / 'VideoOSDBookmarks.xml')
+    frame = next(c for c in root.iter('control') if c.get('type') == 'group' and c.findtext('width'))
+    chapters = next(c for c in root.iter('control') if c.get('id') == '11')
+    frame_left, frame_width = int(frame.findtext('left')), int(frame.findtext('width'))
+    left, width = int(chapters.findtext('left')), int(chapters.findtext('width'))
+    item = int(chapters.find('itemlayout').get('width'))
+    assert int(chapters.find('focusedlayout').get('width')) == item
+    assert width % item == 0
+    card_left, card_width = 24, 320  # ChapterCard in Includes_Player.xml
+    inset_left = left + card_left - frame_left
+    last_card_right = left + width - item + card_left + card_width
+    assert frame_left + frame_width - last_card_right == inset_left
