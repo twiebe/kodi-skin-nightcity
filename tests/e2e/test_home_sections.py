@@ -205,7 +205,11 @@ def test_menu_entries_hide(settings):
     builtin('SetFocus(9005)')
     wait_for('Control.HasFocus(9005)')
     action('right')
-    wait_for('Control.HasFocus(510)')  # home first, then the other pages
+    # Kodi gives the rows back the focus they had when the page closed last (its saved control
+    # states), whichever test that was: home first, then the other pages
+    wait_for('ControlGroup(500).HasFocus()')
+    builtin('SetFocus(510)')
+    wait_for('Control.HasFocus(510)')
     action('down')
     wait_for('Control.HasFocus(511)')
     screenshot('hs-settings-menu')
@@ -222,8 +226,13 @@ def test_menu_entries_hide(settings):
 def test_categories_walk_like_kodis_settings(settings):
     """Up/down on the categories shows their rows, right enters them, left comes back. Main menu
     comes first, the colour scheme at the end of its rows; left on the categories goes back to the console."""
+    # the row that clears the remembered search terms shows while there are some: Home's onload
+    # script puts them up from the file seconds later under load, a search of another test leaves
+    # some. Without them the remember switch (514) is the menu's last row
+    builtin('NotifyAll(nightcity,search_clear)')
+    wait_for('String.IsEmpty(Window(Home).Property(nc.search.recent.1))')
     builtin('SetFocus(9005)')
-    wait_for('Control.HasFocus(9005) + Control.IsVisible(500) + Control.IsVisible(602)')
+    wait_for('Control.HasFocus(9005) + Control.IsVisible(500) + Control.IsVisible(602) + !Control.IsVisible(515)')
     assert not true('Control.IsVisible(200)')
     builtin('SetFocus(514)')
     wait_for('Control.HasFocus(514)')
@@ -231,13 +240,13 @@ def test_categories_walk_like_kodis_settings(settings):
     wait_for('Control.HasFocus(602)')
     screenshot('hs-settings-menu')
     action('up')
-    wait_for('Control.HasFocus(514) | Control.HasFocus(515)')
+    wait_for('Control.HasFocus(514)')
     action('left')
     wait_for('Control.HasFocus(9005)')
     action('down')
     wait_for('Control.HasFocus(9002) + Control.IsVisible(200)')
     action('right')
-    wait_for('Control.HasFocus(211)')
+    wait_for('ControlGroup(200).HasFocus()')  # on the row it had last, as in test_menu_entries_hide
     action('left')
     wait_for('Control.HasFocus(9002)')
     action('down', 'down')
