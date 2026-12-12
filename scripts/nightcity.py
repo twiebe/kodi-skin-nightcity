@@ -2608,7 +2608,7 @@ REWIND_BUFFER = 5.0  # s past the point the jump started from
 REWIND_CHECK = 0.25  # s between checks of the subtitle state
 REWIND_APPLY = 2.0   # s Kodi gets to show our switch
 REWIND_JUMP = 1.0    # s more play time than wall time between two checks: a jump (or a fast forward)
-REWIND_MAX_STEPS = (10, 20, 30, 45, 60, 90, 120, 150, 200, 250, 300, 400, 500, 600)
+REWIND_MAX_STEPS = tuple(range(10, 601, 10))
 REWIND_MAX_DEFAULT = 200
 REWIND = {'end': None, 'before': None, 'shown': None, 'expected': None, 'set_at': 0.0, 'matched': False,
           'checked': 0.0, 'path': '', 'seen': None, 'seen_at': 0.0}
@@ -2627,10 +2627,11 @@ REWIND_LATER = {'path': '', 'index': None, 'left': None}
 
 def rewind_max_values(current, step):
     """(seconds, nib from, nib to) after moving the slider of the longest jump back (skin settings,
-    Player) by STEP positions in REWIND_MAX_STEPS from CURRENT (not a step: the default); the nib as
-    seek_undo_values'."""
+    Player) by STEP positions in REWIND_MAX_STEPS from CURRENT (no number: the default; between
+    steps, as the uneven steps before 0.4.121 left it: the nearest); the nib as seek_undo_values'."""
     try:
-        pos = REWIND_MAX_STEPS.index(int(current))
+        secs = min(max(int(current), REWIND_MAX_STEPS[0]), REWIND_MAX_STEPS[-1])
+        pos = (secs - REWIND_MAX_STEPS[0] + 5) // 10
     except ValueError:
         pos = REWIND_MAX_STEPS.index(REWIND_MAX_DEFAULT)
     pos = max(0, min(len(REWIND_MAX_STEPS) - 1, pos + int(step)))
