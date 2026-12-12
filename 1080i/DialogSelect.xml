@@ -109,11 +109,12 @@
                 </control>
                 <control type="grouplist" id="9001">
                     <!-- every select dialog: Up goes to the last row of the list shown, Down to its first
-                         (Kodi clamps the position to the last item); Left and Right wrap along the row -->
-                    <onup condition="Control.IsVisible(6)">SetFocus(6,9999,absolute)</onup>
-                    <onup condition="!Control.IsVisible(6)">SetFocus(3,9999,absolute)</onup>
-                    <ondown condition="Control.IsVisible(6)">SetFocus(6,0,absolute)</ondown>
-                    <ondown condition="!Control.IsVisible(6)">SetFocus(3,0,absolute)</ondown>
+                         (Kodi clamps the position to the last item), not into a list without items, which loses the
+                         focus (the buttons keep it); Left and Right wrap along the row -->
+                    <onup condition="Control.IsVisible(6) + Integer.IsGreater(Container(6).NumItems,0)">SetFocus(6,9999,absolute)</onup>
+                    <onup condition="!Control.IsVisible(6) + Integer.IsGreater(Container(3).NumItems,0)">SetFocus(3,9999,absolute)</onup>
+                    <ondown condition="Control.IsVisible(6) + Integer.IsGreater(Container(6).NumItems,0)">SetFocus(6,0,absolute)</ondown>
+                    <ondown condition="!Control.IsVisible(6) + Integer.IsGreater(Container(3).NumItems,0)">SetFocus(3,0,absolute)</ondown>
                     <left>30</left>
                     <top>730</top>
                     <width>1040</width>

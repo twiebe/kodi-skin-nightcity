@@ -11,7 +11,7 @@
 <window>
     <defaultcontrol always="true">500</defaultcontrol>
     <!-- Kodi keeps this window in memory: open on today, not on the day focused last time -->
-    <onload>SetFocus(500,0,absolute)</onload>
+    <onload condition="Integer.IsGreater(Container(500).NumItems,0)">SetFocus(500,0,absolute)</onload>
     <controls>
         <include>Background</include>
         <include content="StatusBar">

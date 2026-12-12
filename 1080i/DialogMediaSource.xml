@@ -54,7 +54,7 @@
             </control>
             <control type="edit" id="12">
                 <!-- to the last path (Kodi clamps the position to it) -->
-                <onup>SetFocus(10,9999,absolute)</onup>
+                <onup condition="Integer.IsGreater(Container(10).NumItems,0)">SetFocus(10,9999,absolute)</onup>
                 <ondown>9001</ondown>
                 <left>30</left>
                 <top>510</top>
@@ -65,7 +65,7 @@
             </control>
             <control type="grouplist" id="9001">
                 <onup>12</onup>
-                <ondown>SetFocus(10,0,absolute)</ondown>
+                <ondown condition="Integer.IsGreater(Container(10).NumItems,0)">SetFocus(10,0,absolute)</ondown>
                 <left>30</left>
                 <top>666</top>
                 <width>1240</width>

@@ -145,13 +145,13 @@
                 <!-- Up: the track list on the playing track; OK: the full settings at once
                      (delays, subtitle look), which are the list's last row -->
                 <param name="onclick" value="ActivateWindow(osdsubtitlesettings)"/>
-                <onup>SetFocus(651,$INFO[Window(Home).Property(nc.sub.pos)],absolute)</onup>
+                <onup condition="Integer.IsGreater(Container(651).NumItems,0)">SetFocus(651,$INFO[Window(Home).Property(nc.sub.pos)],absolute)</onup>
             </include>
             <include content="PillButton">
                 <param name="id" value="606"/>
                 <param name="label" value="$LOCALIZE[31054]"/>
                 <param name="onclick" value="ActivateWindow(osdaudiosettings)"/>
-                <onup>SetFocus(652,$INFO[Window(Home).Property(nc.audio.pos)],absolute)</onup>
+                <onup condition="Integer.IsGreater(Container(652).NumItems,0)">SetFocus(652,$INFO[Window(Home).Property(nc.audio.pos)],absolute)</onup>
             </include>
             <include content="PillButton">
                 <param name="id" value="607"/>

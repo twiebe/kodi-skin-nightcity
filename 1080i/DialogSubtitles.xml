@@ -153,9 +153,10 @@
                 <top>724</top>
                 <width>440</width>
                 <height>72</height>
-                <!-- Up to the last service, Down to the first (Kodi clamps the position to the last) -->
-                <onup>SetFocus(150,9999,absolute)</onup>
-                <ondown>SetFocus(150,0,absolute)</ondown>
+                <!-- Up to the last service, Down to the first (Kodi clamps the position to the last);
+                     without services the button keeps the focus -->
+                <onup condition="Integer.IsGreater(Container(150).NumItems,0)">SetFocus(150,9999,absolute)</onup>
+                <ondown condition="Integer.IsGreater(Container(150).NumItems,0)">SetFocus(150,0,absolute)</ondown>
                 <onright>120</onright>
                 <include content="Button">
                     <param name="id" value="160"/>

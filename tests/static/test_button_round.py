@@ -22,12 +22,18 @@ def _actions(control, side):
     return [(a.get('condition') or '', (a.text or '').strip()) for a in control.findall(side)]
 
 
+def _items(cid, condition):
+    """A list without items takes no focus (test_setfocus_items.py): the buttons keep it."""
+    items = 'Integer.IsGreater(Container({}).NumItems,0)'.format(cid)
+    return condition + ' + ' + items if condition else items
+
+
 def last(cid, condition=''):
-    return [(condition, 'SetFocus({},9999,absolute)'.format(cid))]
+    return [(_items(cid, condition), 'SetFocus({},9999,absolute)'.format(cid))]
 
 
 def first(cid, condition=''):
-    return [(condition, 'SetFocus({},0,absolute)'.format(cid))]
+    return [(_items(cid, condition), 'SetFocus({},0,absolute)'.format(cid))]
 
 
 def rows_last(cid, condition=''):

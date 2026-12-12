@@ -69,11 +69,11 @@
             </control>
             <control type="grouplist" id="9000">
                 <!-- Up to the last item of the view shown, Down to its first (Kodi clamps the position
-                     to the last item) -->
-                <onup condition="Control.IsVisible(451)">SetFocus(451,9999,absolute)</onup>
-                <onup condition="!Control.IsVisible(451)">SetFocus(450,9999,absolute)</onup>
-                <ondown condition="Control.IsVisible(451)">SetFocus(451,0,absolute)</ondown>
-                <ondown condition="!Control.IsVisible(451)">SetFocus(450,0,absolute)</ondown>
+                     to the last item); an empty view would lose the focus, the buttons keep it -->
+                <onup condition="Control.IsVisible(451) + Integer.IsGreater(Container(451).NumItems,0)">SetFocus(451,9999,absolute)</onup>
+                <onup condition="!Control.IsVisible(451) + Integer.IsGreater(Container(450).NumItems,0)">SetFocus(450,9999,absolute)</onup>
+                <ondown condition="Control.IsVisible(451) + Integer.IsGreater(Container(451).NumItems,0)">SetFocus(451,0,absolute)</ondown>
+                <ondown condition="!Control.IsVisible(451) + Integer.IsGreater(Container(450).NumItems,0)">SetFocus(450,0,absolute)</ondown>
                 <left>30</left>
                 <top>810</top>
                 <width>1340</width>
