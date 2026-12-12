@@ -92,6 +92,8 @@ def _stop():
 
 def test_jellyfin_stream_shows_the_servers_chapter_images(home, chapter_clip):
     """JellyCon plays http://<server>/Videos/<id>/stream."""
+    if 'plugin.video.jellycon' not in {a['addonid'] for a in rpc('Addons.GetAddons')['addons']}:
+        pytest.skip('JellyCon is not in the pool template')
     try:
         _play('plugin://plugin.video.jellycon/?item_id={}&mode=PLAY'.format(chapter_clip))
         wait_for(REMOTE)

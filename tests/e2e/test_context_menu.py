@@ -164,7 +164,8 @@ def _open_info(kind):
         builtin('Action(Info)')
     else:
         builtin('ClearProperty(nc.info.ready,home)')
-        builtin('NotifyAll(nightcity,next_episode:1)')
+        show = next(s['tvshowid'] for s in rpc('VideoLibrary.GetTVShows')['tvshows'] if s['label'] == 'Kdev Show')
+        builtin('NotifyAll(nightcity,next_episode:{})'.format(show))
     wait_for('Window.IsActive(movieinformation)')
     if kind == 'episode':
         wait_for('!String.IsEmpty(Window(Home).Property(nc.info.ready))')
