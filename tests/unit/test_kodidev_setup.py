@@ -88,3 +88,23 @@ def test_a_guisettings_without_the_skin_setting_is_an_error(tmp_path, monkeypatc
     settings.write_text('<settings></settings>')
     with pytest.raises(SystemExit, match='lookandfeel.skin'):
         kodidev_setup.select_skin(settings, 'confuse')
+
+
+def _addon(folder, version, imports=()):
+    folder.mkdir(parents=True, exist_ok=True)
+    deps = ''.join('<import addon="{}" version="{}"/>'.format(a, v) for a, v in imports)
+    (folder / 'addon.xml').write_text('<addon id="x" version="{}"><requires>{}</requires></addon>'
+                                      .format(version, deps))
+    return folder
+
+
+def test_the_tmdb_helper_checkout_must_be_the_fork_the_skin_requires(tmp_path):
+    """A fresh clone of the fork sits on upstream's branch (2026-12-12): with upstream's helper
+    some 60 chain and ratings tests fail, so the setup stops before it installs it."""
+    skin = _addon(tmp_path / 'skin', '0.4.119', [('plugin.video.themoviedb.helper', '1:6.20.2-1')])
+    check = kodidev_setup.helper_problem
+    assert check(_addon(tmp_path / 'fork', '1:6.22.6-3'), skin) == ''
+    assert check(_addon(tmp_path / 'same', '1:6.20.2-1'), skin) == ''
+    upstream = check(_addon(tmp_path / 'upstream', '6.19.5'), skin)
+    assert '6.19.5' in upstream and '1:6.20.2-1' in upstream and 'release' in upstream
+    assert check(_addon(tmp_path / 'old', '1:6.18.3-1'), skin) != ''
