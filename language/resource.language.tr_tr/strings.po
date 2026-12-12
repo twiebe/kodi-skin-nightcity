@@ -1734,3 +1734,11 @@ msgstr "Menü öğeleri"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Görünüm"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Bu liste boş."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Bu filtreyle eşleşen bir şey yok."

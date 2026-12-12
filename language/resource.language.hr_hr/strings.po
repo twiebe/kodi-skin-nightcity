@@ -1734,3 +1734,11 @@ msgstr "Stavke izbornika"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Prikaz"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Ovaj popis je prazan."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Ništa ne odgovara ovom filtru."

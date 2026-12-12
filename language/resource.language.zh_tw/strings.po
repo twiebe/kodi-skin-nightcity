@@ -1734,3 +1734,11 @@ msgstr "選單項目"
 msgctxt "#31833"
 msgid "Display"
 msgstr "顯示"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "此清單是空的。"
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "沒有符合此篩選條件的內容。"

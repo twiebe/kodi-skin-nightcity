@@ -1734,3 +1734,11 @@ msgstr "Entrées du menu"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Affichage"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Cette liste est vide."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Aucun résultat pour ce filtre."

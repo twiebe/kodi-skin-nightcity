@@ -1734,3 +1734,11 @@ msgstr "Menupunkter"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Visning"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Denne liste er tom."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Intet matcher dette filter."

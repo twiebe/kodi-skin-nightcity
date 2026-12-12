@@ -1736,3 +1736,11 @@ msgstr ""
 msgctxt "#31833"
 msgid "Display"
 msgstr ""
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr ""
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr ""

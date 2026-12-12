@@ -1734,3 +1734,11 @@ msgstr "菜单项"
 msgctxt "#31833"
 msgid "Display"
 msgstr "显示"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "此列表为空。"
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "没有符合此筛选条件的内容。"

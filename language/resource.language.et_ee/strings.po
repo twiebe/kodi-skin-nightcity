@@ -1734,3 +1734,11 @@ msgstr "Menüükirjed"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Kuva"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "See loend on tühi."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Selle filtriga ei sobi midagi."

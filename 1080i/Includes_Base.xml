@@ -1517,4 +1517,37 @@
         <onclick condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,next_episode:$INFO[ListItem.DBID])</onclick>
         <onclick condition="!String.IsEqual(ListItem.DBType,tvshow) | String.IsEmpty(ListItem.DBID)">Action(Info)</onclick>
     </include>
+    <!-- Jellybear's folder with nothing in it (no line of its own since 0.4.2), once it has
+         loaded: a line in the middle of the list says so, or that its filter matches nothing -->
+    <expression name="PluginListEmpty">String.StartsWith(Container.FolderPath,plugin://plugin.video.jellybear/) + Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</expression>
+    <include name="PluginListEmpty">
+        <param name="left"/>
+        <param name="width"/>
+        <definition>
+            <control type="label">
+                <left>$PARAM[left]</left>
+                <top>500</top>
+                <width>$PARAM[width]</width>
+                <height>60</height>
+                <font>font_body</font>
+                <textcolor>text_mute</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[31834]</label>
+                <visible>$EXP[PluginListEmpty] + String.IsEmpty(Container.Property(filter.active))</visible>
+            </control>
+            <control type="label">
+                <left>$PARAM[left]</left>
+                <top>500</top>
+                <width>$PARAM[width]</width>
+                <height>60</height>
+                <font>font_body</font>
+                <textcolor>text_mute</textcolor>
+                <align>center</align>
+                <aligny>center</aligny>
+                <label>$LOCALIZE[31835]</label>
+                <visible>$EXP[PluginListEmpty] + !String.IsEmpty(Container.Property(filter.active))</visible>
+            </control>
+        </definition>
+    </include>
 </includes>

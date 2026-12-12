@@ -1734,3 +1734,11 @@ msgstr "メニュー項目"
 msgctxt "#31833"
 msgid "Display"
 msgstr "表示"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "このリストは空です。"
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "このフィルターに一致するものはありません。"

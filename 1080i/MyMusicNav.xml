@@ -164,6 +164,10 @@
             <height>900</height>
             <texture colordiffuse="border_dim">ui/white.png</texture>
         </control>
+        <include content="PluginListEmpty">
+            <param name="left" value="110"/>
+            <param name="width" value="1260"/>
+        </include>
         <control type="scrollbar" id="5900">
             <left>1896</left>
             <top>98</top>
