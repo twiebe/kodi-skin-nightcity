@@ -4,7 +4,7 @@ import time
 
 import pytest
 
-from conftest import action, builtin, cond, info, rpc, screenshot, wait_for
+from conftest import action, builtin, choose, cond, info, rpc, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -110,13 +110,15 @@ def test_library_window_sort(clean):
         builtin('Skin.Reset(nc.sortdesc)')
 
 
-def test_library_sort_button_cycles(clean):
+def test_library_sort_button_chooses(clean):
+    """OK on the sort pill opens the list of sorts; the second one (year) is taken."""
     builtin('Skin.Reset(nc.sort)')
     open_library('movies')
     builtin('SetFocus(5101)')
     wait_for('Control.HasFocus(5101)')
     action('select')
-    wait_for('!String.IsEmpty(Skin.String(nc.sort))')
+    choose(1, focused=0)
+    wait_for('String.IsEqual(Skin.String(nc.sort),year)')
     builtin('Skin.Reset(nc.sort)')
 
 
