@@ -8,22 +8,46 @@ The remote moves through levels, not through confirmations.
 
 - **Up and Left go one level up, Down and Right one level down.** Up on the top row of a page
   leaves it (Back). Left on a settings page goes back to its categories, Right enters them.
+- **The level lies across the way a zone moves.** Every focus zone is one of three kinds, and its
+  keys follow from the kind:
+  - a **list or column** (vertical): Up and Down move along it, Left goes one level up, Right
+    one level down (or acts as OK where nothing lies to the right);
+  - a **row** (horizontal: tabs, cards, buttons): Left and Right move along it, Up goes one level
+    up, Down one level down;
+  - a **value row** (a setting with a value): see Values below.
 - **No dead ends.** Every control a remote can reach has a way back to where the window started.
-- **Title lists wrap round.** In the library's grid and list and in the lists and grids of the
-  video and music windows, Up on the top row goes to the last row and Down on the last row to the
-  first, the column kept (the last item where the last row is shorter). A single row of posters
-  stays where it is. The wrap stays on the page's level, so the edges keep no hint for it.
+- **Lists and rows wrap round.** Every list, column and row wraps on the axis it moves along:
+  the last item leads to the first and the first to the last. Scrolling ones too (the cards of a
+  row, the cast, the chapters, the music queue): jumping to the end is what the wrap is for. In
+  grids (the library's, the video and music windows') Up on the top row goes to the last row and
+  Down on the last row to the first, the column kept (the last item where the last row is
+  shorter); a single row of posters stays where it is. The wrap stays on the zone's level, so the
+  edges keep no hint for it. Not wrapped:
+  - **controls of a value** clamp at their ends: the position bar of the library grid, the
+    sliders;
+  - **an edge that leads on by design**: the spotlight's buttons step to the previous or next
+    title off their ends;
+  - **key pads** keep their layout (the keyboard, the numeric pad), and the tour's pages are a
+    sequence with a first and a last page.
+- **Buttons beside a list are its next column, buttons under it close its round.** A column of
+  buttons to the right of a list (the library's menu, the add-on browser, the event log) is the
+  next column: Right goes in, Left comes back. A row of buttons under a list (the select dialogs,
+  the file browser, the add-on settings, the player's settings dialogs) is the last stop of the
+  list's wrap: Down on the last row goes to the buttons, Down on the buttons to the first row, Up
+  on the first row to the buttons, Up on the buttons to the last row.
 - **Down on a bottom row opens, as OK.** Where a row of people or titles is the lowest of its
   page and nothing lies below, Down goes one level deeper like OK and opens the focused item:
   the player's cast row, a person's films, shows and crew jobs, the cast and crew of a movie, a
-  show or an episode. It runs the row's own click (`Action(Select)`), so both keys open the same
-  page.
+  show or an episode (TMDb's and Kodi's own), the more row of a music info page. It runs the
+  row's own click (`Action(Select)`), so both keys open the same page. This holds on pages of
+  details (info pages, the player), not on the pages of Home: there Down is how the rows are
+  scrolled, and one press too many on the last row must not open a page. It does nothing there.
 - **Right on a settings row opens, as OK.** In the last column of a settings page Right leads
   nowhere, so a row that opens something or switches runs its own click (`Action(Select)`): the
   skin settings (Colours, Fonts, the check boxes, the buttons, the delay slider, which it takes),
   the profiles, and the rows Kodi clones for its own settings and an add-on's (button, check box,
-  colour). Rows whose value Left and Right change keep that: Kodi's spinner and slider, the slot
-  options, an edit row's cursor.
+  colour). Rows whose value Left and Right change keep that: Kodi's spinner and slider, a taken
+  slider of the skin, an edit row's cursor. On a slot row Right opens the choice of its option.
 - **Back returns where you left.** Back (or Up at the top) from a page opened by OK lands on the
   element that opened it: the same item, the same tab. A TMDb chain reopens the page before as a
   new page, so the click keeps the way back (`info_leave`, `info_back`, `osd_back` in
@@ -59,9 +83,10 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
   library's, Home's top menu). Where the level depends on how the screen was opened, the
   hint names it from there (`HintInfoBack`, `HintWindowBack` in `Variables.xml`: the page of
   Home, the library, the video, the page before in a TMDb chain), "back" only where nothing
-  tells. Where Left is Kodi's Back through folders (the add-on browser's list, the file
-  manager's left pane) it names the folder above as "parent folder", for Kodi does not name it,
-  and the window before at the top of the folders (`HintAddonsBack`, `HintFilesBack`). A footer
+  tells. Where Left is Kodi's Back through folders (the add-on browser's list) it names the
+  folder above as "parent folder", for Kodi does not name it, and the window before at the top of
+  the folders (`HintAddonsBack`). The file manager's left pane leaves the window on Left from any
+  folder (Back goes a folder up there), so its ← names the window before (`HintWindowBack`). A footer
   of keys acting on the spot (skin settings slots: OK choose, → option,
   ↑↓ move, OK drop; the console: OK open) names the action.
 - **Look:** the key in the dimmed blue of a hint (`state_text`), the label muted
@@ -78,9 +103,9 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
   panel too), the cast row. A hint fades out and the next one in after it, never on top of it; a
   window's hint hides under a dialog, and like the pages it does not fade over a playing video.
 - **Exceptions, open for now:** the → of a settings page with categories (shown while they have
-  the focus, see below); the player's ↑ on its play controls (↑ film, episode or video, with the
-  player keys; Up on subtitles, audio, video and chapters opens their panel instead); the footer of the episodes on an info page (←→ episode,
-  ↑ season, ↓ cast, OK select) shows the keys of the focused row while it has the focus; the
+  the focus, see below); the player's ↑ on its controls (↑ film, episode or video on the buttons
+  without a panel above them; on subtitles, audio, video and chapters Up opens their panel, see
+  The player's panels); the episodes on an info page show ↓ cast while they have the focus; the
   skin settings' slot footer (OK choose, → option; ↑↓ move, OK drop) shows on the slot rows,
   for its keys act on the slot. A bottom row where Down opens the focused item (Navigation
   above) shows ↓ and what it opens while the row has the focus: person, movie, TV show (Kodi's
@@ -150,8 +175,10 @@ leave the window.
 The filter dialogs (the library grid's and the music library's) and the details dialog of the list
 have one OK and no Cancel: Left goes one level up and keeps what is ticked (in a group it confirms,
 on the list of groups it closes), Right one level down (on the list of groups it opens the group,
-in a multi-select it stays), Back cancels. Every select dialog, Kodi's own too: Up from the
-buttons goes back to the list.
+in a multi-select it stays), Back cancels. Kodi's own select dialogs act the same way: Right
+takes the focused choice as OK does (in a multi-select it stays). In every select dialog the
+buttons under the list close its round (Navigation above): Down on the last row and Up on the
+first go to them, Up from the buttons back to the last row, Down to the first.
 
 ### Selectors are skipped from above
 
@@ -282,11 +309,51 @@ play/pause media key and P (`play_key` in scripts/nightcity.py, its keymap secti
 info pages and the library window). Kodi alone started the title only in some lists and left
 an info page over the video.
 
-### Exceptions, for now
+### Values
 
-Kodi's own windows keep Kodi's way until it is settled how they should behave: the settings
-(Settings, setting categories, skin settings, add-on settings), the file manager and the add-on
-browser.
+A setting's value is set by what kind of value it is. Nothing cycles forward only: every value
+can be reached again without going round.
+
+- **On or off:** a check box. OK toggles it, Right as OK.
+- **A number or steps of one** (seconds, a count, an interval): a slider of the skin. OK takes it
+  (Right as OK), Left and Right then move it a step either way, OK or leaving the row lets it go.
+  While it is not taken Left goes back as on every row. The spotlight's change interval is one
+  (10, 15, 30, 60 s, still), as are the controls' hide time, the undo of a jump and the longest
+  jump back with subtitles.
+- **A named choice** (two or more named values that are not on and off): OK opens a select
+  dialog of all values, the current one focused, Right as OK. The spotlight's source, the sort of
+  the library and of a plugin's library, the subtitle language after a jump back and, in the
+  player's subtitle settings, whether switching subtitles is allowed. The option of a slot is one
+  too, opened with Right (OK on a slot chooses its section; the footer says so: OK choose,
+  → option).
+- **Free text or a free number:** the keyboard or the numeric pad (a row's name, its limit).
+
+Left stays the way back on every row of the skin's own, as a value only moves while it is taken.
+
+Kodi's own controls keep Kodi's mechanics, named here as the exceptions they are:
+
+- **Kodi's spinners and sliders** on its settings pages, in add-on settings and in the player's
+  settings dialogs change their value with Left and Right at once. On such a row Left does not go
+  back to the categories; Back does.
+- **Kodi's level button** (Basic, Standard, Advanced, Expert) steps forward through the levels.
+- **The file manager** has two panes of one rank side by side, for copying from one to the
+  other: Left and Right move between them, Left on the left pane leaves the window.
+
+Everything else of Kodi's windows (settings, setting categories, add-on settings, the file
+manager, the add-on browser, the select dialogs) follows the rules of this page where the skin
+decides the keys.
+
+### The player's panels
+
+The panels of subtitles, audio, video and chapters open above their buttons, so the level lies
+where it shows: Up on the button goes into its panel, Down leaves it for the button. Left and
+Right in a list of tracks go to the next button and open its panel; the chapters are a row and
+wrap round instead, so their panel is left with Down or Back. Back in a panel goes one level: the
+panel closes and the focus is on its button, the controls stay.
+
+On a button without a panel above it (the left row of the video's controls, the stats button,
+both rows of the music player's controls) Up closes the controls, as at the top of a page, and
+the ↑ hint names what is under them (the film, the episode, the video, the visualisation).
 
 ### Pages over the playing video
 
