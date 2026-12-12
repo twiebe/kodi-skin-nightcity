@@ -47,6 +47,13 @@
             <param name="width" value="1920"/>
             <param name="align" value="center"/>
         </include>
+        <!-- Down on the more row opens the focused album, as OK: the footer says so while the
+             row has the focus (DESIGN.md Key hints) -->
+        <include content="LevelHint">
+            <param name="id" value="9057"/>
+            <param name="label" value="$VAR[HintDownOpen]"/>
+            <param name="visible" value="Control.HasFocus(5301)"/>
+        </include>
 
         <!-- head: cover (artist: photo), the text right of it, details on the right -->
         <control type="group">
@@ -302,6 +309,8 @@
                     <param name="group" value="5310"/>
                     <param name="loader" value="5301"/>
                     <param name="up" value="5050"/>
+                    <!-- nothing below: Down opens the album as OK does -->
+                    <param name="down" value="Action(Select)"/>
                     <param name="label" value="$VAR[MusicInfoMoreLabel]"/>
                     <param name="content" value="$VAR[MusicInfoMorePath]"/>
                     <param name="click" value="MusicInfoClick"/>

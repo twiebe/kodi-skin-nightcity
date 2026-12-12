@@ -145,7 +145,7 @@
         <include content="LevelHint">
             <param name="id" value="9057"/>
             <param name="label" value="$VAR[HintDownOpen]"/>
-            <param name="visible" value="Control.HasFocus(5500) | Control.HasFocus(5510)"/>
+            <param name="visible" value="Control.HasFocus(5500) | Control.HasFocus(5510) | Control.HasFocus(50)"/>
         </include>
 
         <!-- Down from the buttons to the credits, while the large poster keeps them out of sight -->
@@ -1196,7 +1196,9 @@
                     <onup condition="Control.IsVisible(5403)">5520</onup>
                     <onup condition="$EXP[InfoEpisodeLists]">5100</onup>
                     <onup>9000</onup>
-                    <ondown>noop</ondown>
+                    <!-- nothing below: Down opens the focused item as OK does (Kodi's search for
+                         the actor; a movie of a set) -->
+                    <ondown>Action(Select)</ondown>
                     <itemlayout width="188" height="424">
                         <include content="CastCard">
                             <param name="dim" value="Control.HasFocus(50)"/>

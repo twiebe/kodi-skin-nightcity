@@ -218,6 +218,7 @@ FOCUSED_ROW = {('DialogVideoInfo.xml', '5190'),
                ('SettingsCategory.xml', '9058'), ('SkinSettings.xml', '9058'), ('DialogAddonSettings.xml', '9058'),
                # Down on a bottom row opens its focused item: the hint names the item
                ('Custom_1141_OSDCast.xml', '6591'), ('DialogVideoInfo.xml', '9057'),
+               ('DialogMusicInfo.xml', '9057'),
                # and the tiles of Home's settings page (9601)
                ('Home.xml', '9196'),
                # Up closes the OSD from its play controls (player keys), not from the panel buttons
@@ -414,23 +415,29 @@ def test_cast_row_hint():
 def test_info_page_down_opens_on_the_bottom_row():
     """An info page's bottom row of people or titles: Down opens the focused item as OK does (the
     list's own click, ChainClick), where nothing lies below. The cast and crew of a movie, a show
-    or an episode and a person's films, shows and crew jobs always are the bottom row."""
+    or an episode and a person's films, shows and crew jobs always are the bottom row, Kodi's own
+    cast (no TMDb) too. So is the more row of a music info page (the artist's albums)."""
     controls = _controls('DialogVideoInfo.xml')
-    for cid in ('5500', '5510'):
+    for cid in ('5500', '5510', '50'):
         assert _actions(controls[cid], 'ondown') == [('', 'Action(Select)')], cid
-    # Kodi's own cast (no TMDb) opens Kodi's search for the actor on OK, not a level deeper: left alone
-    assert 'Action(Select)' not in [a for _, a in _actions(controls['50'], 'ondown')]
+    more = _controls('DialogMusicInfo.xml')['5301']
+    assert _actions(more, 'ondown') == [('', 'Action(Select)')]
 
 
 def test_info_page_down_hint_names_the_item():
     """↓ in the footer while such a row has the focus, named after what it opens: a person, a
-    movie, a TV show (Kodi's own words), a title where TMDb gives no kind."""
+    movie, a TV show (Kodi's own words), an album, a title where TMDb gives no kind."""
     key, label, top, visible = _hint('DialogVideoInfo.xml', '9057')
     assert (key, label, top) == ('↓', '$VAR[HintDownOpen]', BOTTOM)
-    assert visible == 'Control.HasFocus(5500) | Control.HasFocus(5510)'
+    assert visible == 'Control.HasFocus(5500) | Control.HasFocus(5510) | Control.HasFocus(50)'
+    key, label, top, visible = _hint('DialogMusicInfo.xml', '9057')
+    assert (key, label, top, visible) == ('↓', '$VAR[HintDownOpen]', BOTTOM, 'Control.HasFocus(5301)')
     kind = 'String.IsEqual(Container(5510).ListItem.Property(tmdb_type),{})'
     assert _variable('HintDownOpen') == [
-        ('Control.HasFocus(5500)', '$LOCALIZE[31302]'),
+        # Kodi's own list of a set holds its movies
+        ('Control.HasFocus(50) + String.IsEqual(ListItem.DBType,set)', '$LOCALIZE[20338]'),
+        ('Control.HasFocus(5500) | Control.HasFocus(50)', '$LOCALIZE[31302]'),
+        ('Control.HasFocus(5301)', '$LOCALIZE[558]'),
         (kind.format('movie'), '$LOCALIZE[20338]'),
         (kind.format('tv'), '$LOCALIZE[20364]'),
         (None, '$LOCALIZE[31118]')]

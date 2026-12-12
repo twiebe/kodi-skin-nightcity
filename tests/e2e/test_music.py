@@ -116,6 +116,19 @@ def test_album_page_buttons_wrap(music):
     wait_for('Control.HasFocus(9001)')
 
 
+def test_down_on_the_more_row_opens_the_album(music):
+    """The more row is the bottom of the page: Down opens the focused album as OK does."""
+    open_album()
+    if not holds('Control.IsVisible(5310)'):
+        pytest.skip('the album has no more row')
+    wait_for('Integer.IsGreater(Container(5301).NumItems,0)', timeout=10)
+    builtin('SetFocus(5301)')
+    wait_for('Control.HasFocus(5301)')
+    album = info('Container(5301).ListItem.DBID')['Container(5301).ListItem.DBID']
+    action('down')
+    wait_for('Window.IsActive(musicinformation) + Integer.IsEqual(ListItem.DBID,{})'.format(album), timeout=10)
+
+
 def test_a_track_plays_the_album_from_there(music):
     open_album()
     action('down')
