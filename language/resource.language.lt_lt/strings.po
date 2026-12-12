@@ -1734,3 +1734,11 @@ msgstr "Meniu įrašai"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Rodymas"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Šis sąrašas tuščias."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Šiam filtrui nieko neatitinka."

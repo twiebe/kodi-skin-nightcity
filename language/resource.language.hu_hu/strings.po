@@ -1734,3 +1734,11 @@ msgstr "Menübejegyzések"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Megjelenítés"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Ez a lista üres."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Semmi sem felel meg ennek a szűrőnek."

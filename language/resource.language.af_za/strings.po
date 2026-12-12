@@ -1734,3 +1734,11 @@ msgstr "Kieslys-items"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Vertoon"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Hierdie lys is leeg."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Niks pas by hierdie filter nie."

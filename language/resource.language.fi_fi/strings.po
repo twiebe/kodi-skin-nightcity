@@ -1734,3 +1734,11 @@ msgstr "Valikon kohdat"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Näyttö"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Tämä luettelo on tyhjä."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Mikään ei vastaa tätä suodatinta."

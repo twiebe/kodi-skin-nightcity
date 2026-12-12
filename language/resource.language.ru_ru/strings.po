@@ -1734,3 +1734,11 @@ msgstr "Пункты меню"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Отображение"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Этот список пуст."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Под этот фильтр ничего не подходит."

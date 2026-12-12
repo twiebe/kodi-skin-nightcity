@@ -1734,3 +1734,11 @@ msgstr "Entri menu"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Tampilan"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Daftar ini kosong."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Tidak ada yang cocok dengan filter ini."

@@ -1734,3 +1734,11 @@ msgstr "Entrades del menú"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Pantalla"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Aquesta llista és buida."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Res no coincideix amb aquest filtre."

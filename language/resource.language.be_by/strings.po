@@ -1734,3 +1734,11 @@ msgstr "Пункты меню"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Адлюстраванне"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Гэты спіс пусты."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Пад гэты фільтр нічога не падыходзіць."

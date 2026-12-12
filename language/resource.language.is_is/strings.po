@@ -1734,3 +1734,11 @@ msgstr "Valmyndarfærslur"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Birting"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Þessi listi er tómur."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Ekkert passar við þessa síu."

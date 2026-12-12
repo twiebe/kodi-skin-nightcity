@@ -1734,3 +1734,11 @@ msgstr "Položky ponuky"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Zobrazenie"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Tento zoznam je prázdny."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Tomuto filtru nič nezodpovedá."

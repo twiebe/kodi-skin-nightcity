@@ -1734,3 +1734,11 @@ msgstr "Menu-items"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Weergave"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Deze lijst is leeg."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Niets past bij dit filter."

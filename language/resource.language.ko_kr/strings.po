@@ -1734,3 +1734,11 @@ msgstr "메뉴 항목"
 msgctxt "#31833"
 msgid "Display"
 msgstr "표시"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "이 목록은 비어 있습니다."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "이 필터와 일치하는 항목이 없습니다."

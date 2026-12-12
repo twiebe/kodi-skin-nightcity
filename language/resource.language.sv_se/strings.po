@@ -1734,3 +1734,11 @@ msgstr "Menyposter"
 msgctxt "#31833"
 msgid "Display"
 msgstr "Visning"
+
+msgctxt "#31834"
+msgid "This list is empty."
+msgstr "Den här listan är tom."
+
+msgctxt "#31835"
+msgid "Nothing matches this filter."
+msgstr "Inget matchar det här filtret."
