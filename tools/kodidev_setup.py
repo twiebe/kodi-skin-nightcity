@@ -15,6 +15,8 @@ import pathlib
 import re
 import shutil
 import subprocess
+import sys
+import xml.etree.ElementTree as ET
 
 from build import assemble
 
@@ -102,6 +104,24 @@ def select_skin(guisettings, skin):
         print('selected skin.{}'.format(skin))
 
 
+def _version(text):
+    """'1:6.22.6-3' as (1, 6, 22, 6, 3); no epoch counts as 0, as Kodi orders them."""
+    epoch, _, rest = text.rpartition(':')
+    return (int(epoch or 0),) + tuple(int(n) for n in re.findall(r'\d+', rest))
+
+
+def helper_problem(helper=TMDB_HELPER, skin=ROOT):
+    """Why the TMDb Helper checkout is not the fork this skin requires, '' when it is. A fresh
+    clone sits on upstream's branch: the fork is on `release`."""
+    have = ET.parse(pathlib.Path(helper) / 'addon.xml').getroot().get('version')
+    need = next(i.get('version') for i in ET.parse(pathlib.Path(skin) / 'addon.xml').getroot().iter('import')
+                if i.get('addon') == 'plugin.video.themoviedb.helper')
+    if _version(have) >= _version(need):
+        return ''
+    return ('{} holds TMDb Helper {}, the skin needs the fork {} or newer: '
+            'git -C {} switch release').format(helper, have, need, helper)
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('--skin', choices=('nightcity', 'confuse'), default='nightcity',
@@ -111,6 +131,9 @@ def parse_args(argv=None):
 
 def main():
     args = parse_args()
+    problem = helper_problem()
+    if problem:
+        sys.exit(problem)
     assemble('confuse', CONFUSE)
     ensure_mounts()
     run('docker', 'compose', 'stop', 'kodi')
