@@ -123,6 +123,26 @@ def test_panels_step_along_the_button_row():
         assert controls[panel].findtext('onright') == 'SetFocus({})'.format(right), panel
 
 
+@pytest.mark.parametrize('panel, button', [('651', '605'), ('652', '606'), ('653', '607')])
+def test_back_in_a_panel_goes_back_to_its_button(panel, button):
+    """Back in a panel goes one level (DESIGN.md, The player's panels): the panel closes, the
+    focus is on its button, the controls stay. The video panel's row sits in a grouplist, which
+    hands its own back only to rows without one (CGUIControlGroupList::AddControl)."""
+    controls = _controls(OSD)
+    assert [(a.get('condition'), a.text) for a in controls[panel].findall('onback')] == [(None, button)]
+
+
+def test_up_closes_the_osd_on_buttons_without_a_panel():
+    """Up on a button without a panel above it closes the controls, as at the top of a page: the
+    left row and stats (the right row's buttons with a panel have their own Up)."""
+    controls = _controls(OSD)
+    for row in ('600', '620'):
+        assert _actions(controls[row], 'onup') == ['Dialog.Close(videoosd)'], row
+    for button in ('605', '606', '607', '608'):
+        assert controls[button].find('onup') is not None, button
+    assert controls['609'].find('onup') is None
+
+
 @pytest.mark.parametrize('button, panel, prefix, settings', [('605', '651', 'sub', 'osdsubtitlesettings'),
                                                             ('606', '652', 'audio', 'osdaudiosettings')])
 def test_ok_on_a_track_button_opens_all_settings(button, panel, prefix, settings):
@@ -247,10 +267,11 @@ def test_chapters_button_opens_the_chapter_panel():
 def test_chapter_panel_above_the_button():
     """The panel sits above the button row and below the seek line's top: a frame with the
     chapters' thumbnails and the bookmark buttons in its head. Up from the list goes to the
-    buttons, Down or Back from either back onto the button; Left and Right past the ends move on
-    to the neighbouring buttons, as in the track panels, after the panel closed at once (SetFocus
-    goes to the topmost dialog): right of chapters is stats with its setting, else the row wraps
-    to the left row."""
+    buttons, Down or Back from either back onto the button. The cards and the head's buttons are
+    rows and wrap round (Kodi wraps where nothing is set on the side): the panel is left with Down
+    or Back. On its button (the stand-in 90) Left and Right move on to the neighbouring buttons,
+    after the panel closed at once (SetFocus goes to the topmost dialog): right of chapters is
+    stats with its setting, else the row wraps to the left row."""
     dialog = load('VideoOSDBookmarks.xml')
     assert not any('RunScript' in (o.text or '') for o in dialog.iter())
     assert dialog.findtext('defaultcontrol') == '90'
@@ -264,10 +285,12 @@ def test_chapter_panel_above_the_button():
     assert actions(chapters, 'ondown') == actions(chapters, 'onback') == [('', '90')]
     assert actions(buttons, 'onup') == [('', 'noop')]
     assert actions(buttons, 'onback') == [('', '90')]
-    for control in (chapters, buttons, controls['90']):
-        assert actions(control, 'onleft') == [('', 'Dialog.Close(videobookmarks,true)'), ('', 'SetFocus(607)')]
-        assert actions(control, 'onright') == [('', 'Dialog.Close(videobookmarks,true)'), (STATS, 'SetFocus(609)'),
-                                               ('!' + STATS, 'SetFocus(601)')]
+    for control in (chapters, buttons):
+        assert actions(control, 'onleft') == actions(control, 'onright') == []
+    stand_in = controls['90']
+    assert actions(stand_in, 'onleft') == [('', 'Dialog.Close(videobookmarks,true)'), ('', 'SetFocus(607)')]
+    assert actions(stand_in, 'onright') == [('', 'Dialog.Close(videobookmarks,true)'), (STATS, 'SetFocus(609)'),
+                                            ('!' + STATS, 'SetFocus(601)')]
     assert actions(buttons, 'ondown') == [('Integer.IsGreater(Container(11).NumItems,0)', '11'),
                                           ('!Integer.IsGreater(Container(11).NumItems,0)', '90')]
 
@@ -427,3 +450,20 @@ def test_stats_show_in_the_osd_while_their_button_has_the_focus():
     assert '<visible>Control.HasFocus(609) + !$EXP[OSDCastShown]</visible>\n            <include>StatsForNerds</include>' in osd
     dialog = (ROOT / '1080i' / 'DialogPlayerProcessInfo.xml').read_text(encoding='utf-8')
     assert '<include>StatsForNerds</include>' in dialog
+
+
+def test_chapter_cards_fill_the_panel_evenly():
+    """The chapter panel shows whole cards only: the list is a whole number of items wide, and the
+    last card ends as far inside the frame as the first one starts (no sliver of a next card)."""
+    root = parse(ROOT / '1080i' / 'VideoOSDBookmarks.xml')
+    frame = next(c for c in root.iter('control') if c.get('type') == 'group' and c.findtext('width'))
+    chapters = next(c for c in root.iter('control') if c.get('id') == '11')
+    frame_left, frame_width = int(frame.findtext('left')), int(frame.findtext('width'))
+    left, width = int(chapters.findtext('left')), int(chapters.findtext('width'))
+    item = int(chapters.find('itemlayout').get('width'))
+    assert int(chapters.find('focusedlayout').get('width')) == item
+    assert width % item == 0
+    card_left, card_width = 24, 320  # ChapterCard in Includes_Player.xml
+    inset_left = left + card_left - frame_left
+    last_card_right = left + width - item + card_left + card_width
+    assert frame_left + frame_width - last_card_right == inset_left

@@ -24,17 +24,16 @@
                  It ends at 694, above the help of the block's rows (four lines from 698).
                  The grouplist sets the up and down of its children: list 5 gets its onup below,
                  down goes to the block and from the hidden block on to the buttons (Kodi skips a
-                 control it cannot focus by that control's own direction) -->
+                 control it cannot focus by that control's own direction). The buttons close the
+                 round (DESIGN.md Navigation): Kodi's list, the block, the buttons, Kodi's first row;
+                 Up from Kodi's first row goes to the buttons -->
             <control type="grouplist" id="9098">
                 <left>30</left>
                 <top>74</top>
                 <width>1340</width>
                 <height>620</height>
                 <itemgap>0</itemgap>
-                <!-- up from Kodi's first row wraps to the block's last row; without the block the
-                     navigation is list 5's own id, so Kodi wraps inside its list as before -->
-                <onup condition="$EXP[RewindSettingsBlock]">9102</onup>
-                <onup>5</onup>
+                <onup>9002</onup>
                 <ondown>9002</ondown>
                 <control type="grouplist" id="5">
                     <width>1340</width>
@@ -56,7 +55,9 @@
                         <width>1340</width>
                         <height>124</height>
                         <itemgap>-20</itemgap>
-                        <onup>5</onup>
+                        <!-- up to Kodi's last row: its grouplist moves there on this action -->
+                        <onup>SetFocus(5)</onup>
+                        <onup>Action(LastPage)</onup>
                         <ondown>9002</ondown>
                         <control type="button" id="9101">
                             <width>1340</width>
@@ -104,8 +105,13 @@
             <control type="group">
                 <top>820</top>
                 <control type="grouplist" id="9002">
-                    <onup condition="$EXP[RewindSettingsBlock]">9100</onup>
-                    <onup condition="!$EXP[RewindSettingsBlock]">5</onup>
+                    <!-- Up to the block's last row, without it to Kodi's last row; Down to Kodi's first
+                         row (its grouplist moves there on these actions) -->
+                    <onup condition="$EXP[RewindSettingsBlock]">9102</onup>
+                    <onup condition="!$EXP[RewindSettingsBlock]">SetFocus(5)</onup>
+                    <onup condition="!$EXP[RewindSettingsBlock]">Action(LastPage)</onup>
+                    <ondown>SetFocus(5)</ondown>
+                    <ondown>Action(FirstPage)</ondown>
                     <left>30</left>
                     <top>-10</top>
                     <width>1340</width>

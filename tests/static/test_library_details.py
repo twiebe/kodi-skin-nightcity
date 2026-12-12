@@ -70,41 +70,11 @@ def holds(condition, skin):
 
 # --- the sort by runtime ---------------------------------------------------------------------------
 
-def _next_sort(library, sort):
-    """What OK on the sort button makes of nc.sort: Kodi checks every condition before it runs one."""
-    skin = {'nc.sort': sort, 'Window(Home).Property(nc.library)': library}
-    clicks = [(c.get('condition'), c.text) for c in _pill('5101').findall('onclick')]
-    done = [text for condition, text in clicks if condition and text.startswith('Skin.SetString(nc.sort,') and holds(condition, skin)]
-    assert len(done) == 1, (library, sort, done)
-    return done[0][len('Skin.SetString(nc.sort,'):-1]
-
-
-def test_movies_cycle_through_runtime():
-    """time is Kodi's name of the sort by duration (SortUtils.cpp), the runtime of a movie."""
-    order, sort = [], ''
-    for _ in range(6):
-        sort = _next_sort('movies', sort)
-        order.append(sort)
-    assert order == ['year', 'dateadded', 'rating', 'time', 'sorttitle', 'year']
-
-
-def test_shows_have_no_runtime_to_sort_by():
-    """Kodi keeps no runtime of a show: the shows skip it, and a sort by runtime chosen for the movies
-    is the title for them."""
-    order, sort = [], ''
-    for _ in range(5):
-        sort = _next_sort('tvshows', sort)
-        order.append(sort)
-    assert order == ['year', 'dateadded', 'rating', 'sorttitle', 'year']
-    assert _next_sort('tvshows', 'time') == 'year'
-    method = _variable('LibrarySortMethod')
-    shows = {'nc.sort': 'time', 'Window(Home).Property(nc.library)': 'tvshows'}
-    assert next(text for condition, text in method if condition is None or holds(condition, shows)) == 'sorttitle'
-    label = _variable('LibrarySortLabel')
-    assert next(text for condition, text in label if condition is None or holds(condition, shows)) == '$LOCALIZE[31118]'
-    movies = {'nc.sort': 'time'}
-    assert next(text for condition, text in method if condition is None or holds(condition, movies)) == '$INFO[Skin.String(nc.sort)]'
-    assert next(text for condition, text in label if condition is None or holds(condition, movies)) == '$LOCALIZE[31600]'
+def test_sort_is_chosen_from_a_list():
+    """OK on the sort pill opens the list of the sorts (script lib_sort, which reloads the bar's
+    groups after a change); time is Kodi's name of the sort by duration (SortUtils.cpp)."""
+    assert _params(_pill('5101'))['onclick'] == 'NotifyAll(nightcity,lib_sort)'
+    assert _pill('5101').findall('onclick') == [] and 'onclick2' not in _params(_pill('5101'))
 
 
 def test_the_bar_groups_the_runtime_by_half_hours():
@@ -295,20 +265,11 @@ def _list(dialog, lid):
 
 def test_right_enters_a_group_of_a_marked_list():
     """The list of groups of the filter (a select, no OK of Kodi's): Right is OK. In a multi-select
-    Right stays."""
+    Right stays (test_button_round.py)."""
     dialog = _dialog()
     for lid in ('3', '6'):
         rights = [(m.get('condition'), m.text) for m in _list(dialog, lid).findall('onright')]
-        assert ('!String.IsEmpty({}) + !Control.IsVisible(5)'.format(SELECT_FLAG), 'Action(Select)') in rights
-        assert [c for c, _ in rights if 'Control.IsVisible(5)' in (c or '') and not c.count('!Control.IsVisible(5)')] == []
-
-
-def test_up_from_the_buttons_goes_back_to_the_list():
-    """Every select dialog: Up from its buttons lands on the list shown, the detailed one (6) or
-    the simple one (3)."""
-    buttons = next(c for c in _dialog().iter('control') if c.get('id') == '9001')
-    ups = [(m.get('condition'), m.text) for m in buttons.findall('onup')]
-    assert ups == [('Control.IsVisible(6)', '6'), ('!Control.IsVisible(6)', '3')]
+        assert rights == [('!$EXP[SelectMulti]', 'Action(Select)')]
 
 
 # --- the genre filter ------------------------------------------------------------------------------
@@ -458,13 +419,15 @@ def test_the_pills_of_a_plugin_list_act_through_kodi():
     (test_plugin_filter.py)."""
     _, pills = _nav_pills()
     assert [(p['label'], p['onclick']) for p in pills] == [
-        ('$LOCALIZE[31116]: $INFO[Container.SortMethod]', 'Container.NextSortMethod'),
+        ('$LOCALIZE[31116]: $INFO[Container.SortMethod]', 'NotifyAll(nightcity,video_sort)'),
         ('$VAR[VideoNavDirectionLabel]', 'Container.SetSortDirection'),
         ('$LOCALIZE[31500]: $LOCALIZE[31501]', 'Container.NextViewMode'),
         ('$LOCALIZE[31602]: $VAR[LibraryDetailsLabel]', 'NotifyAll(nightcity,lib_details)'),
         ('$LOCALIZE[31502]: $VAR[PluginFilterLabel]', 'NotifyAll(nightcity,plugin_filter)'),
     ]
     assert pills[2]['onclick2'] == 'SetFocus(2)'
+    # Kodi's chooser of the plugin's sorts (script video_sort), which reloads the bar's groups after
+    assert 'onclick2' not in pills[0]
     view = next(i for i in _nav().iter('include') if i.get('content') == 'PillButton' and _params(i)['id'] == '2')
     assert [(o.get('condition'), o.text) for o in view.findall('onclick')] == [
         ('Container.Content(movies) | Container.Content(tvshows)', 'SetFocus(9073)')]

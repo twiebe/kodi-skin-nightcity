@@ -151,8 +151,9 @@ def test_a_new_sort_reloads_the_bars_groups():
     changed = 'NotifyAll(nightcity,video_bar:changed)'
     for cid in ('2', '3', '4'):
         assert _params(_pill(cid))['onclick'] == changed
-    for cid in ('9071', '9072'):
-        assert _params(_pill(cid))['onclick2'] == changed
+    assert _params(_pill('9072'))['onclick2'] == changed
+    # the sort pill opens Kodi's chooser: the script reloads the groups once it closed
+    assert _params(_pill('9071'))['onclick'] == 'NotifyAll(nightcity,video_sort)'
 
 
 def test_the_title_comes_in_while_the_bar_has_the_focus():

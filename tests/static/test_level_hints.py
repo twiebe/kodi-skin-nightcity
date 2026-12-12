@@ -218,10 +218,13 @@ FOCUSED_ROW = {('DialogVideoInfo.xml', '5190'),
                ('SettingsCategory.xml', '9058'), ('SkinSettings.xml', '9058'), ('DialogAddonSettings.xml', '9058'),
                # Down on a bottom row opens its focused item: the hint names the item
                ('Custom_1141_OSDCast.xml', '6591'), ('DialogVideoInfo.xml', '9057'),
+               ('DialogMusicInfo.xml', '9057'),
                # and the tiles of Home's settings page (9601)
                ('Home.xml', '9196'),
                # Up closes the OSD from its play controls (player keys), not from the panel buttons
-               ('VideoOSD.xml', '695')}
+               ('VideoOSD.xml', '695'),
+               # the music player's Up from its controls, not from the queue (a level of its own)
+               ('MusicOSD.xml', '695')}
 
 
 def test_a_hint_does_not_follow_the_focus():
@@ -414,23 +417,29 @@ def test_cast_row_hint():
 def test_info_page_down_opens_on_the_bottom_row():
     """An info page's bottom row of people or titles: Down opens the focused item as OK does (the
     list's own click, ChainClick), where nothing lies below. The cast and crew of a movie, a show
-    or an episode and a person's films, shows and crew jobs always are the bottom row."""
+    or an episode and a person's films, shows and crew jobs always are the bottom row, Kodi's own
+    cast (no TMDb) too. So is the more row of a music info page (the artist's albums)."""
     controls = _controls('DialogVideoInfo.xml')
-    for cid in ('5500', '5510'):
+    for cid in ('5500', '5510', '50'):
         assert _actions(controls[cid], 'ondown') == [('', 'Action(Select)')], cid
-    # Kodi's own cast (no TMDb) opens Kodi's search for the actor on OK, not a level deeper: left alone
-    assert 'Action(Select)' not in [a for _, a in _actions(controls['50'], 'ondown')]
+    more = _controls('DialogMusicInfo.xml')['5301']
+    assert _actions(more, 'ondown') == [('', 'Action(Select)')]
 
 
 def test_info_page_down_hint_names_the_item():
     """↓ in the footer while such a row has the focus, named after what it opens: a person, a
-    movie, a TV show (Kodi's own words), a title where TMDb gives no kind."""
+    movie, a TV show (Kodi's own words), an album, a title where TMDb gives no kind."""
     key, label, top, visible = _hint('DialogVideoInfo.xml', '9057')
     assert (key, label, top) == ('↓', '$VAR[HintDownOpen]', BOTTOM)
-    assert visible == 'Control.HasFocus(5500) | Control.HasFocus(5510)'
+    assert visible == 'Control.HasFocus(5500) | Control.HasFocus(5510) | Control.HasFocus(50)'
+    key, label, top, visible = _hint('DialogMusicInfo.xml', '9057')
+    assert (key, label, top, visible) == ('↓', '$VAR[HintDownOpen]', BOTTOM, 'Control.HasFocus(5301)')
     kind = 'String.IsEqual(Container(5510).ListItem.Property(tmdb_type),{})'
     assert _variable('HintDownOpen') == [
-        ('Control.HasFocus(5500)', '$LOCALIZE[31302]'),
+        # Kodi's own list of a set holds its movies
+        ('Control.HasFocus(50) + String.IsEqual(ListItem.DBType,set)', '$LOCALIZE[20338]'),
+        ('Control.HasFocus(5500) | Control.HasFocus(50)', '$LOCALIZE[31302]'),
+        ('Control.HasFocus(5301)', '$LOCALIZE[558]'),
         (kind.format('movie'), '$LOCALIZE[20338]'),
         (kind.format('tv'), '$LOCALIZE[20364]'),
         (None, '$LOCALIZE[31118]')]
@@ -555,7 +564,7 @@ def test_dialog_hints():
     # Left goes a level up in every select, Kodi's own too
     assert visible == 'true'
     values = _variable('HintSelectBack')
-    assert values[0] == ('Control.IsVisible(5) + !String.IsEmpty(Window(Home).Property(nc.select.groups))', '$LOCALIZE[31502]')
+    assert values[0] == ('$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.select.groups))', '$LOCALIZE[31502]')
     assert ('Window.IsActive(1110)', '$VAR[HintLibrary]') in values
     script = (ROOT / 'scripts' / 'nightcity.py').read_text(encoding='utf-8')
     assert "_home().setProperty('nc.select.groups', '1')" in script
@@ -568,8 +577,7 @@ RIGHT_HINTS = {
                              '!ControlGroup(5).HasFocus() + ' + MODAL, '3', '5'),
     'SkinSettings.xml': ('$LOCALIZE[31135]', 'ControlGroup(9000).HasFocus() + ' + MODAL, '9000', None),
     'DialogAddonSettings.xml': ('$LOCALIZE[31135]', 'ControlGroup(3).HasFocus() + !ControlGroup(5).HasFocus()', '3', '5'),
-    'DialogSelect.xml': ('$LOCALIZE[31135]', '!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)',
-                         '3', 'Action(Select)'),
+    'DialogSelect.xml': ('$LOCALIZE[31135]', '!$EXP[SelectMulti]', '3', 'Action(Select)'),
 }
 
 
@@ -577,8 +585,8 @@ def test_right_hints():
     """Right into the next column, down the screen's right edge, one label everywhere (select):
     from the categories of a settings page into their settings (only while the focus is in the
     categories; Kodi keeps the chosen category focused while its settings (5) have the focus, so
-    those rule it out), on the settings rail and in the skin's select dialogs a list of choices
-    takes the focused one, as OK (not a multi-select, where Right stays)."""
+    those rule it out), on the settings rail and in every select dialog a list of choices takes
+    the focused one, as OK (not a multi-select, where Right stays)."""
     assert _string('31135') == 'select'
     for name, (label_want, visible_want, cid, action) in RIGHT_HINTS.items():
         hints = [i for i in parse(ROOT / '1080i' / name).iter('include') if i.get('content') == 'LevelHintRight']
@@ -614,6 +622,12 @@ def test_footers_look_like_the_hints():
         assert (label.findtext('font'), label.findtext('textcolor')) == ('font_caps_small', 'text_mute'), name
         assert label.findtext('label').startswith('[UPPERCASE]'), name
     assert [v for _, v in _variable('HomePagesHint')] == ['$LOCALIZE[31261]', '$LOCALIZE[31260]']
+    # OK choose, Right option: the slot rows only, not the spotlight's source and interval above them
+    slots = _variable('HomePagesHint')[1][0]
+    for base in (220, 320, 420, 1020, 1320):
+        assert '[Integer.IsGreater(System.CurrentControlID,{}) + Integer.IsLess(System.CurrentControlID,{})]'.format(
+            base, base + 13) in slots
+    assert '210' not in slots and '500' not in slots
 
 
 def test_back_through_folders():
@@ -699,10 +713,31 @@ def test_ok_on_music_opens_all_albums():
 
 
 def test_osd_up_hint_on_the_play_controls():
-    """With the player keys Up on the play controls closes the OSD: the hint at the player's top
-    edge names what plays; not on the buttons whose Up opens a panel, nor over the cast row."""
+    """Up on a button without a panel above it closes the OSD (the left row, stats): the hint at
+    the player's top edge names what plays; not on the buttons whose Up opens a panel, nor over
+    the cast row."""
     key, label, top, visible = _hint('VideoOSD.xml', '695')
     assert (key, label, top) == ('↑', '$VAR[HintOsdUp]', '140')
     assert visible == ('!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + '
-                       '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]')
+                       '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)'
+                       ' | Control.HasFocus(609)]')
     assert [v for _, v in _variable('HintOsdUp')] == ['$LOCALIZE[20338]', '$LOCALIZE[20359]', '$LOCALIZE[31055]']
+
+
+def test_music_osd_up_hint():
+    """Up on either row of the music player's controls closes them: the hint at the player's top
+    edge names what is under them, the visualisation (Kodi's own word). Every button of the
+    music OSD has no panel above it, so the hint belongs to both rows. The queue under them is a
+    level of its own, as the video player's cast row: Up there goes to the controls, in sight, so
+    the hint hides. It stands centred on the player screen's path line, as on a page: at the
+    video's top edge (140) stands the artist, and the path keeps left of the middle."""
+    key, label, top, visible = _hint('MusicOSD.xml', '695')
+    assert (key, label, top) == ('↑', '$LOCALIZE[250]', PATH)
+    assert visible == 'ControlGroup(600).HasFocus() | ControlGroup(620).HasFocus()'
+    for queue in ('700', '701'):
+        assert _actions(_controls('MusicOSD.xml')[queue], 'onup') == [('', '600')], queue
+    path = next(i for i in parse(ROOT / '1080i' / 'MusicVisualisation.xml').iter('include') if i.get('content') == 'PathLine')
+    assert {p.get('name'): p.get('value') for p in path.findall('param')}['pathwidth'] == '780'
+    controls = _controls('MusicOSD.xml')
+    for row in ('600', '620'):
+        assert _actions(controls[row], 'onup') == [('', 'Dialog.Close(musicosd)')], row

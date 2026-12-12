@@ -76,8 +76,8 @@ def choose_thumbnail():
 
 
 def test_choose_thumbnail_shows_the_choices(favourite_row):
-    """The choices show as cards with the focus on them; Right moves along them, Down reaches
-    the buttons and Up comes back."""
+    """The choices show as cards with the focus on them; Right moves along them. The buttons
+    close their round: Up from them to the last card, Down to the first."""
     choose_thumbnail()
     wait_for('Control.HasFocus(451) + Control.IsVisible(451)')
     assert not true('Control.IsVisible(450)')
@@ -88,10 +88,16 @@ def test_choose_thumbnail_shows_the_choices(favourite_row):
     action('right', delay=0.5)
     assert info('Container(451).CurrentItem')['Container(451).CurrentItem'] != first
     assert true('Control.HasFocus(451)')
+    builtin('SetFocus(451,{},absolute)'.format(count - 1))
+    wait_for('Integer.IsEqual(Container(451).CurrentItem,{})'.format(count))
     action('down')
     wait_for('ControlGroup(9000).HasFocus')
+    action('down')
+    wait_for('Control.HasFocus(451) + Integer.IsEqual(Container(451).CurrentItem,1)')
     action('up')
-    wait_for('Control.HasFocus(451)')
+    wait_for('ControlGroup(9000).HasFocus')
+    action('up')
+    wait_for('Control.HasFocus(451) + Integer.IsEqual(Container(451).CurrentItem,{})'.format(count))
     action('back')
     wait_for('!Window.IsActive(filebrowser)')
 

@@ -1102,6 +1102,8 @@
                 <ondown condition="[Control.IsVisible(9711) | Control.IsVisible(9712) | Control.IsVisible(9713) | Control.IsVisible(9714) | Control.IsVisible(9715)]">9710</ondown>
                 <ondown condition="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))">9770</ondown>
                 <ondown>9710</ondown>
+                <!-- a row of two with the clear button: it wraps round -->
+                <onleft condition="Control.IsVisible(9776)">9776</onleft>
                 <onleft>noop</onleft>
                 <onright condition="Control.IsVisible(9776)">9776</onright>
                 <onright>noop</onright>
@@ -1124,7 +1126,7 @@
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.search.recent.1))">9770</ondown>
                     <ondown>9710</ondown>
                     <onleft>9750</onleft>
-                    <onright>noop</onright>
+                    <onright>9750</onright>
                 </include>
             </control>
             <include content="RowHeader">
@@ -1142,8 +1144,6 @@
                 <itemgap>24</itemgap>
                 <onup>9750</onup>
                 <ondown>9710</ondown>
-                <onleft>noop</onleft>
-                <onright>noop</onright>
                 <include content="TabButton">
                     <param name="id" value="9771"/>
                     <param name="label" value="$INFO[Window(Home).Property(nc.search.recent.1)]"/>
@@ -1808,8 +1808,7 @@
                 <height>44</height>
                 <orientation>horizontal</orientation>
                 <itemgap>0</itemgap>
-                <onleft>noop</onleft>
-                <onright>noop</onright>
+                <!-- no Left or Right: the tabs wrap round, the gaps pass the move on -->
                 <onup>$PARAM[up]</onup>
                 <ondown>$PARAM[list]</ondown>
                 <include content="TabGap">
@@ -2242,8 +2241,7 @@
                  Back closes it -->
             <onback condition="!Window.IsActive(1170)">9189</onback>
             <ondown>1230</ondown>
-            <onleft>noop</onleft>
-            <onright>noop</onright>
+            <!-- no Left or Right: a row of tiles wraps round -->
             <itemlayout width="192" height="146">
                 <!-- the item 10 px in: its glow reaches past it -->
                 <control type="group">
@@ -2330,8 +2328,6 @@
                  Back closes it -->
             <onback condition="!Window.IsActive(1170)">9189</onback>
             <ondown>noop</ondown>
-            <onleft>noop</onleft>
-            <onright>noop</onright>
             <itemlayout width="192" height="72">
                 <!-- the item 10 px in: its glow reaches past it -->
                 <control type="group">

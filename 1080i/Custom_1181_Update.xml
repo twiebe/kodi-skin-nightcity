@@ -63,8 +63,6 @@
                 <itemgap>4</itemgap>
                 <onup>noop</onup>
                 <ondown>noop</ondown>
-                <onleft>noop</onleft>
-                <onright>noop</onright>
                 <include content="Button">
                     <param name="id" value="1184"/>
                     <param name="label" value="$LOCALIZE[31147]"/>

@@ -17,7 +17,9 @@
             <include content="DialogList">
                 <param name="id" value="10"/>
                 <onright>9000</onright>
+                <!-- paths, name, buttons: a chain the buttons close round (DESIGN.md Navigation) -->
                 <ondown>12</ondown>
+                <onup>9001</onup>
                 <param name="top" value="74"/>
                 <param name="width" value="880"/>
                 <param name="height" value="415"/>
@@ -51,7 +53,8 @@
                 </include>
             </control>
             <control type="edit" id="12">
-                <onup>10</onup>
+                <!-- to the last path (Kodi clamps the position to it) -->
+                <onup condition="Integer.IsGreater(Container(10).NumItems,0)">SetFocus(10,9999,absolute)</onup>
                 <ondown>9001</ondown>
                 <left>30</left>
                 <top>510</top>
@@ -62,6 +65,7 @@
             </control>
             <control type="grouplist" id="9001">
                 <onup>12</onup>
+                <ondown condition="Integer.IsGreater(Container(10).NumItems,0)">SetFocus(10,0,absolute)</ondown>
                 <left>30</left>
                 <top>666</top>
                 <width>1240</width>

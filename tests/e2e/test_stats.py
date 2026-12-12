@@ -38,3 +38,21 @@ def test_stats_show_while_their_button_has_the_focus(tracks):  # noqa: F811
         wait_for('!Window.IsVisible(playerprocessinfo)')
     finally:
         builtins('Skin.Reset(nc.osd.stats)', 'Dialog.Close(all,true)')
+
+
+def test_up_on_stats_closes_the_osd(tracks):  # noqa: F811
+    """Stats has no panel above it: Up closes the OSD, as on the play controls, and the hint at
+    the player's top edge says so."""
+    builtin('Skin.SetBool(nc.osd.stats)')
+    try:
+        wait_for('Window.IsVisible(videoosd)', timeout=10)
+        wait_for('Control.IsVisible(609)')
+        builtin('SetFocus(609)')
+        wait_for('Control.HasFocus(609)')
+        wait_for('Control.IsVisible(695)', timeout=5)
+        screenshot('stats-osd-up-hint')
+        action('up')
+        wait_for('!Window.IsVisible(videoosd)', timeout=5)
+        assert cond('Player.HasVideo')['Player.HasVideo']
+    finally:
+        builtin('Skin.Reset(nc.osd.stats)')

@@ -96,8 +96,9 @@ def test_rewind_settings_in_the_player_settings():
     assert any(o.text == 'NotifyAll(nightcity,rewind_max:$INFO[Skin.String(nc.rewind.max.secs)]:0)'
                and o.get('condition') == 'String.IsEmpty(Skin.String(nc.rewind.max.to))'
                for o in settings.findall('onload'))
-    for key in ('onclick', 'onright'):
-        assert by_id['717'].findtext(key) == 'Skin.ToggleSetting(nc.rewind.kodi)'
+    # a named choice: OK opens the list of both languages (script rewind_language), Right as OK
+    assert by_id['717'].findtext('onclick') == 'NotifyAll(nightcity,rewind_language)'
+    assert by_id['717'].findtext('onright') == 'Action(Select)'
     assert by_id['717'].findtext('onleft') == '9006'
     assert [a.text for a in by_id['718'].findall('onleft')][-1] == '9006'
     assert [a.text for a in by_id['718'].findall('onleft')][0] == \

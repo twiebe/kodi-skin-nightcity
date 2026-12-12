@@ -41,9 +41,10 @@ def test_restart_only_where_kodi_comes_back():
 
 
 def test_up_and_down_stay():
+    """Up and Down lead nowhere; Left and Right wrap round the buttons (Kodi's grouplist)."""
     root = parse(WINDOW)
     group = next(c for c in root.iter('control') if c.get('id') == '1183')
-    assert [group.findtext(m) for m in ('onup', 'ondown', 'onleft', 'onright')] == ['noop'] * 4
+    assert [group.findtext(m) for m in ('onup', 'ondown', 'onleft', 'onright')] == ['noop', 'noop', None, None]
 
 
 def test_the_timer_waits_for_quiet_and_opens_it():

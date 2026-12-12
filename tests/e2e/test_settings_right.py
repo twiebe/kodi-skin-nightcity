@@ -2,7 +2,7 @@
 settings and an add-on's settings."""
 import pytest
 
-from conftest import action, builtin, cond, rpc, wait_for
+from conftest import action, builtin, choose, cond, rpc, select_dialog, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -46,6 +46,25 @@ def test_right_on_a_skin_check_box_switches_it(home):
         wait_for('!Skin.HasSetting(nc.menu.hide.movies)')
     finally:
         builtin('Skin.Reset(nc.menu.hide.movies)')
+        leave()
+
+
+def test_right_on_the_subtitle_language_opens_its_list(home):
+    """Subtitle language after a jump back (Player): Right as OK opens the list of like the audio
+    and like Kodi, the current one focused; Back leaves it."""
+    builtin('Skin.Reset(nc.rewind.kodi)')
+    try:
+        skin_settings(9006, 717)
+        action('right')
+        choose(1, focused=0)
+        wait_for('Skin.HasSetting(nc.rewind.kodi) + Control.HasFocus(717)')
+        action('select')
+        select_dialog(1)
+        action('back')
+        wait_for('!Window.IsActive(selectdialog) + Control.HasFocus(717)')
+        assert true('Skin.HasSetting(nc.rewind.kodi)')
+    finally:
+        builtin('Skin.Reset(nc.rewind.kodi)')
         leave()
 
 

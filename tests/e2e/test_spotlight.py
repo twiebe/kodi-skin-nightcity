@@ -96,8 +96,9 @@ def test_spotlight_changes_every_15_seconds_by_default(home):
 
 
 def test_spotlight_interval_from_skin_settings(home):
-    """The change row of the Home category in the skin settings cycles 15, 30, 60 s, still,
-    10 s; Home picks the new interval up."""
+    """The change row of the Home category in the skin settings is a slider: OK takes it, Right
+    steps 15, 30, 60 s, still and holds there, Left steps back to 10 s; Home picks the new
+    interval up."""
     builtin('ActivateWindow(SkinSettings)')
     wait_for('Window.IsActive(skinsettings)')
     try:
@@ -105,11 +106,15 @@ def test_spotlight_interval_from_skin_settings(home):
         wait_for('Control.IsVisible(212)')
         builtin('SetFocus(212)')
         wait_for('Control.HasFocus(212)')
+        action('select')
+        wait_for('!String.IsEmpty(Window.Property(nc.hp.slide))')
         values = []
-        for _ in range(5):
-            action('select', delay=0.5)
+        for key in ('right',) * 4 + ('left',) * 5:
+            action(key, delay=0.5)
             values.append(info('Skin.String(SpotlightInterval)')['Skin.String(SpotlightInterval)'])
-        assert values == ['30', '60', 'off', '10', '']
+        assert values == ['30', '60', 'off', 'off', '60', '30', '15', '10', '10']
+        action('select')
+        wait_for('String.IsEmpty(Window.Property(nc.hp.slide))')
         builtin('Skin.SetString(SpotlightInterval,10)')
         reopen_home()
         assert 9 <= seconds_between_changes() <= 12

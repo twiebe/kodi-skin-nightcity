@@ -39,6 +39,8 @@
             <param name="left" value="64"/>
             <param name="top" value="30"/>
             <param name="width" value="1792"/>
+            <!-- left of the middle, where the music OSD's Up hint stands -->
+            <param name="pathwidth" value="780"/>
         </include>
 
         <!-- what plays; drawn for the open OSD, moved down while it is closed -->

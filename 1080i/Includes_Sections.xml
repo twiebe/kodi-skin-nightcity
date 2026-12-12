@@ -3094,108 +3094,186 @@
         <onload condition="String.IsEmpty(Skin.String(nc.movies.interval)) + !String.IsEmpty(Skin.String(SpotlightInterval))">Skin.SetString(nc.movies.interval,$INFO[Skin.String(SpotlightInterval)])</onload>
         <onload condition="String.IsEmpty(Skin.String(nc.shows.interval)) + String.IsEmpty(Skin.String(SpotlightInterval))">Skin.SetString(nc.shows.interval,15)</onload>
         <onload condition="String.IsEmpty(Skin.String(nc.shows.interval)) + !String.IsEmpty(Skin.String(SpotlightInterval))">Skin.SetString(nc.shows.interval,$INFO[Skin.String(SpotlightInterval)])</onload>
+        <onload>NotifyAll(nightcity,spot_interval:home:0)</onload>
+        <onload>NotifyAll(nightcity,spot_interval:movies:0)</onload>
+        <onload>NotifyAll(nightcity,spot_interval:shows:0)</onload>
     </include>
-    <!-- Spotlight rows of the home category: OK and right step forward, left goes back to the
-         category -->
+    <!-- Spotlight rows of the home category: the source opens the list of its values
+         (script spot_source), the change interval is a slider as the player's delay
+         (SkinSettings.xml 712): OK takes it, left and right step (script spot_interval), OK
+         or leaving the row lets go. Left goes back to the category while nothing is taken -->
+    <variable name="HomePagesIntervalColorHome">
+        <value condition="Control.HasFocus(212) + !$EXP[FocusUnderDialog]">focus_text</value>
+        <value>text_dim</value>
+    </variable>
     <include name="HomePagesHeaderHome">
         <control type="button" id="211">
             <include>HomePagesRow</include>
             <label>$LOCALIZE[31002]</label>
             <label2>$VAR[SpotlightSourceLabel]  ›</label2>
             <onleft>9002</onleft>
-            <onclick condition="![String.IsEqual(Skin.String(SpotlightSource),unwatched) | String.IsEqual(Skin.String(SpotlightSource),off)]">Skin.SetString(SpotlightSource,unwatched)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(SpotlightSource),unwatched)">Skin.SetString(SpotlightSource,off)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(SpotlightSource),off)">Skin.Reset(SpotlightSource)</onclick>
-            <onright condition="![String.IsEqual(Skin.String(SpotlightSource),unwatched) | String.IsEqual(Skin.String(SpotlightSource),off)]">Skin.SetString(SpotlightSource,unwatched)</onright>
-            <onright condition="String.IsEqual(Skin.String(SpotlightSource),unwatched)">Skin.SetString(SpotlightSource,off)</onright>
-            <onright condition="String.IsEqual(Skin.String(SpotlightSource),off)">Skin.Reset(SpotlightSource)</onright>
+            <onclick>NotifyAll(nightcity,spot_source:home)</onclick>
+            <onright>Action(Select)</onright>
         </control>
-        <control type="button" id="212">
-            <include>HomePagesRow</include>
-            <label>$LOCALIZE[31221]</label>
-            <label2>$VAR[SpotlightIntervalLabel]  ›</label2>
+        <control type="group" id="213">
+            <width>1260</width>
+            <height>72</height>
             <visible>!String.IsEqual(Skin.String(SpotlightSource),off)</visible>
-            <onleft>9002</onleft>
-            <onclick condition="String.IsEqual(Skin.String(SpotlightInterval),10)">Skin.Reset(SpotlightInterval)</onclick>
-            <onclick condition="![String.IsEqual(Skin.String(SpotlightInterval),10) | String.IsEqual(Skin.String(SpotlightInterval),30) | String.IsEqual(Skin.String(SpotlightInterval),60) | String.IsEqual(Skin.String(SpotlightInterval),off)]">Skin.SetString(SpotlightInterval,30)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(SpotlightInterval),30)">Skin.SetString(SpotlightInterval,60)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(SpotlightInterval),60)">Skin.SetString(SpotlightInterval,off)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(SpotlightInterval),off)">Skin.SetString(SpotlightInterval,10)</onclick>
-            <onright condition="String.IsEqual(Skin.String(SpotlightInterval),10)">Skin.Reset(SpotlightInterval)</onright>
-            <onright condition="![String.IsEqual(Skin.String(SpotlightInterval),10) | String.IsEqual(Skin.String(SpotlightInterval),30) | String.IsEqual(Skin.String(SpotlightInterval),60) | String.IsEqual(Skin.String(SpotlightInterval),off)]">Skin.SetString(SpotlightInterval,30)</onright>
-            <onright condition="String.IsEqual(Skin.String(SpotlightInterval),30)">Skin.SetString(SpotlightInterval,60)</onright>
-            <onright condition="String.IsEqual(Skin.String(SpotlightInterval),60)">Skin.SetString(SpotlightInterval,off)</onright>
-            <onright condition="String.IsEqual(Skin.String(SpotlightInterval),off)">Skin.SetString(SpotlightInterval,10)</onright>
+            <control type="button" id="212">
+                <include>HomePagesRow</include>
+                <label>$LOCALIZE[31221]</label>
+                <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
+                <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
+                <onleft condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,spot_interval:home:-1)</onleft>
+                <onleft condition="!String.IsEmpty(Window.Property(nc.hp.slide))">212</onleft>
+                <onleft>9002</onleft>
+                <onright condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,spot_interval:home:1)</onright>
+                <onright condition="String.IsEmpty(Window.Property(nc.hp.slide))">Action(Select)</onright>
+                <onup>211</onup>
+                <ondown>221</ondown>
+                <onunfocus>ClearProperty(nc.hp.slide)</onunfocus>
+            </control>
+            <control type="label">
+                <left>10</left>
+                <top>10</top>
+                <width>896</width>
+                <height>52</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>font_label</font>
+                <textcolor>$VAR[HomePagesIntervalColorHome]</textcolor>
+                <label>$VAR[SpotlightIntervalLabel]</label>
+            </control>
+            <control type="progress">
+                <left>930</left>
+                <top>30</top>
+                <width>300</width>
+                <height>12</height>
+                <info>Skin.Numeric(nc.home.interval.to)</info>
+                <info2>Skin.Numeric(nc.home.interval.from)</info2>
+                <texturebg colordiffuse="surface_alt">ui/white.png</texturebg>
+                <midtexture colordiffuse="$VAR[OsdHideNibColor]">ui/white.png</midtexture>
+            </control>
         </control>
     </include>
-    <!-- Spotlight rows of the movies category: OK and right step forward, left goes back to the
-         category -->
+    <!-- Spotlight rows of the movies category: the source opens the list of its values
+         (script spot_source), the change interval is a slider as the player's delay
+         (SkinSettings.xml 712): OK takes it, left and right step (script spot_interval), OK
+         or leaving the row lets go. Left goes back to the category while nothing is taken -->
+    <variable name="HomePagesIntervalColorMovies">
+        <value condition="Control.HasFocus(312) + !$EXP[FocusUnderDialog]">focus_text</value>
+        <value>text_dim</value>
+    </variable>
     <include name="HomePagesHeaderMovies">
         <control type="button" id="311">
             <include>HomePagesRow</include>
             <label>$LOCALIZE[31002]</label>
             <label2>$VAR[MoviesSpotlightLabel]  ›</label2>
             <onleft>9003</onleft>
-            <onclick condition="![String.IsEqual(Skin.String(nc.movies.spotlight),unwatched) | String.IsEqual(Skin.String(nc.movies.spotlight),off)]">Skin.SetString(nc.movies.spotlight,unwatched)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.movies.spotlight),unwatched)">Skin.SetString(nc.movies.spotlight,off)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.movies.spotlight),off)">Skin.SetString(nc.movies.spotlight,all)</onclick>
-            <onright condition="![String.IsEqual(Skin.String(nc.movies.spotlight),unwatched) | String.IsEqual(Skin.String(nc.movies.spotlight),off)]">Skin.SetString(nc.movies.spotlight,unwatched)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.movies.spotlight),unwatched)">Skin.SetString(nc.movies.spotlight,off)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.movies.spotlight),off)">Skin.SetString(nc.movies.spotlight,all)</onright>
+            <onclick>NotifyAll(nightcity,spot_source:movies)</onclick>
+            <onright>Action(Select)</onright>
         </control>
-        <control type="button" id="312">
-            <include>HomePagesRow</include>
-            <label>$LOCALIZE[31221]</label>
-            <label2>$VAR[MoviesIntervalLabel]  ›</label2>
+        <control type="group" id="313">
+            <width>1260</width>
+            <height>72</height>
             <visible>!String.IsEqual(Skin.String(nc.movies.spotlight),off)</visible>
-            <onleft>9003</onleft>
-            <onclick condition="String.IsEqual(Skin.String(nc.movies.interval),10)">Skin.SetString(nc.movies.interval,15)</onclick>
-            <onclick condition="![String.IsEqual(Skin.String(nc.movies.interval),10) | String.IsEqual(Skin.String(nc.movies.interval),30) | String.IsEqual(Skin.String(nc.movies.interval),60) | String.IsEqual(Skin.String(nc.movies.interval),off)]">Skin.SetString(nc.movies.interval,30)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.movies.interval),30)">Skin.SetString(nc.movies.interval,60)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.movies.interval),60)">Skin.SetString(nc.movies.interval,off)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.movies.interval),off)">Skin.SetString(nc.movies.interval,10)</onclick>
-            <onright condition="String.IsEqual(Skin.String(nc.movies.interval),10)">Skin.SetString(nc.movies.interval,15)</onright>
-            <onright condition="![String.IsEqual(Skin.String(nc.movies.interval),10) | String.IsEqual(Skin.String(nc.movies.interval),30) | String.IsEqual(Skin.String(nc.movies.interval),60) | String.IsEqual(Skin.String(nc.movies.interval),off)]">Skin.SetString(nc.movies.interval,30)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.movies.interval),30)">Skin.SetString(nc.movies.interval,60)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.movies.interval),60)">Skin.SetString(nc.movies.interval,off)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.movies.interval),off)">Skin.SetString(nc.movies.interval,10)</onright>
+            <control type="button" id="312">
+                <include>HomePagesRow</include>
+                <label>$LOCALIZE[31221]</label>
+                <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
+                <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
+                <onleft condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,spot_interval:movies:-1)</onleft>
+                <onleft condition="!String.IsEmpty(Window.Property(nc.hp.slide))">312</onleft>
+                <onleft>9003</onleft>
+                <onright condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,spot_interval:movies:1)</onright>
+                <onright condition="String.IsEmpty(Window.Property(nc.hp.slide))">Action(Select)</onright>
+                <onup>311</onup>
+                <ondown>321</ondown>
+                <onunfocus>ClearProperty(nc.hp.slide)</onunfocus>
+            </control>
+            <control type="label">
+                <left>10</left>
+                <top>10</top>
+                <width>896</width>
+                <height>52</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>font_label</font>
+                <textcolor>$VAR[HomePagesIntervalColorMovies]</textcolor>
+                <label>$VAR[MoviesIntervalLabel]</label>
+            </control>
+            <control type="progress">
+                <left>930</left>
+                <top>30</top>
+                <width>300</width>
+                <height>12</height>
+                <info>Skin.Numeric(nc.movies.interval.to)</info>
+                <info2>Skin.Numeric(nc.movies.interval.from)</info2>
+                <texturebg colordiffuse="surface_alt">ui/white.png</texturebg>
+                <midtexture colordiffuse="$VAR[OsdHideNibColor]">ui/white.png</midtexture>
+            </control>
         </control>
     </include>
-    <!-- Spotlight rows of the shows category: OK and right step forward, left goes back to the
-         category -->
+    <!-- Spotlight rows of the shows category: the source opens the list of its values
+         (script spot_source), the change interval is a slider as the player's delay
+         (SkinSettings.xml 712): OK takes it, left and right step (script spot_interval), OK
+         or leaving the row lets go. Left goes back to the category while nothing is taken -->
+    <variable name="HomePagesIntervalColorShows">
+        <value condition="Control.HasFocus(412) + !$EXP[FocusUnderDialog]">focus_text</value>
+        <value>text_dim</value>
+    </variable>
     <include name="HomePagesHeaderShows">
         <control type="button" id="411">
             <include>HomePagesRow</include>
             <label>$LOCALIZE[31002]</label>
             <label2>$VAR[ShowsSpotlightLabel]  ›</label2>
             <onleft>9004</onleft>
-            <onclick condition="![String.IsEqual(Skin.String(nc.shows.spotlight),unwatched) | String.IsEqual(Skin.String(nc.shows.spotlight),off)]">Skin.SetString(nc.shows.spotlight,unwatched)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.shows.spotlight),unwatched)">Skin.SetString(nc.shows.spotlight,off)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.shows.spotlight),off)">Skin.Reset(nc.shows.spotlight)</onclick>
-            <onright condition="![String.IsEqual(Skin.String(nc.shows.spotlight),unwatched) | String.IsEqual(Skin.String(nc.shows.spotlight),off)]">Skin.SetString(nc.shows.spotlight,unwatched)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.shows.spotlight),unwatched)">Skin.SetString(nc.shows.spotlight,off)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.shows.spotlight),off)">Skin.Reset(nc.shows.spotlight)</onright>
+            <onclick>NotifyAll(nightcity,spot_source:shows)</onclick>
+            <onright>Action(Select)</onright>
         </control>
-        <control type="button" id="412">
-            <include>HomePagesRow</include>
-            <label>$LOCALIZE[31221]</label>
-            <label2>$VAR[ShowsIntervalLabel]  ›</label2>
+        <control type="group" id="413">
+            <width>1260</width>
+            <height>72</height>
             <visible>!String.IsEqual(Skin.String(nc.shows.spotlight),off)</visible>
-            <onleft>9004</onleft>
-            <onclick condition="String.IsEqual(Skin.String(nc.shows.interval),10)">Skin.SetString(nc.shows.interval,15)</onclick>
-            <onclick condition="![String.IsEqual(Skin.String(nc.shows.interval),10) | String.IsEqual(Skin.String(nc.shows.interval),30) | String.IsEqual(Skin.String(nc.shows.interval),60) | String.IsEqual(Skin.String(nc.shows.interval),off)]">Skin.SetString(nc.shows.interval,30)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.shows.interval),30)">Skin.SetString(nc.shows.interval,60)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.shows.interval),60)">Skin.SetString(nc.shows.interval,off)</onclick>
-            <onclick condition="String.IsEqual(Skin.String(nc.shows.interval),off)">Skin.SetString(nc.shows.interval,10)</onclick>
-            <onright condition="String.IsEqual(Skin.String(nc.shows.interval),10)">Skin.SetString(nc.shows.interval,15)</onright>
-            <onright condition="![String.IsEqual(Skin.String(nc.shows.interval),10) | String.IsEqual(Skin.String(nc.shows.interval),30) | String.IsEqual(Skin.String(nc.shows.interval),60) | String.IsEqual(Skin.String(nc.shows.interval),off)]">Skin.SetString(nc.shows.interval,30)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.shows.interval),30)">Skin.SetString(nc.shows.interval,60)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.shows.interval),60)">Skin.SetString(nc.shows.interval,off)</onright>
-            <onright condition="String.IsEqual(Skin.String(nc.shows.interval),off)">Skin.SetString(nc.shows.interval,10)</onright>
+            <control type="button" id="412">
+                <include>HomePagesRow</include>
+                <label>$LOCALIZE[31221]</label>
+                <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
+                <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
+                <onleft condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,spot_interval:shows:-1)</onleft>
+                <onleft condition="!String.IsEmpty(Window.Property(nc.hp.slide))">412</onleft>
+                <onleft>9004</onleft>
+                <onright condition="!String.IsEmpty(Window.Property(nc.hp.slide))">NotifyAll(nightcity,spot_interval:shows:1)</onright>
+                <onright condition="String.IsEmpty(Window.Property(nc.hp.slide))">Action(Select)</onright>
+                <onup>411</onup>
+                <ondown>421</ondown>
+                <onunfocus>ClearProperty(nc.hp.slide)</onunfocus>
+            </control>
+            <control type="label">
+                <left>10</left>
+                <top>10</top>
+                <width>896</width>
+                <height>52</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>font_label</font>
+                <textcolor>$VAR[HomePagesIntervalColorShows]</textcolor>
+                <label>$VAR[ShowsIntervalLabel]</label>
+            </control>
+            <control type="progress">
+                <left>930</left>
+                <top>30</top>
+                <width>300</width>
+                <height>12</height>
+                <info>Skin.Numeric(nc.shows.interval.to)</info>
+                <info2>Skin.Numeric(nc.shows.interval.from)</info2>
+                <texturebg colordiffuse="surface_alt">ui/white.png</texturebg>
+                <midtexture colordiffuse="$VAR[OsdHideNibColor]">ui/white.png</midtexture>
+            </control>
         </control>
     </include>
     <!-- Rows heading and slot rows of the home category: OK opens the section dialog (or
-         drops a grabbed slot), right cycles the option, left goes back to the category, up/down
+         drops a grabbed slot), right opens the list of the option (script slot_option), left goes back to the category, up/down
          carry a grabbed slot (a group, not a grouplist: a grouplist replaces the up/down
          actions of its rows). The rows are 10 px larger on each side for their glow
          (HomePagesRow), so the group stands 10 px further out -->
@@ -3216,27 +3294,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1)">NotifyAll(nightcity,section_pick:home:1)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">221</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),continue) + ![String.IsEqual(Skin.String(nc.home.slot1.opt),movies) | String.IsEqual(Skin.String(nc.home.slot1.opt),shows)]">Skin.SetString(nc.home.slot1.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),continue) + String.IsEqual(Skin.String(nc.home.slot1.opt),movies)">Skin.SetString(nc.home.slot1.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),continue) + String.IsEqual(Skin.String(nc.home.slot1.opt),shows)">Skin.Reset(nc.home.slot1.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),combo) + ![String.IsEqual(Skin.String(nc.home.slot1.opt),shows)]">Skin.SetString(nc.home.slot1.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),combo) + String.IsEqual(Skin.String(nc.home.slot1.opt),shows)">Skin.Reset(nc.home.slot1.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot1.opt),unwatched)]">Skin.SetString(nc.home.slot1.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),newmovies) + String.IsEqual(Skin.String(nc.home.slot1.opt),unwatched)">Skin.Reset(nc.home.slot1.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot1.opt),unwatched)]">Skin.SetString(nc.home.slot1.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),newepisodes) + String.IsEqual(Skin.String(nc.home.slot1.opt),unwatched)">Skin.Reset(nc.home.slot1.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),genres) + ![String.IsEqual(Skin.String(nc.home.slot1.opt),shows)]">Skin.SetString(nc.home.slot1.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),genres) + String.IsEqual(Skin.String(nc.home.slot1.opt),shows)">Skin.Reset(nc.home.slot1.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),random) + ![String.IsEqual(Skin.String(nc.home.slot1.opt),unwatched)]">Skin.SetString(nc.home.slot1.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),random) + String.IsEqual(Skin.String(nc.home.slot1.opt),unwatched)">Skin.Reset(nc.home.slot1.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),toprated) + ![String.IsEqual(Skin.String(nc.home.slot1.opt),shows)]">Skin.SetString(nc.home.slot1.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),toprated) + String.IsEqual(Skin.String(nc.home.slot1.opt),shows)">Skin.Reset(nc.home.slot1.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),trending) + ![String.IsEqual(Skin.String(nc.home.slot1.opt),shows)]">Skin.SetString(nc.home.slot1.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),trending) + String.IsEqual(Skin.String(nc.home.slot1.opt),shows)">Skin.Reset(nc.home.slot1.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),recent) + ![String.IsEqual(Skin.String(nc.home.slot1.opt),movies) | String.IsEqual(Skin.String(nc.home.slot1.opt),shows)]">Skin.SetString(nc.home.slot1.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),recent) + String.IsEqual(Skin.String(nc.home.slot1.opt),movies)">Skin.SetString(nc.home.slot1.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + String.IsEqual(Skin.String(nc.home.slot1),recent) + String.IsEqual(Skin.String(nc.home.slot1.opt),shows)">Skin.Reset(nc.home.slot1.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.1) + [String.IsEqual(Skin.String(nc.home.slot1),continue) | String.IsEqual(Skin.String(nc.home.slot1),combo) | String.IsEqual(Skin.String(nc.home.slot1),newmovies) | String.IsEqual(Skin.String(nc.home.slot1),newepisodes) | String.IsEqual(Skin.String(nc.home.slot1),genres) | String.IsEqual(Skin.String(nc.home.slot1),random) | String.IsEqual(Skin.String(nc.home.slot1),toprated) | String.IsEqual(Skin.String(nc.home.slot1),trending) | String.IsEqual(Skin.String(nc.home.slot1),recent)]">NotifyAll(nightcity,slot_option:home:1)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.1) | ![String.IsEqual(Skin.String(nc.home.slot1),continue) | String.IsEqual(Skin.String(nc.home.slot1),combo) | String.IsEqual(Skin.String(nc.home.slot1),newmovies) | String.IsEqual(Skin.String(nc.home.slot1),newepisodes) | String.IsEqual(Skin.String(nc.home.slot1),genres) | String.IsEqual(Skin.String(nc.home.slot1),random) | String.IsEqual(Skin.String(nc.home.slot1),toprated) | String.IsEqual(Skin.String(nc.home.slot1),trending) | String.IsEqual(Skin.String(nc.home.slot1),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">221</onup>
                 <onup>212</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),home.1)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot2)]")</ondown>
@@ -3278,27 +3337,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2)">NotifyAll(nightcity,section_pick:home:2)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">222</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),continue) + ![String.IsEqual(Skin.String(nc.home.slot2.opt),movies) | String.IsEqual(Skin.String(nc.home.slot2.opt),shows)]">Skin.SetString(nc.home.slot2.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),continue) + String.IsEqual(Skin.String(nc.home.slot2.opt),movies)">Skin.SetString(nc.home.slot2.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),continue) + String.IsEqual(Skin.String(nc.home.slot2.opt),shows)">Skin.Reset(nc.home.slot2.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),combo) + ![String.IsEqual(Skin.String(nc.home.slot2.opt),shows)]">Skin.SetString(nc.home.slot2.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),combo) + String.IsEqual(Skin.String(nc.home.slot2.opt),shows)">Skin.Reset(nc.home.slot2.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot2.opt),unwatched)]">Skin.SetString(nc.home.slot2.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),newmovies) + String.IsEqual(Skin.String(nc.home.slot2.opt),unwatched)">Skin.Reset(nc.home.slot2.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot2.opt),unwatched)]">Skin.SetString(nc.home.slot2.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),newepisodes) + String.IsEqual(Skin.String(nc.home.slot2.opt),unwatched)">Skin.Reset(nc.home.slot2.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),genres) + ![String.IsEqual(Skin.String(nc.home.slot2.opt),shows)]">Skin.SetString(nc.home.slot2.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),genres) + String.IsEqual(Skin.String(nc.home.slot2.opt),shows)">Skin.Reset(nc.home.slot2.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),random) + ![String.IsEqual(Skin.String(nc.home.slot2.opt),unwatched)]">Skin.SetString(nc.home.slot2.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),random) + String.IsEqual(Skin.String(nc.home.slot2.opt),unwatched)">Skin.Reset(nc.home.slot2.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),toprated) + ![String.IsEqual(Skin.String(nc.home.slot2.opt),shows)]">Skin.SetString(nc.home.slot2.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),toprated) + String.IsEqual(Skin.String(nc.home.slot2.opt),shows)">Skin.Reset(nc.home.slot2.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),trending) + ![String.IsEqual(Skin.String(nc.home.slot2.opt),shows)]">Skin.SetString(nc.home.slot2.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),trending) + String.IsEqual(Skin.String(nc.home.slot2.opt),shows)">Skin.Reset(nc.home.slot2.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),recent) + ![String.IsEqual(Skin.String(nc.home.slot2.opt),movies) | String.IsEqual(Skin.String(nc.home.slot2.opt),shows)]">Skin.SetString(nc.home.slot2.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),recent) + String.IsEqual(Skin.String(nc.home.slot2.opt),movies)">Skin.SetString(nc.home.slot2.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + String.IsEqual(Skin.String(nc.home.slot2),recent) + String.IsEqual(Skin.String(nc.home.slot2.opt),shows)">Skin.Reset(nc.home.slot2.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.2) + [String.IsEqual(Skin.String(nc.home.slot2),continue) | String.IsEqual(Skin.String(nc.home.slot2),combo) | String.IsEqual(Skin.String(nc.home.slot2),newmovies) | String.IsEqual(Skin.String(nc.home.slot2),newepisodes) | String.IsEqual(Skin.String(nc.home.slot2),genres) | String.IsEqual(Skin.String(nc.home.slot2),random) | String.IsEqual(Skin.String(nc.home.slot2),toprated) | String.IsEqual(Skin.String(nc.home.slot2),trending) | String.IsEqual(Skin.String(nc.home.slot2),recent)]">NotifyAll(nightcity,slot_option:home:2)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.2) | ![String.IsEqual(Skin.String(nc.home.slot2),continue) | String.IsEqual(Skin.String(nc.home.slot2),combo) | String.IsEqual(Skin.String(nc.home.slot2),newmovies) | String.IsEqual(Skin.String(nc.home.slot2),newepisodes) | String.IsEqual(Skin.String(nc.home.slot2),genres) | String.IsEqual(Skin.String(nc.home.slot2),random) | String.IsEqual(Skin.String(nc.home.slot2),toprated) | String.IsEqual(Skin.String(nc.home.slot2),trending) | String.IsEqual(Skin.String(nc.home.slot2),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot1)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot1,"$INFO[Skin.String(nc.home.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.2)">Skin.SetString(nc.home.slot2,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -3367,27 +3407,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3)">NotifyAll(nightcity,section_pick:home:3)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">223</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),continue) + ![String.IsEqual(Skin.String(nc.home.slot3.opt),movies) | String.IsEqual(Skin.String(nc.home.slot3.opt),shows)]">Skin.SetString(nc.home.slot3.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),continue) + String.IsEqual(Skin.String(nc.home.slot3.opt),movies)">Skin.SetString(nc.home.slot3.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),continue) + String.IsEqual(Skin.String(nc.home.slot3.opt),shows)">Skin.Reset(nc.home.slot3.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),combo) + ![String.IsEqual(Skin.String(nc.home.slot3.opt),shows)]">Skin.SetString(nc.home.slot3.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),combo) + String.IsEqual(Skin.String(nc.home.slot3.opt),shows)">Skin.Reset(nc.home.slot3.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot3.opt),unwatched)]">Skin.SetString(nc.home.slot3.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),newmovies) + String.IsEqual(Skin.String(nc.home.slot3.opt),unwatched)">Skin.Reset(nc.home.slot3.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot3.opt),unwatched)]">Skin.SetString(nc.home.slot3.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),newepisodes) + String.IsEqual(Skin.String(nc.home.slot3.opt),unwatched)">Skin.Reset(nc.home.slot3.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),genres) + ![String.IsEqual(Skin.String(nc.home.slot3.opt),shows)]">Skin.SetString(nc.home.slot3.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),genres) + String.IsEqual(Skin.String(nc.home.slot3.opt),shows)">Skin.Reset(nc.home.slot3.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),random) + ![String.IsEqual(Skin.String(nc.home.slot3.opt),unwatched)]">Skin.SetString(nc.home.slot3.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),random) + String.IsEqual(Skin.String(nc.home.slot3.opt),unwatched)">Skin.Reset(nc.home.slot3.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),toprated) + ![String.IsEqual(Skin.String(nc.home.slot3.opt),shows)]">Skin.SetString(nc.home.slot3.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),toprated) + String.IsEqual(Skin.String(nc.home.slot3.opt),shows)">Skin.Reset(nc.home.slot3.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),trending) + ![String.IsEqual(Skin.String(nc.home.slot3.opt),shows)]">Skin.SetString(nc.home.slot3.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),trending) + String.IsEqual(Skin.String(nc.home.slot3.opt),shows)">Skin.Reset(nc.home.slot3.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),recent) + ![String.IsEqual(Skin.String(nc.home.slot3.opt),movies) | String.IsEqual(Skin.String(nc.home.slot3.opt),shows)]">Skin.SetString(nc.home.slot3.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),recent) + String.IsEqual(Skin.String(nc.home.slot3.opt),movies)">Skin.SetString(nc.home.slot3.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + String.IsEqual(Skin.String(nc.home.slot3),recent) + String.IsEqual(Skin.String(nc.home.slot3.opt),shows)">Skin.Reset(nc.home.slot3.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.3) + [String.IsEqual(Skin.String(nc.home.slot3),continue) | String.IsEqual(Skin.String(nc.home.slot3),combo) | String.IsEqual(Skin.String(nc.home.slot3),newmovies) | String.IsEqual(Skin.String(nc.home.slot3),newepisodes) | String.IsEqual(Skin.String(nc.home.slot3),genres) | String.IsEqual(Skin.String(nc.home.slot3),random) | String.IsEqual(Skin.String(nc.home.slot3),toprated) | String.IsEqual(Skin.String(nc.home.slot3),trending) | String.IsEqual(Skin.String(nc.home.slot3),recent)]">NotifyAll(nightcity,slot_option:home:3)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.3) | ![String.IsEqual(Skin.String(nc.home.slot3),continue) | String.IsEqual(Skin.String(nc.home.slot3),combo) | String.IsEqual(Skin.String(nc.home.slot3),newmovies) | String.IsEqual(Skin.String(nc.home.slot3),newepisodes) | String.IsEqual(Skin.String(nc.home.slot3),genres) | String.IsEqual(Skin.String(nc.home.slot3),random) | String.IsEqual(Skin.String(nc.home.slot3),toprated) | String.IsEqual(Skin.String(nc.home.slot3),trending) | String.IsEqual(Skin.String(nc.home.slot3),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot2,"$INFO[Skin.String(nc.home.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.3)">Skin.SetString(nc.home.slot3,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -3456,27 +3477,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4)">NotifyAll(nightcity,section_pick:home:4)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">224</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),continue) + ![String.IsEqual(Skin.String(nc.home.slot4.opt),movies) | String.IsEqual(Skin.String(nc.home.slot4.opt),shows)]">Skin.SetString(nc.home.slot4.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),continue) + String.IsEqual(Skin.String(nc.home.slot4.opt),movies)">Skin.SetString(nc.home.slot4.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),continue) + String.IsEqual(Skin.String(nc.home.slot4.opt),shows)">Skin.Reset(nc.home.slot4.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),combo) + ![String.IsEqual(Skin.String(nc.home.slot4.opt),shows)]">Skin.SetString(nc.home.slot4.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),combo) + String.IsEqual(Skin.String(nc.home.slot4.opt),shows)">Skin.Reset(nc.home.slot4.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot4.opt),unwatched)]">Skin.SetString(nc.home.slot4.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),newmovies) + String.IsEqual(Skin.String(nc.home.slot4.opt),unwatched)">Skin.Reset(nc.home.slot4.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot4.opt),unwatched)]">Skin.SetString(nc.home.slot4.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),newepisodes) + String.IsEqual(Skin.String(nc.home.slot4.opt),unwatched)">Skin.Reset(nc.home.slot4.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),genres) + ![String.IsEqual(Skin.String(nc.home.slot4.opt),shows)]">Skin.SetString(nc.home.slot4.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),genres) + String.IsEqual(Skin.String(nc.home.slot4.opt),shows)">Skin.Reset(nc.home.slot4.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),random) + ![String.IsEqual(Skin.String(nc.home.slot4.opt),unwatched)]">Skin.SetString(nc.home.slot4.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),random) + String.IsEqual(Skin.String(nc.home.slot4.opt),unwatched)">Skin.Reset(nc.home.slot4.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),toprated) + ![String.IsEqual(Skin.String(nc.home.slot4.opt),shows)]">Skin.SetString(nc.home.slot4.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),toprated) + String.IsEqual(Skin.String(nc.home.slot4.opt),shows)">Skin.Reset(nc.home.slot4.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),trending) + ![String.IsEqual(Skin.String(nc.home.slot4.opt),shows)]">Skin.SetString(nc.home.slot4.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),trending) + String.IsEqual(Skin.String(nc.home.slot4.opt),shows)">Skin.Reset(nc.home.slot4.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),recent) + ![String.IsEqual(Skin.String(nc.home.slot4.opt),movies) | String.IsEqual(Skin.String(nc.home.slot4.opt),shows)]">Skin.SetString(nc.home.slot4.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),recent) + String.IsEqual(Skin.String(nc.home.slot4.opt),movies)">Skin.SetString(nc.home.slot4.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + String.IsEqual(Skin.String(nc.home.slot4),recent) + String.IsEqual(Skin.String(nc.home.slot4.opt),shows)">Skin.Reset(nc.home.slot4.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.4) + [String.IsEqual(Skin.String(nc.home.slot4),continue) | String.IsEqual(Skin.String(nc.home.slot4),combo) | String.IsEqual(Skin.String(nc.home.slot4),newmovies) | String.IsEqual(Skin.String(nc.home.slot4),newepisodes) | String.IsEqual(Skin.String(nc.home.slot4),genres) | String.IsEqual(Skin.String(nc.home.slot4),random) | String.IsEqual(Skin.String(nc.home.slot4),toprated) | String.IsEqual(Skin.String(nc.home.slot4),trending) | String.IsEqual(Skin.String(nc.home.slot4),recent)]">NotifyAll(nightcity,slot_option:home:4)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.4) | ![String.IsEqual(Skin.String(nc.home.slot4),continue) | String.IsEqual(Skin.String(nc.home.slot4),combo) | String.IsEqual(Skin.String(nc.home.slot4),newmovies) | String.IsEqual(Skin.String(nc.home.slot4),newepisodes) | String.IsEqual(Skin.String(nc.home.slot4),genres) | String.IsEqual(Skin.String(nc.home.slot4),random) | String.IsEqual(Skin.String(nc.home.slot4),toprated) | String.IsEqual(Skin.String(nc.home.slot4),trending) | String.IsEqual(Skin.String(nc.home.slot4),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot3,"$INFO[Skin.String(nc.home.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.4)">Skin.SetString(nc.home.slot4,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -3545,27 +3547,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5)">NotifyAll(nightcity,section_pick:home:5)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">225</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),continue) + ![String.IsEqual(Skin.String(nc.home.slot5.opt),movies) | String.IsEqual(Skin.String(nc.home.slot5.opt),shows)]">Skin.SetString(nc.home.slot5.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),continue) + String.IsEqual(Skin.String(nc.home.slot5.opt),movies)">Skin.SetString(nc.home.slot5.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),continue) + String.IsEqual(Skin.String(nc.home.slot5.opt),shows)">Skin.Reset(nc.home.slot5.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),combo) + ![String.IsEqual(Skin.String(nc.home.slot5.opt),shows)]">Skin.SetString(nc.home.slot5.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),combo) + String.IsEqual(Skin.String(nc.home.slot5.opt),shows)">Skin.Reset(nc.home.slot5.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot5.opt),unwatched)]">Skin.SetString(nc.home.slot5.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),newmovies) + String.IsEqual(Skin.String(nc.home.slot5.opt),unwatched)">Skin.Reset(nc.home.slot5.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot5.opt),unwatched)]">Skin.SetString(nc.home.slot5.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),newepisodes) + String.IsEqual(Skin.String(nc.home.slot5.opt),unwatched)">Skin.Reset(nc.home.slot5.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),genres) + ![String.IsEqual(Skin.String(nc.home.slot5.opt),shows)]">Skin.SetString(nc.home.slot5.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),genres) + String.IsEqual(Skin.String(nc.home.slot5.opt),shows)">Skin.Reset(nc.home.slot5.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),random) + ![String.IsEqual(Skin.String(nc.home.slot5.opt),unwatched)]">Skin.SetString(nc.home.slot5.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),random) + String.IsEqual(Skin.String(nc.home.slot5.opt),unwatched)">Skin.Reset(nc.home.slot5.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),toprated) + ![String.IsEqual(Skin.String(nc.home.slot5.opt),shows)]">Skin.SetString(nc.home.slot5.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),toprated) + String.IsEqual(Skin.String(nc.home.slot5.opt),shows)">Skin.Reset(nc.home.slot5.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),trending) + ![String.IsEqual(Skin.String(nc.home.slot5.opt),shows)]">Skin.SetString(nc.home.slot5.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),trending) + String.IsEqual(Skin.String(nc.home.slot5.opt),shows)">Skin.Reset(nc.home.slot5.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),recent) + ![String.IsEqual(Skin.String(nc.home.slot5.opt),movies) | String.IsEqual(Skin.String(nc.home.slot5.opt),shows)]">Skin.SetString(nc.home.slot5.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),recent) + String.IsEqual(Skin.String(nc.home.slot5.opt),movies)">Skin.SetString(nc.home.slot5.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + String.IsEqual(Skin.String(nc.home.slot5),recent) + String.IsEqual(Skin.String(nc.home.slot5.opt),shows)">Skin.Reset(nc.home.slot5.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.5) + [String.IsEqual(Skin.String(nc.home.slot5),continue) | String.IsEqual(Skin.String(nc.home.slot5),combo) | String.IsEqual(Skin.String(nc.home.slot5),newmovies) | String.IsEqual(Skin.String(nc.home.slot5),newepisodes) | String.IsEqual(Skin.String(nc.home.slot5),genres) | String.IsEqual(Skin.String(nc.home.slot5),random) | String.IsEqual(Skin.String(nc.home.slot5),toprated) | String.IsEqual(Skin.String(nc.home.slot5),trending) | String.IsEqual(Skin.String(nc.home.slot5),recent)]">NotifyAll(nightcity,slot_option:home:5)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.5) | ![String.IsEqual(Skin.String(nc.home.slot5),continue) | String.IsEqual(Skin.String(nc.home.slot5),combo) | String.IsEqual(Skin.String(nc.home.slot5),newmovies) | String.IsEqual(Skin.String(nc.home.slot5),newepisodes) | String.IsEqual(Skin.String(nc.home.slot5),genres) | String.IsEqual(Skin.String(nc.home.slot5),random) | String.IsEqual(Skin.String(nc.home.slot5),toprated) | String.IsEqual(Skin.String(nc.home.slot5),trending) | String.IsEqual(Skin.String(nc.home.slot5),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot4,"$INFO[Skin.String(nc.home.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.5)">Skin.SetString(nc.home.slot5,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -3634,27 +3617,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6)">NotifyAll(nightcity,section_pick:home:6)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">226</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),continue) + ![String.IsEqual(Skin.String(nc.home.slot6.opt),movies) | String.IsEqual(Skin.String(nc.home.slot6.opt),shows)]">Skin.SetString(nc.home.slot6.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),continue) + String.IsEqual(Skin.String(nc.home.slot6.opt),movies)">Skin.SetString(nc.home.slot6.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),continue) + String.IsEqual(Skin.String(nc.home.slot6.opt),shows)">Skin.Reset(nc.home.slot6.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),combo) + ![String.IsEqual(Skin.String(nc.home.slot6.opt),shows)]">Skin.SetString(nc.home.slot6.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),combo) + String.IsEqual(Skin.String(nc.home.slot6.opt),shows)">Skin.Reset(nc.home.slot6.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot6.opt),unwatched)]">Skin.SetString(nc.home.slot6.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),newmovies) + String.IsEqual(Skin.String(nc.home.slot6.opt),unwatched)">Skin.Reset(nc.home.slot6.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot6.opt),unwatched)]">Skin.SetString(nc.home.slot6.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),newepisodes) + String.IsEqual(Skin.String(nc.home.slot6.opt),unwatched)">Skin.Reset(nc.home.slot6.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),genres) + ![String.IsEqual(Skin.String(nc.home.slot6.opt),shows)]">Skin.SetString(nc.home.slot6.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),genres) + String.IsEqual(Skin.String(nc.home.slot6.opt),shows)">Skin.Reset(nc.home.slot6.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),random) + ![String.IsEqual(Skin.String(nc.home.slot6.opt),unwatched)]">Skin.SetString(nc.home.slot6.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),random) + String.IsEqual(Skin.String(nc.home.slot6.opt),unwatched)">Skin.Reset(nc.home.slot6.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),toprated) + ![String.IsEqual(Skin.String(nc.home.slot6.opt),shows)]">Skin.SetString(nc.home.slot6.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),toprated) + String.IsEqual(Skin.String(nc.home.slot6.opt),shows)">Skin.Reset(nc.home.slot6.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),trending) + ![String.IsEqual(Skin.String(nc.home.slot6.opt),shows)]">Skin.SetString(nc.home.slot6.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),trending) + String.IsEqual(Skin.String(nc.home.slot6.opt),shows)">Skin.Reset(nc.home.slot6.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),recent) + ![String.IsEqual(Skin.String(nc.home.slot6.opt),movies) | String.IsEqual(Skin.String(nc.home.slot6.opt),shows)]">Skin.SetString(nc.home.slot6.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),recent) + String.IsEqual(Skin.String(nc.home.slot6.opt),movies)">Skin.SetString(nc.home.slot6.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + String.IsEqual(Skin.String(nc.home.slot6),recent) + String.IsEqual(Skin.String(nc.home.slot6.opt),shows)">Skin.Reset(nc.home.slot6.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.6) + [String.IsEqual(Skin.String(nc.home.slot6),continue) | String.IsEqual(Skin.String(nc.home.slot6),combo) | String.IsEqual(Skin.String(nc.home.slot6),newmovies) | String.IsEqual(Skin.String(nc.home.slot6),newepisodes) | String.IsEqual(Skin.String(nc.home.slot6),genres) | String.IsEqual(Skin.String(nc.home.slot6),random) | String.IsEqual(Skin.String(nc.home.slot6),toprated) | String.IsEqual(Skin.String(nc.home.slot6),trending) | String.IsEqual(Skin.String(nc.home.slot6),recent)]">NotifyAll(nightcity,slot_option:home:6)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.6) | ![String.IsEqual(Skin.String(nc.home.slot6),continue) | String.IsEqual(Skin.String(nc.home.slot6),combo) | String.IsEqual(Skin.String(nc.home.slot6),newmovies) | String.IsEqual(Skin.String(nc.home.slot6),newepisodes) | String.IsEqual(Skin.String(nc.home.slot6),genres) | String.IsEqual(Skin.String(nc.home.slot6),random) | String.IsEqual(Skin.String(nc.home.slot6),toprated) | String.IsEqual(Skin.String(nc.home.slot6),trending) | String.IsEqual(Skin.String(nc.home.slot6),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot5,"$INFO[Skin.String(nc.home.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.6)">Skin.SetString(nc.home.slot6,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -3723,27 +3687,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7)">NotifyAll(nightcity,section_pick:home:7)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">227</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),continue) + ![String.IsEqual(Skin.String(nc.home.slot7.opt),movies) | String.IsEqual(Skin.String(nc.home.slot7.opt),shows)]">Skin.SetString(nc.home.slot7.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),continue) + String.IsEqual(Skin.String(nc.home.slot7.opt),movies)">Skin.SetString(nc.home.slot7.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),continue) + String.IsEqual(Skin.String(nc.home.slot7.opt),shows)">Skin.Reset(nc.home.slot7.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),combo) + ![String.IsEqual(Skin.String(nc.home.slot7.opt),shows)]">Skin.SetString(nc.home.slot7.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),combo) + String.IsEqual(Skin.String(nc.home.slot7.opt),shows)">Skin.Reset(nc.home.slot7.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot7.opt),unwatched)]">Skin.SetString(nc.home.slot7.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),newmovies) + String.IsEqual(Skin.String(nc.home.slot7.opt),unwatched)">Skin.Reset(nc.home.slot7.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot7.opt),unwatched)]">Skin.SetString(nc.home.slot7.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),newepisodes) + String.IsEqual(Skin.String(nc.home.slot7.opt),unwatched)">Skin.Reset(nc.home.slot7.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),genres) + ![String.IsEqual(Skin.String(nc.home.slot7.opt),shows)]">Skin.SetString(nc.home.slot7.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),genres) + String.IsEqual(Skin.String(nc.home.slot7.opt),shows)">Skin.Reset(nc.home.slot7.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),random) + ![String.IsEqual(Skin.String(nc.home.slot7.opt),unwatched)]">Skin.SetString(nc.home.slot7.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),random) + String.IsEqual(Skin.String(nc.home.slot7.opt),unwatched)">Skin.Reset(nc.home.slot7.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),toprated) + ![String.IsEqual(Skin.String(nc.home.slot7.opt),shows)]">Skin.SetString(nc.home.slot7.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),toprated) + String.IsEqual(Skin.String(nc.home.slot7.opt),shows)">Skin.Reset(nc.home.slot7.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),trending) + ![String.IsEqual(Skin.String(nc.home.slot7.opt),shows)]">Skin.SetString(nc.home.slot7.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),trending) + String.IsEqual(Skin.String(nc.home.slot7.opt),shows)">Skin.Reset(nc.home.slot7.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),recent) + ![String.IsEqual(Skin.String(nc.home.slot7.opt),movies) | String.IsEqual(Skin.String(nc.home.slot7.opt),shows)]">Skin.SetString(nc.home.slot7.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),recent) + String.IsEqual(Skin.String(nc.home.slot7.opt),movies)">Skin.SetString(nc.home.slot7.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + String.IsEqual(Skin.String(nc.home.slot7),recent) + String.IsEqual(Skin.String(nc.home.slot7.opt),shows)">Skin.Reset(nc.home.slot7.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.7) + [String.IsEqual(Skin.String(nc.home.slot7),continue) | String.IsEqual(Skin.String(nc.home.slot7),combo) | String.IsEqual(Skin.String(nc.home.slot7),newmovies) | String.IsEqual(Skin.String(nc.home.slot7),newepisodes) | String.IsEqual(Skin.String(nc.home.slot7),genres) | String.IsEqual(Skin.String(nc.home.slot7),random) | String.IsEqual(Skin.String(nc.home.slot7),toprated) | String.IsEqual(Skin.String(nc.home.slot7),trending) | String.IsEqual(Skin.String(nc.home.slot7),recent)]">NotifyAll(nightcity,slot_option:home:7)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.7) | ![String.IsEqual(Skin.String(nc.home.slot7),continue) | String.IsEqual(Skin.String(nc.home.slot7),combo) | String.IsEqual(Skin.String(nc.home.slot7),newmovies) | String.IsEqual(Skin.String(nc.home.slot7),newepisodes) | String.IsEqual(Skin.String(nc.home.slot7),genres) | String.IsEqual(Skin.String(nc.home.slot7),random) | String.IsEqual(Skin.String(nc.home.slot7),toprated) | String.IsEqual(Skin.String(nc.home.slot7),trending) | String.IsEqual(Skin.String(nc.home.slot7),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot6,"$INFO[Skin.String(nc.home.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.7)">Skin.SetString(nc.home.slot7,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -3812,27 +3757,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8)">NotifyAll(nightcity,section_pick:home:8)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">228</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),continue) + ![String.IsEqual(Skin.String(nc.home.slot8.opt),movies) | String.IsEqual(Skin.String(nc.home.slot8.opt),shows)]">Skin.SetString(nc.home.slot8.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),continue) + String.IsEqual(Skin.String(nc.home.slot8.opt),movies)">Skin.SetString(nc.home.slot8.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),continue) + String.IsEqual(Skin.String(nc.home.slot8.opt),shows)">Skin.Reset(nc.home.slot8.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),combo) + ![String.IsEqual(Skin.String(nc.home.slot8.opt),shows)]">Skin.SetString(nc.home.slot8.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),combo) + String.IsEqual(Skin.String(nc.home.slot8.opt),shows)">Skin.Reset(nc.home.slot8.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot8.opt),unwatched)]">Skin.SetString(nc.home.slot8.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),newmovies) + String.IsEqual(Skin.String(nc.home.slot8.opt),unwatched)">Skin.Reset(nc.home.slot8.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot8.opt),unwatched)]">Skin.SetString(nc.home.slot8.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),newepisodes) + String.IsEqual(Skin.String(nc.home.slot8.opt),unwatched)">Skin.Reset(nc.home.slot8.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),genres) + ![String.IsEqual(Skin.String(nc.home.slot8.opt),shows)]">Skin.SetString(nc.home.slot8.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),genres) + String.IsEqual(Skin.String(nc.home.slot8.opt),shows)">Skin.Reset(nc.home.slot8.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),random) + ![String.IsEqual(Skin.String(nc.home.slot8.opt),unwatched)]">Skin.SetString(nc.home.slot8.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),random) + String.IsEqual(Skin.String(nc.home.slot8.opt),unwatched)">Skin.Reset(nc.home.slot8.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),toprated) + ![String.IsEqual(Skin.String(nc.home.slot8.opt),shows)]">Skin.SetString(nc.home.slot8.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),toprated) + String.IsEqual(Skin.String(nc.home.slot8.opt),shows)">Skin.Reset(nc.home.slot8.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),trending) + ![String.IsEqual(Skin.String(nc.home.slot8.opt),shows)]">Skin.SetString(nc.home.slot8.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),trending) + String.IsEqual(Skin.String(nc.home.slot8.opt),shows)">Skin.Reset(nc.home.slot8.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),recent) + ![String.IsEqual(Skin.String(nc.home.slot8.opt),movies) | String.IsEqual(Skin.String(nc.home.slot8.opt),shows)]">Skin.SetString(nc.home.slot8.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),recent) + String.IsEqual(Skin.String(nc.home.slot8.opt),movies)">Skin.SetString(nc.home.slot8.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + String.IsEqual(Skin.String(nc.home.slot8),recent) + String.IsEqual(Skin.String(nc.home.slot8.opt),shows)">Skin.Reset(nc.home.slot8.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.8) + [String.IsEqual(Skin.String(nc.home.slot8),continue) | String.IsEqual(Skin.String(nc.home.slot8),combo) | String.IsEqual(Skin.String(nc.home.slot8),newmovies) | String.IsEqual(Skin.String(nc.home.slot8),newepisodes) | String.IsEqual(Skin.String(nc.home.slot8),genres) | String.IsEqual(Skin.String(nc.home.slot8),random) | String.IsEqual(Skin.String(nc.home.slot8),toprated) | String.IsEqual(Skin.String(nc.home.slot8),trending) | String.IsEqual(Skin.String(nc.home.slot8),recent)]">NotifyAll(nightcity,slot_option:home:8)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.8) | ![String.IsEqual(Skin.String(nc.home.slot8),continue) | String.IsEqual(Skin.String(nc.home.slot8),combo) | String.IsEqual(Skin.String(nc.home.slot8),newmovies) | String.IsEqual(Skin.String(nc.home.slot8),newepisodes) | String.IsEqual(Skin.String(nc.home.slot8),genres) | String.IsEqual(Skin.String(nc.home.slot8),random) | String.IsEqual(Skin.String(nc.home.slot8),toprated) | String.IsEqual(Skin.String(nc.home.slot8),trending) | String.IsEqual(Skin.String(nc.home.slot8),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot7,"$INFO[Skin.String(nc.home.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.8)">Skin.SetString(nc.home.slot8,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -3901,27 +3827,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9)">NotifyAll(nightcity,section_pick:home:9)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">229</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),continue) + ![String.IsEqual(Skin.String(nc.home.slot9.opt),movies) | String.IsEqual(Skin.String(nc.home.slot9.opt),shows)]">Skin.SetString(nc.home.slot9.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),continue) + String.IsEqual(Skin.String(nc.home.slot9.opt),movies)">Skin.SetString(nc.home.slot9.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),continue) + String.IsEqual(Skin.String(nc.home.slot9.opt),shows)">Skin.Reset(nc.home.slot9.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),combo) + ![String.IsEqual(Skin.String(nc.home.slot9.opt),shows)]">Skin.SetString(nc.home.slot9.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),combo) + String.IsEqual(Skin.String(nc.home.slot9.opt),shows)">Skin.Reset(nc.home.slot9.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot9.opt),unwatched)]">Skin.SetString(nc.home.slot9.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),newmovies) + String.IsEqual(Skin.String(nc.home.slot9.opt),unwatched)">Skin.Reset(nc.home.slot9.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot9.opt),unwatched)]">Skin.SetString(nc.home.slot9.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),newepisodes) + String.IsEqual(Skin.String(nc.home.slot9.opt),unwatched)">Skin.Reset(nc.home.slot9.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),genres) + ![String.IsEqual(Skin.String(nc.home.slot9.opt),shows)]">Skin.SetString(nc.home.slot9.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),genres) + String.IsEqual(Skin.String(nc.home.slot9.opt),shows)">Skin.Reset(nc.home.slot9.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),random) + ![String.IsEqual(Skin.String(nc.home.slot9.opt),unwatched)]">Skin.SetString(nc.home.slot9.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),random) + String.IsEqual(Skin.String(nc.home.slot9.opt),unwatched)">Skin.Reset(nc.home.slot9.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),toprated) + ![String.IsEqual(Skin.String(nc.home.slot9.opt),shows)]">Skin.SetString(nc.home.slot9.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),toprated) + String.IsEqual(Skin.String(nc.home.slot9.opt),shows)">Skin.Reset(nc.home.slot9.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),trending) + ![String.IsEqual(Skin.String(nc.home.slot9.opt),shows)]">Skin.SetString(nc.home.slot9.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),trending) + String.IsEqual(Skin.String(nc.home.slot9.opt),shows)">Skin.Reset(nc.home.slot9.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),recent) + ![String.IsEqual(Skin.String(nc.home.slot9.opt),movies) | String.IsEqual(Skin.String(nc.home.slot9.opt),shows)]">Skin.SetString(nc.home.slot9.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),recent) + String.IsEqual(Skin.String(nc.home.slot9.opt),movies)">Skin.SetString(nc.home.slot9.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + String.IsEqual(Skin.String(nc.home.slot9),recent) + String.IsEqual(Skin.String(nc.home.slot9.opt),shows)">Skin.Reset(nc.home.slot9.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.9) + [String.IsEqual(Skin.String(nc.home.slot9),continue) | String.IsEqual(Skin.String(nc.home.slot9),combo) | String.IsEqual(Skin.String(nc.home.slot9),newmovies) | String.IsEqual(Skin.String(nc.home.slot9),newepisodes) | String.IsEqual(Skin.String(nc.home.slot9),genres) | String.IsEqual(Skin.String(nc.home.slot9),random) | String.IsEqual(Skin.String(nc.home.slot9),toprated) | String.IsEqual(Skin.String(nc.home.slot9),trending) | String.IsEqual(Skin.String(nc.home.slot9),recent)]">NotifyAll(nightcity,slot_option:home:9)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.9) | ![String.IsEqual(Skin.String(nc.home.slot9),continue) | String.IsEqual(Skin.String(nc.home.slot9),combo) | String.IsEqual(Skin.String(nc.home.slot9),newmovies) | String.IsEqual(Skin.String(nc.home.slot9),newepisodes) | String.IsEqual(Skin.String(nc.home.slot9),genres) | String.IsEqual(Skin.String(nc.home.slot9),random) | String.IsEqual(Skin.String(nc.home.slot9),toprated) | String.IsEqual(Skin.String(nc.home.slot9),trending) | String.IsEqual(Skin.String(nc.home.slot9),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot8,"$INFO[Skin.String(nc.home.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.9)">Skin.SetString(nc.home.slot9,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -3990,27 +3897,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10)">NotifyAll(nightcity,section_pick:home:10)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">230</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),continue) + ![String.IsEqual(Skin.String(nc.home.slot10.opt),movies) | String.IsEqual(Skin.String(nc.home.slot10.opt),shows)]">Skin.SetString(nc.home.slot10.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),continue) + String.IsEqual(Skin.String(nc.home.slot10.opt),movies)">Skin.SetString(nc.home.slot10.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),continue) + String.IsEqual(Skin.String(nc.home.slot10.opt),shows)">Skin.Reset(nc.home.slot10.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),combo) + ![String.IsEqual(Skin.String(nc.home.slot10.opt),shows)]">Skin.SetString(nc.home.slot10.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),combo) + String.IsEqual(Skin.String(nc.home.slot10.opt),shows)">Skin.Reset(nc.home.slot10.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot10.opt),unwatched)]">Skin.SetString(nc.home.slot10.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),newmovies) + String.IsEqual(Skin.String(nc.home.slot10.opt),unwatched)">Skin.Reset(nc.home.slot10.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot10.opt),unwatched)]">Skin.SetString(nc.home.slot10.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),newepisodes) + String.IsEqual(Skin.String(nc.home.slot10.opt),unwatched)">Skin.Reset(nc.home.slot10.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),genres) + ![String.IsEqual(Skin.String(nc.home.slot10.opt),shows)]">Skin.SetString(nc.home.slot10.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),genres) + String.IsEqual(Skin.String(nc.home.slot10.opt),shows)">Skin.Reset(nc.home.slot10.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),random) + ![String.IsEqual(Skin.String(nc.home.slot10.opt),unwatched)]">Skin.SetString(nc.home.slot10.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),random) + String.IsEqual(Skin.String(nc.home.slot10.opt),unwatched)">Skin.Reset(nc.home.slot10.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),toprated) + ![String.IsEqual(Skin.String(nc.home.slot10.opt),shows)]">Skin.SetString(nc.home.slot10.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),toprated) + String.IsEqual(Skin.String(nc.home.slot10.opt),shows)">Skin.Reset(nc.home.slot10.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),trending) + ![String.IsEqual(Skin.String(nc.home.slot10.opt),shows)]">Skin.SetString(nc.home.slot10.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),trending) + String.IsEqual(Skin.String(nc.home.slot10.opt),shows)">Skin.Reset(nc.home.slot10.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),recent) + ![String.IsEqual(Skin.String(nc.home.slot10.opt),movies) | String.IsEqual(Skin.String(nc.home.slot10.opt),shows)]">Skin.SetString(nc.home.slot10.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),recent) + String.IsEqual(Skin.String(nc.home.slot10.opt),movies)">Skin.SetString(nc.home.slot10.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + String.IsEqual(Skin.String(nc.home.slot10),recent) + String.IsEqual(Skin.String(nc.home.slot10.opt),shows)">Skin.Reset(nc.home.slot10.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.10) + [String.IsEqual(Skin.String(nc.home.slot10),continue) | String.IsEqual(Skin.String(nc.home.slot10),combo) | String.IsEqual(Skin.String(nc.home.slot10),newmovies) | String.IsEqual(Skin.String(nc.home.slot10),newepisodes) | String.IsEqual(Skin.String(nc.home.slot10),genres) | String.IsEqual(Skin.String(nc.home.slot10),random) | String.IsEqual(Skin.String(nc.home.slot10),toprated) | String.IsEqual(Skin.String(nc.home.slot10),trending) | String.IsEqual(Skin.String(nc.home.slot10),recent)]">NotifyAll(nightcity,slot_option:home:10)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.10) | ![String.IsEqual(Skin.String(nc.home.slot10),continue) | String.IsEqual(Skin.String(nc.home.slot10),combo) | String.IsEqual(Skin.String(nc.home.slot10),newmovies) | String.IsEqual(Skin.String(nc.home.slot10),newepisodes) | String.IsEqual(Skin.String(nc.home.slot10),genres) | String.IsEqual(Skin.String(nc.home.slot10),random) | String.IsEqual(Skin.String(nc.home.slot10),toprated) | String.IsEqual(Skin.String(nc.home.slot10),trending) | String.IsEqual(Skin.String(nc.home.slot10),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot9,"$INFO[Skin.String(nc.home.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.10)">Skin.SetString(nc.home.slot10,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4079,27 +3967,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11)">NotifyAll(nightcity,section_pick:home:11)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">231</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),continue) + ![String.IsEqual(Skin.String(nc.home.slot11.opt),movies) | String.IsEqual(Skin.String(nc.home.slot11.opt),shows)]">Skin.SetString(nc.home.slot11.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),continue) + String.IsEqual(Skin.String(nc.home.slot11.opt),movies)">Skin.SetString(nc.home.slot11.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),continue) + String.IsEqual(Skin.String(nc.home.slot11.opt),shows)">Skin.Reset(nc.home.slot11.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),combo) + ![String.IsEqual(Skin.String(nc.home.slot11.opt),shows)]">Skin.SetString(nc.home.slot11.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),combo) + String.IsEqual(Skin.String(nc.home.slot11.opt),shows)">Skin.Reset(nc.home.slot11.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot11.opt),unwatched)]">Skin.SetString(nc.home.slot11.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),newmovies) + String.IsEqual(Skin.String(nc.home.slot11.opt),unwatched)">Skin.Reset(nc.home.slot11.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot11.opt),unwatched)]">Skin.SetString(nc.home.slot11.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),newepisodes) + String.IsEqual(Skin.String(nc.home.slot11.opt),unwatched)">Skin.Reset(nc.home.slot11.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),genres) + ![String.IsEqual(Skin.String(nc.home.slot11.opt),shows)]">Skin.SetString(nc.home.slot11.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),genres) + String.IsEqual(Skin.String(nc.home.slot11.opt),shows)">Skin.Reset(nc.home.slot11.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),random) + ![String.IsEqual(Skin.String(nc.home.slot11.opt),unwatched)]">Skin.SetString(nc.home.slot11.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),random) + String.IsEqual(Skin.String(nc.home.slot11.opt),unwatched)">Skin.Reset(nc.home.slot11.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),toprated) + ![String.IsEqual(Skin.String(nc.home.slot11.opt),shows)]">Skin.SetString(nc.home.slot11.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),toprated) + String.IsEqual(Skin.String(nc.home.slot11.opt),shows)">Skin.Reset(nc.home.slot11.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),trending) + ![String.IsEqual(Skin.String(nc.home.slot11.opt),shows)]">Skin.SetString(nc.home.slot11.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),trending) + String.IsEqual(Skin.String(nc.home.slot11.opt),shows)">Skin.Reset(nc.home.slot11.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),recent) + ![String.IsEqual(Skin.String(nc.home.slot11.opt),movies) | String.IsEqual(Skin.String(nc.home.slot11.opt),shows)]">Skin.SetString(nc.home.slot11.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),recent) + String.IsEqual(Skin.String(nc.home.slot11.opt),movies)">Skin.SetString(nc.home.slot11.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + String.IsEqual(Skin.String(nc.home.slot11),recent) + String.IsEqual(Skin.String(nc.home.slot11.opt),shows)">Skin.Reset(nc.home.slot11.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.11) + [String.IsEqual(Skin.String(nc.home.slot11),continue) | String.IsEqual(Skin.String(nc.home.slot11),combo) | String.IsEqual(Skin.String(nc.home.slot11),newmovies) | String.IsEqual(Skin.String(nc.home.slot11),newepisodes) | String.IsEqual(Skin.String(nc.home.slot11),genres) | String.IsEqual(Skin.String(nc.home.slot11),random) | String.IsEqual(Skin.String(nc.home.slot11),toprated) | String.IsEqual(Skin.String(nc.home.slot11),trending) | String.IsEqual(Skin.String(nc.home.slot11),recent)]">NotifyAll(nightcity,slot_option:home:11)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.11) | ![String.IsEqual(Skin.String(nc.home.slot11),continue) | String.IsEqual(Skin.String(nc.home.slot11),combo) | String.IsEqual(Skin.String(nc.home.slot11),newmovies) | String.IsEqual(Skin.String(nc.home.slot11),newepisodes) | String.IsEqual(Skin.String(nc.home.slot11),genres) | String.IsEqual(Skin.String(nc.home.slot11),random) | String.IsEqual(Skin.String(nc.home.slot11),toprated) | String.IsEqual(Skin.String(nc.home.slot11),trending) | String.IsEqual(Skin.String(nc.home.slot11),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot10,"$INFO[Skin.String(nc.home.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.11)">Skin.SetString(nc.home.slot11,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4168,27 +4037,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12)">NotifyAll(nightcity,section_pick:home:12)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">232</onleft>
                 <onleft>9002</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),continue) + ![String.IsEqual(Skin.String(nc.home.slot12.opt),movies) | String.IsEqual(Skin.String(nc.home.slot12.opt),shows)]">Skin.SetString(nc.home.slot12.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),continue) + String.IsEqual(Skin.String(nc.home.slot12.opt),movies)">Skin.SetString(nc.home.slot12.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),continue) + String.IsEqual(Skin.String(nc.home.slot12.opt),shows)">Skin.Reset(nc.home.slot12.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),combo) + ![String.IsEqual(Skin.String(nc.home.slot12.opt),shows)]">Skin.SetString(nc.home.slot12.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),combo) + String.IsEqual(Skin.String(nc.home.slot12.opt),shows)">Skin.Reset(nc.home.slot12.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),newmovies) + ![String.IsEqual(Skin.String(nc.home.slot12.opt),unwatched)]">Skin.SetString(nc.home.slot12.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),newmovies) + String.IsEqual(Skin.String(nc.home.slot12.opt),unwatched)">Skin.Reset(nc.home.slot12.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),newepisodes) + ![String.IsEqual(Skin.String(nc.home.slot12.opt),unwatched)]">Skin.SetString(nc.home.slot12.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),newepisodes) + String.IsEqual(Skin.String(nc.home.slot12.opt),unwatched)">Skin.Reset(nc.home.slot12.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),genres) + ![String.IsEqual(Skin.String(nc.home.slot12.opt),shows)]">Skin.SetString(nc.home.slot12.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),genres) + String.IsEqual(Skin.String(nc.home.slot12.opt),shows)">Skin.Reset(nc.home.slot12.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),random) + ![String.IsEqual(Skin.String(nc.home.slot12.opt),unwatched)]">Skin.SetString(nc.home.slot12.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),random) + String.IsEqual(Skin.String(nc.home.slot12.opt),unwatched)">Skin.Reset(nc.home.slot12.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),toprated) + ![String.IsEqual(Skin.String(nc.home.slot12.opt),shows)]">Skin.SetString(nc.home.slot12.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),toprated) + String.IsEqual(Skin.String(nc.home.slot12.opt),shows)">Skin.Reset(nc.home.slot12.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),trending) + ![String.IsEqual(Skin.String(nc.home.slot12.opt),shows)]">Skin.SetString(nc.home.slot12.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),trending) + String.IsEqual(Skin.String(nc.home.slot12.opt),shows)">Skin.Reset(nc.home.slot12.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),recent) + ![String.IsEqual(Skin.String(nc.home.slot12.opt),movies) | String.IsEqual(Skin.String(nc.home.slot12.opt),shows)]">Skin.SetString(nc.home.slot12.opt,movies)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),recent) + String.IsEqual(Skin.String(nc.home.slot12.opt),movies)">Skin.SetString(nc.home.slot12.opt,shows)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + String.IsEqual(Skin.String(nc.home.slot12),recent) + String.IsEqual(Skin.String(nc.home.slot12.opt),shows)">Skin.Reset(nc.home.slot12.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),home.12) + [String.IsEqual(Skin.String(nc.home.slot12),continue) | String.IsEqual(Skin.String(nc.home.slot12),combo) | String.IsEqual(Skin.String(nc.home.slot12),newmovies) | String.IsEqual(Skin.String(nc.home.slot12),newepisodes) | String.IsEqual(Skin.String(nc.home.slot12),genres) | String.IsEqual(Skin.String(nc.home.slot12),random) | String.IsEqual(Skin.String(nc.home.slot12),toprated) | String.IsEqual(Skin.String(nc.home.slot12),trending) | String.IsEqual(Skin.String(nc.home.slot12),recent)]">NotifyAll(nightcity,slot_option:home:12)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),home.12) | ![String.IsEqual(Skin.String(nc.home.slot12),continue) | String.IsEqual(Skin.String(nc.home.slot12),combo) | String.IsEqual(Skin.String(nc.home.slot12),newmovies) | String.IsEqual(Skin.String(nc.home.slot12),newepisodes) | String.IsEqual(Skin.String(nc.home.slot12),genres) | String.IsEqual(Skin.String(nc.home.slot12),random) | String.IsEqual(Skin.String(nc.home.slot12),toprated) | String.IsEqual(Skin.String(nc.home.slot12),trending) | String.IsEqual(Skin.String(nc.home.slot12),recent)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.home.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot11,"$INFO[Skin.String(nc.home.slot12)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),home.12)">Skin.SetString(nc.home.slot12,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4224,7 +4074,7 @@
         </control>
     </include>
     <!-- Rows heading and slot rows of the movies category: OK opens the section dialog (or
-         drops a grabbed slot), right cycles the option, left goes back to the category, up/down
+         drops a grabbed slot), right opens the list of the option (script slot_option), left goes back to the category, up/down
          carry a grabbed slot (a group, not a grouplist: a grouplist replaces the up/down
          actions of its rows). The rows are 10 px larger on each side for their glow
          (HomePagesRow), so the group stands 10 px further out -->
@@ -4245,11 +4095,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.1)">NotifyAll(nightcity,section_pick:movies:1)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">321</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.1) + String.IsEqual(Skin.String(nc.movies.slot1),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot1.opt),unwatched)]">Skin.SetString(nc.movies.slot1.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.1) + String.IsEqual(Skin.String(nc.movies.slot1),newmovies) + String.IsEqual(Skin.String(nc.movies.slot1.opt),unwatched)">Skin.Reset(nc.movies.slot1.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.1) + String.IsEqual(Skin.String(nc.movies.slot1),random) + ![String.IsEqual(Skin.String(nc.movies.slot1.opt),unwatched)]">Skin.SetString(nc.movies.slot1.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.1) + String.IsEqual(Skin.String(nc.movies.slot1),random) + String.IsEqual(Skin.String(nc.movies.slot1.opt),unwatched)">Skin.Reset(nc.movies.slot1.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.1) + [String.IsEqual(Skin.String(nc.movies.slot1),newmovies) | String.IsEqual(Skin.String(nc.movies.slot1),random)]">NotifyAll(nightcity,slot_option:movies:1)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1) | ![String.IsEqual(Skin.String(nc.movies.slot1),newmovies) | String.IsEqual(Skin.String(nc.movies.slot1),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">321</onup>
                 <onup>312</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),movies.1)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot2)]")</ondown>
@@ -4291,11 +4138,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.2)">NotifyAll(nightcity,section_pick:movies:2)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">322</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.2) + String.IsEqual(Skin.String(nc.movies.slot2),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot2.opt),unwatched)]">Skin.SetString(nc.movies.slot2.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.2) + String.IsEqual(Skin.String(nc.movies.slot2),newmovies) + String.IsEqual(Skin.String(nc.movies.slot2.opt),unwatched)">Skin.Reset(nc.movies.slot2.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.2) + String.IsEqual(Skin.String(nc.movies.slot2),random) + ![String.IsEqual(Skin.String(nc.movies.slot2.opt),unwatched)]">Skin.SetString(nc.movies.slot2.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.2) + String.IsEqual(Skin.String(nc.movies.slot2),random) + String.IsEqual(Skin.String(nc.movies.slot2.opt),unwatched)">Skin.Reset(nc.movies.slot2.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.2) + [String.IsEqual(Skin.String(nc.movies.slot2),newmovies) | String.IsEqual(Skin.String(nc.movies.slot2),random)]">NotifyAll(nightcity,slot_option:movies:2)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2) | ![String.IsEqual(Skin.String(nc.movies.slot2),newmovies) | String.IsEqual(Skin.String(nc.movies.slot2),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot1)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot1,"$INFO[Skin.String(nc.movies.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.2)">Skin.SetString(nc.movies.slot2,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4364,11 +4208,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.3)">NotifyAll(nightcity,section_pick:movies:3)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">323</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.3) + String.IsEqual(Skin.String(nc.movies.slot3),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot3.opt),unwatched)]">Skin.SetString(nc.movies.slot3.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.3) + String.IsEqual(Skin.String(nc.movies.slot3),newmovies) + String.IsEqual(Skin.String(nc.movies.slot3.opt),unwatched)">Skin.Reset(nc.movies.slot3.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.3) + String.IsEqual(Skin.String(nc.movies.slot3),random) + ![String.IsEqual(Skin.String(nc.movies.slot3.opt),unwatched)]">Skin.SetString(nc.movies.slot3.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.3) + String.IsEqual(Skin.String(nc.movies.slot3),random) + String.IsEqual(Skin.String(nc.movies.slot3.opt),unwatched)">Skin.Reset(nc.movies.slot3.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.3) + [String.IsEqual(Skin.String(nc.movies.slot3),newmovies) | String.IsEqual(Skin.String(nc.movies.slot3),random)]">NotifyAll(nightcity,slot_option:movies:3)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3) | ![String.IsEqual(Skin.String(nc.movies.slot3),newmovies) | String.IsEqual(Skin.String(nc.movies.slot3),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot2,"$INFO[Skin.String(nc.movies.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.3)">Skin.SetString(nc.movies.slot3,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4437,11 +4278,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.4)">NotifyAll(nightcity,section_pick:movies:4)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">324</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.4) + String.IsEqual(Skin.String(nc.movies.slot4),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot4.opt),unwatched)]">Skin.SetString(nc.movies.slot4.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.4) + String.IsEqual(Skin.String(nc.movies.slot4),newmovies) + String.IsEqual(Skin.String(nc.movies.slot4.opt),unwatched)">Skin.Reset(nc.movies.slot4.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.4) + String.IsEqual(Skin.String(nc.movies.slot4),random) + ![String.IsEqual(Skin.String(nc.movies.slot4.opt),unwatched)]">Skin.SetString(nc.movies.slot4.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.4) + String.IsEqual(Skin.String(nc.movies.slot4),random) + String.IsEqual(Skin.String(nc.movies.slot4.opt),unwatched)">Skin.Reset(nc.movies.slot4.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.4) + [String.IsEqual(Skin.String(nc.movies.slot4),newmovies) | String.IsEqual(Skin.String(nc.movies.slot4),random)]">NotifyAll(nightcity,slot_option:movies:4)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4) | ![String.IsEqual(Skin.String(nc.movies.slot4),newmovies) | String.IsEqual(Skin.String(nc.movies.slot4),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot3,"$INFO[Skin.String(nc.movies.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.4)">Skin.SetString(nc.movies.slot4,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4510,11 +4348,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.5)">NotifyAll(nightcity,section_pick:movies:5)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">325</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.5) + String.IsEqual(Skin.String(nc.movies.slot5),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot5.opt),unwatched)]">Skin.SetString(nc.movies.slot5.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.5) + String.IsEqual(Skin.String(nc.movies.slot5),newmovies) + String.IsEqual(Skin.String(nc.movies.slot5.opt),unwatched)">Skin.Reset(nc.movies.slot5.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.5) + String.IsEqual(Skin.String(nc.movies.slot5),random) + ![String.IsEqual(Skin.String(nc.movies.slot5.opt),unwatched)]">Skin.SetString(nc.movies.slot5.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.5) + String.IsEqual(Skin.String(nc.movies.slot5),random) + String.IsEqual(Skin.String(nc.movies.slot5.opt),unwatched)">Skin.Reset(nc.movies.slot5.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.5) + [String.IsEqual(Skin.String(nc.movies.slot5),newmovies) | String.IsEqual(Skin.String(nc.movies.slot5),random)]">NotifyAll(nightcity,slot_option:movies:5)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5) | ![String.IsEqual(Skin.String(nc.movies.slot5),newmovies) | String.IsEqual(Skin.String(nc.movies.slot5),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot4,"$INFO[Skin.String(nc.movies.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.5)">Skin.SetString(nc.movies.slot5,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4583,11 +4418,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.6)">NotifyAll(nightcity,section_pick:movies:6)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">326</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.6) + String.IsEqual(Skin.String(nc.movies.slot6),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot6.opt),unwatched)]">Skin.SetString(nc.movies.slot6.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.6) + String.IsEqual(Skin.String(nc.movies.slot6),newmovies) + String.IsEqual(Skin.String(nc.movies.slot6.opt),unwatched)">Skin.Reset(nc.movies.slot6.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.6) + String.IsEqual(Skin.String(nc.movies.slot6),random) + ![String.IsEqual(Skin.String(nc.movies.slot6.opt),unwatched)]">Skin.SetString(nc.movies.slot6.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.6) + String.IsEqual(Skin.String(nc.movies.slot6),random) + String.IsEqual(Skin.String(nc.movies.slot6.opt),unwatched)">Skin.Reset(nc.movies.slot6.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.6) + [String.IsEqual(Skin.String(nc.movies.slot6),newmovies) | String.IsEqual(Skin.String(nc.movies.slot6),random)]">NotifyAll(nightcity,slot_option:movies:6)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6) | ![String.IsEqual(Skin.String(nc.movies.slot6),newmovies) | String.IsEqual(Skin.String(nc.movies.slot6),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot5,"$INFO[Skin.String(nc.movies.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.6)">Skin.SetString(nc.movies.slot6,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4656,11 +4488,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.7)">NotifyAll(nightcity,section_pick:movies:7)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">327</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.7) + String.IsEqual(Skin.String(nc.movies.slot7),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot7.opt),unwatched)]">Skin.SetString(nc.movies.slot7.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.7) + String.IsEqual(Skin.String(nc.movies.slot7),newmovies) + String.IsEqual(Skin.String(nc.movies.slot7.opt),unwatched)">Skin.Reset(nc.movies.slot7.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.7) + String.IsEqual(Skin.String(nc.movies.slot7),random) + ![String.IsEqual(Skin.String(nc.movies.slot7.opt),unwatched)]">Skin.SetString(nc.movies.slot7.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.7) + String.IsEqual(Skin.String(nc.movies.slot7),random) + String.IsEqual(Skin.String(nc.movies.slot7.opt),unwatched)">Skin.Reset(nc.movies.slot7.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.7) + [String.IsEqual(Skin.String(nc.movies.slot7),newmovies) | String.IsEqual(Skin.String(nc.movies.slot7),random)]">NotifyAll(nightcity,slot_option:movies:7)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7) | ![String.IsEqual(Skin.String(nc.movies.slot7),newmovies) | String.IsEqual(Skin.String(nc.movies.slot7),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot6,"$INFO[Skin.String(nc.movies.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.7)">Skin.SetString(nc.movies.slot7,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4729,11 +4558,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.8)">NotifyAll(nightcity,section_pick:movies:8)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">328</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.8) + String.IsEqual(Skin.String(nc.movies.slot8),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot8.opt),unwatched)]">Skin.SetString(nc.movies.slot8.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.8) + String.IsEqual(Skin.String(nc.movies.slot8),newmovies) + String.IsEqual(Skin.String(nc.movies.slot8.opt),unwatched)">Skin.Reset(nc.movies.slot8.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.8) + String.IsEqual(Skin.String(nc.movies.slot8),random) + ![String.IsEqual(Skin.String(nc.movies.slot8.opt),unwatched)]">Skin.SetString(nc.movies.slot8.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.8) + String.IsEqual(Skin.String(nc.movies.slot8),random) + String.IsEqual(Skin.String(nc.movies.slot8.opt),unwatched)">Skin.Reset(nc.movies.slot8.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.8) + [String.IsEqual(Skin.String(nc.movies.slot8),newmovies) | String.IsEqual(Skin.String(nc.movies.slot8),random)]">NotifyAll(nightcity,slot_option:movies:8)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8) | ![String.IsEqual(Skin.String(nc.movies.slot8),newmovies) | String.IsEqual(Skin.String(nc.movies.slot8),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot7,"$INFO[Skin.String(nc.movies.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.8)">Skin.SetString(nc.movies.slot8,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4802,11 +4628,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.9)">NotifyAll(nightcity,section_pick:movies:9)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">329</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.9) + String.IsEqual(Skin.String(nc.movies.slot9),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot9.opt),unwatched)]">Skin.SetString(nc.movies.slot9.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.9) + String.IsEqual(Skin.String(nc.movies.slot9),newmovies) + String.IsEqual(Skin.String(nc.movies.slot9.opt),unwatched)">Skin.Reset(nc.movies.slot9.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.9) + String.IsEqual(Skin.String(nc.movies.slot9),random) + ![String.IsEqual(Skin.String(nc.movies.slot9.opt),unwatched)]">Skin.SetString(nc.movies.slot9.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.9) + String.IsEqual(Skin.String(nc.movies.slot9),random) + String.IsEqual(Skin.String(nc.movies.slot9.opt),unwatched)">Skin.Reset(nc.movies.slot9.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.9) + [String.IsEqual(Skin.String(nc.movies.slot9),newmovies) | String.IsEqual(Skin.String(nc.movies.slot9),random)]">NotifyAll(nightcity,slot_option:movies:9)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9) | ![String.IsEqual(Skin.String(nc.movies.slot9),newmovies) | String.IsEqual(Skin.String(nc.movies.slot9),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot8,"$INFO[Skin.String(nc.movies.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.9)">Skin.SetString(nc.movies.slot9,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4875,11 +4698,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.10)">NotifyAll(nightcity,section_pick:movies:10)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">330</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.10) + String.IsEqual(Skin.String(nc.movies.slot10),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot10.opt),unwatched)]">Skin.SetString(nc.movies.slot10.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.10) + String.IsEqual(Skin.String(nc.movies.slot10),newmovies) + String.IsEqual(Skin.String(nc.movies.slot10.opt),unwatched)">Skin.Reset(nc.movies.slot10.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.10) + String.IsEqual(Skin.String(nc.movies.slot10),random) + ![String.IsEqual(Skin.String(nc.movies.slot10.opt),unwatched)]">Skin.SetString(nc.movies.slot10.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.10) + String.IsEqual(Skin.String(nc.movies.slot10),random) + String.IsEqual(Skin.String(nc.movies.slot10.opt),unwatched)">Skin.Reset(nc.movies.slot10.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.10) + [String.IsEqual(Skin.String(nc.movies.slot10),newmovies) | String.IsEqual(Skin.String(nc.movies.slot10),random)]">NotifyAll(nightcity,slot_option:movies:10)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10) | ![String.IsEqual(Skin.String(nc.movies.slot10),newmovies) | String.IsEqual(Skin.String(nc.movies.slot10),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot9,"$INFO[Skin.String(nc.movies.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.10)">Skin.SetString(nc.movies.slot10,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -4948,11 +4768,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.11)">NotifyAll(nightcity,section_pick:movies:11)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">331</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.11) + String.IsEqual(Skin.String(nc.movies.slot11),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot11.opt),unwatched)]">Skin.SetString(nc.movies.slot11.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.11) + String.IsEqual(Skin.String(nc.movies.slot11),newmovies) + String.IsEqual(Skin.String(nc.movies.slot11.opt),unwatched)">Skin.Reset(nc.movies.slot11.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.11) + String.IsEqual(Skin.String(nc.movies.slot11),random) + ![String.IsEqual(Skin.String(nc.movies.slot11.opt),unwatched)]">Skin.SetString(nc.movies.slot11.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.11) + String.IsEqual(Skin.String(nc.movies.slot11),random) + String.IsEqual(Skin.String(nc.movies.slot11.opt),unwatched)">Skin.Reset(nc.movies.slot11.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.11) + [String.IsEqual(Skin.String(nc.movies.slot11),newmovies) | String.IsEqual(Skin.String(nc.movies.slot11),random)]">NotifyAll(nightcity,slot_option:movies:11)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11) | ![String.IsEqual(Skin.String(nc.movies.slot11),newmovies) | String.IsEqual(Skin.String(nc.movies.slot11),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot10,"$INFO[Skin.String(nc.movies.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.11)">Skin.SetString(nc.movies.slot11,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5021,11 +4838,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.12)">NotifyAll(nightcity,section_pick:movies:12)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">332</onleft>
                 <onleft>9003</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.12) + String.IsEqual(Skin.String(nc.movies.slot12),newmovies) + ![String.IsEqual(Skin.String(nc.movies.slot12.opt),unwatched)]">Skin.SetString(nc.movies.slot12.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.12) + String.IsEqual(Skin.String(nc.movies.slot12),newmovies) + String.IsEqual(Skin.String(nc.movies.slot12.opt),unwatched)">Skin.Reset(nc.movies.slot12.opt)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.12) + String.IsEqual(Skin.String(nc.movies.slot12),random) + ![String.IsEqual(Skin.String(nc.movies.slot12.opt),unwatched)]">Skin.SetString(nc.movies.slot12.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.12) + String.IsEqual(Skin.String(nc.movies.slot12),random) + String.IsEqual(Skin.String(nc.movies.slot12.opt),unwatched)">Skin.Reset(nc.movies.slot12.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),movies.12) + [String.IsEqual(Skin.String(nc.movies.slot12),newmovies) | String.IsEqual(Skin.String(nc.movies.slot12),random)]">NotifyAll(nightcity,slot_option:movies:12)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12) | ![String.IsEqual(Skin.String(nc.movies.slot12),newmovies) | String.IsEqual(Skin.String(nc.movies.slot12),random)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.movies.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot11,"$INFO[Skin.String(nc.movies.slot12)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),movies.12)">Skin.SetString(nc.movies.slot12,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5061,7 +4875,7 @@
         </control>
     </include>
     <!-- Rows heading and slot rows of the shows category: OK opens the section dialog (or
-         drops a grabbed slot), right cycles the option, left goes back to the category, up/down
+         drops a grabbed slot), right opens the list of the option (script slot_option), left goes back to the category, up/down
          carry a grabbed slot (a group, not a grouplist: a grouplist replaces the up/down
          actions of its rows). The rows are 10 px larger on each side for their glow
          (HomePagesRow), so the group stands 10 px further out -->
@@ -5082,9 +4896,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.1)">NotifyAll(nightcity,section_pick:shows:1)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">421</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.1) + String.IsEqual(Skin.String(nc.shows.slot1),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot1.opt),unwatched)]">Skin.SetString(nc.shows.slot1.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.1) + String.IsEqual(Skin.String(nc.shows.slot1),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot1.opt),unwatched)">Skin.Reset(nc.shows.slot1.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.1) + [String.IsEqual(Skin.String(nc.shows.slot1),newepisodes)]">NotifyAll(nightcity,slot_option:shows:1)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1) | ![String.IsEqual(Skin.String(nc.shows.slot1),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">421</onup>
                 <onup>412</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),shows.1)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot2)]")</ondown>
@@ -5126,9 +4939,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.2)">NotifyAll(nightcity,section_pick:shows:2)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">422</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.2) + String.IsEqual(Skin.String(nc.shows.slot2),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot2.opt),unwatched)]">Skin.SetString(nc.shows.slot2.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.2) + String.IsEqual(Skin.String(nc.shows.slot2),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot2.opt),unwatched)">Skin.Reset(nc.shows.slot2.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.2) + [String.IsEqual(Skin.String(nc.shows.slot2),newepisodes)]">NotifyAll(nightcity,slot_option:shows:2)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2) | ![String.IsEqual(Skin.String(nc.shows.slot2),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot1)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot1,"$INFO[Skin.String(nc.shows.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.2)">Skin.SetString(nc.shows.slot2,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5197,9 +5009,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.3)">NotifyAll(nightcity,section_pick:shows:3)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">423</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.3) + String.IsEqual(Skin.String(nc.shows.slot3),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot3.opt),unwatched)]">Skin.SetString(nc.shows.slot3.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.3) + String.IsEqual(Skin.String(nc.shows.slot3),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot3.opt),unwatched)">Skin.Reset(nc.shows.slot3.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.3) + [String.IsEqual(Skin.String(nc.shows.slot3),newepisodes)]">NotifyAll(nightcity,slot_option:shows:3)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3) | ![String.IsEqual(Skin.String(nc.shows.slot3),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot2,"$INFO[Skin.String(nc.shows.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.3)">Skin.SetString(nc.shows.slot3,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5268,9 +5079,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.4)">NotifyAll(nightcity,section_pick:shows:4)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">424</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.4) + String.IsEqual(Skin.String(nc.shows.slot4),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot4.opt),unwatched)]">Skin.SetString(nc.shows.slot4.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.4) + String.IsEqual(Skin.String(nc.shows.slot4),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot4.opt),unwatched)">Skin.Reset(nc.shows.slot4.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.4) + [String.IsEqual(Skin.String(nc.shows.slot4),newepisodes)]">NotifyAll(nightcity,slot_option:shows:4)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4) | ![String.IsEqual(Skin.String(nc.shows.slot4),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot3,"$INFO[Skin.String(nc.shows.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.4)">Skin.SetString(nc.shows.slot4,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5339,9 +5149,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.5)">NotifyAll(nightcity,section_pick:shows:5)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">425</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.5) + String.IsEqual(Skin.String(nc.shows.slot5),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot5.opt),unwatched)]">Skin.SetString(nc.shows.slot5.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.5) + String.IsEqual(Skin.String(nc.shows.slot5),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot5.opt),unwatched)">Skin.Reset(nc.shows.slot5.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.5) + [String.IsEqual(Skin.String(nc.shows.slot5),newepisodes)]">NotifyAll(nightcity,slot_option:shows:5)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5) | ![String.IsEqual(Skin.String(nc.shows.slot5),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot4,"$INFO[Skin.String(nc.shows.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.5)">Skin.SetString(nc.shows.slot5,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5410,9 +5219,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.6)">NotifyAll(nightcity,section_pick:shows:6)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">426</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.6) + String.IsEqual(Skin.String(nc.shows.slot6),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot6.opt),unwatched)]">Skin.SetString(nc.shows.slot6.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.6) + String.IsEqual(Skin.String(nc.shows.slot6),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot6.opt),unwatched)">Skin.Reset(nc.shows.slot6.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.6) + [String.IsEqual(Skin.String(nc.shows.slot6),newepisodes)]">NotifyAll(nightcity,slot_option:shows:6)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6) | ![String.IsEqual(Skin.String(nc.shows.slot6),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot5,"$INFO[Skin.String(nc.shows.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.6)">Skin.SetString(nc.shows.slot6,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5481,9 +5289,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.7)">NotifyAll(nightcity,section_pick:shows:7)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">427</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.7) + String.IsEqual(Skin.String(nc.shows.slot7),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot7.opt),unwatched)]">Skin.SetString(nc.shows.slot7.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.7) + String.IsEqual(Skin.String(nc.shows.slot7),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot7.opt),unwatched)">Skin.Reset(nc.shows.slot7.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.7) + [String.IsEqual(Skin.String(nc.shows.slot7),newepisodes)]">NotifyAll(nightcity,slot_option:shows:7)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7) | ![String.IsEqual(Skin.String(nc.shows.slot7),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot6,"$INFO[Skin.String(nc.shows.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.7)">Skin.SetString(nc.shows.slot7,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5552,9 +5359,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.8)">NotifyAll(nightcity,section_pick:shows:8)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">428</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.8) + String.IsEqual(Skin.String(nc.shows.slot8),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot8.opt),unwatched)]">Skin.SetString(nc.shows.slot8.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.8) + String.IsEqual(Skin.String(nc.shows.slot8),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot8.opt),unwatched)">Skin.Reset(nc.shows.slot8.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.8) + [String.IsEqual(Skin.String(nc.shows.slot8),newepisodes)]">NotifyAll(nightcity,slot_option:shows:8)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8) | ![String.IsEqual(Skin.String(nc.shows.slot8),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot7,"$INFO[Skin.String(nc.shows.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.8)">Skin.SetString(nc.shows.slot8,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5623,9 +5429,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.9)">NotifyAll(nightcity,section_pick:shows:9)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">429</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.9) + String.IsEqual(Skin.String(nc.shows.slot9),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot9.opt),unwatched)]">Skin.SetString(nc.shows.slot9.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.9) + String.IsEqual(Skin.String(nc.shows.slot9),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot9.opt),unwatched)">Skin.Reset(nc.shows.slot9.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.9) + [String.IsEqual(Skin.String(nc.shows.slot9),newepisodes)]">NotifyAll(nightcity,slot_option:shows:9)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9) | ![String.IsEqual(Skin.String(nc.shows.slot9),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot8,"$INFO[Skin.String(nc.shows.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.9)">Skin.SetString(nc.shows.slot9,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5694,9 +5499,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.10)">NotifyAll(nightcity,section_pick:shows:10)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">430</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.10) + String.IsEqual(Skin.String(nc.shows.slot10),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot10.opt),unwatched)]">Skin.SetString(nc.shows.slot10.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.10) + String.IsEqual(Skin.String(nc.shows.slot10),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot10.opt),unwatched)">Skin.Reset(nc.shows.slot10.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.10) + [String.IsEqual(Skin.String(nc.shows.slot10),newepisodes)]">NotifyAll(nightcity,slot_option:shows:10)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10) | ![String.IsEqual(Skin.String(nc.shows.slot10),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot9,"$INFO[Skin.String(nc.shows.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.10)">Skin.SetString(nc.shows.slot10,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5765,9 +5569,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.11)">NotifyAll(nightcity,section_pick:shows:11)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">431</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.11) + String.IsEqual(Skin.String(nc.shows.slot11),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot11.opt),unwatched)]">Skin.SetString(nc.shows.slot11.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.11) + String.IsEqual(Skin.String(nc.shows.slot11),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot11.opt),unwatched)">Skin.Reset(nc.shows.slot11.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.11) + [String.IsEqual(Skin.String(nc.shows.slot11),newepisodes)]">NotifyAll(nightcity,slot_option:shows:11)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11) | ![String.IsEqual(Skin.String(nc.shows.slot11),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot10,"$INFO[Skin.String(nc.shows.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.11)">Skin.SetString(nc.shows.slot11,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5836,9 +5639,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.12)">NotifyAll(nightcity,section_pick:shows:12)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">432</onleft>
                 <onleft>9004</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.12) + String.IsEqual(Skin.String(nc.shows.slot12),newepisodes) + ![String.IsEqual(Skin.String(nc.shows.slot12.opt),unwatched)]">Skin.SetString(nc.shows.slot12.opt,unwatched)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.12) + String.IsEqual(Skin.String(nc.shows.slot12),newepisodes) + String.IsEqual(Skin.String(nc.shows.slot12.opt),unwatched)">Skin.Reset(nc.shows.slot12.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),shows.12) + [String.IsEqual(Skin.String(nc.shows.slot12),newepisodes)]">NotifyAll(nightcity,slot_option:shows:12)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12) | ![String.IsEqual(Skin.String(nc.shows.slot12),newepisodes)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.shows.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot11,"$INFO[Skin.String(nc.shows.slot12)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),shows.12)">Skin.SetString(nc.shows.slot12,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5874,7 +5676,7 @@
         </control>
     </include>
     <!-- Rows heading and slot rows of the music category: OK opens the section dialog (or
-         drops a grabbed slot), right cycles the option, left goes back to the category, up/down
+         drops a grabbed slot), right opens the list of the option (script slot_option), left goes back to the category, up/down
          carry a grabbed slot (a group, not a grouplist: a grouplist replaces the up/down
          actions of its rows). The rows are 10 px larger on each side for their glow
          (HomePagesRow), so the group stands 10 px further out -->
@@ -5893,11 +5695,10 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.1)">NotifyAll(nightcity,section_pick:music:1)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.1)">1021</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.1) + String.IsEqual(Skin.String(nc.music.slot1),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot1.opt),cards)]">Skin.SetString(nc.music.slot1.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.1) + String.IsEqual(Skin.String(nc.music.slot1),musicgenres) + String.IsEqual(Skin.String(nc.music.slot1.opt),cards)">Skin.Reset(nc.music.slot1.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.1) + [String.IsEqual(Skin.String(nc.music.slot1),musicgenres)]">NotifyAll(nightcity,slot_option:music:1)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.1) | ![String.IsEqual(Skin.String(nc.music.slot1),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.1)">1021</onup>
-                <onup>1021</onup>
+                <onup>1032</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),music.1)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot2)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),music.1)">Skin.SetString(nc.music.slot2,"$INFO[Skin.String(nc.music.slot1)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),music.1)">Skin.SetString(nc.music.slot1,"$INFO[Window.Property(nc.hp.tmp)]")</ondown>
@@ -5916,9 +5717,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.2)">NotifyAll(nightcity,section_pick:music:2)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.2)">1022</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.2) + String.IsEqual(Skin.String(nc.music.slot2),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot2.opt),cards)]">Skin.SetString(nc.music.slot2.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.2) + String.IsEqual(Skin.String(nc.music.slot2),musicgenres) + String.IsEqual(Skin.String(nc.music.slot2.opt),cards)">Skin.Reset(nc.music.slot2.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.2) + [String.IsEqual(Skin.String(nc.music.slot2),musicgenres)]">NotifyAll(nightcity,slot_option:music:2)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.2) | ![String.IsEqual(Skin.String(nc.music.slot2),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.2)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot1)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.2)">Skin.SetString(nc.music.slot1,"$INFO[Skin.String(nc.music.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.2)">Skin.SetString(nc.music.slot2,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5945,9 +5745,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.3)">NotifyAll(nightcity,section_pick:music:3)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.3)">1023</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.3) + String.IsEqual(Skin.String(nc.music.slot3),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot3.opt),cards)]">Skin.SetString(nc.music.slot3.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.3) + String.IsEqual(Skin.String(nc.music.slot3),musicgenres) + String.IsEqual(Skin.String(nc.music.slot3.opt),cards)">Skin.Reset(nc.music.slot3.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.3) + [String.IsEqual(Skin.String(nc.music.slot3),musicgenres)]">NotifyAll(nightcity,slot_option:music:3)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.3) | ![String.IsEqual(Skin.String(nc.music.slot3),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.3)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.3)">Skin.SetString(nc.music.slot2,"$INFO[Skin.String(nc.music.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.3)">Skin.SetString(nc.music.slot3,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -5974,9 +5773,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.4)">NotifyAll(nightcity,section_pick:music:4)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.4)">1024</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.4) + String.IsEqual(Skin.String(nc.music.slot4),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot4.opt),cards)]">Skin.SetString(nc.music.slot4.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.4) + String.IsEqual(Skin.String(nc.music.slot4),musicgenres) + String.IsEqual(Skin.String(nc.music.slot4.opt),cards)">Skin.Reset(nc.music.slot4.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.4) + [String.IsEqual(Skin.String(nc.music.slot4),musicgenres)]">NotifyAll(nightcity,slot_option:music:4)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.4) | ![String.IsEqual(Skin.String(nc.music.slot4),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.4)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.4)">Skin.SetString(nc.music.slot3,"$INFO[Skin.String(nc.music.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.4)">Skin.SetString(nc.music.slot4,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6003,9 +5801,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.5)">NotifyAll(nightcity,section_pick:music:5)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.5)">1025</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.5) + String.IsEqual(Skin.String(nc.music.slot5),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot5.opt),cards)]">Skin.SetString(nc.music.slot5.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.5) + String.IsEqual(Skin.String(nc.music.slot5),musicgenres) + String.IsEqual(Skin.String(nc.music.slot5.opt),cards)">Skin.Reset(nc.music.slot5.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.5) + [String.IsEqual(Skin.String(nc.music.slot5),musicgenres)]">NotifyAll(nightcity,slot_option:music:5)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.5) | ![String.IsEqual(Skin.String(nc.music.slot5),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.5)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.5)">Skin.SetString(nc.music.slot4,"$INFO[Skin.String(nc.music.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.5)">Skin.SetString(nc.music.slot5,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6032,9 +5829,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.6)">NotifyAll(nightcity,section_pick:music:6)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.6)">1026</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.6) + String.IsEqual(Skin.String(nc.music.slot6),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot6.opt),cards)]">Skin.SetString(nc.music.slot6.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.6) + String.IsEqual(Skin.String(nc.music.slot6),musicgenres) + String.IsEqual(Skin.String(nc.music.slot6.opt),cards)">Skin.Reset(nc.music.slot6.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.6) + [String.IsEqual(Skin.String(nc.music.slot6),musicgenres)]">NotifyAll(nightcity,slot_option:music:6)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.6) | ![String.IsEqual(Skin.String(nc.music.slot6),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.6)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.6)">Skin.SetString(nc.music.slot5,"$INFO[Skin.String(nc.music.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.6)">Skin.SetString(nc.music.slot6,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6061,9 +5857,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.7)">NotifyAll(nightcity,section_pick:music:7)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.7)">1027</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.7) + String.IsEqual(Skin.String(nc.music.slot7),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot7.opt),cards)]">Skin.SetString(nc.music.slot7.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.7) + String.IsEqual(Skin.String(nc.music.slot7),musicgenres) + String.IsEqual(Skin.String(nc.music.slot7.opt),cards)">Skin.Reset(nc.music.slot7.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.7) + [String.IsEqual(Skin.String(nc.music.slot7),musicgenres)]">NotifyAll(nightcity,slot_option:music:7)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.7) | ![String.IsEqual(Skin.String(nc.music.slot7),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.7)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.7)">Skin.SetString(nc.music.slot6,"$INFO[Skin.String(nc.music.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.7)">Skin.SetString(nc.music.slot7,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6090,9 +5885,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.8)">NotifyAll(nightcity,section_pick:music:8)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.8)">1028</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.8) + String.IsEqual(Skin.String(nc.music.slot8),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot8.opt),cards)]">Skin.SetString(nc.music.slot8.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.8) + String.IsEqual(Skin.String(nc.music.slot8),musicgenres) + String.IsEqual(Skin.String(nc.music.slot8.opt),cards)">Skin.Reset(nc.music.slot8.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.8) + [String.IsEqual(Skin.String(nc.music.slot8),musicgenres)]">NotifyAll(nightcity,slot_option:music:8)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.8) | ![String.IsEqual(Skin.String(nc.music.slot8),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.8)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.8)">Skin.SetString(nc.music.slot7,"$INFO[Skin.String(nc.music.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.8)">Skin.SetString(nc.music.slot8,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6119,9 +5913,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.9)">NotifyAll(nightcity,section_pick:music:9)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.9)">1029</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.9) + String.IsEqual(Skin.String(nc.music.slot9),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot9.opt),cards)]">Skin.SetString(nc.music.slot9.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.9) + String.IsEqual(Skin.String(nc.music.slot9),musicgenres) + String.IsEqual(Skin.String(nc.music.slot9.opt),cards)">Skin.Reset(nc.music.slot9.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.9) + [String.IsEqual(Skin.String(nc.music.slot9),musicgenres)]">NotifyAll(nightcity,slot_option:music:9)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.9) | ![String.IsEqual(Skin.String(nc.music.slot9),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.9)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.9)">Skin.SetString(nc.music.slot8,"$INFO[Skin.String(nc.music.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.9)">Skin.SetString(nc.music.slot9,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6148,9 +5941,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.10)">NotifyAll(nightcity,section_pick:music:10)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.10)">1030</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.10) + String.IsEqual(Skin.String(nc.music.slot10),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot10.opt),cards)]">Skin.SetString(nc.music.slot10.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.10) + String.IsEqual(Skin.String(nc.music.slot10),musicgenres) + String.IsEqual(Skin.String(nc.music.slot10.opt),cards)">Skin.Reset(nc.music.slot10.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.10) + [String.IsEqual(Skin.String(nc.music.slot10),musicgenres)]">NotifyAll(nightcity,slot_option:music:10)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.10) | ![String.IsEqual(Skin.String(nc.music.slot10),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.10)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.10)">Skin.SetString(nc.music.slot9,"$INFO[Skin.String(nc.music.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.10)">Skin.SetString(nc.music.slot10,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6177,9 +5969,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.11)">NotifyAll(nightcity,section_pick:music:11)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.11)">1031</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.11) + String.IsEqual(Skin.String(nc.music.slot11),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot11.opt),cards)]">Skin.SetString(nc.music.slot11.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.11) + String.IsEqual(Skin.String(nc.music.slot11),musicgenres) + String.IsEqual(Skin.String(nc.music.slot11.opt),cards)">Skin.Reset(nc.music.slot11.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.11) + [String.IsEqual(Skin.String(nc.music.slot11),musicgenres)]">NotifyAll(nightcity,slot_option:music:11)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.11) | ![String.IsEqual(Skin.String(nc.music.slot11),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.11)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.11)">Skin.SetString(nc.music.slot10,"$INFO[Skin.String(nc.music.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.11)">Skin.SetString(nc.music.slot11,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6206,9 +5997,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),music.12)">NotifyAll(nightcity,section_pick:music:12)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),music.12)">1032</onleft>
                 <onleft>9009</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.12) + String.IsEqual(Skin.String(nc.music.slot12),musicgenres) + ![String.IsEqual(Skin.String(nc.music.slot12.opt),cards)]">Skin.SetString(nc.music.slot12.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.12) + String.IsEqual(Skin.String(nc.music.slot12),musicgenres) + String.IsEqual(Skin.String(nc.music.slot12.opt),cards)">Skin.Reset(nc.music.slot12.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.12) + [String.IsEqual(Skin.String(nc.music.slot12),musicgenres)]">NotifyAll(nightcity,slot_option:music:12)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),music.12) | ![String.IsEqual(Skin.String(nc.music.slot12),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.12)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.12)">Skin.SetString(nc.music.slot11,"$INFO[Skin.String(nc.music.slot12)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.12)">Skin.SetString(nc.music.slot12,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6218,12 +6008,12 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.12)">SetProperty(nc.hp.grab,music.11)</onup>
                 <onup>1031</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),music.12)">1032</ondown>
-                <ondown>1032</ondown>
+                <ondown>1021</ondown>
             </control>
         </control>
     </include>
     <!-- Rows heading and slot rows of the musicvideos category: OK opens the section dialog (or
-         drops a grabbed slot), right cycles the option, left goes back to the category, up/down
+         drops a grabbed slot), right opens the list of the option (script slot_option), left goes back to the category, up/down
          carry a grabbed slot (a group, not a grouplist: a grouplist replaces the up/down
          actions of its rows). The rows are 10 px larger on each side for their glow
          (HomePagesRow), so the group stands 10 px further out -->
@@ -6242,11 +6032,10 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">NotifyAll(nightcity,section_pick:musicvideos:1)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">1321</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1) + String.IsEqual(Skin.String(nc.musicvideos.slot1),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot1.opt),cards)]">Skin.SetString(nc.musicvideos.slot1.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1) + String.IsEqual(Skin.String(nc.musicvideos.slot1),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot1.opt),cards)">Skin.Reset(nc.musicvideos.slot1.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1) + [String.IsEqual(Skin.String(nc.musicvideos.slot1),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:1)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1) | ![String.IsEqual(Skin.String(nc.musicvideos.slot1),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">1321</onup>
-                <onup>1321</onup>
+                <onup>1332</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot2)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">Skin.SetString(nc.musicvideos.slot2,"$INFO[Skin.String(nc.musicvideos.slot1)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">Skin.SetString(nc.musicvideos.slot1,"$INFO[Window.Property(nc.hp.tmp)]")</ondown>
@@ -6265,9 +6054,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.2)">NotifyAll(nightcity,section_pick:musicvideos:2)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.2)">1322</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.2) + String.IsEqual(Skin.String(nc.musicvideos.slot2),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot2.opt),cards)]">Skin.SetString(nc.musicvideos.slot2.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.2) + String.IsEqual(Skin.String(nc.musicvideos.slot2),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot2.opt),cards)">Skin.Reset(nc.musicvideos.slot2.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.2) + [String.IsEqual(Skin.String(nc.musicvideos.slot2),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:2)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.2) | ![String.IsEqual(Skin.String(nc.musicvideos.slot2),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.2)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot1)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.2)">Skin.SetString(nc.musicvideos.slot1,"$INFO[Skin.String(nc.musicvideos.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.2)">Skin.SetString(nc.musicvideos.slot2,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6294,9 +6082,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.3)">NotifyAll(nightcity,section_pick:musicvideos:3)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.3)">1323</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.3) + String.IsEqual(Skin.String(nc.musicvideos.slot3),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot3.opt),cards)]">Skin.SetString(nc.musicvideos.slot3.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.3) + String.IsEqual(Skin.String(nc.musicvideos.slot3),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot3.opt),cards)">Skin.Reset(nc.musicvideos.slot3.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.3) + [String.IsEqual(Skin.String(nc.musicvideos.slot3),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:3)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.3) | ![String.IsEqual(Skin.String(nc.musicvideos.slot3),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.3)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot2)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.3)">Skin.SetString(nc.musicvideos.slot2,"$INFO[Skin.String(nc.musicvideos.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.3)">Skin.SetString(nc.musicvideos.slot3,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6323,9 +6110,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.4)">NotifyAll(nightcity,section_pick:musicvideos:4)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.4)">1324</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.4) + String.IsEqual(Skin.String(nc.musicvideos.slot4),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot4.opt),cards)]">Skin.SetString(nc.musicvideos.slot4.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.4) + String.IsEqual(Skin.String(nc.musicvideos.slot4),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot4.opt),cards)">Skin.Reset(nc.musicvideos.slot4.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.4) + [String.IsEqual(Skin.String(nc.musicvideos.slot4),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:4)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.4) | ![String.IsEqual(Skin.String(nc.musicvideos.slot4),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.4)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot3)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.4)">Skin.SetString(nc.musicvideos.slot3,"$INFO[Skin.String(nc.musicvideos.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.4)">Skin.SetString(nc.musicvideos.slot4,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6352,9 +6138,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.5)">NotifyAll(nightcity,section_pick:musicvideos:5)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.5)">1325</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.5) + String.IsEqual(Skin.String(nc.musicvideos.slot5),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot5.opt),cards)]">Skin.SetString(nc.musicvideos.slot5.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.5) + String.IsEqual(Skin.String(nc.musicvideos.slot5),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot5.opt),cards)">Skin.Reset(nc.musicvideos.slot5.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.5) + [String.IsEqual(Skin.String(nc.musicvideos.slot5),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:5)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.5) | ![String.IsEqual(Skin.String(nc.musicvideos.slot5),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.5)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot4)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.5)">Skin.SetString(nc.musicvideos.slot4,"$INFO[Skin.String(nc.musicvideos.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.5)">Skin.SetString(nc.musicvideos.slot5,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6381,9 +6166,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.6)">NotifyAll(nightcity,section_pick:musicvideos:6)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.6)">1326</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.6) + String.IsEqual(Skin.String(nc.musicvideos.slot6),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot6.opt),cards)]">Skin.SetString(nc.musicvideos.slot6.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.6) + String.IsEqual(Skin.String(nc.musicvideos.slot6),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot6.opt),cards)">Skin.Reset(nc.musicvideos.slot6.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.6) + [String.IsEqual(Skin.String(nc.musicvideos.slot6),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:6)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.6) | ![String.IsEqual(Skin.String(nc.musicvideos.slot6),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.6)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot5)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.6)">Skin.SetString(nc.musicvideos.slot5,"$INFO[Skin.String(nc.musicvideos.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.6)">Skin.SetString(nc.musicvideos.slot6,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6410,9 +6194,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.7)">NotifyAll(nightcity,section_pick:musicvideos:7)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.7)">1327</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.7) + String.IsEqual(Skin.String(nc.musicvideos.slot7),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot7.opt),cards)]">Skin.SetString(nc.musicvideos.slot7.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.7) + String.IsEqual(Skin.String(nc.musicvideos.slot7),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot7.opt),cards)">Skin.Reset(nc.musicvideos.slot7.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.7) + [String.IsEqual(Skin.String(nc.musicvideos.slot7),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:7)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.7) | ![String.IsEqual(Skin.String(nc.musicvideos.slot7),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.7)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot6)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.7)">Skin.SetString(nc.musicvideos.slot6,"$INFO[Skin.String(nc.musicvideos.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.7)">Skin.SetString(nc.musicvideos.slot7,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6439,9 +6222,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.8)">NotifyAll(nightcity,section_pick:musicvideos:8)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.8)">1328</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.8) + String.IsEqual(Skin.String(nc.musicvideos.slot8),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot8.opt),cards)]">Skin.SetString(nc.musicvideos.slot8.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.8) + String.IsEqual(Skin.String(nc.musicvideos.slot8),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot8.opt),cards)">Skin.Reset(nc.musicvideos.slot8.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.8) + [String.IsEqual(Skin.String(nc.musicvideos.slot8),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:8)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.8) | ![String.IsEqual(Skin.String(nc.musicvideos.slot8),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.8)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot7)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.8)">Skin.SetString(nc.musicvideos.slot7,"$INFO[Skin.String(nc.musicvideos.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.8)">Skin.SetString(nc.musicvideos.slot8,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6468,9 +6250,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.9)">NotifyAll(nightcity,section_pick:musicvideos:9)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.9)">1329</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.9) + String.IsEqual(Skin.String(nc.musicvideos.slot9),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot9.opt),cards)]">Skin.SetString(nc.musicvideos.slot9.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.9) + String.IsEqual(Skin.String(nc.musicvideos.slot9),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot9.opt),cards)">Skin.Reset(nc.musicvideos.slot9.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.9) + [String.IsEqual(Skin.String(nc.musicvideos.slot9),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:9)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.9) | ![String.IsEqual(Skin.String(nc.musicvideos.slot9),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.9)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot8)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.9)">Skin.SetString(nc.musicvideos.slot8,"$INFO[Skin.String(nc.musicvideos.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.9)">Skin.SetString(nc.musicvideos.slot9,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6497,9 +6278,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.10)">NotifyAll(nightcity,section_pick:musicvideos:10)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.10)">1330</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.10) + String.IsEqual(Skin.String(nc.musicvideos.slot10),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot10.opt),cards)]">Skin.SetString(nc.musicvideos.slot10.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.10) + String.IsEqual(Skin.String(nc.musicvideos.slot10),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot10.opt),cards)">Skin.Reset(nc.musicvideos.slot10.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.10) + [String.IsEqual(Skin.String(nc.musicvideos.slot10),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:10)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.10) | ![String.IsEqual(Skin.String(nc.musicvideos.slot10),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.10)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot9)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.10)">Skin.SetString(nc.musicvideos.slot9,"$INFO[Skin.String(nc.musicvideos.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.10)">Skin.SetString(nc.musicvideos.slot10,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6526,9 +6306,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.11)">NotifyAll(nightcity,section_pick:musicvideos:11)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.11)">1331</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.11) + String.IsEqual(Skin.String(nc.musicvideos.slot11),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot11.opt),cards)]">Skin.SetString(nc.musicvideos.slot11.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.11) + String.IsEqual(Skin.String(nc.musicvideos.slot11),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot11.opt),cards)">Skin.Reset(nc.musicvideos.slot11.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.11) + [String.IsEqual(Skin.String(nc.musicvideos.slot11),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:11)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.11) | ![String.IsEqual(Skin.String(nc.musicvideos.slot11),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.11)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot10)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.11)">Skin.SetString(nc.musicvideos.slot10,"$INFO[Skin.String(nc.musicvideos.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.11)">Skin.SetString(nc.musicvideos.slot11,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6555,9 +6334,8 @@
                 <onclick condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12)">NotifyAll(nightcity,section_pick:musicvideos:12)</onclick>
                 <onleft condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12)">1332</onleft>
                 <onleft>9010</onleft>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12) + String.IsEqual(Skin.String(nc.musicvideos.slot12),musicgenres) + ![String.IsEqual(Skin.String(nc.musicvideos.slot12.opt),cards)]">Skin.SetString(nc.musicvideos.slot12.opt,cards)</onright>
-                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12) + String.IsEqual(Skin.String(nc.musicvideos.slot12),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot12.opt),cards)">Skin.Reset(nc.musicvideos.slot12.opt)</onright>
-                <onright>noop</onright>
+                <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12) + [String.IsEqual(Skin.String(nc.musicvideos.slot12),musicgenres)]">NotifyAll(nightcity,slot_option:musicvideos:12)</onright>
+                <onright condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12) | ![String.IsEqual(Skin.String(nc.musicvideos.slot12),musicgenres)]">noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot11)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12)">Skin.SetString(nc.musicvideos.slot11,"$INFO[Skin.String(nc.musicvideos.slot12)]")</onup>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12)">Skin.SetString(nc.musicvideos.slot12,"$INFO[Window.Property(nc.hp.tmp)]")</onup>
@@ -6567,7 +6345,7 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12)">SetProperty(nc.hp.grab,musicvideos.11)</onup>
                 <onup>1331</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12)">1332</ondown>
-                <ondown>1332</ondown>
+                <ondown>1321</ondown>
             </control>
         </control>
     </include>

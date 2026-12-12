@@ -3,7 +3,7 @@ to end: defaults, picking, swapping, moving, options, spotlight off and empty sl
 on Home after the change; the page itself walks like Kodi's settings pages."""
 import pytest
 
-from conftest import action, builtin, builtins, cond, info, screenshot, wait_for
+from conftest import action, builtin, builtins, choose, cond, info, screenshot, select_dialog, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -24,6 +24,7 @@ def true(condition):
 def reset():
     names = ['SpotlightSource', 'SpotlightInterval', 'nc.movies.spotlight', 'nc.shows.spotlight',
              'nc.movies.interval', 'nc.shows.interval', 'nc.search.forget']
+    names += ['nc.{}.interval.{}'.format(p, end) for p in PAGES for end in ('from', 'to')]
     names += ['nc.{}.slot{}{}'.format(p, n, o) for p in PAGES for n in range(1, 9) for o in ('', '.opt')]
     builtins(*('Skin.Reset({})'.format(name) for name in names))
 
@@ -120,15 +121,19 @@ def test_move_a_slot(settings):
     screenshot('hs-home-moved')
 
 
-def test_options_cycle(settings):
+def test_options_from_a_list(settings):
+    """Right on a slot opens the list of its section's options, the current one focused; Back
+    leaves it, Left goes back to the category."""
     builtin('SetFocus(222)')
     wait_for('Control.HasFocus(222)')
     action('right')
-    wait_for('String.IsEqual(Skin.String(nc.home.slot2.opt),unwatched)')
+    choose(1, focused=0)  # all, unwatched
+    wait_for('String.IsEqual(Skin.String(nc.home.slot2.opt),unwatched) + Control.HasFocus(222)')
     action('right')
-    wait_for('String.IsEmpty(Skin.String(nc.home.slot2.opt))')
-    action('right')
-    wait_for('String.IsEqual(Skin.String(nc.home.slot2.opt),unwatched)')
+    select_dialog(1)
+    action('back')
+    wait_for('!Window.IsActive(selectdialog) + Control.HasFocus(222)')
+    assert skin('nc.home.slot2.opt') == 'unwatched'
     action('left')
     wait_for('Control.HasFocus(9002)')  # left goes back to the category, the option stays
     assert skin('nc.home.slot2.opt') == 'unwatched'
@@ -136,13 +141,35 @@ def test_options_cycle(settings):
     wait_for('Integer.IsGreater(Container(9202).NumItems,0)')
 
 
+def test_interval_slider(settings):
+    """The spotlight's change interval: OK takes the slider, Left and Right step through 10, 15,
+    30, 60 s and still, OK lets go; Left goes back to the category while it is not taken."""
+    builtin('SetFocus(212)')
+    wait_for('Control.HasFocus(212)')
+    action('right')  # Right takes it, as OK
+    wait_for('!String.IsEmpty(Window.Property(nc.hp.slide))')
+    action('right')
+    wait_for('String.IsEqual(Skin.String(SpotlightInterval),30)')
+    action('right', 'right', 'right')
+    wait_for('String.IsEqual(Skin.String(SpotlightInterval),off)')
+    wait_for('String.IsEqual(Skin.String(nc.home.interval.to),100)')
+    action('left')
+    wait_for('String.IsEqual(Skin.String(SpotlightInterval),60) + Control.HasFocus(212)')
+    action('select')
+    wait_for('String.IsEmpty(Window.Property(nc.hp.slide))')
+    action('left')
+    wait_for('Control.HasFocus(9002)')
+    assert skin('SpotlightInterval') == '60'
+
+
 def test_spotlight_off(settings):
     builtin('SetFocus(211)')
     wait_for('Control.HasFocus(211)')
-    assert true('Control.IsVisible(212)')
-    action('right', 'right')
-    wait_for('String.IsEqual(Skin.String(SpotlightSource),off)')
-    assert not true('Control.IsVisible(212)')  # no interval without spotlight
+    assert true('Control.IsVisible(213)')  # the interval row's group
+    action('right')  # Right as OK: the list of all, unwatched, off
+    choose(2, focused=0)
+    wait_for('String.IsEqual(Skin.String(SpotlightSource),off) + Control.HasFocus(211)')
+    assert not true('Control.IsVisible(213)')  # no interval without spotlight
     screenshot('hs-settings-spotlight-off')
     back_home()
     assert not true('Control.IsVisible(9300)')
@@ -178,7 +205,11 @@ def test_menu_entries_hide(settings):
     builtin('SetFocus(9005)')
     wait_for('Control.HasFocus(9005)')
     action('right')
-    wait_for('Control.HasFocus(510)')  # home first, then the other pages
+    # Kodi gives the rows back the focus they had when the page closed last (its saved control
+    # states), whichever test that was: home first, then the other pages
+    wait_for('ControlGroup(500).HasFocus()')
+    builtin('SetFocus(510)')
+    wait_for('Control.HasFocus(510)')
     action('down')
     wait_for('Control.HasFocus(511)')
     screenshot('hs-settings-menu')
@@ -195,8 +226,13 @@ def test_menu_entries_hide(settings):
 def test_categories_walk_like_kodis_settings(settings):
     """Up/down on the categories shows their rows, right enters them, left comes back. Main menu
     comes first, the colour scheme at the end of its rows; left on the categories goes back to the console."""
+    # the row that clears the remembered search terms shows while there are some: Home's onload
+    # script puts them up from the file seconds later under load, a search of another test leaves
+    # some. Without them the remember switch (514) is the menu's last row
+    builtin('NotifyAll(nightcity,search_clear)')
+    wait_for('String.IsEmpty(Window(Home).Property(nc.search.recent.1))')
     builtin('SetFocus(9005)')
-    wait_for('Control.HasFocus(9005) + Control.IsVisible(500) + Control.IsVisible(602)')
+    wait_for('Control.HasFocus(9005) + Control.IsVisible(500) + Control.IsVisible(602) + !Control.IsVisible(515)')
     assert not true('Control.IsVisible(200)')
     builtin('SetFocus(514)')
     wait_for('Control.HasFocus(514)')
@@ -204,13 +240,13 @@ def test_categories_walk_like_kodis_settings(settings):
     wait_for('Control.HasFocus(602)')
     screenshot('hs-settings-menu')
     action('up')
-    wait_for('Control.HasFocus(514) | Control.HasFocus(515)')
+    wait_for('Control.HasFocus(514)')
     action('left')
     wait_for('Control.HasFocus(9005)')
     action('down')
     wait_for('Control.HasFocus(9002) + Control.IsVisible(200)')
     action('right')
-    wait_for('Control.HasFocus(211)')
+    wait_for('ControlGroup(200).HasFocus()')  # on the row it had last, as in test_menu_entries_hide
     action('left')
     wait_for('Control.HasFocus(9002)')
     action('down', 'down')

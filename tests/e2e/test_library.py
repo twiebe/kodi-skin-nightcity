@@ -3,7 +3,7 @@ import time
 
 import pytest
 
-from conftest import action, builtin, cond, info, rpc, screenshot, seed, wait_for
+from conftest import action, builtin, choose, cond, info, rpc, screenshot, seed, select_dialog, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -90,6 +90,28 @@ def test_view_button_switches_to_wall(movies):
     wait_for('Control.IsVisible({}) + Control.HasFocus(9073)'.format(LIST))
     action('left')
     wait_for('Control.HasFocus({})'.format(LIST))
+
+
+def test_sort_pill_opens_kodis_sort_list(movies):
+    """The sort pill of a list of movies opens Kodi's list of the sorts the list offers, the
+    current one focused; the one taken sorts the list, Back leaves it."""
+    builtin('Container.SetViewMode({})'.format(LIST))
+    wait_for('Control.IsVisible({})'.format(LIST))
+    builtin('SetFocus(9071)')
+    wait_for('Control.HasFocus(9071)')
+    before = info('Container.SortMethod')['Container.SortMethod']
+    action('select')
+    at = select_dialog()
+    assert info('Container(3).ListItem.Label')['Container(3).ListItem.Label'] == before
+    action('back')
+    wait_for('!Window.IsActive(selectdialog) + Control.HasFocus(9071)')
+    assert info('Container.SortMethod')['Container.SortMethod'] == before
+    action('select')
+    choose(at + 1 if at == 0 else at - 1, focused=at)
+    wait_for('Control.HasFocus(9071) + !String.IsEqual(Container.SortMethod,{})'.format(before))
+    action('select')  # and back to the sort it had
+    choose(at)
+    wait_for('String.IsEqual(Container.SortMethod,{})'.format(before))
 
 
 def test_videonav_path_line(movies):

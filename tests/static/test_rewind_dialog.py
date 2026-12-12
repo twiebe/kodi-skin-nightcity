@@ -72,18 +72,13 @@ def test_the_flow_ends_above_the_help():
 def test_down_goes_from_kodis_list_to_the_block_and_on_to_the_buttons():
     """The flow sets its children's up and down (list 5 to the block, the block to the flow's
     down); Kodi moves past the hidden block by the block's own down, so the other settings dialogs
-    still go from their list to the buttons."""
+    still go from their list to the buttons. The round through the buttons:
+    test_button_round.py."""
     controls, flow = _controls(), _flow()
     assert controls['5'].find('onup') is None and controls['5'].find('ondown') is None
     assert [d.text for d in flow.findall('ondown')] == ['9002']
-    # up wraps to the block's last row; without the block the navigation is list 5 itself, which
-    # Kodi takes as wrapping inside its list as before
-    ups = [(u.get('condition'), u.text) for u in flow.findall('onup')]
-    assert ups == [('$EXP[RewindSettingsBlock]', '9102'), (None, '5')]
     assert controls['9099'].findtext('defaultcontrol') == '9100'
-    assert (controls['9100'].findtext('onup'), controls['9100'].findtext('ondown')) == ('5', '9002')
-    ups = {u.get('condition'): u.text for u in controls['9002'].findall('onup')}
-    assert ups == {'$EXP[RewindSettingsBlock]': '9100', '!$EXP[RewindSettingsBlock]': '5'}
+    assert [d.text for d in controls['9100'].findall('ondown')] == ['9002']
 
 
 def test_the_dialog_fills_the_values_on_open():

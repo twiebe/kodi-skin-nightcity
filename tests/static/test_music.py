@@ -299,7 +299,8 @@ def test_music_osd_buttons_and_queue():
     for group in ('600', '620'):
         assert actions(c[group], 'ondown') == [('Control.IsVisible(701)', '701'), ('Control.IsVisible(700)', '700'),
                                                 ('', 'noop')]
-        assert actions(c[group], 'onup') == [('', 'noop')]
+        # Up closes the controls, as the video's left row (test_level_hints.py)
+        assert actions(c[group], 'onup') == [('', 'Dialog.Close(musicosd)')]
     window = parse(ROOT / '1080i' / 'MusicOSD.xml')
     assert 'NotifyAll(nightcity,music_queue_select)' in [o.text for o in window.findall('onload')]
     # one album: lines (701); else cards (700); only the shown list loads

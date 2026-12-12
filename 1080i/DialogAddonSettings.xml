@@ -38,7 +38,10 @@
                 <height>740</height>
                 <itemgap>-20</itemgap>
                 <onleft>3</onleft>
+                <!-- the buttons under the settings close their round (DESIGN.md Navigation); the
+                     categories beside them have none under them and wrap -->
                 <ondown>9002</ondown>
+                <onup>9002</onup>
             </control>
             <control type="label" id="6">
                 <left>64</left>
@@ -54,7 +57,12 @@
                 <left>224</left>
                 <top>860</top>
                 <control type="grouplist" id="9002">
-                    <onup>5</onup>
+                    <!-- Up to the last setting, Down to the first: Kodi's grouplist moves there on
+                         these actions -->
+                    <onup>SetFocus(5)</onup>
+                    <onup>Action(LastPage)</onup>
+                    <ondown>SetFocus(5)</ondown>
+                    <ondown>Action(FirstPage)</ondown>
                     <left>30</left>
                     <top>-10</top>
                     <width>1340</width>

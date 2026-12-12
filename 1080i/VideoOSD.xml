@@ -2,8 +2,9 @@
 <!-- OSD: path, clock and state on top; what plays and the seek line come from the seek bar
      dialog. "ends at" beside its times, playback buttons and stop left, track buttons right.
      Subtitles and audio show a track panel, video a panel with what the video is; left and
-     right in a panel step along the buttons. Up on subtitles or audio goes into the track list,
-     OK opens the full settings. Chapters opens the chapter panel above the row
+     right in a panel step along the buttons, Down or Back go back onto its button (the OSD
+     stays; Back held closes it, scripts/nightcity.py BACK_KEYMAP). Up on subtitles or audio goes
+     into the track list, OK opens the full settings. Chapters opens the chapter panel above the row
      (VideoOSDBookmarks.xml). Stats, switched on in the skin settings (Player), closes the row
      on the right: its panel shows while it has the focus, OK keeps it over the bare video.
      Down from the bar is the cast and crew row (Custom_1141_OSDCast.xml). Switched on in the skin settings (Player), the OSD and
@@ -128,7 +129,9 @@
             <itemgap>-4</itemgap>
             <!-- the same: subtitles, the first button of the row -->
             <defaultcontrol always="true">605</defaultcontrol>
-            <onup>noop</onup>
+            <!-- Up closes the OSD on stats, as on the other row; the buttons with a panel above
+                 them open it with their own Up -->
+            <onup>Dialog.Close(videoosd)</onup>
             <!-- Down: the cast and crew row of a library title; the chapters are a button -->
             <ondown condition="VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)">ActivateWindow(1141)</ondown>
             <!-- the cast row replaces the controls; the chapter panel opens above them -->
@@ -142,13 +145,13 @@
                 <!-- Up: the track list on the playing track; OK: the full settings at once
                      (delays, subtitle look), which are the list's last row -->
                 <param name="onclick" value="ActivateWindow(osdsubtitlesettings)"/>
-                <onup>SetFocus(651,$INFO[Window(Home).Property(nc.sub.pos)],absolute)</onup>
+                <onup condition="Integer.IsGreater(Container(651).NumItems,0)">SetFocus(651,$INFO[Window(Home).Property(nc.sub.pos)],absolute)</onup>
             </include>
             <include content="PillButton">
                 <param name="id" value="606"/>
                 <param name="label" value="$LOCALIZE[31054]"/>
                 <param name="onclick" value="ActivateWindow(osdaudiosettings)"/>
-                <onup>SetFocus(652,$INFO[Window(Home).Property(nc.audio.pos)],absolute)</onup>
+                <onup condition="Integer.IsGreater(Container(652).NumItems,0)">SetFocus(652,$INFO[Window(Home).Property(nc.audio.pos)],absolute)</onup>
             </include>
             <include content="PillButton">
                 <param name="id" value="607"/>
@@ -236,16 +239,16 @@
             <onleft>602</onleft>
             <onright>602</onright>
         </control>
-        <!-- Up from the play controls closes the OSD with the player keys (VideoOSD 600): back to
-             the playing film, episode or video, at the player's top edge. Not on subtitles, audio,
-             video and chapters, where Up opens their panel -->
+        <!-- Up from the play controls and stats closes the OSD (600, 620): back to the playing
+             film, episode or video, at the player's top edge. Not on subtitles, audio, video and
+             chapters, where Up opens their panel -->
         <include content="LevelHint">
             <param name="id" value="695"/>
             <param name="key" value="↑"/>
             <param name="label" value="$VAR[HintOsdUp]"/>
             <param name="top" value="140"/>
             <param name="align" value="center"/>
-            <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]"/>
+            <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611) | Control.HasFocus(609)]"/>
         </include>
         <!-- Down from the bar, the bottom of the controls: the cast row of a library title; also
              while a panel above a button is open (per page, not per element) -->

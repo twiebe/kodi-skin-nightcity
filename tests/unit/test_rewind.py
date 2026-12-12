@@ -525,9 +525,10 @@ def test_a_tick_on_another_file_leaves_the_end_to_the_stop_notice():
 
 
 @pytest.mark.parametrize('current, step, values', [
-    ('', 0, (200, 57, 65)), ('200', 1, (250, 64, 72)), ('200', -1, (150, 50, 58)),
-    ('600', 1, (600, 92, 100)), ('10', -1, (10, 0, 8)), ('x', 0, (200, 57, 65)),
-    ('10', 0, (10, 0, 8)), ('37', 0, (200, 57, 65)),
+    ('', 0, (200, 30, 38)), ('200', 1, (210, 31, 39)), ('200', -1, (190, 28, 36)),
+    ('600', 1, (600, 92, 100)), ('10', -1, (10, 0, 8)), ('x', 0, (200, 30, 38)),
+    ('10', 0, (10, 0, 8)), ('37', 0, (40, 5, 13)), ('45', 0, (50, 6, 14)), ('45', -1, (40, 5, 13)),
+    ('900', 0, (600, 92, 100)),
 ])
 def test_rewind_max_values(current, step, values):
     assert nightcity.rewind_max_values(current, step) == values
@@ -542,8 +543,8 @@ def test_rewind_max_writes_the_skin_strings(monkeypatch):
     fake = type('X', (), {'executebuiltin': staticmethod(calls.append)})
     monkeypatch.setitem(sys.modules, 'xbmc', fake)
     nightcity.COMMANDS['rewind_max']('200', '1')
-    assert calls == ['Skin.SetString(nc.rewind.max.secs,250)', 'Skin.SetString(nc.rewind.max.from,64)',
-                     'Skin.SetString(nc.rewind.max.to,72)']
+    assert calls == ['Skin.SetString(nc.rewind.max.secs,210)', 'Skin.SetString(nc.rewind.max.from,31)',
+                     'Skin.SetString(nc.rewind.max.to,39)']
 
 
 # Fewest stream switches: Kodi reopens a stream on Player.SetSubtitle(index), and CoreELEC's Kodi
@@ -753,10 +754,6 @@ def test_the_override_stream_also_needs_the_option_over_another():
     ('', False, False), ('', True, True), ('on', False, True), ('off', True, False), ('x', True, True)])
 def test_rewind_over(pick, setting, over):
     assert nightcity.rewind_over(pick, setting) is over
-
-
-def test_rewind_over_next():
-    assert [nightcity.rewind_over_next(v) for v in ('', 'on', 'off', 'x')] == ['on', 'off', '', '']
 
 
 def test_a_seek_right_after_the_end_keeps_the_stream_though_kodi_is_late():

@@ -779,6 +779,25 @@ def custom_limit_defaults():
         xbmc.executebuiltin('Skin.SetString(nc.{}.slot{}.limit,{})'.format(page, n, CUSTOM_LIMIT))
 
 
+def slot_option(page, n):
+    """Right on slot n of a page in the skin settings: choose the option of its section from a
+    list (a section without options has none to choose)."""
+    import xbmc
+    raw = [(xbmc.getInfoLabel('Skin.String(nc.{}.slot{})'.format(page, i)),
+            xbmc.getInfoLabel('Skin.String(nc.{}.slot{}.opt)'.format(page, i))) for i in range(1, SLOTS + 1)]
+    key, opt = slot_values(page, raw)[int(n) - 1]
+    opts = dict(CATALOGUE[page]).get(key, ())
+    if len(opts) < 2:
+        return
+    items = [(value, xbmc.getLocalizedString(label)) for value, label in opts]
+    # the first option is stored as empty, and anything unknown counts as it
+    pick = _choose(xbmc.getLocalizedString(SECTIONS[key][0]), items, opt)
+    if pick is None:
+        return
+    name = 'nc.{}.slot{}.opt'.format(page, n)
+    xbmc.executebuiltin('Skin.Reset({})'.format(name) if pick == opts[0][0] else 'Skin.SetString({},{})'.format(name, pick))
+
+
 def _set_slot(page, n, key, opt, fields=None):
     import xbmc
     xbmc.executebuiltin('Skin.SetString(nc.{}.slot{},{})'.format(page, n, key))
@@ -867,6 +886,18 @@ def _select(heading, labels, preselect=-1, details=False):
         home.clearProperty('nc.select.cancelled')
         return CANCELLED
     return chosen
+
+
+def _choose(heading, items, current):
+    """A named value from a select dialog of ITEMS [(value, label)], CURRENT focused (an unknown
+    one counts as the first): the value chosen, None after Back or Cancel or for the same value
+    (DESIGN.md Values)."""
+    values = [value for value, _ in items]
+    at = values.index(current) if current in values else 0
+    chosen = _select(heading, [label for _, label in items], at)
+    if not 0 <= chosen < len(values) or chosen == at:
+        return None
+    return values[chosen]
 
 
 def _ask_name(default):
@@ -2103,6 +2134,54 @@ def osd_hide(current, step):
         xbmc.executebuiltin('Skin.SetString(nc.osd.hide.{},{})'.format(name, value))
 
 
+# The spotlight of Home, Movies and Shows (skin settings, rows S+11 and S+12 of make_sections.py):
+# its source, chosen from a list ('' is stored as an empty string), and its change interval, a
+# slider; "off" is still. An empty interval of movies or shows follows home's (Includes_Home.xml).
+SPOTLIGHT_SOURCES = {'home': ('SpotlightSource', (('', 31003), ('unwatched', 31004), ('off', 351))),
+                     'movies': ('nc.movies.spotlight', (('all', 31003), ('unwatched', 31004), ('off', 351))),
+                     'shows': ('nc.shows.spotlight', (('', 31227), ('unwatched', 31228), ('off', 351)))}
+SPOTLIGHT_INTERVALS = {'home': 'SpotlightInterval', 'movies': 'nc.movies.interval', 'shows': 'nc.shows.interval'}
+SPOTLIGHT_STEPS = ('10', '15', '30', '60', 'off')
+SPOTLIGHT_STEP_DEFAULT = '15'
+
+
+def spot_source(page):
+    """The spotlight's source of a page from a list (skin settings)."""
+    import xbmc
+    name, values = SPOTLIGHT_SOURCES[page]
+    items = [(value, xbmc.getLocalizedString(label)) for value, label in values]
+    pick = _choose(xbmc.getLocalizedString(31002), items, xbmc.getInfoLabel('Skin.String({})'.format(name)))
+    if pick is not None:
+        xbmc.executebuiltin('Skin.SetString({},{})'.format(name, pick) if pick else 'Skin.Reset({})'.format(name))
+
+
+def spot_interval_values(current, step):
+    """(interval, nib from, nib to) after moving the slider of the spotlight's change interval by
+    STEP positions in SPOTLIGHT_STEPS from CURRENT (not a step: 15 s); the nib as
+    osd_hide_values'."""
+    pos = SPOTLIGHT_STEPS.index(current if current in SPOTLIGHT_STEPS else SPOTLIGHT_STEP_DEFAULT)
+    pos = max(0, min(len(SPOTLIGHT_STEPS) - 1, pos + int(step)))
+    start = round(pos * (100 - OSD_HIDE_NIB) / (len(SPOTLIGHT_STEPS) - 1))
+    return SPOTLIGHT_STEPS[pos], start, start + OSD_HIDE_NIB
+
+
+def spot_interval(page, step):
+    """The slider of the spotlight's change interval of a page (skin settings): move it by STEP.
+    The interval is written only when it changed, so step 0 (the page opens) only places the nib
+    and an empty interval goes on following home's."""
+    import xbmc
+    name = SPOTLIGHT_INTERVALS[page]
+    current = xbmc.getInfoLabel('Skin.String({})'.format(name))
+    value, start, end = spot_interval_values(current, step)
+    if value != (current if current in SPOTLIGHT_STEPS else SPOTLIGHT_STEP_DEFAULT):
+        xbmc.executebuiltin('Skin.SetString({},{})'.format(name, value))
+    # the page sends step 0 each time it opens: a nib in place stays untouched
+    for end_name, at in (('from', start), ('to', end)):
+        nib = 'nc.{}.interval.{}'.format(page, end_name)
+        if xbmc.getInfoLabel('Skin.String({})'.format(nib)) != str(at):
+            xbmc.executebuiltin('Skin.SetString({},{})'.format(nib, at))
+
+
 # A media add-on (Jellyfin for Kodi, JellyCon, PlexKodiConnect) puts the media segments of the
 # playing item in Home window properties (segments.<kind>.start/.end, seconds; docs/segments.md);
 # Custom_1155_SkipSegment.xml shows a skip button in them, the next episode prompt
@@ -2529,7 +2608,7 @@ REWIND_BUFFER = 5.0  # s past the point the jump started from
 REWIND_CHECK = 0.25  # s between checks of the subtitle state
 REWIND_APPLY = 2.0   # s Kodi gets to show our switch
 REWIND_JUMP = 1.0    # s more play time than wall time between two checks: a jump (or a fast forward)
-REWIND_MAX_STEPS = (10, 20, 30, 45, 60, 90, 120, 150, 200, 250, 300, 400, 500, 600)
+REWIND_MAX_STEPS = tuple(range(10, 601, 10))
 REWIND_MAX_DEFAULT = 200
 REWIND = {'end': None, 'before': None, 'shown': None, 'expected': None, 'set_at': 0.0, 'matched': False,
           'checked': 0.0, 'path': '', 'seen': None, 'seen_at': 0.0}
@@ -2548,10 +2627,11 @@ REWIND_LATER = {'path': '', 'index': None, 'left': None}
 
 def rewind_max_values(current, step):
     """(seconds, nib from, nib to) after moving the slider of the longest jump back (skin settings,
-    Player) by STEP positions in REWIND_MAX_STEPS from CURRENT (not a step: the default); the nib as
-    seek_undo_values'."""
+    Player) by STEP positions in REWIND_MAX_STEPS from CURRENT (no number: the default; between
+    steps, as the uneven steps before 0.4.121 left it: the nearest); the nib as seek_undo_values'."""
     try:
-        pos = REWIND_MAX_STEPS.index(int(current))
+        secs = min(max(int(current), REWIND_MAX_STEPS[0]), REWIND_MAX_STEPS[-1])
+        pos = (secs - REWIND_MAX_STEPS[0] + 5) // 10
     except ValueError:
         pos = REWIND_MAX_STEPS.index(REWIND_MAX_DEFAULT)
     pos = max(0, min(len(REWIND_MAX_STEPS) - 1, pos + int(step)))
@@ -2572,9 +2652,11 @@ def rewind_over(pick, setting):
     return {'on': True, 'off': False}.get(pick, setting)
 
 
-def rewind_over_next(pick):
-    """The row's next PICK (subtitle settings, rewind_rows): Like settings, on, off, Like settings."""
-    return {'': 'on', 'on': 'off'}.get(pick, '')
+def rewind_over_choices(words, setting):
+    """[(pick, label)] of the chooser for Allow switching subtitles (subtitle settings, rewind_rows):
+    like the skin SETTING (named with its value), on, off."""
+    return [('', '{} ({})'.format(words['like'], words['on'] if setting else words['off'])),
+            ('on', words['on']), ('off', words['off'])]
 
 
 def rewind_candidates(props, wanted, fallback, names):
@@ -2934,14 +3016,27 @@ def rewind_pick():
 
 
 def rewind_over_pick():
-    """Allow switching subtitles: the next pick for this playback (rewind_over_next)."""
+    """Allow switching subtitles: choose the pick for this playback (rewind_over_choices); Back
+    keeps it."""
     import xbmc
     home = _home()
-    pick = rewind_over_next(home.getProperty('nc.rewind.over.pick'))
-    home.setProperty('nc.rewind.over.pick', pick)
-    xbmc.log('nightcity: rewind over other subtitles set to {!r} in the subtitle settings'.format(pick),
-             xbmc.LOGINFO)
+    items = rewind_over_choices(_rewind_words(), xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.over)'))
+    pick = _choose(xbmc.getInfoLabel('$LOCALIZE[31825]'), items, home.getProperty('nc.rewind.over.pick'))
+    if pick is not None:
+        home.setProperty('nc.rewind.over.pick', pick)
+        xbmc.log('nightcity: rewind over other subtitles set to {!r} in the subtitle settings'.format(pick),
+                 xbmc.LOGINFO)
     rewind_dialog()
+
+
+def rewind_language():
+    """Subtitle language after a jump back (skin settings, Player): like the audio or like Kodi."""
+    import xbmc
+    current = 'kodi' if xbmc.getCondVisibility('Skin.HasSetting(nc.rewind.kodi)') else 'audio'
+    items = [('audio', xbmc.getLocalizedString(31819)), ('kodi', xbmc.getLocalizedString(31820))]
+    pick = _choose(xbmc.getLocalizedString(31817), items, current)
+    if pick is not None:
+        xbmc.executebuiltin('Skin.SetBool(nc.rewind.kodi)' if pick == 'kodi' else 'Skin.Reset(nc.rewind.kodi)')
 
 
 class RewindKodi:
@@ -3219,9 +3314,10 @@ HOME_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
 # it came from. Back held on an info page goes back to
 # where the browsing started (back_to_start), in the player's chapter panel and cast row to the
 # player's controls: without sections of their own Kodi took the global long press there, one
-# step back like a single Back. Kodi knows long presses only in the keyboard
-# section (CEC and MCE remotes send theirs in the remote section). Over the bare video (Kodi's
-# FullscreenVideo section: no OSD, row or info page in front, those keep their sections) Back
+# step back like a single Back. In the player's controls the keys of PreviousMenu are Back too,
+# for Back in a panel goes back onto its button; held it closes the controls as it always did.
+# Kodi knows long presses only in the keyboard section (CEC and MCE remotes send theirs in the
+# remote section). Over the bare video (Kodi's FullscreenVideo section: no OSD, row or info page in front, those keep their sections) Back
 # stops it: leaving the video stops it, Kodi left it running behind the menus. Tab (Fullscreen)
 # still does; chains over the video, the chapter panel, the cast row and the fullscreen trailer
 # (Back ends it, its page opens again) are dialogs or go by the player's stop. Written whatever
@@ -3256,6 +3352,23 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <escape mod="longpress">NotifyAll(nightcity,back_to_start)</escape>
     </keyboard>
   </videobookmarks>
+  <!-- the player's controls: Back in a panel goes back onto its button (VideoOSD.xml), Esc, a
+       gamepad's back and a right click too; held it closes the controls from anywhere in them,
+       as before the panels had a Back -->
+  <videoosd>
+    <keyboard>
+      <escape>Back</escape>
+      <backspace mod="longpress">Dialog.Close(videoosd)</backspace>
+      <browser_back mod="longpress">Dialog.Close(videoosd)</browser_back>
+      <escape mod="longpress">Dialog.Close(videoosd)</escape>
+    </keyboard>
+    <gamepad>
+      <back>Back</back>
+    </gamepad>
+    <mouse>
+      <rightclick>Back</rightclick>
+    </mouse>
+  </videoosd>
   <window1141>
     <keyboard>
       <backspace mod="longpress">NotifyAll(nightcity,back_to_start)</backspace>
@@ -5118,6 +5231,31 @@ def lib_bar(action, *args):
     _bar_command(_lib_bar, action, args)
 
 
+# the sorts of the library grid (Skin.String(nc.sort), Custom_1110_Library.xml), named as Kodi's
+# own sort dialog names them; Kodi keeps no runtime (time) of a show
+LIB_SORTS = (('sorttitle', 556), ('year', 562), ('dateadded', 570), ('rating', 563), ('time', 2050))
+
+
+def lib_sort():
+    """The library's sort from a list (its menu); a sort by runtime chosen for the movies is the
+    title for the shows."""
+    import xbmc
+    shows = xbmc.getInfoLabel('Window(Home).Property(nc.library)') == 'tvshows'
+    items = [(value, xbmc.getLocalizedString(label)) for value, label in LIB_SORTS if not (shows and value == 'time')]
+    pick = _choose(xbmc.getLocalizedString(39010), items, xbmc.getInfoLabel('Skin.String(nc.sort)'))
+    if pick is not None:
+        xbmc.executebuiltin('Skin.SetString(nc.sort,{})'.format(pick))
+        lib_bar('changed')
+
+
+def video_sort():
+    """The sort of a plugin's list (MyVideoNav.xml 9071): Kodi's sort button (3) opens Kodi's
+    chooser of the sorts the plugin offers; the bar's groups follow once it closed."""
+    import xbmc
+    xbmc.executebuiltin('SendClick(3)', True)
+    video_bar('changed')
+
+
 def _escaping_bar(bar, action, args):
     """escape: the keys of PreviousMenu (BACK_KEYMAP). On the bar they cancel it, off it they are
     Back, as on info pages and the library grid: PreviousMenu left the window from any folder,
@@ -5153,7 +5291,9 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'music_queue_select': music_queue_select, 'lib_filter': lib_filter,
             'lib_layout': lib_layout, 'lib_details': lib_details, 'music_filter': music_filter, 'plugin_filter': plugin_filter, 'combo': combo,
             'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key,
-            'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick}
+            'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick,
+            'rewind_language': rewind_language, 'spot_source': spot_source, 'spot_interval': spot_interval,
+            'slot_option': slot_option, 'lib_sort': lib_sort, 'video_sort': video_sort}
 
 
 # --- the skin service -------------------------------------------------------------------------

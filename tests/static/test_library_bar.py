@@ -65,7 +65,8 @@ def test_the_menu_tells_the_service_about_the_sort():
         params = {p.get('name'): p.get('value') for p in button.findall('param')}
         assert params['onfocus'] == 'NotifyAll(nightcity,lib_bar:prepare)'
         clicks = [e.text for e in button.findall('onclick')]
-        assert clicks[-1] == 'NotifyAll(nightcity,lib_bar:changed)', cid
+        # the sort's list (script lib_sort) tells the service itself once a sort was chosen
+        assert clicks[-1:] == (['NotifyAll(nightcity,lib_bar:changed)'] if cid == '5102' else []), cid
     assert 'NotifyAll(nightcity,lib_bar:changed)' in [o.text for o in parse(ROOT / '1080i' / WINDOW).findall('onload')]
 
 

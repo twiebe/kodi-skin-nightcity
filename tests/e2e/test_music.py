@@ -106,6 +106,29 @@ def test_album_page_opens_with_its_tracks(music):
     wait_for('!Window.IsActive(musicinformation)')  # Up from the buttons leaves the page
 
 
+def test_album_page_buttons_wrap(music):
+    """Left on the first button goes to the last, Right there back to the first."""
+    open_album()
+    wait_for('Control.HasFocus(9001)')
+    action('left')
+    wait_for('ControlGroup(9000).HasFocus() + !Control.HasFocus(9001)')
+    action('right')
+    wait_for('Control.HasFocus(9001)')
+
+
+def test_down_on_the_more_row_opens_the_album(music):
+    """The more row is the bottom of the page: Down opens the focused album as OK does."""
+    open_album()
+    if not holds('Control.IsVisible(5310)'):
+        pytest.skip('the album has no more row')
+    wait_for('Integer.IsGreater(Container(5301).NumItems,0)', timeout=10)
+    builtin('SetFocus(5301)')
+    wait_for('Control.HasFocus(5301)')
+    album = info('Container(5301).ListItem.DBID')['Container(5301).ListItem.DBID']
+    action('down')
+    wait_for('Window.IsActive(musicinformation) + Integer.IsEqual(ListItem.DBID,{})'.format(album), timeout=10)
+
+
 def test_a_track_plays_the_album_from_there(music):
     open_album()
     action('down')
@@ -157,12 +180,38 @@ def test_osd_rows_wrap_and_land_on_the_neighbour(music):
     builtin('SetFocus(603)')
     wait_for('Control.HasFocus(603)')
     wait_for('Control.IsVisible(701) | Control.IsVisible(700)')
+    assert holds('Control.IsVisible(695)')
     action('down')
     wait_for('Control.HasFocus(701) | Control.HasFocus(700)')
+    # the queue is a level of its own: Up goes to the controls in sight, no hint names it
+    wait_for('!Control.IsVisible(695)')
     action('up')
-    wait_for('Control.HasFocus(603)')
+    wait_for('Control.HasFocus(603) + Control.IsVisible(695)')
     action('back')
     wait_for('!Window.IsActive(musicosd)')
+
+
+def test_up_on_the_osd_closes_it(music):
+    """No button of the music OSD has a panel above it: Up on either row closes the OSD, back to
+    the visualisation, which the hint at its top edge names."""
+    open_album()
+    builtin('SetFocus(5050,0,absolute)')
+    wait_for('Control.HasFocus(5050)')
+    action('select')
+    wait_for('Window.IsActive(visualisation)')
+    wait_for('!Window.IsVisible(musicinformation)')
+    player_screen()
+    for button in (602, 621):
+        action('osd')
+        wait_for('Window.IsActive(musicosd)')
+        builtin('SetFocus({})'.format(button))
+        wait_for('Control.HasFocus({}) + Control.IsVisible(695)'.format(button))
+        if button == 602:
+            time.sleep(0.5)
+            screenshot('e2e-music-osd-up-hint')
+        action('up')
+        wait_for('!Window.IsVisible(musicosd)', timeout=5)
+        assert holds('Window.IsActive(visualisation) + Player.HasAudio')
 
 
 def test_osd_queue_plays_the_chosen_track(music):
@@ -235,6 +284,14 @@ def test_osd_queue_of_several_albums_shows_covers(music):
     screenshot('e2e-music-osd-mixed')
     action('down')
     wait_for('Control.HasFocus(700)')
+    # the row wraps round: Left on the first card to the last, Right back to the first
+    builtin('SetFocus(700,0,absolute)')
+    wait_for('Integer.IsEqual(Container(700).CurrentItem,1)')
+    last = info('Container(700).NumItems')['Container(700).NumItems']
+    action('left')
+    wait_for('Integer.IsEqual(Container(700).CurrentItem,{})'.format(last))
+    action('right')
+    wait_for('Integer.IsEqual(Container(700).CurrentItem,1)')
     action('back')
     wait_for('!Window.IsActive(musicosd)')
 

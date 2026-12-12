@@ -66,8 +66,9 @@ def chapters():
 
 def test_chapters_button_shows_the_chapter_panel(tracks):
     """As a track panel: the chapter panel shows as the button gets the focus, on the playing
-    chapter. Up or OK go into it, Down or Back back onto the button, Left past the first card on
-    to video, Right past the last to stats with its setting, else round to the far left."""
+    chapter. Up or OK go into it, Down or Back back onto the button. The cards wrap round: Left
+    on the first goes to the last, Right on the last to the first; the bookmark buttons in the
+    head wrap the same way."""
     chapters()
     assert int(info('Container(11).NumItems')['Container(11).NumItems']) == 3
     screenshot('osd-chapter-panel')
@@ -84,14 +85,23 @@ def test_chapters_button_shows_the_chapter_panel(tracks):
     builtin('SetFocus(11,0,absolute)')
     wait_for('Integer.IsEqual(Container(11).CurrentItem,1)')
     action('left')
-    wait_for('!Window.IsVisible(videobookmarks) + Control.HasFocus(607)', timeout=5)
-    chapters()
-    action('up')
-    wait_for('Control.HasFocus(11)', timeout=5)
-    builtin('SetFocus(11,2,absolute)')
-    wait_for('Integer.IsEqual(Container(11).CurrentItem,3)')
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(11) + Integer.IsEqual(Container(11).CurrentItem,3)',
+             timeout=5)
     action('right')
-    wait_for('!Window.IsVisible(videobookmarks) + Control.HasFocus(601)', timeout=5)
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(11) + Integer.IsEqual(Container(11).CurrentItem,1)',
+             timeout=5)
+    # the head's buttons: add and clear (add episode bookmark only in an episode)
+    action('up')
+    wait_for('Control.HasFocus(2)', timeout=5)
+    action('left')
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(3)', timeout=5)
+    action('right')
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(2)', timeout=5)
+    # Down leaves the panel as before, onto its button
+    action('down')
+    wait_for('Control.HasFocus(11)', timeout=5)
+    action('down')
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(90)', timeout=5)
 
 
 def _chapters_pill_lit(name):
@@ -319,6 +329,40 @@ def test_back_in_the_rows_goes_back_to_the_controls(tracks):
     _rows(True)
     press('backspace')
     wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(90)', timeout=5)
+
+
+def _into_panel(button, panel):
+    builtin('NotifyAll(nightcity,home_keymap)')
+    time.sleep(1)
+    focus(button)
+    wait_for('Control.IsVisible({})'.format(panel))
+    action('up')
+    wait_for('Control.HasFocus({})'.format(panel))
+    time.sleep(0.3)
+
+
+@pytest.mark.parametrize('button, panel, key', [(605, 651, 'backspace'), (606, 652, 'backspace'),
+                                                (607, 653, 'backspace'), (605, 651, 'escape')])
+def test_back_in_a_panel_goes_back_to_its_button(tracks, button, panel, key):
+    """Back in a panel goes one level: the panel closes onto its button, the controls stay
+    (Esc too: BACK_KEYMAP videoosd). Back on the button then closes them."""
+    _into_panel(button, panel)
+    press(key)
+    wait_for('Window.IsActive(videoosd) + Control.HasFocus({}) + !Control.HasFocus({})'.format(button, panel), timeout=5)
+    time.sleep(0.5)
+    assert cond('Window.IsVisible(videoosd)')['Window.IsVisible(videoosd)']
+    press(key)
+    wait_for('!Window.IsVisible(videoosd)', timeout=5)
+    assert cond('Player.HasVideo')['Player.HasVideo']
+
+
+@pytest.mark.parametrize('key', ['backspace', 'escape'])
+def test_back_held_in_a_panel_closes_the_osd(tracks, key):
+    """Back held keeps closing the controls from a panel, as before Back there went one level."""
+    _into_panel(605, 651)
+    press(key, hold=1000)
+    wait_for('!Window.IsVisible(videoosd)', timeout=5)
+    assert cond('Player.HasVideo')['Player.HasVideo']
 
 
 def test_back_over_the_bare_video_stops_it(tracks):

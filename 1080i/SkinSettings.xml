@@ -3,11 +3,12 @@
      left, the rows of the focused category on the right, its description at the bottom. Home,
      Movies and Shows hold the spotlight and 12 slots of their page, Music and Music videos the
      12 slots only: OK on a slot picks a section
-     (script section_pick, Kodi's select dialog), right cycles the option, "move" in the dialog
-     grabs the slot (dark blue), up/down carry it, OK drops it. Slot rows come from
-     Includes_Sections.xml (tools/make_sections.py). Window properties: nc.hp.tab (category
-     shown), nc.hp.grab (grabbed slot as page.n), nc.hp.slide (the delay slider of Player is
-     taken). Main menu comes first, the colour scheme at its end; Ratings, Player and What's new last. -->
+     (script section_pick, Kodi's select dialog), right opens the list of its option
+     (slot_option), "move" in the dialog grabs the slot (dark blue), up/down carry it, OK drops
+     it. Slot rows come from Includes_Sections.xml (tools/make_sections.py). Window properties:
+     nc.hp.tab (category shown), nc.hp.grab (grabbed slot as page.n), nc.hp.slide (the focused
+     slider is taken: the player's delays, the spotlight's change interval). Main menu comes
+     first, the colour scheme at its end; Ratings, Player and What's new last. -->
 <window>
     <defaultcontrol always="true">9000</defaultcontrol>
     <onload>SetProperty(nc.hp.tab,menu)</onload>
@@ -588,7 +589,8 @@
                     <param name="line" value="true"/>
                 </include>
                 <!-- subtitles after a short jump back (scripts/nightcity.py rewind_seek): on by
-                     default, the skin bool stores off; which language, and how long a jump -->
+                     default, the skin bool stores off; which language (a list, script rewind_language), and how
+                     long a jump -->
                 <include content="SkinSettingsToggle">
                     <param name="id" value="716"/>
                     <param name="label" value="$LOCALIZE[31815]"/>
@@ -601,8 +603,8 @@
                         <width>1260</width>
                         <include>SettingsRowLook</include>
                         <label>$LOCALIZE[31817]</label>
-                        <onclick>Skin.ToggleSetting(nc.rewind.kodi)</onclick>
-                        <onright>Skin.ToggleSetting(nc.rewind.kodi)</onright>
+                        <onclick>NotifyAll(nightcity,rewind_language)</onclick>
+                        <onright>Action(Select)</onright>
                         <onleft>9006</onleft>
                         <onup>716</onup>
                         <ondown>718</ondown>

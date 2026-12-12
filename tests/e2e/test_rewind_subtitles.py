@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-from conftest import ROOT, _data, action, builtin, builtins, info, rpc, wait_for
+from conftest import ROOT, _data, action, builtin, builtins, choose, info, rpc, select_dialog, wait_for
 from test_level_hints import key
 from test_seek_undo import ARMED, _seek_to
 
@@ -421,7 +421,8 @@ def _choose(steps):
 
 def test_the_subtitle_settings_set_the_picks(clip_playing):
     """Kodi's subtitle settings during playback: down past Kodi's list into the block, the chooser
-    picks German, Back keeps it, Auto again; Allow switching subtitles cycles."""
+    picks German, Back keeps it, Auto again; Allow switching subtitles from its list. The buttons close
+    the round of Kodi's list and the block."""
     builtin('ActivateWindow(osdsubtitlesettings)')
     wait_for('Window.IsActive(osdsubtitlesettings) + Control.IsVisible(9099)')
     wait_for('String.StartsWith(Window(Home).Property(nc.rewind.row.pick),Auto)')
@@ -443,38 +444,71 @@ def test_the_subtitle_settings_set_the_picks(clip_playing):
     # the second row: Like settings, on
     action('down')
     wait_for('Control.HasFocus(9102)')
+    action('right')  # Right as OK: the list of like settings, on, off
+    choose(1, focused=0)
+    wait_for('String.IsEqual(Window(Home).Property(nc.rewind.over.pick),on) + Control.HasFocus(9102)', timeout=5)
     action('select')
-    wait_for('String.IsEqual(Window(Home).Property(nc.rewind.over.pick),on)', timeout=5)
+    select_dialog(1)
+    action('back')
+    wait_for('!Window.IsActive(selectdialog) + Control.HasFocus(9102)')
+    assert info('Window(Home).Property(nc.rewind.over.pick)')['Window(Home).Property(nc.rewind.over.pick)'] == 'on'
     action('down')
     wait_for('Control.HasFocus(28) | Control.HasFocus(29) | Control.HasFocus(30)')
     action('up')
     wait_for('Control.HasFocus(9102)')
-    # up from the top of Kodi's list wraps to the block's last row, not to Kodi's last row
-    for _ in range(20):
-        action('up')
-        if info('System.CurrentControlId')['System.CurrentControlId'] == '9102':
-            break
-    else:
-        raise AssertionError('up from the top of Kodi\'s list did not wrap to the block')
+    action('down')
+    wait_for('ControlGroup(9002).HasFocus()')
+    # Down from the buttons to Kodi's first row, Up from there back to the buttons
+    action('down')
+    wait_for('ControlGroup(5).HasFocus()')
+    first = info('System.CurrentControlId')['System.CurrentControlId']
+    action('up')
+    wait_for('ControlGroup(9002).HasFocus()')
+    action('down')
+    _wait_focused(first)
+    # Up from the block's first row to Kodi's last row, Down from there to the block
+    builtin('SetFocus(9101)')
+    wait_for('Control.HasFocus(9101)')
+    action('up')
+    wait_for('ControlGroup(5).HasFocus()')
+    action('down')
+    wait_for('Control.HasFocus(9101)')
     action('back')
     wait_for('!Window.IsActive(osdsubtitlesettings)')
-    # the audio settings keep Kodi's dialog as it was
+    # the audio settings: Kodi's list and the buttons, without the block
     builtin('ActivateWindow(osdaudiosettings)')
     wait_for('Window.IsActive(osdaudiosettings)')
     assert not cond_visible('Control.IsVisible(9099)')
-    # up from Kodi's first row wraps inside its list, as before
-    first = info('System.CurrentControlId')['System.CurrentControlId']
-    action('up')
-    wait_for('!Control.HasFocus({})'.format(first))
-    assert info('System.CurrentControlId')['System.CurrentControlId'] not in ('28', '29', '30', '9101', '9102')
-    for _ in range(12):  # down from Kodi's list goes to the buttons, as before
+    wait_for('ControlGroup(5).HasFocus()')
+    for _ in range(12):  # down from Kodi's list goes to the buttons
         action('down')
-        if info('System.CurrentControlId')['System.CurrentControlId'] in ('28', '29', '30'):
+        if cond_visible('ControlGroup(9002).HasFocus()'):
             break
     else:
         raise AssertionError('down from Kodi\'s audio list did not reach the buttons')
+    action('down')
+    wait_for('ControlGroup(5).HasFocus()')
+    first = info('System.CurrentControlId')['System.CurrentControlId']
+    action('up')
+    wait_for('ControlGroup(9002).HasFocus()')
+    action('up')
+    wait_for('ControlGroup(5).HasFocus()')
+    last = info('System.CurrentControlId')['System.CurrentControlId']
+    assert last != first
+    action('down')
+    wait_for('ControlGroup(9002).HasFocus()')
+    action('down')
+    _wait_focused(first)
     action('back')
     wait_for('!Window.IsActive(osdaudiosettings)')
+
+
+def _wait_focused(cid, timeout=5):
+    """Kodi's settings rows have negative ids, which Control.HasFocus does not take."""
+    end = time.time() + timeout
+    while info('System.CurrentControlId')['System.CurrentControlId'] != cid:
+        assert time.time() < end, 'the focus is not on {}'.format(cid)
+        time.sleep(0.1)
 
 
 def cond_visible(condition):

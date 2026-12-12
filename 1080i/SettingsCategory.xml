@@ -49,7 +49,9 @@
                 <!-- Left leaves the page, back to the console -->
                 <onleft>Action(Back)</onleft>
                 <onright>5</onright>
+                <!-- the level button under the categories closes their round (DESIGN.md Navigation) -->
                 <ondown>20</ondown>
+                <onup>20</onup>
             </control>
             <control type="grouplist" id="5">
                 <left>550</left>
@@ -75,7 +77,12 @@
                 <top>950</top>
                 <width>420</width>
                 <height>72</height>
-                <onup>3</onup>
+                <!-- Up to the last category, Down to the first: Kodi's grouplist moves there on these
+                     actions -->
+                <onup>SetFocus(3)</onup>
+                <onup>Action(LastPage)</onup>
+                <ondown>SetFocus(3)</ondown>
+                <ondown>Action(FirstPage)</ondown>
                 <onleft>Action(Back)</onleft>
                 <onright>5</onright>
                 <include content="ListButton">
