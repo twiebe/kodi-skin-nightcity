@@ -66,8 +66,9 @@ def chapters():
 
 def test_chapters_button_shows_the_chapter_panel(tracks):
     """As a track panel: the chapter panel shows as the button gets the focus, on the playing
-    chapter. Up or OK go into it, Down or Back back onto the button, Left past the first card on
-    to video, Right past the last to stats with its setting, else round to the far left."""
+    chapter. Up or OK go into it, Down or Back back onto the button. The cards wrap round: Left
+    on the first goes to the last, Right on the last to the first; the bookmark buttons in the
+    head wrap the same way."""
     chapters()
     assert int(info('Container(11).NumItems')['Container(11).NumItems']) == 3
     screenshot('osd-chapter-panel')
@@ -84,14 +85,23 @@ def test_chapters_button_shows_the_chapter_panel(tracks):
     builtin('SetFocus(11,0,absolute)')
     wait_for('Integer.IsEqual(Container(11).CurrentItem,1)')
     action('left')
-    wait_for('!Window.IsVisible(videobookmarks) + Control.HasFocus(607)', timeout=5)
-    chapters()
-    action('up')
-    wait_for('Control.HasFocus(11)', timeout=5)
-    builtin('SetFocus(11,2,absolute)')
-    wait_for('Integer.IsEqual(Container(11).CurrentItem,3)')
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(11) + Integer.IsEqual(Container(11).CurrentItem,3)',
+             timeout=5)
     action('right')
-    wait_for('!Window.IsVisible(videobookmarks) + Control.HasFocus(601)', timeout=5)
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(11) + Integer.IsEqual(Container(11).CurrentItem,1)',
+             timeout=5)
+    # the head's buttons: add and clear (add episode bookmark only in an episode)
+    action('up')
+    wait_for('Control.HasFocus(2)', timeout=5)
+    action('left')
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(3)', timeout=5)
+    action('right')
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(2)', timeout=5)
+    # Down leaves the panel as before, onto its button
+    action('down')
+    wait_for('Control.HasFocus(11)', timeout=5)
+    action('down')
+    wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(90)', timeout=5)
 
 
 def _chapters_pill_lit(name):

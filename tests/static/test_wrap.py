@@ -97,8 +97,6 @@ NOT_WRAPPED = {
     ('VideoOSD.xml', '651'): {'ondown'},
     ('VideoOSD.xml', '652'): {'ondown'},
     ('VideoOSD.xml', None): {'onup', 'ondown'},
-    ('VideoOSDBookmarks.xml', '11'): {'onleft', 'onright'},
-    ('VideoOSDBookmarks.xml', '9000'): {'onleft', 'onright'},
 }
 
 

@@ -256,10 +256,11 @@ def test_chapters_button_opens_the_chapter_panel():
 def test_chapter_panel_above_the_button():
     """The panel sits above the button row and below the seek line's top: a frame with the
     chapters' thumbnails and the bookmark buttons in its head. Up from the list goes to the
-    buttons, Down or Back from either back onto the button; Left and Right past the ends move on
-    to the neighbouring buttons, as in the track panels, after the panel closed at once (SetFocus
-    goes to the topmost dialog): right of chapters is stats with its setting, else the row wraps
-    to the left row."""
+    buttons, Down or Back from either back onto the button. The cards and the head's buttons are
+    rows and wrap round (Kodi wraps where nothing is set on the side): the panel is left with Down
+    or Back. On its button (the stand-in 90) Left and Right move on to the neighbouring buttons,
+    after the panel closed at once (SetFocus goes to the topmost dialog): right of chapters is
+    stats with its setting, else the row wraps to the left row."""
     dialog = load('VideoOSDBookmarks.xml')
     assert not any('RunScript' in (o.text or '') for o in dialog.iter())
     assert dialog.findtext('defaultcontrol') == '90'
@@ -273,10 +274,12 @@ def test_chapter_panel_above_the_button():
     assert actions(chapters, 'ondown') == actions(chapters, 'onback') == [('', '90')]
     assert actions(buttons, 'onup') == [('', 'noop')]
     assert actions(buttons, 'onback') == [('', '90')]
-    for control in (chapters, buttons, controls['90']):
-        assert actions(control, 'onleft') == [('', 'Dialog.Close(videobookmarks,true)'), ('', 'SetFocus(607)')]
-        assert actions(control, 'onright') == [('', 'Dialog.Close(videobookmarks,true)'), (STATS, 'SetFocus(609)'),
-                                               ('!' + STATS, 'SetFocus(601)')]
+    for control in (chapters, buttons):
+        assert actions(control, 'onleft') == actions(control, 'onright') == []
+    stand_in = controls['90']
+    assert actions(stand_in, 'onleft') == [('', 'Dialog.Close(videobookmarks,true)'), ('', 'SetFocus(607)')]
+    assert actions(stand_in, 'onright') == [('', 'Dialog.Close(videobookmarks,true)'), (STATS, 'SetFocus(609)'),
+                                            ('!' + STATS, 'SetFocus(601)')]
     assert actions(buttons, 'ondown') == [('Integer.IsGreater(Container(11).NumItems,0)', '11'),
                                           ('!Integer.IsGreater(Container(11).NumItems,0)', '90')]
 
