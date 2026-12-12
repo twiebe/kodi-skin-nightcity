@@ -72,6 +72,13 @@ def test_timer_does_not_run(change):
     assert not truth(timer().find('start').text, change)
 
 
+@pytest.mark.parametrize('button', ['605', '606', '607'])
+def test_timer_runs_on_a_panel_button(button):
+    """Back in a track or video panel puts the focus on its button (VideoOSD.xml): from there the
+    OSD hides by itself again, as on any button."""
+    assert truth(timer().find('start').text, PLAYING | {'Control.HasFocus({})'.format(button)})
+
+
 def test_any_key_restarts_the_countdown():
     """Kodi resets a timer while its reset condition holds: until a second passed without input,
     which is why the wait is the delay less that second."""

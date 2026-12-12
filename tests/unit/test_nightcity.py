@@ -896,7 +896,7 @@ def test_back_keymap_turns_previous_menu_into_back_on_info_pages():
     import xml.etree.ElementTree as ET
     root = ET.fromstring(nightcity.BACK_KEYMAP)
     # the library grid: test_library_bar.py; the player's chapter and cast rows: Back held only
-    assert [w.tag for w in root] == ['movieinformation', 'videobookmarks', 'window1141', 'window1110', 'home', 'music',
+    assert [w.tag for w in root] == ['movieinformation', 'videobookmarks', 'videoosd', 'window1141', 'window1110', 'home', 'music',
                                      'videos', 'fullscreenvideo'] + SETTINGS_WINDOWS
     keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('movieinformation') for key in device}
     assert {k: v for k, v in keys.items() if not k[2] and 'play_key' not in v} == {
@@ -929,6 +929,18 @@ def test_back_keymap_long_back_in_the_player_rows(window):
     held = {('keyboard', k, 'longpress'): 'NotifyAll(nightcity,back_to_start)' for k in ('backspace', 'browser_back', 'escape')}
     # Esc in the chapter panel is Back: on the panel's stand-in for its button Back closes the OSD
     assert keys == ({**held, ('keyboard', 'escape', None): 'Back'} if window == 'videobookmarks' else held)
+
+
+def test_back_keymap_in_the_player_controls():
+    """Back in a panel of the controls goes back onto its button (<onback>, VideoOSD.xml), so
+    Esc is Back there too, as in the chapter panel (Esc sends PreviousMenu, which <onback> never
+    sees). Back held keeps closing the controls from anywhere in them: a long press with no
+    mapping of its own came as a plain Back."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(nightcity.BACK_KEYMAP)
+    keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('videoosd') for key in device}
+    held = {('keyboard', k, 'longpress'): 'Dialog.Close(videoosd)' for k in ('backspace', 'browser_back', 'escape')}
+    assert keys == {**held, ('keyboard', 'escape', None): 'Back'}
 
 
 @pytest.mark.parametrize('window', ['home', 'movieinformation', 'window1110'])

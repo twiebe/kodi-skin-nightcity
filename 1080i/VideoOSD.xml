@@ -2,8 +2,9 @@
 <!-- OSD: path, clock and state on top; what plays and the seek line come from the seek bar
      dialog. "ends at" beside its times, playback buttons and stop left, track buttons right.
      Subtitles and audio show a track panel, video a panel with what the video is; left and
-     right in a panel step along the buttons. Up on subtitles or audio goes into the track list,
-     OK opens the full settings. Chapters opens the chapter panel above the row
+     right in a panel step along the buttons, Down or Back go back onto its button (the OSD
+     stays; Back held closes it, scripts/nightcity.py BACK_KEYMAP). Up on subtitles or audio goes
+     into the track list, OK opens the full settings. Chapters opens the chapter panel above the row
      (VideoOSDBookmarks.xml). Stats, switched on in the skin settings (Player), closes the row
      on the right: its panel shows while it has the focus, OK keeps it over the bare video.
      Down from the bar is the cast and crew row (Custom_1141_OSDCast.xml). Switched on in the skin settings (Player), the OSD and

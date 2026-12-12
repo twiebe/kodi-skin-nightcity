@@ -3313,7 +3313,8 @@ HOME_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
 # it came from. Back held on an info page goes back to
 # where the browsing started (back_to_start), in the player's chapter panel and cast row to the
 # player's controls: without sections of their own Kodi took the global long press there, one
-# step back like a single Back. Kodi knows long presses only in the keyboard
+# step back like a single Back. In the player's controls Esc is Back too, for Back in a panel
+# goes back onto its button; held it closes the controls as it always did. Kodi knows long presses only in the keyboard
 # section (CEC and MCE remotes send theirs in the remote section). Over the bare video (Kodi's
 # FullscreenVideo section: no OSD, row or info page in front, those keep their sections) Back
 # stops it: leaving the video stops it, Kodi left it running behind the menus. Tab (Fullscreen)
@@ -3350,6 +3351,16 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <escape mod="longpress">NotifyAll(nightcity,back_to_start)</escape>
     </keyboard>
   </videobookmarks>
+  <!-- the player's controls: Back in a panel goes back onto its button (VideoOSD.xml), Esc too;
+       held it closes the controls from anywhere in them, as before the panels had a Back -->
+  <videoosd>
+    <keyboard>
+      <escape>Back</escape>
+      <backspace mod="longpress">Dialog.Close(videoosd)</backspace>
+      <browser_back mod="longpress">Dialog.Close(videoosd)</browser_back>
+      <escape mod="longpress">Dialog.Close(videoosd)</escape>
+    </keyboard>
+  </videoosd>
   <window1141>
     <keyboard>
       <backspace mod="longpress">NotifyAll(nightcity,back_to_start)</backspace>

@@ -123,6 +123,15 @@ def test_panels_step_along_the_button_row():
         assert controls[panel].findtext('onright') == 'SetFocus({})'.format(right), panel
 
 
+@pytest.mark.parametrize('panel, button', [('651', '605'), ('652', '606'), ('653', '607')])
+def test_back_in_a_panel_goes_back_to_its_button(panel, button):
+    """Back in a panel goes one level (DESIGN.md, The player's panels): the panel closes, the
+    focus is on its button, the controls stay. The video panel's row sits in a grouplist, which
+    hands its own back only to rows without one (CGUIControlGroupList::AddControl)."""
+    controls = _controls(OSD)
+    assert [(a.get('condition'), a.text) for a in controls[panel].findall('onback')] == [(None, button)]
+
+
 @pytest.mark.parametrize('button, panel, prefix, settings', [('605', '651', 'sub', 'osdsubtitlesettings'),
                                                             ('606', '652', 'audio', 'osdaudiosettings')])
 def test_ok_on_a_track_button_opens_all_settings(button, panel, prefix, settings):

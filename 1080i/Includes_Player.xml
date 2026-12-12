@@ -482,6 +482,8 @@
                          row goes back to the button -->
                     <onup>$PARAM[id]</onup>
                     <ondown>$PARAM[button]</ondown>
+                    <!-- Back goes one level: the panel closes onto its button, the controls stay -->
+                    <onback>$PARAM[button]</onback>
                     <onleft>SetFocus($PARAM[left])</onleft>
                     <onright>SetFocus($PARAM[right])</onright>
                     <scrolltime>120</scrolltime>
@@ -711,8 +713,8 @@
          (codec, resolution, SDR/HDR, frame rate, aspect, bitrate when Kodi knows it) and a last
          row that opens Kodi's video settings, the panel's one focusable row: Up on the button
          lands there, OK on the button opens the settings at once, as on subtitles and audio. Up
-         on the row stays (first and last row at once). Left and right focus the neighbouring
-         buttons. -->
+         on the row stays (first and last row at once), Down and Back go back to the button.
+         Left and right focus the neighbouring buttons. -->
     <include name="VideoPanel">
         <param name="id"/>
         <param name="button"/>
@@ -796,6 +798,8 @@
                         <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
                         <include>LookListFocusButton</include>
                         <onclick>ActivateWindow(osdvideosettings)</onclick>
+                        <!-- as in a track panel: back onto the button -->
+                        <onback>$PARAM[button]</onback>
                         <onleft>SetFocus($PARAM[left])</onleft>
                         <onright>SetFocus($PARAM[right])</onright>
                     </control>

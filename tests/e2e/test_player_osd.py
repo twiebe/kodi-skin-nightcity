@@ -321,6 +321,40 @@ def test_back_in_the_rows_goes_back_to_the_controls(tracks):
     wait_for('Window.IsActive(videobookmarks) + Control.HasFocus(90)', timeout=5)
 
 
+def _into_panel(button, panel):
+    builtin('NotifyAll(nightcity,home_keymap)')
+    time.sleep(1)
+    focus(button)
+    wait_for('Control.IsVisible({})'.format(panel))
+    action('up')
+    wait_for('Control.HasFocus({})'.format(panel))
+    time.sleep(0.3)
+
+
+@pytest.mark.parametrize('button, panel, key', [(605, 651, 'backspace'), (606, 652, 'backspace'),
+                                                (607, 653, 'backspace'), (605, 651, 'escape')])
+def test_back_in_a_panel_goes_back_to_its_button(tracks, button, panel, key):
+    """Back in a panel goes one level: the panel closes onto its button, the controls stay
+    (Esc too: BACK_KEYMAP videoosd). Back on the button then closes them."""
+    _into_panel(button, panel)
+    press(key)
+    wait_for('Window.IsActive(videoosd) + Control.HasFocus({}) + !Control.HasFocus({})'.format(button, panel), timeout=5)
+    time.sleep(0.5)
+    assert cond('Window.IsVisible(videoosd)')['Window.IsVisible(videoosd)']
+    press(key)
+    wait_for('!Window.IsVisible(videoosd)', timeout=5)
+    assert cond('Player.HasVideo')['Player.HasVideo']
+
+
+@pytest.mark.parametrize('key', ['backspace', 'escape'])
+def test_back_held_in_a_panel_closes_the_osd(tracks, key):
+    """Back held keeps closing the controls from a panel, as before Back there went one level."""
+    _into_panel(605, 651)
+    press(key, hold=1000)
+    wait_for('!Window.IsVisible(videoosd)', timeout=5)
+    assert cond('Player.HasVideo')['Player.HasVideo']
+
+
 def test_back_over_the_bare_video_stops_it(tracks):
     """Leaving the video stops it: Back with nothing over the video (BACK_KEYMAP fullscreenvideo).
     With the OSD open Back only closes the OSD."""
