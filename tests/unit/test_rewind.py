@@ -755,10 +755,6 @@ def test_rewind_over(pick, setting, over):
     assert nightcity.rewind_over(pick, setting) is over
 
 
-def test_rewind_over_next():
-    assert [nightcity.rewind_over_next(v) for v in ('', 'on', 'off', 'x')] == ['on', 'off', '', '']
-
-
 def test_a_seek_right_after_the_end_keeps_the_stream_though_kodi_is_late():
     """The jump forward: the play time ends the run (tick) before Kodi reports the seek, and Kodi
     has not turned the subtitles off yet when it does."""

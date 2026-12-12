@@ -213,7 +213,7 @@
     </variable>
     <variable name="HomePagesHint">
         <value condition="!String.IsEmpty(Window.Property(nc.hp.grab))">$LOCALIZE[31261]</value>
-        <value condition="[Integer.IsGreater(System.CurrentControlID,210) + Integer.IsLess(System.CurrentControlID,500)] | [Integer.IsGreater(System.CurrentControlID,1020) + Integer.IsLess(System.CurrentControlID,1033)] | [Integer.IsGreater(System.CurrentControlID,1320) + Integer.IsLess(System.CurrentControlID,1333)]">$LOCALIZE[31260]</value>
+        <value condition="[Integer.IsGreater(System.CurrentControlID,220) + Integer.IsLess(System.CurrentControlID,233)] | [Integer.IsGreater(System.CurrentControlID,320) + Integer.IsLess(System.CurrentControlID,333)] | [Integer.IsGreater(System.CurrentControlID,420) + Integer.IsLess(System.CurrentControlID,433)] | [Integer.IsGreater(System.CurrentControlID,1020) + Integer.IsLess(System.CurrentControlID,1033)] | [Integer.IsGreater(System.CurrentControlID,1320) + Integer.IsLess(System.CurrentControlID,1333)]">$LOCALIZE[31260]</value>
     </variable>
     <variable name="SkinSettingsDesc">
         <value condition="Control.HasFocus(711)">$LOCALIZE[31361]</value>

@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-from conftest import ROOT, _data, action, builtin, builtins, info, rpc, wait_for
+from conftest import ROOT, _data, action, builtin, builtins, choose, info, rpc, select_dialog, wait_for
 from test_level_hints import key
 from test_seek_undo import ARMED, _seek_to
 
@@ -421,7 +421,7 @@ def _choose(steps):
 
 def test_the_subtitle_settings_set_the_picks(clip_playing):
     """Kodi's subtitle settings during playback: down past Kodi's list into the block, the chooser
-    picks German, Back keeps it, Auto again; Allow switching subtitles cycles. The buttons close
+    picks German, Back keeps it, Auto again; Allow switching subtitles from its list. The buttons close
     the round of Kodi's list and the block."""
     builtin('ActivateWindow(osdsubtitlesettings)')
     wait_for('Window.IsActive(osdsubtitlesettings) + Control.IsVisible(9099)')
@@ -444,8 +444,14 @@ def test_the_subtitle_settings_set_the_picks(clip_playing):
     # the second row: Like settings, on
     action('down')
     wait_for('Control.HasFocus(9102)')
+    action('right')  # Right as OK: the list of like settings, on, off
+    choose(1, focused=0)
+    wait_for('String.IsEqual(Window(Home).Property(nc.rewind.over.pick),on) + Control.HasFocus(9102)', timeout=5)
     action('select')
-    wait_for('String.IsEqual(Window(Home).Property(nc.rewind.over.pick),on)', timeout=5)
+    select_dialog(1)
+    action('back')
+    wait_for('!Window.IsActive(selectdialog) + Control.HasFocus(9102)')
+    assert info('Window(Home).Property(nc.rewind.over.pick)')['Window(Home).Property(nc.rewind.over.pick)'] == 'on'
     action('down')
     wait_for('Control.HasFocus(28) | Control.HasFocus(29) | Control.HasFocus(30)')
     action('up')

@@ -12,7 +12,7 @@ had before), `none` for an empty slot, which leaves a hidden group that passes m
 
 Ids per page base B (home 92, movies 94, shows 95), slot n: list B0n, group B1n, loader B2n,
 split loader of a combo row B7n, genre tabs B30 (tabs B31-B34, gaps B41-B45). Skin settings (SkinSettings.xml), page base S (home
-200, movies 300, shows 400): rows grouplist S, spotlight S+11, interval S+12, slots S+21 to S+28;
+200, movies 300, shows 400): rows grouplist S, spotlight S+11, interval S+12 (in group S+13), slots S+21 to S+32;
 category button C (home 9002, movies 9003, shows 9004).
 """
 import importlib.util
@@ -527,6 +527,9 @@ def settings_defaults():
         empty, home = 'String.IsEmpty(Skin.String({}))'.format(name), 'String.IsEmpty(Skin.String(SpotlightInterval))'
         out.append('        <onload condition="{} + {}">Skin.SetString({},15)</onload>'.format(empty, home, name))
         out.append('        <onload condition="{} + !{}">Skin.SetString({},$INFO[Skin.String(SpotlightInterval)])</onload>'.format(empty, home, name))
+    # the nib of each interval slider where its interval is (script spot_interval), after the defaults
+    for page in VIDEO_PAGES:
+        out.append('        <onload>NotifyAll(nightcity,spot_interval:{}:0)</onload>'.format(page))
     out.append('    </include>')
     return out
 
@@ -545,20 +548,10 @@ def swap(page, n, m):
     return out + ['SetProperty(nc.hp.grab,{}.{})'.format(page, m)]
 
 
-def cycle(page, n, direction):
-    """Right actions: the next (direction 1) option of the slot's section."""
-    out = []
-    for key, opts in nightcity.CATALOGUE[page]:
-        values = [v for v, _ in opts]
-        if len(values) < 2:
-            continue
-        for i, value in enumerate(values):
-            nxt = values[(i + direction) % len(values)]
-            cond = 'String.IsEqual({},{}) + {}'.format(slot_string(page, n), key, opt_match(page, values, value, n))
-            action = 'Skin.Reset(nc.{}.slot{}.opt)'.format(page, n) if nxt == values[0] else \
-                'Skin.SetString(nc.{}.slot{}.opt,{})'.format(page, n, nxt)
-            out.append((cond, action))
-    return out
+def with_options(page, n):
+    """Condition: slot n holds a section with options to choose."""
+    keys = [key for key, opts in nightcity.CATALOGUE[page] if len(opts) >= 2]
+    return '[{}]'.format(' | '.join('String.IsEqual({},{})'.format(slot_string(page, n), key) for key in keys))
 
 
 def action(tag, text, cond=''):
@@ -569,7 +562,7 @@ def action(tag, text, cond=''):
 def settings_slots(page):
     base = SETTINGS[page]
     out = ['    <!-- Rows heading and slot rows of the {} category: OK opens the section dialog (or'.format(page),
-           '         drops a grabbed slot), right cycles the option, left goes back to the category, up/down',
+           '         drops a grabbed slot), right opens the list of the option (script slot_option), left goes back to the category, up/down',
            '         carry a grabbed slot (a group, not a grouplist: a grouplist replaces the up/down',
            '         actions of its rows). The rows are 10 px larger on each side for their glow',
            '         (HomePagesRow), so the group stands 10 px further out -->',
@@ -581,7 +574,7 @@ def settings_slots(page):
            '            <visible>String.IsEqual(Window.Property(nc.hp.tab),{})</visible>'.format(page)]
     if page in VIDEO_PAGES:
         out += ['            <!-- up into the place of the hidden interval row -->',
-                '            <animation effect="slide" start="0,0" end="0,-52" time="0" condition="String.IsEqual(Skin.String({}),off)">Conditional</animation>'.format(SOURCE[page][0])]
+                '            <animation effect="slide" start="0,0" end="0,-52" time="0" condition="String.IsEqual(Skin.String({}),off)">Conditional</animation>'.format(nightcity.SPOTLIGHT_SOURCES[page][0])]
     # the rows are the first thing on Music and Music videos: no separator line over their heading
     out += ['            <include>{}</include>'.format('HomePagesRowsHeading' if page in VIDEO_PAGES else 'HomePagesRowsHeadingTop')]
     for n in range(1, nightcity.SLOTS + 1):
@@ -596,9 +589,12 @@ def settings_slots(page):
         out.append('                ' + action('onclick', 'NotifyAll(nightcity,section_pick:{}:{})'.format(page, n), '!' + grab))
         out.append('                ' + action('onleft', str(cid), grab))
         out.append('                ' + action('onleft', str(CATEGORY[page])))
-        for cond, act in cycle(page, n, 1):
-            out.append('                ' + action('onright', act, '!{} + {}'.format(grab, cond)))
-        out.append('                ' + action('onright', 'noop'))
+        if any(len(opts) >= 2 for _, opts in nightcity.CATALOGUE[page]):
+            out.append('                ' + action('onright', 'NotifyAll(nightcity,slot_option:{}:{})'.format(page, n),
+                                                   '!{} + {}'.format(grab, with_options(page, n))))
+            out.append('                ' + action('onright', 'noop', '{} | !{}'.format(grab, with_options(page, n))))
+        else:
+            out.append('                ' + action('onright', 'noop'))
         for tag, m in (('onup', n - 1), ('ondown', n + 1)):
             if 1 <= m <= nightcity.SLOTS:
                 for act in swap(page, n, m):
@@ -617,52 +613,76 @@ def settings_slots(page):
     return out
 
 
-# spotlight rows of the settings tabs: (skin string, values in order, label variable); the
-# value '' is stored as an empty string. Each page has its own spotlight and interval.
-SOURCE = {'home': ('SpotlightSource', ['', 'unwatched', 'off'], 'SpotlightSourceLabel'),
-          'movies': ('nc.movies.spotlight', ['all', 'unwatched', 'off'], 'MoviesSpotlightLabel'),
-          'shows': ('nc.shows.spotlight', ['', 'unwatched', 'off'], 'ShowsSpotlightLabel')}
-INTERVAL = {'home': ('SpotlightInterval', ['10', '', '30', '60', 'off'], 'SpotlightIntervalLabel'),
-            'movies': ('nc.movies.interval', ['10', '15', '30', '60', 'off'], 'MoviesIntervalLabel'),
-            'shows': ('nc.shows.interval', ['10', '15', '30', '60', 'off'], 'ShowsIntervalLabel')}
-
-
-def value_cycle(name, values, direction):
-    """(condition, action) pairs stepping Skin.String(name) through values; anything unknown
-    (also empty) counts as the default: '', else 15, else the first value."""
-    fallback = '' if '' in values else '15' if '15' in values else values[0]
-    out = []
-    for i, value in enumerate(values):
-        nxt = values[(i + direction) % len(values)]
-        if value == fallback:
-            others = ['String.IsEqual(Skin.String({}),{})'.format(name, v) for v in values if v != fallback]
-            cond = '![{}]'.format(' | '.join(others))
-        else:
-            cond = 'String.IsEqual(Skin.String({}),{})'.format(name, value)
-        act = 'Skin.Reset({})'.format(name) if nxt == '' else 'Skin.SetString({},{})'.format(name, nxt)
-        out.append((cond, act))
-    return out
+# the label variables of the spotlight rows of the settings tabs (Variables.xml): source and
+# interval; their skin strings are nightcity.SPOTLIGHT_SOURCES and SPOTLIGHT_INTERVALS
+LABELS = {'home': ('SpotlightSourceLabel', 'SpotlightIntervalLabel'),
+          'movies': ('MoviesSpotlightLabel', 'MoviesIntervalLabel'),
+          'shows': ('ShowsSpotlightLabel', 'ShowsIntervalLabel')}
 
 
 def settings_header(page):
     base = SETTINGS[page]
-    out = ['    <!-- Spotlight rows of the {} category: OK and right step forward, left goes back to the'.format(page),
-           '         category -->',
-           '    <include name="HomePagesHeader{}">'.format(page.capitalize())]
-    for cid, (name, values, label), title in ((base + 11, SOURCE[page], 31002), (base + 12, INTERVAL[page], 31221)):
-        out.append('        <control type="button" id="{}">'.format(cid))
-        out.append('            <include>HomePagesRow</include>')
-        out.append('            <label>$LOCALIZE[{}]</label>'.format(title))
-        out.append('            <label2>$VAR[{}]  ›</label2>'.format(label))
-        if cid == base + 12:
-            out.append('            <visible>!String.IsEqual(Skin.String({}),off)</visible>'.format(SOURCE[page][0]))
-        out.append('            ' + action('onleft', str(CATEGORY[page])))
-        for tag in ('onclick', 'onright'):
-            for cond, act in value_cycle(name, values, 1):
-                out.append('            ' + action(tag, act, cond))
-        out.append('        </control>')
-    out.append('    </include>')
-    return out
+    source, interval = base + 11, base + 12
+    slide = 'String.IsEmpty(Window.Property(nc.hp.slide))'
+    step = 'NotifyAll(nightcity,spot_interval:{}:{{}})'.format(page)
+    return ['    <!-- Spotlight rows of the {} category: the source opens the list of its values'.format(page),
+            '         (script spot_source), the change interval is a slider as the player\'s delay',
+            '         (SkinSettings.xml 712): OK takes it, left and right step (script spot_interval), OK',
+            '         or leaving the row lets go. Left goes back to the category while nothing is taken -->',
+            '    <variable name="HomePagesIntervalColor{}">'.format(page.capitalize()),
+            '        <value condition="Control.HasFocus({}) + !$EXP[FocusUnderDialog]">focus_text</value>'.format(interval),
+            '        <value>text_dim</value>',
+            '    </variable>',
+            '    <include name="HomePagesHeader{}">'.format(page.capitalize()),
+            '        <control type="button" id="{}">'.format(source),
+            '            <include>HomePagesRow</include>',
+            '            <label>$LOCALIZE[31002]</label>',
+            '            <label2>$VAR[{}]  ›</label2>'.format(LABELS[page][0]),
+            '            ' + action('onleft', str(CATEGORY[page])),
+            '            ' + action('onclick', 'NotifyAll(nightcity,spot_source:{})'.format(page)),
+            '            ' + action('onright', 'Action(Select)'),
+            '        </control>',
+            '        <control type="group" id="{}">'.format(base + 13),
+            '            <width>1260</width>',
+            '            <height>72</height>',
+            '            <visible>!String.IsEqual(Skin.String({}),off)</visible>'.format(nightcity.SPOTLIGHT_SOURCES[page][0]),
+            '            <control type="button" id="{}">'.format(interval),
+            '                <include>HomePagesRow</include>',
+            '                <label>$LOCALIZE[31221]</label>',
+            '                ' + action('onclick', 'SetProperty(nc.hp.slide,1)', slide),
+            '                ' + action('onclick', 'ClearProperty(nc.hp.slide)', '!' + slide),
+            '                ' + action('onleft', step.format(-1), '!' + slide),
+            '                ' + action('onleft', str(interval), '!' + slide),
+            '                ' + action('onleft', str(CATEGORY[page])),
+            '                ' + action('onright', step.format(1), '!' + slide),
+            '                ' + action('onright', 'Action(Select)', slide),
+            '                ' + action('onup', str(source)),
+            '                ' + action('ondown', str(base + 21)),
+            '                ' + action('onunfocus', 'ClearProperty(nc.hp.slide)'),
+            '            </control>',
+            '            <control type="label">',
+            '                <left>10</left>',
+            '                <top>10</top>',
+            '                <width>896</width>',
+            '                <height>52</height>',
+            '                <align>right</align>',
+            '                <aligny>center</aligny>',
+            '                <font>font_label</font>',
+            '                <textcolor>$VAR[HomePagesIntervalColor{}]</textcolor>'.format(page.capitalize()),
+            '                <label>$VAR[{}]</label>'.format(LABELS[page][1]),
+            '            </control>',
+            '            <control type="progress">',
+            '                <left>930</left>',
+            '                <top>30</top>',
+            '                <width>300</width>',
+            '                <height>12</height>',
+            '                <info>Skin.Numeric(nc.{}.interval.to)</info>'.format(page),
+            '                <info2>Skin.Numeric(nc.{}.interval.from)</info2>'.format(page),
+            '                <texturebg colordiffuse="surface_alt">ui/white.png</texturebg>',
+            '                <midtexture colordiffuse="$VAR[OsdHideNibColor]">ui/white.png</midtexture>',
+            '            </control>',
+            '        </control>',
+            '    </include>']
 
 
 def settings_variables():

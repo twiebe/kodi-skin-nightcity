@@ -375,6 +375,26 @@ def wait_for(condition, timeout=10):
     raise AssertionError('timed out waiting for {}'.format(condition))
 
 
+def select_dialog(focused=None):
+    """Wait for a select dialog with the focus on its list; FOCUSED: the entry (from 0) the
+    dialog must have focused. Returns the focused entry."""
+    wait_for('Window.IsActive(selectdialog) + Control.HasFocus(3)')
+    at = int(info('Container(3).CurrentItem')['Container(3).CurrentItem']) - 1
+    assert focused is None or at == focused, (at, focused)
+    return at
+
+
+def choose(index, focused=None):
+    """In an open select dialog: move to entry INDEX (from 0) and take it (FOCUSED as
+    select_dialog's)."""
+    at = select_dialog(focused)
+    if index != at:
+        action(*(['down'] * (index - at) if index > at else ['up'] * (at - index)))
+        wait_for('Integer.IsEqual(Container(3).CurrentItem,{})'.format(index + 1))
+    action('select')
+    wait_for('!Window.IsActive(selectdialog)')
+
+
 def screenshot(name):
     return pathlib.Path(kdev('screenshot', name).strip().splitlines()[-1])
 

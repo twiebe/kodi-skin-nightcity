@@ -4258,10 +4258,6 @@ def test_rewind_choices_offer_auto_off_and_the_candidates():
     assert items[at] == ('1', 'English · Forced')
 
 
-def test_rewind_over_next_cycles_like_settings_on_off():
-    assert [nightcity.rewind_over_next(p) for p in ('', 'on', 'off')] == ['on', 'off', '']
-
-
 def test_rewind_label_drops_repeated_words():
     """A title part that repeats the language or an earlier part goes, case ignored."""
     def label(**sub):
@@ -4286,3 +4282,131 @@ def test_escape_off_the_bar_is_back(monkeypatch, command):
     monkeypatch.setitem(__import__('sys').modules, 'xbmc', fake)
     getattr(nightcity, command)('escape')
     assert fake.builtins == ['Action(Back)']
+
+
+# --- values: a slider for the spotlight's interval, a list for every named choice ----------------
+# Nothing cycles forward only (DESIGN.md Values): steps are a slider, named values a select dialog
+# of all of them with the current one focused; Back in the dialog leaves the value.
+
+def _values_kodi(monkeypatch, labels, true=(), pick=None):
+    """The xbmc module with LABELS and the conditions TRUE, the select dialog answering PICK (an
+    index; -1 is Back, nightcity.CANCELLED its Cancel button); returns (fake, [(heading, labels,
+    preselect)])."""
+    fake = FakeXbmc(set(true), labels)
+    picked = []
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_select',
+                        lambda heading, items, preselect=-1: picked.append((heading, list(items), preselect)) or pick)
+    return fake, picked
+
+
+@pytest.mark.parametrize('current, step, values', [
+    ('15', 0, ('15', 23, 31)), ('', 0, ('15', 23, 31)), ('x', 0, ('15', 23, 31)),
+    ('10', 0, ('10', 0, 8)), ('10', -1, ('10', 0, 8)), ('10', 1, ('15', 23, 31)),
+    ('15', 1, ('30', 46, 54)), ('30', 1, ('60', 69, 77)), ('60', 1, ('off', 92, 100)),
+    ('off', 1, ('off', 92, 100)), ('off', -1, ('60', 69, 77))])
+def test_spotlight_interval_steps_both_ways_and_still_at_the_top(current, step, values):
+    """The spotlight's change interval is a slider of 10, 15, 30, 60 s and still, in that order:
+    the ends hold, anything unknown (also empty) is 15 s; the nib as osd_hide_values'."""
+    assert nightcity.spot_interval_values(current, step) == values
+
+
+def test_spotlight_interval_slider_writes_value_and_nib(monkeypatch):
+    fake, _ = _values_kodi(monkeypatch, {'Skin.String(nc.movies.interval)': '30'})
+    nightcity.COMMANDS['spot_interval']('movies', '1')
+    assert fake.builtins == ['Skin.SetString(nc.movies.interval,60)', 'Skin.SetString(nc.movies.interval.from,69)',
+                             'Skin.SetString(nc.movies.interval.to,77)']
+    # step 0 (the page opens) and a held end only place the nib: an empty interval keeps following
+    fake, _ = _values_kodi(monkeypatch, {'Skin.String(SpotlightInterval)': ''})
+    nightcity.COMMANDS['spot_interval']('home', '0')
+    assert fake.builtins == ['Skin.SetString(nc.home.interval.from,23)', 'Skin.SetString(nc.home.interval.to,31)']
+    fake, _ = _values_kodi(monkeypatch, {'Skin.String(nc.shows.interval)': 'off'})
+    nightcity.COMMANDS['spot_interval']('shows', '1')
+    assert fake.builtins == ['Skin.SetString(nc.shows.interval.from,92)', 'Skin.SetString(nc.shows.interval.to,100)']
+    # a nib in place is left alone
+    fake, _ = _values_kodi(monkeypatch, {'Skin.String(nc.shows.interval)': '10', 'Skin.String(nc.shows.interval.from)': '0',
+                                         'Skin.String(nc.shows.interval.to)': '8'})
+    nightcity.COMMANDS['spot_interval']('shows', '0')
+    assert fake.builtins == []
+
+
+@pytest.mark.parametrize('page, name, current, pick, at, done', [
+    ('home', 'SpotlightSource', '', 1, 0, ['Skin.SetString(SpotlightSource,unwatched)']),
+    ('home', 'SpotlightSource', 'off', 0, 2, ['Skin.Reset(SpotlightSource)']),
+    ('home', 'SpotlightSource', 'unwatched', 1, 1, []),
+    ('home', 'SpotlightSource', 'unwatched', -1, 1, []),
+    ('home', 'SpotlightSource', 'unwatched', nightcity.CANCELLED, 1, []),
+    ('movies', 'nc.movies.spotlight', '', 2, 0, ['Skin.SetString(nc.movies.spotlight,off)']),
+    ('movies', 'nc.movies.spotlight', 'off', 0, 2, ['Skin.SetString(nc.movies.spotlight,all)']),
+    ('shows', 'nc.shows.spotlight', 'unwatched', 0, 1, ['Skin.Reset(nc.shows.spotlight)'])])
+def test_spotlight_source_is_chosen_from_a_list(monkeypatch, page, name, current, pick, at, done):
+    """All, unwatched or off in a select dialog headed by the row's label, the current one
+    focused; Back and Cancel leave it."""
+    fake, picked = _values_kodi(monkeypatch, {'Skin.String({})'.format(name): current}, pick=pick)
+    nightcity.COMMANDS['spot_source'](page)
+    titles = ['#31227', '#31228', '#351'] if page == 'shows' else ['#31003', '#31004', '#351']
+    assert picked == [('#31002', titles, at)]
+    assert fake.builtins == done
+
+
+@pytest.mark.parametrize('kodi, pick, at, done', [
+    (False, 1, 0, ['Skin.SetBool(nc.rewind.kodi)']), (True, 0, 1, ['Skin.Reset(nc.rewind.kodi)']),
+    (True, 1, 1, []), (False, -1, 0, []), (True, nightcity.CANCELLED, 1, [])])
+def test_rewind_language_is_chosen_from_a_list(monkeypatch, kodi, pick, at, done):
+    """Subtitle language after a jump back: like the audio or like Kodi."""
+    fake, picked = _values_kodi(monkeypatch, {}, {'Skin.HasSetting(nc.rewind.kodi)'} if kodi else (), pick)
+    nightcity.COMMANDS['rewind_language']()
+    assert picked == [('#31817', ['#31819', '#31820'], at)]
+    assert fake.builtins == done
+
+
+def test_rewind_over_choices_name_the_setting():
+    words = {'like': 'Like settings', 'on': 'On', 'off': 'Off'}
+    assert nightcity.rewind_over_choices(words, True) == [('', 'Like settings (On)'), ('on', 'On'), ('off', 'Off')]
+    assert nightcity.rewind_over_choices(words, False)[0] == ('', 'Like settings (Off)')
+
+
+@pytest.mark.parametrize('current, pick, at, done', [
+    ('', 1, 0, 'on'), ('on', 2, 1, 'off'), ('off', 0, 2, ''), ('on', -1, 1, 'on'), ('off', nightcity.CANCELLED, 2, 'off')])
+def test_rewind_over_pick_is_chosen_from_a_list(monkeypatch, current, pick, at, done):
+    """Allow switching subtitles in the player's subtitle settings: like the skin setting, on or
+    off for this playback, from a list; the block's values are filled again after."""
+    fake, picked = _values_kodi(monkeypatch, {'$LOCALIZE[31825]': 'Allow switching subtitles', '$LOCALIZE[31827]': 'Like',
+                                              '$LOCALIZE[16041]': 'On', '$LOCALIZE[351]': 'Off'}, pick=pick)
+    home = FakeHome()
+    home.props['nc.rewind.over.pick'] = current
+    monkeypatch.setattr(nightcity, '_home', lambda: home)
+    filled = []
+    monkeypatch.setattr(nightcity, 'rewind_dialog', lambda: filled.append(True))
+    nightcity.COMMANDS['rewind_over_pick']()
+    assert picked == [('Allow switching subtitles', ['Like (Off)', 'On', 'Off'], at)]
+    assert home.getProperty('nc.rewind.over.pick') == done
+    assert filled == [True]
+
+
+@pytest.mark.parametrize('slot, opt, pick, at, done', [
+    ('continue', '', 2, 0, ['Skin.SetString(nc.home.slot3.opt,shows)']),
+    ('continue', 'shows', 0, 2, ['Skin.Reset(nc.home.slot3.opt)']),
+    ('continue', 'movies', 1, 1, []), ('continue', 'movies', -1, 1, []),
+    ('continue', 'movies', nightcity.CANCELLED, 1, []),
+    ('newmovies', 'x', 1, 0, ['Skin.SetString(nc.home.slot3.opt,unwatched)'])])
+def test_slot_option_is_chosen_from_a_list(monkeypatch, slot, opt, pick, at, done):
+    """Right on a slot row: a select dialog of its section's options, headed by the section's
+    name, the current option focused (an unknown one is the first)."""
+    fake, picked = _values_kodi(monkeypatch, {'Skin.String(nc.home.slot3)': slot, 'Skin.String(nc.home.slot3.opt)': opt},
+                                pick=pick)
+    nightcity.COMMANDS['slot_option']('home', '3')
+    names = {'continue': ('#31233', ['#21475', '#342', '#20343']), 'newmovies': ('#31235', ['#593', '#16101'])}[slot]
+    assert picked == [names + (at,)]
+    assert fake.builtins == done
+
+
+def test_slot_option_of_a_default_slot_and_of_a_section_without_options(monkeypatch):
+    # an empty slot 1 of Home is its default, On Deck (both or shows)
+    fake, picked = _values_kodi(monkeypatch, {}, pick=1)
+    nightcity.COMMANDS['slot_option']('home', '1')
+    assert picked == [('#31700', ['#21475', '#20343'], 0)]
+    assert fake.builtins == ['Skin.SetString(nc.home.slot1.opt,shows)']
+    fake, picked = _values_kodi(monkeypatch, {'Skin.String(nc.home.slot2)': 'nextup'}, pick=0)
+    nightcity.COMMANDS['slot_option']('home', '2')
+    assert picked == [] and fake.builtins == []

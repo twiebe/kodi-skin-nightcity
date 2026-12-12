@@ -620,6 +620,12 @@ def test_footers_look_like_the_hints():
         assert (label.findtext('font'), label.findtext('textcolor')) == ('font_caps_small', 'text_mute'), name
         assert label.findtext('label').startswith('[UPPERCASE]'), name
     assert [v for _, v in _variable('HomePagesHint')] == ['$LOCALIZE[31261]', '$LOCALIZE[31260]']
+    # OK choose, Right option: the slot rows only, not the spotlight's source and interval above them
+    slots = _variable('HomePagesHint')[1][0]
+    for base in (220, 320, 420, 1020, 1320):
+        assert '[Integer.IsGreater(System.CurrentControlID,{}) + Integer.IsLess(System.CurrentControlID,{})]'.format(
+            base, base + 13) in slots
+    assert '210' not in slots and '500' not in slots
 
 
 def test_back_through_folders():

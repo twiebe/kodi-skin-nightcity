@@ -723,23 +723,26 @@ def test_slot_click_opens_the_section_dialog():
                     'NotifyAll(nightcity,section_pick:{}:{})'.format(page, n)) in clicks
 
 
-def test_right_cycles_the_option():
+def chosen(control, tag, state):
+    """The actions of `tag` whose conditions hold in `state` (Kodi checks them all first)."""
+    return [a.text for a in control.findall(tag) if not a.get('condition') or evaluate(a.get('condition'), state)]
+
+
+def test_right_opens_the_option_list():
+    """Right on a slot whose section has options opens the list of them (script slot_option),
+    nothing on one without options or while a slot is grabbed. Nothing cycles any more."""
     button = slot_button('home', 3)
-    state = {'nc.home.slot3': 'continue', 'nc.home.slot3.opt': ''}
-    seen = []
-    for _ in range(3):
-        run(button, 'onright', state)
-        seen.append(state['nc.home.slot3.opt'])
-    assert seen == ['movies', 'shows', '']
-    state = {'nc.home.slot3': 'nextup', 'nc.home.slot3.opt': ''}
-    run(button, 'onright', state)
-    assert state['nc.home.slot3.opt'] == ''
-    state = {'nc.movies.slot2': 'newmovies'}
-    run(slot_button('movies', 2), 'onright', state)
-    assert state['nc.movies.slot2.opt'] == 'unwatched'
-    state = {'nc.home.slot3': 'continue', 'Window.Property(nc.hp.grab)': 'home.3'}
-    run(button, 'onright', state)
-    assert state.get('nc.home.slot3.opt', '') == ''
+    for key in ('continue', 'newmovies', 'combo'):
+        assert chosen(button, 'onright', {'nc.home.slot3': key}) == ['NotifyAll(nightcity,slot_option:home:3)']
+    assert chosen(button, 'onright', {'nc.home.slot3': 'nextup'}) == ['noop']
+    assert chosen(button, 'onright', {'nc.home.slot3': 'continue', 'Window.Property(nc.hp.grab)': 'home.3'}) == ['noop']
+    assert chosen(slot_button('movies', 2), 'onright', {'nc.movies.slot2': 'newmovies'}) == \
+        ['NotifyAll(nightcity,slot_option:movies:2)']
+    assert chosen(slot_button('music', 5), 'onright', {'nc.music.slot5': 'musicgenres'}) == \
+        ['NotifyAll(nightcity,slot_option:music:5)']
+    for page in SETTINGS_BASE:
+        for n in range(1, nightcity.SLOTS + 1):
+            assert not any('.opt' in (a.text or '') for a in slot_button(page, n).findall('onright'))
 
 
 def test_move_carries_the_slot():
@@ -799,31 +802,38 @@ def test_grab_turns_the_slot_dark_blue():
 
 
 def test_header_rows():
-    """Spotlight source and change interval: OK and right step forward, the interval row hides
-    while the spotlight is off. Each page has its own interval."""
+    """Spotlight source: OK (Right as OK) opens the list of its values (script spot_source). The
+    change interval: a slider as the player's (OK takes it, Left and Right step, script
+    spot_interval), hidden while the spotlight is off. Each page has its own interval."""
     c = controls(page_window())
-    source, interval = c['211'], c['212']
-    for tag in ('onright', 'onclick'):
-        state = {}
-        seen = []
-        for _ in range(3):
-            run(source, tag, state)
-            seen.append(state.get('SpotlightSource', ''))
-        assert seen == ['unwatched', 'off', '']
-    assert interval.findtext('visible') == '!String.IsEqual(Skin.String(SpotlightSource),off)'
-    state = {}
-    seen = []
-    for _ in range(5):
-        run(interval, 'onright', state)
-        seen.append(state.get('SpotlightInterval', ''))
-    assert seen == ['30', '60', 'off', '10', '']
-    run(c['311'], 'onright', {'nc.movies.spotlight': 'all'})
-    for cid, name in (('312', 'nc.movies.interval'), ('412', 'nc.shows.interval')):
-        assert 'SpotlightInterval' not in ''.join(a.text for a in c[cid].findall('onright'))
-        state = {name: '15'}
-        run(c[cid], 'onright', state)
-        assert state == {name: '30'}
-    assert c['312'].findtext('label2') == '$VAR[MoviesIntervalLabel]  ›'
+    for page, cat in (('home', '9002'), ('movies', '9003'), ('shows', '9004')):
+        base = SETTINGS_BASE[page]
+        source, interval, group = c[str(base + 11)], c[str(base + 12)], c[str(base + 13)]
+        assert chosen(source, 'onclick', {}) == ['NotifyAll(nightcity,spot_source:{})'.format(page)]
+        assert chosen(source, 'onright', {}) == ['Action(Select)']
+        assert chosen(source, 'onleft', {}) == [cat]
+        assert group.get('type') == 'group' and interval in list(group)
+        assert group.findtext('visible') == '!String.IsEqual(Skin.String({}),off)'.format(SPOTLIGHT[page])
+        assert interval.findtext('label') == '$LOCALIZE[31221]'
+        taken = {'Window.Property(nc.hp.slide)': '1'}
+        assert chosen(interval, 'onclick', {}) == ['SetProperty(nc.hp.slide,1)']
+        assert chosen(interval, 'onclick', taken) == ['ClearProperty(nc.hp.slide)']
+        assert chosen(interval, 'onleft', {}) == [cat]
+        assert chosen(interval, 'onleft', taken)[:2] == ['NotifyAll(nightcity,spot_interval:{}:-1)'.format(page), str(base + 12)]
+        assert chosen(interval, 'onright', {}) == ['Action(Select)']
+        assert chosen(interval, 'onright', taken) == ['NotifyAll(nightcity,spot_interval:{}:1)'.format(page)]
+        assert interval.findtext('onunfocus') == 'ClearProperty(nc.hp.slide)'
+        assert (interval.findtext('onup'), interval.findtext('ondown')) == (str(base + 11), str(base + 21))
+        bar = next(x for x in group.iter('control') if x.get('type') == 'progress')
+        assert (bar.findtext('info'), bar.findtext('info2')) == \
+            ('Skin.Numeric(nc.{}.interval.to)'.format(page), 'Skin.Numeric(nc.{}.interval.from)'.format(page))
+        value = next(x for x in group.iter('control') if x.get('type') == 'label')
+        assert value.findtext('label') == '$VAR[{}]'.format(
+            {'home': 'SpotlightIntervalLabel', 'movies': 'MoviesIntervalLabel', 'shows': 'ShowsIntervalLabel'}[page])
+    # the nib stands where the interval is whenever the page opens
+    onloads = [o.text for o in page_window().findall('onload') if not o.get('condition')]
+    for page in ('home', 'movies', 'shows'):
+        assert 'NotifyAll(nightcity,spot_interval:{}:0)'.format(page) in onloads
 
 
 def test_menu_category_toggles_the_entries():

@@ -167,9 +167,9 @@ def test_skin_settings_have_a_music_videos_category():
     c = controls(load('SkinSettings.xml'))
     assert c['9010'].findtext('label') == '$LOCALIZE[20389]'
     assert [c[str(1300 + 20 + n)].get('type') for n in range(1, 13)] == ['button'] * 12
-    # right switches a genre slot between tabs and cards
+    # right opens the list of a genre slot's options: tabs or cards
     steps = {a.text for a in c['1325'].findall('onright')}
-    assert {'Skin.SetString(nc.musicvideos.slot5.opt,cards)', 'Skin.Reset(nc.musicvideos.slot5.opt)'} <= steps
+    assert steps == {'NotifyAll(nightcity,slot_option:musicvideos:5)', 'noop'}
 
 
 def test_the_hero_follows_a_music_video_card():
