@@ -711,10 +711,27 @@ def test_ok_on_music_opens_all_albums():
 
 
 def test_osd_up_hint_on_the_play_controls():
-    """With the player keys Up on the play controls closes the OSD: the hint at the player's top
-    edge names what plays; not on the buttons whose Up opens a panel, nor over the cast row."""
+    """Up on a button without a panel above it closes the OSD (the left row, stats): the hint at
+    the player's top edge names what plays; not on the buttons whose Up opens a panel, nor over
+    the cast row."""
     key, label, top, visible = _hint('VideoOSD.xml', '695')
     assert (key, label, top) == ('↑', '$VAR[HintOsdUp]', '140')
     assert visible == ('!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + '
-                       '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)]')
+                       '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)'
+                       ' | Control.HasFocus(609)]')
     assert [v for _, v in _variable('HintOsdUp')] == ['$LOCALIZE[20338]', '$LOCALIZE[20359]', '$LOCALIZE[31055]']
+
+
+def test_music_osd_up_hint():
+    """Up on either row of the music player's controls closes them: the hint at the player's top
+    edge names what is under them, the visualisation (Kodi's own word). Every button of the
+    music OSD has no panel above it, so the hint belongs to the whole page. It stands centred on
+    the player screen's path line, as on a page: at the video's top edge (140) stands the artist,
+    and the path keeps left of the middle."""
+    key, label, top, visible = _hint('MusicOSD.xml', '695')
+    assert (key, label, top, visible) == ('↑', '$LOCALIZE[250]', PATH, 'true')
+    path = next(i for i in parse(ROOT / '1080i' / 'MusicVisualisation.xml').iter('include') if i.get('content') == 'PathLine')
+    assert {p.get('name'): p.get('value') for p in path.findall('param')}['pathwidth'] == '780'
+    controls = _controls('MusicOSD.xml')
+    for row in ('600', '620'):
+        assert _actions(controls[row], 'onup') == [('', 'Dialog.Close(musicosd)')], row

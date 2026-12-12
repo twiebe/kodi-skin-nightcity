@@ -122,8 +122,8 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
   alike: what holds on the whole page first, the shortcut of the focused element after it.
 - **Where a hint stands follows its key**, nothing else:
   - ↑ at the top: centred on the path line of a page (top 30, the title kept left of the
-    middle, `pathwidth` 780), on the player's top edge (top 140), on the top edge of the quick
-    menu's panel;
+    middle, `pathwidth` 780), on the player's top edge (top 140; the music player's on its path
+    line, for its artist stands at 140), on the top edge of the quick menu's panel;
   - ← up the screen's left edge, written bottom to top and centred on it (`LevelHintLeft`). The
     line is turned a quarter to the left, so it runs along the edge and its key, an ↑ in the
     text, shows as ←. In a dialog (an overlay over a window) ← and → belong to the dialog: they

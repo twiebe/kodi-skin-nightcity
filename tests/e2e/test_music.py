@@ -188,6 +188,29 @@ def test_osd_rows_wrap_and_land_on_the_neighbour(music):
     wait_for('!Window.IsActive(musicosd)')
 
 
+def test_up_on_the_osd_closes_it(music):
+    """No button of the music OSD has a panel above it: Up on either row closes the OSD, back to
+    the visualisation, which the hint at its top edge names."""
+    open_album()
+    builtin('SetFocus(5050,0,absolute)')
+    wait_for('Control.HasFocus(5050)')
+    action('select')
+    wait_for('Window.IsActive(visualisation)')
+    wait_for('!Window.IsVisible(musicinformation)')
+    player_screen()
+    for button in (602, 621):
+        action('osd')
+        wait_for('Window.IsActive(musicosd)')
+        builtin('SetFocus({})'.format(button))
+        wait_for('Control.HasFocus({}) + Control.IsVisible(695)'.format(button))
+        if button == 602:
+            time.sleep(0.5)
+            screenshot('e2e-music-osd-up-hint')
+        action('up')
+        wait_for('!Window.IsVisible(musicosd)', timeout=5)
+        assert holds('Window.IsActive(visualisation) + Player.HasAudio')
+
+
 def test_osd_queue_plays_the_chosen_track(music):
     open_album()
     builtin('SetFocus(5050,0,absolute)')  # the page keeps the track chosen last on that album

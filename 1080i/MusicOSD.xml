@@ -3,8 +3,8 @@
      open): playback buttons left (previous, play/pause, next, stop), shuffle and repeat right.
      Down: up next, the play queue: the tracks of one album as lines, else cards with covers;
      the cursor starts on the playing track and OK plays the chosen one (scripts/nightcity.py
-     music_goto). Up from the buttons: nothing, as in the
-     video OSD; Back closes it. It hides by itself like the video OSD (Timers.xml
+     music_goto). Up from the buttons closes it, as from the video OSD's play controls, and the
+     hint at the top names what is under it, the visualisation; Back closes it. It hides by itself like the video OSD (Timers.xml
      nc_musicosd_hide). Kodi's ids 500 (visualisation picker) and 501 (lock) are left out. -->
 <window>
     <depth>DepthOSD</depth>
@@ -21,7 +21,7 @@
             <height>74</height>
             <orientation>horizontal</orientation>
             <itemgap>-4</itemgap>
-            <onup>noop</onup>
+            <onup>Dialog.Close(musicosd)</onup>
             <!-- the two rows wrap around at their ends; between them onto the neighbour itself, the
                  group's last focused child stays for Up from the queue (onup 600) -->
             <onleft>622</onleft>
@@ -60,7 +60,7 @@
             <orientation>horizontal</orientation>
             <align>right</align>
             <itemgap>-4</itemgap>
-            <onup>noop</onup>
+            <onup>Dialog.Close(musicosd)</onup>
             <onleft>604</onleft>
             <onright>601</onright>
             <ondown condition="Control.IsVisible(701)">701</ondown>
@@ -194,5 +194,16 @@
                 </focusedlayout>
             </control>
         </control>
+        <!-- Up from either row closes the OSD: back to the visualisation. No button here has a
+             panel above it, so the hint stands for the whole OSD. Centred on the player screen's
+             path line (MusicVisualisation.xml), as on a page: at the video's top 140 stands the
+             artist -->
+        <include content="LevelHint">
+            <param name="id" value="695"/>
+            <param name="key" value="↑"/>
+            <param name="label" value="$LOCALIZE[250]"/>
+            <param name="top" value="30"/>
+            <param name="align" value="center"/>
+        </include>
     </controls>
 </window>

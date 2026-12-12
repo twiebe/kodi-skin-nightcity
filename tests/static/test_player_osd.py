@@ -132,6 +132,17 @@ def test_back_in_a_panel_goes_back_to_its_button(panel, button):
     assert [(a.get('condition'), a.text) for a in controls[panel].findall('onback')] == [(None, button)]
 
 
+def test_up_closes_the_osd_on_buttons_without_a_panel():
+    """Up on a button without a panel above it closes the controls, as at the top of a page: the
+    left row and stats (the right row's buttons with a panel have their own Up)."""
+    controls = _controls(OSD)
+    for row in ('600', '620'):
+        assert _actions(controls[row], 'onup') == ['Dialog.Close(videoosd)'], row
+    for button in ('605', '606', '607', '608'):
+        assert controls[button].find('onup') is not None, button
+    assert controls['609'].find('onup') is None
+
+
 @pytest.mark.parametrize('button, panel, prefix, settings', [('605', '651', 'sub', 'osdsubtitlesettings'),
                                                             ('606', '652', 'audio', 'osdaudiosettings')])
 def test_ok_on_a_track_button_opens_all_settings(button, panel, prefix, settings):

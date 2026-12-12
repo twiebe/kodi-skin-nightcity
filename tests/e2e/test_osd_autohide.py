@@ -46,6 +46,26 @@ def test_osd_stays_while_stats_has_the_focus(autohide, tracks):
     finally:
         builtin('Skin.Reset(nc.osd.stats)')
 
+def test_osd_hides_again_after_back_from_a_panel(autohide, tracks):
+    """In a track panel the countdown waits; Back from it lands on the panel's button, where the
+    OSD hides by itself again, the delay after the key."""
+    wait_for('!Window.IsActive(videoosd)', timeout=8)
+    time.sleep(0.5)
+    action('osd', delay=1)
+    wait_for('Window.IsActive(videoosd)')
+    builtin('SetFocus(605)')
+    wait_for('Control.HasFocus(605) + Control.IsVisible(651)')
+    action('up')
+    wait_for('Control.HasFocus(651)')
+    time.sleep(5)
+    assert osd_up()
+    start = time.time()
+    action('back')
+    wait_for('Control.HasFocus(605)')
+    wait_for('!Window.IsActive(videoosd)', timeout=8)
+    assert 1.5 <= time.time() - start <= 5.5
+
+
 @pytest.fixture
 def autohide():
     builtin('Skin.Reset(nc.osd.autohide.off)')
