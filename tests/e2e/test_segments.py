@@ -15,7 +15,6 @@ from conftest import action, builtin, cond, info, kdev, rpc, screenshot, seed, w
 pytestmark = pytest.mark.e2e
 
 MOVIE_ID = 2  # "Kdev Beta", a 10 minute test clip
-EPISODES = (2, 3, 1)  # Kdev Show S01E02, S01E03, S01E01: 10 minutes each, two follow the first
 KINDS = ('intro', 'recap', 'outro', 'preview', 'commercial')
 SKIP = 'Window.IsVisible(1155)'
 NEXT = 'Window.IsVisible(1151)'
@@ -80,6 +79,25 @@ def movie(home):
     stop()
     clear_segments()
     rpc('VideoLibrary.SetMovieDetails', {'movieid': MOVIE_ID, 'playcount': 0, 'resume': {'position': 0, 'total': 0}})
+
+
+def _kdev_show_episodes():
+    """Kdev Show S01E02, S01E03, S01E01 (10 minutes each, two follow the first), by number: the
+    template's library gives them other ids than 1 to 3."""
+    show = next(s['tvshowid'] for s in rpc('VideoLibrary.GetTVShows')['tvshows'] if s['label'] == 'Kdev Show')
+    by_number = {e['episode']: e['episodeid'] for e in rpc('VideoLibrary.GetEpisodes', {
+        'tvshowid': show, 'properties': ['episode']})['episodes']}
+    return tuple(by_number[n] for n in (2, 3, 1))
+
+
+EPISODES = ()
+
+
+@pytest.fixture(autouse=True)
+def _episode_ids():
+    global EPISODES
+    if not EPISODES:
+        EPISODES = _kdev_show_episodes()
 
 
 @pytest.fixture
