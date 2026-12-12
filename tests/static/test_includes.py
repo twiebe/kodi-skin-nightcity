@@ -739,7 +739,8 @@ def test_file_browser_shows_thumbs_view():
     """Choose thumbnail (a favourite, a library item) opens the browser in its thumbs view 451
     (Kodi picks it when a quarter of the items are files): parked off screen, it took the focus
     unseen and only the path line moved. It is a grid of cards in the frame, with the art Kodi
-    gives (current thumb) or the label, Down leads to the buttons and Up back to it."""
+    gives (current thumb) or the label, Down leads to the buttons (their round,
+    test_button_round.py)."""
     import xml.etree.ElementTree as ET
     root = ET.parse(ROOT / '1080i' / 'FileBrowser.xml').getroot()
     panel = next(c for c in root.iter('control') if c.get('id') == '451')
@@ -753,9 +754,6 @@ def test_file_browser_shows_thumbs_view():
         assert int(layout.get('width')) >= 200 and int(layout.get('height')) >= 200, tag
         text = ET.tostring(layout, encoding='unicode')
         assert 'ImageCard' in text, tag
-    buttons = next(c for c in root.iter('control') if c.get('id') == '9000')
-    ups = {u.get('condition'): u.text for u in buttons.findall('onup')}
-    assert ups == {'Control.IsVisible(451)': '451', '!Control.IsVisible(451)': '450'}
 
 
 def test_search_hint_dark_on_focus():

@@ -295,20 +295,11 @@ def _list(dialog, lid):
 
 def test_right_enters_a_group_of_a_marked_list():
     """The list of groups of the filter (a select, no OK of Kodi's): Right is OK. In a multi-select
-    Right stays."""
+    Right stays (test_button_round.py)."""
     dialog = _dialog()
     for lid in ('3', '6'):
         rights = [(m.get('condition'), m.text) for m in _list(dialog, lid).findall('onright')]
-        assert ('!String.IsEmpty({}) + !Control.IsVisible(5)'.format(SELECT_FLAG), 'Action(Select)') in rights
-        assert [c for c, _ in rights if 'Control.IsVisible(5)' in (c or '') and not c.count('!Control.IsVisible(5)')] == []
-
-
-def test_up_from_the_buttons_goes_back_to_the_list():
-    """Every select dialog: Up from its buttons lands on the list shown, the detailed one (6) or
-    the simple one (3)."""
-    buttons = next(c for c in _dialog().iter('control') if c.get('id') == '9001')
-    ups = [(m.get('condition'), m.text) for m in buttons.findall('onup')]
-    assert ups == [('Control.IsVisible(6)', '6'), ('!Control.IsVisible(6)', '3')]
+        assert rights == [('!Control.IsVisible(5)', 'Action(Select)')]
 
 
 # --- the genre filter ------------------------------------------------------------------------------

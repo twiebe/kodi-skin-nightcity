@@ -218,14 +218,14 @@ FOLDER = 'String.IsEqual(Window(Home).Property(nc.select.ok),folder)'
 
 def test_marked_select_dialogs_have_one_ok_and_left_goes_up():
     """The filter dialogs (nc.select.ok): only OK, no Cancel; Left confirms one level up (a
-    multi-select confirms, the list of groups closes), Right stays, Down past the end reaches OK."""
+    multi-select confirms, the list of groups closes), Down past the end reaches OK (the round,
+    test_button_round.py)."""
     dialog = parse(ROOT / '1080i' / 'DialogSelect.xml')
     controls = {c.get('id'): c for c in dialog.iter('control') if c.get('id')}
     for lst in ('3', '6'):
         inc = next(i for i in dialog.iter('include') if i.find("param[@name='id']") is not None
                    and i.find("param[@name='id']").get('value') == lst)
-        moves = {(m.tag, m.get('condition'), m.text) for m in inc if m.tag in ('onleft', 'onright', 'ondown')}
-        assert ('onright', 'String.IsEmpty({})'.format(SELECT_FLAG), '9001') in moves
+        moves = {(m.tag, m.get('condition'), m.text) for m in inc if m.tag in ('onleft', 'ondown')}
         # Left in every select, Kodi's own too
         assert ('onleft', 'Control.IsVisible(5)', 'SendClick(12000,5)') in moves
         assert ('onleft', '!Control.IsVisible(5)', 'Action(Back)') in moves

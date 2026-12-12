@@ -575,8 +575,7 @@ RIGHT_HINTS = {
                              '!ControlGroup(5).HasFocus() + ' + MODAL, '3', '5'),
     'SkinSettings.xml': ('$LOCALIZE[31135]', 'ControlGroup(9000).HasFocus() + ' + MODAL, '9000', None),
     'DialogAddonSettings.xml': ('$LOCALIZE[31135]', 'ControlGroup(3).HasFocus() + !ControlGroup(5).HasFocus()', '3', '5'),
-    'DialogSelect.xml': ('$LOCALIZE[31135]', '!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5)',
-                         '3', 'Action(Select)'),
+    'DialogSelect.xml': ('$LOCALIZE[31135]', '!Control.IsVisible(5)', '3', 'Action(Select)'),
 }
 
 
@@ -584,8 +583,8 @@ def test_right_hints():
     """Right into the next column, down the screen's right edge, one label everywhere (select):
     from the categories of a settings page into their settings (only while the focus is in the
     categories; Kodi keeps the chosen category focused while its settings (5) have the focus, so
-    those rule it out), on the settings rail and in the skin's select dialogs a list of choices
-    takes the focused one, as OK (not a multi-select, where Right stays)."""
+    those rule it out), on the settings rail and in every select dialog a list of choices takes
+    the focused one, as OK (not a multi-select, where Right stays)."""
     assert _string('31135') == 'select'
     for name, (label_want, visible_want, cid, action) in RIGHT_HINTS.items():
         hints = [i for i in parse(ROOT / '1080i' / name).iter('include') if i.get('content') == 'LevelHintRight']

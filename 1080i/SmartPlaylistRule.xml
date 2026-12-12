@@ -13,8 +13,10 @@
             <include content="DialogHeading">
                 <param name="label" value="$LOCALIZE[21420]"/>
             </include>
+            <!-- the buttons under the rows close their round (DESIGN.md Navigation) -->
             <control type="grouplist" id="9001">
                 <ondown>9000</ondown>
+                <onup>9000</onup>
                 <left>30</left>
                 <top>74</top>
                 <width>940</width>
@@ -41,7 +43,8 @@
                 </control>
             </control>
             <control type="grouplist" id="9000">
-                <onup>9001</onup>
+                <onup>17</onup>
+                <ondown>15</ondown>
                 <left>30</left>
                 <top>350</top>
                 <width>940</width>

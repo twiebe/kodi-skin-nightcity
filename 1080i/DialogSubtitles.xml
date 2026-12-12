@@ -41,7 +41,9 @@
                 <height>620</height>
                 <scrolltime>200</scrolltime>
                 <onright>120</onright>
+                <!-- the button under the services closes their round (DESIGN.md Navigation) -->
                 <ondown>160</ondown>
+                <onup>160</onup>
                 <itemlayout width="420" height="52">
                     <!-- the item 10 px in: its glow reaches past it -->
                     <control type="group">
@@ -151,7 +153,9 @@
                 <top>724</top>
                 <width>440</width>
                 <height>72</height>
-                <onup>150</onup>
+                <!-- Up to the last service, Down to the first (Kodi clamps the position to the last) -->
+                <onup>SetFocus(150,9999,absolute)</onup>
+                <ondown>SetFocus(150,0,absolute)</ondown>
                 <onright>120</onright>
                 <include content="Button">
                     <param name="id" value="160"/>
