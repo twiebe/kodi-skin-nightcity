@@ -428,12 +428,14 @@ def test_up_from_the_button_goes_back_to_the_list(library):
 
 
 def test_up_from_the_buttons_of_any_select_dialog(home):
-    """A select dialog of Kodi's own (here Skin.SelectBool): Right to its buttons, Up back to the list."""
+    """A select dialog of Kodi's own (here Skin.SelectBool): its buttons close the list's round, Up
+    from the first row to them, Up from them back to the list."""
     builtin('Skin.SelectBool(31502,31119|nc.test.a,31600|nc.test.b)')
     _select_dialog()
     wait_for('Control.HasFocus(3) | Control.HasFocus(6)')
     shown = 6 if true('Control.IsVisible(6)') else 3
-    action('right')
+    builtin('SetFocus({},0,absolute)'.format(shown))
+    action('up')
     wait_for('ControlGroup(9001).HasFocus()')
     action('up')
     wait_for('Control.HasFocus({})'.format(shown))
