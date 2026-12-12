@@ -27,6 +27,8 @@ The remote moves through levels, not through confirmations.
     sliders;
   - **an edge that leads on by design**: the spotlight's buttons step to the previous or next
     title off their ends;
+  - **a column whose ends lead to another level**: the tracks of an album under its info page's
+    buttons, the album queue under the music player's controls (Up at the top goes to them);
   - **key pads** keep their layout (the keyboard, the numeric pad), and the tour's pages are a
     sequence with a first and a last page.
 - **Buttons beside a list are its next column, buttons under it close its round.** A column of
