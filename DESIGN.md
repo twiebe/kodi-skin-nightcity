@@ -324,7 +324,8 @@ can be reached again without going round.
   jump back with subtitles.
 - **A named choice** (two or more named values that are not on and off): OK opens a select
   dialog of all values, the current one focused, Right as OK. The spotlight's source, the sort of
-  the library and of a plugin's library, the subtitle language after a jump back and, in the
+  the library and of a plugin's library (pills in the menu column beside a list: there Right is
+  the next column, as Navigation says, and only OK opens the choice), the subtitle language after a jump back and, in the
   player's subtitle settings, whether switching subtitles is allowed. The option of a slot is one
   too, opened with Right (OK on a slot chooses its section; the footer says so: OK choose,
   → option).
@@ -351,7 +352,8 @@ The panels of subtitles, audio, video and chapters open above their buttons, so 
 where it shows: Up on the button goes into its panel, Down leaves it for the button. Left and
 Right in a list of tracks go to the next button and open its panel; the chapters are a row and
 wrap round instead, so their panel is left with Down or Back. Back in a panel goes one level: the
-panel closes and the focus is on its button, the controls stay.
+focus goes back to its button (a track panel shows with its button, as after Down), the controls
+stay.
 
 On a button without a panel above it (the left row of the video's controls, the stats button,
 both rows of the music player's controls) Up closes the controls, as at the top of a page, and
