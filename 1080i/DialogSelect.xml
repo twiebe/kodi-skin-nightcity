@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Select dialog. Kodi ids: 1 heading, 2 item count, 3 simple list, 6 detailed list, 5/8 extra buttons
-     (5: OK of a multi-select), 7 cancel. The skin's filter dialogs (Window(Home).Property(nc.select.ok),
+     (5: OK of a multi-select, $EXP[SelectMulti]; some single selects show it with a label of their own,
+     Add art type, New set), 7 cancel. The skin's filter dialogs (Window(Home).Property(nc.select.ok),
      scripts/nightcity.py lib_filter, lib_details, music_filter, the settings of a custom row) have one OK and no Cancel: a multi-select Kodi's own, a list
      of choices 9, which closes it; Back still cancels. -->
 <window>
@@ -48,16 +49,16 @@
                          Navigation): Down past the end and Up past the start go to them, in the skin's filter
                          dialogs (Window(Home).Property(nc.select.ok)) to their one OK (not Clear left of it),
                          in the folder dialogs of a custom row (scripts/nightcity.py folder_pick) to Cancel -->
-                    <onright condition="!Control.IsVisible(5)">Action(Select)</onright>
-                    <onleft condition="Control.IsVisible(5)">SendClick(12000,5)</onleft>
-                    <onleft condition="!Control.IsVisible(5)">Action(Back)</onleft>
+                    <onright condition="!$EXP[SelectMulti]">Action(Select)</onright>
+                    <onleft condition="$EXP[SelectMulti]">SendClick(12000,5)</onleft>
+                    <onleft condition="!$EXP[SelectMulti]">Action(Back)</onleft>
                     <ondown condition="String.IsEmpty(Window(Home).Property(nc.select.ok))">9001</ondown>
-                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">5</ondown>
-                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
+                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + $EXP[SelectMulti]">5</ondown>
+                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !$EXP[SelectMulti] + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
                     <ondown condition="String.IsEqual(Window(Home).Property(nc.select.ok),folder)">15</ondown>
                     <onup condition="String.IsEmpty(Window(Home).Property(nc.select.ok))">9001</onup>
-                    <onup condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">5</onup>
-                    <onup condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</onup>
+                    <onup condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + $EXP[SelectMulti]">5</onup>
+                    <onup condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !$EXP[SelectMulti] + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</onup>
                     <onup condition="String.IsEqual(Window(Home).Property(nc.select.ok),folder)">15</onup>
                     <param name="width" value="1040"/>
                     <param name="height" value="644"/>
@@ -74,16 +75,16 @@
                          Navigation): Down past the end and Up past the start go to them, in the skin's filter
                          dialogs (Window(Home).Property(nc.select.ok)) to their one OK (not Clear left of it),
                          in the folder dialogs of a custom row (scripts/nightcity.py folder_pick) to Cancel -->
-                    <onright condition="!Control.IsVisible(5)">Action(Select)</onright>
-                    <onleft condition="Control.IsVisible(5)">SendClick(12000,5)</onleft>
-                    <onleft condition="!Control.IsVisible(5)">Action(Back)</onleft>
+                    <onright condition="!$EXP[SelectMulti]">Action(Select)</onright>
+                    <onleft condition="$EXP[SelectMulti]">SendClick(12000,5)</onleft>
+                    <onleft condition="!$EXP[SelectMulti]">Action(Back)</onleft>
                     <ondown condition="String.IsEmpty(Window(Home).Property(nc.select.ok))">9001</ondown>
-                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">5</ondown>
-                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
+                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + $EXP[SelectMulti]">5</ondown>
+                    <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !$EXP[SelectMulti] + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
                     <ondown condition="String.IsEqual(Window(Home).Property(nc.select.ok),folder)">15</ondown>
                     <onup condition="String.IsEmpty(Window(Home).Property(nc.select.ok))">9001</onup>
-                    <onup condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + Control.IsVisible(5)">5</onup>
-                    <onup condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</onup>
+                    <onup condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + $EXP[SelectMulti]">5</onup>
+                    <onup condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !$EXP[SelectMulti] + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</onup>
                     <onup condition="String.IsEqual(Window(Home).Property(nc.select.ok),folder)">15</onup>
                     <param name="width" value="1040"/>
                     <param name="height" value="644"/>
@@ -140,14 +141,14 @@
                         <param name="width" value="360"/>
                         <param name="onclick" value="SetProperty(nc.select.cleared,1,home)"/>
                         <param name="onclick2" value="Action(Back)"/>
-                        <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.select.clear)) + !Control.IsVisible(5)"/>
+                        <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.select.clear)) + !$EXP[SelectMulti]"/>
                     </include>
                     <include content="Button">
                         <param name="id" value="9"/>
                         <param name="label" value="$LOCALIZE[186]"/>
                         <param name="width" value="260"/>
                         <param name="onclick" value="Action(Back)"/>
-                        <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !Control.IsVisible(5) + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)"/>
+                        <param name="visible" value="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !$EXP[SelectMulti] + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)"/>
                     </include>
                     <!-- Cancel of the folder dialogs: Back alone goes one folder up, this ends the pick -->
                     <include content="Button">
@@ -180,7 +181,7 @@
             <include content="LevelHintRight">
                 <param name="id" value="9058"/>
                 <param name="label" value="$LOCALIZE[31135]"/>
-                <param name="visible" value="!Control.IsVisible(5)"/>
+                <param name="visible" value="!$EXP[SelectMulti]"/>
                 <param name="left" value="824"/>
                 <param name="top" value="402"/>
             </include>

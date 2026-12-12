@@ -562,7 +562,7 @@ def test_dialog_hints():
     # Left goes a level up in every select, Kodi's own too
     assert visible == 'true'
     values = _variable('HintSelectBack')
-    assert values[0] == ('Control.IsVisible(5) + !String.IsEmpty(Window(Home).Property(nc.select.groups))', '$LOCALIZE[31502]')
+    assert values[0] == ('$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.select.groups))', '$LOCALIZE[31502]')
     assert ('Window.IsActive(1110)', '$VAR[HintLibrary]') in values
     script = (ROOT / 'scripts' / 'nightcity.py').read_text(encoding='utf-8')
     assert "_home().setProperty('nc.select.groups', '1')" in script
@@ -575,7 +575,7 @@ RIGHT_HINTS = {
                              '!ControlGroup(5).HasFocus() + ' + MODAL, '3', '5'),
     'SkinSettings.xml': ('$LOCALIZE[31135]', 'ControlGroup(9000).HasFocus() + ' + MODAL, '9000', None),
     'DialogAddonSettings.xml': ('$LOCALIZE[31135]', 'ControlGroup(3).HasFocus() + !ControlGroup(5).HasFocus()', '3', '5'),
-    'DialogSelect.xml': ('$LOCALIZE[31135]', '!Control.IsVisible(5)', '3', 'Action(Select)'),
+    'DialogSelect.xml': ('$LOCALIZE[31135]', '!$EXP[SelectMulti]', '3', 'Action(Select)'),
 }
 
 

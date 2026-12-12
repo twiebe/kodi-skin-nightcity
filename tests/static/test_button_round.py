@@ -8,6 +8,9 @@ container `SetFocus(id,9999,absolute)` lands on its last item (Kodi clamps the p
 and `SetFocus(id,0,absolute)` on its first; a grouplist of rows (Kodi's settings) takes the focus
 and then `Action(LastPage)` or `Action(FirstPage)`, which CGUIControlGroupList handles on Kodi 21
 and 22."""
+import xml.etree.ElementTree as ET
+
+from conftest import ROOT
 from navigation import load
 
 
@@ -41,8 +44,8 @@ FOLDER = 'String.IsEqual({},folder)'.format(SELECT_OK)
 # of a custom row to their Cancel, Kodi's own selects to their row of buttons
 SELECT_BUTTONS = [
     ('String.IsEmpty({})'.format(SELECT_OK), '9001'),
-    ('!String.IsEmpty({}) + Control.IsVisible(5)'.format(SELECT_OK), '5'),
-    ('!String.IsEmpty({}) + !Control.IsVisible(5) + !{}'.format(SELECT_OK, FOLDER), '9'),
+    ('!String.IsEmpty({}) + $EXP[SelectMulti]'.format(SELECT_OK), '5'),
+    ('!String.IsEmpty({}) + !$EXP[SelectMulti] + !{}'.format(SELECT_OK, FOLDER), '9'),
     (FOLDER, '15'),
 ]
 
@@ -59,12 +62,23 @@ def test_the_select_dialogs_round():
     assert _actions(buttons, 'onleft') == [] and _actions(buttons, 'onright') == []
 
 
+def test_a_multi_select_is_told_by_its_ok():
+    """Kodi shows its button 5 in single selects too (Add art type 13516, Manual 413, New set
+    20468, GUIDialogVideoInfo.cpp, MusicInfoScanner.cpp); a multi-select labels it OK (186,
+    CGUIDialogSelect::OnInitWindow). Only there Left takes the choice through it and Right stays."""
+    root = ET.parse(ROOT / '1080i' / 'Includes_Dialogs.xml').getroot()
+    (exp,) = [e for e in root.iter('expression') if e.get('name') == 'SelectMulti']
+    assert exp.text == 'Control.IsVisible(5) + String.IsEqual(Control.GetLabel(5),$LOCALIZE[186])'
+    text = (ROOT / '1080i' / 'DialogSelect.xml').read_text(encoding='utf-8')
+    assert 'IsVisible(5)' not in text
+
+
 def test_right_takes_the_choice_in_every_select():
     """Right on a list of choices acts as OK, in Kodi's own selects too; a multi-select (Kodi's
     OK 5 shown) keeps Right where it is, the buttons are reached through the round."""
     controls = _controls('DialogSelect.xml')
     for lid in ('3', '6'):
-        assert _actions(controls[lid], 'onright') == [('!Control.IsVisible(5)', 'Action(Select)')], lid
+        assert _actions(controls[lid], 'onright') == [('!$EXP[SelectMulti]', 'Action(Select)')], lid
 
 
 def test_the_file_browser_round():

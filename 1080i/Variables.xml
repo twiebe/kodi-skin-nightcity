@@ -147,7 +147,7 @@
         <value>$LOCALIZE[31055]</value>
     </variable>
     <variable name="HintSelectBack">
-        <value condition="Control.IsVisible(5) + !String.IsEmpty(Window(Home).Property(nc.select.groups))">$LOCALIZE[31502]</value>
+        <value condition="$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.select.groups))">$LOCALIZE[31502]</value>
         <value condition="Window.IsActive(1110)">$VAR[HintLibrary]</value>
         <value condition="Window.IsActive(music)">$LOCALIZE[31405]</value>
         <value>$LOCALIZE[31470]</value>

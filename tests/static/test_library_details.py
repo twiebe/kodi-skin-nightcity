@@ -269,7 +269,7 @@ def test_right_enters_a_group_of_a_marked_list():
     dialog = _dialog()
     for lid in ('3', '6'):
         rights = [(m.get('condition'), m.text) for m in _list(dialog, lid).findall('onright')]
-        assert rights == [('!Control.IsVisible(5)', 'Action(Select)')]
+        assert rights == [('!$EXP[SelectMulti]', 'Action(Select)')]
 
 
 # --- the genre filter ------------------------------------------------------------------------------

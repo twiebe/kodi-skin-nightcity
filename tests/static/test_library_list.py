@@ -227,11 +227,11 @@ def test_marked_select_dialogs_have_one_ok_and_left_goes_up():
                    and i.find("param[@name='id']").get('value') == lst)
         moves = {(m.tag, m.get('condition'), m.text) for m in inc if m.tag in ('onleft', 'ondown')}
         # Left in every select, Kodi's own too
-        assert ('onleft', 'Control.IsVisible(5)', 'SendClick(12000,5)') in moves
-        assert ('onleft', '!Control.IsVisible(5)', 'Action(Back)') in moves
+        assert ('onleft', '$EXP[SelectMulti]', 'SendClick(12000,5)') in moves
+        assert ('onleft', '!$EXP[SelectMulti]', 'Action(Back)') in moves
         # Down to OK, not to Clear left of it
-        assert ('ondown', '!String.IsEmpty({}) + Control.IsVisible(5)'.format(SELECT_FLAG), '5') in moves
-        assert ('ondown', '!String.IsEmpty({}) + !Control.IsVisible(5) + !{}'.format(SELECT_FLAG, FOLDER), '9') in moves
+        assert ('ondown', '!String.IsEmpty({}) + $EXP[SelectMulti]'.format(SELECT_FLAG), '5') in moves
+        assert ('ondown', '!String.IsEmpty({}) + !$EXP[SelectMulti] + !{}'.format(SELECT_FLAG, FOLDER), '9') in moves
         # the folder dialogs of a custom row: Down to their Cancel
         assert ('ondown', FOLDER, '15') in moves
     cancel = next(i for i in dialog.iter('include') if i.find("param[@name='id']") is not None
@@ -240,7 +240,7 @@ def test_marked_select_dialogs_have_one_ok_and_left_goes_up():
     ok = next(i for i in dialog.iter('include') if i.find("param[@name='id']") is not None
               and i.find("param[@name='id']").get('value') == '9')
     params = {p.get('name'): p.get('value') for p in ok.findall('param')}
-    assert params['visible'] == '!String.IsEmpty({}) + !Control.IsVisible(5) + !{}'.format(SELECT_FLAG, FOLDER)
+    assert params['visible'] == '!String.IsEmpty({}) + !$EXP[SelectMulti] + !{}'.format(SELECT_FLAG, FOLDER)
     assert params['onclick'] == 'Action(Back)' and params['label'] == '$LOCALIZE[186]'
     # Cancel of the folder dialogs ends the pick: Back alone goes one folder up
     cancel = next(i for i in dialog.iter('include') if i.find("param[@name='id']") is not None
@@ -263,7 +263,7 @@ def test_the_filter_has_a_clear_button_left_of_ok():
     clear = row.findall('include')[ids.index('14')]
     params = {p.get('name'): p.get('value') for p in clear.findall('param')}
     assert params['label'] == '$LOCALIZE[31508]'
-    assert params['visible'] == '!String.IsEmpty({}) + !Control.IsVisible(5)'.format(CLEAR_FLAG)
+    assert params['visible'] == '!String.IsEmpty({}) + !$EXP[SelectMulti]'.format(CLEAR_FLAG)
     assert params['onclick'] == 'SetProperty(nc.select.cleared,1,home)'
     assert params['onclick2'] == 'Action(Back)'
 

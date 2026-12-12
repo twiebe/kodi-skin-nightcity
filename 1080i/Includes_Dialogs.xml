@@ -6,6 +6,10 @@
     <!-- Kodi's subtitle settings during a video, with subtitles after a jump back on: the block of
          its picks for this playback (DialogSettings.xml) -->
     <expression name="RewindSettingsBlock">Window.IsActive(osdsubtitlesettings) + Player.HasVideo + !Skin.HasSetting(nc.rewind.off)</expression>
+    <!-- A multi-select of Kodi's (DialogSelect.xml): its button 5 is OK (186, CGUIDialogSelect::
+         OnInitWindow). Kodi shows 5 in single selects too, with a label of their own (Add art type,
+         Manual, New set) -->
+    <expression name="SelectMulti">Control.IsVisible(5) + String.IsEqual(Control.GetLabel(5),$LOCALIZE[186])</expression>
     <expression name="NotificationWarns">String.IsEqual(Control.GetLabel(400),DefaultIconWarning.png) | String.IsEqual(Control.GetLabel(400),DefaultIconError.png)</expression>
     <!-- Left-aligned menu row: plain text, the focused row a cyan cut fill. For context and button
          menus. Padded for the glow like PillButton: width is the row's + 20, the grouplist puts

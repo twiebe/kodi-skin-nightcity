@@ -128,3 +128,29 @@ def test_settings_categories_round(home):
         wait_focused(first)
     finally:
         leave()
+
+
+def test_kodis_single_select_with_a_button(home):
+    """Kodi's choice of an art type shows its button 5 (Add art type) in a single select: Right
+    takes the focused type as OK, Left goes back, neither presses the button (a keyboard for a
+    new type)."""
+    wait_for('Integer.IsGreater(Container(9202).NumItems,0)')
+    builtin('SetFocus(9202,0,absolute)')
+    action('select')
+    chooser = 'Window.IsActive(selectdialog) + Control.IsVisible(5) + Control.HasFocus(6)'
+    try:
+        wait_for('Window.IsActive(movieinformation)')
+        builtin('SendClick(movieinformation,10)')  # Kodi's art button, CONTROL_BTN_GET_THUMB
+        wait_for(chooser)
+        assert info('Control.GetLabel(5)')['Control.GetLabel(5)'] != 'OK'
+        assert true('Control.IsVisible(9058)')  # → select, as in every single select
+        action('right')
+        # the art of the chosen type, once the select has gone (it stays active while it fades)
+        wait_for('Window.IsActive(filebrowser) + !Window.IsActive(selectdialog)', timeout=20)
+        action('back')
+        wait_for('!Window.IsActive(filebrowser) + ' + chooser)  # Kodi asks for the type again
+        action('left')
+        wait_for('!Window.IsActive(selectdialog) + Window.IsActive(movieinformation)')
+        assert not true('Window.IsActive(virtualkeyboard)')
+    finally:
+        leave()
