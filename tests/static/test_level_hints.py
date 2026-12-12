@@ -222,7 +222,9 @@ FOCUSED_ROW = {('DialogVideoInfo.xml', '5190'),
                # and the tiles of Home's settings page (9601)
                ('Home.xml', '9196'),
                # Up closes the OSD from its play controls (player keys), not from the panel buttons
-               ('VideoOSD.xml', '695')}
+               ('VideoOSD.xml', '695'),
+               # the music player's Up from its controls, not from the queue (a level of its own)
+               ('MusicOSD.xml', '695')}
 
 
 def test_a_hint_does_not_follow_the_focus():
@@ -725,11 +727,15 @@ def test_osd_up_hint_on_the_play_controls():
 def test_music_osd_up_hint():
     """Up on either row of the music player's controls closes them: the hint at the player's top
     edge names what is under them, the visualisation (Kodi's own word). Every button of the
-    music OSD has no panel above it, so the hint belongs to the whole page. It stands centred on
-    the player screen's path line, as on a page: at the video's top edge (140) stands the artist,
-    and the path keeps left of the middle."""
+    music OSD has no panel above it, so the hint belongs to both rows. The queue under them is a
+    level of its own, as the video player's cast row: Up there goes to the controls, in sight, so
+    the hint hides. It stands centred on the player screen's path line, as on a page: at the
+    video's top edge (140) stands the artist, and the path keeps left of the middle."""
     key, label, top, visible = _hint('MusicOSD.xml', '695')
-    assert (key, label, top, visible) == ('↑', '$LOCALIZE[250]', PATH, 'true')
+    assert (key, label, top) == ('↑', '$LOCALIZE[250]', PATH)
+    assert visible == 'ControlGroup(600).HasFocus() | ControlGroup(620).HasFocus()'
+    for queue in ('700', '701'):
+        assert _actions(_controls('MusicOSD.xml')[queue], 'onup') == [('', '600')], queue
     path = next(i for i in parse(ROOT / '1080i' / 'MusicVisualisation.xml').iter('include') if i.get('content') == 'PathLine')
     assert {p.get('name'): p.get('value') for p in path.findall('param')}['pathwidth'] == '780'
     controls = _controls('MusicOSD.xml')

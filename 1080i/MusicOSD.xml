@@ -195,13 +195,15 @@
             </control>
         </control>
         <!-- Up from either row closes the OSD: back to the visualisation. No button here has a
-             panel above it, so the hint stands for the whole OSD. Centred on the player screen's
-             path line (MusicVisualisation.xml), as on a page: at the video's top 140 stands the
-             artist -->
+             panel above it, so the hint stands for both rows; the queue under them is a level of
+             its own (as the video player's cast row), whose Up goes to the controls in sight, so
+             none there. Centred on the player screen's path line (MusicVisualisation.xml), as on
+             a page: at the video's top 140 stands the artist -->
         <include content="LevelHint">
             <param name="id" value="695"/>
             <param name="key" value="↑"/>
             <param name="label" value="$LOCALIZE[250]"/>
+            <param name="visible" value="ControlGroup(600).HasFocus() | ControlGroup(620).HasFocus()"/>
             <param name="top" value="30"/>
             <param name="align" value="center"/>
         </include>

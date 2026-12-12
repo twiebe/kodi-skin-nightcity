@@ -102,8 +102,9 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
   categories of add-on settings). The label may follow the page's own state (the folder the add-on browser or file
   manager is in), never the focus. The player's levels are pages of their own: the seek bar
   over the bare video, the controls (also while a panel above a button is open, the chapter
-  panel too), the cast row. A hint fades out and the next one in after it, never on top of it; a
-  window's hint hides under a dialog, and like the pages it does not fade over a playing video.
+  panel too), the cast row, the music player's queue under its controls. A hint fades out and
+  the next one in after it, never on top of it; a window's hint hides under a dialog, and like
+  the pages it does not fade over a playing video.
 - **Exceptions, open for now:** the → of a settings page with categories (shown while they have
   the focus, see below); the player's ↑ on its controls (↑ film, episode or video on the buttons
   without a panel above them; on subtitles, audio, video and chapters Up opens their panel, see

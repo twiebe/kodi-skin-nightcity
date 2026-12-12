@@ -180,10 +180,13 @@ def test_osd_rows_wrap_and_land_on_the_neighbour(music):
     builtin('SetFocus(603)')
     wait_for('Control.HasFocus(603)')
     wait_for('Control.IsVisible(701) | Control.IsVisible(700)')
+    assert holds('Control.IsVisible(695)')
     action('down')
     wait_for('Control.HasFocus(701) | Control.HasFocus(700)')
+    # the queue is a level of its own: Up goes to the controls in sight, no hint names it
+    wait_for('!Control.IsVisible(695)')
     action('up')
-    wait_for('Control.HasFocus(603)')
+    wait_for('Control.HasFocus(603) + Control.IsVisible(695)')
     action('back')
     wait_for('!Window.IsActive(musicosd)')
 
