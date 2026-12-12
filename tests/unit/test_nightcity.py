@@ -933,14 +933,15 @@ def test_back_keymap_long_back_in_the_player_rows(window):
 
 def test_back_keymap_in_the_player_controls():
     """Back in a panel of the controls goes back onto its button (<onback>, VideoOSD.xml), so
-    Esc is Back there too, as in the chapter panel (Esc sends PreviousMenu, which <onback> never
-    sees). Back held keeps closing the controls from anywhere in them: a long press with no
-    mapping of its own came as a plain Back."""
+    Esc, a gamepad's back and a right click are Back there too, as on info pages (they send
+    PreviousMenu, which <onback> never sees). Back held keeps closing the controls from anywhere
+    in them: a long press with no mapping of its own came as a plain Back."""
     import xml.etree.ElementTree as ET
     root = ET.fromstring(nightcity.BACK_KEYMAP)
     keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('videoosd') for key in device}
     held = {('keyboard', k, 'longpress'): 'Dialog.Close(videoosd)' for k in ('backspace', 'browser_back', 'escape')}
-    assert keys == {**held, ('keyboard', 'escape', None): 'Back'}
+    assert keys == {**held, ('keyboard', 'escape', None): 'Back', ('gamepad', 'back', None): 'Back',
+                    ('mouse', 'rightclick', None): 'Back'}
 
 
 @pytest.mark.parametrize('window', ['home', 'movieinformation', 'window1110'])

@@ -3313,10 +3313,10 @@ HOME_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
 # it came from. Back held on an info page goes back to
 # where the browsing started (back_to_start), in the player's chapter panel and cast row to the
 # player's controls: without sections of their own Kodi took the global long press there, one
-# step back like a single Back. In the player's controls Esc is Back too, for Back in a panel
-# goes back onto its button; held it closes the controls as it always did. Kodi knows long presses only in the keyboard
-# section (CEC and MCE remotes send theirs in the remote section). Over the bare video (Kodi's
-# FullscreenVideo section: no OSD, row or info page in front, those keep their sections) Back
+# step back like a single Back. In the player's controls the keys of PreviousMenu are Back too,
+# for Back in a panel goes back onto its button; held it closes the controls as it always did.
+# Kodi knows long presses only in the keyboard section (CEC and MCE remotes send theirs in the
+# remote section). Over the bare video (Kodi's FullscreenVideo section: no OSD, row or info page in front, those keep their sections) Back
 # stops it: leaving the video stops it, Kodi left it running behind the menus. Tab (Fullscreen)
 # still does; chains over the video, the chapter panel, the cast row and the fullscreen trailer
 # (Back ends it, its page opens again) are dialogs or go by the player's stop. Written whatever
@@ -3351,8 +3351,9 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <escape mod="longpress">NotifyAll(nightcity,back_to_start)</escape>
     </keyboard>
   </videobookmarks>
-  <!-- the player's controls: Back in a panel goes back onto its button (VideoOSD.xml), Esc too;
-       held it closes the controls from anywhere in them, as before the panels had a Back -->
+  <!-- the player's controls: Back in a panel goes back onto its button (VideoOSD.xml), Esc, a
+       gamepad's back and a right click too; held it closes the controls from anywhere in them,
+       as before the panels had a Back -->
   <videoosd>
     <keyboard>
       <escape>Back</escape>
@@ -3360,6 +3361,12 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <browser_back mod="longpress">Dialog.Close(videoosd)</browser_back>
       <escape mod="longpress">Dialog.Close(videoosd)</escape>
     </keyboard>
+    <gamepad>
+      <back>Back</back>
+    </gamepad>
+    <mouse>
+      <rightclick>Back</rightclick>
+    </mouse>
   </videoosd>
   <window1141>
     <keyboard>
