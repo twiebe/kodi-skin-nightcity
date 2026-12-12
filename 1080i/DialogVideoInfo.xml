@@ -708,8 +708,7 @@
             <height>74</height>
             <orientation>horizontal</orientation>
             <itemgap>-4</itemgap>
-            <onleft>noop</onleft>
-            <onright>noop</onright>
+            <!-- no Left or Right: the buttons wrap round, past the hidden ones -->
             <!-- the top of the page: Up leaves it one level up, to the row it was opened from or
                  one page back in a TMDb chain -->
             <onup>Action(Back)</onup>
@@ -925,8 +924,6 @@
                     <scrolltime tween="quadratic">200</scrolltime>
                     <onup>9000</onup>
                     <ondown>5100</ondown>
-                    <onleft>noop</onleft>
-                    <onright>noop</onright>
                     <!-- OK on a season goes down to its episodes; without an onclick Kodi would open
                          the season folder, which it refuses under the info page -->
                     <onclick>SetFocus(5100)</onclick>

@@ -193,8 +193,7 @@
                 <height>74</height>
                 <orientation>horizontal</orientation>
                 <itemgap>-4</itemgap>
-                <onleft>noop</onleft>
-                <onright>noop</onright>
+                <!-- no Left or Right: the buttons wrap round -->
                 <onup>Action(Back)</onup>
                 <ondown condition="Control.IsVisible(5410)">5050</ondown>
                 <ondown condition="!Control.IsVisible(5410)">5301</ondown>

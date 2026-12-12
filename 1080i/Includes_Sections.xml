@@ -5897,7 +5897,7 @@
                 <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),music.1) + String.IsEqual(Skin.String(nc.music.slot1),musicgenres) + String.IsEqual(Skin.String(nc.music.slot1.opt),cards)">Skin.Reset(nc.music.slot1.opt)</onright>
                 <onright>noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.1)">1021</onup>
-                <onup>1021</onup>
+                <onup>1032</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),music.1)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.music.slot2)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),music.1)">Skin.SetString(nc.music.slot2,"$INFO[Skin.String(nc.music.slot1)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),music.1)">Skin.SetString(nc.music.slot1,"$INFO[Window.Property(nc.hp.tmp)]")</ondown>
@@ -6218,7 +6218,7 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),music.12)">SetProperty(nc.hp.grab,music.11)</onup>
                 <onup>1031</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),music.12)">1032</ondown>
-                <ondown>1032</ondown>
+                <ondown>1021</ondown>
             </control>
         </control>
     </include>
@@ -6246,7 +6246,7 @@
                 <onright condition="!String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1) + String.IsEqual(Skin.String(nc.musicvideos.slot1),musicgenres) + String.IsEqual(Skin.String(nc.musicvideos.slot1.opt),cards)">Skin.Reset(nc.musicvideos.slot1.opt)</onright>
                 <onright>noop</onright>
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">1321</onup>
-                <onup>1321</onup>
+                <onup>1332</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">SetProperty(nc.hp.tmp,"$INFO[Skin.String(nc.musicvideos.slot2)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">Skin.SetString(nc.musicvideos.slot2,"$INFO[Skin.String(nc.musicvideos.slot1)]")</ondown>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.1)">Skin.SetString(nc.musicvideos.slot1,"$INFO[Window.Property(nc.hp.tmp)]")</ondown>
@@ -6567,7 +6567,7 @@
                 <onup condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12)">SetProperty(nc.hp.grab,musicvideos.11)</onup>
                 <onup>1331</onup>
                 <ondown condition="String.IsEqual(Window.Property(nc.hp.grab),musicvideos.12)">1332</ondown>
-                <ondown>1332</ondown>
+                <ondown>1321</ondown>
             </control>
         </control>
     </include>

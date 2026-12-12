@@ -366,8 +366,7 @@
             <onleft>50</onleft>
             <onright condition="!String.IsEmpty(Window(Home).Property(nc.lib.bar))">5200</onright>
             <onright>noop</onright>
-            <onup>noop</onup>
-            <ondown>noop</ondown>
+            <!-- no Up or Down: the menu wraps round -->
             <visible>$EXP[VideoNavLibrary]</visible>
             <!-- the plugin's sort methods in turn, as the library's pill turns through its sorts -->
             <include content="PillButton">

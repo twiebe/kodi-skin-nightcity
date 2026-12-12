@@ -159,8 +159,6 @@
                 <scrolltime>200</scrolltime>
                 <onup>Action(Back)</onup>
                 <ondown>noop</ondown>
-                <onleft>noop</onleft>
-                <onright>noop</onright>
                 <itemlayout width="256" height="400">
                     <include content="WeatherDay">
                         <param name="focused" value="false"/>

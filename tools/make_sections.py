@@ -607,11 +607,11 @@ def settings_slots(page):
             else:
                 out.append('                ' + action(tag, str(cid), grab))
                 # the first slot up to the interval row, the last down to the first row (it wraps);
-                # the music pages have no spotlight rows above their slots
+                # the music pages have no spotlight rows above their slots: the slots wrap
                 if page in VIDEO_PAGES:
                     out.append('                ' + action(tag, str(base + 12) if m == 0 else str(base + 11)))
                 else:
-                    out.append('                ' + action(tag, str(cid)))
+                    out.append('                ' + action(tag, str(base + 20 + (nightcity.SLOTS if m == 0 else 1))))
         out.append('            </control>')
     out += ['        </control>', '    </include>']
     return out

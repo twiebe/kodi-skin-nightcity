@@ -71,8 +71,6 @@
                 <itemgap>4</itemgap>
                 <onup>PageUp(1182)</onup>
                 <ondown>PageDown(1182)</ondown>
-                <onleft>noop</onleft>
-                <onright>noop</onright>
                 <include content="Button">
                     <param name="id" value="1184"/>
                     <param name="label" value="$LOCALIZE[186]"/>

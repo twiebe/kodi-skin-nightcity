@@ -42,6 +42,16 @@ def test_rows_wrap(skin_settings, category, first, last):
     _wraps(first, last)
 
 
+@pytest.mark.parametrize('category, first, last', [('9009', '1021', '1032'), ('9010', '1321', '1332')])
+def test_music_slots_wrap(skin_settings, category, first, last):
+    """Music and Music videos hold only their slots: the first wraps to the last and back."""
+    if not cond('Control.IsVisible({})'.format(category))['Control.IsVisible({})'.format(category)]:
+        pytest.skip('the category is hidden in this Kodi')
+    builtin('SetFocus({})'.format(category))
+    wait_for('Control.HasFocus({})'.format(category))
+    _wraps(first, last)
+
+
 def test_menu_rows_wrap(skin_settings):
     builtin('SetFocus(9005)')
     wait_for('Control.HasFocus(9005)')

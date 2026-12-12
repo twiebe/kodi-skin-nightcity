@@ -123,6 +123,15 @@ def test_opens_on_today(page):
     assert cond('Integer.IsEqual(Container(500).CurrentItem,1)')['Integer.IsEqual(Container(500).CurrentItem,1)']
 
 
+def test_days_wrap(page):
+    """Left on today goes to the last day, Right there back to today."""
+    wait_for('Integer.IsEqual(Container(500).CurrentItem,1)')
+    last = info('Container(500).NumItems')['Container(500).NumItems']
+    action('left')
+    wait_for('Integer.IsEqual(Container(500).CurrentItem,{})'.format(last))
+    action('right')
+    wait_for('Integer.IsEqual(Container(500).CurrentItem,1)')
+
 
 # where the glyph stands on Home's top line at 1920 wide, between the quick menu's icon and the
 # temperature

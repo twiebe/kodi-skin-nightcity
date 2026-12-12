@@ -132,6 +132,35 @@ def test_season_switch(home):
         builtin('Dialog.Close(all,true)')
 
 
+def test_season_tabs_wrap(home):
+    """Left on the first season goes to the last, Right there back to the first."""
+    tvshowid, episodes = show('BulkShow 00')
+    reset(episodes)
+    try:
+        open_episode_info(tvshowid)
+        wait_for('String.IsEqual(Container(5200).ListItem.Season,1)', timeout=5)
+        builtin('SetFocus(5200)')
+        wait_for('Control.HasFocus(5200)')
+        last = info('Container(5200).NumItems')['Container(5200).NumItems']
+        action('left')
+        wait_for('Integer.IsEqual(Container(5200).CurrentItem,{})'.format(last))
+        action('right')
+        wait_for('Integer.IsEqual(Container(5200).CurrentItem,1)')
+    finally:
+        builtin('Dialog.Close(all,true)')
+
+
+def test_info_buttons_wrap(kdev_show):
+    """Left on the first button (play) goes to the last, Right there back to play."""
+    tvshowid, episodes = kdev_show
+    open_episode_info(tvshowid)
+    wait_for('Control.HasFocus(9001)')
+    action('left')
+    wait_for('ControlGroup(9000).HasFocus() + !Control.HasFocus(9001)')
+    action('right')
+    wait_for('Control.HasFocus(9001)')
+
+
 def seconds(text):
     total = 0
     for part in text.split(':'):

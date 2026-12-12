@@ -775,6 +775,18 @@ def test_move_carries_the_slot():
     assert run(slot_button('home', 1), 'onup', state) == '212'
 
 
+def test_music_slots_wrap():
+    """Music and Music videos have no spotlight rows above their slots: Up on the first slot goes
+    to the last, Down on the last to the first, as Home, Movies and Shows wrap. A grabbed slot
+    stays at the ends."""
+    for page in ('music', 'musicvideos'):
+        base = SETTINGS_BASE[page] + 20
+        assert run(slot_button(page, 1), 'onup', {}) == str(base + 12)
+        assert run(slot_button(page, 12), 'ondown', {}) == str(base + 1)
+        assert run(slot_button(page, 1), 'onup', {'Window.Property(nc.hp.grab)': page + '.1'}) == str(base + 1)
+        assert run(slot_button(page, 12), 'ondown', {'Window.Property(nc.hp.grab)': page + '.12'}) == str(base + 12)
+
+
 def test_grab_turns_the_slot_dark_blue():
     variables = {v.get('name'): v for v in parse(ROOT / '1080i' / 'Variables.xml').iter('variable')}
     values = [(v.get('condition') or '', v.text) for v in variables['HomePagesFocusColor'].findall('value')]

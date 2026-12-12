@@ -115,8 +115,6 @@
                 <visible>String.IsEmpty(Window(Home).Property(nc.music.queue.album))</visible>
                 <onup>600</onup>
                 <ondown>noop</ondown>
-                <onleft>noop</onleft>
-                <onright>noop</onright>
                 <onclick>NotifyAll(nightcity,music_goto:$INFO[Container(700).CurrentItem])</onclick>
                 <content>playlistmusic://</content>
                 <itemlayout width="228" height="320">

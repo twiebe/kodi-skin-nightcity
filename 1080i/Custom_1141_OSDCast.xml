@@ -116,8 +116,6 @@
             <onup>6520</onup>
             <!-- nothing below: Down opens the person as OK does -->
             <ondown>Action(Select)</ondown>
-            <onleft>noop</onleft>
-            <onright>noop</onright>
             <!-- the chain starts first, then the OSD closes; never while a list loads (never two
                  interpreters starting at once) -->
             <!-- the way back: the chain ends on this row, on this person -->

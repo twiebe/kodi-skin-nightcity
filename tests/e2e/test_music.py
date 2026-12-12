@@ -106,6 +106,16 @@ def test_album_page_opens_with_its_tracks(music):
     wait_for('!Window.IsActive(musicinformation)')  # Up from the buttons leaves the page
 
 
+def test_album_page_buttons_wrap(music):
+    """Left on the first button goes to the last, Right there back to the first."""
+    open_album()
+    wait_for('Control.HasFocus(9001)')
+    action('left')
+    wait_for('ControlGroup(9000).HasFocus() + !Control.HasFocus(9001)')
+    action('right')
+    wait_for('Control.HasFocus(9001)')
+
+
 def test_a_track_plays_the_album_from_there(music):
     open_album()
     action('down')
@@ -235,6 +245,14 @@ def test_osd_queue_of_several_albums_shows_covers(music):
     screenshot('e2e-music-osd-mixed')
     action('down')
     wait_for('Control.HasFocus(700)')
+    # the row wraps round: Left on the first card to the last, Right back to the first
+    builtin('SetFocus(700,0,absolute)')
+    wait_for('Integer.IsEqual(Container(700).CurrentItem,1)')
+    last = info('Container(700).NumItems')['Container(700).NumItems']
+    action('left')
+    wait_for('Integer.IsEqual(Container(700).CurrentItem,{})'.format(last))
+    action('right')
+    wait_for('Integer.IsEqual(Container(700).CurrentItem,1)')
     action('back')
     wait_for('!Window.IsActive(musicosd)')
 

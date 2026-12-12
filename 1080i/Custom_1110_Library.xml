@@ -133,8 +133,7 @@
             <itemgap>-4</itemgap>
             <onleft>5000</onleft>
             <onright condition="!String.IsEmpty(Window(Home).Property(nc.lib.bar))">5200</onright>
-            <onup>noop</onup>
-            <ondown>noop</ondown>
+            <!-- no Up or Down: the menu wraps round -->
             <include content="PillButton">
                 <param name="id" value="5101"/>
                 <onfocus>SetProperty(nc.lib.menu,5101,home)</onfocus>
