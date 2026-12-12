@@ -11,7 +11,7 @@ import time
 
 import pytest
 
-from conftest import _data, action, builtin, cond, info, rpc, screenshot, wait_for
+from conftest import _data, action, builtin, choose, cond, info, rpc, screenshot, select_dialog, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -452,6 +452,7 @@ def test_movies_sort_by_runtime(library):
     builtin('SetFocus({})'.format(SORT))
     wait_for('Control.HasFocus({})'.format(SORT))
     action('select')
+    choose(4, focused=3)  # title, year, added, rating, runtime: from rating to runtime
     wait_for('String.IsEqual(Skin.String(nc.sort),time)')
     _count_is(3)
     wait_for('String.IsEqual(Container({}).ListItemAbsolute(0).Label,{})'.format(GRID, BETA))
@@ -473,6 +474,14 @@ def test_shows_take_a_sort_by_runtime_for_the_title(library):
     builtin('SetFocus({})'.format(SORT))
     wait_for('Control.HasFocus({})'.format(SORT))
     action('select')
+    # the shows' list has no runtime: the title is focused, Back leaves it
+    select_dialog(0)
+    assert info('Container(3).NumItems')['Container(3).NumItems'] == '4'
+    action('back')
+    wait_for('!Window.IsActive(selectdialog)')
+    assert info('Skin.String(nc.sort)')['Skin.String(nc.sort)'] == 'time'
+    action('select')
+    choose(1, focused=0)
     wait_for('String.IsEqual(Skin.String(nc.sort),year)')
 
 

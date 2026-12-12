@@ -9,7 +9,7 @@ import time
 import pytest
 from PIL import Image
 
-from conftest import BULK_FROM, _data, action, builtin, cond, info, movie_rating, remove_bulk_movies, rpc, screenshot, wait_for
+from conftest import BULK_FROM, _data, action, builtin, choose, cond, info, movie_rating, remove_bulk_movies, rpc, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -489,7 +489,8 @@ def test_changing_the_sort_makes_a_new_table(library):
     _label_is('A')
     action('left')
     _focus_is(5101)
-    action('select')  # title to year
+    action('select')
+    choose(1, focused=0)  # title to year
     wait_for('String.IsEqual(Skin.String(nc.sort),year)', timeout=5)
     time.sleep(1)
     wait_for(READY, timeout=10)

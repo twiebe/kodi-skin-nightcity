@@ -368,13 +368,13 @@
             <onright>noop</onright>
             <!-- no Up or Down: the menu wraps round -->
             <visible>$EXP[VideoNavLibrary]</visible>
-            <!-- the plugin's sort methods in turn, as the library's pill turns through its sorts -->
+            <!-- the plugin's sort methods from Kodi's list of them, as the library's pill lists its
+                 sorts (scripts/nightcity.py video_sort clicks Kodi's sort button 3) -->
             <include content="PillButton">
                 <param name="id" value="9071"/>
                 <param name="width" value="459"/>
                 <param name="label" value="$LOCALIZE[31116]: $INFO[Container.SortMethod]"/>
-                <param name="onclick" value="Container.NextSortMethod"/>
-                <param name="onclick2" value="NotifyAll(nightcity,video_bar:changed)"/>
+                <param name="onclick" value="NotifyAll(nightcity,video_sort)"/>
             </include>
             <include content="PillButton">
                 <param name="id" value="9072"/>

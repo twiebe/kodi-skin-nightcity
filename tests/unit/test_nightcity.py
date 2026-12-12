@@ -4349,6 +4349,36 @@ def test_spotlight_source_is_chosen_from_a_list(monkeypatch, page, name, current
     assert fake.builtins == done
 
 
+@pytest.mark.parametrize('library, current, pick, at, done', [
+    ('movies', '', 1, 0, 'year'), ('movies', 'sorttitle', 4, 0, 'time'), ('movies', 'time', 0, 4, 'sorttitle'),
+    ('movies', 'rating', 3, 3, None), ('movies', 'year', -1, 1, None), ('movies', 'year', nightcity.CANCELLED, 1, None),
+    ('tvshows', 'time', 2, 0, 'dateadded'), ('tvshows', 'dateadded', 3, 2, 'rating')])
+def test_library_sort_is_chosen_from_a_list(monkeypatch, library, current, pick, at, done):
+    """Title, year, added, rating and runtime (Kodi's names, as in its own sort dialog); the shows
+    have no runtime, and a runtime chosen for the movies is the title for them. A change reloads
+    the jump bar's groups."""
+    fake, picked = _values_kodi(monkeypatch, {'Skin.String(nc.sort)': current,
+                                              'Window(Home).Property(nc.library)': library}, pick=pick)
+    bar = []
+    monkeypatch.setattr(nightcity, 'lib_bar', lambda *args: bar.append(args))
+    nightcity.COMMANDS['lib_sort']()
+    titles = ['#556', '#562', '#570', '#563'] + ([] if library == 'tvshows' else ['#2050'])
+    assert picked == [('#39010', titles, at)]
+    assert fake.builtins == (['Skin.SetString(nc.sort,{})'.format(done)] if done else [])
+    assert bar == ([('changed',)] if done else [])
+
+
+def test_plugin_sort_opens_kodis_sort_dialog(monkeypatch):
+    """A plugin's list sorts by what the plugin offers: Kodi's own sort button (3) opens its
+    chooser; the bar's groups follow once it closed."""
+    fake, _ = _values_kodi(monkeypatch, {})
+    calls = []
+    fake.executebuiltin = lambda command, wait=False: calls.append((command, wait))
+    monkeypatch.setattr(nightcity, 'video_bar', lambda *args: calls.append(args))
+    nightcity.COMMANDS['video_sort']()
+    assert calls == [('SendClick(3)', True), ('changed',)]
+
+
 @pytest.mark.parametrize('kodi, pick, at, done', [
     (False, 1, 0, ['Skin.SetBool(nc.rewind.kodi)']), (True, 0, 1, ['Skin.Reset(nc.rewind.kodi)']),
     (True, 1, 1, []), (False, -1, 0, []), (True, nightcity.CANCELLED, 1, [])])

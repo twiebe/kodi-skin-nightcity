@@ -5212,6 +5212,31 @@ def lib_bar(action, *args):
     _bar_command(_lib_bar, action, args)
 
 
+# the sorts of the library grid (Skin.String(nc.sort), Custom_1110_Library.xml), named as Kodi's
+# own sort dialog names them; Kodi keeps no runtime (time) of a show
+LIB_SORTS = (('sorttitle', 556), ('year', 562), ('dateadded', 570), ('rating', 563), ('time', 2050))
+
+
+def lib_sort():
+    """The library's sort from a list (its menu); a sort by runtime chosen for the movies is the
+    title for the shows."""
+    import xbmc
+    shows = xbmc.getInfoLabel('Window(Home).Property(nc.library)') == 'tvshows'
+    items = [(value, xbmc.getLocalizedString(label)) for value, label in LIB_SORTS if not (shows and value == 'time')]
+    pick = _choose(xbmc.getLocalizedString(39010), items, xbmc.getInfoLabel('Skin.String(nc.sort)'))
+    if pick is not None:
+        xbmc.executebuiltin('Skin.SetString(nc.sort,{})'.format(pick))
+        lib_bar('changed')
+
+
+def video_sort():
+    """The sort of a plugin's list (MyVideoNav.xml 9071): Kodi's sort button (3) opens Kodi's
+    chooser of the sorts the plugin offers; the bar's groups follow once it closed."""
+    import xbmc
+    xbmc.executebuiltin('SendClick(3)', True)
+    video_bar('changed')
+
+
 def _escaping_bar(bar, action, args):
     """escape: the keys of PreviousMenu (BACK_KEYMAP). On the bar they cancel it, off it they are
     Back, as on info pages and the library grid: PreviousMenu left the window from any folder,
@@ -5249,7 +5274,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key,
             'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick,
             'rewind_language': rewind_language, 'spot_source': spot_source, 'spot_interval': spot_interval,
-            'slot_option': slot_option}
+            'slot_option': slot_option, 'lib_sort': lib_sort, 'video_sort': video_sort}
 
 
 # --- the skin service -------------------------------------------------------------------------
