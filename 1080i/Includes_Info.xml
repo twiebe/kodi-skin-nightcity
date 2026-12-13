@@ -360,7 +360,7 @@
          (the onload's SetFocus(9098) asks the same; info_back moves nc.ret.top on at once), the
          onload keeps it in nc.info.down until the focus is in the credits. Up to the buttons ends
          it (nc_info_down, Timers.xml). -->
-    <expression name="InfoPosterReturn">!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + !String.IsEmpty(Window(Home).Property(nc.ret.top)) + String.IsEqual(Window(Home).Property(TMDbHelper.Position),Window(Home).Property(nc.ret.top))</expression>
+    <expression name="InfoPosterReturn">[!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + !String.IsEmpty(Window(Home).Property(nc.ret.top)) + String.IsEqual(Window(Home).Property(TMDbHelper.Position),Window(Home).Property(nc.ret.top))] | [!String.IsEmpty(Window(Home).Property(nc.chain.reopen)) + !String.IsEmpty(Window(Home).Property(nc.ret.1))]</expression>
     <expression name="InfoPosterDown">$EXP[InfoPosterBig] + [ControlGroup(5400).HasFocus | $EXP[InfoPosterReturn] | [!ControlGroup(9000).HasFocus + !String.IsEmpty(Window(Home).Property(nc.info.down))]]</expression>
     <expression name="InfoStarringTmdb">$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0) + !String.IsEqual(Window(Home).Property(nc.info.tab),crew)</expression>
     <expression name="InfoStarringShown">Integer.IsGreater(Container(50).NumItems,0) | $EXP[InfoStarringTmdb]</expression>

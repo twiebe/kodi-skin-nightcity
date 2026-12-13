@@ -2941,8 +2941,21 @@ def test_reopen_first_page_covers_home_and_keeps_the_first_way_back(monkeypatch)
     nightcity.reopen_first_page(home, 'movie', '7')
     (kind, got, props), = opened
     assert (kind, got) == ('movie', details)
+    assert props.pop('nc.info.opening')  # claimed from the start
     assert props == {'TMDbHelper.Instance': 'True', 'nc.ret.1': 'first', 'nc.returning': '1',
                      'nc.returning.fanart': 'f.jpg', 'nc.chain.reopen': '1'}
+    # the page closed (or never showed): no cover, no reopen mark left
+    assert 'nc.returning' not in home.props and 'nc.chain.reopen' not in home.props
+
+
+def test_back_to_start_opens_no_second_page_while_one_is_on_its_way(monkeypatch):
+    import time
+    fake, home = _start_env(monkeypatch, {'Window(Home).Property(TMDbHelper.Position)': '3'}, {
+        'TMDbHelper.Instance': 'True', 'nc.info.opening': str(time.time()),
+        'TMDbHelper.Path.1': 'plugin://script.skinvariables/?info=get_dbitem_movie_details&dbid=7'})
+    monkeypatch.setattr(nightcity, 'reopen_first_page', lambda h, *a: pytest.fail('reopened'))
+    nightcity.back_to_start()
+    assert fake.builtins == [] and 'TMDbHelper.Command' not in home.props
 
 
 def test_reopen_first_page_lifts_the_cover_when_the_chain_stays(monkeypatch):
@@ -2957,7 +2970,8 @@ def test_reopen_first_page_lifts_the_cover_when_the_chain_stays(monkeypatch):
 @pytest.mark.parametrize('path, expected', [
     ('plugin://script.skinvariables/?info=get_dbitem_movie_details&dbid=7', ('movie', '7')),
     ('plugin://script.skinvariables/?info=get_dbitem_episode_details&dbid=12', ('episode', '12')),
-    ('plugin://script.skinvariables/?info=get_dbitem_tvshow_details&dbid=3', None),
+    ('plugin://script.skinvariables/?info=get_dbitem_tvshow_details&dbid=3', ('tvshow', '3')),
+    ('plugin://script.skinvariables/?info=get_dbitem_season_details&dbid=4', None),
     ('plugin://plugin.video.themoviedb.helper/?info=details&tmdb_type=movie&tmdb_id=603', None),
     ('', None),
 ])
