@@ -456,9 +456,9 @@ CHAIN_EXIT = 10.0  # s to wait for the manager to close its pages
 
 
 def _chain_exit(home):
-    """Ask a running chain to close all its pages and wait until it has."""
+    """Ask a running chain to close all its pages and wait until it has; whether it did."""
     home.setProperty('TMDbHelper.Command', 'exit')
-    _wait('String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))', timeout=CHAIN_EXIT)
+    return _wait('String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))', timeout=CHAIN_EXIT)
 
 
 def next_episode(tvshowid):
@@ -1214,11 +1214,12 @@ OSD_ROWS = '!Window.IsActive(movieinformation) + [Window.IsActive(videobookmarks
 
 def back_to_start():
     """Back held on an info page (BACK_KEYMAP): back to where the browsing started, however deep
-    the TMDb chain is. A chain from a movie or episode page has that page first (TMDb Helper's
-    origin): its manager goes back to it at once (TMDbHelper.Command first, a command of the
-    twiebe fork), and the page takes the focus to the item the chain went on from (nc.ret.1,
-    info_back). A chain from the OSD cast row (nc.osd.ret) has no page before its first: it
-    ends, and the player's controls come back on their first button. In the player's chapter
+    the TMDb chain is. A chain from a library title's page has that page first (TMDb Helper's
+    origin). The manager only steps back one page at a time, so the chain ends and the skin opens
+    that page again itself, as before the chain (reopen_first_page), its focus on the item the
+    chain went on from (nc.ret.1, info_back). A first page of a TMDb title it cannot open by
+    itself: the chain just ends, back where it started. A chain from the OSD cast row (nc.osd.ret)
+    has no page before its first: it ends, and the player's controls come back on their first button. In the player's chapter
     panel and cast row (OSD_ROWS) it goes there too: they close, the controls take the focus on
     their first button. Outside a chain, and on the page it started from, it is a Back."""
     import xbmc
@@ -1244,14 +1245,71 @@ def back_to_start():
     elif not position.isdigit() or int(position) < 2:
         xbmc.executebuiltin('Action(Back)')
     else:
-        # the pages in between close: their ways back with them
-        _forget_ways_back(home, 1)
-        if home.getProperty(return_key('1')):
-            # the first page parks its focus at once (DialogVideoInfo.xml onload)
-            home.setProperty('nc.ret.top', '1')
-        else:
-            home.clearProperty('nc.ret.top')
-        home.setProperty('TMDbHelper.Command', 'first')
+        first = chain_first_page(home.getProperty('TMDbHelper.Path.1'))
+        if not first:
+            info_forget()
+            home.setProperty('TMDbHelper.Command', 'exit')
+            return
+        reopen_first_page(home, *first)
+
+
+# the info pages of library items TMDb Helper's manager opens through script.skinvariables, by
+# their route names (SV_ROUTES); the skin opens these again itself (library_info)
+CHAIN_FIRST_TYPES = ('movie', 'episode')
+
+
+def chain_first_page(path):
+    """(mediatype, dbid) of the chain's first page from its path (TMDbHelper.Path.1) when it is a
+    library title the skin opens by itself, else None."""
+    base, _, query = (path or '').partition('?')
+    params = {k: v[0] for k, v in urllib.parse.parse_qs(query).items()}
+    kind = re.fullmatch(r'get_dbitem_(\w+)_details', params.get('info', ''))
+    if base != 'plugin://script.skinvariables/' or not kind or kind.group(1) not in CHAIN_FIRST_TYPES \
+            or not params.get('dbid', '').isdigit():
+        return None
+    return kind.group(1), params['dbid']
+
+
+def reopen_first_page(home, mediatype, dbid):
+    """End the chain and open its first page again as a plain info page, as it was before the
+    chain began. Meanwhile Home shows only the page's backdrop (nc.returning, Home.xml), not
+    itself; the page clears it on load. The pages after the first close with their ways back,
+    the first keeps its own (nc.ret.1): nc.chain.reopen tells the page to take it."""
+    _forget_ways_back(home, 1)
+    home.clearProperty('nc.ret.top')
+    details = _library_details(mediatype, dbid)
+    if not details:
+        info_forget()
+        home.setProperty('TMDbHelper.Command', 'exit')
+        return
+    art = details.get('art') or {}
+    home.setProperty('nc.returning.fanart', art.get('tvshow.fanart') or art.get('fanart') or '')
+    home.setProperty('nc.returning', '1')
+    if not _chain_exit(home):
+        home.clearProperty('nc.returning')
+        return
+    home.setProperty('nc.chain.reopen', '1')
+    library_info(mediatype, details)
+
+
+def _library_details(mediatype, dbid):
+    method = {'movie': 'VideoLibrary.GetMovieDetails', 'episode': 'VideoLibrary.GetEpisodeDetails'}[mediatype]
+    key = mediatype + 'id'
+    try:
+        return _rpc(method, **{key: int(dbid), 'properties': ['file', 'title', 'art']})[mediatype + 'details']
+    except (KeyError, TypeError, RuntimeError):
+        return None
+
+
+def library_info(mediatype, details):
+    """Open the info page of a library movie or episode (DETAILS: its file, title and id)."""
+    import xbmcgui
+    _claim_info()
+    item = xbmcgui.ListItem(details['title'], path=details['file'])
+    tag = item.getVideoInfoTag()
+    tag.setDbId(details[mediatype + 'id'])
+    tag.setMediaType(mediatype)
+    xbmcgui.Dialog().info(item)
 
 
 def info_back():

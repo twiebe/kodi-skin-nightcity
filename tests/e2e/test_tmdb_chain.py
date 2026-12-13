@@ -785,9 +785,9 @@ BACK_HELD = 'NotifyAll(nightcity,back_to_start)'
 
 
 def test_back_held_returns_to_the_page_the_chain_started_from(matrix):
-    """The Matrix, a person, one of their films, Back held: The Matrix again in one step (the
-    fork's TMDbHelper.Command first), on the person the chain went on from; Back from there
-    leaves the chain like from its first page."""
+    """The Matrix, a person, one of their films, Back held: the chain ends and The Matrix opens
+    again as before the chain, no page in between, on the person the chain went on from; Back
+    from there leaves it like before the chain."""
     builtin('NotifyAll(nightcity,info:movie:{})'.format(matrix))
     wait_for('Window.IsActive(movieinformation)', timeout=20)
     wait_for('Integer.IsGreater(Container(5500).NumItems,3) + !Container(5500).IsUpdating', timeout=15)
@@ -801,18 +801,21 @@ def test_back_held_returns_to_the_page_the_chain_started_from(matrix):
     _click_opens(5510, 3)
     _page(3)
     builtin(BACK_HELD)
-    # no page in between: position 1 next, never 2
-    seen, end = set(), time.time() + 30
+    seen, end = set(), time.time() + 20
     while time.time() < end:
-        now = info('Window(Home).Property(TMDbHelper.Position)', 'ListItem.DBID')
+        now = info('Window(Home).Property(TMDbHelper.Position)', 'ListItem.DBID', 'Window.IsActive(movieinformation)')
         seen.add(now['Window(Home).Property(TMDbHelper.Position)'])
-        if now['Window(Home).Property(TMDbHelper.Position)'] == '1' and now['ListItem.DBID'] == str(matrix):
+        if not now['Window(Home).Property(TMDbHelper.Position)'] and now['ListItem.DBID'] == str(matrix) \
+                and now['Window.IsActive(movieinformation)']:
             break
         time.sleep(0.1)
-    assert '2' not in seen, seen
+    assert not {'1', '2'} & seen, seen
+    wait_for(IDLE + ' + Window.IsActive(movieinformation) + String.IsEqual(ListItem.DBID,{})'.format(matrix), timeout=10)
     _back_in(5500)
     assert info('Container(5500).ListItem.Label')['Container(5500).ListItem.Label'] == person
-    assert _true(RUNNING)
+    action('back')
+    wait_for('!Window.IsActive(movieinformation)', timeout=10)
+    assert _true(IDLE)
 
 
 def test_back_held_on_the_first_page_is_a_back(matrix):
