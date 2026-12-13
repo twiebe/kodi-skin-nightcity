@@ -2909,14 +2909,61 @@ def test_back_to_start_outside_a_chain_is_a_back(monkeypatch):
     assert fake.builtins == ['Action(Back)'] and home.props == {}
 
 
-def test_back_to_start_ends_the_chain(monkeypatch):
-    """Deep in a chain the chain ends: back under its first page, every way back gone with its
-    pages."""
+def test_back_to_start_ends_a_chain_from_a_tmdb_title(monkeypatch):
+    """Deep in a chain whose first page the skin cannot open by itself the chain just ends: back
+    under its first page, every way back gone with its pages."""
     fake, home = _start_env(monkeypatch, {'Window(Home).Property(TMDbHelper.Position)': '4'}, {
         'TMDbHelper.Instance': 'True', 'nc.ret.1': 'first', 'nc.ret.2': 'x', 'nc.ret.3': 'y', 'nc.ret.top': '3'})
     nightcity.back_to_start()
     assert fake.builtins == []
     assert home.props == {'TMDbHelper.Instance': 'True', 'TMDbHelper.Command': 'exit'}
+
+
+def test_back_to_start_opens_a_library_first_page_again(monkeypatch):
+    """A chain from a library title's page: the chain ends and the skin opens that page again,
+    the first page's way back kept for it, the later ones gone."""
+    fake, home = _start_env(monkeypatch, {'Window(Home).Property(TMDbHelper.Position)': '3'}, {
+        'TMDbHelper.Instance': 'True', 'nc.ret.1': 'first', 'nc.ret.2': 'x', 'nc.ret.top': '2',
+        'TMDbHelper.Path.1': 'plugin://script.skinvariables/?info=get_dbitem_movie_details&dbid=7'})
+    calls = []
+    monkeypatch.setattr(nightcity, 'reopen_first_page', lambda h, *a: calls.append(a))
+    nightcity.back_to_start()
+    assert calls == [('movie', '7')] and fake.builtins == []
+
+
+def test_reopen_first_page_covers_home_and_keeps_the_first_way_back(monkeypatch):
+    fake, home = _start_env(monkeypatch, {}, {'TMDbHelper.Instance': 'True', 'nc.ret.1': 'first',
+                                              'nc.ret.2': 'x', 'nc.ret.top': '2'})
+    details = {'movieid': 7, 'file': '/m.mkv', 'title': 'M', 'art': {'fanart': 'f.jpg'}}
+    monkeypatch.setattr(nightcity, '_library_details', lambda t, i: details)
+    monkeypatch.setattr(nightcity, '_chain_exit', lambda h: True)
+    opened = []
+    monkeypatch.setattr(nightcity, 'library_info', lambda t, d: opened.append((t, d, dict(home.props))))
+    nightcity.reopen_first_page(home, 'movie', '7')
+    (kind, got, props), = opened
+    assert (kind, got) == ('movie', details)
+    assert props == {'TMDbHelper.Instance': 'True', 'nc.ret.1': 'first', 'nc.returning': '1',
+                     'nc.returning.fanart': 'f.jpg', 'nc.chain.reopen': '1'}
+
+
+def test_reopen_first_page_lifts_the_cover_when_the_chain_stays(monkeypatch):
+    fake, home = _start_env(monkeypatch, {}, {'TMDbHelper.Instance': 'True'})
+    monkeypatch.setattr(nightcity, '_library_details', lambda t, i: {'movieid': 7, 'file': '', 'title': '', 'art': {}})
+    monkeypatch.setattr(nightcity, '_chain_exit', lambda h: False)
+    monkeypatch.setattr(nightcity, 'library_info', lambda t, d: pytest.fail('opened'))
+    nightcity.reopen_first_page(home, 'movie', '7')
+    assert 'nc.returning' not in home.props and 'nc.chain.reopen' not in home.props
+
+
+@pytest.mark.parametrize('path, expected', [
+    ('plugin://script.skinvariables/?info=get_dbitem_movie_details&dbid=7', ('movie', '7')),
+    ('plugin://script.skinvariables/?info=get_dbitem_episode_details&dbid=12', ('episode', '12')),
+    ('plugin://script.skinvariables/?info=get_dbitem_tvshow_details&dbid=3', None),
+    ('plugin://plugin.video.themoviedb.helper/?info=details&tmdb_type=movie&tmdb_id=603', None),
+    ('', None),
+])
+def test_chain_first_page(path, expected):
+    assert nightcity.chain_first_page(path) == expected
 
 
 def test_back_to_start_ends_a_chain_from_the_player(monkeypatch):

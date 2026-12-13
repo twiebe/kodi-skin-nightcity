@@ -310,8 +310,9 @@
             <param name="animate" value="!Player.HasVideo"/>
         </include>
         <include>QuickMenuPanel</include>
-        <!-- while the script follows an episode's playback and reopens its info page: only the
-             backdrop once no video plays, so Home does not show in between -->
+        <!-- while the script reopens an info page, after an episode's playback or as the first
+             page of a chain that ended (back_to_start): only the backdrop once no video plays,
+             so Home does not show in between -->
         <control type="group">
             <include>Background</include>
             <include content="FanartBackdrop">

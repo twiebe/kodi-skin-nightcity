@@ -777,14 +777,16 @@ def test_a_new_osd_chain_opens_the_person_on_the_buttons(matrix):
 BACK_HELD = 'NotifyAll(nightcity,back_to_start)'
 
 
-def test_back_held_ends_the_chain(matrix):
-    """The Matrix, a person, one of their films, Back held: the chain ends in one step, no page
-    in between comes back, and what lay under The Matrix is there again."""
+def test_back_held_returns_to_the_page_the_chain_started_from(matrix):
+    """The Matrix, a person, one of their films, Back held: the chain ends and The Matrix opens
+    again as before the chain, no page in between, on the person the chain went on from; Back
+    from there leaves it like before the chain."""
     builtin('NotifyAll(nightcity,info:movie:{})'.format(matrix))
     wait_for('Window.IsActive(movieinformation)', timeout=20)
     wait_for('Integer.IsGreater(Container(5500).NumItems,3) + !Container(5500).IsUpdating', timeout=15)
     builtin('SetFocus(5500,2,absolute)')
     wait_for('Integer.IsEqual(Container(5500).CurrentItem,3)')
+    person = info('Container(5500).ListItem.Label')['Container(5500).ListItem.Label']
     action('select')
     _page(2)
     _list_in(5510)
@@ -794,15 +796,19 @@ def test_back_held_ends_the_chain(matrix):
     builtin(BACK_HELD)
     seen, end = set(), time.time() + 20
     while time.time() < end:
-        now = info('Window(Home).Property(TMDbHelper.Position)', 'Window(Home).Property(TMDbHelper.Instance)')
+        now = info('Window(Home).Property(TMDbHelper.Position)', 'ListItem.DBID', 'Window.IsActive(movieinformation)')
         seen.add(now['Window(Home).Property(TMDbHelper.Position)'])
-        if not now['Window(Home).Property(TMDbHelper.Instance)']:
+        if not now['Window(Home).Property(TMDbHelper.Position)'] and now['ListItem.DBID'] == str(matrix) \
+                and now['Window.IsActive(movieinformation)']:
             break
         time.sleep(0.1)
     assert not {'1', '2'} & seen, seen
-    wait_for(IDLE + ' + !Window.IsActive(movieinformation) + !Window.IsActive(1190)', timeout=10)
-    time.sleep(2)  # the manager must not bring a page back
-    assert _true('!Window.IsActive(movieinformation)')
+    wait_for(IDLE + ' + Window.IsActive(movieinformation) + String.IsEqual(ListItem.DBID,{})'.format(matrix), timeout=10)
+    _back_in(5500)
+    assert info('Container(5500).ListItem.Label')['Container(5500).ListItem.Label'] == person
+    action('back')
+    wait_for('!Window.IsActive(movieinformation)', timeout=10)
+    assert _true(IDLE)
 
 
 def test_back_held_on_the_first_page_is_a_back(matrix):
