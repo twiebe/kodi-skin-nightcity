@@ -3366,9 +3366,7 @@ HOME_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
 
 
 # Esc on keyboards, a gamepad's back button and a right click send PreviousMenu, not Back, and
-# <onback> sees only Back. On an info page in a TMDb chain the page must not close in its first
-# second (ChainBackGuard, Includes_Tmdb.xml), so on info pages these keys are Back too: for Kodi
-# both close the page. On the library grid likewise: Back on its position bar returns to the card
+# <onback> sees only Back. On info pages these keys are Back too: for Kodi both close the page. On the library grid likewise: Back on its position bar returns to the card
 # it came from. Back held on an info page goes back to
 # where the browsing started (back_to_start), in the player's chapter panel and cast row to the
 # player's controls: without sections of their own Kodi took the global long press there, one

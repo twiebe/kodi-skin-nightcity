@@ -456,41 +456,6 @@ def test_cast_row_click_while_the_biography_loads_waits_for_it():
     assert onstop[-1] == ('', 'ClearProperty(nc.osd.click,home)')
 
 
-GUARD = '!String.IsEmpty(Window(Home).Property(nc.chain.guard))'
-
-
-def test_back_waits_until_the_manager_saw_the_page():
-    """TMDb Helper's manager polls every 0.5 s for the page it opened; Back before it saw the page
-    left the chain hanging on an empty backdrop for 30 s, then closed every page. In a chain the
-    page holds Back (nc.chain.back) until the manager saw it and does it then."""
-    from focus import LISTS, Page
-    from navigation import FOCUSABLE
-    onloads = _onloads('DialogVideoInfo.xml')
-    assert 'ClearProperty(nc.chain.back,home)' in onloads
-    root = parse(SKIN / 'DialogVideoInfo.xml')
-    guards = [o for o in root.findall('onload') if o.text == 'SetProperty(nc.chain.guard,1,home)']
-    assert [o.get('condition') for o in guards] == [RUNNING]
-    page = Page('DialogVideoInfo.xml')
-    for cid, c in page.controls.items():
-        # 5901 is off-screen; Back on the trailer's keys 9099 always moves the focus (test_trailer.py)
-        if c.get('type') in FOCUSABLE | LISTS and cid not in ('5901', '9099'):
-            backs = [(o.get('condition') or '', o.text) for o in c.findall('onback')]
-            # Back counts as handled only when it moves the focus (CGUIWindow::OnMove)
-            assert backs == [(GUARD, 'SetProperty(nc.chain.back,1,home)'), (GUARD, '9000')], cid
-    timer = _timer('nc_chain_guard')
-    assert timer.findtext('start') == GUARD
-    assert timer.find('start').get('reset') == 'true'
-    # the manager publishes the position it saw; an older helper publishes nothing, and a lost
-    # property must not block Back
-    assert timer.findtext('stop') == ('String.IsEqual(Window(Home).Property(TMDbHelper.Position.Seen),'
-                                      'Window(Home).Property(TMDbHelper.Position)) | '
-                                      'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_chain_guard),5)')
-    onstop = [(o.get('condition') or '', o.text) for o in timer.findall('onstop')]
-    assert onstop == [('', 'ClearProperty(nc.chain.guard,home)'),
-                      ('!String.IsEmpty(Window(Home).Property(nc.chain.back)) + Window.IsActive(movieinformation)', 'Action(Back)'),
-                      ('', 'ClearProperty(nc.chain.back,home)')]
-
-
 LIVE = '!String.IsEmpty(Window(Home).Property(nc.info.live))'
 
 
