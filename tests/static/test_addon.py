@@ -23,9 +23,9 @@ def _version(text):
 def test_imports():
     imports = {i.get('addon'): i.get('version') for i in parse(ROOT / 'addon.xml').iter('import')}
     assert imports['xbmc.gui'] == '5.17.0'
-    # the twiebe fork: its window manager goes back to the first page of a chain (TMDbHelper.Command
-    # first, scripts/nightcity.py back_to_start); the epoch puts it above every upstream release
-    assert imports['plugin.video.themoviedb.helper'] == '1:6.20.2-1'
+    # the twiebe fork: its window manager takes a Back on a page it has not seen yet as a Back (the
+    # skin dropped its guard for that); the epoch puts it above every upstream release
+    assert imports['plugin.video.themoviedb.helper'] == '1:6.22.9-2'
 
 
 @pytest.mark.parametrize('path', all_xml_files(), ids=lambda p: str(p.relative_to(ROOT)))

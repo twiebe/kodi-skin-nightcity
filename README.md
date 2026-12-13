@@ -70,7 +70,7 @@ Under the look it is Nightcity: `skins/confuse/` holds only what differs (window
 
 Nightcity comes from the twiebe repository, which also keeps it up to date. It needs two repositories:
 
-- twiebe (`https://twiebe.github.io/kodi-repo/`): Nightcity and the TMDb Helper fork it requires (1:6.20.2-1 or newer). The fork's window manager can go back to the first page of a cast and crew chain and tells the skin which page of the chain it shows: Back held and the way back on a chain's pages need both.
+- twiebe (`https://twiebe.github.io/kodi-repo/`): Nightcity and the TMDb Helper fork it requires (1:6.22.9-2 or newer). In the fork a Back on a cast and crew page that has only just opened goes one page back; jurialmunkey's TMDb Helper keeps the chain waiting for 30 seconds then and closes it.
 - jurialmunkey (`https://jurialmunkey.github.io/repository.jurialmunkey/`): the modules the fork needs (`script.module.jurialmunkey`, `script.module.infotagger`). The official Kodi repository has older versions only.
 
 1. Settings > File manager > Add source: both addresses above.
