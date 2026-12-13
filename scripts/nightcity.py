@@ -1214,10 +1214,10 @@ OSD_ROWS = '!Window.IsActive(movieinformation) + [Window.IsActive(videobookmarks
 
 def back_to_start():
     """Back held on an info page (BACK_KEYMAP): back to where the browsing started, however deep
-    the TMDb chain is. A chain from a movie or episode page has that page first (TMDb Helper's
-    origin): its manager goes back to it at once (TMDbHelper.Command first, a command of the
-    twiebe fork), and the page takes the focus to the item the chain went on from (nc.ret.1,
-    info_back). A chain from the OSD cast row (nc.osd.ret) has no page before its first: it
+    the TMDb chain is: the chain ends, every page of it closes, and what lies under its first page
+    is back, Home or the library with the title the chain started from (ChainBackLabel names it,
+    as on the first page's way back 9004). The manager only steps back one page at a time, so
+    ending it is the one quick way past its pages. A chain from the OSD cast row (nc.osd.ret) has no page before its first: it
     ends, and the player's controls come back on their first button. In the player's chapter
     panel and cast row (OSD_ROWS) it goes there too: they close, the controls take the focus on
     their first button. Outside a chain, and on the page it started from, it is a Back."""
@@ -1244,14 +1244,9 @@ def back_to_start():
     elif not position.isdigit() or int(position) < 2:
         xbmc.executebuiltin('Action(Back)')
     else:
-        # the pages in between close: their ways back with them
-        _forget_ways_back(home, 1)
-        if home.getProperty(return_key('1')):
-            # the first page parks its focus at once (DialogVideoInfo.xml onload)
-            home.setProperty('nc.ret.top', '1')
-        else:
-            home.clearProperty('nc.ret.top')
-        home.setProperty('TMDbHelper.Command', 'first')
+        # every page closes: their ways back with them
+        info_forget()
+        home.setProperty('TMDbHelper.Command', 'exit')
 
 
 def info_back():

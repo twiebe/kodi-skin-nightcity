@@ -2909,17 +2909,14 @@ def test_back_to_start_outside_a_chain_is_a_back(monkeypatch):
     assert fake.builtins == ['Action(Back)'] and home.props == {}
 
 
-def test_back_to_start_returns_to_the_page_the_chain_started_from(monkeypatch):
-    """A chain from a movie or episode page has that page first (TMDb Helper's origin): its
-    manager goes back to it at once (TMDbHelper.Command first, the fork); the page parks its focus
-    and info_back takes it to the person the chain went on from. The ways back into the pages
-    in between are gone with them."""
+def test_back_to_start_ends_the_chain(monkeypatch):
+    """Deep in a chain the chain ends: back under its first page, every way back gone with its
+    pages."""
     fake, home = _start_env(monkeypatch, {'Window(Home).Property(TMDbHelper.Position)': '4'}, {
         'TMDbHelper.Instance': 'True', 'nc.ret.1': 'first', 'nc.ret.2': 'x', 'nc.ret.3': 'y', 'nc.ret.top': '3'})
     nightcity.back_to_start()
     assert fake.builtins == []
-    assert home.props == {'TMDbHelper.Instance': 'True', 'nc.ret.1': 'first', 'nc.ret.top': '1',
-                          'TMDbHelper.Command': 'first'}
+    assert home.props == {'TMDbHelper.Instance': 'True', 'TMDbHelper.Command': 'exit'}
 
 
 def test_back_to_start_ends_a_chain_from_the_player(monkeypatch):
