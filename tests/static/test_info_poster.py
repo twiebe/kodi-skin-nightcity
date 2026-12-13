@@ -84,9 +84,14 @@ def test_the_head_stands_low_and_slides_up_on_the_credits():
     """Text, poster, progress line, buttons and the title menu slide down by one amount while the
     low head stands, and back up (animated) on the credits: the poster's bottom at 981, above the
     footer hint (1030), the progress line (579) under the buttons ends above it too."""
-    assert anims(include('InfoLowHeadSlide')) == [('slide', '0,{}'.format(DROP), LOW + ' + !' + DOWN)]
-    slide = include('InfoLowHeadSlide').find('animation')
-    assert (slide.get('time'), slide.get('tween')) == ('InfoPosterTime', 'cubic')
+    # each way its own animation easing out, none played back (that eased in: owner 2026-12-14)
+    assert anims(include('InfoLowHeadSlide')) == [('slide', '0,{}'.format(DROP), LOW + ' + !' + DOWN),
+                                                  ('slide', '0,0', DOWN)]
+    down, up = include('InfoLowHeadSlide').findall('animation')
+    assert up.get('start') == '0,{}'.format(DROP)
+    for slide in (down, up):
+        assert (slide.get('time'), slide.get('tween'), slide.get('easing'), slide.get('reversible')) == \
+            ('InfoPosterTime', 'cubic', 'out', 'false')
     assert 561 + DROP == 981 and 579 + 4 + DROP < 1030
     sliding = [c for c in INFO.iter('control') if 'InfoLowHeadSlide' in [i.text for i in c.findall('include')]]
     assert {c.get('id') for c in sliding} == {None, '9000', '9006'}
@@ -136,10 +141,20 @@ def test_the_starring_lines_take_the_first_three():
 
 
 def test_the_credits_wait_under_the_screen():
+    """Out of sight while the low head stands. They come up only once the head has slid most of
+    the way (owner 2026-12-14: they showed over it): a delayed animation of their own, not the
+    hiding one played back, which faded them in at once. Neither is reversed."""
     credits = control('5400')
     assert 'InfoPosterCredits' in [i.text for i in credits.findall('include')]
     hidden = LOW + ' + !' + DOWN
-    assert {a[0] for a in anims(include('InfoPosterCredits')) if a[2] == hidden} == {'fade', 'slide'}
+    rows = [(a.get('effect'), a.get('start'), a.get('end'), a.get('delay'), a.get('condition'), a.get('reversible'))
+            for a in include('InfoPosterCredits').findall('animation')]
+    assert {r[0] for r in rows if r[4] == hidden} == {'fade', 'slide'}
+    assert ('fade', '0', '100', '150', DOWN, 'false') in rows
+    assert ('slide', '0,160', '0,0', '150', DOWN, 'false') in rows
+    assert {r[5] for r in rows} == {'false'}
+    # after 150 of the head's 300 ms (cubic out) it has 420 * 0.5 ** 3 = 52 px to go
+    assert 420 * 0.5 ** 3 < 629 - 561
 
 
 def test_a_footer_hint_names_the_credits_below():

@@ -8,8 +8,11 @@
          place, the details fade and the credits come up at 629. Nothing in the head resizes or
          reflows on the way: one slide on everything that moves. -->
     <constant name="InfoPosterTime">300</constant>
+    <!-- each way an animation of its own, both easing out: the one way played back eased in, so
+         the head started up slowly and the credits caught it up (owner 2026-12-14) -->
     <include name="InfoLowHeadSlide">
-        <animation effect="slide" end="0,420" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoLowHead] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="0,420" time="InfoPosterTime" tween="cubic" easing="out" reversible="false" condition="$EXP[InfoLowHead] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" start="0,420" end="0,0" time="InfoPosterTime" tween="cubic" easing="out" reversible="false" condition="$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <!-- Overview to detail and back (owner 2026-12-10, the cut was hard next to the large
          poster): an info page fades in over the page it was opened from and fades out to it.
@@ -25,10 +28,14 @@
         <animation effect="fade" start="100" end="0" time="InfoCloseTime" condition="$EXP[InfoFades]">WindowClose</animation>
     </include>
     <!-- the credits while the low head stands: out of sight under the screen, still there for
-         the keys (Down from the buttons goes into them as on every page) -->
+         the keys (Down from the buttons goes into them as on every page). They come up with an
+         animation of their own, once the head has slid most of the way: the hiding one played
+         back faded them in at once, over the head still on its way up (owner 2026-12-14). -->
     <include name="InfoPosterCredits">
-        <animation effect="fade" start="100" end="0" time="150" condition="$EXP[InfoLowHead] + !$EXP[InfoPosterDown]">Conditional</animation>
-        <animation effect="slide" end="0,160" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoLowHead] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="fade" start="100" end="0" time="150" reversible="false" condition="$EXP[InfoLowHead] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="0,160" time="InfoPosterTime" tween="cubic" easing="out" reversible="false" condition="$EXP[InfoLowHead] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="fade" start="0" end="100" delay="150" time="150" reversible="false" condition="$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" start="0,160" end="0,0" delay="150" time="200" tween="cubic" easing="out" reversible="false" condition="$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <include name="InfoDetail">
         <param name="key"/>
