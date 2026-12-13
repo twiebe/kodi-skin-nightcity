@@ -84,7 +84,7 @@ def test_up_on_the_top_row_leaves_the_page(info_page):
     """Up on any button of the top row is Back: one page back in a chain, else to the row the page
     was opened from (test_plot_text.py)."""
     for label, state in INFO_STATES.items():
-        for cid in ('9001', '9002', '9003', '9004', '9063'):
+        for cid in ('9001', '9003', '9004', '9063'):
             if info_page.can_focus(cid, state):
                 assert info_page.move(cid, 'onup', state) == (None, ['Action(Back)']), (label, cid)
 
@@ -140,7 +140,7 @@ def test_page_of_the_playing_movie_has_no_dead_end(info_page, label):
     # no way to play it again from the start, no context menu that offers it, no trailer over
     # it; the description takes the focus, Up leaves the page. Without a description a way-back
     # button keeps the row (in a chain 9004, else 9009).
-    for cid in ('9001', '9002', '9003', '9005', '9008'):
+    for cid in ('9001', '9003', '9005', '9008'):
         assert not info_page.can_focus(cid, state), (label, cid)
     if state.extra['String.IsEmpty(ListItem.Plot)']:
         assert info_page.start(state) == ('9004' if state.props['TMDbHelper.Instance'] else '9009'), label

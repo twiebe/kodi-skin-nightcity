@@ -299,10 +299,6 @@ msgctxt "#31122"
 msgid "ascending"
 msgstr "升序"
 
-msgctxt "#31123"
-msgid "from start"
-msgstr "从头开始"
-
 msgctxt "#31124"
 msgid "cast"
 msgstr "演员"

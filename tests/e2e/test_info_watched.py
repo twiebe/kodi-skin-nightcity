@@ -12,13 +12,22 @@ from test_media_info import _minutes, _movie_head_tags, _open_info, _shown, alph
 
 pytestmark = pytest.mark.e2e
 
-FROM_START = 9002
 
 
 def _server_unplayed(item):
     data = seed()
     path = '/UserItems/{}/UserData?userId={}'.format(data['items'][item], data['users'][data['user']]['id'])
     kdev('jf', 'POST', path, json.dumps({'Played': False, 'PlaybackPositionTicks': 0}))
+
+
+def _play_label(word, timeout=10):
+    """Wait for the play button to read Play or Resume (no From start button to look for)."""
+    end = time.time() + timeout
+    while time.time() < end:
+        if info('Control.GetLabel(9001)')['Control.GetLabel(9001)'].lower() == '▶ ' + word:
+            return
+        time.sleep(0.2)
+    raise AssertionError(info('Control.GetLabel(9001)'))
 
 
 def _unwatched(movieid):
@@ -55,17 +64,17 @@ def started_alpha(alpha):
 
 def test_mark_watched_drops_the_resume_button(started_alpha):
     _open_info(started_alpha)
-    wait_for('Control.IsVisible({})'.format(FROM_START), timeout=10)
+    _play_label('resume')
     builtin('SetFocus(9003)')
     wait_for('Control.HasFocus(9003)')
     _context_entry('Mark as watched')  # Kodi's 16103
     wait_for('!Window.IsVisible(contextmenu) + Window.IsActive(movieinformation)')
     try:
-        wait_for('!Control.IsVisible({})'.format(FROM_START), timeout=10)
+        _play_label('play')
     finally:
         screenshot('info-marked-watched')
     play = info('Control.GetLabel(9001)')['Control.GetLabel(9001)']
-    assert play.lower() == '▶ play', play  # not '▶ resume 50%'
+    assert play.lower() == '▶ play', play  # not '▶ resume'
     # "ends at" counts the whole 10 minutes again, not the 5 left from the resume point
     tags = _movie_head_tags()
     wait_for(tags['own'])

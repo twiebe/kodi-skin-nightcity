@@ -492,7 +492,7 @@
             </include>
         </control>
 
-        <!-- as wide as the text above it reaches (to x 1856): play, resume, from start, trailer,
+        <!-- as wide as the text above it reaches (to x 1856): play or resume, trailer,
              description and … fit in every language -->
         <control type="grouplist" id="9000">
             <left>384</left>
@@ -531,7 +531,7 @@
             <!-- No way-back button: Up from this row leaves the page, and the hint in the middle
                  of the path line names where to (9059, HintInfoBack). Only where the row would
                  be empty is there one, so something takes the focus: a person page without a
-                 biography and the page of the title that plays (resume, from start and … would
+                 biography and the page of the title that plays (resume and … would
                  start it from the beginning, they hide) without a description. In a chain one
                  page back, named after it (ChainStepBack, nc.chain.before), on the chain's first
                  page and over the playing video back all the way, to where the chain started
@@ -570,14 +570,6 @@
                 <!-- anything else (no database id, music video, set): play the file itself -->
                 <onclick condition="[String.IsEmpty(ListItem.DBID) | ![String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]] + String.IsEmpty(ListItem.Property(tmdb_type))">Dialog.Close(movieinformation)</onclick>
                 <onclick condition="[String.IsEmpty(ListItem.DBID) | ![String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]] + String.IsEmpty(ListItem.Property(tmdb_type))">PlayMedia($ESCINFO[ListItem.FileNameAndPath])</onclick>
-            </include>
-            <include content="PillButton">
-                <param name="id" value="9002"/>
-                <param name="label" value="« $LOCALIZE[31123]"/>
-                <param name="visible" value="[[$EXP[InfoEpisodeLists] + Container(5100).ListItem.IsResumable] | [!$EXP[InfoEpisodeLists] + $EXP[InfoResumable]] | [String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie) + Container(5901).ListItem.IsResumable]] + !$EXP[InfoPlaying]"/>
-                <onclick condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,play:episode:$VAR[InfoEpisodeDBID]:noresume)</onclick>
-                <onclick condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,play:movie:$INFO[ListItem.DBID]:noresume)</onclick>
-                <onclick condition="String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie)">NotifyAll(nightcity,play:movie:$INFO[Container(5901).ListItem.DBID]:noresume)</onclick>
             </include>
             <!-- the trailer of a movie, a library one or a TMDb title in a chain (Jellyfin for
                  Kodi and TMDb Helper store YouTube links: without the YouTube add-on the click

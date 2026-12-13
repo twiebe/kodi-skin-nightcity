@@ -299,10 +299,6 @@ msgctxt "#31122"
 msgid "ascending"
 msgstr "vzestupně"
 
-msgctxt "#31123"
-msgid "from start"
-msgstr "od začátku"
-
 msgctxt "#31124"
 msgid "cast"
 msgstr "obsazení"

@@ -979,7 +979,7 @@
          its hero shows -->
     <variable name="SpotlightPlayLabel">
         <value condition="$EXP[PeekAnyHome] | $EXP[PeekAnyMovies]">$VAR[PeekPlayLabel]</value>
-        <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) + Container(9003).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(9003).ListItem.PercentPlayed]%</value>
+        <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) + Container(9003).ListItem.IsResumable">▶ $LOCALIZE[31043]</value>
         <value condition="!String.IsEqual(Window(Home).Property(nc.page),movies) + Container(9000).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(9000).ListItem.PercentPlayed]%</value>
         <value>▶ $LOCALIZE[31010]</value>
     </variable>
@@ -1188,12 +1188,12 @@
         <value condition="$EXP[InfoStarringTmdb]">$INFO[Container(5500).ListItemAbsolute(2).Label]</value>
     </variable>
     <variable name="InfoPlayLabel">
-        <value condition="String.IsEqual(ListItem.DBType,episode) + Container(5100).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(5100).ListItem.PercentPlayed]%</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode) + Container(5100).ListItem.IsResumable">▶ $LOCALIZE[31043]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode)">▶ $LOCALIZE[31010]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow)">▶ $LOCALIZE[31106]</value>
-        <value condition="$EXP[InfoOwnItem] + Container(9003).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(9003).ListItem.PercentPlayed]%</value>
-        <value condition="!$EXP[InfoOwnItem] + ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[ListItem.PercentPlayed]%</value>
-        <value condition="String.IsEmpty(ListItem.DBID) + Container(5901).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(5901).ListItem.PercentPlayed]%</value>
+        <value condition="$EXP[InfoOwnItem] + Container(9003).ListItem.IsResumable">▶ $LOCALIZE[31043]</value>
+        <value condition="!$EXP[InfoOwnItem] + ListItem.IsResumable">▶ $LOCALIZE[31043]</value>
+        <value condition="String.IsEmpty(ListItem.DBID) + Container(5901).ListItem.IsResumable">▶ $LOCALIZE[31043]</value>
         <value>▶ $LOCALIZE[31010]</value>
     </variable>
     <!-- the episode to play: the dialog's own item until info_select has selected it in 5100 -->
