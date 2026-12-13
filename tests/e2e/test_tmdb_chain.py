@@ -347,6 +347,13 @@ def test_credits_tab_applies_on_focus(matrix):
     action('right')
     wait_for('String.IsEqual(Window(Home).Property(nc.info.tab),crew) + ' + loaded.format('crew'), timeout=15)
     screenshot('tmdb-crew-on-focus')
+    # the skin's list order (scripts/listorder.py): the writers and directors first, their jobs
+    # under the card (Label2, which the order sets from the role)
+    first = info('Container(5500).ListItemAbsolute(0).Label', 'Container(5500).ListItemAbsolute(1).Label',
+                 'Container(5500).ListItemAbsolute(0).Label2')
+    assert {first['Container(5500).ListItemAbsolute(0).Label'],
+            first['Container(5500).ListItemAbsolute(1).Label']} == {'Lana Wachowski', 'Lilly Wachowski'}
+    assert 'Director' in first['Container(5500).ListItemAbsolute(0).Label2']
     action('left')
     wait_for('String.IsEqual(Window(Home).Property(nc.info.tab),cast) + ' + loaded.format('cast'), timeout=15)
     assert _true('Control.HasFocus(5521)')

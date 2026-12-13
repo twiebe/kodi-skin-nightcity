@@ -1274,11 +1274,13 @@
          lists do not start the first tab on their way out.
          Cast or crew of a movie or show, by tab; of an episode (guest stars included) once
          nc_info_ep (Timers.xml) named the selected one in nc.info.ep.query, its show found by its
-         title like the OSD cast row does (Kodi knows no TMDb id of the show on an episode) -->
+         title like the OSD cast row does (Kodi knows no TMDb id of the show on an episode).
+         Crew comes through the skin's own list order (scripts/listorder.py): writing, directing
+         and producing first, TMDb Helper keeps no order there; the TMDb path goes last, raw -->
     <variable name="InfoPeoplePath">
-        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(Window(Home).Property(nc.info.ep.query)) + String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live))">plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]&amp;$INFO[Window(Home).Property(nc.info.ep.query)]&amp;nextpage=false&amp;cacheonly=true</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(Window(Home).Property(nc.info.ep.query)) + String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live))">$VAR[CrewOrder]plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]&amp;$INFO[Window(Home).Property(nc.info.ep.query)]&amp;nextpage=false&amp;cacheonly=true</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(Window(Home).Property(nc.info.ep.query))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TVShowTitle]&amp;$INFO[Window(Home).Property(nc.info.ep.query)]&amp;nextpage=false&amp;cacheonly=true</value>
-        <value condition="[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEqual(ListItem.Property(tmdb_type),person) + String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live))">plugin://plugin.video.themoviedb.helper/?info=crew&amp;$VAR[InfoTmdbQuery]&amp;nextpage=false&amp;cacheonly=true</value>
+        <value condition="[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEqual(ListItem.Property(tmdb_type),person) + String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live))">$VAR[CrewOrder]plugin://plugin.video.themoviedb.helper/?info=crew&amp;$VAR[InfoTmdbQuery]&amp;nextpage=false&amp;cacheonly=true</value>
         <value condition="[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEqual(ListItem.Property(tmdb_type),person)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;$VAR[InfoTmdbQuery]&amp;nextpage=false&amp;cacheonly=true</value>
     </variable>
     <!-- a person's films, shows or crew jobs, by tab, newest first -->

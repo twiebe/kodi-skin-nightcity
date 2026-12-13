@@ -115,11 +115,23 @@ def test_episode_credits_path():
     ready = '!String.IsEmpty(Window(Home).Property(nc.info.ep.query))'
     for cond, text in values:
         assert ready in cond, cond
-        assert text.startswith('plugin://plugin.video.themoviedb.helper/?info=')
+        assert text.startswith(('plugin://plugin.video.themoviedb.helper/?info=',
+                                '$VAR[CrewOrder]plugin://plugin.video.themoviedb.helper/?info='))
         assert '&tmdb_type=tv&query=$INFO[ListItem.TVShowTitle]&$INFO[Window(Home).Property(nc.info.ep.query)]' in text
         assert text.endswith('&nextpage=false&cacheonly=true')
     assert 'String.IsEqual(Window(Home).Property(nc.info.tab),crew)' in values[0][0]
     assert 'info=crew&' in values[0][1] and 'info=cast&' in values[1][1]
+    assert values[0][1].startswith('$VAR[CrewOrder]') and not values[1][1].startswith('$VAR')
+
+
+def test_crew_lists_go_through_the_skins_list_order():
+    """TMDb Helper keeps no order in a crew list: Nightcity's own plugin (scripts/listorder.py)
+    puts writing, directing and producing first. Confuse leaves CrewOrder empty."""
+    crew = [t for c, t in _values('InfoPeoplePath') if 'info=crew&' in t]
+    assert len(crew) == 2
+    assert all(t.startswith('$VAR[CrewOrder]plugin://') for t in crew)
+    look = (ROOT / '1080i' / 'Includes_Look.xml').read_text(encoding='utf-8')
+    assert 'plugin://skin.nightcity/?order=crew&amp;path=' in look
 
 
 def test_episode_credits_load_once_the_focus_rested():

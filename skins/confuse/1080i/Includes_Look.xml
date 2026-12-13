@@ -8,6 +8,10 @@
     <variable name="DefaultColourName">
         <value>$LOCALIZE[571]</value>
     </variable>
+    <!-- Confuse has no list order plugin of its own: crew in TMDb Helper's order -->
+    <variable name="CrewOrder">
+        <value></value>
+    </variable>
     <variable name="SkinVersion">
         <value>confuse $INFO[System.AddonVersion(skin.confuse)]</value>
     </variable>

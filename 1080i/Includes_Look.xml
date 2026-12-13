@@ -9,6 +9,11 @@
     <variable name="DefaultColourName">
         <value>Netrunner</value>
     </variable>
+    <!-- Crew lists go through the skin's own list order (scripts/listorder.py, addon.xml):
+         writing, directing and producing first. The TMDb path follows raw, as the last parameter -->
+    <variable name="CrewOrder">
+        <value>plugin://skin.nightcity/?order=crew&amp;path=</value>
+    </variable>
     <variable name="SkinVersion">
         <value>nightcity $INFO[System.AddonVersion(skin.nightcity)]</value>
     </variable>
