@@ -264,7 +264,7 @@ def test_the_pills_say_what_play_does():
         atoms = atoms_for(page, {2}, 2)
         atoms['Container({}).ListItem.IsResumable'.format(row)] = True
         shown = next(v.text for v in label.findall('value') if not v.get('condition') or value(v.get('condition'), atoms, exps))
-        assert shown == '▶ $LOCALIZE[31043] $INFO[Container({}).ListItem.PercentPlayed]%'.format(row)
+        assert shown == '▶ $LOCALIZE[31043]'
     for name in ('SpotlightPlayLabel', 'ShowSpotlightPlayLabel'):
         first = variables[name].find('value')
         assert first.text == '$VAR[PeekPlayLabel]' and 'PeekAny' in first.get('condition'), name

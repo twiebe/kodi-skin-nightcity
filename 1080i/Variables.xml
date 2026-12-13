@@ -980,7 +980,7 @@
     <variable name="SpotlightPlayLabel">
         <value condition="$EXP[PeekAnyHome] | $EXP[PeekAnyMovies]">$VAR[PeekPlayLabel]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) + Container(9003).ListItem.IsResumable">▶ $LOCALIZE[31043]</value>
-        <value condition="!String.IsEqual(Window(Home).Property(nc.page),movies) + Container(9000).ListItem.IsResumable">▶ $LOCALIZE[31043] $INFO[Container(9000).ListItem.PercentPlayed]%</value>
+        <value condition="!String.IsEqual(Window(Home).Property(nc.page),movies) + Container(9000).ListItem.IsResumable">▶ $LOCALIZE[31043]</value>
         <value>▶ $LOCALIZE[31010]</value>
     </variable>
     <variable name="ShowSpotlightPlayLabel">

@@ -904,7 +904,7 @@ def peek_variables():
     for page in VIDEO_PAGES:
         for row in rows(page):
             item = 'Container({}).ListItem'.format(row)
-            out.append('        <value condition="$EXP[PeekRow{0}] + {1}.IsResumable">▶ $LOCALIZE[31043] $INFO[{1}.PercentPlayed]%</value>'.format(row, item))
+            out.append('        <value condition="$EXP[PeekRow{0}] + {1}.IsResumable">▶ $LOCALIZE[31043]</value>'.format(row, item))
             out.append('        <value condition="$EXP[PeekRow{0}] + String.IsEqual({1}.DBType,tvshow)">▶ $LOCALIZE[31106]</value>'.format(row, item))
     out += ['        <value>▶ $LOCALIZE[31010]</value>', '    </variable>']
     out.append('    <variable name="PeekItemPath">')

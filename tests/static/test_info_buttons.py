@@ -1,4 +1,5 @@
-"""The info page's play button (owner 2026-12-14): Resume without a percentage, the progress line
+"""Resume never names a percentage, on Home's spotlight and peek rows neither (owner 2026-12-14).
+The info page's play button (owner 2026-12-14): Resume without a percentage, the progress line
 under the buttons shows how far; no From start button, Kodi's context menu (…) has Play from
 beginning."""
 from conftest import ROOT, parse
@@ -22,3 +23,8 @@ def test_no_from_start_button():
         assert '$LOCALIZE[31123]' not in path.read_text(encoding='utf-8'), path.name
     english = (ROOT / 'language' / 'resource.language.en_gb' / 'strings.po').read_text(encoding='utf-8')
     assert 'msgctxt "#31123"' not in english
+
+
+def test_no_resume_names_a_percentage_anywhere():
+    for path in SKIN.glob('*.xml'):
+        assert 'PercentPlayed]%' not in path.read_text(encoding='utf-8'), path.name
