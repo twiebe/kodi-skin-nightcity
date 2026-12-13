@@ -1,5 +1,5 @@
-"""The large poster of a movie's info page (InfoPosterBig): the details with the cast's first three
-under the buttons; Down onto the credits and Up back to play.
+"""The low head of a movie's info page (InfoLowHead): the details with the cast's first three
+above it; Down onto the credits and Up back to play.
 
 Control.* booleans over JSON-RPC look at the window below a dialog, so these tests read labels and
 System.CurrentControlId, which find the topmost dialog.
@@ -34,7 +34,7 @@ def focus():
     return info('System.CurrentControlId')['System.CurrentControlId']
 
 
-def test_large_poster_names_the_cast_and_goes_down_and_back(poster_movie):
+def test_low_head_names_the_cast_and_goes_down_and_back(poster_movie):
     builtin('NotifyAll(nightcity,info:movie:{})'.format(poster_movie))
     wait_for('Window.IsActive(movieinformation)')
     wait_for('Integer.IsEqual(System.CurrentControlId,9001)')
@@ -69,19 +69,19 @@ def test_spotlight_info_fades_in_and_back_to_its_button(home):
     wait_for('Integer.IsEqual(System.CurrentControlId,9011)')
 
 
-def test_the_large_head_has_its_own_logo_and_plot(poster_movie):
-    """Beside the large poster: the larger logo (9055) and the four-line plot (9054)."""
+def test_the_low_head_has_its_wide_plot(poster_movie):
+    """The low head's plot runs past the details column (9047)."""
     builtin('NotifyAll(nightcity,info:movie:{})'.format(poster_movie))
     wait_for('Window.IsActive(movieinformation)')
     wait_for('Integer.IsEqual(System.CurrentControlId,9001)')
     if not info('ListItem.Plot')['ListItem.Plot']:
         pytest.skip('no plot')
-    wait_for('!String.IsEmpty(Control.GetLabel(9054))')
+    wait_for('!String.IsEmpty(Control.GetLabel(9047))')
 
 
 def test_back_from_a_person_opens_on_the_credits(poster_movie):
     """Back from a person opened from the credits: the page opens in the credits state at once
-    (small poster, no buttons), never first in the large one zooming down, and the focus goes
+    (the head up top), never first low and sliding up, and the focus goes
     back to the person. The state stands on the chain's properties from the first frame
     (InfoPosterReturn) and on nc.info.down until the focus is in the list; Up to the buttons ends
     it. Needs TMDb Helper (the chain)."""

@@ -1,45 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Building blocks of the info page (DialogVideoInfo.xml) -->
 <includes>
-    <!-- The large poster of a movie's or show's page (InfoPosterBig) and the way down to its
-         credits (InfoPosterDown): the poster zooms to 290 by 435, the text moves left with it by the
-         poster's lost width, the buttons fade out in the first half, the credits come up from
-         under the screen. The details stand in the column on the right in both states. -->
+    <!-- The low head of a movie's or show's page (InfoLowHead, owner 2026-12-14): the head of every
+         page (poster 290 by 435, text, buttons, the title menu on them) stands 420 lower, the
+         poster's bottom at 981 above the footer hint, the backdrop above it; the details stand in
+         their column top right. Down onto the credits (InfoPosterDown) slides it up to its usual
+         place, the details fade and the credits come up at 629. Nothing in the head resizes or
+         reflows on the way: one slide on everything that moves. -->
     <constant name="InfoPosterTime">300</constant>
-    <include name="InfoPosterSlide">
-        <animation effect="slide" end="230,0" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
-    </include>
-    <!-- The head beside the large poster, the same in both states (owner 2026-12-10): the logo
-         720 by 180 from 150 to 330 (the other pages' is 760 by 100 from 161 to 261), so the
-         title without a logo, the tags, the ratings and the plot stand 69 lower
-         (InfoPosterHeadDrop). The plot is 760 wide, out from under the details column (1400): six
-         lines (9047, 436 to 669), the buttons under them at a fixed place (693); on the credits
-         four lines (9054, 436 to 592), above
-         the list at 629, the buttons are gone and the progress line sits under the plot, 20 lower. -->
-    <constant name="InfoPosterLogoTop">150</constant>
-    <constant name="InfoPosterLogoHeight">180</constant>
-    <constant name="InfoPosterPlotHeight">156</constant>
-    <constant name="InfoPosterPlotTopHeight">233</constant>
-    <include name="InfoPosterHeadDrop">
-        <animation effect="slide" end="0,69" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
-    </include>
-    <!-- The buttons under the plot box of six lines: 25 below its last line, as the spotlight's
-         pills under its plot (LookHeroPlotTop + LookHeroPlotHeight, LookHeroPillsTop). They stand
-         at a fixed place (owner 2026-12-11: they never move). A place that follows the plot's
-         line count, counted by probe boxes, jumped on a TMDb page: its text and the count do not
-         arrive in the same frame, so the first frames showed the buttons over the plot. A
-         plot longer than six lines ends in its dots. The slide holds on the credits too
-         (InfoPosterBig only), where the buttons are faded out (InfoPosterFade) and fade in again
-         on the way back. -->
-    <include name="InfoPosterSlideDown">
-        <animation effect="slide" end="230,0" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
-        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig]">Conditional</animation>
-    </include>
-    <!-- the progress line under the buttons: under them beside the poster, 20 below the plot on
-         the credits, instantly -->
-    <include name="InfoPosterDrop">
-        <animation effect="slide" end="0,185" time="0" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
-        <animation effect="slide" end="0,20" time="0" condition="$EXP[InfoPosterDown]">Conditional</animation>
+    <include name="InfoLowHeadSlide">
+        <animation effect="slide" end="0,420" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoLowHead] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <!-- Overview to detail and back (owner 2026-12-10, the cut was hard next to the large
          poster): an info page fades in over the page it was opened from and fades out to it.
@@ -54,86 +24,11 @@
         <animation effect="fade" start="0" end="100" time="InfoOpenTime" condition="$EXP[InfoFades]">WindowOpen</animation>
         <animation effect="fade" start="100" end="0" time="InfoCloseTime" condition="$EXP[InfoFades]">WindowClose</animation>
     </include>
-    <include name="InfoPosterFade">
-        <animation effect="fade" start="100" end="0" time="150" condition="$EXP[InfoPosterDown]">Conditional</animation>
-    </include>
-    <!-- the credits while the large poster stands: out of sight under the screen, still there for
+    <!-- the credits while the low head stands: out of sight under the screen, still there for
          the keys (Down from the buttons goes into them as on every page) -->
     <include name="InfoPosterCredits">
-        <animation effect="fade" start="100" end="0" time="150" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
-        <animation effect="slide" end="0,160" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]">Conditional</animation>
-    </include>
-        <!-- One line of the details column on the right: key in muted caps, value beside it.
-         Inside a vertical grouplist, so missing facts leave no gap. -->
-    <include name="InfoStack">
-        <param name="key"/>
-        <param name="value"/>
-        <param name="visible" default="true"/>
-        <param name="width" default="380"/>
-        <param name="labh" default="28"/>
-        <param name="valh" default="36"/>
-        <!-- the label sits on the bottom of its box, close above its value -->
-        <param name="labaligny" default="bottom"/>
-        <param name="h" default="64"/>
-        <param name="icontop" default="32"/>
-        <definition>
-            <control type="group">
-                <width>$PARAM[width]</width>
-                <height>$PARAM[h]</height>
-                <visible>!String.IsEmpty($PARAM[value]) + $PARAM[visible]</visible>
-                <control type="label">
-                    <width>$PARAM[width]</width>
-                    <height>$PARAM[labh]</height>
-                    <aligny>$PARAM[labaligny]</aligny>
-                    <font>font_caps_small</font>
-                    <textcolor>text_mute</textcolor>
-                    <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
-                </control>
-                <control type="label">
-                    <top>$PARAM[labh]</top>
-                    <width>$PARAM[width]</width>
-                    <height>$PARAM[valh]</height>
-                    <font>font_small</font>
-                    <textcolor>text</textcolor>
-                    <label>$INFO[$PARAM[value]]</label>
-                </control>
-            </control>
-        </definition>
-    </include>
-    <include name="InfoStackIcon">
-        <param name="key"/>
-        <param name="icon"/>
-        <param name="visible" default="true"/>
-        <param name="width" default="380"/>
-        <param name="labh" default="28"/>
-        <param name="valh" default="36"/>
-        <!-- the label sits on the bottom of its box, close above its value -->
-        <param name="labaligny" default="bottom"/>
-        <param name="h" default="64"/>
-        <param name="icontop" default="32"/>
-        <definition>
-            <control type="group">
-                <width>$PARAM[width]</width>
-                <height>$PARAM[h]</height>
-                <visible>!String.IsEmpty($PARAM[icon]) + $PARAM[visible]</visible>
-                <control type="label">
-                    <width>$PARAM[width]</width>
-                    <height>$PARAM[labh]</height>
-                    <aligny>$PARAM[labaligny]</aligny>
-                    <font>font_caps_small</font>
-                    <textcolor>text_mute</textcolor>
-                    <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
-                </control>
-                <control type="image">
-                    <top>$PARAM[icontop]</top>
-                    <width>96</width>
-                    <height>32</height>
-                    <align>left</align>
-                    <aspectratio>keep</aspectratio>
-                    <texture>$INFO[$PARAM[icon]]</texture>
-                </control>
-            </control>
-        </definition>
+        <animation effect="fade" start="100" end="0" time="150" condition="$EXP[InfoLowHead] + !$EXP[InfoPosterDown]">Conditional</animation>
+        <animation effect="slide" end="0,160" time="InfoPosterTime" tween="cubic" easing="out" condition="$EXP[InfoLowHead] + !$EXP[InfoPosterDown]">Conditional</animation>
     </include>
     <include name="InfoDetail">
         <param name="key"/>
@@ -341,12 +236,10 @@
     <expression name="InfoForeignEpisode">String.IsEqual(ListItem.DBType,episode) + String.IsEmpty(ListItem.DBID) + String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))</expression>
     <expression name="InfoEpisodeLists">String.IsEqual(ListItem.DBType,episode) + !$EXP[InfoForeignEpisode]</expression>
     <expression name="InfoOwnHead">[!String.IsEqual(ListItem.DBType,episode) | [$EXP[InfoForeignEpisode] + !String.IsEmpty(Window(Home).Property(nc.info.own))]] + !String.IsEqual(ListItem.Property(tmdb_type),person)</expression>
-    <!-- A movie's or show's page with a poster: the poster stands large left of the text and the
-         details under the buttons; Down onto the credits (InfoPosterDown) brings back the head of
-         the other pages, the poster at 290 by 435, the text beside it, the credits under it. A
-         page without a poster keeps that head all along: a large card with its title only would
-         look empty. -->
-    <expression name="InfoPosterBig">$EXP[InfoOwnHead] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEmpty(ListItem.Art(poster))</expression>
+    <!-- A movie's or show's page with a poster: its head stands low (InfoLowHeadSlide); Down onto
+         the credits (InfoPosterDown) brings it up to where the other pages have it, the credits
+         under it. A page without a poster keeps that head all along. -->
+    <expression name="InfoLowHead">$EXP[InfoOwnHead] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEmpty(ListItem.Art(poster))</expression>
     <!-- an info page fades in and out (InfoWindowFade): not over a video, not in a chain nor as
          one starts (nc.chain.claim: the page closes as TMDb Helper takes over, and the next page
          must not load while this one still closes, test_info_lists_start_once_per_page), nor
@@ -361,7 +254,7 @@
          onload keeps it in nc.info.down until the focus is in the credits. Up to the buttons ends
          it (nc_info_down, Timers.xml). -->
     <expression name="InfoPosterReturn">[!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + !String.IsEmpty(Window(Home).Property(nc.ret.top)) + String.IsEqual(Window(Home).Property(TMDbHelper.Position),Window(Home).Property(nc.ret.top))] | [!String.IsEmpty(Window(Home).Property(nc.chain.reopen)) + !String.IsEmpty(Window(Home).Property(nc.ret.1))]</expression>
-    <expression name="InfoPosterDown">$EXP[InfoPosterBig] + [ControlGroup(5400).HasFocus | $EXP[InfoPosterReturn] | [!ControlGroup(9000).HasFocus + !String.IsEmpty(Window(Home).Property(nc.info.down))]]</expression>
+    <expression name="InfoPosterDown">$EXP[InfoLowHead] + [ControlGroup(5400).HasFocus | $EXP[InfoPosterReturn] | [!ControlGroup(9000).HasFocus + !String.IsEmpty(Window(Home).Property(nc.info.down))]]</expression>
     <expression name="InfoStarringTmdb">$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0) + !String.IsEqual(Window(Home).Property(nc.info.tab),crew)</expression>
     <expression name="InfoStarringShown">Integer.IsGreater(Container(50).NumItems,0) | $EXP[InfoStarringTmdb]</expression>
     <!-- TMDb Helper's service describes the page's item: a library movie by its id, else by its

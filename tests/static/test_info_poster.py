@@ -1,12 +1,15 @@
-"""The large poster of a movie's or show's info page (owner 2026-12-09, sketch 01 with 01c; 2026-12-10
-smaller, 520 by 780): the poster left of the text, the details stacked in a right column,
-Starring under them; Down onto the credits zooms it back to the head of
-the other pages."""
+"""The low head of a movie's or show's info page (owner 2026-12-14, sketch A2): the head of every
+page (poster 290 by 435, text, buttons) stands low with the backdrop above it, the details in their
+column top right; Down onto the credits slides the head up to its usual place, the details fade
+and the credits come up under it. Nothing in the head resizes or reflows on the way."""
 from conftest import ROOT, parse
 
 SKIN = ROOT / '1080i'
 INFO = parse(SKIN / 'DialogVideoInfo.xml')
 INCLUDES = parse(SKIN / 'Includes_Info.xml')
+LOW = '$EXP[InfoLowHead]'
+DOWN = '$EXP[InfoPosterDown]'
+DROP = 420
 
 
 def expression(name):
@@ -25,12 +28,22 @@ def anims(el):
     return [(a.get('effect'), a.get('end'), a.get('condition')) for a in el.findall('animation')]
 
 
+def control(cid):
+    return next(c for c in INFO.iter('control') if c.get('id') == cid)
+
+
+def own_hero():
+    return next(i for i in INFO.iter('include') if i.get('content') == 'HeroBody' and params(i).get('titleid') == '9030')
+
+
 def test_only_movies_and_shows_with_a_poster_get_it():
-    big = expression('InfoPosterBig')
-    assert '$EXP[InfoOwnHead]' in big
-    assert 'String.IsEqual(ListItem.DBType,movie)' in big and 'String.IsEqual(ListItem.DBType,tvshow)' in big
-    assert '!String.IsEmpty(ListItem.Art(poster))' in big
-    assert expression('InfoPosterDown').startswith('$EXP[InfoPosterBig] + [ControlGroup(5400).HasFocus | ')
+    low = expression('InfoLowHead')
+    assert '$EXP[InfoOwnHead]' in low
+    assert 'String.IsEqual(ListItem.DBType,movie)' in low and 'String.IsEqual(ListItem.DBType,tvshow)' in low
+    assert '!String.IsEmpty(ListItem.Art(poster))' in low
+    assert expression('InfoPosterDown').startswith(LOW + ' + [ControlGroup(5400).HasFocus | ')
+    for path in (SKIN / 'DialogVideoInfo.xml', SKIN / 'Includes_Info.xml', SKIN / 'Timers.xml'):
+        assert 'InfoPosterBig' not in path.read_text(encoding='utf-8'), path.name
 
 
 def test_back_from_a_person_opens_in_the_credits_state():
@@ -39,116 +52,78 @@ def test_back_from_a_person_opens_in_the_credits_state():
     the chain's properties, not the focus (still on the buttons, defaultcontrol); the onload
     keeps it until the focus is in the credits, the buttons end it."""
     down = expression('InfoPosterDown')
-    # the start: the chain's properties alone, the focus is on the buttons then
     assert '| $EXP[InfoPosterReturn] |' in down
     assert '[!ControlGroup(9000).HasFocus + !String.IsEmpty(Window(Home).Property(nc.info.down))]' in down
     back = expression('InfoPosterReturn')
     assert 'String.IsEqual(Window(Home).Property(TMDbHelper.Position),Window(Home).Property(nc.ret.top))' in back
     assert 'Control.HasFocus' not in back and 'ControlGroup' not in back
-    text = (ROOT / '1080i' / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
+    text = (SKIN / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
     clear = text.index('<onload>ClearProperty(nc.info.down,home)</onload>')
-    keep = text.index('<onload condition="$EXP[InfoPosterBig] + $EXP[InfoPosterReturn]">SetProperty(nc.info.down,1,home)</onload>')
+    keep = text.index('<onload condition="$EXP[InfoLowHead] + $EXP[InfoPosterReturn]">SetProperty(nc.info.down,1,home)</onload>')
     park = text.index('>SetFocus(9098)</onload>')
     assert clear < keep < park < text.index('NotifyAll(nightcity,info_back)')
     assert '<onunload>ClearProperty(nc.info.down,home)</onunload>' in text
-    timers = (ROOT / '1080i' / 'Timers.xml').read_text(encoding='utf-8')
+    timers = (SKIN / 'Timers.xml').read_text(encoding='utf-8')
     assert '<onstart>ClearProperty(nc.info.down,home)</onstart>' in timers
 
 
-def test_one_poster_zooms_to_the_head_size_on_the_credits():
-    groups = [g for g in INFO.iter('control') if g.get('type') == 'group' and g.findtext('visible') == '$EXP[InfoPosterBig]']
-    assert len(groups) == 1
-    poster = groups[0]
-    assert (poster.findtext('left'), poster.findtext('top')) == ('64', '126')
-    card = params(next(i for i in poster.findall('include') if i.get('content') == 'CutCard'))
-    assert (card['width'], card['height'], card['mask']) == ('520', '780', 'ui/mask_520x780.png')
-    assert (ROOT / 'media' / 'ui' / 'mask_520x780.png').exists()
-    zoom = poster.find('animation')
-    assert (zoom.get('effect'), zoom.get('end'), zoom.get('center'), zoom.get('condition')) == \
-        ('zoom', '55.7692', '64,126', '$EXP[InfoPosterDown]')
-    # 460 * 55.7692 % = 290 wide, 690 * 55.7692 % = 435 high: the head's poster
-    assert round(520 * 0.557692) == 290 and round(780 * 0.557692) == 435
+def test_the_head_is_the_head_of_every_page():
+    """The poster is the head's own, 290 by 435: no large poster, no second logo, no zoom."""
+    hero = params(own_hero())
+    assert hero['poster'] == '!String.IsEqual(ListItem.DBType,musicvideo)'
+    for gone in ('logovisible', 'drop'):
+        assert gone not in hero, gone
+    ids = {c.get('id') for c in INFO.iter('control')}
+    assert not ids & {'9054', '9055'}
+    assert not [a for a in INFO.iter('animation') if a.get('effect') == 'zoom']
+    names = {i.get('name') for i in INCLUDES.iter('include') if i.get('name')}
+    assert not names & {'InfoPosterSlide', 'InfoPosterSlideDown', 'InfoPosterDrop', 'InfoPosterHeadDrop', 'InfoPosterFade'}
 
 
-def test_the_heads_own_poster_steps_aside():
-    hero = next(i for i in INFO.iter('include') if i.get('content') == 'HeroBody' and params(i).get('titleid') == '9030')
-    assert params(hero)['poster'].endswith('!$EXP[InfoPosterBig]')
+def test_the_head_stands_low_and_slides_up_on_the_credits():
+    """Text, poster, progress line, buttons and the title menu slide down by one amount while the
+    low head stands, and back up (animated) on the credits: the poster's bottom at 981, above the
+    footer hint (1030), the progress line (579) under the buttons ends above it too."""
+    assert anims(include('InfoLowHeadSlide')) == [('slide', '0,{}'.format(DROP), LOW + ' + !' + DOWN)]
+    slide = include('InfoLowHeadSlide').find('animation')
+    assert (slide.get('time'), slide.get('tween')) == ('InfoPosterTime', 'cubic')
+    assert 561 + DROP == 981 and 579 + 4 + DROP < 1030
+    sliding = [c for c in INFO.iter('control') if 'InfoLowHeadSlide' in [i.text for i in c.findall('include')]]
+    assert {c.get('id') for c in sliding} == {None, '9000', '9006'}
+    [text] = [c for c in sliding if c.get('id') is None]
+    assert own_hero() in text.findall('include')
+    assert any(i.get('content') == 'ProgressLine' for i in text.iter('include'))
+    # the buttons stay on the credits, as on every page: under the head, above the list (629)
+    assert 'InfoPosterFade' not in (SKIN / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
 
 
-def test_text_buttons_and_menu_move_right_by_the_extra_width():
-    slide = anims(include('InfoPosterSlide'))
-    assert slide == [('slide', '230,0', '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')]
-    # 64 + 460 + 40: the text starts as far from the large poster as from the small one
-    assert 394 + 230 == 64 + 520 + 40
-    # the buttons and the title menu on them stand under a plot box of six lines, 25 below its
-    # last line, as on the spotlight (box ends 483, pills 508): a fixed place, the x slide and one
-    # y slide, both instant (time 0), holding on the credits too (InfoPosterBig only), where they
-    # are faded out. Owner 2026-12-11: they never move. A place that followed the line count
-    # (probe boxes) jumped on TMDb pages, whose text and count arrive in different frames.
-    line = 116 / 3
-    dy = round(6 * line + 436 + 25 - 508)
-    assert dy == 185
-    big = '$EXP[InfoPosterBig]'
-    assert anims(include('InfoPosterSlideDown')) == [('slide', '230,0', big), ('slide', '0,{}'.format(dy), big)]
-    top = '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]'
-    assert anims(include('InfoPosterDrop')) == [('slide', '0,{}'.format(dy), top), ('slide', '0,20', '$EXP[InfoPosterDown]')]
-    for name in ('InfoPosterSlideDown', 'InfoPosterDrop'):
-        assert {a.get('time') for a in include(name).findall('animation')} == {'0'}, name
-    # no probe boxes, no line counts
-    assert not [c for c in INFO.iter('control') if c.get('id') in {str(9070 + k) for k in range(1, 9)}]
-    assert not [e for e in INCLUDES.iter('expression') if e.get('name').startswith('InfoPlotLines')]
-    # the plot box is six lines, its end + 25 is the pills' top, which end above the poster's bottom, 906
-    plot = next(c for c in INFO.iter('control') if c.get('id') == '9047')
-    assert plot.findtext('height') == 'InfoPosterPlotTopHeight'
-    assert 6 * line <= 233 < 7 * line and 436 + 232 + 25 == 508 + dy
-    assert 508 + dy + 53 <= 126 + 780
-    for cid in ('9000', '9006'):
-        ctl = next(c for c in INFO.iter('control') if c.get('id') == cid)
-        assert 'InfoPosterSlideDown' in [i.text for i in ctl.findall('include')], cid
-    text = next(g for g in INFO.iter('control') if 'InfoPosterSlide' in [i.text for i in g.findall('include')]
-                and g.get('type') == 'group')
-    assert any(i.get('content') == 'HeroBody' for i in text.findall('include'))
+def test_the_low_heads_plot_runs_past_the_details_column():
+    """The details stand top right, above the low head, and fade on the credits: the plot of the low
+    head (9047) is 1176 wide from 394, three lines like every head's, in both states."""
+    box = control('9047')
+    assert box.findtext('visible') == LOW
+    assert (box.findtext('left'), box.findtext('top'), box.findtext('width'), box.findtext('height')) == \
+        ('394', '367', '1176', '116')
+    assert params(own_hero())['plotvisible'] == '!' + LOW
+    assert box.findtext('label') == '$VAR[InfoShowTagline]$INFO[ListItem.Plot]'
 
 
-def test_buttons_and_details_fade_on_the_credits_which_come_up():
-    assert anims(include('InfoPosterFade')) == [('fade', '0', '$EXP[InfoPosterDown]')]
-    buttons = next(c for c in INFO.iter('control') if c.get('id') == '9000')
-    assert 'InfoPosterFade' in [i.text for i in buttons.findall('include')]
-    credits = next(c for c in INFO.iter('control') if c.get('id') == '5400')
-    assert 'InfoPosterCredits' in [i.text for i in credits.findall('include')]
-    hidden = '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]'
-    assert {a[0] for a in anims(include('InfoPosterCredits')) if a[2] == hidden} == {'fade', 'slide'}
-
-
-def test_the_details_stand_stacked_in_the_right_column_with_the_cast_under_them():
-    """Owner 2026-12-11: the details beside the poster as stacked pairs, the label on a line of
-    its own, bottom-aligned close above the value (pair 62, 22 between pairs), in a column 400 wide (1456 to 1856), 72 px from the plot,
-    with Starring under them: the first three of the cast one name a line. They fade out on the
-    credits, where the cast row comes up under them. A page without a poster keeps the rows."""
-    stack = next(c for c in INFO.iter('control') if c.get('type') == 'grouplist' and c.findtext('left') == '1456')
-    assert stack.findtext('visible') == '$EXP[InfoPosterBig]'
-    assert (stack.findtext('top'), stack.findtext('width'), stack.findtext('itemgap')) == ('116', '400', '22')
-    assert 1456 + 400 == 1856 and 394 + 230 + 760 + 72 == 1456
-    fade = [(a.get('effect'), a.get('start'), a.get('end'), a.get('condition')) for a in stack.findall('animation')]
-    assert fade == [('fade', '100', '0', '$EXP[InfoPosterDown]')]
-    keys = [params(i).get('key') for i in stack.iter('include') if i.get('content') in ('InfoStack', 'InfoStackIcon')]
+def test_the_details_stand_top_right_and_fade_on_the_credits():
+    """Label and value on one row, 1400 to 1856, from 116: above the low head (its kicker at
+    116 + 420), and faded on the credits, where the head's wide plot comes up beside them."""
+    rows = next(c for c in INFO.iter('control') if c.get('type') == 'grouplist' and c.findtext('left') == '1400'
+                and c.findtext('top') == '116' and c.findtext('width') == '456')
+    assert rows.findtext('visible') is None
+    assert 116 + int(rows.findtext('height')) <= 116 + DROP + 30
+    fade = [(a.get('effect'), a.get('start'), a.get('end'), a.get('condition')) for a in rows.findall('animation')]
+    assert fade == [('fade', '100', '0', DOWN)]
+    keys = [params(i).get('key') for i in rows.iter('include') if i.get('content') in ('InfoDetail', 'InfoDetailIcon')]
     for key in ('31126', '31127', '31128', '31129', '31136', '31471', '31472'):
         assert '$LOCALIZE[{}]'.format(key) in keys, key
-    for i in stack.iter('include'):
-        assert {k: v for k, v in params(i).items() if k in ('width', 'labh', 'valh', 'h')} == {'width': '400', 'labh': '30', 'valh': '32', 'h': '62'}
-    star = next(g for g in stack.findall('control') if g.findtext('visible') == '$EXP[InfoStarringShown]')
-    names = [c.findtext('label') for c in star.findall('control') if c.findtext('label', '').startswith('$VAR[InfoStarring')]
-    assert names == ['$VAR[InfoStarring0]', '$VAR[InfoStarring1]', '$VAR[InfoStarring2]']
-    assert [c.findtext('top') for c in star.findall('control')[1:]] == ['30', '66', '102']
-    assert any(c.get('id') == '9048' for c in star.iter('control'))
-    # seven pairs and Starring (28 + 3 * 36) with the gaps stay above the poster's bottom (906)
-    assert 116 + 7 * (62 + 22) + 30 + 3 * 36 <= 126 + 780 and int(stack.findtext('height')) == 790
-    # a page without a poster keeps the one-row details, left 1400, 456 wide
-    rows = next(c for c in INFO.iter('control') if c.get('type') == 'grouplist' and c.findtext('left') == '1400')
-    assert rows.findtext('visible') == '!$EXP[InfoPosterBig]'
-    assert (rows.findtext('top'), rows.findtext('width')) == ('116', '456')
-    assert 116 + int(rows.findtext('height')) < 629
-    assert 'InfoPosterDetails' not in (SKIN / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
+    # the stacked column of the large poster is gone
+    assert not [c for c in INFO.iter('control') if c.get('type') == 'grouplist' and c.findtext('left') == '1456']
+    star = next(g for g in rows.findall('control') if g.findtext('visible') == '$EXP[InfoStarringShown]')
+    assert [c.get('id') for c in star.findall('control') if c.findtext('label') == '$VAR[InfoStarring0]'] == ['9048']
 
 
 def test_the_starring_lines_take_the_first_three():
@@ -160,53 +135,16 @@ def test_the_starring_lines_take_the_first_three():
     assert 'InfoStarring3' not in variables
 
 
+def test_the_credits_wait_under_the_screen():
+    credits = control('5400')
+    assert 'InfoPosterCredits' in [i.text for i in credits.findall('include')]
+    hidden = LOW + ' + !' + DOWN
+    assert {a[0] for a in anims(include('InfoPosterCredits')) if a[2] == hidden} == {'fade', 'slide'}
+
+
 def test_a_footer_hint_names_the_credits_below():
     hint = next(i for i in INFO.iter('include') if i.get('content') == 'LevelHint' and params(i).get('id') == '9056')
-    assert '$EXP[InfoPosterBig]' in params(hint)['visible'] and 'ControlGroup(9000).HasFocus' in params(hint)['visible']
-
-
-def constant(name):
-    return int(next(c.text for c in INCLUDES.iter('constant') if c.get('name') == name))
-
-
-def test_a_larger_logo_and_a_tall_plot_beside_the_large_poster():
-    """Owner 2026-12-10: the logo got lost next to the poster, now 760 by 180 instead of 760 by
-    100. The plot (760 wide, so it stays out from under the details column at 1400) has nine
-    lines from the meta line down to the buttons (9047), four on the credits (9054), where the
-    list comes up under them. The other pages keep theirs (9050, three lines)."""
-    hero = next(i for i in INFO.iter('include') if i.get('content') == 'HeroBody' and params(i).get('titleid') == '9030')
-    assert params(hero)['plotvisible'] == '!$EXP[InfoPosterBig]'
-    assert params(hero)['logovisible'] == '!$EXP[InfoPosterBig]'
-    assert params(hero)['drop'] == 'InfoPosterHeadDrop'
-    # title and ratings beside the poster end before the details column too: 624 + 760 + 16 <= 1400
-    assert params(hero)['titlewidth'] == params(hero)['ratingswidth'] == '760'
-    logo = next(c for c in INFO.iter('control') if c.get('id') == '9055')
-    assert (logo.findtext('width'), constant(logo.findtext('height'))) == ('760', 180)
-    assert 394 + 230 + 760 + 16 <= 1400
-    assert logo.find('aspectratio').attrib == {'aligny': 'bottom', 'align': 'left'}
-    assert not logo.findall('animation')
-    logo_bottom = constant(logo.findtext('top')) + 180
-    # the head's own logo ends at 261 (161 + 100), tags, ratings and plot go down by the difference
-    drop = anims(include('InfoPosterHeadDrop'))
-    assert drop == [('slide', '0,{}'.format(logo_bottom - 261), '$EXP[InfoPosterBig]')]
-    line = 116 / 3
-    for cid, lines, state in (('9054', 4, '$EXP[InfoPosterBig] + $EXP[InfoPosterDown]'),
-                              ('9047', 6, '$EXP[InfoPosterBig] + !$EXP[InfoPosterDown]')):
-        box = next(c for c in INFO.iter('control') if c.get('id') == cid)
-        assert box.findtext('visible') == state
-        top, height = int(box.findtext('top')), constant(box.findtext('height'))
-        assert top == 367 + logo_bottom - 261
-        # 24 px short of the logo's width: the "…" hint stands in that gutter, off the last word
-        assert box.findtext('width') == '736'
-        assert int(height / line) == lines, cid
-        if cid == '9054':
-            # on the credits the plot ends above the list (629)
-            assert top + height < 629
-        else:
-            # beside the poster the buttons stand about 25 under it (the pills' top, 508 + 185)
-            assert 508 + 185 - 26 <= top + height <= 508 + 185 - 24
-    # the buttons: the poster's bottom edge
-    assert 561 + 345 == 126 + 780
+    assert LOW in params(hint)['visible'] and 'ControlGroup(9000).HasFocus' in params(hint)['visible']
 
 
 def test_info_pages_fade_in_and_out():
@@ -218,10 +156,3 @@ def test_info_pages_fade_in_and_out():
     assert fade == [('fade', '0', '100', 'WindowOpen'), ('fade', '100', '0', 'WindowClose')]
     times = {c.get('name'): int(c.text) for c in INCLUDES.iter('constant')}
     assert times['InfoOpenTime'] <= 200 and times['InfoCloseTime'] <= 150
-
-
-def test_the_page_only_fades_its_poster_does_not_grow():
-    """Owner 2026-12-10: the crossfade alone feels better than the poster growing out of the
-    spotlight's; only the credits zoom it (InfoPosterDown)."""
-    poster = next(g for g in INFO.iter('control') if g.get('type') == 'group' and g.findtext('visible') == '$EXP[InfoPosterBig]')
-    assert [a.get('type') or a.text for a in poster.iter('animation')] == ['Conditional']
