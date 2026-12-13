@@ -1245,6 +1245,9 @@ def back_to_start():
     elif not position.isdigit() or int(position) < 2:
         xbmc.executebuiltin('Action(Back)')
     else:
+        import time
+        if info_claimed(home.getProperty('nc.info.opening'), time.time()):
+            return  # a page is on its way already: a second one would crash Kodi
         first = chain_first_page(home.getProperty('TMDbHelper.Path.1'))
         if not first:
             info_forget()
@@ -1255,7 +1258,7 @@ def back_to_start():
 
 # the info pages of library items TMDb Helper's manager opens through script.skinvariables, by
 # their route names (SV_ROUTES); the skin opens these again itself (library_info)
-CHAIN_FIRST_TYPES = ('movie', 'episode')
+CHAIN_FIRST_TYPES = ('movie', 'tvshow', 'episode')
 
 
 def chain_first_page(path):
@@ -1274,7 +1277,10 @@ def reopen_first_page(home, mediatype, dbid):
     """End the chain and open its first page again as a plain info page, as it was before the
     chain began. Meanwhile Home shows only the page's backdrop (nc.returning, Home.xml), not
     itself; the page clears it on load. The pages after the first close with their ways back,
-    the first keeps its own (nc.ret.1): nc.chain.reopen tells the page to take it."""
+    the first keeps its own (nc.ret.1): nc.chain.reopen tells the page to take it. The info
+    claim holds from the start, so a second Back held opens no second page; cover and reopen
+    mark go again once the page closed, or when it never showed."""
+    _claim_info()
     _forget_ways_back(home, 1)
     home.clearProperty('nc.ret.top')
     details = _library_details(mediatype, dbid)
@@ -1289,11 +1295,16 @@ def reopen_first_page(home, mediatype, dbid):
         home.clearProperty('nc.returning')
         return
     home.setProperty('nc.chain.reopen', '1')
-    library_info(mediatype, details)
+    try:
+        library_info(mediatype, details)
+    finally:
+        home.clearProperty('nc.returning')
+        home.clearProperty('nc.chain.reopen')
 
 
 def _library_details(mediatype, dbid):
-    method = {'movie': 'VideoLibrary.GetMovieDetails', 'episode': 'VideoLibrary.GetEpisodeDetails'}[mediatype]
+    method = {'movie': 'VideoLibrary.GetMovieDetails', 'tvshow': 'VideoLibrary.GetTVShowDetails',
+              'episode': 'VideoLibrary.GetEpisodeDetails'}[mediatype]
     key = mediatype + 'id'
     try:
         return _rpc(method, **{key: int(dbid), 'properties': ['file', 'title', 'art']})[mediatype + 'details']
@@ -1302,10 +1313,13 @@ def _library_details(mediatype, dbid):
 
 
 def library_info(mediatype, details):
-    """Open the info page of a library movie or episode (DETAILS: its file, title and id)."""
+    """Open the info page of a library movie, show or episode (DETAILS: its file, title and id); a
+    show's file is its folder."""
     import xbmcgui
     _claim_info()
     item = xbmcgui.ListItem(details['title'], path=details['file'])
+    if mediatype == 'tvshow':
+        item.setIsFolder(True)
     tag = item.getVideoInfoTag()
     tag.setDbId(details[mediatype + 'id'])
     tag.setMediaType(mediatype)
