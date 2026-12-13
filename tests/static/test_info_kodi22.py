@@ -38,7 +38,7 @@ def test_the_icon_line_has_the_height_of_a_text_line():
 def _hero_body(head_visible):
     for group in _info().iter('control'):
         if group.findtext('visible') == head_visible:
-            # the head's text may stand in a group of its own (InfoPosterSlide)
+            # the head's text may stand in a group of its own (InfoLowHeadSlide)
             inc = group.find(".//include[@content='HeroBody']")
             if inc is not None:
                 return group, dict((p.get('name'), p.get('value')) for p in inc.iter('param'))
