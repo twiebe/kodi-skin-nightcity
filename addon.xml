@@ -7,6 +7,9 @@
     <extension point="xbmc.gui.skin" debugging="false">
         <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
     </extension>
+    <!-- lists of other add-ons in an order of the skin's (scripts/listorder.py); no provides:
+         it is not an add-on to browse -->
+    <extension point="xbmc.python.pluginsource" library="scripts/listorder.py"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Calm cyberpunk styled skin</summary>
         <summary lang="de_DE">Ruhiger Skin im Cyberpunk-Stil</summary>
