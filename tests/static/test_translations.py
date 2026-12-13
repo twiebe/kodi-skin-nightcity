@@ -146,7 +146,7 @@ def test_info_buttons_fit_in_their_row(skin, lang, confuse_root):
         return max(font.getlength(text), font.getlength(text.upper()) if skin == 'nightcity' else 0) + 2 * 34
 
     pills = [max(pill('‹ ' + s[i]) for i in BACK_LABELS),
-             max(pill('▶ {} 100%'.format(s[31043])), pill('▶ ' + s[31010]), pill('▶ ' + s[31106])),
-             pill('« ' + s[31123]), pill(s[31041]), max(pill(s[31473]), pill(s[31474])), 116]
+             max(pill('▶ ' + s[31043]), pill('▶ ' + s[31010]), pill('▶ ' + s[31106])),
+             pill(s[31041]), max(pill(s[31473]), pill(s[31474])), 116]
     need = sum(pills) - 4 * (len(pills) - 1)  # itemgap -4
     assert need <= INFO_ROW_WIDTH, (round(need), [round(p) for p in pills])

@@ -35,11 +35,10 @@ def _actions(control, tag):
     return [(o.get('condition') or '', o.text) for o in control.findall(tag)]
 
 
-def test_trailer_sits_after_resume_and_from_start():
-    """Resume and from start belong together; the trailer follows them (right of play when the
-    movie was never started and from start is hidden)."""
+def test_trailer_sits_after_play():
+    """The trailer follows play or resume (no from start button since 0.4.123)."""
     ids = _button_ids()
-    assert ids.index('9001') + 1 == ids.index('9002') and ids.index('9002') + 1 == ids.index('9008')
+    assert ids.index('9001') + 1 == ids.index('9008')
 
 
 def test_trailer_shows_on_a_movie_with_a_trailer_it_can_play():
@@ -118,7 +117,7 @@ def test_the_playing_title_offers_no_play():
     episode = 'String.IsEqual(ListItem.DBType,episode) + [{}]'.format(playing.replace('$PARAM[item]', 'Container(5100).ListItem'))
     # only on a page opened over the video (nc.info.video, test_tmdb_navigation.py)
     assert expressions['InfoPlaying'] == '!String.IsEmpty(Window(Home).Property(nc.info.video)) + [[{}] | [{}]]'.format(movie, episode)
-    for cid in ('9001', '9002', '9005'):
+    for cid in ('9001', '9005'):
         params, _ = _pill(cid)
         assert params['visible'].endswith(' + !$EXP[InfoPlaying]'), cid
     more = next(c for c in parse(SKIN / 'DialogVideoInfo.xml').iter('control') if c.get('id') == '9003')

@@ -299,10 +299,6 @@ msgctxt "#31122"
 msgid "ascending"
 msgstr "croissant"
 
-msgctxt "#31123"
-msgid "from start"
-msgstr "du début"
-
 msgctxt "#31124"
 msgid "cast"
 msgstr "casting"

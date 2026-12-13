@@ -299,10 +299,6 @@ msgctxt "#31122"
 msgid "ascending"
 msgstr "по возрастанию"
 
-msgctxt "#31123"
-msgid "from start"
-msgstr "с начала"
-
 msgctxt "#31124"
 msgid "cast"
 msgstr "в ролях"

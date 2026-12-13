@@ -14,7 +14,7 @@ def include_param(path, cid, name):
 
 def test_episode_play_waits_for_preselection():
     # until info_select is done, 5100 still points at the first episode of the first season tab
-    for cid in (9001, 9002):
+    for cid in (9001,):
         _, clicks = include_param('DialogVideoInfo.xml', cid, 'id')
         episode = [text for _, text in clicks if 'play:episode' in text]
         assert episode and all('$VAR[InfoEpisodeDBID]' in text for text in episode), cid

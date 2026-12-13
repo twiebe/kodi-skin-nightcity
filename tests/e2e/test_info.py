@@ -199,7 +199,6 @@ def play_with(button, tvshowid, episodes):
     resume_at(episodes[0]['episodeid'], 120)
     open_episode_info(tvshowid)
     wait_for('String.IsEqual(Container(5100).ListItem.Episode,1)', timeout=5)
-    # from start shows once the list has the resume point, which jellyfin-kodi may rewrite late
     wait_for('Control.IsVisible({})'.format(button), timeout=10)
     builtin('SetFocus({})'.format(button))
     wait_for('Integer.IsEqual(System.CurrentControlId,{})'.format(button))
@@ -215,16 +214,6 @@ def test_resume_button(kdev_show):
         # jellyfin-kodi starts 10 s before the resume point (resumeJumpBack): 110, and the
         # clock may not have moved on yet 3 s after the player has media
         assert play_with(9001, tvshowid, episodes) >= 105
-    finally:
-        stop()
-        close_returned_info()
-        server_position('Kdev Show Pilot', 0)
-
-
-def test_from_start_button(kdev_show):
-    tvshowid, episodes = kdev_show
-    try:
-        assert play_with(9002, tvshowid, episodes) < 10
     finally:
         stop()
         close_returned_info()

@@ -299,10 +299,6 @@ msgctxt "#31122"
 msgid "ascending"
 msgstr "昇順"
 
-msgctxt "#31123"
-msgid "from start"
-msgstr "最初から"
-
 msgctxt "#31124"
 msgid "cast"
 msgstr "出演者"

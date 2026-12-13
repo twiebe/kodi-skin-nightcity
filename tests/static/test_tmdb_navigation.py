@@ -259,13 +259,8 @@ def test_play_only_for_library_titles():
     for cond, text in clicks:
         if 'PlayMedia' in text:
             assert 'String.IsEmpty(ListItem.Property(tmdb_type))' in cond
-    resume, clicks = buttons['9002']
-    assert '{}.IsResumable'.format(TWIN) in resume['visible']
-    assert 'NotifyAll(nightcity,play:movie:$INFO[{}.DBID]:noresume)'.format(TWIN) in \
-        [text for _, text in clicks]
     labels = _values('InfoPlayLabel')
-    assert any('{}.IsResumable'.format(TWIN) in cond and '{}.PercentPlayed'.format(TWIN) in text
-               for cond, text in labels)
+    assert any('{}.IsResumable'.format(TWIN) in cond and '31043' in text for cond, text in labels)
 
 
 def test_play_takes_the_focus_when_the_copy_turns_up():
