@@ -456,9 +456,9 @@ CHAIN_EXIT = 10.0  # s to wait for the manager to close its pages
 
 
 def _chain_exit(home):
-    """Ask a running chain to close all its pages and wait until it has."""
+    """Ask a running chain to close all its pages and wait until it has; whether it did."""
     home.setProperty('TMDbHelper.Command', 'exit')
-    _wait('String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))', timeout=CHAIN_EXIT)
+    return _wait('String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))', timeout=CHAIN_EXIT)
 
 
 def next_episode(tvshowid):
