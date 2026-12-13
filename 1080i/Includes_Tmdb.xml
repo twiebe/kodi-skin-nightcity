@@ -45,20 +45,9 @@
         </definition>
     </include>
 
-    <!-- Back on an info page in a chain waits until TMDb Helper's manager has seen the page
-         (nc.chain.guard, set on load): the manager polls every 0.5 s for the page it opened, and a
-         page closed before it looked leaves the chain on an empty backdrop for 30 s, then ends it.
-         nc_chain_guard (Timers.xml) does the held Back once the second is over. Kodi runs onback
-         like a move (CGUIWindow::OnMove) and closes the page anyway unless it moves the focus:
-         to the button row, which keeps its focused button. Every control of the info page that
-         takes the focus carries it. -->
     <!-- the way back of a chain page (9004 on the info page) goes one page back: a page after
          the chain's first, not over the playing video (that way leads back to the video) -->
     <expression name="ChainStepBack">!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + Integer.IsGreater(Window(Home).Property(TMDbHelper.Position),1) + !Player.HasVideo</expression>
-    <include name="ChainBackGuard">
-        <onback condition="!String.IsEmpty(Window(Home).Property(nc.chain.guard))">SetProperty(nc.chain.back,1,home)</onback>
-        <onback condition="!String.IsEmpty(Window(Home).Property(nc.chain.guard))">9000</onback>
-    </include>
 
     <!-- Tab above a TMDb credits list (cast / crew, films / shows / crew). The focus chooses it
          (DESIGN.md: focus applies): the list's content follows `property` (Home). While a TMDb
@@ -99,7 +88,6 @@
                 <altclick condition="[$PARAM[active]] + $EXP[TmdbFresh$PARAM[list]] + !Container($PARAM[list]).IsUpdating + Integer.IsGreater(Container($PARAM[list]).NumItems,0)">SetFocus($PARAM[list])</altclick>
                 <altclick condition="![[$PARAM[active]] + $EXP[TmdbFresh$PARAM[list]] + !Container($PARAM[list]).IsUpdating + Integer.IsGreater(Container($PARAM[list]).NumItems,0)]">SetProperty(nc.info.enter,$PARAM[list],home)</altclick>
                 <altclick condition="![[$PARAM[active]] + $EXP[TmdbFresh$PARAM[list]] + !Container($PARAM[list]).IsUpdating + Integer.IsGreater(Container($PARAM[list]).NumItems,0)]">SetProperty(nc.info.enter.from,$PARAM[id],home)</altclick>
-                <include>ChainBackGuard</include>
                 <visible>$PARAM[visible]</visible>
             </control>
         </definition>

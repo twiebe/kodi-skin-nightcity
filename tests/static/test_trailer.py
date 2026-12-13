@@ -68,7 +68,6 @@ def test_trailer_click_covers_the_page_and_takes_the_keys():
     button = _root().find('.//control[@id="9000"]')
     nested = [inc for inc in button.findall('include') if any(p.get('value') == '9008' for p in inc.findall('param'))][0]
     assert [o.text for o in nested.findall('onclick')] == ['NotifyAll(nightcity,trailer)']
-    assert [i.text for i in nested.findall('include')] == ['ChainBackGuard']
 
 
 def test_trailer_plays_in_full_screen_over_everything():

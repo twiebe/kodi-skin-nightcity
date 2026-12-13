@@ -160,12 +160,6 @@ def test_the_button_names_what_it_opens(info_page):
     assert values == [(PERSON, '$LOCALIZE[31474]'), (None, '$LOCALIZE[31473]')]
 
 
-def test_the_button_guards_the_chain_like_its_row():
-    call = next(c for c in _row().findall('include') if any(
-        p.get('name') == 'id' and p.get('value') == BUTTON for p in c.findall('param')))
-    assert call.find('include').text == 'ChainBackGuard'
-
-
 def test_dots_say_the_text_goes_on():
     """When the text is longer than its box, three muted dots right of its last line say so.
     A hint "OK read more" on the button row read as if it were about the focused button."""

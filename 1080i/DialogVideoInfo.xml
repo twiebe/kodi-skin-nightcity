@@ -47,9 +47,6 @@
     <onload>SetProperty(nc.info.twinfocus,1,home)</onload>
     <onload>ClearProperty(nc.info.more,home)</onload>
     <onload>ClearProperty(nc.info.more.load,home)</onload>
-    <!-- in a chain Back waits for the first second of the page (ChainBackGuard, Includes_Tmdb.xml) -->
-    <onload>ClearProperty(nc.chain.back,home)</onload>
-    <onload condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))">SetProperty(nc.chain.guard,1,home)</onload>
     <!-- where a chain started from this page ends (ChainBackLabel): Home or the library under
          the first info page; a chain's pages lie over neither -->
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + Window.IsActive(home)">SetProperty(nc.chain.from,home,home)</onload>
@@ -95,7 +92,6 @@
         <!-- on the way back in a chain the focus waits here, out of sight, until the list it
              was left from is in (scripts/nightcity.py info_back); a key goes to the buttons -->
         <control type="button" id="9098">
-            <include>ChainBackGuard</include>
             <left>-100</left>
             <top>-100</top>
             <width>1</width>
@@ -756,7 +752,6 @@
                 <param name="visible" value="!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + $EXP[InfoRowEmpty]"/>
                 <onclick condition="$EXP[ChainStepBack]">Action(Back)</onclick>
                 <onclick condition="!$EXP[ChainStepBack]">SetProperty(TMDbHelper.Command,exit,home)</onclick>
-                <include>ChainBackGuard</include>
             </include>
             <include content="PillButton">
                 <param name="id" value="9009"/>
@@ -766,7 +761,6 @@
                 <param name="visible" value="$EXP[InfoPlaying] + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + $EXP[InfoRowEmpty]"/>
                 <param name="onclick" value="Dialog.Close(movieinformation)"/>
                 <param name="onclick2" value="ActivateWindow(fullscreenvideo)"/>
-                <include>ChainBackGuard</include>
             </include>
             <include content="PillButton">
                 <param name="id" value="9001"/>
@@ -785,7 +779,6 @@
                 <!-- anything else (no database id, music video, set): play the file itself -->
                 <onclick condition="[String.IsEmpty(ListItem.DBID) | ![String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]] + String.IsEmpty(ListItem.Property(tmdb_type))">Dialog.Close(movieinformation)</onclick>
                 <onclick condition="[String.IsEmpty(ListItem.DBID) | ![String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]] + String.IsEmpty(ListItem.Property(tmdb_type))">PlayMedia($ESCINFO[ListItem.FileNameAndPath])</onclick>
-                <include>ChainBackGuard</include>
             </include>
             <include content="PillButton">
                 <param name="id" value="9002"/>
@@ -794,7 +787,6 @@
                 <onclick condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,play:episode:$VAR[InfoEpisodeDBID]:noresume)</onclick>
                 <onclick condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID)">NotifyAll(nightcity,play:movie:$INFO[ListItem.DBID]:noresume)</onclick>
                 <onclick condition="String.IsEmpty(ListItem.DBID) + !String.IsEmpty(ListItem.Property(tmdb_type)) + String.IsEqual(ListItem.DBType,movie)">NotifyAll(nightcity,play:movie:$INFO[Container(5901).ListItem.DBID]:noresume)</onclick>
-                <include>ChainBackGuard</include>
             </include>
             <!-- the trailer of a movie, a library one or a TMDb title in a chain (Jellyfin for
                  Kodi and TMDb Helper store YouTube links: without the YouTube add-on the click
@@ -812,7 +804,6 @@
                 <param name="onclick" value="SetProperty(nc.trailer,1,home)"/>
                 <param name="onclick2" value="SetFocus(9099)"/>
                 <onclick>NotifyAll(nightcity,trailer)</onclick>
-                <include>ChainBackGuard</include>
             </include>
             <!-- the whole text in Kodi's text viewer (scripts/nightcity.py plot, its info prefix):
                  there whether the box shows all of it or not, so it is always in the same place;
@@ -823,7 +814,6 @@
                 <param name="visible" value="[$EXP[InfoEpisodeLists] + !String.IsEmpty(Container(5100).ListItem.Plot)] | [!$EXP[InfoEpisodeLists] + !String.IsEmpty(ListItem.Plot)]"/>
                 <onclick condition="$EXP[InfoEpisodeLists]">NotifyAll(nightcity,plot:Container(5100).ListItem)</onclick>
                 <onclick condition="!$EXP[InfoEpisodeLists]">NotifyAll(nightcity,plot:ListItem)</onclick>
-                <include>ChainBackGuard</include>
             </include>
             <!-- …: Kodi's context menu of the title, with what add-ons add to it. A one-item
                  list of the title (InfoItemPath), since a button has no list item; it draws its
@@ -834,7 +824,6 @@
                 <orientation>horizontal</orientation>
                 <visible>[!String.IsEqual(ListItem.Property(tmdb_type),person) + [!String.IsEmpty(ListItem.DBID) | Integer.IsGreater(Container(5901).NumItems,0)]] + !$EXP[InfoPlaying]</visible>
                 <onclick>Action(ContextMenu)</onclick>
-                <include>ChainBackGuard</include>
                 <itemlayout width="116" height="74">
                     <include content="MorePill">
                         <param name="texture" value="ui/cut_btn_fill_pad.png"/>
@@ -868,7 +857,6 @@
                 <param name="label" value="…"/>
                 <param name="onclick" value="SetProperty(nc.info.more,1,home)"/>
                 <param name="visible" value="[!String.IsEmpty(ListItem.Property(tmdb_type)) + !String.IsEqual(ListItem.Property(tmdb_type),person) + String.IsEmpty(ListItem.DBID) + !Integer.IsGreater(Container(5901).NumItems,0)] + !$EXP[InfoPlaying]"/>
-                <include>ChainBackGuard</include>
             </include>
         </control>
 
@@ -888,7 +876,6 @@
             <ondown>9005</ondown>
             <onleft>9005</onleft>
             <onright>9005</onright>
-            <include>ChainBackGuard</include>
             <itemlayout width="96" height="54"/>
             <focusedlayout width="96" height="54"/>
             <content target="videos">$VAR[InfoMorePath]</content>
@@ -920,7 +907,6 @@
                     <label>$INFO[Container(5100).CurrentItem]/$INFO[Container(5100).NumItems]</label>
                 </control>
                 <control type="list" id="5200">
-                    <include>ChainBackGuard</include>
                     <left>LookSeasonListLeft</left>
                     <top>0</top>
                     <width>1500</width>
@@ -951,7 +937,6 @@
                     <content target="videos" sortby="season">$VAR[InfoSeasonsPath]</content>
                 </control>
                 <control type="list" id="5100">
-                    <include>ChainBackGuard</include>
                     <preloaditems>2</preloaditems>
                     <left>40</left>
                     <top>52</top>
@@ -1091,7 +1076,6 @@
                     <include content="TmdbStaleFade">
                         <param name="list" value="5500"/>
                     </include>
-                    <include>ChainBackGuard</include>
                     <preloaditems>2</preloaditems>
                     <left>40</left>
                     <top>44</top>
@@ -1131,7 +1115,6 @@
                     <include content="TmdbStaleFade">
                         <param name="list" value="5510"/>
                     </include>
-                    <include>ChainBackGuard</include>
                     <preloaditems>2</preloaditems>
                     <left>40</left>
                     <top>44</top>
@@ -1190,7 +1173,6 @@
                     <param name="top" value="6"/>
                 </include>
                 <control type="list" id="50">
-                    <include>ChainBackGuard</include>
                     <preloaditems>2</preloaditems>
                     <left>40</left>
                     <top>44</top>

@@ -17,8 +17,6 @@ RUNNING = '!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))'
 IDLE = 'String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))'
 # Jellyfin for Kodi's mark of a finished sync (library.py save_last_sync), by its words: its line moves
 SYNC_MARK = re.compile(r'jellyfin_kodi/library\.py:\d+ --\[ sync/')
-# TMDb Helper's manager has seen the page it opened at the chain's position (the fork's helper)
-SEEN = 'String.IsEqual(Window(Home).Property(TMDbHelper.Position.Seen),Window(Home).Property(TMDbHelper.Position))'
 
 
 def _true(condition):
@@ -29,8 +27,7 @@ def _page(position):
     """The page at POSITION of the chain is open and the manager has seen it. Position alone is
     set before the page before closes: a key sent then hit the closing page or the busy dialog
     between the two and did nothing (a Back with no effect, the chain's Position never moving).
-    So wait for the page whose path the manager put at that position, then for the manager
-    (it polls every 0.5 s; a page closed before it looked hangs the chain 30 s)."""
+    So wait for the page whose path the manager put at that position."""
     wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),{})'.format(position), timeout=15)
     key = 'Window(Home).Property(TMDbHelper.Path.{})'.format(position)
     query = urllib.parse.parse_qs(urllib.parse.urlsplit(info(key)[key]).query)
@@ -42,7 +39,6 @@ def _page(position):
     if query.get('tmdb_type'):
         conditions.append('String.IsEqual(ListItem.Property(tmdb_type),{})'.format(query['tmdb_type'][0]))
     wait_for(' + '.join(conditions), timeout=20)
-    wait_for(SEEN, timeout=10)
     time.sleep(1.5)  # the page settles: its scripts park the focus on reopening (info_back)
 
 
@@ -169,19 +165,6 @@ def matrix(home):
     # test that ends with them open would wait for nothing
     builtin('Dialog.Close(all,true)')
     _settle()
-
-
-def test_the_manager_says_when_it_saw_the_page(matrix):
-    """TMDb Helper publishes the position of the page it saw: not before it saw the page, again
-    after Back, and nothing once the chain ended."""
-    _info_and_person(matrix)
-    assert info('Window(Home).Property(TMDbHelper.Position.Seen)')['Window(Home).Property(TMDbHelper.Position.Seen)'] == '2'
-    action('back')
-    wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),1)', timeout=10)
-    wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position.Seen),1)', timeout=10)
-    builtin('SetProperty(TMDbHelper.Command,exit,home)')
-    wait_for(IDLE, timeout=20)
-    wait_for('String.IsEmpty(Window(Home).Property(TMDbHelper.Position.Seen))', timeout=2)
 
 
 def test_info_cast_opens_person_then_movie_and_back(matrix):
@@ -393,68 +376,31 @@ def test_person_without_films_still_reaches_the_tabs(matrix):
     wait_for('Control.HasFocus(5510)', timeout=2)
 
 
-GUARD = '!String.IsEmpty(Window(Home).Property(nc.chain.guard))'
-
-
-def _film_in_its_first_second(matrix, key):
-    """From a person's page open their first film and press KEY while the page holds Back
-    (nc.chain.guard, until TMDb Helper's manager has seen the page). Kodi reports the page
-    active a moment before its onload set the guard, so the key waits for the guard. A key that
-    comes after the guard is over goes back as a plain Back: then it tries again."""
+def _back_as_the_film_page_appears(matrix, key):
+    """From a person's page open their first film and press KEY the moment its page is active,
+    before TMDb Helper's manager (it polls every 0.5 s) can have seen it. The chain goes one
+    page back, five times in a row: it used to hang 30 s on an empty backdrop and then end."""
     _info_and_person(matrix)
-    for _ in range(4):
-        wait_for('Integer.IsGreater(Container(5510).NumItems,0) + !Container(5510).IsUpdating', timeout=15)
+    for _ in range(5):
+        _list_in(5510)
         builtin('SetFocus(5510,0,absolute)')
-        _click_opens(5510, 3)
-        wait_for('Window.IsActive(movieinformation) + String.IsEqual(ListItem.Property(tmdb_type),movie)', timeout=15)
-        try:
-            wait_for(GUARD, timeout=2)
-        except AssertionError:
-            wait_for(SEEN, timeout=30)  # before that a plain Back would hang the chain
-            _back_to_the_person()
-            continue
+        wait_for('Control.HasFocus(5510)')
+        action('select', delay=0)
+        wait_for('Window.IsActive(movieinformation) + String.IsEqual(ListItem.Property(tmdb_type),movie)', timeout=20)
         key()
-        # held: still the film page, the guard up. Else the key was late (the person's page
-        # again, whose own guard goes up), a plain Back: once more
-        if _true(GUARD + ' + Window.IsActive(movieinformation) + String.IsEqual(ListItem.Property(tmdb_type),movie)'):
-            return
-        _page(2)
-    pytest.skip('the film page never showed within its first second')
-
-
-def _back_to_the_person():
-    """A plain Back from the film page to the person's. A Back in the moment a page settles
-    (a busy dialog, a closing animation) is dropped by Kodi: one more after 3 s then."""
-    action('back', delay=0)
-    try:
-        wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),2)', timeout=3)
-    except AssertionError:
-        action('back', delay=0)
-    _page(2)
+        wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),2) + Window.IsActive(movieinformation)'
+                 ' + String.IsEqual(ListItem.Property(tmdb_type),person)', timeout=5)
+        assert _true(RUNNING)
+        time.sleep(1.5)
 
 
 def test_back_right_after_a_page_opens_goes_one_page_back(matrix):
-    """Back in the moment a page appears used to leave TMDb Helper waiting 30 s on an empty
-    backdrop and then end the chain. The page holds Back until the manager saw it, then goes
-    back."""
-    _film_in_its_first_second(matrix, lambda: action('back', delay=0))
-    assert _true('Window.IsActive(movieinformation)')  # held
-    wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),2)', timeout=10)
-    wait_for('Window.IsActive(movieinformation) + String.IsEqual(ListItem.Property(tmdb_type),person)', timeout=10)
-    assert _true(RUNNING)
+    _back_as_the_film_page_appears(matrix, lambda: action('back', delay=0))
 
 
 def test_escape_right_after_a_page_opens_goes_one_page_back(matrix):
-    """Esc on a keyboard, and Back on many remotes, is PreviousMenu, not Back: <onback> never
-    sees it, so it closed the page before TMDb Helper's manager looked and the chain hung 30 s."""
-    def escape():
-        rpc('Input.ButtonEvent', {'button': 'escape', 'keymap': 'KB'})  # through the keymaps
-        time.sleep(0.1)
-    _film_in_its_first_second(matrix, escape)
-    assert _true('Window.IsActive(movieinformation)')  # held
-    wait_for('String.IsEqual(Window(Home).Property(TMDbHelper.Position),2)', timeout=10)
-    wait_for('Window.IsActive(movieinformation) + String.IsEqual(ListItem.Property(tmdb_type),person)', timeout=10)
-    assert _true(RUNNING)
+    """Esc on a keyboard, and Back on many remotes, is PreviousMenu, not Back."""
+    _back_as_the_film_page_appears(matrix, lambda: rpc('Input.ButtonEvent', {'button': 'escape', 'keymap': 'KB'}))
 
 
 def test_home_key_in_a_chain_ends_it_on_home(matrix):

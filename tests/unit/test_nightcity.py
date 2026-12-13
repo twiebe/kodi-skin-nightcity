@@ -891,8 +891,7 @@ def test_home_keymap_removes_the_keymaps_of_retrowave(monkeypatch, tmp_path):
 
 def test_back_keymap_turns_previous_menu_into_back_on_info_pages():
     """Esc, a gamepad's back button and a right click send PreviousMenu, which <onback> never
-    sees: on an info page in a TMDb chain it closed the page before TMDb Helper's manager saw it,
-    and the chain hung 30 s (ChainBackGuard, Includes_Tmdb.xml). On info pages they are Back."""
+    sees. On info pages they are Back."""
     import xml.etree.ElementTree as ET
     root = ET.fromstring(nightcity.BACK_KEYMAP)
     # the library grid: test_library_bar.py; the player's chapter and cast rows: Back held only
