@@ -278,6 +278,8 @@
          Kodi's animations have a fixed time, so a bar pair for each. WHEN: the setting holds SECS.
          One bar for odd starts (nc.undo.n), one for even: each start shows the other, whose
          shrink starts anew. -->
+    <!-- not reversible: the next jump hides a bar half run out, Kodi would play it backwards and the
+         bar grow again next to the new one -->
     <include name="UndoCountdown">
         <param name="secs"/>
         <param name="when"/>
@@ -289,7 +291,7 @@
                 <height>3</height>
                 <texture colordiffuse="accent">ui/white.png</texture>
                 <visible>$PARAM[when] + String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.IsOdd(Window(Home).Property(nc.undo.n))</visible>
-                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="$PARAM[secs]000">Visible</animation>
+                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="$PARAM[secs]000" reversible="false">Visible</animation>
             </control>
             <control type="image">
                 <left>840</left>
@@ -298,7 +300,7 @@
                 <height>3</height>
                 <texture colordiffuse="accent">ui/white.png</texture>
                 <visible>$PARAM[when] + String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.IsEven(Window(Home).Property(nc.undo.n))</visible>
-                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="$PARAM[secs]000">Visible</animation>
+                <animation effect="zoom" start="100,100" end="0,100" center="auto" time="$PARAM[secs]000" reversible="false">Visible</animation>
             </control>
         </definition>
     </include>

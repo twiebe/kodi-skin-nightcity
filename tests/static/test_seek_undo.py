@@ -39,6 +39,8 @@ def test_seek_bar_names_the_undo_and_counts_down():
             anim = bar.find('animation')
             assert anim.text == 'Visible' and anim.get('effect') == 'zoom'
             assert (anim.get('start'), anim.get('end')) == ('100,100', '0,100')
+            # else Kodi plays it backwards when the next jump hides the bar: it grew again
+            assert anim.get('reversible') == 'false'
             visible = bar.findtext('visible')
             assert 'String.IsEmpty(Window(Home).Property(nc.undo.wait)) + Integer.Is' in visible
     # the seek bar dialog stays while undo is armed
