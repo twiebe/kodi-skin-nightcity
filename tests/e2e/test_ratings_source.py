@@ -10,7 +10,7 @@ import time
 import pytest
 
 from conftest import action, builtin, cond, info, movie_rating, rpc, screenshot, wait_for
-from test_media_info import MOVIE_RATINGS, _open_info, _shown, _visible_of
+from test_media_info import MOVIE_RATINGS, _movie, _open_info, _shown, _visible_of
 
 pytestmark = pytest.mark.e2e
 
@@ -269,3 +269,33 @@ def test_episode_ratings_follow_the_focused_episode(breaking_bad):
     wait_for('Integer.IsEqual(Container(5100).ListItem.Episode,{})'.format(first))
     wait_for(_visible_of(9043), timeout=1)
     assert _label(EPISODE_KEPT.format('TMDb_Rating')) == ratings[first]
+
+
+HELPER_PAUSE = 'TMDbHelper.ServicePause'  # its monitors stand still while the window on top has it
+
+
+def test_info_page_never_shows_the_ratings_of_the_title_before(home, no_spotlight_setting):
+    """A page opens while TMDb Helper still holds the title before (held there: in use it is a
+    moment, until its lookup is done): the line stays away. Back on the title it shows at once."""
+    line = _visible_of(MOVIE_RATINGS)
+    _open_info(_movie('The Matrix'))
+    try:
+        wait_for(line, timeout=20)
+        for window in ('home', 'movieinformation'):
+            builtin('SetProperty({},1,{})'.format(HELPER_PAUSE, window))
+        builtin('Dialog.Close(all,true)')
+        wait_for('!Window.IsActive(movieinformation)')
+        _open_info(_movie('Kdev Beta'))
+        assert _label('Window(Home).Property(TMDbHelper.ListItem.TMDb_Rating)') == '8.2'
+        end = time.time() + 2
+        while time.time() < end:
+            assert not _shown(line)
+        builtin('Dialog.Close(all,true)')
+        wait_for('!Window.IsActive(movieinformation)')
+        _open_info(_movie('The Matrix'))
+        wait_for(line, timeout=1)
+    finally:
+        for window in ('home', 'movieinformation'):
+            builtin('ClearProperty({},{})'.format(HELPER_PAUSE, window))
+        builtin('Dialog.Close(all,true)')
+        wait_for('!Window.IsActive(movieinformation)')

@@ -197,6 +197,8 @@ def test_movie_hero_shows_ends_at_too():
 SOURCES = ['IMDb_Rating', 'TMDb_Rating', 'RottenTomatoes_Rating', 'RottenTomatoes_UserMeter',
            'MetaCritic_Rating', 'Trakt_Rating', 'Letterboxd_Rating', 'MDBList_Rating']
 
+KEPT = 'Window(Home).Property(nc.kept.{}.{{}})'
+
 
 def _ratings(episode):
     head = _head(episode)
@@ -211,7 +213,7 @@ def test_ratings_line_has_every_source_tmdb_helper_knows(episode):
     (tests/static/test_ratings_source.py)."""
     line = _ratings(episode)
     shown = [label for label, _, _ in _labels(line)]
-    prop = 'Window(Home).Property(nc.kept.5100.{})' if episode else TH
+    prop = KEPT.format('5100' if episode else 'info')
     order = []
     for source in SOURCES:
         hits = [i for i, label in enumerate(shown) if prop.format(source) in label]
@@ -222,7 +224,7 @@ def test_ratings_line_has_every_source_tmdb_helper_knows(episode):
 
 @pytest.mark.parametrize('episode, item', HEADS)
 def test_ratings_fall_back_to_kodis_own(episode, item):
-    prop = 'Window(Home).Property(nc.kept.5100.{})' if episode else TH
+    prop = KEPT.format('5100' if episode else 'info')
     line = _ratings(episode)
     for source, name in (('IMDb_Rating', 'imdb'), ('TMDb_Rating', 'themoviedb'), ('TMDb_Rating', 'tmdb')):
         own = _with(line, '$INFO[{}.Rating({})]'.format(item, name))
@@ -237,23 +239,10 @@ def test_ratings_fall_back_to_kodis_own(episode, item):
     assert '!String.IsEqual({}.Rating,0.0)'.format(item) in plain[0][1]
 
 
-def test_online_ratings_wait_for_tmdb_helper():
-    """IMDb, Rotten Tomatoes ... come from a second thread of TMDb Helper: until it is done the
-    properties still hold the ratings of the title before. (The episode head reads ratings the
-    service kept once TMDb Helper was done.)"""
-    line = _ratings(False)
-    for source in SOURCES:
-        if source == 'TMDb_Rating':
-            continue
-        for label, visible, _ in _labels(line):
-            if TH.format(source) in label:
-                assert 'String.IsEmpty(Window(Home).Property(TMDbHelper.IsUpdatingRatings))' in visible, source
-
-
 def test_movie_info_page_reads_tmdb_helper():
     """It used to hide the TMDb Helper rating (nc.none): library movies from Jellyfin showed none."""
     assert 'nc.none' not in (SKIN / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
-    _with(_ratings(False), TH.format('TMDb_Rating'))
+    _with(_ratings(False), KEPT.format('info').format('TMDb_Rating'))
 
 
 def test_ratings_line_hides_without_ratings():

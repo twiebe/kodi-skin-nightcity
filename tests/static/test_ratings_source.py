@@ -223,9 +223,17 @@ def test_heroes_read_the_ratings_kept_for_their_title(container, line):
     assert 'IsUpdatingRatings' not in _visible(hero)
 
 
-def test_info_page_still_reads_tmdb_helper():
+def test_info_page_reads_the_ratings_kept_for_its_title():
+    """TMDb Helper's own properties hold the title before until its lookup is done."""
     line = _control(navigation.load('DialogVideoInfo.xml'), '9046')
-    assert any('Window(Home).Property(TMDbHelper.ListItem.IMDb_Rating)' in label for label, _ in _labels(line))
+    seen = set()
+    for label, visible in _labels(line):
+        assert 'TMDbHelper.' not in label + visible, label
+        for source in SOURCES:
+            if 'Window(Home).Property(nc.kept.info.{})'.format(source) in label:
+                assert '$EXP[InfoKeptIsItem]' in visible, label
+                seen.add(source)
+    assert seen == set(SOURCES)
 
 
 def test_skin_leaves_the_widget_container_of_home_to_the_service():

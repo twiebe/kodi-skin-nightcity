@@ -2759,6 +2759,36 @@ def test_hero_tick_waits_for_tmdb_helper(monkeypatch):
         assert 'nc.kept.9000.dbid' not in home.props
 
 
+def test_hero_tick_keeps_the_ratings_of_an_info_page(monkeypatch):
+    """A page opens while TMDb Helper still has the title before: nothing shows until its lookup is
+    done. A title kept on Home shows on its page at once."""
+    page = {'ListItem.DBID': '11', 'ListItem.DBType': 'movie', 'ListItem.Label': 'Inception'}
+    home = _hero_env(monkeypatch, {HOME, nightcity.HERO_DIALOG, nightcity.INFO_PAGE}, page, TH_MATRIX)
+    kept = nightcity.HeroRatings()
+    kept.cache[M5] = _ratings(**MATRIX)
+    for now in (0.0, 1.0):
+        nightcity.hero_tick(kept, now)
+    assert not [name for name in home.props if name.startswith('nc.kept.')]
+    home.props.update({'TMDbHelper.ListItem.base_dbid': '11', 'TMDbHelper.ListItem.TMDb_Rating': '8.4'})
+    for now in (2.0, 2.01 + nightcity.HERO_STABLE):
+        nightcity.hero_tick(kept, now)
+    assert (home.props['nc.kept.info.dbid'], home.props['nc.kept.info.TMDb_Rating']) == ('11', '8.4')
+    __import__('sys').modules['xbmc'].labels.update({'ListItem.DBID': '5', 'ListItem.Label': 'The Matrix'})
+    nightcity.hero_tick(kept, 4.0)
+    assert (home.props['nc.kept.info.dbid'], home.props['nc.kept.info.TMDb_Rating']) == ('5', '8.2')
+
+
+def test_hero_tick_keeps_the_ratings_of_an_info_page_without_a_library_id(monkeypatch):
+    """A page of a TMDb Helper chain, over a window that is not Home."""
+    page = {'ListItem.DBType': 'movie', 'ListItem.Label': 'The Matrix', 'ListItem.Year': '1999'}
+    props = {k: v for k, v in TH_MATRIX.items() if not k.endswith(('base_dbid', 'WidgetContainer'))}
+    home = _hero_env(monkeypatch, {nightcity.INFO_PAGE}, page, props)
+    kept = nightcity.HeroRatings()
+    for now in (0.0, nightcity.HERO_STABLE):
+        nightcity.hero_tick(kept, now)
+    assert (home.props['nc.kept.info.label'], home.props['nc.kept.info.TMDb_Rating']) == ('The Matrix', '8.2')
+
+
 EPISODE_ITEM = {'Container(5100).ListItem.DBID': '806', 'Container(5100).ListItem.DBType': 'episode',
                 'Container(5100).ListItem.Label': "Cat's in the Bag...", 'Container(5100).ListItem.Season': '1',
                 'Container(5100).ListItem.Episode': '2'}
