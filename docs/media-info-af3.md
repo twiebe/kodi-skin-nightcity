@@ -206,6 +206,10 @@ does nothing off Home and the episode info page:
   the episode list (5100) when it opens for an episode and clears it on any other page (the
   property stays on the window from one page to the next). TMDb Helper then fetches the
   focused episode; the head follows the same episode.
+- **Any other info page.** TMDb Helper watches the page's own item; the service keeps its ratings
+  under `nc.kept.info.*` and the line reads those, like the heroes. Read straight from TMDb Helper
+  it showed the title before until the new lookup was done. Cost: about 1 s later for a title not
+  kept yet; one kept on Home shows at once.
 - **Keeping.** When TMDb Helper is done (`IsUpdating` and `IsUpdatingRatings` empty) and its
   item is the one on screen (`base_dbtype`, and `base_dbid` from
   `extras/tmdbhelper/baseitem.json`, or `base_label` for items without a library id), the

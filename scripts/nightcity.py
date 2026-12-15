@@ -4159,7 +4159,7 @@ def music_info(kind, dbid):
 # spotlight and rows; an
 # episode's info page points it at its episode list itself (DialogVideoInfo.xml, 5100). The
 # service keeps what TMDb Helper fetched per title for the session and shows the kept ratings of
-# the item on screen in nc.kept.<container>.*, which the ratings line reads: they stay once
+# the item on screen in nc.kept.<container>.* (any other info page: nc.kept.info.*), which the ratings line reads: they stay once
 # fetched, also when the spotlight or the list comes back to a title. While the hero follows a
 # row title (FollowHero, group 9302) the kept ratings of the focused card go to nc.kept.follow.*:
 # with an empty WidgetContainer TMDb Helper does not look at Home's items at all, so it is pointed
@@ -4198,6 +4198,9 @@ HERO_SHOWN = 'Control.IsVisible({})'
 HERO_TITLE_ONLY = 'Skin.HasSetting(nc.ratings.titleonly)'
 INFO_EPISODES = ('Window.IsActive(movieinformation) + '
                  'String.IsEqual(Window(movieinformation).Property(TMDbHelper.WidgetContainer),5100)')
+# any other title's page: its own item, kept under INFO_KEPT; a dialog over the page has another ListItem
+INFO_PAGE = 'Window.IsModalDialogTopmost(movieinformation)'
+INFO_KEPT = 'info'
 # the player: TMDb Helper sets TMDbHelper.Player.* for a movie or an episode once it has started;
 # kept for what plays (title and file, the file guards the line) in nc.kept.player.*
 PLAYER_VIDEO = 'Player.HasVideo'
@@ -4396,13 +4399,17 @@ def player_tick(kept, now):
 
 
 def hero_tick(kept, now):
-    """One look: on an episode's info page keep the ratings of the focused episode; on Home point
-    TMDb Helper at the hero, keep its ratings, show the kept ones."""
+    """One look: on an episode's info page keep the ratings of the focused episode, on any other
+    info page those of its title; on Home point TMDb Helper at the hero, keep its ratings, show the
+    kept ones."""
     import xbmc
     home = _home()
     if xbmc.getCondVisibility(INFO_EPISODES):
         _keep(kept, home, '5100', EPISODE_KEY, True, now)
         return
+    if xbmc.getCondVisibility(INFO_PAGE):
+        _keep(kept, home, INFO_KEPT, HERO_KEY if xbmc.getInfoLabel('ListItem.DBID') else CARD_KEY, True, now,
+              item='ListItem.')
     if not xbmc.getCondVisibility(HERO_ON_HOME):
         if home.getProperty('TMDbHelper.WidgetContainer'):
             home.clearProperty('TMDbHelper.WidgetContainer')
