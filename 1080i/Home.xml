@@ -310,6 +310,7 @@
             <param name="animate" value="!Player.HasVideo"/>
         </include>
         <include>QuickMenuPanel</include>
+        <include>ChainCover</include>
         <!-- while the script reopens an info page, after an episode's playback or as the first
              page of a chain that ended (back_to_start): only the backdrop once no video plays,
              so Home does not show in between -->

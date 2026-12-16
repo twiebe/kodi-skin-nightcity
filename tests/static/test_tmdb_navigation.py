@@ -463,15 +463,15 @@ def test_info_lists_start_once_per_page():
     for name in ('InfoPeoplePath', 'InfoPersonCreditsPath'):
         for cond, _ in _values(name):
             assert (LIVE in cond) == ('nc.info.tab' in cond), (name, cond)
-    # a page that closes with a fade (InfoWindowFade) unloads after it: never as a chain starts
-    # or runs, where the next page opens right after
+    # a page that closes with a fade (InfoWindowFade) unloads after it. In a chain TMDb Helper
+    # waits for that (Window.IsVisible, which holds while a window closes) before it opens the
+    # next page; the skin's own reopening of a first page stays without
     closes = [a for a in parse(SKIN / 'Includes_Info.xml').iter('animation')
               if 'WindowClose' in ((a.text or '') + (a.get('type') or ''))]
     assert closes
     expressions = {e.get('name'): e.text for e in parse(SKIN / 'Includes_Info.xml').iter('expression')}
     assert all(c.get('condition').startswith('$EXP[InfoFades]') for c in closes)
-    for chain in ('TMDbHelper.Instance', 'nc.chain.claim'):
-        assert 'String.IsEmpty(Window(Home).Property({}))'.format(chain) in expressions['InfoFades']
+    assert expressions['InfoFades'] == '!Player.HasVideo + String.IsEmpty(Window(Home).Property(nc.chain.reopen))'
     root = parse(SKIN / 'DialogVideoInfo.xml')
     onloads = [o.text for o in root.findall('onload')]
     live = onloads.index('SetProperty(nc.info.live,1,home)')
@@ -680,3 +680,35 @@ def test_info_page_over_the_video_is_decided_as_it_opens():
     # nothing else sets it: no page keeps the latch of another
     sets = [f.name for f in (ROOT / '1080i').glob('*.xml') if 'nc.info.video' in f.read_text()]
     assert sorted(sets) == ['DialogVideoInfo.xml', 'Includes_Base.xml', 'Includes_Info.xml']
+
+
+def _include(name):
+    return next(i for path in SKIN.glob('Includes*.xml') for i in parse(path).findall('include') if i.get('name') == name)
+
+
+def test_chain_pages_fade_over_their_backdrop():
+    """Between two pages of a chain TMDb Helper's window shows: it has the backdrop of the page
+    that closes and keeps it until the next one has faded in over it. No fadetime: the picture
+    would fade in from nothing as the window opens."""
+    image = next(c for c in _include('ChainBackground').iter('control') if c.get('id') == '1198')
+    assert image.findtext('texture') == '$INFO[Window(Home).Property(nc.chain.fanart)]'
+    assert image.find('fadetime') is None and image.find('visible') is None
+    root = parse(SKIN / 'DialogVideoInfo.xml')
+    loads = {o.get('condition'): o.text for o in root.findall('onload') if 'nc.chain.fanart' in o.text}
+    take = 'SetProperty(nc.chain.fanart,"$VAR[ChainFanart]",home)'
+    running = 'String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))'
+    assert loads == {running: take, '!' + running: 'AlarmClock(nc_chain_fanart,{},00:01,silent)'.format(take)}
+    assert 'CancelAlarm(nc_chain_fanart,silent)' in [o.text for o in root.findall('onunload')]
+
+
+def test_the_start_of_a_chain_does_not_show_home():
+    """The first page closes before TMDb Helper's window opens: the window under it shows only the
+    page's backdrop meanwhile. The cover ends with TMDb Helper's window, or with a chain that failed."""
+    clicks = [o.text for o in _include('ChainClick').iter('onclick')]
+    assert 'SetProperty(nc.chain.cover,1,home)' in clicks
+    assert 'ClearProperty(nc.chain.cover,home)' in [o.text for o in parse(SKIN / 'Custom_1190_TMDbHelper.xml').iter('onload')]
+    visible = _include('ChainCover').find('.//visible').text
+    for part in ('nc.chain.cover', 'nc.chain.claim', 'TMDbHelper.Instance'):
+        assert '!String.IsEmpty(Window(Home).Property({}))'.format(part) in visible
+    for name in ('Home.xml', 'Custom_1110_Library.xml'):
+        assert 'ChainCover' in [i.text for i in parse(SKIN / name).iter('include')], name

@@ -20,6 +20,7 @@
             <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + $PARAM[condition]">SetProperty(TMDbHelper.Path.To.Add,plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=$PARAM[type]&amp;tmdb_id=$PARAM[id],home)</onclick>
             <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim)) + $PARAM[condition]">RunScript(plugin.video.themoviedb.helper,add_tmdb=$PARAM[id],tmdb_type=$PARAM[type],call_auto=1190$PARAM[origin])</onclick>
             <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim)) + $PARAM[condition]">SetProperty(nc.chain.claim,1,home)</onclick>
+            <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim)) + $PARAM[condition]">SetProperty(nc.chain.cover,1,home)</onclick>
         </definition>
     </include>
 

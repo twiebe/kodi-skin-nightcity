@@ -198,10 +198,10 @@ def test_same_menu_on_home_and_as_dialog():
 
 def test_menu_on_home_over_the_page():
     """Drawn after the top line and the rows: over everything of Home but the backdrop that hides
-    Home while an episode's info page comes back."""
+    Home while an info page comes back."""
     root = load('Home.xml').find('controls')
     ids = [c.get('id') for c in root.findall('control')]
-    assert ids.index('9180') == len(ids) - 2
+    assert ids.index('9180') == len(ids) - 3  # and the one as a chain starts (ChainCover)
     assert ids.index('9190') < ids.index('9180')
 
 
