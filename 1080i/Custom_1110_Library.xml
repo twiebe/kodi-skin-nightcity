@@ -227,6 +227,7 @@
             <onback>NotifyAll(nightcity,lib_bar:cancel)</onback>
             <onback>5000</onback>
         </include>
+        <include>ChainCover</include>
         <!-- while the script reopens the first page of a chain that ended (back_to_start): only
              its backdrop, so the library does not show in between -->
         <control type="group">

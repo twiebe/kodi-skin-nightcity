@@ -12,6 +12,8 @@
          (ChainBackground); the dim holds on the way back to the player screen (nc.osd.dim,
          VideoFullScreen.xml 5098) -->
     <onload condition="Player.HasVideo">SetProperty(nc.osd.dim,1,home)</onload>
+    <!-- the cover over the window under the chain has done its work (ChainCover) -->
+    <onload>ClearProperty(nc.chain.cover,home)</onload>
     <controls>
         <include>ChainBackground</include>
     </controls>

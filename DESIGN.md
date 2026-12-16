@@ -443,8 +443,8 @@ the details fade and the credits come up at 629; nothing resizes or reflows on t
 without a poster keeps the head up top all along. `tests/static/test_info_poster.py` holds it.
 
 An info page (video or music) fades in over the page it was opened from and fades out to it,
-180 and 150 ms: a dialog lies over its window, so this is a crossfade. Not in a TMDb chain or as
-one starts, not over a video. The poster does not grow out of the spotlight's: the crossfade
+180 and 150 ms: a dialog lies over its window, so this is a crossfade. The pages of a TMDb chain fade
+the same way: the backdrop stands and crossfades, the content fades out and in. Not over a video. The poster does not grow out of the spotlight's: the crossfade
 alone felt better (owner 2026-12-10).
 
 On an album's page the tracks show 6 rows at a time (panel 5050, 380 high): the last ends at 1033, above

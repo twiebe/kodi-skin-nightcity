@@ -1362,6 +1362,12 @@
         <value condition="String.IsEqual(Window(Home).Property(nc.chain.from),library)">$LOCALIZE[31335]</value>
         <value>$LOCALIZE[31301]</value>
     </variable>
+    <!-- the page's backdrop for TMDb Helper's window under it (ChainBackground); a person has none -->
+    <variable name="ChainFanart">
+        <value condition="String.IsEqual(ListItem.Property(tmdb_type),person)"></value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value>$INFO[ListItem.Art(tvshow.fanart)]</value>
+    </variable>
     <!-- origin of a chain started from this page: the type TMDb Helper's manager knows it by -->
     <variable name="ChainOriginType">
         <value condition="!String.IsEmpty(ListItem.Property(tmdb_type))">$INFO[ListItem.Property(tmdb_type)]</value>

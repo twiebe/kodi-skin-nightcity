@@ -52,6 +52,12 @@
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + Window.IsActive(home)">SetProperty(nc.chain.from,home,home)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + Window.IsActive(1110)">SetProperty(nc.chain.from,library,home)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + !Window.IsActive(home) + !Window.IsActive(1110)">ClearProperty(nc.chain.from,home)</onload>
+    <!-- the backdrop TMDb Helper's window shows as this page fades out (ChainBackground). In a
+         chain that window lies under the page: a second later, as this page fades in over the
+         backdrop of the one before; not any more once the page closed -->
+    <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))">SetProperty(nc.chain.fanart,"$VAR[ChainFanart]",home)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))">AlarmClock(nc_chain_fanart,SetProperty(nc.chain.fanart,"$VAR[ChainFanart]",home),00:01,silent)</onload>
+    <onunload>CancelAlarm(nc_chain_fanart,silent)</onunload>
     <!-- this page, for a chain started from it: in the onclick of a list ListItem is the
          clicked item, not the page -->
     <onload>SetProperty(nc.chain.origin.type,$VAR[ChainOriginType],home)</onload>

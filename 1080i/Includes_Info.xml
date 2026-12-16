@@ -18,9 +18,10 @@
          poster): an info page fades in over the page it was opened from and fades out to it.
          Kodi draws a dialog over its window, so this is a crossfade; the backdrop is mostly the
          same picture on both. Closing a dialog runs its close animation before it unloads, so
-         nothing on the page changes while it fades (CLAUDE.md, Fades). Not between the pages of
-         a TMDb chain, which lie over TMDb Helper's window: its background would show between
-         them. Not over a playing video. A page replaced by script closes forced, without it. -->
+         nothing on the page changes while it fades (CLAUDE.md, Fades). Also between the pages of
+         a TMDb chain (owner 2026-12-16): one dialog cannot lie over itself, so a page fades out
+         to TMDb Helper's window, which has its backdrop (ChainBackground), and the next one
+         fades in over that. Not over a playing video. A page replaced by script closes forced, without it. -->
     <constant name="InfoOpenTime">180</constant>
     <constant name="InfoCloseTime">150</constant>
     <include name="InfoWindowFade">
@@ -247,12 +248,12 @@
          the credits (InfoPosterDown) brings it up to where the other pages have it, the credits
          under it. A page without a poster keeps that head all along. -->
     <expression name="InfoLowHead">$EXP[InfoOwnHead] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + !String.IsEmpty(ListItem.Art(poster))</expression>
-    <!-- an info page fades in and out (InfoWindowFade): not over a video, not in a chain nor as
-         one starts (nc.chain.claim: the page closes as TMDb Helper takes over, and the next page
-         must not load while this one still closes, test_info_lists_start_once_per_page), nor
+    <!-- an info page fades in and out (InfoWindowFade), in a chain too: TMDb Helper opens the
+         next page only once this one is gone (Window.IsVisible holds while a window closes), as
+         two pages must not load at once (test_info_lists_start_once_per_page). Not over a video, nor
          as the skin opens the first page of an ended chain again (nc.chain.reopen: it stands at
          once over the backdrop that covers Home meanwhile) -->
-    <expression name="InfoFades">!Player.HasVideo + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim)) + String.IsEmpty(Window(Home).Property(nc.chain.reopen))</expression>
+    <expression name="InfoFades">!Player.HasVideo + String.IsEmpty(Window(Home).Property(nc.chain.reopen))</expression>
     <!-- Back from a person to the credits it was opened from (owner 2026-12-10): the page opens
          in the credits state, drawn so from its first frame, without the zoom. Kodi sets the
          Conditional animations true at the window's start to their end at once; the focus is
