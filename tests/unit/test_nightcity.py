@@ -2238,7 +2238,7 @@ T7 = (('dbtype', 'tvshow'), ('dbid', '7'))
 
 
 def _ratings(**values):
-    return dict({s: '' for s in nightcity.HERO_SOURCES}, **values)
+    return dict({s: '' for s in nightcity.HERO_SOURCES + nightcity.DETAIL_SOURCES}, **values)
 
 
 def test_hero_ratings_keeps_ratings_that_stay_long_enough():
@@ -2325,7 +2325,8 @@ def test_episode_ratings_are_the_episodes_own():
     props = _ratings(TMDb_Rating='8.9', IMDb_Rating='9.0', RottenTomatoes_Rating='96', Trakt_Rating='8.7',
                      MetaCritic_Rating='85', MDBList_Rating='90', Top250='1')
     props['Rating'] = '8.523'
-    assert nightcity.episode_ratings(props) == _ratings(TMDb_Rating='8.5', IMDb_Rating='9.0', Trakt_Rating='8.7')
+    assert nightcity.episode_ratings(props) == {s: '' for s in nightcity.HERO_SOURCES} | dict(
+        TMDb_Rating='8.5', IMDb_Rating='9.0', Trakt_Rating='8.7')
     props['Rating'] = ''
     assert nightcity.episode_ratings(props)['TMDb_Rating'] == ''
 
@@ -2787,6 +2788,27 @@ def test_hero_tick_keeps_the_ratings_of_an_info_page_without_a_library_id(monkey
     for now in (0.0, nightcity.HERO_STABLE):
         nightcity.hero_tick(kept, now)
     assert (home.props['nc.kept.info.label'], home.props['nc.kept.info.TMDb_Rating']) == ('The Matrix', '8.2')
+
+
+def test_hero_tick_keeps_budget_and_box_office_of_an_info_page(monkeypatch):
+    """TMDb Helper names the new title before its lookup is done: the budget of the title before
+    never shows on the new page, the page's own once the lookup is done."""
+    page = {'ListItem.DBID': '11', 'ListItem.DBType': 'movie', 'ListItem.Label': 'Inception'}
+    before = dict(TH_MATRIX, **{'TMDbHelper.ListItem.Budget': '$63,000,000',
+                                'TMDbHelper.ListItem.Revenue': '$463,517,383'})
+    home = _hero_env(monkeypatch, {HOME, nightcity.HERO_DIALOG, nightcity.INFO_PAGE}, page, before)
+    kept = nightcity.HeroRatings()
+    home.props.update({'TMDbHelper.ListItem.base_dbid': '11', 'TMDbHelper.IsUpdating': 'True'})
+    for now in (0.0, 1.0):
+        nightcity.hero_tick(kept, now)
+    assert 'nc.kept.info.Budget' not in home.props
+    del home.props['TMDbHelper.IsUpdating']
+    home.props.update({'TMDbHelper.ListItem.Budget': '$160,000,000', 'TMDbHelper.ListItem.Revenue': '',
+                       'TMDbHelper.ListItem.TMDb_Rating': '8.4'})
+    for now in (2.0, 2.01 + nightcity.HERO_STABLE):
+        nightcity.hero_tick(kept, now)
+    assert home.props['nc.kept.info.Budget'] == '$160,000,000'
+    assert 'nc.kept.info.Revenue' not in home.props
 
 
 EPISODE_ITEM = {'Container(5100).ListItem.DBID': '806', 'Container(5100).ListItem.DBType': 'episode',
