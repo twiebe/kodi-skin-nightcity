@@ -539,13 +539,28 @@ def test_season_tabs_list_the_show_of_a_reopened_episode():
     for cid, name in (('5200', 'InfoSeasonsPath'), ('5100', 'InfoEpisodesPath')):
         assert _control('DialogVideoInfo.xml', cid).findtext('content') == '$VAR[{}]'.format(name)
         # no show id yet: no path, never videodb://tvshows/titles// (every show)
-        values = list(variables[name])
-        assert len(values) == 1 and values[0].get('condition') and '/$VAR[InfoShowDBID]/' in values[0].text, name
-    # nor before the tabs chose a season: titles/<show>// lists the season folder
-    assert '!String.IsEmpty(Container(5200).ListItem.Season)' in variables['InfoEpisodesPath'][0].get('condition')
+        for value in variables[name]:
+            assert value.get('condition') and '/$VAR[InfoShowDBID]/' in value.text, name
+            assert '!String.IsEmpty(ListItem.TvShowDBID) | !String.IsEmpty(Window(Home).Property(nc.info.show))' in value.get('condition'), name
+    # nor without a season: titles/<show>// lists the season folder
+    opened, tab = list(variables['InfoEpisodesPath'])
+    assert '!String.IsEmpty(ListItem.Season)' in opened.get('condition')
+    assert '!String.IsEmpty(Container(5200).ListItem.Season)' in tab.get('condition')
     assert [v.text for v in variables['InfoShowDBID']] == ['$INFO[ListItem.TvShowDBID]', '$INFO[Window(Home).Property(nc.info.show)]']
     assert not [v for v in variables.values() for x in v if 'titles/$INFO[ListItem.TvShowDBID]' in (x.text or '')]
     assert 'ClearProperty(nc.info.show,home)' in _onloads('DialogVideoInfo.xml')
+
+
+def test_episodes_list_the_opened_season_until_info_select_is_done():
+    """The row followed the tabs from the start: on the first tab (season 1) before info_select
+    chose the opened season, so a page of season 2 or 3 listed season 1 and its pictures first,
+    which kept a slow box from the pictures of the season it showed."""
+    opened, tab = list({v.get('name'): v for v in parse(SKIN / 'Variables.xml').iter('variable')}['InfoEpisodesPath'])
+    assert 'String.IsEmpty(Window(Home).Property(nc.info.ready))' in opened.get('condition')
+    assert '!String.IsEmpty(Window(Home).Property(nc.info.ready))' not in opened.get('condition')
+    assert 'String.IsEqual(ListItem.DBType,episode)' in opened.get('condition')
+    assert opened.text.endswith('/$INFO[ListItem.Season]/')
+    assert tab.text.endswith('/$INFO[Container(5200).ListItem.Season]/')
 
 
 def test_osd_chain_ends_back_on_the_person_left():
