@@ -1636,7 +1636,6 @@
                     <param name="down" value="$PARAM[down]"/>
                     <param name="waiting" value="$PARAM[waiting]"/>
                     <param name="shown" value="$PARAM[wait]"/>
-                    <param name="keep" value="$PARAM[keep]"/>
                 </include>
                 <!-- extra controls, e.g. tabs in the top line instead of the title -->
                 <nested/>
@@ -1645,12 +1644,13 @@
     </include>
 
     <!-- The card of a row without items yet (RowBox wait), in the place of the first: it says
-         the row is loading (waiting: the add-on has not started yet) or, for a custom row (keep),
-         that the folder gave nothing. It takes the focus, so a move onto a row that is still
-         loading lands on it, not on the next row, and the service hands the focus to the row's
-         cards once they are in (row_wait in scripts/nightcity.py); it stays while it has the
-         focus, a hidden focus would go to the page's default. OK does nothing: a custom row's
-         folder is changed in the skin settings only, not by chance from the page -->
+         the row is loading (waiting: the add-on has not started yet) or that nothing came. It
+         takes the focus, so a move onto a row that is still loading lands on it, not on the next
+         row, and the service hands the focus to the row's cards once they are in (row_wait in
+         scripts/nightcity.py); it stays while it has the focus, a hidden focus would go to the
+         page's default. A custom row (keep) stays with it, any other empty row hides once the
+         focus left. OK does nothing: a custom row's folder is changed in the skin settings only,
+         not by chance from the page -->
     <include name="RowLoadingCard">
         <param name="id"/>
         <param name="row"/>
@@ -1659,7 +1659,6 @@
         <param name="down"/>
         <param name="waiting"/>
         <param name="shown" default="true"/>
-        <param name="keep" default="false"/>
         <definition>
             <!-- the size of a card: the focus zoom centres on the group -->
             <control type="group">
@@ -1684,7 +1683,7 @@
                         <align>center</align>
                         <aligny>center</aligny>
                         <label>$LOCALIZE[31709]</label>
-                        <visible>[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating | Integer.IsGreater(Container($PARAM[loader]).NumItems,0) | ![$PARAM[keep]]</visible>
+                        <visible>[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating | Integer.IsGreater(Container($PARAM[loader]).NumItems,0)</visible>
                     </control>
                     <control type="textbox">
                         <left>16</left>
@@ -1696,7 +1695,7 @@
                         <align>center</align>
                         <aligny>center</aligny>
                         <label>$LOCALIZE[31710]</label>
-                        <visible>[$PARAM[keep]] + ![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)</visible>
+                        <visible>![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)</visible>
                     </control>
                 </include>
                 <control type="button" id="$PARAM[id]">
@@ -1708,7 +1707,7 @@
                     <onup>$PARAM[up]</onup>
                     <ondown>$PARAM[down]</ondown>
                     <onclick>noop</onclick>
-                    <onfocus>NotifyAll(nightcity,row_wait:$PARAM[id]:$PARAM[row]:$PARAM[loader]:$PARAM[keep])</onfocus>
+                    <onfocus>NotifyAll(nightcity,row_wait:$PARAM[id]:$PARAM[row])</onfocus>
                 </control>
             </control>
         </definition>

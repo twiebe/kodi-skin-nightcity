@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "Загрузка…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "У гэтай папцы нічога няма."
+msgid "Nothing here."
+msgstr "Тут нічога няма."
 
 msgctxt "#31711"
 msgid "Sort by"

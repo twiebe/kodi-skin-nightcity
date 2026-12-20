@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "Načítání…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "V této složce nic není."
+msgid "Nothing here."
+msgstr "Nic tu není."
 
 msgctxt "#31711"
 msgid "Sort by"

@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "Laden…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "Niets in deze map."
+msgid "Nothing here."
+msgstr "Niets hier."
 
 msgctxt "#31711"
 msgid "Sort by"

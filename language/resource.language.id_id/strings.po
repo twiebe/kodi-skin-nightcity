@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "Memuat…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "Tidak ada apa pun di folder ini."
+msgid "Nothing here."
+msgstr "Tidak ada apa pun di sini."
 
 msgctxt "#31711"
 msgid "Sort by"

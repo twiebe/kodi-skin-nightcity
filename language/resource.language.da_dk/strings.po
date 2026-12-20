@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "Indlæser…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "Intet i denne mappe."
+msgid "Nothing here."
+msgstr "Intet her."
 
 msgctxt "#31711"
 msgid "Sort by"

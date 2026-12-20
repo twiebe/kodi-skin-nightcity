@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "正在加载…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "此文件夹中没有内容。"
+msgid "Nothing here."
+msgstr "这里什么都没有。"
 
 msgctxt "#31711"
 msgid "Sort by"

@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "Laai tans…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "Niks in hierdie vouer nie."
+msgid "Nothing here."
+msgstr "Niks hier nie."
 
 msgctxt "#31711"
 msgid "Sort by"

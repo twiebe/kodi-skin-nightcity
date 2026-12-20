@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "Įkeliama…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "Šiame aplanke nieko nėra."
+msgid "Nothing here."
+msgstr "Čia nieko nėra."
 
 msgctxt "#31711"
 msgid "Sort by"

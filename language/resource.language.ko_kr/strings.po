@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "불러오는 중…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "이 폴더에 아무것도 없습니다."
+msgid "Nothing here."
+msgstr "여기에는 아무것도 없습니다."
 
 msgctxt "#31711"
 msgid "Sort by"
