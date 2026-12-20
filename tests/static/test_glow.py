@@ -382,8 +382,8 @@ def test_card_glow_as_strong_as_the_buttons():
 
 # MyVideoNav's poster panel 51: its cards keep their place on the screen, the panel reaches past
 # the glow of its focused card, zoomed (LookCardFocusZoom 106 about the card's centre; the glow
-# 24 px round the card): the last column's ran 28 px past the panel's right edge, cut off before
-# the box of title and plot. Per layout: item size, card size, card's place on the screen.
+# 24 px round the card): the last column's ran 28 px past the panel's right edge, where Kodi cut
+# it off. Per layout: item size, card size, card's place on the screen.
 POSTER_PANEL_CARDS = {
     None: ((228, 340), (200, 300), (64, 108)),
     'Container.Content(musicvideos)': ((456, 332), (400, 225), (68, 108)),
@@ -405,3 +405,15 @@ def test_poster_panel_shows_the_whole_glow():
         first_cx, last_cx, cy = x + cw / 2, x + (columns - 1) * iw + cw / 2, y + ch / 2
         assert left <= first_cx - half_w and last_cx + half_w <= left + width, condition
         assert top <= cy - half_h, condition
+
+
+def test_library_posters_show_the_whole_glow_under_the_title():
+    """The library's posters (Custom_1110_Library.xml 5000): the glow of the last column reached
+    28 px past the panel, cut off before the title and plot at 1431. The panel reaches under
+    them; its left and top stay, so the posters and the rows of its list stay where they were."""
+    panel = _container('Custom_1110_Library.xml', '5000')
+    left, top, width = (int(panel.findtext(k)) for k in ('left', 'top', 'width'))
+    assert (left, top) == (40, 84)
+    assert width // 228 == 6 and width // 1368 == 1
+    last_cx = left + 24 + 5 * 228 + 100
+    assert last_cx + 1.06 * 124 <= left + width

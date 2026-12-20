@@ -1636,6 +1636,7 @@
                     <param name="down" value="$PARAM[down]"/>
                     <param name="waiting" value="$PARAM[waiting]"/>
                     <param name="shown" value="$PARAM[wait]"/>
+                    <param name="keep" value="$PARAM[keep]"/>
                 </include>
                 <!-- extra controls, e.g. tabs in the top line instead of the title -->
                 <nested/>
@@ -1658,6 +1659,7 @@
         <param name="down"/>
         <param name="waiting"/>
         <param name="shown" default="true"/>
+        <param name="keep" default="false"/>
         <definition>
             <!-- the size of a card: the focus zoom centres on the group -->
             <control type="group">
@@ -1671,6 +1673,7 @@
                     <param name="focused" value="Control.HasFocus($PARAM[id])"/>
                     <!-- a group, not a list: Kodi focuses no layout here -->
                     <param name="zoom" value="Conditional"/>
+                    <param name="dimfocus" value="true"/>
                     <control type="textbox">
                         <left>16</left>
                         <top>16</top>
@@ -1681,7 +1684,7 @@
                         <align>center</align>
                         <aligny>center</aligny>
                         <label>$LOCALIZE[31709]</label>
-                        <visible>[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating | Integer.IsGreater(Container($PARAM[loader]).NumItems,0)</visible>
+                        <visible>[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating | Integer.IsGreater(Container($PARAM[loader]).NumItems,0) | ![$PARAM[keep]]</visible>
                     </control>
                     <control type="textbox">
                         <left>16</left>
@@ -1693,7 +1696,7 @@
                         <align>center</align>
                         <aligny>center</aligny>
                         <label>$LOCALIZE[31710]</label>
-                        <visible>![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)</visible>
+                        <visible>[$PARAM[keep]] + ![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)</visible>
                     </control>
                 </include>
                 <control type="button" id="$PARAM[id]">
@@ -1705,7 +1708,7 @@
                     <onup>$PARAM[up]</onup>
                     <ondown>$PARAM[down]</ondown>
                     <onclick>noop</onclick>
-                    <onfocus>NotifyAll(nightcity,row_wait:$PARAM[id]:$PARAM[row])</onfocus>
+                    <onfocus>NotifyAll(nightcity,row_wait:$PARAM[id]:$PARAM[row]:$PARAM[loader]:$PARAM[keep])</onfocus>
                 </control>
             </control>
         </definition>

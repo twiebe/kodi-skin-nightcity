@@ -71,8 +71,8 @@ def test_every_layout_carries_its_condition():
         assert len(waiting) == 0 and (waiting.get('width'), waiting.get('height')) == ('228', '340')
         assert (posters.get('width'), posters.get('height')) == ('228', '340')
         assert any(i.get('content') == 'CutCard' for i in posters.iter('include'))
-        # one row as wide as the panel: the panel makes one column of it
-        assert rows.get('width') == grid.findtext('width')
+        # one row as wide as the six columns of cards: the panel makes one column of it
+        assert rows.get('width') == str(6 * 228) and int(grid.findtext('width')) // int(rows.get('width')) == 1
         assert not [c for c in rows.iter('control') if c.get('type') == 'image' and 'Art(' in (c.findtext('texture') or '')]
     assert _expression('LibraryLayoutReady') == '!String.IsEmpty(Window(Home).Property(nc.lib.layout))'
     root = _root()

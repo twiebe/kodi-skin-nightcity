@@ -931,8 +931,9 @@ def test_empty_custom_row_keeps_its_place():
     card = next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include') if i.get('name') == 'RowLoadingCard')
     labels = {c.findtext('label'): c.findtext('visible') for c in card.iter('control') if c.get('type') == 'textbox'}
     # loading also while its focus waits for the row's own list, once the loader has items
-    assert labels == {'$LOCALIZE[31709]': '[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating | Integer.IsGreater(Container($PARAM[loader]).NumItems,0)',
-                      '$LOCALIZE[31710]': '![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)'}
+    # nothing in the folder: a custom row only, any other row hides (row_wait passes its focus on)
+    assert labels == {'$LOCALIZE[31709]': '[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating | Integer.IsGreater(Container($PARAM[loader]).NumItems,0) | ![$PARAM[keep]]',
+                      '$LOCALIZE[31710]': '[$PARAM[keep]] + ![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)'}
 
 
 def test_add_on_rows_start_by_order_and_keep_their_titles():

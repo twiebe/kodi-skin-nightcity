@@ -388,7 +388,8 @@ def test_a_plugin_list_of_movies_or_shows_has_the_rows_of_the_library():
 def test_the_rows_of_a_plugin_list_sit_where_the_library_has_them():
     """The list as wide as the library's grid and at its left edge, the poster beside it."""
     nav, lib = _nav_list(), next(c for c in _root().iter('control') if c.get('id') == '5000')
-    assert (nav.findtext('left'), nav.findtext('width')) == (lib.findtext('left'), lib.findtext('width'))
+    # the grid's six columns of cards (its rect reaches further, for the glow: test_glow.py)
+    assert (nav.findtext('left'), nav.findtext('width')) == (lib.findtext('left'), str(6 * 228))
     pane = next(c for c in _nav().iter('control') if c.get('type') == 'group' and (c.findtext('visible') or '').startswith('Control.IsVisible(50)'))
     assert int(nav.findtext('left')) + int(nav.findtext('width')) <= int(pane.findtext('left'))
 

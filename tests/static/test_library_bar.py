@@ -149,7 +149,9 @@ def test_the_column_is_wide_until_the_bar_has_the_focus():
     menu = controls['5100']
     left = int(menu.findtext('left')) + 10
     assert left - 1403 == 28  # the end of the last card
-    assert int(menu.findtext('left')) >= int(controls['5000'].findtext('left')) + int(controls['5000'].findtext('width'))
+    # right of the six columns of cards; the panel reaches 48 px further, under the column, for
+    # the glow of the last one (test_glow.py)
+    assert int(menu.findtext('left')) >= int(controls['5000'].findtext('left')) + 6 * 228
     assert left + nc.BAR_MENU_WIDE - 20 == 1898 - 28  # the rail
     assert int(menu.findtext('width')) == nc.BAR_MENU_WIDE
     assert left + nc.BAR_MENU_NARROW - 20 <= limit

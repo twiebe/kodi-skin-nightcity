@@ -249,6 +249,28 @@ def test_a_row_still_loading_takes_the_focus_then_hands_it_to_its_cards(addon, c
     assert info('Container(9204).ListItem.Label')['Container(9204).ListItem.Label'] == 'Neon pick 1'
 
 
+def test_a_dialog_over_a_loading_row_still_hands_the_focus_on(addon, clean):
+    """A modal dialog answers for its own focus: the wait ended with it, and the loading card
+    stayed over the row's cards once they were in."""
+    builtins('Skin.SetString(nc.home.slot5,custom)',
+             'Skin.SetString(nc.home.slot5.path,plugin://{}/?folder=slow)'.format(ADDON),
+             'Skin.SetString(nc.home.slot5.label,Slow picks)')
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+    wait_for('Container(9225).IsUpdating', timeout=20)
+    builtin('SetFocus(9215)')
+    wait_for('Control.HasFocus(92059)')
+    # a modal dialog that leaves the page's rows alone (the quick menu counts as leaving the page)
+    builtin('ActivateWindow(yesnodialog)')
+    wait_for('Window.IsVisible(yesnodialog)')
+    time.sleep(1)
+    builtin('Dialog.Close(yesnodialog)')
+    wait_for('!Window.IsVisible(yesnodialog)')
+    wait_for('Control.HasFocus(9205) + Integer.IsGreater(Container(9205).NumItems,0)', timeout=20)
+
+
 def pick_detail(heading, label):
     """In the select dialog with details headed HEADING, the entry LABEL."""
     wait_for('Window.IsActive(selectdialog) + String.IsEqual(Control.GetLabel(1),{})'.format(heading), timeout=15)

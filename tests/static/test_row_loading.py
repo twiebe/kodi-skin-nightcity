@@ -8,6 +8,7 @@ from navigation import load
 
 WAITING = re.compile(r'Integer\.IsGreater\(Container\((\d+)\)\.NumItems,0\)')
 PAGES = {'nc.home.slot4': 'custom', 'nc.home.slot4.path': 'plugin://x/'}
+CUSTOM = {'9204'}  # the custom rows of PAGES (keep): the other rows of Home are none
 
 
 def _rows(window):
@@ -37,7 +38,8 @@ def test_waiting_rows_have_a_loading_card_that_hands_the_focus_on():
         card = _card(group, row)
         cid, rid = row.get('id') + '9', row.get('id')
         assert card is not None, rid
-        assert [e.text for e in card.findall('onfocus')] == ['NotifyAll(nightcity,row_wait:{}:{})'.format(cid, rid)], rid
+        keep = 'true' if rid in CUSTOM else 'false'
+        assert [e.text for e in card.findall('onfocus')] == ['NotifyAll(nightcity,row_wait:{}:{}:{}:{})'.format(cid, rid, loader, keep)], rid
         assert [e.text for e in card.findall('onup')] == [e.text for e in row.findall('onup')], rid
         assert [e.text for e in card.findall('ondown')] == [e.text for e in row.findall('ondown')], rid
         # the row stays while its card has the focus, the card while it has it

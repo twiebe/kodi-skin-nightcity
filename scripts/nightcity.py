@@ -1397,17 +1397,32 @@ def osd_back(item, tab):
 
 # A row of Home that waits for its loader shows a loading card in its place while that loads
 # (RowLoadingCard in Includes_Home.xml): a move onto the row lands there, not on the next row.
-# Once the row's cards are in, the focus goes on to them; a move off the card ends the wait.
+# Once the row's cards are in, the focus goes on to them; a move off the card ends the wait. A
+# modal dialog over Home answers the conditions for itself (its own focus): the wait goes on
+# until it is gone. A row that came out empty hides once its card lets the focus go: it passes it
+# down, as a move over a hidden row does; a custom row (keep) stays, its card says why.
 ROW_READY = 'Control.IsVisible({row}) + Integer.IsGreater(Container({row}).NumItems,0)'
-ROW_WAIT = 120.0  # s a card waits for its row: an add-on row can take that long
+ROW_EMPTY = '!Container({loader}).IsUpdating + !Integer.IsGreater(Container({loader}).NumItems,0)'
+NO_DIALOG = '!System.HasActiveModalDialog'
+ROW_WAIT = 3600.0  # s: an add-on row can take long; the wait ends with the card's focus anyway
 
 
-def row_wait(card, row):
+def row_wait(card, row, loader, keep):
     import xbmc
+    focused = 'Control.HasFocus({})'.format(card)
     ready = ROW_READY.format(row=row)
-    _wait('!Control.HasFocus({}) | [{}]'.format(card, ready), timeout=ROW_WAIT)
-    if xbmc.getCondVisibility('Window.IsActive(home) + Control.HasFocus({}) + {}'.format(card, ready)):
-        xbmc.executebuiltin('SetFocus({})'.format(row))
+    ends = [ready] if keep == 'true' else [ready, ROW_EMPTY.format(loader=loader)]
+    while _wait('{} + [!{} | {}]'.format(NO_DIALOG, focused, ' | '.join('[{}]'.format(e) for e in ends)),
+                timeout=ROW_WAIT):
+        if xbmc.getCondVisibility('{} + !{}'.format(NO_DIALOG, focused)):
+            return
+        here = 'Window.IsActive(home) + {} + {} + '.format(NO_DIALOG, focused)
+        if xbmc.getCondVisibility(here + ready):
+            xbmc.executebuiltin('SetFocus({})'.format(row))
+            return
+        if keep != 'true' and xbmc.getCondVisibility(here + ROW_EMPTY.format(loader=loader)):
+            xbmc.executebuiltin('Action(Down)')
+            return
 
 
 def _focus(command):

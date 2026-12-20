@@ -1254,6 +1254,9 @@
              had been on before (its layout kept) came back at full size at once, its frame and
              glow with it. Conditional for a card outside a list (RowLoadingCard). -->
         <param name="zoom" default="Focus"/>
+        <!-- dimfocus: the card is the page's focus outside a list (RowLoadingCard): its glow and
+             frame dim under a dialog like any page focus. In a list the focus does not dim. -->
+        <param name="dimfocus" default="false"/>
         <definition>
             <control type="group">
                 <animation effect="zoom" end="LookCardFocusZoom" center="auto" time="LookCardFocusTime" condition="$PARAM[focused]">$PARAM[zoom]</animation>
@@ -1262,6 +1265,7 @@
                     <param name="glowwidth" value="$PARAM[glowwidth]"/>
                     <param name="glowheight" value="$PARAM[glowheight]"/>
                     <param name="focused" value="$PARAM[focused]"/>
+                    <param name="dimfocus" value="$PARAM[dimfocus]"/>
                 </include>
                 <include content="LookCardFrame">
                     <param name="width" value="$PARAM[width]"/>
@@ -1297,6 +1301,7 @@
                     <param name="width" value="$PARAM[width]"/>
                     <param name="height" value="$PARAM[height]"/>
                     <param name="focused" value="$PARAM[focused]"/>
+                    <param name="dimfocus" value="$PARAM[dimfocus]"/>
                     <param name="current" value="[$PARAM[current]] + ![$PARAM[focused]]"/>
                     <param name="unfocused" value="![$PARAM[focused]] + ![$PARAM[current]]"/>
                 </include>

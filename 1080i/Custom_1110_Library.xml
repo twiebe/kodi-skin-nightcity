@@ -24,7 +24,9 @@
             <pagecontrol>5900</pagecontrol>
             <left>40</left>
             <top>84</top>
-            <width>1368</width>
+            <!-- 48 px past the six columns (still six, still one of the list's rows): the zoomed glow
+                 of the last column reaches under the title, Kodi clips a panel's items at its rect -->
+            <width>1416</width>
             <height>996</height>
             <orientation>vertical</orientation>
             <scrolltime tween="quadratic">200</scrolltime>

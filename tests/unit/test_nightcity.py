@@ -4542,19 +4542,58 @@ def test_slot_option_of_a_default_slot_and_of_a_section_without_options(monkeypa
     assert picked == [] and fake.builtins == []
 
 
+
 ROW_READY = nightcity.ROW_READY.format(row='9501')
+NO_DIALOG = '!System.HasActiveModalDialog'
+ROW_EMPTY = nightcity.ROW_EMPTY.format(loader='9521')
+ROW_ENDS = '{} + [!Control.HasFocus(95019) | [{}] | [{}]]'.format(NO_DIALOG, ROW_READY, ROW_EMPTY)
 
 
 def test_row_wait_hands_the_focus_to_the_row_once_its_cards_are_in(monkeypatch):
-    fake = FakeXbmc({'!Control.HasFocus(95019) | [{}]'.format(ROW_READY),
-                     'Window.IsActive(home) + Control.HasFocus(95019) + {}'.format(ROW_READY)}, {})
+    fake = FakeXbmc({ROW_ENDS, 'Window.IsActive(home) + {} + Control.HasFocus(95019) + {}'.format(NO_DIALOG, ROW_READY)}, {})
     monkeypatch.setitem(sys.modules, 'xbmc', fake)
-    nightcity.row_wait('95019', '9501')
+    nightcity.row_wait('95019', '9501', '9521', 'false')
     assert fake.builtins == ['SetFocus(9501)']
 
 
 def test_row_wait_leaves_the_focus_where_the_user_moved_it(monkeypatch):
-    fake = FakeXbmc({'!Control.HasFocus(95019) | [{}]'.format(ROW_READY)}, {})
+    fake = FakeXbmc({ROW_ENDS, '{} + !Control.HasFocus(95019)'.format(NO_DIALOG)}, {})
     monkeypatch.setitem(sys.modules, 'xbmc', fake)
-    nightcity.row_wait('95019', '9501')
+    nightcity.row_wait('95019', '9501', '9521', 'false')
+    assert fake.builtins == []
+
+
+def test_row_wait_outlasts_a_dialog_over_home(monkeypatch):
+    """A modal dialog answers Control.HasFocus for itself: the wait went on as if the card had
+    lost the focus, and the card stayed over the row once it loaded."""
+    class Dialog(FakeXbmc):
+        polls = 0
+
+        def getCondVisibility(self, condition):
+            Dialog.polls += 1
+            if Dialog.polls > 3:  # the dialog closed
+                self.true |= {ROW_ENDS, 'Window.IsActive(home) + {} + Control.HasFocus(95019) + {}'.format(NO_DIALOG, ROW_READY)}
+            return super().getCondVisibility(condition)
+
+        class Monitor:
+            def waitForAbort(self, timeout):
+                return False
+
+    fake = Dialog(set(), {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.row_wait('95019', '9501', '9521', 'false')
+    assert fake.builtins == ['SetFocus(9501)']
+
+
+def test_an_empty_row_passes_the_focus_on(monkeypatch):
+    """A row that came out empty hides once its card lets the focus go: down to the next row, as
+    a move over a hidden row goes. A custom row keeps it: its card says the folder gave nothing."""
+    ends = {ROW_ENDS, 'Window.IsActive(home) + {} + Control.HasFocus(95019) + {}'.format(NO_DIALOG, ROW_EMPTY)}
+    fake = FakeXbmc(set(ends), {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.row_wait('95019', '9501', '9521', 'false')
+    assert fake.builtins == ['Action(Down)']
+    fake = FakeXbmc(set(ends), {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.row_wait('95019', '9501', '9521', 'true')
     assert fake.builtins == []
