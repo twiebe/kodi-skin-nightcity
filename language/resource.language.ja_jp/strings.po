@@ -1276,8 +1276,8 @@ msgid "Loading…"
 msgstr "読み込み中…"
 
 msgctxt "#31710"
-msgid "Nothing in this folder."
-msgstr "このフォルダーには何もありません。"
+msgid "Nothing here."
+msgstr "ここには何もありません。"
 
 msgctxt "#31711"
 msgid "Sort by"

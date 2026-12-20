@@ -274,6 +274,7 @@
         <param name="mask"/>
         <param name="focused"/>
         <param name="unfocused"/>
+        <param name="dimfocus" default="false"/>
         <definition>
             <control type="image">
                 <width>$PARAM[width]</width>
@@ -322,6 +323,7 @@
         <param name="glowwidth"/>
         <param name="glowheight"/>
         <param name="focused"/>
+        <param name="dimfocus" default="false"/>
         <definition>
             <control type="image">
                 <left>-24</left>
@@ -330,6 +332,8 @@
                 <height>$PARAM[glowheight]</height>
                 <texture border="40" colordiffuse="focus">ui/cut_glow.png</texture>
                 <visible>$PARAM[focused]</visible>
+                <!-- a card outside a list (RowLoadingCard): the page's focus, dimmed under a dialog -->
+                <include content="FocusDimFade"><param name="focused" value="$PARAM[dimfocus]"/></include>
             </control>
         </definition>
     </include>
@@ -347,6 +351,7 @@
                 <height>$PARAM[height]</height>
                 <texture border="16" colordiffuse="focus">ui/cut.png</texture>
                 <visible>$PARAM[focused]</visible>
+                <include content="FocusDimFade"><param name="focused" value="$PARAM[dimfocus]"/></include>
             </control>
             <!-- the current one (the episode the page is about): the focus frame without the glow -->
             <control type="image">
@@ -354,6 +359,8 @@
                 <height>$PARAM[height]</height>
                 <texture border="16" colordiffuse="focus">ui/cut.png</texture>
                 <visible>$PARAM[current]</visible>
+                <!-- hidden while the card has the focus: never the page's focus under a dialog -->
+                <include content="FocusDimFade"><param name="focused" value="[$PARAM[dimfocus]] + [$PARAM[focused]]"/></include>
             </control>
         </definition>
     </include>

@@ -4562,3 +4562,47 @@ def test_slot_option_of_a_default_slot_and_of_a_section_without_options(monkeypa
     fake, picked = _values_kodi(monkeypatch, {'Skin.String(nc.home.slot2)': 'nextup'}, pick=0)
     nightcity.COMMANDS['slot_option']('home', '2')
     assert picked == [] and fake.builtins == []
+
+
+
+
+ROW_READY = nightcity.ROW_READY.format(row='9501')
+NO_DIALOG = '!System.HasActiveModalDialog'
+ROW_ENDS = '{} + [!Control.HasFocus(95019) | [{}]]'.format(NO_DIALOG, ROW_READY)
+HAND_ON = 'Window.IsActive(home) + {} + Control.HasFocus(95019) + {}'.format(NO_DIALOG, ROW_READY)
+
+
+def test_row_wait_hands_the_focus_to_the_row_once_its_cards_are_in(monkeypatch):
+    fake = FakeXbmc({ROW_ENDS, HAND_ON}, {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.row_wait('95019', '9501')
+    assert fake.builtins == ['SetFocus(9501)']
+
+
+def test_row_wait_leaves_the_focus_where_the_user_moved_it(monkeypatch):
+    fake = FakeXbmc({ROW_ENDS, '{} + !Control.HasFocus(95019)'.format(NO_DIALOG)}, {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.row_wait('95019', '9501')
+    assert fake.builtins == []
+
+
+def test_row_wait_outlasts_a_dialog_over_home(monkeypatch):
+    """A modal dialog answers Control.HasFocus for itself: the wait went on as if the card had
+    lost the focus, and the card stayed over the row once it loaded."""
+    class Dialog(FakeXbmc):
+        polls = 0
+
+        def getCondVisibility(self, condition):
+            Dialog.polls += 1
+            if Dialog.polls > 3:  # the dialog closed
+                self.true |= {ROW_ENDS, HAND_ON}
+            return super().getCondVisibility(condition)
+
+        class Monitor:
+            def waitForAbort(self, timeout):
+                return False
+
+    fake = Dialog(set(), {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.row_wait('95019', '9501')
+    assert fake.builtins == ['SetFocus(9501)']

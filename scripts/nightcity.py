@@ -1395,6 +1395,28 @@ def osd_back(item, tab):
             _home().setProperty('nc.osd.back', str(index))
 
 
+# A row of Home that waits for its loader shows a loading card in its place while that loads
+# (RowLoadingCard in Includes_Home.xml): a move onto the row lands there, not on the next row.
+# Once the row's cards are in, the focus goes on to them; a move off the card ends the wait (a
+# row that came out empty says so on its card until then, and hides). A modal dialog over Home
+# answers the conditions for itself (its own focus): the wait goes on until it is gone.
+ROW_READY = 'Control.IsVisible({row}) + Integer.IsGreater(Container({row}).NumItems,0)'
+NO_DIALOG = '!System.HasActiveModalDialog'
+ROW_WAIT = 3600.0  # s: an add-on row can take long; the wait ends with the card's focus anyway
+
+
+def row_wait(card, row):
+    import xbmc
+    focused = 'Control.HasFocus({})'.format(card)
+    ready = ROW_READY.format(row=row)
+    while _wait('{} + [!{} | [{}]]'.format(NO_DIALOG, focused, ready), timeout=ROW_WAIT):
+        if xbmc.getCondVisibility('{} + !{}'.format(NO_DIALOG, focused)):
+            return
+        if xbmc.getCondVisibility('Window.IsActive(home) + {} + {} + {}'.format(NO_DIALOG, focused, ready)):
+            xbmc.executebuiltin('SetFocus({})'.format(row))
+            return
+
+
 def _focus(command):
     """Run a SetFocus only while the info page is still open: the waits above take up to
     seconds, and the same ids on the window below would take the focus off-screen."""
@@ -5372,7 +5394,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key,
             'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick,
             'rewind_language': rewind_language, 'spot_source': spot_source, 'spot_interval': spot_interval,
-            'slot_option': slot_option, 'lib_sort': lib_sort, 'video_sort': video_sort}
+            'slot_option': slot_option, 'row_wait': row_wait, 'lib_sort': lib_sort, 'video_sort': video_sort}
 
 
 # --- the skin service -------------------------------------------------------------------------

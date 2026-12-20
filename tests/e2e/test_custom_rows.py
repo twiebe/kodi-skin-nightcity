@@ -214,14 +214,14 @@ def test_empty_folder_keeps_its_row(addon, clean):
     builtin('ReplaceWindow(Home)')
     wait_for('Window.IsActive(home)')
     wait_for('Control.IsVisible(9214)')
-    wait_for('Control.IsVisible(9284)')
+    wait_for('Control.IsVisible(92049)')
     # the only add-on row starts a second after the page came up, then gives nothing
     wait_for('Skin.TimerIsRunning(nc_home_cs4) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_home_cs4),1)'
              ' + !Container(9224).IsUpdating', timeout=20)
     time.sleep(1)
     assert cond('Control.IsVisible(9214)')['Control.IsVisible(9214)']
     builtin('SetFocus(9214)')
-    wait_for('Control.HasFocus(9284)')
+    wait_for('Control.HasFocus(92049)')
     time.sleep(1)  # the page scrolls to the row
     screenshot('cr-empty')
     # OK changes nothing: the folder is changed in the skin settings only
@@ -229,6 +229,46 @@ def test_empty_folder_keeps_its_row(addon, clean):
     assert cond('Window.IsActive(home)')['Window.IsActive(home)']
     assert not cond('Window.IsActive(selectdialog)')['Window.IsActive(selectdialog)']
     assert skin('nc.home.slot4.path') == 'plugin://{}/?folder=empty'.format(ADDON)
+
+
+def test_a_row_still_loading_takes_the_focus_then_hands_it_to_its_cards(addon, clean):
+    """A move onto a row whose list waits for its loader went on to the next row: its loading card
+    takes the focus now, and the row's first card once the titles are in."""
+    builtins('Skin.SetString(nc.home.slot4,custom)',
+             'Skin.SetString(nc.home.slot4.path,plugin://{}/?folder=slow)'.format(ADDON),
+             'Skin.SetString(nc.home.slot4.label,Slow picks)')
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+    wait_for('Container(9224).IsUpdating', timeout=20)
+    builtin('SetFocus(9214)')
+    wait_for('Control.HasFocus(92049)')
+    assert cond('!Control.IsVisible(9204)')['!Control.IsVisible(9204)']
+    wait_for('Control.HasFocus(9204) + Integer.IsGreater(Container(9204).NumItems,0)', timeout=20)
+    assert info('Container(9204).ListItem.Label')['Container(9204).ListItem.Label'] == 'Neon pick 1'
+
+
+def test_a_dialog_over_a_loading_row_still_hands_the_focus_on(addon, clean):
+    """A modal dialog answers for its own focus: the wait ended with it, and the loading card
+    stayed over the row's cards once they were in."""
+    builtins('Skin.SetString(nc.home.slot5,custom)',
+             'Skin.SetString(nc.home.slot5.path,plugin://{}/?folder=slow)'.format(ADDON),
+             'Skin.SetString(nc.home.slot5.label,Slow picks)')
+    builtin('ActivateWindow(SkinSettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('ReplaceWindow(Home)')
+    wait_for('Window.IsActive(home)')
+    wait_for('Container(9225).IsUpdating', timeout=20)
+    builtin('SetFocus(9215)')
+    wait_for('Control.HasFocus(92059)')
+    # a modal dialog that leaves the page's rows alone (the quick menu counts as leaving the page)
+    builtin('ActivateWindow(yesnodialog)')
+    wait_for('Window.IsVisible(yesnodialog)')
+    time.sleep(1)
+    builtin('Dialog.Close(yesnodialog)')
+    wait_for('!Window.IsVisible(yesnodialog)')
+    wait_for('Control.HasFocus(9205) + Integer.IsGreater(Container(9205).NumItems,0)', timeout=20)
 
 
 def pick_detail(heading, label):

@@ -147,7 +147,8 @@ def test_row_box_waits_for_fresh_items():
     group = box.find('definition/control')
     # keep: a custom row stays with a card that says why it has no items
     assert group.findtext('visible') == ('[$PARAM[keep]] | [Integer.IsGreater(Container($PARAM[loader]).NumItems,0) + [$PARAM[fresh]]]'
-                                         ' | [Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)]')
+                                         ' | [Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)]'
+                                         ' | Control.HasFocus($PARAM[id]9)')
     row = next(c for c in group.iter('control') if c.get('id') == '$PARAM[id]')
     assert row.findtext('visible') == '!$PARAM[wait] | [Integer.IsGreater(Container($PARAM[loader]).NumItems,0) + [$PARAM[fresh]]]'
     fades = [a for a in row.findall('animation') if a.get('condition') == '![$PARAM[freshrow]]']
