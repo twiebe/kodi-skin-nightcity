@@ -228,10 +228,13 @@
             </control>
         </control>
         <control type="panel" id="51">
-            <left>40</left>
-            <top>84</top>
-            <width>1368</width>
-            <height>996</height>
+            <!-- 16 px left, 12 up and 48 right of the cards' room: the zoomed glow of a focused card
+                 stays inside (Kodi clips a panel's items at its rect), reaching under the box of
+                 title and plot; the layouts draw their cards as far further in -->
+            <left>24</left>
+            <top>72</top>
+            <width>1416</width>
+            <height>1008</height>
             <viewtype label="31042">icon</viewtype>
             <pagecontrol>5900</pagecontrol>
             <onright>NotifyAll(nightcity,video_bar:prepare)</onright>
@@ -247,8 +250,8 @@
             <!-- music videos: 16:9 cards with the artist under the title, three to a row -->
             <itemlayout width="456" height="332" condition="Container.Content(musicvideos)">
                 <control type="group">
-                    <left>28</left>
-                    <top>24</top>
+                    <left>44</left>
+                    <top>36</top>
                     <include content="MusicVideoCard">
                         <param name="image" value="$VAR[MusicVideoArt]"/>
                         <param name="dim" value="Control.HasFocus(51)"/>
@@ -257,8 +260,8 @@
             </itemlayout>
             <focusedlayout width="456" height="332" condition="Container.Content(musicvideos)">
                 <control type="group">
-                    <left>28</left>
-                    <top>24</top>
+                    <left>44</left>
+                    <top>36</top>
                     <include content="MusicVideoCard">
                         <param name="image" value="$VAR[MusicVideoArt]"/>
                         <param name="focused" value="Control.HasFocus(51)"/>
@@ -267,8 +270,8 @@
             </focusedlayout>
             <itemlayout width="228" height="340">
                 <control type="group">
-                    <left>24</left>
-                    <top>24</top>
+                    <left>40</left>
+                    <top>36</top>
                     <include content="CutCard">
                         <param name="image" value="$VAR[CardArt]"/>
                         <param name="dim" value="Control.HasFocus(51)"/>
@@ -278,8 +281,8 @@
             </itemlayout>
             <focusedlayout width="228" height="340">
                 <control type="group">
-                    <left>24</left>
-                    <top>24</top>
+                    <left>40</left>
+                    <top>36</top>
                     <include content="CutCard">
                         <param name="image" value="$VAR[CardArt]"/>
                         <param name="focused" value="Control.HasFocus(51)"/>
