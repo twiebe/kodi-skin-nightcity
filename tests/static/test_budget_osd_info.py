@@ -17,13 +17,13 @@ def _details():
 
 def test_budget_and_box_office_after_the_age_rating():
     """TMDb Helper has both, formatted ($63,000,000): a TMDb page carries them on its item, for a
-    library movie its service has them for the page (TMDbHelper.ListItem.*, as the ratings line).
+    library movie the skin's service keeps them for the page (nc.kept.info.*, as the ratings line).
     Shown only with a value other than $0."""
     rows = _details()
     keys = [r['key'] for r in rows]
     assert keys[:5] == ['$LOCALIZE[31126]', '$LOCALIZE[31127]', '$LOCALIZE[31128]', '$LOCALIZE[31129]', '$LOCALIZE[31136]']
-    for key, prop, service in (('$LOCALIZE[31471]', 'ListItem.Property(budget)', 'Window(Home).Property(TMDbHelper.ListItem.Budget)'),
-                               ('$LOCALIZE[31472]', 'ListItem.Property(revenue)', 'Window(Home).Property(TMDbHelper.ListItem.Revenue)')):
+    for key, prop, service in (('$LOCALIZE[31471]', 'ListItem.Property(budget)', 'Window(Home).Property(nc.kept.info.Budget)'),
+                               ('$LOCALIZE[31472]', 'ListItem.Property(revenue)', 'Window(Home).Property(nc.kept.info.Revenue)')):
         own, theirs = [r for r in rows if r['key'] == key]
         assert own['value'] == prop and theirs['value'] == service, key
         assert own['visible'] == '!String.IsEmpty({0}) + {1}'.format(prop, NOT_ZERO.format(prop)), key
@@ -48,12 +48,11 @@ def test_no_info_button_in_the_player():
 
 
 def test_service_values_only_for_the_page_they_belong_to():
-    """TMDb Helper's service follows the page a moment late: going from one film to the next its
-    values were the film's before for a while. They show once they belong to the page: its
-    library id (TMDbHelper.ListItem.base_dbid), or its title without one."""
+    """TMDb Helper's base_dbid and base_label follow the page before its lookup is done: read
+    straight from TMDb Helper, going from one film to the next its budget and box office were the
+    film's before for a while. The page reads what the service kept for its own title."""
     rows = _details()
-    guard = ('[[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)]'
-             ' | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]]')
     for row in rows:
-        if 'TMDbHelper.ListItem' in row['value']:
-            assert row['visible'].endswith(' + ' + guard), row['key']
+        assert 'TMDbHelper' not in row['value'] + row.get('visible', ''), row['key']
+        if 'nc.kept.info' in row['value']:
+            assert row['visible'].endswith(' + $EXP[InfoKeptIsItem]'), row['key']

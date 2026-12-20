@@ -4169,6 +4169,8 @@ def music_info(kind, dbid):
 
 HERO_SOURCES = ('IMDb_Rating', 'Top250', 'TMDb_Rating', 'RottenTomatoes_Rating', 'RottenTomatoes_UserMeter',
                 'MetaCritic_Rating', 'Trakt_Rating', 'Letterboxd_Rating', 'MDBList_Rating')
+# kept with the ratings: a movie page's budget and box office (DialogVideoInfo.xml)
+DETAIL_SOURCES = ('Budget', 'Revenue')
 # for an episode TMDb Helper gives these for the episode itself, the others are the show's
 EPISODE_SOURCES = ('IMDb_Rating', 'Trakt_Rating')
 HERO_STABLE = 0.8  # s TMDb Helper's ratings stay before they count: they lag behind its title
@@ -4264,7 +4266,7 @@ class HeroRatings:
             now = dict(now, **{guard: ''})
         names = [n for n, _ in key or ()]
         names = [n for n, _ in old_key or () if n not in names] + names
-        for name in HERO_SOURCES + tuple(names):
+        for name in HERO_SOURCES + DETAIL_SOURCES + tuple(names):
             if want.get(name, '') != now.get(name, ''):
                 out.append((name, want.get(name, '')))
         self.shown[container] = (key if want else None, {k: v for k, v in want.items() if v})
@@ -4291,9 +4293,9 @@ def _keep(kept, home, container, fields, watched, now, item=None):
             not home.getProperty('TMDbHelper.IsUpdatingRatings') and \
             home.getProperty('TMDbHelper.ListItem.base_dbtype') == dbtype and \
             _hero_same_title(home, xbmc.getInfoLabel(item + 'DBID'), xbmc.getInfoLabel(item + 'Label')):
-        props = {s: home.getProperty('TMDbHelper.ListItem.' + s) for s in HERO_SOURCES + ('Rating',)}
+        props = {s: home.getProperty('TMDbHelper.ListItem.' + s) for s in HERO_SOURCES + DETAIL_SOURCES + ('Rating',)}
         kept.seen(key, episode_ratings(props) if dbtype == 'episode' else
-                  {s: props[s] for s in HERO_SOURCES}, now)
+                  {s: props[s] for s in HERO_SOURCES + DETAIL_SOURCES}, now)
     else:
         kept.seen(None, None, now)
     _publish(home, kept.changes(container, key))
@@ -4314,7 +4316,7 @@ def _helper_busy(home):
 def _drop_helper_ratings(home):
     """TMDb Helper changes base_* with the title, its ratings only when the new ones arrive, and
     never when the cursor left before that: what stands there then is the title before's."""
-    for source in HERO_SOURCES:
+    for source in HERO_SOURCES + DETAIL_SOURCES:
         home.clearProperty('TMDbHelper.ListItem.' + source)
 
 

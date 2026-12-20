@@ -265,9 +265,6 @@
     <expression name="InfoPosterDown">$EXP[InfoLowHead] + [ControlGroup(5400).HasFocus | $EXP[InfoPosterReturn] | [!ControlGroup(9000).HasFocus + !String.IsEmpty(Window(Home).Property(nc.info.down))]]</expression>
     <expression name="InfoStarringTmdb">$EXP[TmdbFresh5500] + !Container(5500).IsUpdating + Integer.IsGreater(Container(5500).NumItems,0) + !String.IsEqual(Window(Home).Property(nc.info.tab),crew)</expression>
     <expression name="InfoStarringShown">Integer.IsGreater(Container(50).NumItems,0) | $EXP[InfoStarringTmdb]</expression>
-    <!-- TMDb Helper's service describes the page's item: a library movie by its id, else by its
-         title (it follows a moment late) -->
-    <expression name="InfoTmdbServiceItem">[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)] | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]</expression>
     <!-- the ratings the service keeps for a page (scripts/nightcity.py hero_tick) are its item's -->
     <expression name="InfoKeptIsItem">[[!String.IsEmpty(Window(Home).Property(nc.kept.info.dbid)) + Integer.IsEqual(ListItem.DBID,Window(Home).Property(nc.kept.info.dbid))] | [String.IsEmpty(ListItem.DBID) + !String.IsEmpty(Window(Home).Property(nc.kept.info.label)) + String.IsEqual(ListItem.Label,Window(Home).Property(nc.kept.info.label)) + String.IsEqual(ListItem.Year,Window(Home).Property(nc.kept.info.year))]] + String.IsEqual(ListItem.DBType,Window(Home).Property(nc.kept.info.dbtype))</expression>
     <expression name="InfoOwnItem">String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.DBID) + Integer.IsGreater(Container(9003).NumItems,0)</expression>

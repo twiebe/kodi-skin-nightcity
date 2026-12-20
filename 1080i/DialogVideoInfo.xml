@@ -373,9 +373,9 @@
                     <param name="visible" value="$EXP[KodiPiers] + !String.IsEmpty(ListItem.ParentalRatingIcon)"/>
                 </include>
                 <!-- budget and box office from TMDb Helper ($63,000,000): a TMDb page carries them on
-                     its item, for a library movie its service has them, once they belong to the
-                     page (it follows a moment late: its library id, else its title); not when TMDb
-                     has none ($0) -->
+                     its item, for a library movie the skin's service keeps them with the ratings
+                     (TMDb Helper's own are the title before's until its lookup is done); not when
+                     TMDb has none ($0) -->
                 <include content="InfoDetail">
                     <param name="key" value="$LOCALIZE[31471]"/>
                     <param name="value" value="ListItem.Property(budget)"/>
@@ -383,8 +383,8 @@
                 </include>
                 <include content="InfoDetail">
                     <param name="key" value="$LOCALIZE[31471]"/>
-                    <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Budget)"/>
-                    <param name="visible" value="String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0) + [[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)] | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]]"/>
+                    <param name="value" value="Window(Home).Property(nc.kept.info.Budget)"/>
+                    <param name="visible" value="String.IsEmpty(ListItem.Property(budget)) + !String.IsEmpty(Window(Home).Property(nc.kept.info.Budget)) + !String.IsEqual(Window(Home).Property(nc.kept.info.Budget),$0) + $EXP[InfoKeptIsItem]"/>
                 </include>
                 <include content="InfoDetail">
                     <param name="key" value="$LOCALIZE[31472]"/>
@@ -393,8 +393,8 @@
                 </include>
                 <include content="InfoDetail">
                     <param name="key" value="$LOCALIZE[31472]"/>
-                    <param name="value" value="Window(Home).Property(TMDbHelper.ListItem.Revenue)"/>
-                    <param name="visible" value="String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Revenue),$0) + [[Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbid),ListItem.DBID)] | [String.IsEmpty(ListItem.DBID) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_label),ListItem.Label)]]"/>
+                    <param name="value" value="Window(Home).Property(nc.kept.info.Revenue)"/>
+                    <param name="visible" value="String.IsEmpty(ListItem.Property(revenue)) + !String.IsEmpty(Window(Home).Property(nc.kept.info.Revenue)) + !String.IsEqual(Window(Home).Property(nc.kept.info.Revenue),$0) + $EXP[InfoKeptIsItem]"/>
                 </include>
                 <!-- under the details: Starring, the first three of the cast one a line -->
                 <control type="group">

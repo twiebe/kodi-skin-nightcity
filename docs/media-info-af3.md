@@ -206,7 +206,7 @@ does nothing off Home and the episode info page:
   the episode list (5100) when it opens for an episode and clears it on any other page (the
   property stays on the window from one page to the next). TMDb Helper then fetches the
   focused episode; the head follows the same episode.
-- **Any other info page.** TMDb Helper watches the page's own item; the service keeps its ratings
+- **Any other info page.** TMDb Helper watches the page's own item; the service keeps its ratings, budget and box office
   under `nc.kept.info.*` and the line reads those, like the heroes. Read straight from TMDb Helper
   it showed the title before until the new lookup was done. Cost: about 1 s later for a title not
   kept yet; one kept on Home shows at once.
