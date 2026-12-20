@@ -1336,8 +1336,11 @@
         <value condition="!String.IsEmpty(ListItem.TvShowDBID) | !String.IsEmpty(Window(Home).Property(nc.info.show))">videodb://tvshows/titles/$VAR[InfoShowDBID]/</value>
     </variable>
     <!-- no path before the season tabs chose a season: videodb://tvshows/titles/<show>// lists
-         the season folder, a card in the episode row that info_select took for the episodes -->
+         the season folder, a card in the episode row that info_select took for the episodes.
+         Until info_select is done the season of the opened episode: the tabs start on the first,
+         and the row listed season 1 and its pictures before the page's own season. -->
     <variable name="InfoEpisodesPath">
+        <value condition="[!String.IsEmpty(ListItem.TvShowDBID) | !String.IsEmpty(Window(Home).Property(nc.info.show))] + String.IsEmpty(Window(Home).Property(nc.info.ready)) + String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Season)">videodb://tvshows/titles/$VAR[InfoShowDBID]/$INFO[ListItem.Season]/</value>
         <value condition="[!String.IsEmpty(ListItem.TvShowDBID) | !String.IsEmpty(Window(Home).Property(nc.info.show))] + !String.IsEmpty(Container(5200).ListItem.Season)">videodb://tvshows/titles/$VAR[InfoShowDBID]/$INFO[Container(5200).ListItem.Season]/</value>
     </variable>
     <variable name="InfoItemPath">

@@ -192,3 +192,21 @@ def test_slow_seasons_still_open_on_the_episode(season_order):
     wait_for('Integer.IsGreater(Container(5100).NumItems,0)', timeout=15)
     time.sleep(1)
     assert _page() == ('10', '10', '3', '3', '5')
+
+
+def test_the_row_lists_the_opened_season_before_the_tabs(season_order):
+    """The row followed the tabs from the start: on their first tab before info_select chose the
+    opened season, so a page of season 10 listed season 1 and its pictures first. Slow tabs
+    from a new session (a running Kodi lists the seasons from what it read before)."""
+    _slow_seasons(season_order)
+    kdev('restart')
+    kdev('wait')
+    _wait_for_service()
+    wait_for('Window.IsActive(home)', timeout=15)
+    _open(season_order)
+    wait_for('Integer.IsGreater(Container(5100).NumItems,0)', timeout=SLOW_FOR / 2)
+    assert info('Container(5200).NumItems')['Container(5200).NumItems'] == '0'
+    assert _absolute(5100, 'Season', 1) == ['10']
+    _ready()
+    time.sleep(1)
+    assert _page() == ('10', '10', '3', '3', '5')
