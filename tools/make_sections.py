@@ -271,12 +271,8 @@ def slot_include(page):
             params += [param(name, value) for name, value in zip(('sortby', 'sortorder', 'limit'), row['sort'])]
         nested = []
         if row.get('keep'):
-            # shown without items too, with a card that says why
-            params.append(param('keep', 'true'))
-            nested = ['<include content="CustomRowEmpty">',
-                      '    ' + param('id', base + '8$PARAM[n]'), '    ' + param('loader', loader),
-                      '    ' + param('up', '$PARAM[up]'), '    ' + param('down', '$PARAM[down]'),
-                      '    ' + param('waiting', '$PARAM[customwait]'), '</include>']
+            # shown without items too, its loading card says why (RowLoadingCard)
+            params += [param('keep', 'true'), param('waiting', '$PARAM[customwait]')]
         if row.get('genres'):
             db, prop, label, pick = GENRES[row['genres']]
             params += [param('sortby', 'dateadded'),

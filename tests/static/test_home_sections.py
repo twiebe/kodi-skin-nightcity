@@ -475,7 +475,8 @@ def combos():
 LOADERS = {'9000', '9001', '9002', '9003', '9721', '9722', '9723', '9724', '9725', '9005'} | \
           {'{}{}{}'.format(b, kind, n) for b in PAGES.values() for kind in (2, 7) for n in range(1, 13)} | \
           {'9290', '9490', '9590', '9890', '9990'} | \
-          {'{}8{}'.format(b, n) for b in PAGES.values() for n in range(1, 13)}  # row counters; the card of an empty custom row, reached once its list is empty
+          {'{}0{}9'.format(b, n) for b in PAGES.values() for n in range(1, 13)} | \
+          {'970{}9'.format(n) for n in range(1, 6)}  # row counters; a row's loading card (RowLoadingCard), reached while its list waits
 # reached by Back in the quick menu only, a numeric target that passes the focus on
 STAND_INS = {'9189'}
 
@@ -926,10 +927,12 @@ def test_empty_custom_row_keeps_its_place():
     assert 'folder_pick_slot' not in text
     assert '<param name="customwait" value="String.StartsWith(Skin.String(nc.home.slot6.path),plugin://) + ' \
         '!$EXP[CustomStart_home_6] + !$EXP[CustomKept_home_6]"/>' in text
-    card = next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include') if i.get('name') == 'CustomRowEmpty')
+    assert '<param name="waiting" value="$PARAM[customwait]"/>' in text
+    card = next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include') if i.get('name') == 'RowLoadingCard')
     labels = {c.findtext('label'): c.findtext('visible') for c in card.iter('control') if c.get('type') == 'textbox'}
-    assert labels == {'$LOCALIZE[31709]': '[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating',
-                      '$LOCALIZE[31710]': '![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating'}
+    # loading also while its focus waits for the row's own list, once the loader has items
+    assert labels == {'$LOCALIZE[31709]': '[$PARAM[waiting]] | Container($PARAM[loader]).IsUpdating | Integer.IsGreater(Container($PARAM[loader]).NumItems,0)',
+                      '$LOCALIZE[31710]': '![$PARAM[waiting]] + !Container($PARAM[loader]).IsUpdating + !Integer.IsGreater(Container($PARAM[loader]).NumItems,0)'}
 
 
 def test_add_on_rows_start_by_order_and_keep_their_titles():

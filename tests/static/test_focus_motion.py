@@ -18,7 +18,7 @@ def test_card_zoom_runs_on_each_focus_of_a_list_card():
     zooms = re.findall(r'<animation effect="zoom"[^>]*>([^<]*)</animation>', card)
     assert zooms == ['$PARAM[zoom]', '$PARAM[zoom]'], zooms
     # a card outside a list: Kodi focuses no layout there
-    empty = _include('CustomRowEmpty', 'Includes_Home.xml')
+    empty = _include('RowLoadingCard', 'Includes_Home.xml')
     assert re.search(r'<include content="CutCard">.*?<param name="zoom" value="Conditional"/>', empty, re.S)
 
 

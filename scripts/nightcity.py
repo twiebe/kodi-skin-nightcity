@@ -1395,6 +1395,21 @@ def osd_back(item, tab):
             _home().setProperty('nc.osd.back', str(index))
 
 
+# A row of Home that waits for its loader shows a loading card in its place while that loads
+# (RowLoadingCard in Includes_Home.xml): a move onto the row lands there, not on the next row.
+# Once the row's cards are in, the focus goes on to them; a move off the card ends the wait.
+ROW_READY = 'Control.IsVisible({row}) + Integer.IsGreater(Container({row}).NumItems,0)'
+ROW_WAIT = 120.0  # s a card waits for its row: an add-on row can take that long
+
+
+def row_wait(card, row):
+    import xbmc
+    ready = ROW_READY.format(row=row)
+    _wait('!Control.HasFocus({}) | [{}]'.format(card, ready), timeout=ROW_WAIT)
+    if xbmc.getCondVisibility('Window.IsActive(home) + Control.HasFocus({}) + {}'.format(card, ready)):
+        xbmc.executebuiltin('SetFocus({})'.format(row))
+
+
 def _focus(command):
     """Run a SetFocus only while the info page is still open: the waits above take up to
     seconds, and the same ids on the window below would take the focus off-screen."""
@@ -5370,7 +5385,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key,
             'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick,
             'rewind_language': rewind_language, 'spot_source': spot_source, 'spot_interval': spot_interval,
-            'slot_option': slot_option, 'lib_sort': lib_sort, 'video_sort': video_sort}
+            'slot_option': slot_option, 'row_wait': row_wait, 'lib_sort': lib_sort, 'video_sort': video_sort}
 
 
 # --- the skin service -------------------------------------------------------------------------

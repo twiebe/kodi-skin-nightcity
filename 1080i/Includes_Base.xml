@@ -1252,7 +1252,7 @@
              anew each time the list moves onto it. A Conditional zoom only runs when its condition
              turns true: Control.HasFocus(list) stays true while the list moves, so a card the list
              had been on before (its layout kept) came back at full size at once, its frame and
-             glow with it. Conditional for a card outside a list (CustomRowEmpty). -->
+             glow with it. Conditional for a card outside a list (RowLoadingCard). -->
         <param name="zoom" default="Focus"/>
         <definition>
             <control type="group">

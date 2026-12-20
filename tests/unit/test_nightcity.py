@@ -4540,3 +4540,21 @@ def test_slot_option_of_a_default_slot_and_of_a_section_without_options(monkeypa
     fake, picked = _values_kodi(monkeypatch, {'Skin.String(nc.home.slot2)': 'nextup'}, pick=0)
     nightcity.COMMANDS['slot_option']('home', '2')
     assert picked == [] and fake.builtins == []
+
+
+ROW_READY = nightcity.ROW_READY.format(row='9501')
+
+
+def test_row_wait_hands_the_focus_to_the_row_once_its_cards_are_in(monkeypatch):
+    fake = FakeXbmc({'!Control.HasFocus(95019) | [{}]'.format(ROW_READY),
+                     'Window.IsActive(home) + Control.HasFocus(95019) + {}'.format(ROW_READY)}, {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.row_wait('95019', '9501')
+    assert fake.builtins == ['SetFocus(9501)']
+
+
+def test_row_wait_leaves_the_focus_where_the_user_moved_it(monkeypatch):
+    fake = FakeXbmc({'!Control.HasFocus(95019) | [{}]'.format(ROW_READY)}, {})
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    nightcity.row_wait('95019', '9501')
+    assert fake.builtins == []

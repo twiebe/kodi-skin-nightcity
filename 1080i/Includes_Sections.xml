@@ -384,13 +384,7 @@
                 <param name="sortorder" value="$INFO[Skin.String(nc.home.slot$PARAM[n].order)]"/>
                 <param name="limit" value="$INFO[Skin.String(nc.home.slot$PARAM[n].limit)]"/>
                 <param name="keep" value="true"/>
-                <include content="CustomRowEmpty">
-                    <param name="id" value="928$PARAM[n]"/>
-                    <param name="loader" value="922$PARAM[n]"/>
-                    <param name="up" value="$PARAM[up]"/>
-                    <param name="down" value="$PARAM[down]"/>
-                    <param name="waiting" value="$PARAM[customwait]"/>
-                </include>
+                <param name="waiting" value="$PARAM[customwait]"/>
             </include>
             <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_custom]]] + String.IsEqual(Skin.String(nc.home.slot$PARAM[n].style),wide)">
                 <param name="id" value="920$PARAM[n]"/>
@@ -413,13 +407,7 @@
                 <param name="sortorder" value="$INFO[Skin.String(nc.home.slot$PARAM[n].order)]"/>
                 <param name="limit" value="$INFO[Skin.String(nc.home.slot$PARAM[n].limit)]"/>
                 <param name="keep" value="true"/>
-                <include content="CustomRowEmpty">
-                    <param name="id" value="928$PARAM[n]"/>
-                    <param name="loader" value="922$PARAM[n]"/>
-                    <param name="up" value="$PARAM[up]"/>
-                    <param name="down" value="$PARAM[down]"/>
-                    <param name="waiting" value="$PARAM[customwait]"/>
-                </include>
+                <param name="waiting" value="$PARAM[customwait]"/>
             </include>
             <include content="SlotPlaceholder" condition="![[String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),continue) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_continue]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),nextup) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_nextup]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),combo) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_combo]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),newmovies) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_newmovies]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),newepisodes) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_newepisodes]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),genres) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_genres]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),random) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_random]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),toprated) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_toprated]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),favourites) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_favourites]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),trending) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_trending]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),recent) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_recent]]] | [String.IsEqual(Skin.String(nc.home.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.home.slot$PARAM[n])) + $PARAM[def_custom]]]]">
                 <param name="id" value="921$PARAM[n]"/>
@@ -901,13 +889,7 @@
                 <param name="sortorder" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].order)]"/>
                 <param name="limit" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].limit)]"/>
                 <param name="keep" value="true"/>
-                <include content="CustomRowEmpty">
-                    <param name="id" value="948$PARAM[n]"/>
-                    <param name="loader" value="942$PARAM[n]"/>
-                    <param name="up" value="$PARAM[up]"/>
-                    <param name="down" value="$PARAM[down]"/>
-                    <param name="waiting" value="$PARAM[customwait]"/>
-                </include>
+                <param name="waiting" value="$PARAM[customwait]"/>
             </include>
             <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_custom]]] + String.IsEqual(Skin.String(nc.movies.slot$PARAM[n].style),wide)">
                 <param name="id" value="940$PARAM[n]"/>
@@ -930,13 +912,7 @@
                 <param name="sortorder" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].order)]"/>
                 <param name="limit" value="$INFO[Skin.String(nc.movies.slot$PARAM[n].limit)]"/>
                 <param name="keep" value="true"/>
-                <include content="CustomRowEmpty">
-                    <param name="id" value="948$PARAM[n]"/>
-                    <param name="loader" value="942$PARAM[n]"/>
-                    <param name="up" value="$PARAM[up]"/>
-                    <param name="down" value="$PARAM[down]"/>
-                    <param name="waiting" value="$PARAM[customwait]"/>
-                </include>
+                <param name="waiting" value="$PARAM[customwait]"/>
             </include>
             <include content="SlotPlaceholder" condition="![[String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),continue) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_continue]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),newmovies) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_newmovies]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),random) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_random]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),toprated) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_toprated]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),genres) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_genres]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),sets) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_sets]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),trending) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_trending]]] | [String.IsEqual(Skin.String(nc.movies.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.movies.slot$PARAM[n])) + $PARAM[def_custom]]]]">
                 <param name="id" value="941$PARAM[n]"/>
@@ -1346,13 +1322,7 @@
                 <param name="sortorder" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].order)]"/>
                 <param name="limit" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].limit)]"/>
                 <param name="keep" value="true"/>
-                <include content="CustomRowEmpty">
-                    <param name="id" value="958$PARAM[n]"/>
-                    <param name="loader" value="952$PARAM[n]"/>
-                    <param name="up" value="$PARAM[up]"/>
-                    <param name="down" value="$PARAM[down]"/>
-                    <param name="waiting" value="$PARAM[customwait]"/>
-                </include>
+                <param name="waiting" value="$PARAM[customwait]"/>
             </include>
             <include content="RowBox" condition="[String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_custom]]] + String.IsEqual(Skin.String(nc.shows.slot$PARAM[n].style),wide)">
                 <param name="id" value="950$PARAM[n]"/>
@@ -1375,13 +1345,7 @@
                 <param name="sortorder" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].order)]"/>
                 <param name="limit" value="$INFO[Skin.String(nc.shows.slot$PARAM[n].limit)]"/>
                 <param name="keep" value="true"/>
-                <include content="CustomRowEmpty">
-                    <param name="id" value="958$PARAM[n]"/>
-                    <param name="loader" value="952$PARAM[n]"/>
-                    <param name="up" value="$PARAM[up]"/>
-                    <param name="down" value="$PARAM[down]"/>
-                    <param name="waiting" value="$PARAM[customwait]"/>
-                </include>
+                <param name="waiting" value="$PARAM[customwait]"/>
             </include>
             <include content="SlotPlaceholder" condition="![[String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),nextup) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_nextup]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),combo) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_combo]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),newepisodes) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_newepisodes]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),inprogress) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_inprogress]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),genres) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_genres]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),trending) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_trending]]] | [String.IsEqual(Skin.String(nc.shows.slot$PARAM[n]),custom) | [String.IsEmpty(Skin.String(nc.shows.slot$PARAM[n])) + $PARAM[def_custom]]]]">
                 <param name="id" value="951$PARAM[n]"/>
