@@ -42,7 +42,7 @@ BEFORE = {
     ('DialogAddonSettings.xml', '5'): ('504', '84', '1080', '720', '0'),
     ('DialogAddonSettings.xml', '9002'): ('40', '0', '1320', '54', '24'),
     ('DialogConfirm.xml', '9000'): ('40', '336', '920', '54', '24'),
-    ('DialogContextMenu.xml', '996'): ('48', '24', '640', 'auto', '0'),
+    ('DialogContextMenu.xml', '996'): ('64', '40', '640', 'auto', '0'),
     ('DialogKeyboard.xml', '9001'): ('40', '172', '1000', '54', '8'),
     ('DialogKeyboard.xml', '9002'): ('40', '232', '1000', '54', '8'),
     ('DialogKeyboard.xml', '9003'): ('40', '292', '1000', '54', '8'),

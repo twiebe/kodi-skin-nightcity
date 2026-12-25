@@ -39,7 +39,7 @@ def test_contextmenu(movie_list):
     action('contextmenu')
     wait_for('Window.IsActive(contextmenu)')
     # one Left hint, the one of its number of entries
-    shown = [n for n in range(1, 19) if cond('Control.IsVisible({})'.format(9100 + n))['Control.IsVisible({})'.format(9100 + n)]]
+    shown = [n for n in range(1, 18) if cond('Control.IsVisible({})'.format(9100 + n))['Control.IsVisible({})'.format(9100 + n)]]
     assert len(shown) == 1, shown
     screenshot('contextmenu')
     # Left closes it, a level up

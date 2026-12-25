@@ -51,9 +51,10 @@ FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '402', 1148, 834),
                # page 3 of the tour, which is about them: the same, lit
                ('Custom_1120_Onboarding.xml', '1136'): ('-276', '411', 1480, 852),
                ('Custom_1120_Onboarding.xml', '1137'): ('1156', '411', 1480, 852)}
-# the context menu has no fixed frame (Kodi sizes it to its entries): Left by its first entries
-# one per number of entries n, centred on the menu Kodi sizes to them (44 + 52 n high)
-MENU_HINTS = {('DialogContextMenu.xml', str(9100 + n)): ('-276', str(7 + 26 * n)) for n in range(1, 19)}
+# the context menu has no fixed frame (Kodi sizes it to its entries): one per number of entries
+# (ContextMenuFrame), its hint's top and its height
+MENU_FRAME = ('Includes_Dialogs.xml', '$PARAM[hint]')
+MENU_HINTS = {str(9100 + n): (str(25 + 26 * n), str(80 + 52 * n)) for n in range(1, 18)}
 
 
 def _controls(name):
@@ -248,6 +249,14 @@ def test_no_hint_where_the_outermost_element_does_nothing():
         assert _controls(name)[cid].find('onleft') is None, (name, cid)
 
 
+def test_the_context_menus_hints_stand_in_the_middle_of_their_frames():
+    frames = [{p.get('name'): p.get('value') for p in inc.findall('param')}
+              for inc in parse(ROOT / '1080i' / 'DialogContextMenu.xml').iter('include')
+              if inc.get('content') == 'ContextMenuFrame']
+    assert {f['hint']: (f['hinttop'], f['height']) for f in frames} == MENU_HINTS
+    assert all(int(top) + 15 == int(height) // 2 for top, height in MENU_HINTS.values())
+
+
 def test_where_a_hint_stands_follows_its_key():
     """Up at the top, centred; Left up the left edge (LevelHintLeft), never in a line of its own
     kind; Down and OK in the footer line, left at the margin, where the keys of the focused row
@@ -255,8 +264,8 @@ def test_where_a_hint_stands_follows_its_key():
     for name, include, params in _all_hints():
         hid = params['id']
         key = params.get('key', '↓')
-        if (name, hid) in MENU_HINTS:
-            assert (params.get('left', LEFT_EDGE[0]), params['top']) == MENU_HINTS[(name, hid)], (name, hid)
+        if (name, hid) == MENU_FRAME:
+            assert params.get('left', LEFT_EDGE[0]) == LEFT_EDGE[0] and params['top'] == '$PARAM[hinttop]'
             continue
         if (name, hid) in FRAME_HINTS:
             left, top, width, height = FRAME_HINTS[(name, hid)]

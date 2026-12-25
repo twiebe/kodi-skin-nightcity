@@ -2,7 +2,7 @@
 left edge of its text, the top of the kicker's (or heading's) caps, the bottom of its buttons
 without their glow; on an axis where a key hint can stand inside the frame both sides keep 64,
 while the key hints are shown. Switched off (nc.hints.off) the panel narrows to 40 there too, the
-content stays where it is (DialogFrameSides), and the context menu drops the strip of its hint."""
+content stays where it is (DialogFrameSides), and the context menu's entries move to 40."""
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -145,14 +145,44 @@ def test_the_heading_keeps_40_to_the_narrowed_frame(name):
     assert _heading_left(name, OFF) == MARGIN + HINTS - MARGIN
 
 
-def test_the_context_menu_drops_the_strip_of_its_hint():
-    """28 px strip of the Left hint left of the entries; without the key hints the menu is that
-    much narrower and its entries start at the edge (their glow 10 in)."""
+def test_the_context_menu_keeps_the_dialogs_margins():
+    """The entries 64 in, the side of the Left hint, 40 without the key hints, and 40 on the other
+    sides; its frame is as wide as the control Kodi measures the menu by."""
     def geometry(skin):
-        controls = {c.get('id'): c for c in load('DialogContextMenu.xml', skin).iter('control') if c.get('id')}
-        return int(controls['999'].findtext('width')), int(controls['996'].findtext('left'))
-    assert geometry({}) == (708, 38)
-    assert geometry(OFF) == (680, 10)
+        root = load('DialogContextMenu.xml', skin)
+        controls = {c.get('id'): c for c in root.iter('control') if c.get('id')}
+        width, entries = int(controls['999'].findtext('width')), controls['996']
+        frames = {int(g.findtext('width')) for g in _menu_frames(root)}
+        assert frames == {width}
+        left = int(entries.findtext('left')) + GLOW
+        return left, width - left - (int(entries.findtext('width')) - 2 * GLOW), int(entries.findtext('top')) + GLOW
+    assert geometry({}) == (HINTS, MARGIN, MARGIN)
+    assert geometry(OFF) == (MARGIN, MARGIN, MARGIN)
+
+
+def _menu_frames(root):
+    """The context menu's frames: groups around the images of LookPanel."""
+    return [g for g in root.iter('control') if g.get('type') == 'group'
+            and any((i.findtext('texture') or '') == 'ui/cut.png' for i in g.findall('control'))]
+
+
+def test_the_context_menu_has_a_frame_for_each_number_of_entries():
+    """Kodi stretches 999 alone: to its height less the grouplist's most and plus the entries. The
+    frame for n entries is that high and shows for n entries only, the last where the menu scrolls."""
+    root = load('DialogContextMenu.xml')
+    controls = {c.get('id'): c for c in root.iter('control') if c.get('id')}
+    row = int(controls['1000'].findtext('height')) - 2 * GLOW
+    most = int(controls['996'].find('height').get('max'))
+    frames = _menu_frames(root)
+    assert most == len(frames) * row + 2 * GLOW
+    for n, frame in enumerate(frames, 1):
+        assert int(frame.findtext('height')) == int(controls['999'].findtext('height')) - most + n * row + 2 * GLOW
+        assert int(frame.findtext('height')) == 2 * MARGIN + n * row
+        shown = 'Control.IsVisible({})'.format(1000 + n)
+        shown += '' if n == len(frames) else ' + !Control.IsVisible({})'.format(1001 + n)
+        assert frame.findtext('visible') == shown
+        panel = [c.find('texture').get('colordiffuse') for c in frame.findall('control') if c.get('type') == 'image']
+        assert panel == ['bg', 'surface', 'border_dim']
 
 
 def test_side_hints_stand_where_64_was_kept():

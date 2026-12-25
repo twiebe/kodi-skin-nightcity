@@ -18,6 +18,7 @@
         <param name="id"/>
         <param name="label" default=""/>
         <param name="width" default="620"/>
+        <param name="font" default="font_label"/>
         <param name="onclick" default="noop"/>
         <param name="onclick2" default="noop"/>
         <param name="visible" default="true"/>
@@ -26,7 +27,7 @@
                 <width>$PARAM[width]</width>
                 <height>72</height>
                 <label>$PARAM[label]</label>
-                <font>font_label</font>
+                <font>$PARAM[font]</font>
                 <textoffsetx>30</textoffsetx>
                 <aligny>center</aligny>
                 <textcolor>text_dim</textcolor>
@@ -41,6 +42,32 @@
                 <visible>$PARAM[visible]</visible>
                 <!-- extra actions, e.g. onright into a preview -->
                 <nested/>
+            </control>
+        </definition>
+    </include>
+
+    <!-- The frame of the context menu for one number of entries, HEIGHT high, with its Left hint up
+         the left inner edge (DialogContextMenu.xml, where Kodi's own control measures the menu) -->
+    <include name="ContextMenuFrame">
+        <param name="hint"/>
+        <param name="hinttop"/>
+        <param name="height"/>
+        <param name="visible"/>
+        <definition>
+            <control type="group">
+                <include content="HintRoomWidth">
+                    <param name="on" value="744"/>
+                    <param name="off" value="720"/>
+                </include>
+                <height>$PARAM[height]</height>
+                <visible>$PARAM[visible]</visible>
+                <include>DialogFrame</include>
+                <include content="LevelHintLeft">
+                    <param name="id" value="$PARAM[hint]"/>
+                    <param name="label" value="$LOCALIZE[31470]"/>
+                    <param name="top" value="$PARAM[hinttop]"/>
+                    <param name="visible" value="$PARAM[visible]"/>
+                </include>
             </control>
         </definition>
     </include>
