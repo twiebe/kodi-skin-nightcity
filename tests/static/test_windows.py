@@ -244,7 +244,7 @@ def _variable(name):
 
 
 def test_seekbar_shows_details():
-    """With the seek line the player shows what plays: poster, kicker, title, short plot and badges
+    """With the controls or the info key the player shows what plays: poster, kicker, title, short plot and badges
     for resolution, SDR/HDR and the audio format."""
     seekbar = parse(ROOT / '1080i' / 'DialogSeekBar.xml')
     assert 'PlayerDetails' in [i.get('content') or i.text for i in seekbar.iter('include')]
@@ -254,6 +254,23 @@ def test_seekbar_shows_details():
     for part in ('$VAR[PlayerPoster]', '$VAR[PlayerKicker]', '$INFO[VideoPlayer.Title]', '$VAR[PlayerPlot]',
                  '$VAR[PlayerResolution]', '$VAR[PlayerHdr]', '$VAR[PlayerAudio]'):
         assert part in text, part
+
+
+def test_seeking_over_the_bare_video_shows_the_seek_line_alone():
+    """A seek, a jump or a pause over the bare video leaves the picture clear: what plays needs the
+    controls or the info key, and the gradient is only as high as the seek line needs."""
+    asked = next(e.text for p in ('Includes_Player.xml',) for e in parse(ROOT / '1080i' / p).iter('expression')
+                 if e.get('name') == 'PlayerDetailsAsked')
+    assert asked == 'Window.IsVisible(videoosd) | Window.IsVisible(fullscreeninfo) | Player.ShowInfo'
+    assert '$EXP[PlayerDetailsAsked]' in [v.text for v in _player_details().findall('visible')]
+    high, low = [c for c in parse(ROOT / '1080i' / 'DialogSeekBar.xml').iter('control')
+                 if c.findtext('texture') == 'ui/fade_b.png']
+    assert low.findtext('visible') == '![{}]'.format(high.findtext('visible'))
+    assert '$EXP[PlayerDetailsAsked]' in high.findtext('visible')
+    for fade in (high, low):
+        assert int(fade.findtext('top')) + int(fade.findtext('height')) == 1080
+    # the bubble stands 70 above the line at 1000
+    assert int(high.findtext('top')) < int(low.findtext('top')) < 930
 
 
 def test_player_hdr_badge():

@@ -22,6 +22,10 @@
          the panel closes a frame before the row opens); else the plot, title, cover and finish
          time flashed up in between -->
     <expression name="OSDChaptersShown">Window.IsActive(videobookmarks) | !String.IsEmpty(Window(Home).Property(nc.osd.leave)) | !String.IsEmpty(Window(Home).Property(nc.osd.chapters))</expression>
+    <!-- what plays (PlayerDetails) stands over the video only when asked for: with the controls or
+         the info key. A seek, a jump or a pause over the bare video shows the seek line alone.
+         IsVisible: also while either still fades out -->
+    <expression name="PlayerDetailsAsked">Window.IsVisible(videoosd) | Window.IsVisible(fullscreeninfo) | Player.ShowInfo</expression>
     <!-- after a jump in the video (a chapter, a big step, a seek; a run of them from where its
          first started) Back goes back, until 3 s after the video plays again (scripts/nightcity.py
          seek_notice, seek_tick, seek_undo; Custom_1158_PlayerBack.xml); the seek bar dialog says so
@@ -311,8 +315,7 @@
                 <left>64</left>
                 <!-- the seek bubble (SeekBubble, 70 above the line) keeps its own lane under the plot -->
                 <top>522</top>
-                <!-- the OSD's chapter panel and cast row take this space; paused over the bare
-                     video (the OSD closed, no info asked for) the picture stays clear -->
+                <!-- the OSD's chapter panel and cast row take this space -->
                 <visible>!$EXP[OSDChaptersShown] + !$EXP[OSDCastShown]</visible>
                 <!-- under the stats for nerds (VideoOSD.xml): hidden, else it faded out in sight
                      when they go with the OSD or under the cast row -->
@@ -320,7 +323,7 @@
                 <!-- under the stats for nerds' plate (StatsForNerds): the plate covers whole blocks, not
                      the top of this one -->
                 <visible>!Window.IsVisible(playerprocessinfo)</visible>
-                <visible>![Player.Paused + !Window.IsVisible(videoosd) + !Player.ShowInfo + !Window.IsActive(fullscreeninfo) + !Window.IsActive(playerprocessinfo)]</visible>
+                <visible>$EXP[PlayerDetailsAsked]</visible>
                 <animation effect="slide" end="0,-130" time="150" condition="Window.IsVisible(videoosd)">Conditional</animation>
                 <!-- second step, after the controls and the seek line -->
                 <include content="PlayerFade"/>
