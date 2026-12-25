@@ -9,7 +9,7 @@ from conftest import ROOT, all_xml_files, parse
 def test_addon_xml_identity():
     addon = parse(ROOT / 'addon.xml')
     assert addon.get('id') == 'skin.nightcity'
-    assert addon.get('version') == '0.4.126'
+    assert addon.get('version') == '0.4.127'
     res = addon.find(".//extension[@point='xbmc.gui.skin']/res")
     assert res is not None
     assert res.attrib == {'width': '1920', 'height': '1080', 'aspect': '16:9',
@@ -27,7 +27,7 @@ def test_imports():
     # skin dropped its guard for that); the epoch puts it above every upstream release
     assert imports['plugin.video.themoviedb.helper'] == '1:6.22.9-2'
     # the fonts of the Default fontset; the other two forms are offered when picked
-    assert imports['resource.font.nightcity.jp'] == '0.1.2'
+    assert imports['resource.font.nightcity.jp'] == '0.1.3'
     assert not {'resource.font.nightcity.sc', 'resource.font.nightcity.tc'} & set(imports)
 
 
@@ -54,7 +54,7 @@ def test_build_into_the_source_tree_leaves_its_output_out():
 def test_build_zip(tmp_path):
     from build import build
     out = build(tmp_path)
-    assert out.name == 'skin.nightcity-0.4.126.zip'
+    assert out.name == 'skin.nightcity-0.4.127.zip'
     names = zipfile.ZipFile(out).namelist()
     assert 'skin.nightcity/addon.xml' in names
     assert 'skin.nightcity/scripts/nightcity.py' in names
