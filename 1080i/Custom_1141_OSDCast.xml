@@ -151,12 +151,12 @@
             <content target="videos">$VAR[OSDCreditsRow]</content>
         </control>
 
-        <!-- Up from the tabs: back to the controls -->
+        <!-- Up from the tabs: back to the controls; on the path line of the OSD below -->
         <include content="LevelHint">
             <param name="id" value="6590"/>
             <param name="key" value="↑"/>
             <param name="label" value="$LOCALIZE[31478]"/>
-            <param name="top" value="140"/>
+            <param name="top" value="30"/>
             <param name="left" value="0"/>
             <param name="width" value="1920"/>
             <param name="align" value="center"/>

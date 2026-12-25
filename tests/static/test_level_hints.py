@@ -1,7 +1,7 @@
 """Key hints (DESIGN.md, Key hints): where a key leads to another level and the screen does not
 show it, one quiet line names the key, an arrow or OK in the dimmed blue of a hint, and the level it
-leads to, muted. Where it stands follows its key: Up at the top (the path line, top 30; the
-player's top edge, top 140), Left up the left edge, written bottom to top (LevelHintLeft), Down
+leads to, muted. Where it stands follows its key: Up at the top (the path line, top 30),
+Left up the left edge, written bottom to top (LevelHintLeft), Down
 and OK in the footer line at the bottom (centred, top 1030), where the keys of the focused row
 may stand together.
 
@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 from conftest import ROOT, layout_files, parse
 from navigation import load
 
-BOTTOM, TOP, PATH = '1030', '140', '30'
+BOTTOM, PATH = '1030', '30'
 CAST = 'VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)'
 CONTROLS = '$LOCALIZE[31478]'
 # OK is the word on the remote's key, as on Kodi's own dialogs; the arrows are glyphs
@@ -275,7 +275,9 @@ def test_where_a_hint_stands_follows_its_key():
         assert key not in ('←', '→'), (name, hid)
         top = int(params.get('top', BOTTOM)) + OFFSET.get((name, hid), 0)
         if key == '↑':
-            assert top <= int(TOP) and params.get('align') == 'center', (name, hid, top)
+            # the quick menu's on the top edge of its panel
+            want = 62 if (name, hid) == ('Custom_1170_QuickMenu.xml', '1290') else int(PATH)
+            assert top == want and params.get('align') == 'center', (name, hid, top)
         else:
             assert key in ('↓', OK, '←→', '↑↓'), (name, hid)
             assert top == int(BOTTOM), (name, hid, top)
@@ -405,7 +407,7 @@ def test_cast_row_hint():
     person opens the person's page as OK does (the row's own click), and the footer says so
     while the row has the focus."""
     key, label, top, visible = _hint('Custom_1141_OSDCast.xml', '6590')
-    assert (key, label, top, visible) == ('↑', CONTROLS, TOP, 'true')
+    assert (key, label, top, visible) == ('↑', CONTROLS, PATH, 'true')
     controls = _controls('Custom_1141_OSDCast.xml')
     assert controls['6520'].findtext('onup') == 'Dialog.Close(1141)'
     assert _actions(controls['6501'], 'ondown') == [('', 'Action(Select)')]
@@ -713,11 +715,13 @@ def test_ok_on_music_opens_all_albums():
 
 
 def test_osd_up_hint_on_the_play_controls():
-    """Up on a button without a panel above it closes the OSD (the left row, stats): the hint at
-    the player's top edge names what plays; not on the buttons whose Up opens a panel, nor over
+    """Up on a button without a panel above it closes the OSD (the left row, stats): the hint on
+    the path line names what plays, the path kept left of it; not on the buttons whose Up opens a panel, nor over
     the cast row."""
     key, label, top, visible = _hint('VideoOSD.xml', '695')
-    assert (key, label, top) == ('↑', '$VAR[HintOsdUp]', '140')
+    assert (key, label, top) == ('↑', '$VAR[HintOsdUp]', PATH)
+    path = next(i for i in parse(ROOT / '1080i' / 'VideoOSD.xml').iter('include') if i.get('content') == 'PathLine')
+    assert {p.get('name'): p.get('value') for p in path.findall('param')}['pathwidth'] == '780'
     assert visible == ('!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + '
                        '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)'
                        ' | Control.HasFocus(609)]')
@@ -729,8 +733,8 @@ def test_music_osd_up_hint():
     edge names what is under them, the visualisation (Kodi's own word). Every button of the
     music OSD has no panel above it, so the hint belongs to both rows. The queue under them is a
     level of its own, as the video player's cast row: Up there goes to the controls, in sight, so
-    the hint hides. It stands centred on the player screen's path line, as on a page: at the
-    video's top edge (140) stands the artist, and the path keeps left of the middle."""
+    the hint hides. It stands centred on the player screen's path line, as on a page, and
+    the path keeps left of the middle."""
     key, label, top, visible = _hint('MusicOSD.xml', '695')
     assert (key, label, top) == ('↑', '$LOCALIZE[250]', PATH)
     assert visible == 'ControlGroup(600).HasFocus() | ControlGroup(620).HasFocus()'

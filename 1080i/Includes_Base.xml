@@ -375,8 +375,7 @@
 
     <!-- A key hint (DESIGN.md, Key hints): the key that leads to another level, in the dimmed
          blue of a hint, and the level it leads to, muted; one line of small caps. Up stands at
-         the top: centred on the path line of a page (top=30), on the player's top edge
-         (top=140). Down and OK stand in the footer line at the bottom, centred (top=1030); a
+         the top: centred on the path line of a page or of the player (top=30). Down and OK stand in the footer line at the bottom, centred (top=1030); a
          footer may name several keys of the focused row.
          Left has its own include (LevelHintLeft). A shadow keeps it readable over bright
          video. It fades with its window and its condition (LevelHintFade). -->

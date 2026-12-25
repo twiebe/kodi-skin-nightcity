@@ -51,6 +51,7 @@
             <param name="left" value="64"/>
             <param name="top" value="30"/>
             <param name="width" value="1792"/>
+            <param name="pathwidth" value="780"/>
         </include>
         <control type="label">
             <left>64</left>
@@ -240,13 +241,13 @@
             <onright>602</onright>
         </control>
         <!-- Up from the play controls and stats closes the OSD (600, 620): back to the playing
-             film, episode or video, at the player's top edge. Not on subtitles, audio, video and
+             film, episode or video, centred on the path line. Not on subtitles, audio, video and
              chapters, where Up opens their panel -->
         <include content="LevelHint">
             <param name="id" value="695"/>
             <param name="key" value="↑"/>
             <param name="label" value="$VAR[HintOsdUp]"/>
-            <param name="top" value="140"/>
+            <param name="top" value="30"/>
             <param name="align" value="center"/>
             <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611) | Control.HasFocus(609)]"/>
         </include>
