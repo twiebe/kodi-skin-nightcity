@@ -41,7 +41,14 @@
     <constant name="LookHeroMetaTop">279</constant>
     <constant name="LookHeroRatingsTop">325</constant>
     <constant name="LookHeroPlotTop">367</constant>
-    <constant name="LookHeroPlotHeight">116</constant>
+    <constant name="LookHeroPlotHeight">122</constant>
+    <!-- Plot boxes of three, four and five lines of font_body. A line is 38 high, but its letters
+         reach deeper (dots under Arabic, vowels under Thai) and Kodi clips at the box's bottom: so
+         the last line has its full depth. Any higher and the tops of the next line show, which
+         Kodi draws too (tests/static/test_text_box_heights.py) -->
+    <constant name="LookPlot3Height">122</constant>
+    <constant name="LookPlot4Height">161</constant>
+    <constant name="LookPlot5Height">199</constant>
     <constant name="LookHeroFocusTop">507</constant>
     <constant name="LookHeroPillsLeft">384</constant>
     <constant name="LookHeroPillsTop">497</constant>

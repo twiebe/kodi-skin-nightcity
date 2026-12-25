@@ -29,6 +29,12 @@ def _parse_shared(path, mtime, size):
     return ET.parse(path).getroot()
 
 
+def px(text):
+    """A length as Kodi reads it: a number, or a constant of Includes_Look.xml."""
+    constants = parse_shared(ROOT / '1080i' / 'Includes_Look.xml').iter('constant')
+    return int(next((c.text for c in constants if c.get('name') == text), text))
+
+
 def all_xml_files():
     return [p for p in ROOT.rglob('*.xml') if not SKIP_DIRS & set(p.relative_to(ROOT).parts)]
 

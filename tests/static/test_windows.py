@@ -1,6 +1,6 @@
 import pytest
 
-from conftest import ROOT, parse
+from conftest import ROOT, parse, px
 from focus import Page, State
 from navigation import evaluate
 
@@ -317,11 +317,11 @@ def test_addon_browser_rows_match_the_settings_pages():
 
 def test_player_plot_shows_whole_lines():
     """140 px of font_body (38 px lines) showed the top half of a fourth line; five whole lines
-    (test_player_ratings.py), the rest is cut off (test_plot_text.py)."""
+    (test_text_box_heights.py), the rest is cut off (test_plot_text.py)."""
     root = parse(ROOT / '1080i' / 'Includes_Player.xml')
     details = next(i for i in root.iter('include') if i.get('name') == 'PlayerDetails')
     plot = next(t for t in details.iter('control') if t.get('type') == 'textbox')
-    assert int(plot.findtext('height')) == 5 * 38 + 2
+    assert plot.findtext('height') == 'LookPlot5Height'
     assert plot.find('autoscroll') is None
 
 
@@ -344,7 +344,7 @@ def test_player_details_leave_the_seek_bubble_its_lane():
     details = _player_details()
     assert details.findtext('top') == '522'
     plot = next(t for t in details.iter('control') if t.get('type') == 'textbox')
-    plot_bottom = int(details.findtext('top')) + int(plot.findtext('top')) + int(plot.findtext('height'))
+    plot_bottom = int(details.findtext('top')) + int(plot.findtext('top')) + px(plot.findtext('height'))
     line = _seek_line_group()
     bubble = next(i for i in parse(ROOT / '1080i' / 'Includes_Player.xml').iter('include')
                   if i.get('name') == 'SeekBubble').find('definition/control')
@@ -382,7 +382,7 @@ def test_player_details_stay_clear_of_the_osd_controls():
     "ends at" (650), and the text column ends left of the panels over the right buttons (1256)."""
     details = _player_details()
     plot = next(t for t in details.iter('control') if t.get('type') == 'textbox')
-    bottom = int(details.findtext('top')) - 130 + int(plot.findtext('top')) + int(plot.findtext('height'))
+    bottom = int(details.findtext('top')) - 130 + int(plot.findtext('top')) + px(plot.findtext('height'))
     osd = parse(ROOT / '1080i' / 'VideoOSD.xml')
     ends_at = next(c for c in osd.iter('control') if c.get('id') == '650')
     assert bottom < 1000 - 130 - 70 < int(ends_at.findtext('top'))

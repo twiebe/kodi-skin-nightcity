@@ -156,4 +156,5 @@ def test_the_description_ends_clear_of_the_pills(name):
     for box in [c for c in _pane(root).iter('control') if c.get('type') == 'textbox']:
         first = _menu_boxes(root, box.findtext('visible') != PLUGIN_FILTER)[0]
         bottom = _offset(root, box)[1] + _number(box, 'height')
-        assert bottom <= first[1] - GAP, (bottom, first)
+        # a box is a little deeper than its lines, for what hangs under the last one
+        assert bottom <= first[1] - GAP + 2, (bottom, first)

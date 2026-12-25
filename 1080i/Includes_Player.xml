@@ -387,10 +387,9 @@
                     <left>272</left>
                     <top>192</top>
                     <width>900</width>
-                    <!-- five whole lines of font_body (38 px each): a taller box shows
-                         the top of a sixth line; longer plots are cut off (an autoscrolling
-                         text redraws the whole screen all the time) -->
-                    <height>192</height>
+                    <!-- five whole lines; longer plots are cut off (an autoscrolling text
+                         redraws the whole screen all the time) -->
+                    <height>LookPlot5Height</height>
                     <font>font_body</font>
                     <textcolor>text_dim</textcolor>
                     <label>$VAR[PlayerPlot]</label>

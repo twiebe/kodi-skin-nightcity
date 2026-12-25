@@ -55,7 +55,7 @@
                 <left>64</left>
                 <top>316</top>
                 <width>1500</width>
-                <height>120</height>
+                <height>LookPlot3Height</height>
                 <font>font_body</font>
                 <textcolor>text_dim</textcolor>
                 <!-- cut off: an autoscrolling text redraws the whole screen all the time -->

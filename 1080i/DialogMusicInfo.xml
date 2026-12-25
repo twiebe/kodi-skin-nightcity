@@ -70,7 +70,7 @@
                     <left>20</left>
                     <top>20</top>
                     <width>250</width>
-                    <height>250</height>
+                    <height>253</height>
                     <font>font_label</font>
                     <textcolor>text_mute</textcolor>
                     <label>$VAR[MusicInfoTitle]</label>
@@ -127,7 +127,7 @@
             <left>LookHeroLeft</left>
             <top>360</top>
             <width>950</width>
-            <height>116</height>
+            <height>LookPlot3Height</height>
             <font>font_body</font>
             <textcolor>text_dim</textcolor>
             <label>$INFO[ListItem.Property(Album_Description)]$INFO[ListItem.Property(Artist_Description)]$INFO[ListItem.Comment]</label>

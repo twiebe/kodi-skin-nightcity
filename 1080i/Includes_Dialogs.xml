@@ -99,7 +99,7 @@
                         <left>16</left>
                         <top>16</top>
                         <width>168</width>
-                        <height>168</height>
+                        <height>171</height>
                         <font>font_label</font>
                         <textcolor>text_mute</textcolor>
                         <label>$INFO[ListItem.Label]</label>

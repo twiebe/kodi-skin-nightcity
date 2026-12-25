@@ -194,7 +194,7 @@
                 <left>64</left>
                 <top>367</top>
                 <width>1176</width>
-                <height>116</height>
+                <height>LookPlot3Height</height>
                 <font>font_body</font>
                 <textcolor>text_dim</textcolor>
                 <label>$INFO[Container(5200).ListItem.Plot]</label>
@@ -292,7 +292,7 @@
                     <left>394</left>
                     <top>367</top>
                     <width>1176</width>
-                    <height>116</height>
+                    <height>LookPlot3Height</height>
                     <font>font_body</font>
                     <textcolor>text_dim</textcolor>
                     <label>$VAR[InfoShowTagline]$INFO[ListItem.Plot]</label>
@@ -485,7 +485,7 @@
                 <left>394</left>
                 <top>325</top>
                 <width>1438</width>
-                <height>160</height>
+                <height>LookPlot4Height</height>
                 <font>font_body</font>
                 <textcolor>text_dim</textcolor>
                 <label>$INFO[ListItem.Plot]</label>

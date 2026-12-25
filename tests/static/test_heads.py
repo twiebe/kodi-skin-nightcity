@@ -211,10 +211,9 @@ def test_the_music_player_head_follows_the_head_grid():
 
 
 def test_an_album_without_a_description_pulls_pills_and_rows_up_by_its_height():
-    """No empty band under the head (owner D8): the description's box (116 tall) is gone, so
-    the pills and the rows below slide up as one by its height, on an album only."""
-    desc = next(c for c in INFO.iter('control') if c.get('id') == '9022')
-    height = int(desc.findtext('height'))
+    """No empty band under the head (owner D8): the description's three lines (116) are gone, so
+    the pills and the rows below slide up as one by their height, on an album only."""
+    height = 116
     pill_list, rows = control(INFO, '9000'), control(INFO, '5400')
     parents = {child: parent for parent in INFO.iter() for child in parent}
     group = parents[pill_list]
@@ -262,8 +261,9 @@ def test_the_poster_ends_on_the_pills_visual_bottom(name, least):
 
 
 def test_the_plot_keeps_three_lines_24_above_the_pills():
-    """Owner D5: the plot keeps 3 lines (116 high from 367); the pills' visual top is 24 under it."""
-    assert (CONSTANTS['LookHeroPlotTop'], CONSTANTS['LookHeroPlotHeight']) == (367, 116)
+    """Owner D5: the plot keeps 3 lines (116 high from 367, its box a little deeper for what hangs
+    under the last one); the pills' visual top is 24 under them."""
+    assert (CONSTANTS['LookHeroPlotTop'], CONSTANTS['LookHeroPlotHeight']) == (367, 122)
     assert CONSTANTS['LookHeroPillsTop'] + GLOW - (367 + 116) == 24
     assert (CONSTANTS['LookHeroFocusTop'], CONSTANTS['LookHeroProgressTop'], CONSTANTS['LookPageRowsTop']) == (507, 579, 629)
 
