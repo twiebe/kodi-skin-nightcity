@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Pressione para a primeira página do Início. Segure para o menu rápido."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Fontes para todos os idiomas"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Requer o complemento de fonte desta forma, que não está instalado."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Chinês tradicional"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Mostra texto em escritas que a fonte da skin não tem, como chinês, japonês, coreano e letras cirílicas mais raras, em vez de quadrados vazios. O texto latino continua igual. Requer um complemento de fonte de cerca de 40 MB, oferecido para instalação."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity todos os idiomas (japonês)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Forma dos caracteres han"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Cada forma mostra todos os idiomas. Só muda a forma de alguns caracteres que o chinês e o japonês compartilham: escolha a que você lê."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Cada forma mostra todos os idiomas. Só muda a forma de alguns caracteres que o chinês e o japonês compartilham: escolha a que você lê. O chinês simplificado e o tradicional requerem, cada um, um complemento de fonte de cerca de 40 MB, oferecido para instalação."
 
 msgctxt "#31799"
 msgid "Show the key hints"

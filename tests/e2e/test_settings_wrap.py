@@ -55,8 +55,7 @@ def test_music_slots_wrap(skin_settings, category, first, last):
 def test_menu_rows_wrap(skin_settings):
     builtin('SetFocus(9005)')
     wait_for('Control.HasFocus(9005)')
-    shown = cond('Control.IsVisible(605)', 'Control.IsVisible(604)')
-    last = '605' if shown['Control.IsVisible(605)'] else '604' if shown['Control.IsVisible(604)'] else '607'
+    last = '605' if cond('Control.IsVisible(605)')['Control.IsVisible(605)'] else '607'
     _wraps('510', last)
 
 

@@ -105,11 +105,11 @@ def test_nightcity_fixed_width_labels_fit(lang):
     """Nightcity's buttons of fixed width, in its font and in capitals as it shows most of them: a
     translation fits wherever the English does."""
     from PIL import ImageFont
-    from test_confuse_look import fixed_width_buttons, font_defs, font_file, fontset_of
+    from test_confuse_look import fixed_width_buttons, font_defs, font_file
 
-    def width(font_name, text, fontset='Default'):
-        filename, size = font_defs(ROOT, fontset)[font_name]
-        font = ImageFont.truetype(str(font_file(ROOT, filename)), size)
+    def width(font_name, text, lang=None):
+        filename, size = font_defs(ROOT)[font_name]
+        font = ImageFont.truetype(str(font_file(ROOT, filename, lang)), size)
         return max(font.getlength(text), font.getlength(text.upper()))
 
     english = list(fixed_width_buttons(ROOT))
@@ -118,7 +118,7 @@ def test_nightcity_fixed_width_labels_fit(lang):
     for (_, en, _, _, _), (name, label, w, offset, font) in zip(english, translated):
         if not label.strip() or width(font, en) + 2 * offset > w:
             continue  # the English does not fit either: not the translation's doing
-        need = width(font, label, fontset_of(lang)) + 2 * offset
+        need = width(font, label, lang) + 2 * offset
         assert need <= w, (name, label, round(need), w)
 
 
@@ -138,8 +138,8 @@ def test_info_buttons_fit_in_their_row(skin, lang, confuse_root):
     info = (root / '1080i' / 'DialogVideoInfo.xml').read_text(encoding='utf-8')
     assert re.search(r'<control type="grouplist" id="9000">\s*<left>\d+</left>\s*<top>\d+</top>\s*<width>{}</width>'.format(INFO_ROW_WIDTH), info)
     font_name, _ = look_font(root, 'LookPillText')
-    filename, size = font_defs(root, fontset_of(lang))[font_name]
-    font = ImageFont.truetype(str(font_file(root, filename)), size)
+    filename, size = font_defs(root, 'Default' if skin == 'nightcity' else fontset_of(lang))[font_name]
+    font = ImageFont.truetype(str(font_file(root, filename, lang)), size)
     s = strings(root, lang)
 
     def pill(text):  # Nightcity shows most pills in capitals

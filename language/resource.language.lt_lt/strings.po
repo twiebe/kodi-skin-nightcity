@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Paspauskite, kad atidarytumėte pirmąjį Pradžios puslapį. Laikykite greitajam meniu."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Šriftai visoms kalboms"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Reikia šios formos šrifto priedo, kuris neįdiegtas."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Tradicinė kinų"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Vietoj tuščių langelių rodo tekstą rašto sistemomis, kurių apvalkalo šriftas neturi, pvz., kinų, japonų, korėjiečių ir retesnes kirilicos raides. Lotyniškas tekstas atrodo kaip anksčiau. Reikia maždaug 40 MB šrifto priedo, kurį pasiūloma įdiegti."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity visos kalbos (japonų)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Hanų rašmenų forma"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Kiekviena forma rodo visas kalbas. Skiriasi tik kai kurių bendrų kinų ir japonų rašmenų forma: pasirinkite tą, kurią skaitote."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Kiekviena forma rodo visas kalbas. Skiriasi tik kai kurių bendrų kinų ir japonų rašmenų forma: pasirinkite tą, kurią skaitote. Supaprastintajai ir tradicinei kinų kalbai reikia po maždaug 40 MB šrifto priedą, kurį pasiūloma įdiegti."
 
 msgctxt "#31799"
 msgid "Show the key hints"

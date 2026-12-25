@@ -4,6 +4,7 @@
 - mounts this checkout as skin.nightcity and the assembled _build/confuse as skin.confuse via
   compose.override.yaml (the add-on in .env stays untouched)
 - installs the TMDb Helper fork and its dependencies (kodi-dev/perf/setup_skin.py)
+- installs the font add-on the skin requires, built in /workspaces/kodi-font-nightcity
 - selects the skin of --skin (default nightcity) in guisettings.xml while Kodi is stopped, then
   starts kodi-dev
 - adds the titles the TMDb tests open (The Matrix, Breaking Bad) to Jellyfin's media
@@ -24,6 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 KODI_DEV = pathlib.Path('/workspaces/kodi-dev')
 TMDB_HELPER = pathlib.Path('/workspaces/plugin-video-themoviedb-helper')
 CONFUSE = ROOT / '_build' / 'confuse'
+FONT_ADDON = pathlib.Path('/workspaces/kodi-font-nightcity/_build/addons/resource.font.nightcity.jp')
 MOUNTS = ('{}:/home/kodi/.kodi/addons/skin.nightcity'.format(ROOT),
           '{}:/home/kodi/.kodi/addons/skin.confuse'.format(CONFUSE))
 GUISETTINGS = KODI_DEV / 'data' / 'kodi' / 'userdata' / 'guisettings.xml'
@@ -110,12 +112,33 @@ def _version(text):
     return (int(epoch or 0),) + tuple(int(n) for n in re.findall(r'\d+', rest))
 
 
+def _required(skin, addon_id):
+    return next(i.get('version') for i in ET.parse(pathlib.Path(skin) / 'addon.xml').getroot().iter('import')
+                if i.get('addon') == addon_id)
+
+
+def font_problem(font=FONT_ADDON, skin=ROOT):
+    """Why the built font add-on is not what this skin requires, '' when it is."""
+    path, need = pathlib.Path(font) / 'addon.xml', _required(skin, 'resource.font.nightcity.jp')
+    have = ET.parse(path).getroot().get('version') if path.is_file() else ''
+    if have and _version(have) >= _version(need):
+        return ''
+    return ('{} holds {}, the skin needs {} or newer: build it with tools/build_fonts.py of '
+            'kodi-font-nightcity').format(font, have or 'no font add-on', need)
+
+
+def install_font_addon(addons, font=FONT_ADDON):
+    target = pathlib.Path(addons) / 'resource.font.nightcity.jp'
+    shutil.rmtree(target, ignore_errors=True)
+    shutil.copytree(font, target)
+    print('copied', font)
+
+
 def helper_problem(helper=TMDB_HELPER, skin=ROOT):
     """Why the TMDb Helper checkout is not the fork this skin requires, '' when it is. A fresh
     clone sits on upstream's branch: the fork is on `release`."""
     have = ET.parse(pathlib.Path(helper) / 'addon.xml').getroot().get('version')
-    need = next(i.get('version') for i in ET.parse(pathlib.Path(skin) / 'addon.xml').getroot().iter('import')
-                if i.get('addon') == 'plugin.video.themoviedb.helper')
+    need = _required(skin, 'plugin.video.themoviedb.helper')
     if _version(have) >= _version(need):
         return ''
     return ('{} holds TMDb Helper {}, the skin needs the fork {} or newer: '
@@ -131,13 +154,14 @@ def parse_args(argv=None):
 
 def main():
     args = parse_args()
-    problem = helper_problem()
+    problem = helper_problem() or font_problem()
     if problem:
         sys.exit(problem)
     assemble('confuse', CONFUSE)
     ensure_mounts()
     run('docker', 'compose', 'stop', 'kodi')
     run('python3', str(KODI_DEV / 'perf' / 'setup_skin.py'), '--local', str(TMDB_HELPER))
+    install_font_addon(KODI_DEV / 'data' / 'kodi' / 'addons')
     select_skin(GUISETTINGS, args.skin)
     run('./kdev', 'up')
     if add_tmdb_titles(KODI_DEV / 'data' / 'media'):

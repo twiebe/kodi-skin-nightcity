@@ -26,6 +26,9 @@ def test_imports():
     # the twiebe fork: its window manager takes a Back on a page it has not seen yet as a Back (the
     # skin dropped its guard for that); the epoch puts it above every upstream release
     assert imports['plugin.video.themoviedb.helper'] == '1:6.22.9-2'
+    # the fonts of the Default fontset; the other two forms are offered when picked
+    assert imports['resource.font.nightcity.jp'] == '0.1.2'
+    assert not {'resource.font.nightcity.sc', 'resource.font.nightcity.tc'} & set(imports)
 
 
 @pytest.mark.parametrize('path', all_xml_files(), ids=lambda p: str(p.relative_to(ROOT)))

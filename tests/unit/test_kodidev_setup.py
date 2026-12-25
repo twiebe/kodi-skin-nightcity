@@ -108,3 +108,24 @@ def test_the_tmdb_helper_checkout_must_be_the_fork_the_skin_requires(tmp_path):
     upstream = check(_addon(tmp_path / 'upstream', '6.19.5'), skin)
     assert '6.19.5' in upstream and '1:6.20.2-1' in upstream and 'release' in upstream
     assert check(_addon(tmp_path / 'old', '1:6.18.3-1'), skin) != ''
+
+
+def test_the_font_add_on_must_be_built_and_the_one_the_skin_requires(tmp_path):
+    """The Default fontset loads its fonts from resource.font.nightcity.jp: without it every label
+    of the test Kodi is arial."""
+    skin = _addon(tmp_path / 'skin', '0.4.126', [('resource.font.nightcity.jp', '0.1.2')])
+    check = kodidev_setup.font_problem
+    assert check(_addon(tmp_path / 'same', '0.1.2'), skin) == ''
+    assert check(_addon(tmp_path / 'newer', '0.2.0'), skin) == ''
+    old = check(_addon(tmp_path / 'old', '0.1.1'), skin)
+    assert '0.1.1' in old and '0.1.2' in old
+    assert 'build_fonts.py' in check(tmp_path / 'missing', skin)
+
+
+def test_the_font_add_on_is_copied_over_an_older_one(tmp_path):
+    font = _addon(tmp_path / 'build' / 'resource.font.nightcity.jp', '0.1.2')
+    old = _addon(tmp_path / 'addons' / 'resource.font.nightcity.jp', '0.1.1')
+    (old / 'gone.ttf').touch()
+    kodidev_setup.install_font_addon(tmp_path / 'addons', font)
+    assert (old / 'addon.xml').read_text() == (font / 'addon.xml').read_text()
+    assert not (old / 'gone.ttf').exists()

@@ -1,6 +1,7 @@
-"""Skin settings, Fonts for all languages: a switch, and below it while on the form of the Han
-characters. The fontset of a form takes its fonts from the add-on resource.font.nightcity.<form>,
-and only the chosen form's add-on is offered.
+"""Skin settings, Form of Han characters: the fonts for all languages are the Default fontset, in the
+Japanese forms, on the add-on resource.font.nightcity.jp the skin requires. The other two forms are
+fontsets on add-ons of their own, resource.font.nightcity.sc and .tc, and only the picked one's is
+offered.
 
 The flow runs on fake font add-ons without fonts, copied into this Kodi as the other fake add-ons
 are (no repository has them, so Kodi's InstallAddon finds nothing and the script says so). A Kodi
@@ -16,7 +17,9 @@ from conftest import _data, action, builtin, cond, info, kodi_log, rpc, screensh
 pytestmark = pytest.mark.e2e
 
 ADDON = 'resource.font.nightcity.{}'
-FORMS = ('jp', 'sc', 'tc')
+FORMS = ('sc', 'tc')  # with an add-on of their own to offer; the skin requires jp's
+OLD_JP = 'Nightcity all languages JP'  # the fontset Default replaced, still set for who had chosen it
+NOT_LOADED = 'trying arial.ttf'  # Kodi's log line for a font file it does not find
 FAKE = '.nightcity-e2e-fake'  # marks a folder this module wrote, never a mounted real add-on
 FAKE_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <addon id="{id}" name="Nightcity e2e fake {form}" version="0.0.1" provider-name="Nightcity e2e">
@@ -28,7 +31,6 @@ FAKE_XML = """<?xml version="1.0" encoding="UTF-8"?>
   </extension>
 </addon>
 """
-ON = 'String.StartsWith(Skin.Font,Nightcity all languages)'
 
 
 def installed(addon):
@@ -117,11 +119,6 @@ def settings_on(control):
     wait_for('Control.HasFocus({})'.format(control))
 
 
-def press_switch():
-    settings_on(604)
-    action('select')
-
-
 def pick_form(index):
     settings_on(605)
     action('select')
@@ -135,60 +132,70 @@ def label(i):
     return info(key)[key]
 
 
-def test_switch_and_form_offer_only_the_chosen_forms_addon(fake_fonts):
-    before = len(offered())
-    settings_on(604)
-    assert cond('!Control.IsVisible(605)', '!' + ON) == {'!Control.IsVisible(605)': True, '!' + ON: True}
-    screenshot('fontform-off')
+def set_fontset(name):
+    rpc('Settings.SetSettingValue', {'setting': 'lookandfeel.font', 'value': name})
+    wait_for('String.IsEqual(Skin.Font,{})'.format(name), timeout=30)
 
-    # on, English Kodi: the Japanese form, whose add-on is in no repository here
-    action('select')
-    wait_for('Window.IsVisible(notification)', timeout=15)
-    assert offered()[before:] == [ADDON.format('jp')]
-    assert info('Skin.Font')['Skin.Font'] == 'Default'
 
-    # with the add-on (a copied one comes disabled or enabled, the script enables it)
-    fake_install('jp')
-    press_switch()
-    wait_for(ON + ' + String.IsEqual(Skin.Font,Nightcity all languages JP)', timeout=30)
-    assert installed(ADDON.format('jp'))['enabled']
+def current_form(name):
+    """The picker starts on the form that is set; closed again."""
     settings_on(605)
-    screenshot('fontform-on')
+    action('select')
+    wait_for('Window.IsVisible(selectdialog)')
+    wait_for('String.IsEqual(Container(3).ListItem.Label,{})'.format(name))
+    builtin('Dialog.Close(all,true)')
+    wait_for('!Window.IsVisible(selectdialog)')
+
+
+def test_form_offers_only_its_own_addon(fake_fonts):
+    before = len(offered())
+    settings_on(605)
+    screenshot('hanform-default')
 
     # the forms in the picker
-    settings_on(605)
     action('select')
     wait_for('Window.IsVisible(selectdialog)')
     assert [label(i) for i in range(3)] == ['Japanese', 'Simplified Chinese', 'Traditional Chinese']
     builtin('Dialog.Close(all,true)')
     wait_for('!Window.IsVisible(selectdialog)')
 
-    # another form: only its add-on is offered, without it the form stays
+    # another form, whose add-on is in no repository here: offered, and the form stays
     pick_form(2)
     wait_for('Window.IsVisible(notification)', timeout=15)
-    assert offered()[before:] == [ADDON.format('jp'), ADDON.format('tc')]
-    assert info('Skin.Font')['Skin.Font'] == 'Nightcity all languages JP'
+    assert offered()[before:] == [ADDON.format('tc')]
+    assert info('Skin.Font')['Skin.Font'] == 'Default'
+
+    # with the add-on (a copied one comes disabled or enabled, the script enables it)
     fake_install('tc')
     pick_form(2)
     wait_for('String.IsEqual(Skin.Font,Nightcity all languages TC)', timeout=30)
-    settings_on(605)
+    assert installed(ADDON.format('tc'))['enabled']
     assert installed(ADDON.format('sc')) is None
-    assert offered()[before:] == [ADDON.format('jp'), ADDON.format('tc')]
+    assert offered()[before:] == [ADDON.format('tc')]
+    current_form('Traditional Chinese')
 
-    # off: the Default fontset, the form row goes
-    press_switch()
+    # back to the Japanese one: the Default fontset
+    pick_form(0)
     wait_for('String.IsEqual(Skin.Font,Default)', timeout=30)
-    settings_on(604)
-    wait_for('!Control.IsVisible(605)')
+    current_form('Japanese')
+
+
+def test_the_old_japanese_fontset_is_default(home):
+    """Who had chosen it keeps its name in Kodi's setting: Kodi shows its first fontset, Default."""
+    try:
+        set_fontset(OLD_JP)
+        current_form('Japanese')
+        assert "'{}'".format(OLD_JP) in kodi_log("defaulting to first fontset 'Default'")
+        assert 'nightcityhybridjp' not in kodi_log(NOT_LOADED).lower()
+    finally:
+        default_fontset()
 
 
 def test_real_fonts_load(real_fonts):
     """The fonts load from the add-ons, not arial.ttf in their place."""
-    rpc('Addons.SetAddonEnabled', {'addonid': ADDON.format('jp'), 'enabled': False})
-    press_switch()
-    wait_for('String.IsEqual(Skin.Font,Nightcity all languages JP)', timeout=30)
-    assert installed(ADDON.format('jp'))['enabled']
+    rpc('Addons.SetAddonEnabled', {'addonid': ADDON.format('sc'), 'enabled': False})
     for index, form in ((1, 'SC'), (2, 'TC')):
         pick_form(index)
         wait_for('String.IsEqual(Skin.Font,Nightcity all languages {})'.format(form), timeout=30)
-    assert 'NightcityHybrid' not in kodi_log('Unable to load font')
+    assert installed(ADDON.format('sc'))['enabled']
+    assert not kodi_log(NOT_LOADED)

@@ -9,7 +9,7 @@ import pytest
 from PIL import ImageFont
 
 from conftest import ROOT, parse
-from test_confuse_look import font_defs, font_file, fontset_of
+from test_confuse_look import font_defs, font_file
 from test_translations import LANGUAGES, entries
 
 WINDOW = ROOT / '1080i' / 'Custom_1120_Onboarding.xml'
@@ -214,8 +214,8 @@ KODI = {5: 'Settings', 166: 'Skin', 14200: 'Player'}
 
 @pytest.mark.parametrize('lang', ('en_gb',) + LANGUAGES)
 def test_each_page_text_fits_its_box(lang):
-    filename, size = font_defs(ROOT, fontset_of(lang))['font_body']
-    font = ImageFont.truetype(str(font_file(ROOT, filename)), size)
+    filename, size = font_defs(ROOT)['font_body']
+    font = ImageFont.truetype(str(font_file(ROOT, filename, lang)), size)
     ascent, descent = font.getmetrics()
     strings = {int(i): tr or en for i, en, tr in entries(lang)}
     for page, body in BODY.items():

@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Vajuta, et minna Avalehe esimesele lehele. Hoia all kiirmenüü jaoks."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Fondid kõigile keeltele"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Vajab selle kuju fondi lisandmoodulit, mis pole paigaldatud."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Traditsiooniline hiina"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Näitab teksti kirjasüsteemides, mida rüü fondis pole, näiteks hiina, jaapani, korea ja haruldasemaid kirillitsa tähti, tühjade kastide asemel. Ladina tekst näeb välja nagu varem. Vajab umbes 40 MB fondi lisandmoodulit, mida pakutakse paigaldamiseks."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity kõik keeled (jaapani)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Hani märkide kuju"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Iga kuju näitab kõiki keeli. Erineb ainult mõne hiina ja jaapani keele ühise märgi kuju: vali see, mida loed."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Iga kuju näitab kõiki keeli. Erineb ainult mõne hiina ja jaapani keele ühise märgi kuju: vali see, mida loed. Lihtsustatud ja traditsiooniline hiina vajavad kumbki umbes 40 MB fondi lisandmoodulit, mida pakutakse paigaldamiseks."
 
 msgctxt "#31799"
 msgid "Show the key hints"

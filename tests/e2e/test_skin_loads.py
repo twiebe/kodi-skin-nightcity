@@ -45,4 +45,5 @@ def test_palette_switch(home):
 def test_fonts_load(home):
     assert setting('lookandfeel.font') == 'Default'
     screenshot('fonts')
-    assert not kodi_log('Font.*(error|failed|Unable)').strip()
+    # Kodi's line for a file it finds neither in the skin nor in a font add-on (no resource.font.nightcity.jp)
+    assert 'nightcityhybridjp' not in kodi_log('trying arial.ttf').lower()

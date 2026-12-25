@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Ana sayfanın ilk sayfası için bas. Hızlı menü için basılı tut."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Tüm diller için yazı tipleri"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Bu biçimin yazı tipi eklentisi gerekiyor, ancak yüklü değil."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Geleneksel Çince"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Kaplama yazı tipinde olmayan yazı sistemlerini (Çince, Japonca, Korece ve daha nadir Kiril harfleri gibi) boş kutular yerine gösterir. Latin metin eskisi gibi görünür. Yaklaşık 40 MB’lık bir yazı tipi eklentisi gerekir; yüklenmesi önerilir."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity tüm diller (Japonca)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Han karakterlerinin biçimi"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Her biçim tüm dilleri gösterir. Yalnızca Çince ve Japoncanın ortak kullandığı bazı karakterlerin şekli farklıdır: okuduğunuzu seçin."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Her biçim tüm dilleri gösterir. Yalnızca Çince ve Japoncanın ortak kullandığı bazı karakterlerin şekli farklıdır: okuduğunuzu seçin. Basitleştirilmiş ve Geleneksel Çince için yaklaşık 40 MB’lık birer yazı tipi eklentisi gerekir; yüklenmesi önerilir."
 
 msgctxt "#31799"
 msgid "Show the key hints"

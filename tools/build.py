@@ -162,7 +162,8 @@ def _zip(src, out_dir, pre, assembled=False):
     if pre:
         version = prerelease(addon_id, version, out_dir)
     target = out_dir / '{}-{}.zip'.format(addon_id, version)
-    skip = set() if assembled else unused_fonts()
+    # RetroUI, which the fonts of the font add-ons are made from, still ships
+    skip = set() if assembled else {name for name in unused_fonts() if not name.startswith('RetroUI')}
     out_dir = out_dir.resolve()
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as zf:
         for path in sorted(src.rglob('*')):

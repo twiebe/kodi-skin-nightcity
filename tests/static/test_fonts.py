@@ -4,7 +4,7 @@ import re
 from fontTools.ttLib import TTFont
 
 from conftest import ROOT, layout_files, parse
-from test_confuse_look import fontset_of
+from test_confuse_look import FONTSET, font_file, skin_twin
 
 NAMES = {'font_tiny', 'font_small', 'font_body', 'font_label', 'font_title', 'font_hero', 'font_wordmark',
          'font_caps', 'font_caps_pill', 'font_caps_line', 'font_caps_small', 'font_caps_small_upper', 'font_num', 'font_num_small', 'font_clock', 'font_temp', 'font10', 'font12', 'font13', 'font14'}
@@ -20,26 +20,49 @@ def fontsets():
 
 
 def font_files_by_name():
-    return {f.findtext('name'): f.findtext('filename') for f in fontsets()['Default'].iter('font')}
+    """The skin font behind each font of the Default fontset (fonts/): the hybrid font Kodi loads is
+    made from it and keeps its glyphs."""
+    return {f.findtext('name'): skin_twin(f.findtext('filename')) for f in fontsets()['Default'].iter('font')}
 
 
-REGIONS = ('JP', 'SC', 'TC')
-ALL_SCRIPTS = ['Nightcity all languages {}'.format(r) for r in REGIONS]
+REGIONS = ('SC', 'TC')
+HAN_FORMS = ['Nightcity all languages {}'.format(r) for r in REGIONS]
 
 
 def test_fontsets_same_names():
     sets = fontsets()
-    assert set(sets) == {'Default', 'Arial'} | set(ALL_SCRIPTS)
+    assert set(sets) == {'Default', 'Arial'} | set(HAN_FORMS)
     assert set(font_files_by_name()) == NAMES
-    for fontset in ['Arial'] + ALL_SCRIPTS:
+    for fontset in ['Arial'] + HAN_FORMS:
         assert {f.findtext('name') for f in sets[fontset].iter('font')} == NAMES
 
 
+def test_default_is_the_first_fontset():
+    """Kodi takes the first fontset for a name the file lacks (GUIFontManager::LoadFonts, and the
+    font setting shows it): Nightcity all languages JP, which Default replaced, stays set for who
+    had chosen it."""
+    assert next(parse(ROOT / '1080i' / 'Font.xml').iter('fontset')).get('id') == 'Default'
+
+
+def test_default_loads_the_fonts_for_all_languages():
+    """Default is on the hybrid fonts of the required add-on resource.font.nightcity.jp: the skin
+    fonts with the other scripts added, the Han characters in their Japanese forms."""
+    files = {f.findtext('filename') for f in fontsets()['Default'].iter('font')}
+    assert files == {'NightcityHybridJP-Medium.ttf', 'NightcityHybridJP-SemiBold.ttf', 'NightcityHybridJP-Bold.ttf',
+                     'NightcityHybridJPWide-SemiBold.ttf', 'NightcityHybridJPWide-Bold.ttf',
+                     'NightcityHybridJPWideLine-SemiBold.ttf', 'NightcityHybridJPMono-Regular.ttf'}
+
+
+def test_kodi_names_the_fontsets_alike():
+    """Kodi's own list (Interface > Skin > Fonts) names each by its form of the Han characters."""
+    assert {i: fs.get('idloc') for i, fs in fontsets().items()} == {
+        'Default': '31784', 'Arial': None, HAN_FORMS[0]: '31785', HAN_FORMS[1]: '31786'}
+
+
 @pytest.mark.parametrize('region', REGIONS)
-def test_all_scripts_fontset_is_default_on_the_hybrid_twins(region):
-    """Nightcity all languages <region> is the Default fontset to the letter, each file swapped for its twin in
-    resource.font.nightcity.<region> (Kodi looks a file up in the installed font add-ons): the same
-    font with the other scripts added, so Latin text looks as in Default."""
+def test_han_form_fontset_is_default_on_its_own_fonts(region):
+    """Nightcity all languages <region> is the Default fontset to the letter, each file swapped for
+    the one of resource.font.nightcity.<region> (Kodi looks a file up in the installed font add-ons)."""
     twin = {'RetroUI-Medium.ttf': 'NightcityHybrid{}-Medium.ttf', 'RetroUI-SemiBold.ttf': 'NightcityHybrid{}-SemiBold.ttf',
             'RetroUI-Bold.ttf': 'NightcityHybrid{}-Bold.ttf', 'RetroUIWide-SemiBold.ttf': 'NightcityHybrid{}Wide-SemiBold.ttf',
             'RetroUIWide-Bold.ttf': 'NightcityHybrid{}Wide-Bold.ttf',
@@ -49,12 +72,12 @@ def test_all_scripts_fontset_is_default_on_the_hybrid_twins(region):
     def entries(fontset):
         return [(f.findtext('name'), f.findtext('filename'), f.findtext('size'), f.findtext('style'), f.findtext('aspect'))
                 for f in fontsets()[fontset].iter('font')]
-    expect = [(n, twin[f].format(region), size, style, aspect) for n, f, size, style, aspect in entries('Default')]
+    expect = [(n, twin[skin_twin(f)].format(region), size, style, aspect) for n, f, size, style, aspect in entries('Default')]
     assert entries('Nightcity all languages ' + region) == expect
 
 
 def test_arial_fontset_is_kodis_own_font():
-    """Arial is for a language the skin fonts lack (Japanese): Kodi's media/Fonts/arial.ttf, which
+    """Arial is for a language the font add-ons lack (Arabic, Hebrew): Kodi's media/Fonts/arial.ttf, which
     every Kodi has, so the skin ships nothing for it. Only the underline font stays the skin's."""
     for f in fontsets()['Arial'].iter('font'):
         assert f.findtext('filename') == ('RetroUIWideLine-SemiBold.ttf' if f.findtext('name') == 'font_caps_line' else 'arial.ttf')
@@ -88,10 +111,10 @@ def skin_texts():
 
 
 def po_texts():
-    """The strings of the languages shown in the skin fonts (not Japanese, Korean and Chinese, see
-    test_arial_fontset_is_kodis_own_font)."""
+    """The strings of the languages the skin's own fonts hold (not Japanese, Korean and Chinese, see
+    test_the_font_add_on_holds_the_other_languages)."""
     for po in ROOT.glob('language/*/strings.po'):
-        if fontset_of(po.parent.name.split('.')[-1]) != 'Default':
+        if po.parent.name.split('.')[-1] in FONTSET:
             continue
         for m in re.finditer(r'^msgstr "(.*)"$', po.read_text(encoding='utf-8'), re.M):
             yield po.parent.name, m.group(1)
@@ -106,6 +129,17 @@ def test_label_glyph_coverage():
     for name in UI_FONTS:
         missing = sorted(c for c in chars if ord(c) not in cmap(name))
         assert not missing, (name, missing)
+
+
+@pytest.mark.parametrize('lang', sorted(FONTSET))
+def test_the_font_add_on_holds_the_other_languages(lang):
+    """Japanese, Korean and Chinese are read in the Default fontset too, on the glyphs the font add-on
+    adds to the skin fonts."""
+    po = ROOT / 'language' / 'resource.language.{}'.format(lang) / 'strings.po'
+    chars = glyphs(''.join(re.findall(r'^msgstr "(.*)"$', po.read_text(encoding='utf-8'), re.M)))
+    for filename in {f.findtext('filename') for f in fontsets()['Default'].iter('font')}:
+        cmap = TTFont(font_file(ROOT, filename, lang), lazy=True).getBestCmap()
+        assert not sorted(c for c in chars if ord(c) not in cmap), filename
 
 
 def test_mono_labels_glyph_coverage():
@@ -129,7 +163,7 @@ def localized(label):
         return
     for po in ROOT.glob('language/*/strings.po'):
         lang = po.parent.name.split('.')[-1]
-        if lang == 'en_gb' or fontset_of(lang) != 'Default':
+        if lang == 'en_gb' or lang in FONTSET:
             continue
         text = dict(re.findall(r'msgctxt "#(\d+)"\nmsgid "(?:[^"\\]|\\.)*"\nmsgstr "((?:[^"\\]|\\.)*)"', po.read_text(encoding='utf-8')))
         yield lang, re.sub(r'\$LOCALIZE\[(\d+)\]', lambda m: text.get(m.group(1), ''), label)

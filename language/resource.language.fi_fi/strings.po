@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Paina Kodin ensimmäiselle sivulle. Pidä painettuna pikavalikkoa varten."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Fontit kaikille kielille"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Vaatii tämän muodon fonttilisäosan, jota ei ole asennettu."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Perinteinen kiina"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Näyttää tekstin kirjoitusjärjestelmissä, joita teeman fontista puuttuu, kuten kiina, japani, korea ja harvinaisemmat kyrilliset kirjaimet, tyhjien laatikoiden sijaan. Latinalainen teksti näyttää samalta kuin ennen. Vaatii noin 40 Mt:n fonttilisäosan, jota tarjotaan asennettavaksi."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity kaikki kielet (japani)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Han-merkkien muoto"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Jokainen muoto näyttää kaikki kielet. Vain joidenkin kiinan ja japanin yhteisten merkkien muoto eroaa: valitse se, jota luet."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Jokainen muoto näyttää kaikki kielet. Vain joidenkin kiinan ja japanin yhteisten merkkien muoto eroaa: valitse se, jota luet. Yksinkertaistettu ja perinteinen kiina vaativat kumpikin noin 40 Mt:n fonttilisäosan, jota tarjotaan asennettavaksi."
 
 msgctxt "#31799"
 msgid "Show the key hints"

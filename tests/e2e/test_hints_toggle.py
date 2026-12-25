@@ -52,7 +52,7 @@ def test_on_by_default_and_the_row_switches_it(clean):
     wait_for('Control.IsVisible(9059)')
 
 
-def test_the_row_sits_between_tint_and_fonts(clean):
+def test_the_row_sits_between_tint_and_the_han_forms(clean):
     skin_settings_menu()
     builtin('SetFocus(602)')
     wait_for('Control.HasFocus(602)')
@@ -62,7 +62,7 @@ def test_the_row_sits_between_tint_and_fonts(clean):
         action('down')
     wait_for('Control.HasFocus(607)')
     action('down')
-    wait_for('Control.HasFocus(604)')
+    wait_for('Control.HasFocus(605)')
     action('up')
     wait_for('Control.HasFocus(607)')
 

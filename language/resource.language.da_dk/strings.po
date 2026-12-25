@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Tryk for den første side af Hjem. Hold for hurtigmenuen."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Skrifttyper til alle sprog"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Kræver skrifttype-tilføjelsen til denne form, som ikke er installeret."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Traditionelt kinesisk"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Viser tekst i skriftsystemer, som skinnets skrifttype mangler, f.eks. kinesisk, japansk, koreansk og sjældnere kyrilliske bogstaver, i stedet for tomme firkanter. Latinsk tekst ser ud som før. Kræver en skrifttype-tilføjelse på omkring 40 MB, som tilbydes til installation."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity alle sprog (japansk)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Form på han-tegn"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Hver form viser alle sprog. Kun formen på nogle tegn, som kinesisk og japansk deler, er forskellig: vælg den, du læser."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Hver form viser alle sprog. Kun formen på nogle tegn, som kinesisk og japansk deler, er forskellig: vælg den, du læser. Forenklet og traditionelt kinesisk kræver hver en skrifttype-tilføjelse på omkring 40 MB, som tilbydes til installation."
 
 msgctxt "#31799"
 msgid "Show the key hints"

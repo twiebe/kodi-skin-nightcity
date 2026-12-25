@@ -22,7 +22,7 @@ HERO_TEXTURES = ('mask_hero', 'hero_scrim')  # half the size of the hero on scre
 LOCALIZE = re.compile(r'\$LOCALIZE\[(\d+)\]')
 
 
-# Kodi's own fonts (media/Fonts), for the fontset a language the skin fonts lack is shown in
+# Kodi's own fonts (media/Fonts), for the fontset a language Confuse's fonts lack is shown in
 KODI_FONTS = ROOT.parent / 'xbmc' / 'media' / 'Fonts'
 FONTSET = {'ja_jp': 'Arial', 'ko_kr': 'Arial', 'zh_cn': 'Arial', 'zh_tw': 'Arial'}  # language -> fontset, Default for the others
 
@@ -37,8 +37,28 @@ def font_defs(root, fontset='Default'):
             for f in parse(root / '1080i' / 'Font.xml').find("fontset[@id='{}']".format(fontset)).iter('font')}
 
 
-def font_file(root, filename):
-    """The skin's font, else Kodi's of that name; a test skips when Kodi's sources are not at hand."""
+HYBRID = re.compile(r'NightcityHybrid(JP|SC|TC)(.*)')  # a font of the add-on resource.font.nightcity.<region>
+FONT_ADDONS = ROOT.parent / 'kodi-font-nightcity' / '_build' / 'addons'
+
+
+def skin_twin(filename):
+    """The skin font a hybrid font of the font add-ons is made from: the same glyphs and metrics for
+    all it holds itself. Any other font as it is."""
+    match = HYBRID.fullmatch(filename)
+    return 'RetroUI' + match.group(2) if match else filename
+
+
+def font_file(root, filename, lang=None):
+    """The skin's font, else Kodi's of that name; a test skips when Kodi's sources are not at hand. A
+    hybrid font is its skin twin, or for a language the twin lacks (FONTSET) the font add-on's own
+    file, built next to this checkout (tools/build_fonts.py of kodi-font-nightcity), else a skip."""
+    hybrid = HYBRID.fullmatch(filename)
+    if hybrid and lang in FONTSET:
+        path = FONT_ADDONS / 'resource.font.nightcity.{}'.format(hybrid.group(1).lower()) / 'resources' / filename
+        if not path.is_file():
+            pytest.skip('no font add-ons at {}'.format(FONT_ADDONS))
+        return path
+    filename = skin_twin(filename)
     if (root / 'fonts' / filename).is_file():
         return root / 'fonts' / filename
     if not (KODI_FONTS / filename).is_file():

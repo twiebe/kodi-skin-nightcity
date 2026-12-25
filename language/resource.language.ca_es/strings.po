@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Prem-lo per anar a la primera pàgina d'Inici. Mantén-lo per al menú ràpid."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Tipus de lletra per a tots els idiomes"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Cal el complement de tipus de lletra d'aquesta forma, que no està instal·lat."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Xinès tradicional"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Mostra text en escriptures que el tipus de lletra de l’aparença no té, com el xinès, el japonès, el coreà i lletres ciríl·liques poc habituals, en lloc de quadres buits. El text llatí es veu com abans. Cal un complement de tipus de lletra d’uns 40 MB, que s’ofereix per instal·lar."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity tots els idiomes (japonès)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Forma dels caràcters han"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Cada forma mostra tots els idiomes. Només canvia la forma d’alguns caràcters que comparteixen el xinès i el japonès: trieu la que llegiu."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Cada forma mostra tots els idiomes. Només canvia la forma d’alguns caràcters que comparteixen el xinès i el japonès: trieu la que llegiu. El xinès simplificat i el tradicional necessiten cadascun un complement de tipus de lletra d’uns 40 MB, que s’ofereix per instal·lar."
 
 msgctxt "#31799"
 msgid "Show the key hints"
