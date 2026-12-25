@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Натисніть, щоб відкрити першу сторінку Головної. Утримуйте для швидкого меню."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Шрифти для всіх мов"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Потрібне шрифтове доповнення цієї форми, його не встановлено."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Традиційна китайська"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Показує текст у писемностях, яких немає у шрифті оболонки, наприклад китайську, японську, корейську та рідкісні кириличні літери, замість порожніх квадратів. Латинський текст виглядає як раніше. Потрібне шрифтове доповнення розміром близько 40 МБ, його запропонують установити."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity усі мови (японська)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Форма ханьських ієрогліфів"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Кожна форма показує всі мови. Відрізняється лише написання деяких ієрогліфів, спільних для китайської та японської: виберіть ту, яку читаєте."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Кожна форма показує всі мови. Відрізняється лише написання деяких ієрогліфів, спільних для китайської та японської: виберіть ту, яку читаєте. Для спрощеної та традиційної китайської потрібне окреме шрифтове доповнення розміром близько 40 МБ, його запропонують установити."
 
 msgctxt "#31799"
 msgid "Show the key hints"

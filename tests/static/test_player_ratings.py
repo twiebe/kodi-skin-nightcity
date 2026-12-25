@@ -3,7 +3,7 @@ badges of what plays, for a movie or an episode TMDb Helper's player ratings as 
 kept them (nc.kept.player.*), for music Kodi's own ratings of the song and its album. The block
 got taller for it and for a longer plot; the text keeps its size."""
 import navigation
-from conftest import ROOT, parse
+from conftest import ROOT, parse, px
 
 SKIN = ROOT / '1080i'
 PLOT_LINE = 38  # font_body
@@ -81,7 +81,7 @@ def test_plot_is_taller_with_the_same_font():
     text redraws the whole screen (test_plot_text.py)."""
     plot = next(c for c in details().findall('control') if c.get('type') == 'textbox')
     assert plot.findtext('font') == 'font_body'
-    assert int(plot.findtext('height')) == 5 * PLOT_LINE + 2
+    assert px(plot.findtext('height')) // PLOT_LINE == 5
     assert plot.find('autoscroll') is None
 
 
@@ -92,7 +92,7 @@ def test_block_ends_above_the_seek_line():
     plot = next(c for c in group.findall('control') if c.get('type') == 'textbox')
     bar = next(c for c in seekbar.find('controls').findall('control')
                if c.get('type') == 'group' and _top(c) == 1000)
-    assert _top(group) + _top(plot) + int(plot.findtext('height')) <= _top(bar) - 40
+    assert _top(group) + _top(plot) + px(plot.findtext('height')) <= _top(bar) - 40
     # the dark gradient behind still starts above the block when the OSD lifts it by 130
     scrim = next(c for c in seekbar.find('controls').findall('control') if c.get('type') == 'image')
     assert _top(scrim) + int(scrim.findtext('height')) == 1080

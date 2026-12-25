@@ -108,7 +108,7 @@ def test_the_low_heads_plot_runs_past_the_details_column():
     box = control('9047')
     assert box.findtext('visible') == LOW
     assert (box.findtext('left'), box.findtext('top'), box.findtext('width'), box.findtext('height')) == \
-        ('394', '367', '1176', '116')
+        ('394', '367', '1176', 'LookPlot3Height')
     assert params(own_hero())['plotvisible'] == '!' + LOW
     assert box.findtext('label') == '$VAR[InfoShowTagline]$INFO[ListItem.Plot]'
 

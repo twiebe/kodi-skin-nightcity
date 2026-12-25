@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "누르면 홈의 첫 페이지로 갑니다. 길게 누르면 빠른 메뉴가 열립니다."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "모든 언어용 글꼴"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "이 자형의 글꼴 애드온이 필요하지만 설치되어 있지 않습니다."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "중국어 번체"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "스킨 글꼴에 없는 문자(중국어, 일본어, 한국어, 드문 키릴 문자 등)를 빈 네모 대신 보여 줍니다. 라틴 문자는 이전과 똑같이 보입니다. 약 40MB 크기의 글꼴 애드온이 필요하며, 설치를 안내합니다."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity 모든 언어 (일본어)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "한자 자형"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "어떤 자형이든 모든 언어를 표시합니다. 중국어와 일본어가 함께 쓰는 일부 한자의 모양만 다릅니다. 읽기 편한 것을 고르세요."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "어떤 자형이든 모든 언어를 표시합니다. 중국어와 일본어가 함께 쓰는 일부 한자의 모양만 다릅니다. 읽기 편한 것을 고르세요. 중국어 간체와 번체에는 각각 약 40MB 크기의 글꼴 애드온이 필요하며, 설치를 안내합니다."
 
 msgctxt "#31799"
 msgid "Show the key hints"

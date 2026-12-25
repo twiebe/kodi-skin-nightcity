@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "按下转到主页的第一页，按住打开快捷菜单。"
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "适用于所有语言的字体"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "需要此字形的字体附加组件，但尚未安装。"
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "繁体中文"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "显示皮肤字体缺少的文字，例如中文、日文、韩文和较少见的西里尔字母，而不是空白方框。拉丁文字保持原样。需要一个约 40 MB 的字体附加组件，会提示安装。"
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity 所有语言 (日本)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "汉字字形"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "每种字形都能显示所有语言。只有中文和日文共用的部分汉字写法不同：请选择你习惯阅读的一种。"
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "每种字形都能显示所有语言。只有中文和日文共用的部分汉字写法不同：请选择你习惯阅读的一种。简体中文和繁体中文字形各需要一个约 40 MB 的字体附加组件，会提示安装。"
 
 msgctxt "#31799"
 msgid "Show the key hints"

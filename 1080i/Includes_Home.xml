@@ -328,7 +328,7 @@
         <param name="metatop" default="279"/>
         <param name="ratingstop" default="325"/>
         <param name="plottop" default="367"/>
-        <param name="plotheight" default="116"/>
+        <param name="plotheight" default="LookPlot3Height"/>
         <!-- before the plot (the info page: a show's tag line on Kodi 22) and when it shows (the
              info page puts a season's plot in its place) -->
         <param name="plotprefix" default=""/>
@@ -2465,7 +2465,7 @@
                     <left>16</left>
                     <top>64</top>
                     <width>156</width>
-                    <height>60</height>
+                    <height>67</height>
                     <font>font_tiny</font>
                     <textcolor>text</textcolor>
                     <include content="LookLabelCase">
@@ -2477,7 +2477,7 @@
                     <left>16</left>
                     <top>64</top>
                     <width>156</width>
-                    <height>60</height>
+                    <height>67</height>
                     <font>font_tiny</font>
                     <textcolor>focus_text</textcolor>
                     <include content="LookLabelCase">

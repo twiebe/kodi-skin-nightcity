@@ -38,7 +38,7 @@ More in Kodi's add-on browser: movies, music, settings and the quick menu. `tool
 - Music: a Music page on Home with an album spotlight and rows (OK on its tab opens all albums), album and artist pages, a player screen and a music OSD with the queue
 - After an episode started from its info page stops, the info page comes back on the episode that played last
 - Palettes: Netrunner (default), Tokyo Night, Catppuccin (Mocha)
-- Fonts: Rajdhani for text, Share Tech Mono for numbers and times
+- Fonts: Rajdhani for text, Share Tech Mono for numbers and times, with Chinese, Japanese, Korean and rarer Cyrillic letters whatever language Kodi is set to. They come from the add-on `resource.font.nightcity.jp`, which Kodi installs along with the skin. Chinese characters have their Japanese forms; the skin settings (Main menu > Appearance > Form of Han characters) switch to the simplified or traditional Chinese ones and install their add-on
 - Focus glow on cards and buttons
 
 ## Usage notes
@@ -75,7 +75,7 @@ Nightcity comes from the twiebe repository, which also keeps it up to date. It n
 
 1. Settings > File manager > Add source: both addresses above.
 2. Settings > Add-ons > Install from zip file: first `repository.jurialmunkey-<version>.zip` from the jurialmunkey source, then `repository.twiebe-<version>.zip` from the twiebe source.
-3. Add-ons > Install from repository > twiebe Repository > Look and feel > Skin > Nightcity > Install. Kodi installs the TMDb Helper fork with it and offers to switch to the skin; later under Settings > Interface > Skin.
+3. Add-ons > Install from repository > twiebe Repository > Look and feel > Skin > Nightcity > Install. Kodi installs the TMDb Helper fork and the font add-on (about 40 MB) with it and offers to switch to the skin; later under Settings > Interface > Skin.
 
 The fork replaces jurialmunkey's TMDb Helper: if that is installed, Kodi asks to replace it (Yes, its settings and data stay). Its version always ranks above jurialmunkey's, so with the twiebe repository installed Kodi keeps the fork on updates.
 
@@ -94,7 +94,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest tests/e2e -q -m e2e   # needs the kodi-dev environment, see tools/kodidev_setup.py
 ```
 
-The e2e suite runs in parallel on a kodi-dev pool (several environments, each with its own Kodi and Jellyfin, see the kodi-dev README), one pytest-xdist worker per Kodi. The pool copies kodi-dev's `data/` as its template, so run `tools/kodidev_setup.py` before the first `pool up`: it also adds the titles the TMDb tests open. Each test run restarts the pool Kodis, so the skin's startup is the working tree's. `--dist loadfile` keeps each file on one Kodi, some files rely on their test order. `-m "e2e and not slow"` leaves out the tests that take more than 20 s. A pool of its own (`KDEV_POOL=NAME`) copies the default pool's template; one made from an older kdev seed (no libraries, no music) stops the run at its start with what is missing and how to make it again.
+The e2e suite runs in parallel on a kodi-dev pool (several environments, each with its own Kodi and Jellyfin, see the kodi-dev README), one pytest-xdist worker per Kodi. The pool copies kodi-dev's `data/` as its template, so run `tools/kodidev_setup.py` before the first `pool up`: it also adds the titles the TMDb tests open and the font add-on the skin requires, from a build of [kodi-font-nightcity](https://github.com/twiebe/kodi-font-nightcity) next to this checkout. Each test run restarts the pool Kodis, so the skin's startup is the working tree's. `--dist loadfile` keeps each file on one Kodi, some files rely on their test order. `-m "e2e and not slow"` leaves out the tests that take more than 20 s. A pool of its own (`KDEV_POOL=NAME`) copies the default pool's template; one made from an older kdev seed (no libraries, no music) stops the run at its start with what is missing and how to make it again.
 
 ```
 /workspaces/kodi-dev/kdev pool up --skin "$PWD"   # this checkout in every worker
@@ -132,7 +132,7 @@ coffee on [Ko-fi](https://ko-fi.com/thomaswiebe). Every bit helps keep it going.
 - [Arctic Fuse 3](https://github.com/jurialmunkey/skin.arctic.fuse.3) by jurialmunkey: the reference for the home layout and the TMDb Helper integration.
 - [TMDb Helper](https://github.com/jurialmunkey/plugin.video.themoviedb.helper) by jurialmunkey: online movie and TV data.
 - Cyberpunk 2077 by CD Projekt Red: the inspiration for the look; no assets are taken from it.
-- [Rajdhani](https://fonts.google.com/specimen/Rajdhani) by Indian Type Foundry and [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) by Carrois Apostrophe, under the SIL Open Font License 1.1. `tools/make_fonts.py` builds the RetroUI fonts from Rajdhani plus symbols from [Noto Sans Symbols 2](https://fonts.google.com/noto/specimen/Noto+Sans+Symbols+2) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), and the characters it cannot build from Rajdhani's own glyphs from [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) and [Noto Sans Symbols](https://fonts.google.com/noto/specimen/Noto+Sans+Symbols) (all OFL); RetroUI Mono is built the same way from Share Tech Mono. RetroUI, RetroUIWide and RetroUI Mono are renamed derivatives under the same license.
+- [Rajdhani](https://fonts.google.com/specimen/Rajdhani) by Indian Type Foundry and [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) by Carrois Apostrophe, under the SIL Open Font License 1.1. `tools/make_fonts.py` builds the RetroUI fonts from Rajdhani plus symbols from [Noto Sans Symbols 2](https://fonts.google.com/noto/specimen/Noto+Sans+Symbols+2) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), and the characters it cannot build from Rajdhani's own glyphs from [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) and [Noto Sans Symbols](https://fonts.google.com/noto/specimen/Noto+Sans+Symbols) (all OFL); RetroUI Mono is built the same way from Share Tech Mono. RetroUI, RetroUIWide and RetroUI Mono are renamed derivatives under the same license. The fonts Kodi loads are made from them in [kodi-font-nightcity](https://github.com/twiebe/kodi-font-nightcity), which adds the other scripts.
 - Colour palettes after [Tokyo Night](https://github.com/folke/tokyonight.nvim) and [Catppuccin](https://catppuccin.com).
 - Control ids follow Kodi's window code and Estuary; no Estuary layout is copied.
 

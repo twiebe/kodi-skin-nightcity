@@ -242,7 +242,6 @@
         <value condition="Control.HasFocus(638)">$LOCALIZE[31467]</value>
         <value condition="Control.HasFocus(602)">$LOCALIZE[31340]</value>
         <value condition="Control.HasFocus(607)">$LOCALIZE[31800]</value>
-        <value condition="Control.HasFocus(604)">$LOCALIZE[31783]</value>
         <value condition="Control.HasFocus(605)">$LOCALIZE[31811]</value>
         <value condition="Control.HasFocus(9002)">$LOCALIZE[31265]</value>
         <value condition="Control.HasFocus(9003)">$LOCALIZE[31266]</value>
@@ -1423,11 +1422,12 @@
         <value condition="String.IsEqual(Skin.CurrentColourTheme,amberphosphor)">Amber Phosphor</value>
         <value>[CAPITALIZE]$INFO[Skin.CurrentColourTheme][/CAPITALIZE]</value>
     </variable>
-    <!-- the form of the Han characters of the Nightcity all languages fontset Kodi has set
-         (skin settings: the row shows only while one is set) -->
+    <!-- the form of the Han characters of the fontset Kodi has set (skin settings), or the name of
+         Kodi's own font where that is set -->
     <variable name="HanFormLabel">
         <value condition="String.IsEqual(Skin.Font,Nightcity all languages SC)">$LOCALIZE[31781]</value>
         <value condition="String.IsEqual(Skin.Font,Nightcity all languages TC)">$LOCALIZE[31782]</value>
+        <value condition="String.IsEqual(Skin.Font,Arial)">Arial</value>
         <value>$LOCALIZE[31780]</value>
     </variable>
     <!-- the tour (Custom_1120_Onboarding.xml): its kicker, the text of each page, and what OK

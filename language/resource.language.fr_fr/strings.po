@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Appuyez pour la première page d'Accueil. Maintenez pour le menu rapide."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Polices pour toutes les langues"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Nécessite l'extension de police de cette forme, qui n'est pas installée."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Chinois traditionnel"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Affiche le texte dans les écritures absentes de la police du skin, comme le chinois, le japonais, le coréen et des lettres cyrilliques plus rares, au lieu de carrés vides. Le texte latin reste le même. Nécessite une extension de police d’environ 40 Mo, proposée à l’installation."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity toutes les langues (japonais)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Forme des caractères han"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Chaque forme affiche toutes les langues. Seule la forme de certains caractères communs au chinois et au japonais change : choisissez celle que vous lisez."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Chaque forme affiche toutes les langues. Seule la forme de certains caractères communs au chinois et au japonais change : choisissez celle que vous lisez. Le chinois simplifié et le chinois traditionnel nécessitent chacun une extension de police d’environ 40 Mo, proposée à l’installation."
 
 msgctxt "#31799"
 msgid "Show the key hints"

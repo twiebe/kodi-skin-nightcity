@@ -118,6 +118,9 @@
     <constant name="LookHeroRatingsTop">466</constant>
     <constant name="LookHeroPlotTop">506</constant>
     <constant name="LookHeroPlotHeight">72</constant>
+    <constant name="LookPlot3Height">116</constant>
+    <constant name="LookPlot4Height">160</constant>
+    <constant name="LookPlot5Height">192</constant>
     <constant name="LookHeroFocusTop">590</constant>
     <constant name="LookHeroPillsLeft">102</constant>
     <constant name="LookHeroPillsTop">580</constant>

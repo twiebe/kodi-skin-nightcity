@@ -1549,10 +1549,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr ""
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr ""
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr ""
@@ -1577,10 +1573,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr ""
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr ""
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr ""
@@ -1598,7 +1590,7 @@ msgid "Form of Han characters"
 msgstr ""
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
 msgstr ""
 
 msgctxt "#31799"

@@ -41,7 +41,14 @@
     <constant name="LookHeroMetaTop">279</constant>
     <constant name="LookHeroRatingsTop">325</constant>
     <constant name="LookHeroPlotTop">367</constant>
-    <constant name="LookHeroPlotHeight">116</constant>
+    <constant name="LookHeroPlotHeight">122</constant>
+    <!-- Plot boxes of three, four and five lines of font_body. A line is 38 high, but its letters
+         reach deeper (dots under Arabic, vowels under Thai) and Kodi clips at the box's bottom: so
+         the last line has its full depth. Any higher and the tops of the next line show, which
+         Kodi draws too (tests/static/test_text_box_heights.py) -->
+    <constant name="LookPlot3Height">122</constant>
+    <constant name="LookPlot4Height">161</constant>
+    <constant name="LookPlot5Height">199</constant>
     <constant name="LookHeroFocusTop">507</constant>
     <constant name="LookHeroPillsLeft">384</constant>
     <constant name="LookHeroPillsTop">497</constant>
@@ -901,16 +908,15 @@
     </include>
 
     <!-- The appearance group at the end of the skin settings' main menu category: the colour
-         scheme, the tint, the key hints and the Nightcity all languages fontsets of Font.xml, with room for the
-         form row that shows while they are on (empty at the end of the page while off) -->
+         scheme, the tint, the key hints and the form of the Han characters -->
     <include name="LookAppearanceRows">
-        <height>333</height>
+        <height>281</height>
     </include>
     <!-- the key hints' row (SkinSettings.xml 607): after Tint artwork -->
     <constant name="LookHintsRowTop">157</constant>
     <!-- the colour schemes that can tint the artwork (Variables.xml ArtTint) -->
     <expression name="ArtTintable">String.IsEqual(Skin.CurrentColourTheme,amberphosphor) | String.IsEqual(Skin.CurrentColourTheme,greenphosphor)</expression>
-    <!-- the skin settings offer the Nightcity all languages fontsets of Font.xml -->
+    <!-- the skin settings offer the forms of the Han characters (the fontsets of Font.xml) -->
     <expression name="LookAllScripts">true</expression>
 
 </includes>

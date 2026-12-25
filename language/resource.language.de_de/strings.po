@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Drücken für die erste Seite von Start. Halten für das Schnellmenü."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Schriften für alle Sprachen"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Braucht das Schrift-Add-on dieser Form, das nicht installiert ist."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Traditionelles Chinesisch"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Zeigt Text in Schriftsystemen, die der Skin-Schrift fehlen, etwa Chinesisch, Japanisch, Koreanisch und seltenere kyrillische Buchstaben, statt leerer Kästchen. Lateinischer Text sieht aus wie bisher. Braucht ein Schrift-Add-on von etwa 40 MB, das zur Installation angeboten wird."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity alle Sprachen (Japanisch)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Form der Han-Schriftzeichen"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Jede Form zeigt alle Sprachen. Nur die Gestalt einiger Zeichen, die Chinesisch und Japanisch teilen, ist anders: Wähle die, die du liest."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Jede Form zeigt alle Sprachen. Nur die Gestalt einiger Zeichen, die Chinesisch und Japanisch teilen, ist anders: Wähle die, die du liest. Vereinfachtes und Traditionelles Chinesisch brauchen je ein Schrift-Add-on von etwa 40 MB, das zur Installation angeboten wird."
 
 msgctxt "#31799"
 msgid "Show the key hints"

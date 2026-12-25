@@ -108,7 +108,7 @@ def test_no_hint_hides_by_an_include_condition():
 
 
 def test_the_setting_is_a_row_of_the_appearance():
-    """Under Appearance, between Tint artwork and the fonts; on by default (the bool stores off)."""
+    """Under Appearance, between Tint artwork and the form of the Han characters; on by default (the bool stores off)."""
     controls = {c.get('id'): c for c in load('SkinSettings.xml').iter('control') if c.get('id')}
     row = controls['607']
     assert row.get('type') == 'radiobutton'
@@ -116,13 +116,13 @@ def test_the_setting_is_a_row_of_the_appearance():
     assert row.findtext('selected') == '!Skin.HasSetting({})'.format(SETTING)
     assert row.findtext('onclick') == 'Skin.ToggleSetting({})'.format(SETTING)
     assert row in list(controls['600'])
-    assert (row.findtext('onup'), row.findtext('ondown'), row.findtext('onleft')) == ('606', '604', '9005')
+    assert (row.findtext('onup'), row.findtext('ondown'), row.findtext('onleft')) == ('606', '605', '9005')
 
 
 def test_the_rows_around_it_lead_to_it():
     controls = {c.get('id'): c for c in load('SkinSettings.xml').iter('control') if c.get('id')}
     assert controls['606'].findtext('ondown') == '607'
-    assert controls['604'].findtext('onup') == '607'
+    assert controls['605'].findtext('onup') == '607'
 
 
 def test_the_setting_has_its_description():

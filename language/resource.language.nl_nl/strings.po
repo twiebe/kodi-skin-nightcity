@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Druk voor de eerste pagina van Start. Houd ingedrukt voor het snelmenu."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Lettertypen voor alle talen"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Vereist de lettertype-add-on van deze vorm, die niet is geïnstalleerd."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Traditioneel Chinees"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Toont tekst in schriften die het lettertype van de skin mist, zoals Chinees, Japans, Koreaans en zeldzamere Cyrillische letters, in plaats van lege vakjes. Latijnse tekst ziet er uit als voorheen. Vereist een lettertype-add-on van ongeveer 40 MB, die ter installatie wordt aangeboden."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity alle talen (Japans)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Vorm van Han-tekens"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Elke vorm toont alle talen. Alleen de vorm van enkele tekens die Chinees en Japans delen verschilt: kies degene die je leest."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Elke vorm toont alle talen. Alleen de vorm van enkele tekens die Chinees en Japans delen verschilt: kies degene die je leest. Vereenvoudigd en Traditioneel Chinees vereisen elk een lettertype-add-on van ongeveer 40 MB, die ter installatie wordt aangeboden."
 
 msgctxt "#31799"
 msgid "Show the key hints"

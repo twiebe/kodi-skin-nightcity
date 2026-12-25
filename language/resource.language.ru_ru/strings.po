@@ -1547,10 +1547,6 @@ msgctxt "#31775"
 msgid "Press it for the first page of Home. Hold it for the quick menu."
 msgstr "Нажмите, чтобы открыть первую страницу Главной. Удерживайте для быстрого меню."
 
-msgctxt "#31776"
-msgid "Fonts for all languages"
-msgstr "Шрифты для всех языков"
-
 msgctxt "#31777"
 msgid "Needs the font add-on of this form, which is not installed."
 msgstr "Нужно шрифтовое дополнение этой формы, оно не установлено."
@@ -1575,10 +1571,6 @@ msgctxt "#31782"
 msgid "Traditional Chinese"
 msgstr "Традиционный китайский"
 
-msgctxt "#31783"
-msgid "Shows text in scripts the skin font lacks, such as Chinese, Japanese, Korean and rarer Cyrillic letters, instead of empty boxes. Latin text looks as before. Needs a font add-on of about 40 MB, offered for install."
-msgstr "Показывает текст в письменностях, которых нет в шрифте оболочки, например китайский, японский, корейский и редкие кириллические буквы, вместо пустых квадратов. Латиница выглядит как прежде. Нужно шрифтовое дополнение размером около 40 МБ, его предложат установить."
-
 msgctxt "#31784"
 msgid "Nightcity all languages (Japanese)"
 msgstr "Nightcity все языки (японский)"
@@ -1596,8 +1588,8 @@ msgid "Form of Han characters"
 msgstr "Форма ханьских иероглифов"
 
 msgctxt "#31811"
-msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read."
-msgstr "Любая форма показывает все языки. Отличается только начертание некоторых иероглифов, общих для китайского и японского: выберите ту, которую читаете."
+msgid "Every form shows all languages. Only the shapes of some characters that Chinese and Japanese share differ: pick the one you read. Simplified and Traditional Chinese need a font add-on of about 40 MB each, offered for install."
+msgstr "Любая форма показывает все языки. Отличается только начертание некоторых иероглифов, общих для китайского и японского: выберите ту, которую читаете. Для упрощённого и традиционного китайского нужно отдельное шрифтовое дополнение размером около 40 МБ, его предложат установить."
 
 msgctxt "#31799"
 msgid "Show the key hints"

@@ -233,7 +233,7 @@
                 <left>LookMusicVideoHeroLeft</left>
                 <top>330</top>
                 <width>707</width>
-                <height>116</height>
+                <height>LookPlot3Height</height>
                 <font>font_body</font>
                 <textcolor>text_dim</textcolor>
                 <label>$INFO[$PARAM[item].Plot]</label>

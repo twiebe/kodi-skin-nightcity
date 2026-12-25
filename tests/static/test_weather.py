@@ -87,7 +87,7 @@ def test_temperature_large_and_tight():
         (None, '$INFO[System.TemperatureUnits]')]
     fonts = {f.findtext('name'): (f.findtext('filename'), f.findtext('size'))
              for f in parse(ROOT / '1080i' / 'Font.xml').find("fontset[@id='Default']").iter('font')}
-    assert fonts['font_temp'] == ('RetroUI-Bold.ttf', '140')
+    assert fonts['font_temp'] == ('NightcityHybridJP-Bold.ttf', '140')
 
 
 def test_forecast_row_of_the_next_days():

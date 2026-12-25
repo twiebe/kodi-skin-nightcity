@@ -32,7 +32,7 @@ def test_skin_settings_rows_open_on_right():
 
 def test_colours_opens_on_right():
     root = load('SkinSettings.xml')
-    for cid in ('602', '604'):
+    for cid in ('602', '605'):
         c = next(c for c in root.iter('control') if c.get('id') == cid)
         assert _rights(c) == [(None, SELECT)], cid
 

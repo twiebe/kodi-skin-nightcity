@@ -1,54 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- RetroUI is Rajdhani plus symbols (tools/make_fonts.py); Wide is the letter-spaced cut for caps.
-     RetroUI Mono (Share Tech Mono plus what it lacks) sets numbers, times and the clock. -->
+<!-- The fonts are those of the add-on resource.font.nightcity.jp, which the skin requires: the skin's
+     own (fonts/, tools/make_fonts.py) with the scripts they lack added, the Han characters in their
+     Japanese forms, whatever Kodi's language. RetroUI is Rajdhani plus symbols; Wide is the
+     letter-spaced cut for caps; RetroUI Mono (Share Tech Mono plus what it lacks) sets numbers, times
+     and the clock. Kodi finds a file it lacks in an installed font add-on, else it draws arial.ttf. -->
 <fonts>
-    <fontset id="Default" unicode="true">
+    <fontset id="Default" idloc="31784" unicode="true">
         <font>
             <name>font_tiny</name>
-            <filename>RetroUI-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>24</size>
         </font>
         <font>
             <name>font_small</name>
-            <filename>RetroUI-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>26</size>
         </font>
         <font>
             <name>font_body</name>
-            <filename>RetroUI-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>30</size>
         </font>
         <font>
             <name>font_label</name>
-            <filename>RetroUI-SemiBold.ttf</filename>
+            <filename>NightcityHybridJP-SemiBold.ttf</filename>
             <size>32</size>
         </font>
         <font>
             <name>font_title</name>
-            <filename>RetroUI-Bold.ttf</filename>
+            <filename>NightcityHybridJP-Bold.ttf</filename>
             <size>44</size>
         </font>
         <font>
             <name>font_hero</name>
-            <filename>RetroUI-Bold.ttf</filename>
+            <filename>NightcityHybridJP-Bold.ttf</filename>
             <size>76</size>
         </font>
         <!-- the NIGHTCITY wordmark on the Startup screen -->
         <font>
             <name>font_wordmark</name>
-            <filename>RetroUIWide-Bold.ttf</filename>
+            <filename>NightcityHybridJPWide-Bold.ttf</filename>
             <size>128</size>
         </font>
         <font>
             <name>font_caps</name>
-            <filename>RetroUIWide-SemiBold.ttf</filename>
+            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
             <size>26</size>
         </font>
         <!-- the text of a pill: font_caps in capitals drawn by Kodi, so a label Kodi sets at run time
              (the add-on dialog's Use, Uninstall) is in capitals as well (LookPillText) -->
         <font>
             <name>font_caps_pill</name>
-            <filename>RetroUIWide-SemiBold.ttf</filename>
+            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
             <size>26</size>
             <style>uppercase</style>
         </font>
@@ -56,67 +59,67 @@
              (tools/make_fonts.py) -->
         <font>
             <name>font_caps_line</name>
-            <filename>RetroUIWideLine-SemiBold.ttf</filename>
+            <filename>NightcityHybridJPWideLine-SemiBold.ttf</filename>
             <size>26</size>
         </font>
         <font>
             <name>font_caps_small</name>
-            <filename>RetroUIWide-SemiBold.ttf</filename>
+            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
             <size>24</size>
         </font>
         <font>
             <name>font_caps_small_upper</name>
-            <filename>RetroUIWide-SemiBold.ttf</filename>
+            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
             <size>24</size>
             <style>uppercase</style>
         </font>
         <font>
             <name>font_num</name>
-            <filename>RetroUIMono-Regular.ttf</filename>
+            <filename>NightcityHybridJPMono-Regular.ttf</filename>
             <size>28</size>
         </font>
         <font>
             <name>font_num_small</name>
-            <filename>RetroUIMono-Regular.ttf</filename>
+            <filename>NightcityHybridJPMono-Regular.ttf</filename>
             <size>24</size>
         </font>
         <!-- the clock of the quick menu, the temperature of its weather tile -->
         <font>
             <name>font_clock</name>
-            <filename>RetroUIMono-Regular.ttf</filename>
+            <filename>NightcityHybridJPMono-Regular.ttf</filename>
             <size>64</size>
         </font>
         <!-- the temperature of the weather page: the title font, large and tight -->
         <font>
             <name>font_temp</name>
-            <filename>RetroUI-Bold.ttf</filename>
+            <filename>NightcityHybridJP-Bold.ttf</filename>
             <size>140</size>
         </font>
         <!-- Estuary font names for add-on dialogs (jellyfin-kodi); Kodi only falls back to font13 -->
         <font>
             <name>font10</name>
-            <filename>RetroUI-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>24</size>
         </font>
         <font>
             <name>font12</name>
-            <filename>RetroUI-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>26</size>
         </font>
         <font>
             <name>font13</name>
-            <filename>RetroUI-Medium.ttf</filename>
+            <filename>NightcityHybridJP-Medium.ttf</filename>
             <size>30</size>
         </font>
         <font>
             <name>font14</name>
-            <filename>RetroUI-SemiBold.ttf</filename>
+            <filename>NightcityHybridJP-SemiBold.ttf</filename>
             <size>32</size>
         </font>
     </fontset>
     <!-- Kodi's own arial.ttf (DejaVu Sans with Chinese, Japanese and Korean), chosen under
-         Settings > Interface > Skin > Fonts for a language the skin fonts lack: Kodi has no glyph
-         fallback. Sizes are smaller as its letters are wider; bold weights are drawn bold. The
+         Settings > Interface > Skin > Fonts for a language the fonts above lack (Arabic, Hebrew):
+         Kodi has no glyph fallback. Sizes are smaller as its letters are wider; bold weights are drawn bold. The
          underline font stays, its bars only fit Latin text. -->
     <fontset id="Arial" unicode="true">
         <font>
@@ -228,116 +231,11 @@
             <size>27</size>
         </font>
     </fontset>
-    <!-- every language, whatever Kodi's one (skin settings, Fonts for all languages): the Default fontset
-         on the fonts of the add-on resource.font.nightcity.<region>, one per region of Han forms
-         (jp, sc, tc). Each of its files is the skin font of the same place with the other scripts
-         added, so Latin text looks as in Default. Kodi finds a file it lacks in an installed font
-         add-on; without it a label falls back to arial.ttf. Kodi lists them under Interface by
-         their idloc names, Nightcity all languages (Japanese) ... -->
-    <fontset id="Nightcity all languages JP" idloc="31784" unicode="true">
-        <font>
-            <name>font_tiny</name>
-            <filename>NightcityHybridJP-Medium.ttf</filename>
-            <size>24</size>
-        </font>
-        <font>
-            <name>font_small</name>
-            <filename>NightcityHybridJP-Medium.ttf</filename>
-            <size>26</size>
-        </font>
-        <font>
-            <name>font_body</name>
-            <filename>NightcityHybridJP-Medium.ttf</filename>
-            <size>30</size>
-        </font>
-        <font>
-            <name>font_label</name>
-            <filename>NightcityHybridJP-SemiBold.ttf</filename>
-            <size>32</size>
-        </font>
-        <font>
-            <name>font_title</name>
-            <filename>NightcityHybridJP-Bold.ttf</filename>
-            <size>44</size>
-        </font>
-        <font>
-            <name>font_hero</name>
-            <filename>NightcityHybridJP-Bold.ttf</filename>
-            <size>76</size>
-        </font>
-        <font>
-            <name>font_wordmark</name>
-            <filename>NightcityHybridJPWide-Bold.ttf</filename>
-            <size>128</size>
-        </font>
-        <font>
-            <name>font_caps</name>
-            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
-            <size>26</size>
-        </font>
-        <font>
-            <name>font_caps_pill</name>
-            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
-            <size>26</size>
-            <style>uppercase</style>
-        </font>
-        <font>
-            <name>font_caps_line</name>
-            <filename>NightcityHybridJPWideLine-SemiBold.ttf</filename>
-            <size>26</size>
-        </font>
-        <font>
-            <name>font_caps_small</name>
-            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
-            <size>24</size>
-        </font>
-        <font>
-            <name>font_caps_small_upper</name>
-            <filename>NightcityHybridJPWide-SemiBold.ttf</filename>
-            <size>24</size>
-            <style>uppercase</style>
-        </font>
-        <font>
-            <name>font_num</name>
-            <filename>NightcityHybridJPMono-Regular.ttf</filename>
-            <size>28</size>
-        </font>
-        <font>
-            <name>font_num_small</name>
-            <filename>NightcityHybridJPMono-Regular.ttf</filename>
-            <size>24</size>
-        </font>
-        <font>
-            <name>font_clock</name>
-            <filename>NightcityHybridJPMono-Regular.ttf</filename>
-            <size>64</size>
-        </font>
-        <font>
-            <name>font_temp</name>
-            <filename>NightcityHybridJP-Bold.ttf</filename>
-            <size>140</size>
-        </font>
-        <font>
-            <name>font10</name>
-            <filename>NightcityHybridJP-Medium.ttf</filename>
-            <size>24</size>
-        </font>
-        <font>
-            <name>font12</name>
-            <filename>NightcityHybridJP-Medium.ttf</filename>
-            <size>26</size>
-        </font>
-        <font>
-            <name>font13</name>
-            <filename>NightcityHybridJP-Medium.ttf</filename>
-            <size>30</size>
-        </font>
-        <font>
-            <name>font14</name>
-            <filename>NightcityHybridJP-SemiBold.ttf</filename>
-            <size>32</size>
-        </font>
-    </fontset>
+    <!-- the Default fontset with the Han characters in their other forms (skin settings, script
+         han_form), on the fonts of resource.font.nightcity.sc and .tc, which the skin offers to
+         install when one is picked. Nightcity all languages JP was a third one until Default became
+         it: Kodi shows its first fontset for a name it does not find, so whoever has it set gets
+         Default -->
     <fontset id="Nightcity all languages SC" idloc="31785" unicode="true">
         <font>
             <name>font_tiny</name>

@@ -25,7 +25,7 @@
                         <left>16</left>
                         <top>16</top>
                         <width>168</width>
-                        <height>168</height>
+                        <height>171</height>
                         <font>font_label</font>
                         <textcolor>text_mute</textcolor>
                         <label>$INFO[ListItem.Label]</label>
@@ -61,7 +61,7 @@
     </include>
 
     <!-- The text under the cover in the music library's pane (MyMusicNav.xml): artist and year, the
-         description; it ends 24 above the first pill of the menu below it -->
+         description; its text ends 24 above the first pill of the menu below it -->
     <include name="MusicNavText">
         <param name="width"/>
         <definition>
@@ -76,7 +76,7 @@
             <control type="textbox">
                 <top>420</top>
                 <width>$PARAM[width]</width>
-                <height>188</height>
+                <height>190</height>
                 <font>font_tiny</font>
                 <textcolor>text_dim</textcolor>
                 <label>$INFO[ListItem.Property(Album_Description)]$INFO[ListItem.Property(Artist_Description)]</label>
@@ -305,7 +305,7 @@
                     <left>LookMusicHeroLeft</left>
                     <top>330</top>
                     <width>970</width>
-                    <height>116</height>
+                    <height>LookPlot3Height</height>
                     <font>font_body</font>
                     <textcolor>text_dim</textcolor>
                     <label>$INFO[Container(9002).ListItem.Property(Album_Description)]</label>
@@ -422,7 +422,7 @@
                 <left>LookMusicHeroLeft</left>
                 <top>330</top>
                 <width>970</width>
-                <height>116</height>
+                <height>LookPlot3Height</height>
                 <font>font_body</font>
                 <textcolor>text_dim</textcolor>
                 <label>$VAR[MusicFollowPlot]</label>

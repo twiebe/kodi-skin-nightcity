@@ -608,7 +608,7 @@ def test_main_menu_category_holds_the_look_under_appearance():
     labels = [k.findtext('label') for k in area.iter('control') if k.get('type') == 'label']
     assert '$LOCALIZE[480]' in labels
     ids = [k.get('id') for k in area.iter('control') if k.get('id')]
-    assert ids[-5:] == ['602', '606', '607', '604', '605']
+    assert ids[-4:] == ['602', '606', '607', '605']
     assert '601' not in controls(page_window())
 
 
@@ -633,32 +633,30 @@ def test_main_menu_category_picks_the_colour_scheme():
     assert len(row.findall('ondown')) == 1
 
 
-ALL_LANGUAGES_ON = 'String.StartsWith(Skin.Font,Nightcity all languages)'
-
-
-def test_main_menu_category_switches_the_fonts_for_all_languages():
-    """Under the tint: one switch for the fonts for all languages (script all_scripts), on while
-    a Nightcity all languages fontset is Kodi's, so who had one before the switch finds it on.
-    Below it, only while on, the form of the Han characters (script han_form), the current one
-    shown. Confuse has no such fontsets and hides both rows."""
+def test_main_menu_category_picks_the_form_of_the_han_characters():
+    """The last row, always there (but in Confuse): the fonts for all languages are the skin's fonts
+    and have no switch, only the form of the Han characters is a choice (script han_form)."""
     c = controls(page_window())
-    switch, form = c['604'], c['605']
-    assert switch.get('type') == 'radiobutton'
-    assert switch.findtext('label') == '$LOCALIZE[31776]'
-    assert switch.findtext('selected') == ALL_LANGUAGES_ON
-    assert switch.findtext('onclick') == 'NotifyAll(nightcity,all_scripts)'
-    assert switch.findtext('visible') == '$EXP[LookAllScripts]'
-    assert [switch.findtext(d) for d in ('onup', 'onleft')] == ['607', '9005']
-    assert [(o.get('condition'), o.text) for o in switch.findall('ondown')] == \
-           [('Control.IsVisible(605)', '605'), ('!Control.IsVisible(605)', '510')]  # wraps to the first row
-    assert form.get('type') == 'button'
-    assert form.findtext('label') == '$LOCALIZE[31810]'
-    assert form.findtext('label2') == '$VAR[HanFormLabel]'
-    assert form.findtext('onclick') == 'NotifyAll(nightcity,han_form)'
-    assert form.findtext('visible') == '$EXP[LookAllScripts] + ' + ALL_LANGUAGES_ON
-    assert [form.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['604', '510', '9005']
-    ids = {fs.get('id') for fs in parse(ROOT / '1080i' / 'Font.xml').iter('fontset')}
-    assert {'Nightcity all languages JP', 'Nightcity all languages SC', 'Nightcity all languages TC'} <= ids
+    row = c['605']
+    assert '604' not in c
+    assert row.get('type') == 'button'
+    assert row.findtext('label') == '$LOCALIZE[31810]'
+    assert row.findtext('label2') == '$VAR[HanFormLabel]'
+    assert row.findtext('onclick') == 'NotifyAll(nightcity,han_form)'
+    assert row.findtext('visible') == '$EXP[LookAllScripts]'
+    assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['607', '510', '9005']  # wraps to the first row
+    assert len(row.findall('ondown')) == 1
+
+
+def test_appearance_group_ends_with_its_last_row():
+    """The rows are 52 apart, the group as high as they need: no gap under them at the end of the page."""
+    rows = [controls(page_window())[i] for i in ('602', '606', '607', '605')]
+    constants = {k.get('name'): k.text for k in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('constant')}
+    tops = [int(constants.get(r.findtext('top'), r.findtext('top'))) for r in rows]
+    assert tops == [53, 105, 157, 209]
+    height = next(i for i in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('include')
+                  if i.get('name') == 'LookAppearanceRows').findtext('height')
+    assert int(height) == tops[-1] + 72
 
 
 def test_han_form_label_names_the_form_of_the_fontset():
@@ -666,7 +664,9 @@ def test_han_form_label_names_the_form_of_the_fontset():
                     if v.get('name') == 'HanFormLabel')
     assert [(v.get('condition'), v.text) for v in variable.findall('value')] == [
         ('String.IsEqual(Skin.Font,Nightcity all languages {})'.format(r), '$LOCALIZE[{}]'.format(n))
-        for r, n in (('SC', 31781), ('TC', 31782))] + [(None, '$LOCALIZE[31780]')]
+        for r, n in (('SC', 31781), ('TC', 31782))] + [
+        ('String.IsEqual(Skin.Font,Arial)', 'Arial'),  # Kodi's own font, set under Interface: no form of ours
+        (None, '$LOCALIZE[31780]')]
 
 
 def test_tint_sits_under_the_colour_scheme():
@@ -674,12 +674,12 @@ def test_tint_sits_under_the_colour_scheme():
     assert [row.findtext(d) for d in ('onup', 'ondown', 'onleft')] == ['602', '607', '9005']
 
 
-def test_font_rows_have_help():
-    """The help line under the settings: what the switch does, and that every form shows every
-    language."""
+def test_han_form_row_has_help():
+    """The help line under the settings: every form shows every language, and the Chinese ones need
+    an add-on of their own."""
     help_values = {v.get('condition'): v.text for v in parse(ROOT / '1080i' / 'Variables.xml').iter('value')}
-    assert help_values['Control.HasFocus(604)'] == '$LOCALIZE[31783]'
     assert help_values['Control.HasFocus(605)'] == '$LOCALIZE[31811]'
+    assert 'Control.HasFocus(604)' not in help_values
 
 
 def test_settings_page_fills_the_defaults_on_load():
