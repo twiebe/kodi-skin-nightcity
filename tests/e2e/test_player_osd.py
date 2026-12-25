@@ -247,6 +247,9 @@ def test_seek_delta_while_stepping(tracks):
     assert seeking.startswith('+')
     assert cond('Player.Seeking')['Player.Seeking']
     assert not cond('Window.IsActive(videoosd)')['Window.IsActive(videoosd)']
+    # what plays is not asked for (PlayerDetailsAsked): the seek line alone
+    asked = 'Window.IsVisible(videoosd) | Window.IsVisible(fullscreeninfo) | Player.ShowInfo'
+    assert not cond(asked)[asked]
     screenshot('seek-stepping')
 
 

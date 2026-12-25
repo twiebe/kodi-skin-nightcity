@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Seek line at the bottom, shown while seeking, paused, with the OSD or the info bar open.
-     Kodi drives 401. Above it what plays (PlayerDetails), except paused over the bare video: then
-     the seek line alone, the picture stays clear. A dark gradient behind both, the video itself is never tinted. With the OSD
+     Kodi drives 401. Above it what plays (PlayerDetails) with the OSD or the info; seeking, jumping
+     or paused over the bare video the seek line alone, the picture stays clear. A dark gradient behind it, as high as what it carries, the video itself is never tinted. With the OSD
      open the line moves up above the OSD buttons, and stays there while the OSD fades out
      (Window.IsVisible: IsActive turns false as its close animation starts). -->
 <window>
@@ -27,6 +27,18 @@
             <width>1920</width>
             <height>790</height>
             <texture colordiffuse="scrim">ui/fade_b.png</texture>
+            <animation effect="fade" time="150">VisibleChange</animation>
+            <visible>$EXP[PlayerDetailsAsked] | $EXP[OSDCastShown] | Window.IsVisible(playerprocessinfo)</visible>
+        </control>
+        <!-- the seek line alone: from above its bubble down -->
+        <control type="image">
+            <left>0</left>
+            <top>780</top>
+            <width>1920</width>
+            <height>300</height>
+            <texture colordiffuse="scrim">ui/fade_b.png</texture>
+            <animation effect="fade" time="150">VisibleChange</animation>
+            <visible>![$EXP[PlayerDetailsAsked] | $EXP[OSDCastShown] | Window.IsVisible(playerprocessinfo)]</visible>
         </control>
         <include>PlayerDetails</include>
         <control type="group">

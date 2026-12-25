@@ -359,6 +359,13 @@ On a button without a panel above it (the left row of the video's controls, the 
 both rows of the music player's controls) Up closes the controls, as at the top of a page, and
 the ↑ hint names what is under them (the film, the episode, the video, the visualisation).
 
+### Over the bare video
+
+Seeking, jumping (a chapter too), winding or paused, the seek line stands alone with its times,
+bubble and hint, over a gradient just high enough for it: the picture is what one looks at. What
+plays (poster, title, plot, tags) comes with the controls or the info key (`PlayerDetailsAsked`),
+and stays while one seeks with them open.
+
 ### Pages over the playing video
 
 The cast and crew row and the info pages of a chain over the video show the video under one
