@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Entries in Kodi's context menu, one with a submenu of its own in a select dialog, one that acts
+     at once and one group (Kodi opens a second context menu for it), for the e2e tests of the ways
+     in and back (tests/e2e/test_context_levels.py) -->
+<addon id="context.nightcity.fake" name="Nightcity context test" version="1.0.0" provider-name="Nightcity">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="kodi.context.item">
+        <menu id="kodi.core.main">
+            <item library="menu.py">
+                <label>Nightcity submenu</label>
+                <visible>true</visible>
+            </item>
+            <item library="nothing.py">
+                <label>Nightcity nothing</label>
+                <visible>true</visible>
+            </item>
+            <menu>
+                <label>Nightcity group</label>
+                <item library="nothing.py">
+                    <label>Nightcity grouped nothing</label>
+                    <visible>true</visible>
+                </item>
+                <item library="menu.py">
+                    <label>Nightcity grouped submenu</label>
+                    <visible>true</visible>
+                </item>
+            </menu>
+        </menu>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Context menu entries for the skin's tests</summary>
+        <platform>all</platform>
+    </extension>
+</addon>

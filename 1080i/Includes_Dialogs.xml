@@ -46,17 +46,28 @@
         </definition>
     </include>
 
+    <!-- A dialog opened from the context menu closed with Left or Back (nc.menu.back,
+         DialogContextMenu.xml): the menu of the focused item opens again. Kodi runs an onunload
+         inside the closing dialog's own loop, where a menu would keep it open: an add-on's script
+         would wait for its cancel until the menu closes. A timer's action runs from the loop below
+         (Timers.xml nc_menu_reopen) -->
+    <include name="MenuReopen">
+        <onunload condition="!String.IsEmpty(Window(Home).Property(nc.menu.back))">Skin.TimerStart(nc_menu_reopen)</onunload>
+    </include>
+
     <!-- The frame of the context menu for one number of entries, HEIGHT high, with its Left hint up
-         the left inner edge (DialogContextMenu.xml, where Kodi's own control measures the menu) -->
+         the left inner edge and its Right hint down the right one (DialogContextMenu.xml,
+         where Kodi's own control measures the menu) -->
     <include name="ContextMenuFrame">
         <param name="hint"/>
+        <param name="hintright"/>
         <param name="hinttop"/>
         <param name="height"/>
         <param name="visible"/>
         <definition>
             <control type="group">
                 <include content="HintRoomWidth">
-                    <param name="on" value="744"/>
+                    <param name="on" value="768"/>
                     <param name="off" value="720"/>
                 </include>
                 <height>$PARAM[height]</height>
@@ -64,7 +75,14 @@
                 <include>DialogFrame</include>
                 <include content="LevelHintLeft">
                     <param name="id" value="$PARAM[hint]"/>
-                    <param name="label" value="$LOCALIZE[31470]"/>
+                    <param name="label" value="$VAR[HintMenuBack]"/>
+                    <param name="top" value="$PARAM[hinttop]"/>
+                    <param name="visible" value="$PARAM[visible]"/>
+                </include>
+                <include content="LevelHintRight">
+                    <param name="id" value="$PARAM[hintright]"/>
+                    <param name="label" value="$LOCALIZE[31135]"/>
+                    <param name="left" value="444"/>
                     <param name="top" value="$PARAM[hinttop]"/>
                     <param name="visible" value="$PARAM[visible]"/>
                 </include>

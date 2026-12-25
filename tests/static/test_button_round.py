@@ -81,10 +81,13 @@ def test_a_multi_select_is_told_by_its_ok():
 
 def test_right_takes_the_choice_in_every_select():
     """Right on a list of choices acts as OK, in Kodi's own selects too; a multi-select (Kodi's
-    OK 5 shown) keeps Right where it is, the buttons are reached through the round."""
+    OK 5 shown) keeps Right where it is, the buttons are reached through the round. A Right still
+    held from the context menu waits (test_context_levels.py)."""
     controls = _controls('DialogSelect.xml')
     for lid in ('3', '6'):
-        assert _actions(controls[lid], 'onright') == [('!$EXP[SelectMulti]', 'Action(Select)')], lid
+        (_, held), (condition, right) = _actions(controls[lid], 'onright')
+        assert held == 'SetProperty(nc.menu.held,1,home)' and right == 'Action(Select)', lid
+        assert condition.startswith('!$EXP[SelectMulti] + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | '), lid
 
 
 def test_the_file_browser_round():

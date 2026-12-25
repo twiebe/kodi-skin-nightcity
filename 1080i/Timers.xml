@@ -184,6 +184,53 @@
         <onstart>SetFocus(9005)</onstart>
         <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_info_more_back),0)</stop>
     </timer>
+    <!-- The way back into the context menu (DialogContextMenu.xml). Runs from the choice of an
+         entry (the menu starts it) and forgets the entry after ten seconds, over a playing video
+         or on a key: by the second second only a key pressed since then keeps IdleTime(1) false. -->
+    <timer>
+        <name>nc_menu_from</name>
+        <description>Forget the chosen entry of the context menu unless it opens a dialog</description>
+        <start reset="true">false</start>
+        <stop>String.IsEmpty(Window(Home).Property(nc.menu.from)) | Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_menu_from),10) | [Integer.IsGreater(Skin.TimerElapsedSecs(nc_menu_from),0) + !System.IdleTime(1)]</stop>
+        <onstop>ClearProperty(nc.menu.from,home)</onstop>
+    </timer>
+    <!-- Right that chose an entry acts again once no key came for a second: a held one repeats -->
+    <timer>
+        <name>nc_menu_held</name>
+        <description>Wait until Right is let go after it chose an entry of the context menu</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.menu.held))</start>
+        <stop>System.IdleTime(1)</stop>
+        <onstop>ClearProperty(nc.menu.held,home)</onstop>
+    </timer>
+    <!-- The choice a select dialog opened from the context menu starts on, a frame after it opened
+         (Kodi sets it after the onload; DialogSelect.xml starts this) -->
+    <timer>
+        <name>nc_select_at</name>
+        <description>Note the first focused choice of a select dialog</description>
+        <start reset="true">false</start>
+        <onstart>SetProperty(nc.select.at3,$INFO[Container(3).CurrentItem],home)</onstart>
+        <onstart>SetProperty(nc.select.at6,$INFO[Container(6).CurrentItem],home)</onstart>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_select_at),0)</stop>
+    </timer>
+    <!-- Opens the context menu again after a dialog it led to (Includes_Dialogs.xml MenuReopen
+         starts it): a TMDb title's info page has its own way to the menu (nc_info_more) -->
+    <timer>
+        <name>nc_menu_reopen</name>
+        <description>Open the context menu again after the dialog of one of its entries</description>
+        <start reset="true">false</start>
+        <onstart condition="Window.IsActive(movieinformation) + [Control.HasFocus(9005) | Control.HasFocus(9006)]">SetProperty(nc.info.more,1,home)</onstart>
+        <onstart condition="![Window.IsActive(movieinformation) + [Control.HasFocus(9005) | Control.HasFocus(9006)]]">Action(ContextMenu)</onstart>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_menu_reopen),0)</stop>
+    </timer>
+    <!-- The menu clears nc.menu.back as it opens; here for the one that never does (the title is
+         gone), so a later menu starts at its first entry -->
+    <timer>
+        <name>nc_menu_back</name>
+        <description>Forget the way back into a context menu that did not open</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(nc.menu.back))</start>
+        <stop>String.IsEmpty(Window(Home).Property(nc.menu.back)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_menu_back),5)</stop>
+        <onstop condition="Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_menu_back),5)">ClearProperty(nc.menu.back,home)</onstop>
+    </timer>
     <!-- Episode info page: the cast and crew row (DialogVideoInfo list 5500) follows the selected
          episode once it stayed selected a second, info_select is done (nc.info.ready) and the row
          does not load, so moving along the episodes starts no plugin and never two at once.

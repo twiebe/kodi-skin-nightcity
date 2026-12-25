@@ -148,8 +148,14 @@
     </variable>
     <variable name="HintSelectBack">
         <value condition="$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.select.groups))">$LOCALIZE[31502]</value>
+        <value condition="!$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.select.menu))">$LOCALIZE[31232]</value>
         <value condition="Window.IsActive(1110)">$VAR[HintLibrary]</value>
         <value condition="Window.IsActive(music)">$LOCALIZE[31405]</value>
+        <value>$LOCALIZE[31470]</value>
+    </variable>
+    <!-- Left in the context menu: in the menu of a group the one the group is in -->
+    <variable name="HintMenuBack">
+        <value condition="!String.IsEmpty(Window(Home).Property(nc.menu.up))">$LOCALIZE[31232]</value>
         <value>$LOCALIZE[31470]</value>
     </variable>
     <!-- Down on an info page's bottom row (DialogVideoInfo.xml and DialogMusicInfo.xml 9057):
