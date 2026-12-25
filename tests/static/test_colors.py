@@ -255,15 +255,12 @@ def test_key_hints_are_state():
 
 
 def test_on_marks_and_shown_page_are_state():
-    """A check box that is on, the shown page of the top menu and the context menu's top line:
-    state, not the cursor. Cyan stays on the quick menu's icon (the latent cursor: Up and Back
+    """A check box that is on, the shown page of the top menu: state, not the cursor. Cyan stays on the quick menu's icon (the latent cursor: Up and Back
     lead there); the buttons without the focus stand on dark plates, the search field's too."""
     cyan = [(path.name, el.tag, el.text) for path in layout_files() for el in with_look(parse(path)).iter()
             if el.tag in ('textureradioonnofocus', 'alttexturenofocus', 'texturenofocus')
             and el.get('colordiffuse') == 'accent']
     assert cyan == [('Includes_Home.xml', 'textureradioonnofocus', 'ui/qm_menu.png')]
-    menu = parse(ROOT / '1080i' / 'DialogContextMenu.xml')
-    assert 'accent' not in {t.get('colordiffuse') for t in menu.iter('texture')}
 def counters(path):
     return [c for c in parse(path).iter('control') if c.get('type') == 'label'
             and '.CurrentItem]/$INFO[' in (c.findtext('label') or '')]

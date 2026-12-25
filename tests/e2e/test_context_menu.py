@@ -2,8 +2,7 @@
 
 The context menu used to open a third of the screen wide at the right edge and so low that only
 its first four entries showed. Here every entry, focused one after the other, has to show in full
-on the screenshot: the focused entry is the only wide bar in the focus colour besides the accent
-bar on top of the menu.
+on the screenshot: the focused entry is the only wide bar in the focus colour.
 """
 import time
 
@@ -86,7 +85,7 @@ def assert_entries_on_screen(name):
     for n in range(len(labels)):
         focus(1001 + n)
         shot = screenshot('{}-{}'.format(name, n + 1))
-        found = [b for b in bars(shot) if b[1] - b[0] > 30]  # an entry, not the 4 px accent bar
+        found = [b for b in bars(shot) if b[1] - b[0] > 30]
         assert found, 'entry {} ({}) not on screen'.format(n + 1, labels[n])
         top, bottom, left, right = found[-1]
         assert top > 0 and bottom < 1078 and left > 0 and right < 1919, (labels[n], found[-1])

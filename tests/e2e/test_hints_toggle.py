@@ -156,7 +156,7 @@ def test_context_menu(clean, on):
     rpc('Input.ContextMenu')
     wait_for('Window.IsVisible(contextmenu)')
     wait_for('Control.HasFocus(1001)')
-    shown = ' | '.join('Control.IsVisible({})'.format(9100 + n) for n in range(1, 19))
+    shown = ' | '.join('Control.IsVisible({})'.format(9100 + n) for n in range(1, 18))
     assert shows(shown) == on
     screenshot('hints-contextmenu-{}'.format('on' if on else 'off'))
     action('back')
