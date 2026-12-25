@@ -2403,6 +2403,7 @@ def player_notice(home, method):
     if method in ('Player.OnPlay', 'Player.OnStop'):
         for key in _segment_keys(SEGMENT_COPY):
             home.clearProperty(key)
+        CHAPTER.clear()
         seek_forget(home)
         home.clearProperty('nc.rewind.pick')
         home.clearProperty('nc.rewind.over.pick')
@@ -2509,23 +2510,66 @@ def on_seek(home, seek):
 
 
 # A chapter jump (chapter keys, the OSD's chapter buttons and panel, Next and Previous over a video
-# with chapters) is no Player.OnSeek: Kodi only calls Python's onPlayBackSeekChapter, with the
-# video already at the chapter. The point before it comes from the play times seek_watch keeps
-# while a video plays (CHAPTER_SAMPLE apart, the last CHAPTER_KEEP of them).
+# with chapters) is no Player.OnSeek: Kodi only calls Python's onPlayBackSeekChapter. Kodi's own
+# player has the play time at the chapter by then; CoreELEC's moves it only once the streams are in
+# sync there, on a slow stream seconds later. So a jump told of is on its way until the play time
+# jumps (ChapterJump), and the point before it comes from the play times seek_watch keeps
+# (CHAPTER_SAMPLE apart, the last CHAPTER_KEEP of them).
 CHAPTER_SAMPLE = 0.25
 CHAPTER_KEEP = 12
-# a sample is from before the jump when the time now is this far from where it would have got to
+# the play time jumped when it is this far (s) from where playing or standing still takes it
 CHAPTER_GAP = 1.5
+# play times from this long (s) before Kodi told of the jump count: the jump may lie before its word
+CHAPTER_BEFORE = 1.0
+# nothing jumped when the video played on this long (s), or after CHAPTER_WAIT in any case
+CHAPTER_PLAYED = 5.0
+CHAPTER_WAIT = 30.0
 
 
-def chapter_origin(samples, now, playtime):
-    """The play time before a chapter jump that landed at PLAYTIME at NOW: the newest of SAMPLES
-    ((wall time, play time), oldest first) that the video at PLAYTIME does not go on from. None
-    when every sample does (a jump too short to tell, or no samples)."""
-    for wall, before in reversed(samples):
-        if abs(playtime - before) > CHAPTER_GAP and abs(playtime - (before + now - wall)) > CHAPTER_GAP:
-            return before
-    return None
+class ChapterJump:
+    """A chapter jump on its way, from the play times [(wall time, play time)] around it. The
+    notification and command threads clear it while seek_watch's asks: the lock guards."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.clear()
+
+    def clear(self):
+        """No jump on its way and no times: another file, or an undo."""
+        with self.lock:
+            self.times, self.since = [], None
+
+    def sample(self, now, playtime):
+        with self.lock:
+            self.times = self.times[1 - CHAPTER_KEEP:] + [(now, playtime)]
+
+    def told(self, now):
+        """Kodi tells of a chapter jump. One more while the first is on its way joins it."""
+        with self.lock:
+            if self.since is None:
+                self.times = [t for t in self.times if t[0] >= now - CHAPTER_BEFORE] or self.times[-1:]
+            self.since = now
+
+    def landed(self, now, playtime):
+        """The play time before the jump once PLAYTIME at NOW is past it, else None."""
+        with self.lock:
+            if self.since is None:  # cleared meanwhile
+                return None
+            self.times.append((now, playtime))
+            played = 0.0
+            for (wall, before), (then, after) in zip(self.times, self.times[1:]):
+                if after < before - CHAPTER_GAP or after > before + (then - wall) + CHAPTER_GAP:
+                    self.times, self.since = [(now, playtime)], None
+                    return before
+                if wall >= self.since:
+                    played += max(0.0, after - before)
+            if played >= CHAPTER_PLAYED or now - self.since >= CHAPTER_WAIT:
+                self.since = None
+            return None
+
+
+# seek_watch's; an undo and a change of file clear it from their threads
+CHAPTER = ChapterJump()
 
 
 def _ms_time(ms):
@@ -2542,12 +2586,10 @@ def chapter_seek(origin, playtime):
 
 def seek_watch(monitor, stop):
     """The service's thread for seek_tick, and for chapter jumps: it keeps play times while a
-    video plays and turns onPlayBackSeekChapter into a seek (on_seek)."""
-    import collections
+    video plays and turns onPlayBackSeekChapter into a seek (on_seek) once the jump landed."""
     import xbmc
     home = _home()
     ctl = RewindKodi()
-    samples = collections.deque(maxlen=CHAPTER_KEEP)
     # Kodi 22's bindings make an xbmc.Player subclass' attributes read-only: the jump lives here
     jumped = []
 
@@ -2557,32 +2599,37 @@ def seek_watch(monitor, stop):
             jumped.append(chapter)
 
         def onAVStarted(self):
-            samples.clear()
+            CHAPTER.clear()
 
     player = Player()
+    CHAPTER.clear()
     last = 0.0
     while not stop.is_set() and not monitor.waitForAbort(0.05):
         now = _now()
         if jumped:
             del jumped[:]
-            try:
-                playtime = player.getTime()
-            except RuntimeError:
-                playtime = None
-            origin = chapter_origin(list(samples), now, playtime) if playtime is not None else None
-            samples.clear()
-            if origin is not None:
-                xbmc.log('nightcity: chapter jump {:.1f} s -> {:.1f} s'.format(origin, playtime), xbmc.LOGINFO)
-                on_seek(home, chapter_seek(origin, playtime))
-        if now - last >= CHAPTER_SAMPLE:
+            CHAPTER.told(now)
+            if home.getProperty('nc.undo.time'):  # one more of the run: undo stays until it landed
+                SEEK_UNDO['seen'], SEEK_UNDO['until'] = None, 0.0
+                home.setProperty('nc.undo.wait', '1')
+        if CHAPTER.since is not None or now - last >= CHAPTER_SAMPLE:
             last = now
             try:
-                if xbmc.getCondVisibility('Player.HasVideo'):
-                    samples.append((now, player.getTime()))
+                if not xbmc.getCondVisibility('Player.HasVideo'):
+                    CHAPTER.clear()
+                elif CHAPTER.since is None:
+                    CHAPTER.sample(now, player.getTime())
                 else:
-                    samples.clear()
+                    told, playtime = CHAPTER.since, player.getTime()
+                    origin = CHAPTER.landed(now, playtime)
+                    if origin is not None:
+                        xbmc.log('nightcity: chapter jump {:.1f} s -> {:.1f} s, {:.2f} s after Kodi told'.format(
+                            origin, playtime, now - told), xbmc.LOGINFO)
+                        on_seek(home, chapter_seek(origin, playtime))
+                    elif CHAPTER.since is None:
+                        xbmc.log('nightcity: chapter jump not seen, play time {:.1f} s'.format(playtime), xbmc.LOGINFO)
             except RuntimeError:  # nothing plays
-                samples.clear()
+                CHAPTER.clear()
         undo, run = bool(home.getProperty('nc.undo.time')), rewind_active()
         if not undo and not run:
             continue
@@ -2613,6 +2660,7 @@ def seek_undo():
             rewind_end(RewindKodi(), True, True)  # the undo's seek hides the switch
         except Exception as e:  # the undo's own seek goes on
             xbmc.log('nightcity: rewind restore failed: {!r}'.format(e), xbmc.LOGERROR)
+    CHAPTER.clear()
     SEEK_UNDO['undoing'] = _now()
     xbmc.log('nightcity: seek undo to {}'.format(origin), xbmc.LOGINFO)
     xbmc.Player().seekTime(float(origin))

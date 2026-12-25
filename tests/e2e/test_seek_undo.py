@@ -130,3 +130,21 @@ def test_back_after_a_chapter_jump_goes_back(chapters, button, chapter):
     wait_for('Integer.IsGreaterOrEqual(Player.Time(secs),{}) + Integer.IsLess(Player.Time(secs),{})'.format(
         before - 2, before + 4), timeout=5)
     assert cond('Player.HasVideo')['Player.HasVideo']
+
+
+def test_back_after_two_quick_chapter_jumps_goes_back_to_the_first(chapters):
+    """Forward to the third chapter and from there back to the second: Back goes to before both,
+    and its own seek is no jump to undo."""
+    before = _secs()
+    key('skipplus')
+    wait_for('String.IsEqual(Player.Chapter,03) + {}'.format(ARMED_ANY), timeout=5)
+    key('skipminus')
+    wait_for('String.IsEqual(Player.Chapter,02) + Integer.IsLess(Player.Time(secs),{})'.format(before - 1), timeout=5)
+    time.sleep(0.5)
+    origin = float(info('Window(Home).Property(nc.undo.time)')['Window(Home).Property(nc.undo.time)'])
+    assert abs(origin - before) < 2
+    key('back')
+    wait_for('Integer.IsGreaterOrEqual(Player.Time(secs),{})'.format(before - 1), timeout=5)
+    time.sleep(1)
+    assert not cond(ARMED_ANY)[ARMED_ANY]
+    assert cond('Player.HasVideo')['Player.HasVideo']
