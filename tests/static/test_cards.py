@@ -1,6 +1,7 @@
 """Artwork cards, their progress lines and how containers load their images."""
 import re
 
+import pytest
 from PIL import Image
 
 from conftest import ROOT, layout_files, parse
@@ -138,13 +139,58 @@ def test_unwatched_dog_ear():
     # as a string so that an item without the count gets no ear
     assert ('[String.IsEqual($PARAM[item].DBType,tvshow) + String.IsEqual($PARAM[item].Property(WatchedEpisodes),0)]'
             in visible)
-    assert '!String.IsEmpty($PARAM[item].DBID)' in visible and 'focused' not in visible
+    assert 'focused' not in visible
     image = Image.open(ROOT / 'media' / 'ui' / 'dogear.png').convert('RGBA')
     assert image.size == (frame, frame)
     alpha = image.getchannel('A')
     assert alpha.getpixel((frame - 1, frame - 1)) > 200 and alpha.getpixel((0, 0)) < 50
     assert not (ROOT / 'media' / 'ui' / 'dogear_cut.png').exists()
     assert '✓' not in (ROOT / '1080i' / 'Includes_Info.xml').read_text(encoding='utf-8')
+
+
+def _marked(item):
+    """Whether a card of ITEM (infolabels by name, '' when missing, resume: started) has the ear."""
+    condition = next(c for c in _card().iter('control') if 'dogear' in (c.findtext('texture') or '')).findtext('visible')
+
+    def atom(m):
+        kind, info, value = re.match(r'(\w+\.\w+)\(\$PARAM\[item\]\.([\w()]+)(?:,(.*?))?\)$', m.group(0)).groups()
+        have = item.get(info, '')
+        return str({'String.IsEqual': have == value, 'String.IsEmpty': not have,
+                    'String.StartsWith': have.startswith(value or ''),
+                    'Integer.IsEqual': (have or '0') == value}[kind])
+
+    text = re.sub(r'\$PARAM\[item\]\.IsResumable', str(bool(item.get('resume'))), condition)
+    text = re.sub(r'(?:String|Integer)\.\w+\((?:[^()]|\([^()]*\))*\)', atom, text)
+    for kodi, python in (('[', '('), (']', ')'), ('+', ' and '), ('|', ' or '), ('!', ' not ')):
+        text = text.replace(kodi, python)
+    return eval(text, {})
+
+
+JELLYBEAR = 'plugin://plugin.video.jellybear/browse/c/1'
+TMDB = 'plugin://plugin.video.themoviedb.helper/?info=play&tmdb_id=1'
+
+
+@pytest.mark.parametrize('known', [{'DBID': '7'}, {'FileNameAndPath': JELLYBEAR}], ids=['library', 'jellybear'])
+def test_dog_ear_on_titles_whose_state_is_known(known):
+    """In Kodi's library, or in a folder or playlist of Jellybear's Browse: those have no DBID, the
+    server's watched state all the same."""
+    for kind in ('movie', 'episode'):
+        assert _marked({'DBType': kind, **known})
+        assert not _marked({'DBType': kind, 'PlayCount': '1', **known})
+        assert not _marked({'DBType': kind, 'resume': True, **known})
+    assert _marked({'DBType': 'tvshow', 'Property(WatchedEpisodes)': '0', **known})
+    assert not _marked({'DBType': 'tvshow', 'Property(WatchedEpisodes)': '2', **known})
+    assert not _marked({'DBType': 'tvshow', **known})
+    for kind in ('season', 'set', 'musicvideo', 'video', ''):
+        assert not _marked({'DBType': kind, 'Property(WatchedEpisodes)': '0', **known}), kind
+
+
+def test_no_dog_ear_on_titles_whose_state_is_unknown():
+    """Kodi gives a title never marked and one marked unwatched the same empty PlayCount, and TMDb
+    Helper gives every show a WatchedEpisodes of 0: neither says that the state is known."""
+    for path in (TMDB, 'plugin://plugin.video.other/?play=1', ''):
+        assert not _marked({'DBType': 'movie', 'FileNameAndPath': path}), path
+        assert not _marked({'DBType': 'tvshow', 'Property(WatchedEpisodes)': '0', 'FileNameAndPath': path}), path
 
 
 def test_dog_ear_asks_the_cards_own_item():
