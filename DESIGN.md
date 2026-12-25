@@ -129,7 +129,7 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
     text, shows as ←. In a dialog (an overlay over a window) ← and → belong to the dialog: they
     stand inside its frame, along its inner edges, centred on them (24 in), the dialog wider by
     their room and its content in by as much, so they never stand on the list nor outside the
-    frame over the window below (the select dialogs, the add-on settings);
+    frame over the window below (the select dialogs, the context menu, the add-on settings);
   - ↓ and OK in the footer line at the bottom, centred (top 1030), as ↑ is centred at the top; in
     the player too. The episodes' footer (an exception above) may hold several directions:
     ←→ episode, ↑ season, ↓ cast, OK select;
@@ -137,8 +137,8 @@ key, then the level it leads to (`LevelHint` in `Includes_Base.xml`,
     `LevelHintLeft` mirrored, its ↑ turned to →), in a dialog inside its frame as ←. It names the way into the
     next column with one label everywhere, → select: on the settings rail (the section), from
     the categories of a settings page, the skin settings or an add-on's settings into their
-    settings, and in the select dialogs (the skin's and Kodi's) a list of choices taking the
-    focused one (not a multi-select, where Right stays). Where it leads out of one column of several (the
+    settings, and in the select dialogs (the skin's and Kodi's) and the context menu a list of
+    choices taking the focused one (not a multi-select, where Right stays). Where it leads out of one column of several (the
     settings' categories) it shows only while the focus is in that column, as the hints that
     follow the focus do; in the last column, where Right leads nowhere, there is none. Kodi
     keeps the chosen category focused while its settings have the focus, so a page of Kodi's
@@ -181,6 +181,26 @@ in a multi-select it stays), Back cancels. Kodi's own select dialogs act the sam
 takes the focused choice as OK does (in a multi-select it stays). In every select dialog the
 buttons under the list close its round (Navigation above): Down on the last row and Up on the
 first go to them, Up from the buttons back to the last row, Down to the first.
+
+### The context menu's levels
+
+Right takes the focused entry of the context menu as OK does, on every entry: Kodi does not tell
+which ones lead further. So Right on an entry that acts at once (Mark as watched, Play) acts at once
+too; what cannot be undone asks first, and its question starts on No.
+
+An entry may lead one level down: an add-on's submenu in a select dialog, or a group, which Kodi
+shows as a second context menu. Left and Back there go one level up, to the context menu of the
+same title on the same entry, and the ← hint says menu. Only the first dialog an entry opens has
+that way back. A second one (a playlist picker after the submenu) stands over an action already
+begun, so Left and Back just close it. A multi-select keeps its keys: Left takes what is ticked,
+only Back returns to the menu.
+
+A held Right stops at the dialog it opened: it acts there again once it was let go (no key for a
+second, or any other key).
+
+The menu is closed by the time the add-on opens its dialog, so the skin remembers the entry
+(`nc.menu.from` and the others in `DialogContextMenu.xml`) and forgets it on the next key, over a
+playing video, or after ten seconds.
 
 ### Selectors are skipped from above
 
@@ -392,8 +412,7 @@ well: the frame is 24 narrower on each side and stays centred, the content stays
 
 | Dialog | Left / right | Top / bottom |
 | --- | --- | --- |
-| select dialogs, add-on settings, text viewer, tour | 64 (← / →), 40 with the key hints off | 40 |
-| context menu | left 64 (←), 40 with the key hints off; right 40 | 40 |
+| select dialogs, context menu, add-on settings, text viewer, tour | 64 (← / →), 40 with the key hints off | 40 |
 | confirm, settings, media source, file browser, playlist editor and rule, numeric, keyboard, subtitles, video manager, news, update prompt | 40 | 40 |
 
 `DialogHeading` puts the heading's caps 40 below the frame; a dialog with a kicker of its own
@@ -414,7 +433,7 @@ without one: they are often opened from one another.
 The context menu is such a dialog without a heading, as high as its entries (80 + 52 each, 17 at
 most, then it scrolls), in the rows and the frame of the select dialog. Kodi stretches one control
 of it to the entries (999, which draws nothing); the frame has three layers, so there is one
-`ContextMenuFrame` per number of entries, with its ← in the middle
+`ContextMenuFrame` per number of entries, with its ← and → in the middle
 (`tests/static/test_dialog_margins.py`).
 
 ## Sizes and edges

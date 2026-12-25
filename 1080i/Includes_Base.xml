@@ -9,6 +9,10 @@
     <!-- Kodi 22 (Piers) or later, for what only it has: the skin runs on 21 and 22, both take
          xbmc.gui 5.17.0. System.BuildVersion reads "21.2 (21.2.0) Git:..." on Omega -->
     <expression name="KodiPiers">!String.StartsWith(System.BuildVersion,21)</expression>
+    <!-- An entry of the context menu was chosen (DialogContextMenu.xml) and no key pressed since:
+         the dialog opening now is the entry's. Kodi tells whole seconds, and the choice itself was
+         a key -->
+    <expression name="MenuEntryFresh">!String.IsEmpty(Window(Home).Property(nc.menu.from)) + [!Integer.IsGreater(Skin.TimerElapsedSecs(nc_menu_from),0) | System.IdleTime(1)]</expression>
     <!-- One cursor on screen (DESIGN.md, What the colours say): true in a window under the topmost
          modal dialog, false in that dialog itself, so its focus stays the cursor and the page's
          dims (FocusDimFade, FocusFillColor). Kodi's busy dialog is modal but has no cursor, nor have the two that

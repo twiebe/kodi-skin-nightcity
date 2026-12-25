@@ -5,134 +5,170 @@
      holds the grouplist; Kodi stretches it to the entries (its height minus the grouplist height
      plus the entries' height). It stretches that one control only and the frame of a dialog has
      three layers, so 999 draws nothing and measures, and ContextMenuFrame draws the frame, one
-     per number of entries. Long menus scroll inside the grouplist. -->
+     per number of entries. Long menus scroll inside the grouplist.
+
+     Its levels: Right goes into the focused entry as OK does, and a select dialog or a second
+     context menu (a group of an add-on) an entry opens leads back here. The menu is closed by
+     then, so Window(Home) carries the way, each value an entry's id:
+       nc.menu.at     the focused entry
+       nc.menu.from   the entry just chosen; taken over by the first of those dialogs that opens,
+                      dropped by a key press or after ten seconds (Timers.xml nc_menu_from)
+       nc.menu.up     in a second menu: the entry of the first one it belongs to
+       nc.select.menu in DialogSelect.xml: the entry it was opened from
+       nc.menu.back   Left or Back in one of the two: the menu opens again, on this entry
+       nc.menu.held   Right chose the entry: while it is held it does not act in the next dialog
+                      (Timers.xml nc_menu_held); any other key ends that -->
 <window>
     <depth>DepthDialog</depth>
     <!-- not always: Kodi focuses the first entry (or the one the caller asks for), the grouplist
          alone would return to the entry focused last time -->
     <defaultcontrol>996</defaultcontrol>
+    <!-- Kodi opens a group's menu as soon as this one closed, so later than a second it is not one -->
+    <onload condition="$EXP[MenuEntryFresh] + !Integer.IsGreater(Skin.TimerElapsedSecs(nc_menu_from),0)">SetProperty(nc.menu.up,$INFO[Window(Home).Property(nc.menu.from)],home)</onload>
+    <onload condition="!$EXP[MenuEntryFresh] | Integer.IsGreater(Skin.TimerElapsedSecs(nc_menu_from),0)">ClearProperty(nc.menu.up,home)</onload>
+    <onload>ClearProperty(nc.menu.from,home)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(nc.menu.back))">SetFocus($INFO[Window(Home).Property(nc.menu.back)])</onload>
+    <onload>ClearProperty(nc.menu.back,home)</onload>
+    <include>MenuReopen</include>
     <coordinates>
         <left>0</left>
         <top>0</top>
     </coordinates>
     <controls>
-        <!-- 24 narrower without the key hints, as DialogFrameSides on the side of a hint -->
+        <!-- 24 narrower on each side without the key hints, as DialogFrameSides -->
         <control type="image" id="999">
             <left>0</left>
             <top>0</top>
             <include content="HintRoomWidth">
-                <param name="on" value="744"/>
+                <param name="on" value="768"/>
                 <param name="off" value="720"/>
             </include>
             <height>964</height>
         </control>
-        <!-- 80 + 52 per entry high, the last for 17 and more, where the menu scrolls; the hint in
+        <!-- 80 + 52 per entry high, the last for 17 and more, where the menu scrolls; the hints in
              the middle -->
         <include content="ContextMenuFrame">
             <param name="hint" value="9101"/>
+            <param name="hintright" value="9121"/>
             <param name="hinttop" value="51"/>
             <param name="height" value="132"/>
             <param name="visible" value="Control.IsVisible(1001) + !Control.IsVisible(1002)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9102"/>
+            <param name="hintright" value="9122"/>
             <param name="hinttop" value="77"/>
             <param name="height" value="184"/>
             <param name="visible" value="Control.IsVisible(1002) + !Control.IsVisible(1003)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9103"/>
+            <param name="hintright" value="9123"/>
             <param name="hinttop" value="103"/>
             <param name="height" value="236"/>
             <param name="visible" value="Control.IsVisible(1003) + !Control.IsVisible(1004)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9104"/>
+            <param name="hintright" value="9124"/>
             <param name="hinttop" value="129"/>
             <param name="height" value="288"/>
             <param name="visible" value="Control.IsVisible(1004) + !Control.IsVisible(1005)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9105"/>
+            <param name="hintright" value="9125"/>
             <param name="hinttop" value="155"/>
             <param name="height" value="340"/>
             <param name="visible" value="Control.IsVisible(1005) + !Control.IsVisible(1006)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9106"/>
+            <param name="hintright" value="9126"/>
             <param name="hinttop" value="181"/>
             <param name="height" value="392"/>
             <param name="visible" value="Control.IsVisible(1006) + !Control.IsVisible(1007)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9107"/>
+            <param name="hintright" value="9127"/>
             <param name="hinttop" value="207"/>
             <param name="height" value="444"/>
             <param name="visible" value="Control.IsVisible(1007) + !Control.IsVisible(1008)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9108"/>
+            <param name="hintright" value="9128"/>
             <param name="hinttop" value="233"/>
             <param name="height" value="496"/>
             <param name="visible" value="Control.IsVisible(1008) + !Control.IsVisible(1009)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9109"/>
+            <param name="hintright" value="9129"/>
             <param name="hinttop" value="259"/>
             <param name="height" value="548"/>
             <param name="visible" value="Control.IsVisible(1009) + !Control.IsVisible(1010)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9110"/>
+            <param name="hintright" value="9130"/>
             <param name="hinttop" value="285"/>
             <param name="height" value="600"/>
             <param name="visible" value="Control.IsVisible(1010) + !Control.IsVisible(1011)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9111"/>
+            <param name="hintright" value="9131"/>
             <param name="hinttop" value="311"/>
             <param name="height" value="652"/>
             <param name="visible" value="Control.IsVisible(1011) + !Control.IsVisible(1012)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9112"/>
+            <param name="hintright" value="9132"/>
             <param name="hinttop" value="337"/>
             <param name="height" value="704"/>
             <param name="visible" value="Control.IsVisible(1012) + !Control.IsVisible(1013)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9113"/>
+            <param name="hintright" value="9133"/>
             <param name="hinttop" value="363"/>
             <param name="height" value="756"/>
             <param name="visible" value="Control.IsVisible(1013) + !Control.IsVisible(1014)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9114"/>
+            <param name="hintright" value="9134"/>
             <param name="hinttop" value="389"/>
             <param name="height" value="808"/>
             <param name="visible" value="Control.IsVisible(1014) + !Control.IsVisible(1015)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9115"/>
+            <param name="hintright" value="9135"/>
             <param name="hinttop" value="415"/>
             <param name="height" value="860"/>
             <param name="visible" value="Control.IsVisible(1015) + !Control.IsVisible(1016)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9116"/>
+            <param name="hintright" value="9136"/>
             <param name="hinttop" value="441"/>
             <param name="height" value="912"/>
             <param name="visible" value="Control.IsVisible(1016) + !Control.IsVisible(1017)"/>
         </include>
         <include content="ContextMenuFrame">
             <param name="hint" value="9117"/>
+            <param name="hintright" value="9137"/>
             <param name="hinttop" value="467"/>
             <param name="height" value="964"/>
             <param name="visible" value="Control.IsVisible(1017)"/>
         </include>
         <control type="grouplist" id="996">
-            <!-- the entries 64 in, the room of the Left hint, 40 without the key hints; 40 on the
-                 other sides (DESIGN.md, Dialogs), their glow 10 further out -->
+            <!-- the entries 64 in, the room of the side hints, 40 without them; 40 above
+                 and below (DESIGN.md, Dialogs), their glow 10 further out -->
             <include content="HintRoomLeft">
                 <param name="on" value="54"/>
                 <param name="off" value="30"/>
@@ -143,13 +179,28 @@
                  of the focused entry (ListButton) -->
             <height max="904">auto</height>
             <itemgap>-20</itemgap>
-            <!-- Left closes it, a level up -->
+            <!-- Left closes it, a level up: in a group's menu to the one the group is in, as Back.
+                 Kodi closes the menu after the onback -->
             <onleft>Action(Back)</onleft>
+            <onback condition="!String.IsEmpty(Window(Home).Property(nc.menu.up))">SetProperty(nc.menu.back,$INFO[Window(Home).Property(nc.menu.up)],home)</onback>
+            <onback>ClearProperty(nc.menu.held,home)</onback>
+            <!-- Right takes the entry as OK, once it was let go of since the menu before -->
+            <onright condition="String.IsEmpty(Window(Home).Property(nc.menu.held))">SetProperty(nc.menu.held,1,home)</onright>
+            <onright condition="String.IsEmpty(Window(Home).Property(nc.menu.held))">Action(Select)</onright>
             <include content="ListButton">
                 <param name="id" value="1000"/>
                 <param name="label" value=""/>
                 <param name="width" value="660"/>
                 <param name="font" value="font_small"/>
+                <!-- the entries are copies of this button, with its actions. An onclick runs after
+                     the menu closed, so the focus is noted before (nc.menu.at). A move to
+                     another entry means Right is not held; a group's menu opens with nc.menu.at empty -->
+                <onfocus condition="!String.IsEmpty(Window(Home).Property(nc.menu.at))">ClearProperty(nc.menu.held,home)</onfocus>
+                <onfocus>SetProperty(nc.menu.at,$INFO[System.CurrentControlID],home)</onfocus>
+                <onclick condition="String.IsEmpty(Window(Home).Property(nc.menu.up))">SetProperty(nc.menu.from,$INFO[Window(Home).Property(nc.menu.at)],home)</onclick>
+                <onclick condition="!String.IsEmpty(Window(Home).Property(nc.menu.up))">SetProperty(nc.menu.from,$INFO[Window(Home).Property(nc.menu.up)],home)</onclick>
+                <onclick>ClearProperty(nc.menu.at,home)</onclick>
+                <onclick>Skin.TimerStart(nc_menu_from)</onclick>
             </include>
         </control>
     </controls>

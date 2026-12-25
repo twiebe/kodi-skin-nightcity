@@ -7,6 +7,16 @@
 <window>
     <depth>DepthDialog</depth>
     <defaultcontrol always="true">3</defaultcontrol>
+    <!-- the submenu of a context menu's entry (DialogContextMenu.xml) leads back to it; only the
+         first select an entry opens, a later one stands over what the first one started -->
+    <onload condition="$EXP[MenuEntryFresh]">SetProperty(nc.select.menu,$INFO[Window(Home).Property(nc.menu.from)],home)</onload>
+    <onload condition="!$EXP[MenuEntryFresh]">ClearProperty(nc.select.menu,home)</onload>
+    <onload>ClearProperty(nc.menu.from,home)</onload>
+    <onload>ClearProperty(nc.select.at3,home)</onload>
+    <onload>ClearProperty(nc.select.at6,home)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(nc.menu.held))">Skin.TimerStart(nc_select_at)</onload>
+    <onunload>ClearProperty(nc.select.menu,home)</onunload>
+    <include>MenuReopen</include>
     <controls>
         <control type="group">
             <centerleft>50%</centerleft>
@@ -49,9 +59,15 @@
                          Navigation): Down past the end and Up past the start go to them, in the skin's filter
                          dialogs (Window(Home).Property(nc.select.ok)) to their one OK (not Clear left of it),
                          in the folder dialogs of a custom row (scripts/nightcity.py folder_pick) to Cancel -->
-                    <onright condition="!$EXP[SelectMulti]">Action(Select)</onright>
+                    <!-- opened with Right from the context menu: not while that Right is held, which
+                         another choice than the first focused one rules out -->
+                    <onright condition="!$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.select.menu)) + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | [!String.IsEmpty(Window(Home).Property(nc.select.at3)) + !String.IsEqual(Container(3).CurrentItem,Window(Home).Property(nc.select.at3))]]">SetProperty(nc.menu.held,1,home)</onright>
+                    <onright condition="!$EXP[SelectMulti] + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | [!String.IsEmpty(Window(Home).Property(nc.select.at3)) + !String.IsEqual(Container(3).CurrentItem,Window(Home).Property(nc.select.at3))]]">Action(Select)</onright>
                     <onleft condition="$EXP[SelectMulti]">SendClick(12000,5)</onleft>
                     <onleft condition="!$EXP[SelectMulti]">Action(Back)</onleft>
+                    <!-- Kodi closes the dialog after it -->
+                    <onback condition="!String.IsEmpty(Window(Home).Property(nc.select.menu))">SetProperty(nc.menu.back,$INFO[Window(Home).Property(nc.select.menu)],home)</onback>
+                    <onback>ClearProperty(nc.menu.held,home)</onback>
                     <ondown condition="String.IsEmpty(Window(Home).Property(nc.select.ok))">9001</ondown>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + $EXP[SelectMulti]">5</ondown>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !$EXP[SelectMulti] + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
@@ -75,9 +91,15 @@
                          Navigation): Down past the end and Up past the start go to them, in the skin's filter
                          dialogs (Window(Home).Property(nc.select.ok)) to their one OK (not Clear left of it),
                          in the folder dialogs of a custom row (scripts/nightcity.py folder_pick) to Cancel -->
-                    <onright condition="!$EXP[SelectMulti]">Action(Select)</onright>
+                    <!-- opened with Right from the context menu: not while that Right is held, which
+                         another choice than the first focused one rules out -->
+                    <onright condition="!$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.select.menu)) + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | [!String.IsEmpty(Window(Home).Property(nc.select.at6)) + !String.IsEqual(Container(6).CurrentItem,Window(Home).Property(nc.select.at6))]]">SetProperty(nc.menu.held,1,home)</onright>
+                    <onright condition="!$EXP[SelectMulti] + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | [!String.IsEmpty(Window(Home).Property(nc.select.at6)) + !String.IsEqual(Container(6).CurrentItem,Window(Home).Property(nc.select.at6))]]">Action(Select)</onright>
                     <onleft condition="$EXP[SelectMulti]">SendClick(12000,5)</onleft>
                     <onleft condition="!$EXP[SelectMulti]">Action(Back)</onleft>
+                    <!-- Kodi closes the dialog after it -->
+                    <onback condition="!String.IsEmpty(Window(Home).Property(nc.select.menu))">SetProperty(nc.menu.back,$INFO[Window(Home).Property(nc.select.menu)],home)</onback>
+                    <onback>ClearProperty(nc.menu.held,home)</onback>
                     <ondown condition="String.IsEmpty(Window(Home).Property(nc.select.ok))">9001</ondown>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + $EXP[SelectMulti]">5</ondown>
                     <ondown condition="!String.IsEmpty(Window(Home).Property(nc.select.ok)) + !$EXP[SelectMulti] + !String.IsEqual(Window(Home).Property(nc.select.ok),folder)">9</ondown>
@@ -108,6 +130,8 @@
                     <visible>Control.IsVisible(6) + !String.IsEmpty(Container(6).ListItem.Property(nc.desc))</visible>
                 </control>
                 <control type="grouplist" id="9001">
+                    <onback condition="!String.IsEmpty(Window(Home).Property(nc.select.menu))">SetProperty(nc.menu.back,$INFO[Window(Home).Property(nc.select.menu)],home)</onback>
+                    <onback>ClearProperty(nc.menu.held,home)</onback>
                     <!-- every select dialog: Up goes to the last row of the list shown, Down to its first
                          (Kodi clamps the position to the last item), not into a list without items, which loses the
                          focus (the buttons keep it); Left and Right wrap along the row -->

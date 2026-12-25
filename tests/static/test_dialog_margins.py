@@ -146,8 +146,8 @@ def test_the_heading_keeps_40_to_the_narrowed_frame(name):
 
 
 def test_the_context_menu_keeps_the_dialogs_margins():
-    """The entries 64 in, the side of the Left hint, 40 without the key hints, and 40 on the other
-    sides; its frame is as wide as the control Kodi measures the menu by."""
+    """The entries 64 in on the sides of the Left and Right hints, 40 without the key hints, and 40
+    above; its frame is as wide as the control Kodi measures the menu by."""
     def geometry(skin):
         root = load('DialogContextMenu.xml', skin)
         controls = {c.get('id'): c for c in root.iter('control') if c.get('id')}
@@ -156,7 +156,7 @@ def test_the_context_menu_keeps_the_dialogs_margins():
         assert frames == {width}
         left = int(entries.findtext('left')) + GLOW
         return left, width - left - (int(entries.findtext('width')) - 2 * GLOW), int(entries.findtext('top')) + GLOW
-    assert geometry({}) == (HINTS, MARGIN, MARGIN)
+    assert geometry({}) == (HINTS, HINTS, MARGIN)
     assert geometry(OFF) == (MARGIN, MARGIN, MARGIN)
 
 

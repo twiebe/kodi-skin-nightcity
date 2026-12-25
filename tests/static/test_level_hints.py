@@ -54,6 +54,8 @@ FRAME_HINTS = {('DialogSelect.xml', '9059'): ('-276', '402', 1148, 834),
 # the context menu has no fixed frame (Kodi sizes it to its entries): one per number of entries
 # (ContextMenuFrame), its hint's top and its height
 MENU_FRAME = ('Includes_Dialogs.xml', '$PARAM[hint]')
+MENU_FRAME_RIGHT = ('Includes_Dialogs.xml', '$PARAM[hintright]')
+MENU_WIDTH = 768
 MENU_HINTS = {str(9100 + n): (str(25 + 26 * n), str(80 + 52 * n)) for n in range(1, 18)}
 
 
@@ -255,6 +257,7 @@ def test_the_context_menus_hints_stand_in_the_middle_of_their_frames():
               if inc.get('content') == 'ContextMenuFrame']
     assert {f['hint']: (f['hinttop'], f['height']) for f in frames} == MENU_HINTS
     assert all(int(top) + 15 == int(height) // 2 for top, height in MENU_HINTS.values())
+    assert all(int(f['hintright']) == int(f['hint']) + 20 for f in frames)
 
 
 def test_where_a_hint_stands_follows_its_key():
@@ -266,6 +269,10 @@ def test_where_a_hint_stands_follows_its_key():
         key = params.get('key', '↓')
         if (name, hid) == MENU_FRAME:
             assert params.get('left', LEFT_EDGE[0]) == LEFT_EDGE[0] and params['top'] == '$PARAM[hinttop]'
+            continue
+        if (name, hid) == MENU_FRAME_RIGHT:
+            # its middle 24 inside the frame's right edge
+            assert int(params['left']) + 300 == MENU_WIDTH - 24 and params['top'] == '$PARAM[hinttop]'
             continue
         if (name, hid) in FRAME_HINTS:
             left, top, width, height = FRAME_HINTS[(name, hid)]
