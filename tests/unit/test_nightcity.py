@@ -1,4 +1,5 @@
 import sys
+import threading
 import pytest
 import importlib.util
 import json
@@ -4191,21 +4192,136 @@ def test_seek_notice_arms_at_once_and_waits_for_the_video(seek_state):
     assert home.props['nc.undo.n'] == '1' and 'nc.undo.wait' not in home.props
 
 
-def test_chapter_origin_is_the_last_time_before_the_jump():
-    """Kodi says no Player.OnSeek for a chapter jump: the point before it is the newest kept play
-    time the video at the chapter does not go on from, also when a sample after the jump came first."""
-    samples = [(100.0, 30.0), (100.25, 30.25), (100.5, 30.5), (100.75, 40.0)]  # jumped at ~100.6
-    assert nightcity.chapter_origin(samples, 100.8, 40.05) == 30.5
-    # backwards, paused: the times stand still
-    assert nightcity.chapter_origin([(100.0, 30.0), (100.25, 30.0)], 100.5, 20.0) == 30.0
+class ChapterKodi:
+    """A Kodi for seek_watch: its clock runs in the monitor's waits, EVENTS [(seconds, function)]
+    happen on the way. `armed` keeps the play times undo was armed with, `seeks` the jumps told to
+    rewind_seek as (from, to)."""
+
+    def __init__(self, monkeypatch, playtime, events, secs=15.0):
+        self.now, self.end, self.playtime, self.speed = 1000.0, 1000.0 + secs, playtime, 1.0
+        self.true = {'Player.HasVideo'}
+        self.events = sorted(((1000.0 + at, n, do) for n, (at, do) in enumerate(events)), key=lambda e: e[:2])
+        self.home, self.armed, self.seeks, self.players = FakeHome(), [], [], []
+        kodi = self
+
+        class Player:
+            def __init__(self):
+                kodi.players.append(self)
+
+            def getTime(self):
+                if kodi.playtime is None:
+                    raise RuntimeError('Kodi is not playing any media file')
+                return kodi.playtime
+
+            def seekTime(self, to):
+                kodi.playtime = to
+        fake = FakeXbmc(self.true, {})
+        fake.LOGERROR, fake.Player = 4, Player
+        monkeypatch.setitem(sys.modules, 'xbmc', fake)
+        monkeypatch.setattr(nightcity, '_home', lambda: self.home)
+        monkeypatch.setattr(nightcity, '_now', lambda: self.now)
+        monkeypatch.setattr(nightcity, '_rewind_notice', lambda method: None)
+        monkeypatch.setattr(nightcity, 'rewind_seek', self._seek)
+        nightcity.seek_watch(self, threading.Event())
+
+    def _seek(self, data, now, undoing, ctl):
+        to, offset = (nightcity._time_ms(data['player'][k]) / 1000.0 for k in ('time', 'seekoffset'))
+        self.seeks.append((round(to - offset, 1), round(to, 1)))
+
+    def waitForAbort(self, timeout):
+        self.now += timeout
+        if self.playtime is not None:
+            self.playtime += self.speed * timeout
+        while self.events and self.events[0][0] <= self.now:
+            self.events.pop(0)[2](self)
+        origin = self.home.props.get('nc.undo.time')
+        if origin and (not self.armed or self.armed[-1] != float(origin)):
+            self.armed.append(float(origin))
+        return self.now >= self.end
 
 
-def test_chapter_origin_none_without_a_jump_to_tell():
-    assert nightcity.chapter_origin([], 100.0, 40.0) is None
-    # the video just went on: nothing to undo
-    assert nightcity.chapter_origin([(100.0, 30.0), (100.25, 30.25)], 100.5, 30.5) is None
-    # a chapter a second away: too short to tell from playing on
-    assert nightcity.chapter_origin([(100.0, 39.0)], 100.25, 40.0) is None
+def _to(playtime, speed=1.0):
+    """The play time goes to PLAYTIME (None: nothing plays) and on at SPEED."""
+    def do(kodi):
+        kodi.playtime, kodi.speed = playtime, speed
+    return do
+
+
+def _hold(kodi):
+    kodi.speed = 0.0
+
+
+def _chapter(kodi):
+    """Kodi tells of a chapter jump."""
+    kodi.players[0].onPlayBackSeekChapter(2)
+
+
+def test_chapter_jump_told_before_the_play_time_moves_arms_undo(monkeypatch, seek_state):
+    """CoreELEC's player tells of the chapter with the play time still the old one, held until the
+    streams are in sync at the chapter: half a second later, or many on a slow stream."""
+    for late in (0.5, 8.0, 0.02):
+        kodi = ChapterKodi(monkeypatch, 300.0, [(3, _hold), (3.2, _chapter), (3.2 + late, _to(240.0))])
+        assert kodi.armed == [pytest.approx(303, abs=0.3)], late
+        assert len(kodi.seeks) == 1 and kodi.seeks[0][1] == pytest.approx(240, abs=0.3)
+        assert 'nc.undo.time' not in kodi.home.props  # and it ran out
+        assert nightcity.CHAPTER.since is None
+
+
+def test_chapter_jump_told_with_the_play_time_at_the_chapter_arms_undo(monkeypatch, seek_state):
+    """Kodi's own player; also with a play time kept between the jump and its word."""
+    for told in (3.0, 3.3):
+        kodi = ChapterKodi(monkeypatch, 300.0, [(3, _to(480.0)), (told, _chapter)])
+        assert kodi.armed == [pytest.approx(303, abs=0.3)], told
+        assert len(kodi.seeks) == 1
+
+
+def test_quick_chapter_jumps_go_back_to_where_the_first_started(monkeypatch, seek_state):
+    # the second told before the first landed: one landing for both
+    kodi = ChapterKodi(monkeypatch, 700.0, [(3, _hold), (3.1, _chapter), (3.6, _chapter), (4.5, _to(240.0))])
+    assert kodi.armed == [pytest.approx(703, abs=0.3)]
+    # the first landed, its countdown nearly over; the second lands long after that
+    kodi = ChapterKodi(monkeypatch, 700.0, [(3, _hold), (3.1, _chapter), (3.6, _to(480.0)), (6.4, _hold),
+                                            (6.5, _chapter), (10.5, _to(240.0))], secs=20.0)
+    assert kodi.armed == [pytest.approx(703, abs=0.3)]
+    assert len(kodi.seeks) == 2
+
+
+def test_chapter_jump_while_paused_arms_undo(monkeypatch, seek_state):
+    def pause(kodi):
+        kodi.speed = 0.0
+        kodi.true.add('Player.Paused')
+    kodi = ChapterKodi(monkeypatch, 300.0, [(2, pause), (4, _chapter), (4.5, _to(240.0, 0.0))])
+    assert kodi.armed == [pytest.approx(302, abs=0.3)]
+
+
+def test_no_undo_when_the_play_time_never_jumps(monkeypatch, seek_state):
+    # it plays on, with a break to buffer; or it stands still
+    kodi = ChapterKodi(monkeypatch, 300.0, [(3, _chapter), (4, _hold), (8, _to(304.0))], secs=20.0)
+    assert not kodi.armed and nightcity.CHAPTER.since is None
+    kodi = ChapterKodi(monkeypatch, 300.0, [(3, _hold), (3.1, _chapter)], secs=40.0)
+    assert not kodi.armed and nightcity.CHAPTER.since is None
+    # a jump nobody told of (Player.OnSeek tells of its own)
+    assert not ChapterKodi(monkeypatch, 300.0, [(3, _to(500.0))]).armed
+
+
+def test_chapter_jump_is_forgotten_when_the_file_changes(monkeypatch, seek_state):
+    def next_file(kodi):
+        kodi.playtime, kodi.speed = 0.0, 1.0
+        nightcity.player_notice(kodi.home, 'Player.OnPlay')
+    assert not ChapterKodi(monkeypatch, 300.0, [(3, _hold), (3.1, _chapter), (4, next_file)]).armed
+    # stopped, and another file on before Kodi told of it
+    assert not ChapterKodi(monkeypatch, 300.0, [(3, _hold), (3.1, _chapter), (4, _to(None)), (5, _to(20.0))]).armed
+
+
+def test_undo_drops_a_chapter_jump_on_its_way(monkeypatch, seek_state):
+    """Back while a second jump has not landed: the undo's own seek is no jump to undo."""
+    def back(kodi):
+        nightcity.seek_undo()
+        nightcity.seek_notice(kodi.home, _seek(303000, 63000), kodi.now)  # Kodi tells of its seek
+    kodi = ChapterKodi(monkeypatch, 300.0, [(3, _hold), (3.1, _chapter), (3.5, _to(240.0)), (5, _hold),
+                                            (5.1, _chapter), (5.6, back)])
+    assert len(kodi.armed) == 1 and len(kodi.seeks) == 1
+    assert kodi.home.props.get('nc.undo.time') is None
 
 
 def test_chapter_jump_arms_undo_like_a_seek(seek_state):
