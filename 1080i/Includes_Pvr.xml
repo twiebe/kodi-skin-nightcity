@@ -4,9 +4,48 @@
 <includes>
     <expression name="PvrRadio">Window.IsActive(radiochannels) | Window.IsActive(radioguide) | Window.IsActive(radiorecordings) | Window.IsActive(radiotimers) | Window.IsActive(radiosearch)</expression>
 
-    <!-- The top of every page: path line, hint and the tabs. The page opens on its content, Up goes
-         to the tabs (onto the page's own), Up again leaves. The tabs replace the window, so Back
-         leaves TV from any of them. -->
+    <!-- Every page opens on its content; reached by moving along the tabs (nc.pvr.tabs) it opens on
+         its tab. In the default control, not by SetFocus: the list would flash as focused. -->
+    <include name="PvrPageFocus">
+        <include condition="String.IsEmpty(Window(Home).Property(nc.pvr.tabs))">PvrFocusContent</include>
+        <include condition="!String.IsEmpty(Window(Home).Property(nc.pvr.tabs))">PvrFocusTabs</include>
+        <onload>ClearProperty(nc.pvr.tabs,home)</onload>
+    </include>
+    <!-- always: else Kodi goes back to the control that had the focus last -->
+    <include name="PvrFocusContent">
+        <defaultcontrol always="true">50</defaultcontrol>
+    </include>
+    <include name="PvrFocusTabs">
+        <defaultcontrol always="true">9060</defaultcontrol>
+    </include>
+
+    <!-- A tab that is a window of its own: the focus opens it, OK goes into its content -->
+    <include name="PvrTab">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="file"/>
+        <param name="window"/>
+        <definition>
+            <control type="togglebutton" id="$PARAM[id]">
+                <width>auto</width>
+                <height>44</height>
+                <include content="LookTabText">
+                    <param name="label" value="$PARAM[label]"/>
+                    <param name="font" value="font_caps"/>
+                </include>
+                <include>LookTabTextures</include>
+                <usealttexture>String.IsEqual(Window.Property(xmlfile),$PARAM[file])</usealttexture>
+                <onfocus condition="!String.IsEqual(Window.Property(xmlfile),$PARAM[file])">SetProperty(nc.pvr.tabs,1,home)</onfocus>
+                <onfocus condition="!String.IsEqual(Window.Property(xmlfile),$PARAM[file])">ReplaceWindow($PARAM[window])</onfocus>
+                <onclick>SetFocus(50)</onclick>
+                <altclick>SetFocus(50)</altclick>
+            </control>
+        </definition>
+    </include>
+
+    <!-- The top of every page: path line, hint and the tabs. Up from the content goes to the tabs
+         (onto the page's own), Left and Right show the next page at once, Down goes into it, Up
+         again leaves. The tabs replace the window, so Back leaves TV from any of them. -->
     <include name="PvrTop">
         <param name="tab"/>
         <param name="name"/>
@@ -40,31 +79,40 @@
                 <defaultcontrol always="true">$PARAM[tab]</defaultcontrol>
                 <onup>Action(Back)</onup>
                 <ondown>50</ondown>
-                <include content="TabButton">
+                <include content="PvrTab">
                     <param name="id" value="9061"/>
                     <param name="label" value="$LOCALIZE[19019]"/>
-                    <param name="active" value="String.IsEqual(Window.Property(xmlfile),MyPVRChannels.xml)"/>
-                    <param name="onclick" value="ReplaceWindow($VAR[PvrChannelsWindow])"/>
+                    <param name="file" value="MyPVRChannels.xml"/>
+                    <param name="window" value="$VAR[PvrChannelsWindow]"/>
                 </include>
-                <include content="TabButton">
+                <include content="PvrTab">
                     <param name="id" value="9062"/>
                     <param name="label" value="$LOCALIZE[19069]"/>
-                    <param name="active" value="String.IsEqual(Window.Property(xmlfile),MyPVRGuide.xml)"/>
-                    <param name="onclick" value="ReplaceWindow($VAR[PvrGuideWindow])"/>
+                    <param name="file" value="MyPVRGuide.xml"/>
+                    <param name="window" value="$VAR[PvrGuideWindow]"/>
                 </include>
-                <include content="TabButton">
+                <include content="PvrTab">
                     <param name="id" value="9063"/>
                     <param name="label" value="$LOCALIZE[19017]"/>
-                    <param name="active" value="String.IsEqual(Window.Property(xmlfile),MyPVRRecordings.xml)"/>
-                    <param name="onclick" value="ReplaceWindow($VAR[PvrRecordingsWindow])"/>
+                    <param name="file" value="MyPVRRecordings.xml"/>
+                    <param name="window" value="$VAR[PvrRecordingsWindow]"/>
                 </include>
-                <include content="TabButton">
+                <include content="PvrTab">
                     <param name="id" value="9064"/>
                     <param name="label" value="$LOCALIZE[19040]"/>
-                    <param name="active" value="String.IsEqual(Window.Property(xmlfile),MyPVRTimers.xml)"/>
-                    <param name="onclick" value="ReplaceWindow($VAR[PvrTimersWindow])"/>
+                    <param name="file" value="MyPVRTimers.xml"/>
+                    <param name="window" value="$VAR[PvrTimersWindow]"/>
                 </include>
-                <!-- the other kind: from TV to radio and back -->
+                <!-- what "Find similar" found, only while it is open -->
+                <include content="TabButton">
+                    <param name="id" value="9067"/>
+                    <param name="label" value="$LOCALIZE[137]"/>
+                    <param name="active" value="true"/>
+                    <param name="onclick" value="SetFocus(50)"/>
+                    <param name="visible" value="String.IsEqual(Window.Property(xmlfile),MyPVRSearch.xml)"/>
+                </include>
+                <!-- the other kind: from TV to radio and back. On OK: on focus it would flip on
+                     every pass -->
                 <include content="TabButton">
                     <param name="id" value="9065"/>
                     <param name="label" value="$VAR[PvrOtherKind]"/>

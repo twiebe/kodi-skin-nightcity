@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- What "Find similar" found in the guide (Kodi opens this window for it, there is no tab). Kodi
+<!-- What "Find similar" found in the guide (Kodi opens this window for it; its tab shows only here). Kodi
      puts "Edit search..." and "Saved searches" on top. OK opens the programme's page. -->
 <window>
-    <defaultcontrol always="true">50</defaultcontrol>
+    <include>PvrPageFocus</include>
     <views>50</views>
     <controls>
         <include>Background</include>
         <include content="PvrTop">
-            <param name="tab" value="9062"/>
+            <param name="tab" value="9067"/>
             <param name="name" value="$LOCALIZE[137]"/>
         </include>
         <control type="group">

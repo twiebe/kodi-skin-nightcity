@@ -44,15 +44,19 @@ def test_window_exists(name):
 @pytest.mark.parametrize('name', WINDOWS)
 def test_tabs_lead_to_every_part(name):
     """One line of tabs on top of every page: channels, guide, recordings, timers, and TV or radio
-    where there are both. The page opens on its content, Up goes to the tabs, Up again leaves."""
+    where there are both. The page opens on its content, Up goes to the tabs, Up again leaves.
+    A tab opens its page on focus, with the focus still on it; Down or OK goes into it."""
     c = controls(name)
-    assert parse(ROOT / '1080i' / name).findtext('defaultcontrol') == '50'
+    assert 'PvrPageFocus' in [i.text for i in parse(ROOT / '1080i' / name).findall('include')]
     assert c['50'].findtext('onup') == '9060'
     assert c['9060'].findtext('ondown') == '50' and c['9060'].findtext('onup') == 'Action(Back)'
     for tab, target in (('9061', 'PvrChannelsWindow'), ('9062', 'PvrGuideWindow'),
                         ('9063', 'PvrRecordingsWindow'), ('9064', 'PvrTimersWindow')):
         # replaced, not stacked: Back leaves TV instead of walking back through the tabs
-        assert actions(c[tab]) == [('', 'ReplaceWindow($VAR[{}])'.format(target))]
+        other = '!String.IsEqual(Window.Property(xmlfile),MyPVR{}.xml)'.format(target[3:-6])
+        assert actions(c[tab], 'onfocus') == [(other, 'SetProperty(nc.pvr.tabs,1,home)'),
+                                              (other, 'ReplaceWindow($VAR[{}])'.format(target))]
+        assert actions(c[tab]) == [('', 'SetFocus(50)')]
     assert 'PVR.HasRadioChannels' in c['9065'].findtext('visible')
 
 

@@ -3,7 +3,7 @@
      opens the folder, Info opens the recording's page, the context menu deletes. Right leads to the
      pills: sort, direction, what to show, grouping. -->
 <window>
-    <defaultcontrol always="true">50</defaultcontrol>
+    <include>PvrPageFocus</include>
     <views>50</views>
     <controls>
         <include>Background</include>

@@ -72,16 +72,23 @@ def key(button):
     settle()
 
 
-def tab(name, window):
-    """Up to the tabs, onto the one called NAME, OK."""
+TABS = ['tvchannels', 'tvguide', 'tvrecordings', 'tvtimers']
+
+
+def to_tab(window):
+    """Up to the tabs, then along them: every step shows the next page, the focus stays on the tabs."""
     action('up')
     wait_for('ControlGroup(9060).HasFocus')
-    for _ in range(8):
-        if info('System.CurrentControl')['System.CurrentControl'].lower() == '[uppercase]{}[/uppercase]'.format(name) \
-                or info('System.CurrentControl')['System.CurrentControl'].lower() == name:
-            break
+    at = next(i for i, w in enumerate(TABS) if cond('Window.IsActive({})'.format(w))['Window.IsActive({})'.format(w)])
+    for i in range(at + 1, TABS.index(window) + 1):
         action('right')
-    action('select')
+        wait_for('Window.IsActive({}) + Control.HasFocus({})'.format(TABS[i], 9061 + i))
+
+
+def tab(window):
+    """... and down into it."""
+    to_tab(window)
+    action('down')
     wait_for('Window.IsActive({}) + Control.HasFocus(50)'.format(window))
 
 
@@ -98,11 +105,23 @@ def test_channel_list_shows_what_is_on(tv):
 
 def test_tabs_replace_the_window(tv):
     """Back leaves live TV from any tab, it does not walk back through them."""
-    tab('guide', 'tvguide')
-    tab('recordings', 'tvrecordings')
-    tab('timers', 'tvtimers')
+    tab('tvguide')
+    tab('tvrecordings')
+    tab('tvtimers')
     action('back')
     wait_for('Window.IsActive(home)')
+
+
+def test_tabs_show_their_page_on_focus(tv):
+    """Left and Right walk the pages without leaving the tabs; a page opened anew starts on its
+    content again."""
+    to_tab('tvtimers')
+    action('left')
+    wait_for('Window.IsActive(tvrecordings) + Control.HasFocus(9063)')
+    action('up')
+    wait_for('Window.IsActive(home)')
+    builtin('ActivateWindow(TVRecordings)')
+    wait_for('Window.IsActive(tvrecordings) + Control.HasFocus(50)')
 
 
 def test_group_narrows_the_list(tv):
@@ -124,7 +143,7 @@ def test_group_narrows_the_list(tv):
 
 
 def test_guide_moves_in_time_and_leaves_upwards(tv):
-    tab('guide', 'tvguide')
+    tab('tvguide')
     first = info('ListItem.Title', 'ListItem.StartTime', 'ListItem.ChannelName')
     action('right')
     assert info('ListItem.StartTime', 'ListItem.ChannelName') != first
@@ -141,7 +160,7 @@ def test_guide_moves_in_time_and_leaves_upwards(tv):
 def test_programme_page_sets_a_reminder(tv):
     """Kodi hides the buttons that do not apply: no client here records, so a coming programme
     offers a reminder. It shows in the timers."""
-    tab('guide', 'tvguide')
+    tab('tvguide')
     action('right', 'right', 'info')
     wait_for('Window.IsActive(pvrguideinfo) + Control.HasFocus(5)')
     shown = cond(*('Control.IsVisible({})'.format(i) for i in (4, 5, 6, 8, 9, 10, 11)))
@@ -156,7 +175,7 @@ def test_programme_page_sets_a_reminder(tv):
         # Kodi may ask for the reminder's settings first
         if cond('System.HasActiveModalDialog')['System.HasActiveModalDialog']:
             pytest.fail('a dialog came up: {}'.format(info('System.CurrentWindow')))
-        tab('timers', 'tvtimers')
+        tab('tvtimers')
         wait_for('Integer.IsGreater(Container(50).NumItems,1)')
         action('down')
         wait_for('String.Contains(ListItem.Label,{})'.format(title.split(',')[0]))
@@ -167,7 +186,7 @@ def test_programme_page_sets_a_reminder(tv):
 
 
 def test_recordings_open_a_folder_and_play(tv):
-    tab('recordings', 'tvrecordings')
+    tab('tvrecordings')
     builtin('SetFocus(50,0,absolute)')
     wait_for('ListItem.IsFolder')
     action('select')
@@ -212,7 +231,7 @@ def test_channel_without_a_programme(tv):
 
 
 def test_recording_pills(tv):
-    tab('recordings', 'tvrecordings')
+    tab('tvrecordings')
     grouped = int(info('Container(50).NumItems')['Container(50).NumItems'])
     action('right')
     wait_for('ControlGroup(9070).HasFocus')
