@@ -341,6 +341,18 @@ def icon_quit_app():
     return _icon_done(big)
 
 
+def icon_tv():
+    """A television: a screen, two feet."""
+    big, d = _icon_canvas()
+    s, w = SCALE, round(ICON_STROKE * SCALE)
+    left, top, right, bottom = 9 * s, 13 * s, 55 * s, 45 * s
+    for a, b in (((left, top), (right, top)), ((right, top), (right, bottom)),
+                 ((right, bottom), (left, bottom)), ((left, bottom), (left, top)),
+                 ((22 * s, 53 * s), (42 * s, 53 * s))):
+        _round_line(d, a, b, w)
+    return _icon_done(big)
+
+
 # --- video calibration (SettingsScreenCalibration.xml): white, coloured in the skin
 
 def _supersampled(width, height, draw_fn):
@@ -452,6 +464,7 @@ def main():
     icon_suspend().save(UI / 'qm_standby.png')
     icon_restart_app().save(UI / 'qm_restartapp.png')
     icon_quit_app().save(UI / 'qm_quit.png')
+    icon_tv().save(UI / 'qm_tv.png')
     cal_corner().save(UI / 'cal_tl.png')
     cal_corner(flip=True).save(UI / 'cal_br.png')
     cal_ratio().save(UI / 'cal_ratio.png')
@@ -469,6 +482,10 @@ def main():
     padded(cut(64, 14), GLOW_PAD).save(UI / 'cut_fill_pad.png')
     # a fill that does not glow (the shown settings category) in a padded control
     padded(cut(48, 10, corners=('tr',)), GLOW_PAD).save(UI / 'cut_btn_fill_pad.png')
+    # the guide's past: a veil at a tenth, its last 3 px the line of now (MyPVRGuide.xml)
+    now = Image.new('RGBA', (12, 8), (255, 255, 255, 26))
+    now.paste((255, 255, 255, 255), (9, 0, 12, 8))
+    now.save(UI / 'epg_now.png')
     # separator of the padded settings rows: the 1 px line in the middle of GLOW_PAD px above
     # and below
     sep = Image.new('RGBA', (4, 2 * GLOW_PAD + 1), (255, 255, 255, 0))

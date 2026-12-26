@@ -29,8 +29,14 @@ def test_skip_forward_beside_stop():
     assert controls['601'].findtext('label') == '⏮'
 
 
+LIVE, RECORD = 'VideoPlayer.Content(livetv)', 'PVR.CanRecordPlayingChannel'
+
+
 @pytest.mark.parametrize('skin, row', [({}, ['605', '606', '607', '608']),
-                                       ({'nc.osd.stats': '1'}, ['605', '606', '607', '608', '609'])])
+                                       ({'nc.osd.stats': '1'}, ['605', '606', '607', '608', '609']),
+                                       ({LIVE: '1'}, ['605', '606', '607', '615', '616']),
+                                       ({LIVE: '1', RECORD: '1', 'nc.osd.stats': '1'},
+                                        ['605', '606', '607', '615', '616', '617', '609'])])
 def test_stats_button_follows_its_setting(skin, row):
     """One level of buttons: the "…" toggle that swapped the track buttons for stats is gone.
     Stats (Kodi's playback information) shows at the far right only with its skin setting
@@ -118,7 +124,7 @@ def test_panels_step_along_the_button_row():
     """Left and right in a panel move to the neighbouring button of the row, whose panel then
     shows; the subtitle panel's left neighbour is the last button of the left row."""
     controls = _controls(OSD)
-    for panel, left, right in (('651', '611', '606'), ('652', '605', '607'), ('653', '606', '608')):
+    for panel, left, right in (('651', '611', '606'), ('652', '605', '607'), ('653', '606', '$VAR[OsdAfterVideo]')):
         assert controls[panel].findtext('onleft') == 'SetFocus({})'.format(left), panel
         assert controls[panel].findtext('onright') == 'SetFocus({})'.format(right), panel
 
@@ -246,12 +252,13 @@ def test_chapters_button_opens_the_chapter_panel():
     chapters: Kodi has no condition for bookmarks, and the panel is where one is added, so the
     button is always there, also in a video without chapters."""
     osd = _controls(OSD)
-    assert [c.get('id') for c in osd['620'].findall('control')] == ['605', '606', '607', '608', '609']
+    assert [c.get('id') for c in osd['620'].findall('control')] == [
+        '605', '606', '607', '608', '615', '616', '617', '609']
     button = osd['608']
     assert button.findtext('label') == '$LOCALIZE[31140]'
     assert button.findtext('onclick') == 'ActivateWindow(videobookmarks)'
     assert button.findtext('onup') == 'ActivateWindow(videobookmarks)'
-    assert [v.text for v in button.findall('visible')] in ([], ['true'])
+    assert [v.text for v in button.findall('visible')] == ['!VideoPlayer.Content(livetv)']  # test_pvr.py
     assert not any(v.get('name') == 'PlayerChaptersLevel' for v in parse(ROOT / '1080i' / 'Variables.xml').iter('variable'))
     text = (ROOT / 'language' / 'resource.language.de_de' / 'strings.po').read_text(encoding='utf-8')
     assert 'msgctxt "#31140"\nmsgid "chapters"\nmsgstr "Kapitel"' in text
@@ -259,7 +266,7 @@ def test_chapters_button_opens_the_chapter_panel():
     # the rows stay under the panel, the cast row replaces them
     for cid in ('600', '620'):
         assert osd[cid].findtext('visible') == '!$EXP[OSDCastShown]', cid
-    assert osd['650'].findtext('visible') == '!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown]'
+    assert osd['650'].findtext('visible') == '!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + ![VideoPlayer.Content(livetv) + !VideoPlayer.HasEpg]'
     for path in (ROOT / '1080i').glob('*.xml'):
         assert 'nc.chapters.panel' not in path.read_text(encoding='utf-8'), path.name
 

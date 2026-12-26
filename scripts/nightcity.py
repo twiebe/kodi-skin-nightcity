@@ -3549,6 +3549,20 @@ BACK_KEYMAP = """<?xml version="1.0" encoding="UTF-8"?>
       <back>ActivateWindow(1158)</back>
 @@REMOTE@@    </remote>
   </fullscreenvideo>
+  <!-- live TV has a section of its own in Kodi's keymaps, before the video's: Up and
+       Down do nothing there. Down as over a video, Up the channels. OK opens the OSD on a
+       keyboard; a remote's OK is not in it and would be the video's (pause) -->
+  <fullscreenlivetv>
+    <keyboard>
+      <up>ActivateWindow(pvrosdchannels)</up>
+      <down>OSD</down>
+    </keyboard>
+    <remote>
+      <up>ActivateWindow(pvrosdchannels)</up>
+      <down>OSD</down>
+      <select>OSD</select>
+    </remote>
+  </fullscreenlivetv>
 @@SETTINGS@@</keymap>
 """
 

@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Live TV and radio, shared by the MyPVR*.xml and DialogPVR*.xml windows. Kodi loads each window
+     file twice, for TV and for radio: PvrRadio tells which. -->
+<includes>
+    <expression name="PvrRadio">Window.IsActive(radiochannels) | Window.IsActive(radioguide) | Window.IsActive(radiorecordings) | Window.IsActive(radiotimers) | Window.IsActive(radiosearch)</expression>
+
+    <!-- The top of every page: path line, hint and the tabs. The page opens on its content, Up goes
+         to the tabs (onto the page's own), Up again leaves. The tabs replace the window, so Back
+         leaves TV from any of them. -->
+    <include name="PvrTop">
+        <param name="tab"/>
+        <param name="name"/>
+        <!-- pages with channels have their group as a tab, over Kodi's button 28 (Kodi sets its label) -->
+        <param name="group" default="false"/>
+        <param name="weather" default="false"/>
+        <param name="counter" default="$INFO[Container(50).CurrentItem]/$INFO[Container(50).NumItems]"/>
+        <definition>
+            <include content="StatusBar">
+                <param name="title" value="$VAR[PvrKind] [COLOR state_text]·[/COLOR] $PARAM[name]"/>
+                <param name="counter" value="$PARAM[counter]"/>
+                <param name="weather" value="$PARAM[weather]"/>
+                <param name="pathwidth" value="780"/>
+            </include>
+            <include content="LevelHint">
+                <param name="id" value="9059"/>
+                <param name="key" value="↑"/>
+                <param name="label" value="$VAR[HintPvrBack]"/>
+                <param name="top" value="30"/>
+                <param name="align" value="center"/>
+                <param name="visible" value="!System.HasActiveModalDialog"/>
+                <param name="animate" value="!Player.HasVideo"/>
+            </include>
+            <control type="grouplist" id="9060">
+                <left>54</left>
+                <top>80</top>
+                <width>1802</width>
+                <height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>20</itemgap>
+                <defaultcontrol always="true">$PARAM[tab]</defaultcontrol>
+                <onup>Action(Back)</onup>
+                <ondown>50</ondown>
+                <include content="TabButton">
+                    <param name="id" value="9061"/>
+                    <param name="label" value="$LOCALIZE[19019]"/>
+                    <param name="active" value="String.IsEqual(Window.Property(xmlfile),MyPVRChannels.xml)"/>
+                    <param name="onclick" value="ReplaceWindow($VAR[PvrChannelsWindow])"/>
+                </include>
+                <include content="TabButton">
+                    <param name="id" value="9062"/>
+                    <param name="label" value="$LOCALIZE[19069]"/>
+                    <param name="active" value="String.IsEqual(Window.Property(xmlfile),MyPVRGuide.xml)"/>
+                    <param name="onclick" value="ReplaceWindow($VAR[PvrGuideWindow])"/>
+                </include>
+                <include content="TabButton">
+                    <param name="id" value="9063"/>
+                    <param name="label" value="$LOCALIZE[19017]"/>
+                    <param name="active" value="String.IsEqual(Window.Property(xmlfile),MyPVRRecordings.xml)"/>
+                    <param name="onclick" value="ReplaceWindow($VAR[PvrRecordingsWindow])"/>
+                </include>
+                <include content="TabButton">
+                    <param name="id" value="9064"/>
+                    <param name="label" value="$LOCALIZE[19040]"/>
+                    <param name="active" value="String.IsEqual(Window.Property(xmlfile),MyPVRTimers.xml)"/>
+                    <param name="onclick" value="ReplaceWindow($VAR[PvrTimersWindow])"/>
+                </include>
+                <!-- the other kind: from TV to radio and back -->
+                <include content="TabButton">
+                    <param name="id" value="9065"/>
+                    <param name="label" value="$VAR[PvrOtherKind]"/>
+                    <param name="onclick" value="ReplaceWindow($VAR[PvrOtherWindow])"/>
+                    <param name="visible" value="PVR.HasTVChannels + PVR.HasRadioChannels"/>
+                </include>
+                <include content="TabButton">
+                    <param name="id" value="9066"/>
+                    <param name="label" value="$INFO[Control.GetLabel(28)]"/>
+                    <param name="onclick" value="SendClick(28)"/>
+                    <param name="visible" value="$PARAM[group]"/>
+                </include>
+            </control>
+            <!-- Kodi's button for the group, its label is the group -->
+            <control type="button" id="28">
+                <visible>false</visible>
+                <enable>false</enable>
+            </control>
+        </definition>
+    </include>
+
+    <!-- The digits of a channel number while it is typed: Kodi switches or jumps there a moment later -->
+    <include name="PvrNumberInput">
+        <param name="left" default="1656"/>
+        <definition>
+            <control type="group">
+                <left>$PARAM[left]</left>
+                <top>90</top>
+                <width>200</width>
+                <height>96</height>
+                <visible>!String.IsEmpty(PVR.ChannelNumberInput)</visible>
+                <include>DialogFrame</include>
+                <control type="label">
+                    <width>200</width>
+                    <height>96</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>font_clock</font>
+                    <textcolor>accent</textcolor>
+                    <label>$INFO[PVR.ChannelNumberInput]</label>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!-- The scrollbar of a list, a mark on a faint rail as in the music library -->
+    <include name="PvrRail">
+        <param name="id" default="5900"/>
+        <param name="left" default="1896"/>
+        <param name="top" default="140"/>
+        <param name="height" default="858"/>
+        <definition>
+            <control type="image">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>2</width>
+                <height>$PARAM[height]</height>
+                <texture colordiffuse="border_dim">ui/white.png</texture>
+            </control>
+            <control type="scrollbar" id="$PARAM[id]">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>6</width>
+                <height>$PARAM[height]</height>
+                <orientation>vertical</orientation>
+                <showonepage>false</showonepage>
+                <enable>false</enable>
+                <texturesliderbackground/>
+                <texturesliderbar colordiffuse="text_mute">ui/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="text_mute">ui/white.png</texturesliderbarfocus>
+            </control>
+        </definition>
+    </include>
+
+    <include name="PvrEmpty">
+        <param name="left" default="110"/>
+        <param name="width" default="1260"/>
+        <param name="visible" default="Integer.IsEqual(Container(50).NumItems,0) + !Container.IsUpdating"/>
+        <definition>
+            <control type="label">
+                <left>$PARAM[left]</left>
+                <top>500</top>
+                <width>$PARAM[width]</width>
+                <height>60</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>font_body</font>
+                <textcolor>text_mute</textcolor>
+                <label>$LOCALIZE[31834]</label>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!-- One text cell of a row -->
+    <include name="PvrCell">
+        <param name="left"/>
+        <param name="width"/>
+        <param name="label"/>
+        <param name="color" default="text_dim"/>
+        <param name="font" default="font_label"/>
+        <param name="align" default="left"/>
+        <param name="scroll" default="false"/>
+        <param name="height" default="56"/>
+        <definition>
+            <control type="label">
+                <left>$PARAM[left]</left>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <align>$PARAM[align]</align>
+                <aligny>center</aligny>
+                <font>$PARAM[font]</font>
+                <textcolor>$PARAM[color]</textcolor>
+                <selectedcolor>$PARAM[color]</selectedcolor>
+                <scroll>$PARAM[scroll]</scroll>
+                <label>$PARAM[label]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- How far the programme is. Not the ProgressLine of films: quiet in the rows (cyan is the cursor),
+         dark on the focused one. -->
+    <include name="PvrProgress">
+        <param name="left"/>
+        <param name="top"/>
+        <param name="width"/>
+        <param name="height" default="4"/>
+        <param name="color"/>
+        <definition>
+            <control type="progress">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <texturebg colordiffuse="border_dim">ui/white.png</texturebg>
+                <midtexture colordiffuse="$PARAM[color]">ui/white.png</midtexture>
+                <info>ListItem.Progress</info>
+                <visible>ListItem.HasEpg</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!-- A channel: number, logo, name, what is on and how far it is -->
+    <include name="PvrChannelRow">
+        <param name="color" default="text_dim"/>
+        <param name="sub" default="text_mute"/>
+        <param name="line" default="state_text"/>
+        <param name="scroll" default="false"/>
+        <definition>
+            <include content="PvrCell">
+                <param name="left" value="16"/>
+                <param name="width" value="64"/>
+                <param name="align" value="right"/>
+                <param name="font" value="font_num_small"/>
+                <param name="color" value="$PARAM[sub]"/>
+                <param name="label" value="$INFO[ListItem.ChannelNumberLabel]"/>
+            </include>
+            <control type="image">
+                <left>100</left>
+                <top>10</top>
+                <width>72</width>
+                <height>36</height>
+                <aspectratio>keep</aspectratio>
+                <texture background="true">$INFO[ListItem.Art(icon)]</texture>
+            </control>
+            <include content="PvrCell">
+                <param name="left" value="200"/>
+                <param name="width" value="340"/>
+                <param name="color" value="$PARAM[color]"/>
+                <param name="scroll" value="$PARAM[scroll]"/>
+                <param name="label" value="$INFO[ListItem.ChannelName]"/>
+            </include>
+            <include content="PvrCell">
+                <param name="left" value="556"/>
+                <param name="width" value="40"/>
+                <param name="color" value="$PARAM[line]"/>
+                <param name="label" value="$VAR[PvrMark]"/>
+            </include>
+            <include content="PvrCell">
+                <param name="left" value="600"/>
+                <param name="width" value="440"/>
+                <param name="font" value="font_body"/>
+                <param name="color" value="$PARAM[sub]"/>
+                <param name="label" value="$INFO[ListItem.Title]"/>
+            </include>
+            <include content="PvrProgress">
+                <param name="left" value="1060"/>
+                <param name="top" value="26"/>
+                <param name="width" value="160"/>
+                <param name="color" value="$PARAM[line]"/>
+            </include>
+        </definition>
+    </include>
+
+    <!-- A recording or a timer: mark, title, what Kodi says on the right -->
+    <include name="PvrRow">
+        <param name="mark"/>
+        <param name="right"/>
+        <param name="color" default="text_dim"/>
+        <param name="sub" default="text_mute"/>
+        <param name="line" default="state_text"/>
+        <param name="scroll" default="false"/>
+        <definition>
+            <include content="PvrCell">
+                <param name="left" value="20"/>
+                <param name="width" value="40"/>
+                <param name="color" value="$PARAM[line]"/>
+                <param name="label" value="$PARAM[mark]"/>
+            </include>
+            <include content="PvrCell">
+                <param name="left" value="76"/>
+                <param name="width" value="708"/>
+                <param name="color" value="$PARAM[color]"/>
+                <param name="scroll" value="$PARAM[scroll]"/>
+                <param name="label" value="$INFO[ListItem.Label]"/>
+            </include>
+            <include content="PvrCell">
+                <param name="left" value="800"/>
+                <param name="width" value="420"/>
+                <param name="align" value="right"/>
+                <param name="font" value="font_small"/>
+                <param name="color" value="$PARAM[sub]"/>
+                <param name="label" value="$PARAM[right]"/>
+            </include>
+        </definition>
+    </include>
+
+    <!-- The list of a page: the rows 10 px in for the glow, their contents nested by name -->
+    <include name="PvrList">
+        <param name="row"/>
+        <param name="mark" default=""/>
+        <param name="right" default=""/>
+        <param name="onright" default="noop"/>
+        <definition>
+            <control type="list" id="50">
+                <left>110</left>
+                <top>140</top>
+                <width>1260</width>
+                <height>860</height>
+                <viewtype label="535">list</viewtype>
+                <scrolltime tween="quadratic">200</scrolltime>
+                <onup>9060</onup>
+                <onright>$PARAM[onright]</onright>
+                <pagecontrol>5900</pagecontrol>
+                <itemlayout width="1240" height="56">
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <include content="$PARAM[row]">
+                            <param name="mark" value="$PARAM[mark]"/>
+                            <param name="right" value="$PARAM[right]"/>
+                        </include>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="1240" height="56">
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <control type="image">
+                            <left>-10</left>
+                            <top>-10</top>
+                            <width>1260</width>
+                            <height>76</height>
+                            <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
+                            <visible>Control.HasFocus(50)</visible>
+                        </control>
+                        <include content="$PARAM[row]">
+                            <param name="mark" value="$PARAM[mark]"/>
+                            <param name="right" value="$PARAM[right]"/>
+                            <param name="color" value="$VAR[LibraryFocusColor]"/>
+                            <param name="sub" value="$VAR[LibraryFocusColor]"/>
+                            <param name="line" value="$VAR[LibraryFocusColor]"/>
+                            <param name="scroll" value="Control.HasFocus(50)"/>
+                        </include>
+                    </control>
+                </focusedlayout>
+            </control>
+            <include>PvrRail</include>
+            <include>PvrEmpty</include>
+        </definition>
+    </include>
+
+    <!-- The guide's cells. Kodi stretches ids 1 and 2 by as much as a programme is wider than the
+         layout, and drops a text that gets too narrow. -->
+    <include name="PvrGuideChannel">
+        <param name="color" default="text_dim"/>
+        <definition>
+            <include content="PvrCell">
+                <param name="left" value="0"/>
+                <param name="width" value="48"/>
+                <param name="height" value="60"/>
+                <param name="align" value="right"/>
+                <param name="font" value="font_num_small"/>
+                <param name="color" value="text_mute"/>
+                <param name="label" value="$INFO[ListItem.ChannelNumberLabel]"/>
+            </include>
+            <control type="image">
+                <left>62</left>
+                <top>12</top>
+                <width>72</width>
+                <height>36</height>
+                <aspectratio>keep</aspectratio>
+                <texture background="true">$INFO[ListItem.Icon]</texture>
+            </control>
+            <include content="PvrCell">
+                <param name="left" value="146"/>
+                <param name="width" value="150"/>
+                <param name="height" value="60"/>
+                <param name="font" value="font_small"/>
+                <param name="color" value="$PARAM[color]"/>
+                <param name="label" value="$INFO[ListItem.ChannelName]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="PvrGuideText">
+        <param name="color" default="text_dim"/>
+        <definition>
+            <control type="label" id="1">
+                <left>14</left>
+                <width>32</width>
+                <height>60</height>
+                <aligny>center</aligny>
+                <font>font_small</font>
+                <textcolor>$PARAM[color]</textcolor>
+                <selectedcolor>$PARAM[color]</selectedcolor>
+                <label>$VAR[PvrMark,, ]$INFO[ListItem.Title]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Right of a list: picture, kicker, title, text of the focused row -->
+    <include name="PvrDetail">
+        <param name="image"/>
+        <param name="kicker"/>
+        <param name="title"/>
+        <param name="sub" default=""/>
+        <param name="plotheight" default="330"/>
+        <definition>
+            <control type="image">
+                <width>425</width>
+                <height>239</height>
+                <aspectratio aligny="top" align="left">keep</aspectratio>
+                <fadetime>150</fadetime>
+                <texture background="true">$PARAM[image]</texture>
+            </control>
+            <include content="Kicker">
+                <param name="label" value="$PARAM[kicker]"/>
+                <param name="top" value="258"/>
+                <param name="width" value="425"/>
+            </include>
+            <control type="textbox">
+                <top>290</top>
+                <width>425</width>
+                <height>89</height>
+                <font>font_label</font>
+                <textcolor>text</textcolor>
+                <label>$PARAM[title]</label>
+            </control>
+            <control type="label">
+                <top>380</top>
+                <width>425</width>
+                <height>34</height>
+                <font>font_small</font>
+                <textcolor>state_text</textcolor>
+                <label>$PARAM[sub]</label>
+            </control>
+            <control type="textbox">
+                <top>424</top>
+                <width>425</width>
+                <height>$PARAM[plotheight]</height>
+                <font>font_small</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- A list over the video, up the right edge: the channels, or what a channel shows next -->
+    <include name="PvrOsdList">
+        <param name="heading"/>
+        <param name="row"/>
+        <definition>
+            <control type="group">
+                <left>1216</left>
+                <top>40</top>
+                <width>664</width>
+                <height>980</height>
+                <include>DialogFrame</include>
+                <include content="DialogHeading">
+                    <param name="id" value="9001"/>
+                    <param name="label" value="$PARAM[heading]"/>
+                    <param name="width" value="584"/>
+                </include>
+                <control type="list" id="11">
+                    <left>30</left>
+                    <top>90</top>
+                    <width>604</width>
+                    <height>860</height>
+                    <scrolltime tween="quadratic">200</scrolltime>
+                    <pagecontrol>60</pagecontrol>
+                    <onleft>Action(Back)</onleft>
+                    <onright>noop</onright>
+                    <itemlayout width="604" height="84">
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <include content="$PARAM[row]"/>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="604" height="84">
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <control type="image">
+                                <left>-10</left>
+                                <top>-10</top>
+                                <width>604</width>
+                                <height>104</height>
+                                <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
+                            </control>
+                            <include content="$PARAM[row]">
+                                <param name="color" value="focus_text"/>
+                                <param name="sub" value="focus_text"/>
+                                <param name="line" value="focus_text"/>
+                            </include>
+                        </control>
+                    </focusedlayout>
+                </control>
+                <include content="PvrRail">
+                    <param name="id" value="60"/>
+                    <param name="left" value="644"/>
+                    <param name="top" value="100"/>
+                    <param name="height" value="840"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="PvrOsdChannel">
+        <param name="color" default="text"/>
+        <param name="sub" default="text_mute"/>
+        <param name="line" default="state_text"/>
+        <definition>
+            <control type="image">
+                <left>16</left>
+                <top>18</top>
+                <width>88</width>
+                <height>48</height>
+                <aspectratio>keep</aspectratio>
+                <texture background="true">$INFO[ListItem.Art(icon)]</texture>
+            </control>
+            <include content="PvrCell">
+                <param name="left" value="124"/>
+                <param name="width" value="440"/>
+                <param name="height" value="48"/>
+                <param name="color" value="$PARAM[color]"/>
+                <param name="label" value="$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]"/>
+            </include>
+            <control type="group">
+                <top>38</top>
+                <include content="PvrCell">
+                    <param name="left" value="124"/>
+                    <param name="width" value="440"/>
+                    <param name="height" value="32"/>
+                    <param name="font" value="font_small"/>
+                    <param name="color" value="$PARAM[sub]"/>
+                    <param name="label" value="$INFO[ListItem.Title]"/>
+                </include>
+            </control>
+            <include content="PvrProgress">
+                <param name="left" value="124"/>
+                <param name="top" value="74"/>
+                <param name="width" value="440"/>
+                <param name="height" value="3"/>
+                <param name="color" value="$PARAM[line]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="PvrOsdProgramme">
+        <param name="color" default="text"/>
+        <param name="sub" default="text_mute"/>
+        <param name="line" default="state_text"/>
+        <definition>
+            <include content="PvrCell">
+                <param name="left" value="20"/>
+                <param name="width" value="500"/>
+                <param name="height" value="48"/>
+                <param name="color" value="$PARAM[color]"/>
+                <param name="label" value="$INFO[ListItem.Title]"/>
+            </include>
+            <include content="PvrCell">
+                <param name="left" value="524"/>
+                <param name="width" value="40"/>
+                <param name="height" value="48"/>
+                <param name="color" value="$PARAM[line]"/>
+                <param name="label" value="$VAR[PvrMark]"/>
+            </include>
+            <control type="group">
+                <top>40</top>
+                <include content="PvrCell">
+                    <param name="left" value="20"/>
+                    <param name="width" value="540"/>
+                    <param name="height" value="32"/>
+                    <param name="font" value="font_small"/>
+                    <param name="color" value="$PARAM[sub]"/>
+                    <param name="label" value="$INFO[ListItem.StartDate,, ▪ ]$INFO[ListItem.StartTime]$INFO[ListItem.EndTime, - ]"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+</includes>

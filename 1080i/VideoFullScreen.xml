@@ -50,5 +50,6 @@
                 <param name="info" value="Player.CacheLevel"/>
             </include>
         </control>
+        <include>PvrNumberInput</include>
     </controls>
 </window>

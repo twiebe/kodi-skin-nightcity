@@ -31,6 +31,8 @@
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEqual(Window(Home).Property(nc.go),system)">SetProperty(nc.page,system,home)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEqual(Window(Home).Property(nc.go),system)">SetFocus(9601)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEqual(Window(Home).Property(nc.go),files)">ActivateWindow(FileManager)</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEqual(Window(Home).Property(nc.go),tv) + [PVR.HasTVChannels | !PVR.HasRadioChannels]">ActivateWindow(TVChannels)</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEqual(Window(Home).Property(nc.go),tv) + !PVR.HasTVChannels + PVR.HasRadioChannels">ActivateWindow(RadioChannels)</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))">ClearProperty(nc.go,home)</onload>
     <controls/>
 </window>

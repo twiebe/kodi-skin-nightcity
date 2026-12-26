@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 from conftest import ROOT, layout_files, parse, px
 from test_confuse_look import font_defs, skin_twin
 
-LINES = {'LookHeroPlotHeight': 3, 'LookPlot3Height': 3, 'LookPlot4Height': 4, 'LookPlot5Height': 5}
+LINES = {'LookHeroPlotHeight': 3, 'LookPlot3Height': 3, 'LookPlot4Height': 4, 'LookPlot5Height': 5, 'LookPlot10Height': 10}
 LOWEST = 0.395  # em under the baseline: the dots of an Arabic yeh; Thai vowels and Hebrew points 0.32
 HIGHEST = 0.864  # em above it: an Arabic alef with hamza
 # only the skin's own strings, in languages that have nothing that deep; Kodi's yes/no dialog, whose

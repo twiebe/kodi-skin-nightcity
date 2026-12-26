@@ -2340,7 +2340,7 @@
         <control type="list" id="1230">
             <left>30</left>
             <top>670</top>
-            <width>404</width>
+            <width>596</width>
             <height>96</height>
             <orientation>horizontal</orientation>
             <onup>1220</onup>
@@ -2390,6 +2390,15 @@
                     <onclick>Dialog.Close(1170,true)</onclick>
                     <onclick>SetProperty(nc.go,files,home)</onclick>
                     <onclick>ActivateWindow(1160)</onclick>
+                </item>
+                <!-- live TV, with a PVR client only: the last item, so the others keep their place -->
+                <item>
+                    <label>$LOCALIZE[19020]</label>
+                    <icon>ui/qm_tv.png</icon>
+                    <onclick>Dialog.Close(1170,true)</onclick>
+                    <onclick>SetProperty(nc.go,tv,home)</onclick>
+                    <onclick>ActivateWindow(1160)</onclick>
+                    <visible>System.HasPVRAddon</visible>
                 </item>
             </content>
         </control>

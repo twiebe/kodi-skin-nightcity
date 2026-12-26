@@ -1,0 +1,269 @@
+"""Live TV with the PVR client IPTV Simple: made-up channels, guide and recordings, all offline
+(kodi-dev, tools/pvr.py up --skin DIR). Only on a Kodi with a PVR client, skipped elsewhere:
+
+    KDEV_POOL=pvr .venv/bin/python -m pytest tests/e2e/test_pvr.py -m e2e -q -p no:cacheprovider
+"""
+import subprocess
+import time
+
+import pytest
+
+from conftest import KODI_DEV, action, builtin, cond, info, rpc, settle, wait_for
+
+pytestmark = [pytest.mark.e2e, pytest.mark.pvr]
+
+LIVE = 'Player.HasVideo + VideoPlayer.Content(livetv)'
+CHANNEL = 'VideoPlayer.ChannelName'
+
+
+def on_now():
+    try:
+        channels = rpc('PVR.GetChannels', {'channelgroupid': 'alltv', 'properties': ['broadcastnow']})['channels']
+    except (RuntimeError, KeyError):
+        return False  # the PVR manager is still starting
+    # not the public broadcasters (tools/pvr.py up --public), nor an old guide
+    return any(c['label'] == 'Kdev One' and c.get('broadcastnow') for c in channels)
+
+
+def wait_on_now(seconds):
+    end = time.time() + seconds
+    while time.time() < end:
+        if on_now():
+            return True
+        time.sleep(0.5)
+    return False
+
+
+@pytest.fixture(scope='module')
+def channels():
+    if not cond('System.HasPVRAddon')['System.HasPVRAddon']:
+        pytest.skip('no PVR client on this Kodi (kodi-dev tools/pvr.py up)')
+    if not wait_on_now(15):
+        subprocess.run([str(KODI_DEV / 'tools' / 'pvr.py'), 'guide'], check=True, capture_output=True)
+        assert wait_on_now(30), 'the PVR client gives no programme'
+
+
+@pytest.fixture
+def tv(channels, home):
+    """The channel list, opened as a user does: quick menu, the last link."""
+    builtin('ActivateWindow(1170)')
+    wait_for('Window.IsActive(1170)')
+    builtin('SetFocus(1230,0,absolute)')
+    wait_for('Control.HasFocus(1230)')
+    action('left')  # wraps to the last link
+    action('select')
+    wait_for('Window.IsActive(tvchannels) + Control.HasFocus(50) + Integer.IsGreater(Container(50).NumItems,10)')
+    builtin('SetFocus(50,0,absolute)')
+    yield
+    for player in rpc('Player.GetActivePlayers'):
+        rpc('Player.Stop', {'playerid': player['playerid']})
+
+
+def play():
+    action('select')
+    wait_for(LIVE, timeout=15)
+    builtin('ActivateWindow(fullscreenvideo)')
+    wait_for('Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd)')
+
+
+def key(button):
+    """A key of the remote, through the keymaps (action() goes past them)."""
+    rpc('Input.ButtonEvent', {'button': button, 'keymap': 'KB'})
+    settle()
+
+
+def tab(name, window):
+    """Up to the tabs, onto the one called NAME, OK."""
+    action('up')
+    wait_for('ControlGroup(9060).HasFocus')
+    for _ in range(8):
+        if info('System.CurrentControl')['System.CurrentControl'].lower() == '[uppercase]{}[/uppercase]'.format(name) \
+                or info('System.CurrentControl')['System.CurrentControl'].lower() == name:
+            break
+        action('right')
+    action('select')
+    wait_for('Window.IsActive({}) + Control.HasFocus(50)'.format(window))
+
+
+def test_channel_list_shows_what_is_on(tv):
+    labels = info('ListItem.ChannelName', 'ListItem.Title', 'ListItem.NextTitle', 'ListItem.EndTime')
+    assert labels['ListItem.ChannelName'] == 'Kdev One'
+    assert labels['ListItem.Title'] and labels['ListItem.NextTitle'] and labels['ListItem.EndTime'] and cond('ListItem.HasEpg')['ListItem.HasEpg']
+    # Up on the first row leads to the tabs, Up again leaves
+    action('up')
+    wait_for('Control.HasFocus(9061)')
+    action('up')
+    wait_for('Window.IsActive(home)')
+
+
+def test_tabs_replace_the_window(tv):
+    """Back leaves live TV from any tab, it does not walk back through them."""
+    tab('guide', 'tvguide')
+    tab('recordings', 'tvrecordings')
+    tab('timers', 'tvtimers')
+    action('back')
+    wait_for('Window.IsActive(home)')
+
+
+def test_group_narrows_the_list(tv):
+    everything = int(info('Container(50).NumItems')['Container(50).NumItems'])
+    try:
+        action('up')
+        builtin('SetFocus(9066)')
+        action('select')
+        wait_for('Window.IsActive(selectdialog)')
+        action('down', 'select')
+        wait_for('!Window.IsActive(selectdialog) + Integer.IsLess(Container(50).NumItems,{})'.format(everything))
+        assert 'Main' in info('Control.GetLabel(28)')['Control.GetLabel(28)']
+    finally:  # Kodi keeps the group for every window
+        builtin('SetFocus(9066)')
+        action('select')
+        wait_for('Window.IsActive(selectdialog)')
+        action('firstpage', 'select')
+        wait_for('Integer.IsEqual(Container(50).NumItems,{})'.format(everything))
+
+
+def test_guide_moves_in_time_and_leaves_upwards(tv):
+    tab('guide', 'tvguide')
+    first = info('ListItem.Title', 'ListItem.StartTime', 'ListItem.ChannelName')
+    action('right')
+    assert info('ListItem.StartTime', 'ListItem.ChannelName') != first
+    row = info('ListItem.ChannelName')['ListItem.ChannelName']
+    action('down')
+    assert info('ListItem.ChannelName')['ListItem.ChannelName'] != row
+    for _ in range(12):
+        action('up')
+        if cond('ControlGroup(9060).HasFocus')['ControlGroup(9060).HasFocus']:
+            break
+    wait_for('Control.HasFocus(9062)')
+
+
+def test_programme_page_sets_a_reminder(tv):
+    """Kodi hides the buttons that do not apply: no client here records, so a coming programme
+    offers a reminder. It shows in the timers."""
+    tab('guide', 'tvguide')
+    action('right', 'right', 'info')
+    wait_for('Window.IsActive(pvrguideinfo) + Control.HasFocus(5)')
+    shown = cond(*('Control.IsVisible({})'.format(i) for i in (4, 5, 6, 8, 9, 10, 11)))
+    assert {i for i in (4, 5, 6, 8, 9, 10, 11) if shown['Control.IsVisible({})'.format(i)]} >= {4, 5, 11}
+    assert not shown['Control.IsVisible(6)'] and not shown['Control.IsVisible(8)']
+    title = info('ListItem.Title')['ListItem.Title']
+    before = {t['timerid'] for t in rpc('PVR.GetTimers').get('timers', [])}
+    try:
+        builtin('SetFocus(11)')
+        action('select')
+        wait_for('!Window.IsActive(pvrguideinfo)')
+        # Kodi may ask for the reminder's settings first
+        if cond('System.HasActiveModalDialog')['System.HasActiveModalDialog']:
+            pytest.fail('a dialog came up: {}'.format(info('System.CurrentWindow')))
+        tab('timers', 'tvtimers')
+        wait_for('Integer.IsGreater(Container(50).NumItems,1)')
+        action('down')
+        wait_for('String.Contains(ListItem.Label,{})'.format(title.split(',')[0]))
+    finally:
+        for timer in rpc('PVR.GetTimers').get('timers', []):
+            if timer['timerid'] not in before:
+                rpc('PVR.DeleteTimer', {'timerid': timer['timerid']})
+
+
+def test_recordings_open_a_folder_and_play(tv):
+    tab('recordings', 'tvrecordings')
+    builtin('SetFocus(50,0,absolute)')
+    wait_for('ListItem.IsFolder')
+    action('select')
+    wait_for('String.Contains(ListItem.Label,Harbour) + !ListItem.IsFolder | ListItem.IsParentFolder')
+    if cond('ListItem.IsParentFolder')['ListItem.IsParentFolder']:
+        action('down')
+    action('info')
+    # a recording has its own two buttons
+    wait_for('Window.IsActive(pvrrecordinginfo) + Control.HasFocus(8)')
+    shown = cond(*('Control.IsVisible({})'.format(i) for i in (4, 5, 6, 9, 10, 11)))
+    assert [i for i in (4, 5, 6, 9, 10, 11) if shown['Control.IsVisible({})'.format(i)]] == [4]
+    action('select')
+    wait_for('Player.HasVideo + PVR.IsPlayingRecording', timeout=15)
+    action('stop')
+    wait_for('!Player.HasMedia + Window.IsActive(tvrecordings)', timeout=15)
+    action('back')  # out of the folder: Kodi opens the window in it again
+    wait_for('Window.IsActive(tvrecordings) + ListItem.IsFolder')
+
+
+def test_find_similar_lists_the_programmes(tv):
+    action('info')
+    wait_for('Window.IsActive(pvrguideinfo)')
+    title = info('ListItem.Title')['ListItem.Title']
+    builtin('SetFocus(4)')
+    action('select')
+    # Kodi's two entries for the search come first
+    wait_for('Window.IsActive(tvsearch) + Control.HasFocus(50) + Integer.IsGreater(Container(50).NumItems,2)', timeout=15)
+    builtin('SetFocus(50,2,absolute)')
+    wait_for('String.Contains(ListItem.Title,{})'.format(title.split(',')[0]))
+    action('select')
+    wait_for('Window.IsActive(pvrguideinfo)')
+    action('back', 'back')
+    wait_for('Window.IsActive(tvchannels)')
+
+
+def test_channel_without_a_programme(tv):
+    builtin('SetFocus(50,16,absolute)')
+    wait_for('String.IsEqual(ListItem.ChannelName,Kdev Ohne)')
+    play()
+    key('down')
+    wait_for('Window.IsActive(videoosd) + !VideoPlayer.HasEpg + !Control.IsVisible(650)')
+
+
+def test_recording_pills(tv):
+    tab('recordings', 'tvrecordings')
+    grouped = int(info('Container(50).NumItems')['Container(50).NumItems'])
+    action('right')
+    wait_for('ControlGroup(9070).HasFocus')
+    builtin('SetFocus(9071)')
+    action('select')
+    try:
+        wait_for('Integer.IsGreater(Container(50).NumItems,{})'.format(grouped))
+    finally:
+        builtin('SetFocus(9071)')
+        action('select')
+        wait_for('Integer.IsEqual(Container(50).NumItems,{})'.format(grouped))
+    action('left')
+    wait_for('Control.HasFocus(50)')
+
+
+def test_osd_of_live_tv(tv):
+    """Down opens the controls, channels and guide in the place of chapters; the row wraps."""
+    play()
+    key('down')
+    wait_for('Window.IsActive(videoosd) + Control.HasFocus(602)')
+    assert not cond('Control.IsVisible(608)')['Control.IsVisible(608)']
+    action('left', 'left')
+    wait_for('Control.HasFocus(616)')
+    action('left')
+    wait_for('Control.HasFocus(615)')
+    action('select')
+    wait_for('Window.IsActive(pvrosdchannels) + Control.HasFocus(11)')
+
+
+def test_channels_over_the_video_switch(tv):
+    play()
+    assert info(CHANNEL)[CHANNEL] == 'Kdev One'
+    key('up')
+    wait_for('Window.IsActive(pvrosdchannels) + Control.HasFocus(11)')
+    action('down', 'select')
+    wait_for('String.IsEqual({},Kdev Two)'.format(CHANNEL), timeout=15)
+
+
+def test_guide_from_the_osd(tv):
+    play()
+    key('down')
+    wait_for('Window.IsActive(videoosd)')
+    builtin('SetFocus(616)')
+    action('select')
+    wait_for('Window.IsActive(tvguide) + !Window.IsActive(videoosd) + Player.HasVideo')
+
+
+def test_radio(tv):
+    action('up')
+    builtin('SetFocus(9065)')
+    action('select')
+    wait_for('Window.IsActive(radiochannels) + Control.HasFocus(50)')
+    action('select')
+    wait_for('PVR.IsPlayingRadio', timeout=15)

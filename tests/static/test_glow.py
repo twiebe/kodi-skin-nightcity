@@ -57,6 +57,8 @@ BEFORE = {
     ('DialogNumeric.xml', '9012'): ('40', '296', '400', '56', '20'),
     ('DialogNumeric.xml', '9013'): ('40', '364', '400', '56', '20'),
     ('DialogNumeric.xml', '9014'): ('480', '160', '180', '300', '20'),
+    ('DialogPVRInfo.xml', '9000'): ('40', '686', '1520', '54', '16'),
+    ('MyPVRRecordings.xml', '9070'): ('1431', '746', '439', '264', '16'),
     ('DialogSelect.xml', '9001'): ('40', '740', '1020', '54', '24'),
     # Kodi's list and the jump back picks flow in 9098, so the picks follow however many rows Kodi adds
     ('DialogSettings.xml', '9098'): ('40', '84', '1320', '600', '20'),
@@ -280,9 +282,11 @@ CONTAINERS = {
     ('DialogVideoManager.xml', '50'): (40, 106, 960, 560),
     ('Includes_Home.xml', '9601'): (40, 44, 1880, 240),
     ('Includes_Home.xml', '1220'): (40, 336, 576, 292),
-    ('Includes_Home.xml', '1230'): (40, 680, 384, 76),
+    ('Includes_Home.xml', '1230'): (40, 680, 576, 76),
     ('Includes_Player.xml', '$PARAM[id]'): (0, 56, 600, 416),
     ('MusicOSD.xml', '701'): (64, 44, 1792, 336),
+    ('Includes_Pvr.xml', '50'): (120, 150, 1240, 840),
+    ('Includes_Pvr.xml', '11'): (40, 100, 584, 840),
     ('MyMusicNav.xml', '50'): (120, 128, 1240, 896),
     ('MyVideoNav.xml', '50'): (50, 128, 1348, 896),
 }

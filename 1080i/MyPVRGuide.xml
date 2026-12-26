@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The guide: channels down, time across, three hours on the screen (36 blocks of 5 minutes, the
+     ruler every half hour), the focused programme below. Kodi handles the keys: Left and Right move
+     in time, Up on the first channel goes to the tabs. OK does what Kodi's guide setting says (its
+     menu by default), Info opens the programme's page. -->
+<window>
+    <defaultcontrol always="true">50</defaultcontrol>
+    <views>50</views>
+    <controls>
+        <include>Background</include>
+        <include content="PvrTop">
+            <param name="tab" value="9062"/>
+            <param name="name" value="$LOCALIZE[19069]"/>
+            <param name="group" value="true"/>
+            <param name="weather" value="true"/>
+            <param name="counter" value="[COLOR text]$INFO[System.Time][/COLOR]"/>
+        </include>
+        <control type="group">
+            <include>WindowFade</include>
+            <control type="epggrid" id="50">
+                <left>64</left>
+                <top>140</top>
+                <width>1792</width>
+                <height>616</height>
+                <viewtype label="19032">list</viewtype>
+                <orientation>vertical</orientation>
+                <scrolltime tween="quadratic">200</scrolltime>
+                <timeblocks>36</timeblocks>
+                <rulerunit>6</rulerunit>
+                <onup>9060</onup>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <pagecontrol>5900</pagecontrol>
+                <!-- what has passed: a faint veil up to now, now itself a line -->
+                <progresstexture border="0,0,4,0" colordiffuse="accent">ui/epg_now.png</progresstexture>
+                <rulerlayout width="248" height="40">
+                    <control type="label">
+                        <left>14</left>
+                        <width>234</width>
+                        <height>40</height>
+                        <aligny>center</aligny>
+                        <font>font_num_small</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>String.IsEmpty(ListItem.Property(DateLabel))</visible>
+                    </control>
+                    <!-- over the channels: the day -->
+                    <control type="label">
+                        <width>296</width>
+                        <height>40</height>
+                        <aligny>center</aligny>
+                        <font>font_tiny</font>
+                        <textcolor>text_mute</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!String.IsEmpty(ListItem.Property(DateLabel))</visible>
+                    </control>
+                </rulerlayout>
+                <channellayout width="304" height="64">
+                    <include content="PvrGuideChannel"/>
+                </channellayout>
+                <focusedchannellayout width="304" height="64">
+                    <include content="PvrGuideChannel">
+                        <param name="color" value="accent"/>
+                    </include>
+                </focusedchannellayout>
+                <itemlayout width="60" height="64">
+                    <control type="image" id="2">
+                        <width>56</width>
+                        <height>60</height>
+                        <texture border="12" colordiffuse="surface_alt">ui/cut_btn_fill.png</texture>
+                    </control>
+                    <include content="PvrGuideText"/>
+                </itemlayout>
+                <focusedlayout width="60" height="64">
+                    <control type="image" id="2">
+                        <width>56</width>
+                        <height>60</height>
+                        <texture border="12" colordiffuse="$VAR[LibraryFocusFill]">ui/cut_btn_fill.png</texture>
+                    </control>
+                    <include content="PvrGuideText">
+                        <param name="color" value="$VAR[LibraryFocusColor]"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <include content="PvrRail">
+                <param name="top" value="180"/>
+                <param name="height" value="576"/>
+            </include>
+            <include content="PvrEmpty">
+                <param name="left" value="64"/>
+                <param name="width" value="1792"/>
+            </include>
+            <control type="group">
+                <left>64</left>
+                <top>784</top>
+                <control type="image">
+                    <width>384</width>
+                    <height>216</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <fadetime>150</fadetime>
+                    <texture background="true">$VAR[PvrChannelImage]</texture>
+                </control>
+                <include content="Kicker">
+                    <param name="label" value="$INFO[ListItem.ChannelName]$INFO[ListItem.StartDate, · ]$INFO[ListItem.StartTime, · ]$INFO[ListItem.EndTime, - ]"/>
+                    <param name="left" value="416"/>
+                    <param name="width" value="1376"/>
+                </include>
+                <control type="label">
+                    <left>416</left>
+                    <top>32</top>
+                    <width>1376</width>
+                    <height>52</height>
+                    <aligny>center</aligny>
+                    <font>font_title</font>
+                    <textcolor>text</textcolor>
+                    <label>$VAR[PvrNowTitle]</label>
+                </control>
+                <control type="label">
+                    <left>416</left>
+                    <top>86</top>
+                    <width>1376</width>
+                    <height>34</height>
+                    <font>font_small</font>
+                    <textcolor>state_text</textcolor>
+                    <label>$VAR[PvrFacts]</label>
+                </control>
+                <control type="textbox">
+                    <left>416</left>
+                    <top>124</top>
+                    <width>1376</width>
+                    <height>LookPlot3Height</height>
+                    <font>font_body</font>
+                    <textcolor>text_dim</textcolor>
+                    <label>$INFO[ListItem.Plot]</label>
+                </control>
+            </control>
+        </control>
+        <include>PvrNumberInput</include>
+    </controls>
+</window>

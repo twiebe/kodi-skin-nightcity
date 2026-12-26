@@ -49,6 +49,7 @@
     <constant name="LookPlot3Height">122</constant>
     <constant name="LookPlot4Height">161</constant>
     <constant name="LookPlot5Height">199</constant>
+    <constant name="LookPlot10Height">390</constant>
     <constant name="LookHeroFocusTop">507</constant>
     <constant name="LookHeroPillsLeft">384</constant>
     <constant name="LookHeroPillsTop">497</constant>

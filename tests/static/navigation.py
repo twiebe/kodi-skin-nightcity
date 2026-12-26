@@ -12,7 +12,7 @@ from conftest import ROOT
 
 LAYOUT = ROOT / '1080i'
 FOCUSABLE = {'button', 'radiobutton', 'togglebutton', 'list', 'panel', 'wraplist', 'fixedlist', 'edit',
-             'spincontrol', 'spincontrolex', 'slider', 'sliderex', 'colorbutton', 'scrollbar'}
+             'spincontrol', 'spincontrolex', 'slider', 'sliderex', 'colorbutton', 'scrollbar', 'epggrid'}
 DIRS = ('onup', 'ondown', 'onleft', 'onright')
 PARAM = re.compile(r'\$PARAM\[([^\]]+)\]')
 SETFOCUS = re.compile(r'SetFocus\((\d+)[,)]')
@@ -20,6 +20,8 @@ ATOM = re.compile(r'[A-Za-z][\w.]*(?:\((?:[^()]|\([^()]*\))*\))?')
 SKIN_STRING = re.compile(r'String\.(IsEqual|IsEmpty)\((Skin\.String|Window(?:\(Home\))?\.Property)\(([^)]+)\)(?:,([^)]*))?\)$')
 # the library has titles of a kind: in `skin` as 'Library.HasContent(movies)', true when missing
 LIBRARY = re.compile(r'Library\.HasContent\(\w+\)$')
+# live TV in the player: in `skin` by the condition itself, false when missing
+LIVE = {'VideoPlayer.Content(livetv)', 'PVR.CanRecordPlayingChannel'}
 
 
 def _atom(text, skin):
@@ -35,6 +37,8 @@ def _atom(text, skin):
         return bool(skin.get(m.group(1)))
     if LIBRARY.match(text):
         return skin.get(text, True)
+    if text in LIVE:
+        return bool(skin.get(text))
     raise ValueError('cannot evaluate include condition ' + text)
 
 
@@ -57,7 +61,7 @@ def _needed(condition):
             names.add(s.group(3) if s.group(2) == 'Skin.String' else '{}({})'.format(s.group(2), s.group(3)))
         elif h:
             names.add(h.group(1))
-        elif LIBRARY.match(m.group(0)):
+        elif LIBRARY.match(m.group(0)) or m.group(0) in LIVE:
             names.add(m.group(0))
     return names
 

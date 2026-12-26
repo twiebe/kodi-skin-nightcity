@@ -70,9 +70,9 @@
             <align>right</align>
             <font>font_caps_small</font>
             <textcolor>text_dim</textcolor>
-            <label>[UPPERCASE]$LOCALIZE[31059][/UPPERCASE] [COLOR text]$INFO[Player.FinishTime][/COLOR]</label>
-            <!-- the chapter panel covers it -->
-            <visible>!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown]</visible>
+            <label>[UPPERCASE]$LOCALIZE[31059][/UPPERCASE] [COLOR text]$VAR[PlayerFinish][/COLOR]</label>
+            <!-- the chapter panel covers it; a channel without a programme has no end -->
+            <visible>!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + ![VideoPlayer.Content(livetv) + !VideoPlayer.HasEpg]</visible>
         </control>
         <control type="grouplist" id="600">
             <left>54</left>
@@ -94,7 +94,9 @@
             <!-- the two rows wrap around: far left and far right lead to each other; far right is
                  stats when it is switched on, else chapters -->
             <onleft condition="Skin.HasSetting(nc.osd.stats)">609</onleft>
-            <onleft condition="!Skin.HasSetting(nc.osd.stats)">608</onleft>
+            <onleft condition="!Skin.HasSetting(nc.osd.stats) + !VideoPlayer.Content(livetv)">608</onleft>
+            <onleft condition="!Skin.HasSetting(nc.osd.stats) + VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel">617</onleft>
+            <onleft condition="!Skin.HasSetting(nc.osd.stats) + VideoPlayer.Content(livetv) + !PVR.CanRecordPlayingChannel">616</onleft>
             <onright>620</onright>
             <include content="PillButton">
                 <param name="id" value="601"/>
@@ -169,6 +171,7 @@
             <include content="PillButton">
                 <param name="id" value="608"/>
                 <param name="label" value="$LOCALIZE[31140]"/>
+                <param name="visible" value="!VideoPlayer.Content(livetv)"/>
                 <param name="onfocus" value="ActivateWindow(videobookmarks)"/>
                 <param name="onclick" value="ActivateWindow(videobookmarks)"/>
                 <!-- it keeps the focus while a key is in the panel (nc.osd.inchapters), but looks
@@ -181,6 +184,27 @@
                 <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
                 <altclick>ActivateWindow(videobookmarks)</altclick>
                 <onup>ActivateWindow(videobookmarks)</onup>
+            </include>
+            <!-- live TV has no chapters: the channels over the video, the guide and record instead -->
+            <include content="PillButton">
+                <param name="id" value="615"/>
+                <param name="label" value="$LOCALIZE[19019]"/>
+                <param name="visible" value="VideoPlayer.Content(livetv)"/>
+                <param name="onclick" value="Dialog.Close(videoosd,true)"/>
+                <param name="onclick2" value="ActivateWindow(pvrosdchannels)"/>
+            </include>
+            <include content="PillButton">
+                <param name="id" value="616"/>
+                <param name="label" value="$LOCALIZE[19069]"/>
+                <param name="visible" value="VideoPlayer.Content(livetv)"/>
+                <param name="onclick" value="Dialog.Close(videoosd,true)"/>
+                <param name="onclick2" value="ActivateWindow(TVGuide)"/>
+            </include>
+            <include content="PillButton">
+                <param name="id" value="617"/>
+                <param name="label" value="$VAR[PvrRecordLabel]"/>
+                <param name="visible" value="VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel"/>
+                <param name="onclick" value="PVR.ToggleRecordPlayingChannel"/>
             </include>
             <!-- Kodi's playback information, only with its skin setting (off by default): shown
                  while the button has the focus, as a track panel (StatsForNerds below); OK keeps
@@ -217,7 +241,7 @@
             <param name="id" value="653"/>
             <param name="button" value="607"/>
             <param name="left" value="606"/>
-            <param name="right" value="608"/>
+            <param name="right" value="$VAR[OsdAfterVideo]"/>
         </include>
         <!-- back from a chain: its focus actions wait until the OSD is up, then the cast row
              opens (onload above, once: nc.osd.rows), whose lists wait for TMDb Helper's manager

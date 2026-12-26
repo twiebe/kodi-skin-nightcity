@@ -86,6 +86,8 @@ def test_weather_only_where_the_clock_is():
             continue  # StatusBar itself
         found += 1
         counter = re.search(r'<param name="counter" value="([^"]*)"/>', use)
+        if '<param name="weather" value="$PARAM[weather]"/>' in use:
+            continue  # PvrTop: the page says, the guide shows the clock (below), the others a counter
         clock = counter is None or 'System.Time' in counter.group(1)
         assert ('<param name="weather" value="false"/>' not in use) == clock, name
     assert found >= 15
@@ -105,6 +107,7 @@ def test_every_top_right_clock_has_the_weather():
         'Includes_Base.xml',   # PathLine: TopWeather
         'Includes_Base.xml',   # StatusBar, the same PathLine
         'Includes_Look.xml',   # LookStartupTrack: before the weather is fetched
+        'MyPVRGuide.xml',      # the guide's top line: the StatusBar with its weather
     ])
 
 

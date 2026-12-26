@@ -21,6 +21,11 @@ NOT_WRAPPED = {
     # the tour's pages are a sequence with a first and a last page, its buttons with them
     ('Custom_1120_Onboarding.xml', '1121'): {'onleft', 'onright'},
     ('Custom_1120_Onboarding.xml', '1140'): {'onleft', 'onright'},
+    # live TV: Up from the first row is the tabs, Down wraps
+    ('MyPVRChannels.xml', '50'): {'onup'},
+    ('MyPVRRecordings.xml', '50'): {'onup'},
+    ('MyPVRTimers.xml', '50'): {'onup'},
+    ('MyPVRSearch.xml', '50'): {'onup'},
     # the quick menu's tiles: Up and Down are its levels (the icon, the links)
     ('Custom_1170_QuickMenu.xml', '1220'): {'onup', 'ondown'},
     ('Home.xml', '1220'): {'onup', 'ondown'},

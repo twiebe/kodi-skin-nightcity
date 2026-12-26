@@ -45,6 +45,7 @@
             <left>64</left>
             <top>1000</top>
             <animation effect="slide" end="0,-130" time="150" condition="Window.IsVisible(videoosd)">Conditional</animation>
+            <visible>!VideoPlayer.Content(livetv)</visible>
             <include content="PlayerBar">
                 <param name="progressid" value="401"/>
             </include>
@@ -70,6 +71,14 @@
                      showed the time for a moment (OSDCastShown, Includes_Player.xml) -->
                 <visible>!Window.IsVisible(videoosd) + !Window.IsVisible(fullscreeninfo) + !$EXP[OSDCastShown]</visible>
             </control>
+        </control>
+        <!-- live TV: the programme's line and times (PlayerBarLive), not the stream's -->
+        <control type="group">
+            <left>64</left>
+            <top>1000</top>
+            <visible>VideoPlayer.Content(livetv)</visible>
+            <animation effect="slide" end="0,-130" time="150" condition="Window.IsVisible(videoosd)">Conditional</animation>
+            <include>PlayerBarLive</include>
         </control>
         <!-- over the bare video the player keys (scripts/nightcity.py PLAYER_KEYS): "↓ controls
              OK play" (or pause, HintSeekBar) -->

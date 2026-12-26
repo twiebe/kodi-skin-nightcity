@@ -15,4 +15,5 @@
     <include file="Includes_Weather.xml"/>
     <include file="Includes_Music.xml"/>
     <include file="Includes_MusicVideos.xml"/>
+    <include file="Includes_Pvr.xml"/>
 </includes>

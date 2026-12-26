@@ -100,6 +100,37 @@
         </definition>
     </include>
 
+    <!-- The line of live TV: how far the programme is (PVR.EpgEventProgress), not the stream -->
+    <include name="PlayerBarLive">
+        <control type="progress">
+            <width>1792</width>
+            <height>4</height>
+            <texturebg colordiffuse="border_dim">ui/white.png</texturebg>
+            <midtexture colordiffuse="accent">ui/white.png</midtexture>
+            <info>PVR.EpgEventProgress</info>
+            <visible>VideoPlayer.HasEpg</visible>
+        </control>
+        <control type="label">
+            <top>16</top>
+            <width>900</width>
+            <height>40</height>
+            <font>font_num</font>
+            <textcolor>text_dim</textcolor>
+            <label>$VAR[PlayerTimesLive]</label>
+        </control>
+        <control type="label">
+            <left>892</left>
+            <top>16</top>
+            <width>900</width>
+            <height>40</height>
+            <align>right</align>
+            <font>font_num</font>
+            <textcolor>text_dim</textcolor>
+            <label>$INFO[PVR.EpgEventRemainingTime,-]</label>
+            <visible>VideoPlayer.HasEpg + !Window.IsVisible(videoosd) + !Window.IsVisible(fullscreeninfo)</visible>
+        </control>
+    </include>
+
     <!-- Time bubble over the head while seeking: jump and target time. The bubbles at the two ends
          are held inside the line. Kodi cannot place a control by a value, so SeekBubbles holds one
          copy per 4 % of the line. -->
@@ -328,8 +359,18 @@
                 <!-- second step, after the controls and the seek line -->
                 <include content="PlayerFade"/>
                 <!-- 2:3 from the kicker's cap top to the bottom of the plot's fifth line -->
+                <!-- live TV has no poster: the channel's logo in its place -->
+                <control type="image">
+                    <top>12</top>
+                    <width>240</width>
+                    <height>360</height>
+                    <aspectratio aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[Player.Icon]</texture>
+                    <visible>VideoPlayer.Content(livetv)</visible>
+                </control>
                 <control type="group">
                     <top>12</top>
+                    <visible>!VideoPlayer.Content(livetv)</visible>
                     <include content="CutCard">
                         <param name="width" value="240"/>
                         <param name="height" value="360"/>

@@ -70,7 +70,8 @@
             <align>right</align>
             <font>font_caps_small</font>
             <textcolor>text_dim</textcolor>
-            <label>[UPPERCASE]$LOCALIZE[31059][/UPPERCASE] [COLOR text]$INFO[Player.FinishTime][/COLOR]</label>
+            <label>[UPPERCASE]$LOCALIZE[31059][/UPPERCASE] [COLOR text]$VAR[PlayerFinish][/COLOR]</label>
+            <visible>![VideoPlayer.Content(livetv) + !VideoPlayer.HasEpg]</visible>
         </control>
     </controls>
 </window>

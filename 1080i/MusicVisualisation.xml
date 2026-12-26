@@ -61,7 +61,7 @@
             </control>
             <include content="Kicker">
                 <param name="id" value="9027"/>
-                <param name="label" value="$INFO[MusicPlayer.Artist]"/>
+                <param name="label" value="$VAR[MusicPlayerKicker]"/>
                 <param name="left" value="LookHeroLeft"/>
                 <param name="top" value="0"/>
                 <param name="width" value="1400"/>
@@ -147,6 +147,8 @@
                     <font>font_num</font>
                     <textcolor>text_dim</textcolor>
                     <label>$INFO[MusicPlayer.PlaylistPosition]/$INFO[MusicPlayer.PlaylistLength]</label>
+                    <!-- a radio channel is in no queue -->
+                    <visible>!PVR.IsPlayingRadio</visible>
                 </control>
             </control>
             <control type="label">
@@ -169,5 +171,7 @@
             <param name="label" value="$LOCALIZE[31478]"/>
             <param name="visible" value="!Window.IsActive(musicosd)"/>
         </include>
+        <!-- radio: a typed channel number -->
+        <include>PvrNumberInput</include>
     </controls>
 </window>
