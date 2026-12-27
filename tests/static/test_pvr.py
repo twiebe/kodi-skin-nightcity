@@ -121,6 +121,16 @@ def test_pause_only_with_timeshift(osd, live, focus):
         == ['SetFocus({})'.format(focus)]
 
 
+def test_recording_without_numbers():
+    """Its season and episode are empty, which Kodi counts as less than 10: the player said S0 E0."""
+    for name in ('Season', 'Episode'):
+        assert all('!String.IsEmpty(VideoPlayer.{})'.format(name) in condition
+                   for condition, _ in variable('Player{}Num'.format(name)))
+    assert ('!String.IsEmpty(VideoPlayer.TVShowTitle)', '$INFO[VideoPlayer.TVShowTitle]$VAR[PlayerNumbers, · ]') \
+        in variable('PlayerKicker')
+    assert [condition for condition, _ in variable('PlayerPath')][:2] == [LIVE, 'PVR.IsPlayingRecording']
+
+
 def test_live_times_are_the_programmes():
     """The stream of a channel has no end: line, times and "ends at" follow the programme."""
     assert (LIVE, '$INFO[PVR.EpgEventFinishTime]') in variable('PlayerFinish')

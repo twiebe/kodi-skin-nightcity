@@ -956,26 +956,34 @@
         <value condition="Player.Forwarding">[COLOR state_text]▶▶[/COLOR] $INFO[Player.PlaySpeed]x</value>
         <value condition="Player.Paused">[COLOR state_text]❚❚[/COLOR] $LOCALIZE[31051]</value>
     </variable>
+    <!-- a recording has the programme's subtitle for a show title, often without numbers; an empty
+         number is less than 10 for Kodi -->
     <variable name="PlayerSeasonNum">
-        <value condition="Integer.IsLess(VideoPlayer.Season,10)">S0$INFO[VideoPlayer.Season]</value>
-        <value>S$INFO[VideoPlayer.Season]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Season) + Integer.IsLess(VideoPlayer.Season,10)">S0$INFO[VideoPlayer.Season]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Season)">S$INFO[VideoPlayer.Season]</value>
     </variable>
     <variable name="PlayerEpisodeNum">
-        <value condition="Integer.IsLess(VideoPlayer.Episode,10)">E0$INFO[VideoPlayer.Episode]</value>
-        <value>E$INFO[VideoPlayer.Episode]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Episode) + Integer.IsLess(VideoPlayer.Episode,10)">E0$INFO[VideoPlayer.Episode]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Episode)">E$INFO[VideoPlayer.Episode]</value>
+    </variable>
+    <variable name="PlayerNumbers">
+        <value condition="!String.IsEmpty(VideoPlayer.Season) + !String.IsEmpty(VideoPlayer.Episode)">$VAR[PlayerSeasonNum] $VAR[PlayerEpisodeNum]</value>
+        <value>$VAR[PlayerSeasonNum]$VAR[PlayerEpisodeNum]</value>
     </variable>
     <variable name="PlayerPath">
         <value condition="VideoPlayer.Content(livetv)">$LOCALIZE[19020] [COLOR state_text]·[/COLOR] $INFO[VideoPlayer.ChannelName]</value>
-        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle] [COLOR state_text]·[/COLOR] $VAR[PlayerSeasonNum] $VAR[PlayerEpisodeNum]</value>
+        <value condition="PVR.IsPlayingRecording">$LOCALIZE[19017] [COLOR state_text]·[/COLOR] $INFO[VideoPlayer.Title]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + [!String.IsEmpty(VideoPlayer.Season) | !String.IsEmpty(VideoPlayer.Episode)]">$INFO[VideoPlayer.TVShowTitle] [COLOR state_text]·[/COLOR] $VAR[PlayerNumbers]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle] [COLOR state_text]·[/COLOR] $INFO[VideoPlayer.Title]</value>
         <value>$LOCALIZE[31030] [COLOR state_text]·[/COLOR] $INFO[VideoPlayer.Title]</value>
     </variable>
     <variable name="PlayerKicker">
         <value condition="VideoPlayer.Content(livetv)">$INFO[VideoPlayer.ChannelNumberLabel,, ]$INFO[VideoPlayer.ChannelName]$INFO[VideoPlayer.StartTime, · ]$INFO[VideoPlayer.EndTime, - ]</value>
-        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle] · $VAR[PlayerSeasonNum] $VAR[PlayerEpisodeNum]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]$VAR[PlayerNumbers, · ]</value>
         <value>$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, · ,]</value>
     </variable>
     <variable name="PlayerEpisodeTag">
-        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$VAR[PlayerSeasonNum] $VAR[PlayerEpisodeNum]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + [!String.IsEmpty(VideoPlayer.Season) | !String.IsEmpty(VideoPlayer.Episode)]">$VAR[PlayerNumbers]</value>
         <value>$INFO[VideoPlayer.Year]</value>
     </variable>
     <!-- the jump in the seek bubble: Kodi adds the steps up in SeekStepSize while they come in
