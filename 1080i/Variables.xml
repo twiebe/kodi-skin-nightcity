@@ -32,6 +32,33 @@
         <value condition="!String.IsEmpty(Skin.String(nc.shows.interval))">$INFO[Skin.String(nc.shows.interval)] s</value>
         <value>$VAR[SpotlightIntervalLabel]</value>
     </variable>
+    <!-- the TV page's: the channels (nc.tv.group is the group's place in pvr://channels/tv/,
+         nc.tv.group.name its name), the order they come in, the interval of its own -->
+    <variable name="TvSpotlightLabel">
+        <value condition="String.IsEqual(Skin.String(nc.tv.spotlight),all)">$LOCALIZE[19287]</value>
+        <value condition="String.IsEqual(Skin.String(nc.tv.spotlight),group)">$INFO[Skin.String(nc.tv.group.name)]</value>
+        <value condition="String.IsEqual(Skin.String(nc.tv.spotlight),off)">$LOCALIZE[351]</value>
+        <value>$LOCALIZE[568]</value>
+    </variable>
+    <variable name="TvOrderLabel">
+        <value condition="String.IsEqual(Skin.String(nc.tv.order),lastplayed)">$LOCALIZE[568]</value>
+        <value condition="String.IsEqual(Skin.String(nc.tv.order),number)">$LOCALIZE[549]</value>
+        <value>$LOCALIZE[590]</value>
+    </variable>
+    <variable name="TvIntervalLabel">
+        <value condition="String.IsEqual(Skin.String(nc.tv.interval),off)">$LOCALIZE[31226]</value>
+        <value condition="!String.IsEmpty(Skin.String(nc.tv.interval))">$INFO[Skin.String(nc.tv.interval)] s</value>
+        <value>15 s</value>
+    </variable>
+    <variable name="TvSpotProbe">
+        <value condition="String.IsEqual(Skin.String(nc.tv.spotlight),group)">pvr://channels/tv/$INFO[Skin.String(nc.tv.group)]?list=probe</value>
+        <value condition="String.IsEmpty(Skin.String(nc.tv.spotlight))">pvr://channels/tv/*?view=lastplayed&amp;list=probe</value>
+    </variable>
+    <variable name="TvSpotPath">
+        <value condition="String.IsEqual(Skin.String(nc.tv.spotlight),all) | Integer.IsEqual(Container(8835).NumItems,0)">pvr://channels/tv/*?list=hero</value>
+        <value condition="String.IsEqual(Skin.String(nc.tv.spotlight),group)">pvr://channels/tv/$INFO[Skin.String(nc.tv.group)]?list=hero</value>
+        <value>pvr://channels/tv/*?view=lastplayed&amp;list=hero</value>
+    </variable>
     <!-- the movie spotlights of home (9000) and movies (9003); an empty choice of movies follows
          home -->
     <variable name="SpotlightPath">
@@ -85,6 +112,7 @@
         <value condition="Control.HasFocus(9109)">$LOCALIZE[31320]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]">$LOCALIZE[31224]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]">$LOCALIZE[31224]</value>
+        <value condition="String.IsEqual(Window(Home).Property(nc.page),tv) + String.IsEqual(Skin.String(nc.tv.spotlight),off)">$LOCALIZE[31224]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) | String.IsEqual(Window(Home).Property(nc.page),shows) | String.IsEqual(Window(Home).Property(nc.page),music) | String.IsEqual(Window(Home).Property(nc.page),musicvideos) | String.IsEqual(Window(Home).Property(nc.page),tv)">$LOCALIZE[31100]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),search)">$LOCALIZE[31141]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),system)">$LOCALIZE[5]</value>
@@ -265,6 +293,11 @@
         <value condition="Control.HasFocus(9004)">$LOCALIZE[31267]</value>
         <value condition="Control.HasFocus(9009)">$LOCALIZE[31496]</value>
         <value condition="Control.HasFocus(9010)">$LOCALIZE[31497]</value>
+        <value condition="Control.HasFocus(9013)">$LOCALIZE[31837]</value>
+        <value condition="Control.HasFocus(1411) + String.IsEqual(Skin.String(nc.tv.spotlight),off)">$LOCALIZE[31256]</value>
+        <value condition="Control.HasFocus(1411)">$LOCALIZE[31838]</value>
+        <value condition="Control.HasFocus(1414)">$LOCALIZE[31839]</value>
+        <value condition="Control.HasFocus(1412)">$LOCALIZE[31257]</value>
         <value condition="Control.HasFocus(514)">$LOCALIZE[31337]</value>
         <value condition="Control.HasFocus(515)">$LOCALIZE[31339]</value>
         <value condition="Control.HasFocus(9005) | ControlGroup(500).HasFocus()">$LOCALIZE[31259]</value>
@@ -1602,23 +1635,23 @@
     <!-- the TV page of Home: its spotlight (list 8800) and what the cursor is on. The picture is the
          programme's or the recording's; without one the hero shows the logo -->
     <variable name="TvSpotImage">
-        <value condition="!String.IsEmpty(Container(8800).ListItemAbsolute(0).EpgEventIcon)">$INFO[Container(8800).ListItemAbsolute(0).EpgEventIcon]</value>
-        <value condition="!String.IsEmpty(Container(8800).ListItemAbsolute(0).Art(thumb)) + !String.IsEqual(Container(8800).ListItemAbsolute(0).Art(thumb),Container(8800).ListItemAbsolute(0).Art(icon))">$INFO[Container(8800).ListItemAbsolute(0).Art(thumb)]</value>
+        <value condition="!String.IsEmpty(Container(8800).ListItem.EpgEventIcon)">$INFO[Container(8800).ListItem.EpgEventIcon]</value>
+        <value condition="!String.IsEmpty(Container(8800).ListItem.Art(thumb)) + !String.IsEqual(Container(8800).ListItem.Art(thumb),Container(8800).ListItem.Art(icon))">$INFO[Container(8800).ListItem.Art(thumb)]</value>
     </variable>
     <variable name="TvCardImage">
         <value condition="!String.IsEmpty(ListItem.EpgEventIcon)">$INFO[ListItem.EpgEventIcon]</value>
         <value condition="!String.IsEmpty(ListItem.Art(thumb)) + !String.IsEqual(ListItem.Art(thumb),ListItem.Art(icon))">$INFO[ListItem.Art(thumb)]</value>
     </variable>
     <variable name="TvSpotKicker">
-        <value>$INFO[Container(8800).ListItemAbsolute(0).ChannelName]$INFO[Container(8800).ListItemAbsolute(0).StartTime, · ]$INFO[Container(8800).ListItemAbsolute(0).EndTime, - ]</value>
+        <value>$INFO[Container(8800).ListItem.ChannelName]$INFO[Container(8800).ListItem.StartTime, · ]$INFO[Container(8800).ListItem.EndTime, - ]</value>
     </variable>
     <variable name="TvSpotTitle">
-        <value condition="!String.IsEmpty(Container(8800).ListItemAbsolute(0).Title)">$INFO[Container(8800).ListItemAbsolute(0).Title]</value>
+        <value condition="!String.IsEmpty(Container(8800).ListItem.Title)">$INFO[Container(8800).ListItem.Title]</value>
         <value>$LOCALIZE[19055]</value>
     </variable>
     <variable name="TvSpotSub">
-        <value condition="!String.IsEmpty(Container(8800).ListItemAbsolute(0).EpisodeName)">$INFO[Container(8800).ListItemAbsolute(0).EpisodeName]</value>
-        <value>$INFO[Container(8800).ListItemAbsolute(0).Genre]</value>
+        <value condition="!String.IsEmpty(Container(8800).ListItem.EpisodeName)">$INFO[Container(8800).ListItem.EpisodeName]</value>
+        <value>$INFO[Container(8800).ListItem.Genre]</value>
     </variable>
     <!-- a recording and a timer have a day, what is on now needs none -->
     <variable name="TvCardKicker">

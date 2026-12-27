@@ -1730,3 +1730,19 @@ msgstr "Ovaj popis je prazan."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Ništa ne odgovara ovom filtru."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Redoslijed istaknutog"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Istaknuto na TV stranici."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Kanali koje istaknuto prikazuje: posljednji gledani, svi ili jedna grupa."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "Redoslijed kojim kanali dolaze."

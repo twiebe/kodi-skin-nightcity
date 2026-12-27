@@ -1732,3 +1732,19 @@ msgstr ""
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr ""
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr ""
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr ""
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr ""
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr ""

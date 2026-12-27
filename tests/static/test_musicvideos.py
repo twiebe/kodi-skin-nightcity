@@ -26,7 +26,7 @@ def include(name):
 def _home_state():
     extra = {'Skin.HasSetting(nc.menu.hide.{})'.format(n): False for n in ('movies', 'shows', 'music', 'musicvideos', 'search')}
     extra.update({'Library.HasContent(music)': False, 'Library.HasContent(musicvideos)': True, 'Player.HasAudio': False})
-    for name in ('SpotlightSource', 'nc.movies.spotlight', 'nc.shows.spotlight'):
+    for name in ('SpotlightSource', 'nc.movies.spotlight', 'nc.shows.spotlight', 'nc.tv.spotlight'):
         extra['String.IsEqual(Skin.String({}),off)'.format(name)] = False
     return State(props={'nc.page': 'musicvideos'}, extra=extra,
                  containers=dict({'9005': 'items', '9922': 'items', '9924': 'items'}, **{r: 'items' for r in ROWS}))

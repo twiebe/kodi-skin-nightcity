@@ -1730,3 +1730,19 @@ msgstr "Этот список пуст."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Под этот фильтр ничего не подходит."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Порядок витрины"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Витрина страницы ТВ."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Каналы, которые показывает витрина: последние просмотренные, все или одна группа."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "Порядок, в котором идут каналы."

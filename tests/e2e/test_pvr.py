@@ -12,7 +12,7 @@ from conftest import KODI_DEV, action, builtin, cond, info, rpc, settle, wait_fo
 
 pytestmark = [pytest.mark.e2e, pytest.mark.pvr]
 
-HERO = 'Container(8800).ListItemAbsolute(0).ChannelName'
+SPOT = 'Container(8800).ListItem.ChannelName'
 LIVE = 'Player.HasVideo + VideoPlayer.Content(livetv)'
 CHANNEL = 'VideoPlayer.ChannelName'
 
@@ -44,14 +44,18 @@ def channels():
         assert wait_on_now(30), 'the PVR client gives no programme'
 
 
+def stop():
+    for player in rpc('Player.GetActivePlayers'):
+        rpc('Player.Stop', {'playerid': player['playerid']})
+
+
 @pytest.fixture
 def tv_page(channels, home):
     """The TV page of Home, its tab focused."""
     builtin('SetFocus(9130)')
     wait_for('Control.HasFocus(9130) + Control.IsVisible(8850) + Integer.IsGreater(Container(8822).NumItems,10)', timeout=15)
     yield
-    for player in rpc('Player.GetActivePlayers'):
-        rpc('Player.Stop', {'playerid': player['playerid']})
+    stop()
 
 
 @pytest.fixture
@@ -60,6 +64,28 @@ def tv(tv_page):
     action('select')
     wait_for('Window.IsActive(tvchannels) + Control.HasFocus(50) + Integer.IsGreater(Container(50).NumItems,10)')
     builtin('SetFocus(50,0,absolute)')
+
+
+def spotlight(source='', order='', group=''):
+    """The settings of the TV page's spotlight; Home takes them when it opens."""
+    keep = source == 'group' and not group  # chosen in the dialog before
+    for name, value in (('spotlight', source), ('order', order), ('group', group)):
+        if not (keep and name == 'group'):
+            builtin('Skin.SetString(nc.tv.{},{})'.format(name, value) if value else 'Skin.Reset(nc.tv.{})'.format(name))
+    builtin('ActivateWindow(settings)')
+    wait_for('Window.IsActive(settings)')
+    builtin('ActivateWindow(home)')
+    wait_for('Window.IsActive(home)')
+    builtin('SetFocus(9130)')
+    wait_for('Control.HasFocus(9130) + Integer.IsGreater(Container(8822).NumItems,10)', timeout=15)
+
+
+@pytest.fixture
+def chosen(tv_page):
+    yield spotlight
+    stop()
+    wait_for('!Player.HasMedia', timeout=15)
+    spotlight()
 
 
 def play():
@@ -95,18 +121,66 @@ def tab(window):
     wait_for('Window.IsActive({}) + Control.HasFocus(50)'.format(window))
 
 
-def test_home_page_goes_down_and_plays_a_channel(tv_page):
+def test_spotlight_steps_through_a_group(chosen):
+    """The group is chosen in the skin settings, below last played, all channels and Main."""
+    chosen()
+    builtin('ActivateWindow(skinsettings)')
+    wait_for('Window.IsActive(skinsettings)')
+    builtin('SetFocus(9013)')
+    wait_for('Control.IsVisible(1411)')
+    builtin('SetFocus(1411)')
+    action('select')
+    wait_for('Window.IsActive(selectdialog)')
+    for _ in range(3):
+        action('down')
+    action('select')
+    wait_for('!Window.IsActive(selectdialog) + String.IsEqual(Skin.String(nc.tv.spotlight),group) + '
+             'String.IsEqual(Skin.String(nc.tv.group.name),News)')
+    chosen('group', 'number')
+    wait_for('Integer.IsEqual(Container(8800).NumItems,3) + String.IsEqual({},Kdev News)'.format(SPOT), timeout=15)
+    builtin('SetFocus(8854)')
+    action('right')
+    wait_for('String.IsEqual({},Kdev World) + Control.HasFocus(8854)'.format(SPOT))
+    builtin('SetFocus(8852)')
+    action('left')
+    wait_for('String.IsEqual({},Kdev News) + Control.HasFocus(8852)'.format(SPOT))
+
+
+def test_spotlight_of_a_group_that_is_gone_takes_all_channels(chosen):
+    chosen('group', 'number', 'Gone@2')
+    wait_for('Integer.IsGreater(Container(8800).NumItems,10) + String.IsEqual({},Kdev One)'.format(SPOT), timeout=15)
+
+
+def test_spotlight_passes_a_channel_without_a_programme(chosen):
+    """Back from the first channel is the last one, Kdev Ohne, which has none."""
+    chosen('all', 'number')
+    wait_for('Integer.IsGreater(Container(8800).NumItems,10) + String.IsEqual({},Kdev One)'.format(SPOT), timeout=15)
+    builtin('SetFocus(8852)')
+    action('left')
+    wait_for('String.IsEqual({},Kdev West)'.format(SPOT))
+
+
+def test_page_without_spotlight_starts_with_its_rows(chosen):
+    chosen('off')
+    wait_for('!Control.IsVisible(8850)')
+    action('down')
+    wait_for('ControlGroup(8810).HasFocus + !Control.IsVisible(8807)')
+    action('up')
+    wait_for('Control.HasFocus(9130)')
+
+
+def test_home_page_goes_down_and_plays_a_channel(chosen):
+    chosen(order='lastplayed')
     action('down')
     wait_for('Control.HasFocus(8852)')
     action('down')
     wait_for('ControlGroup(8810).HasFocus')
-    # from the first channel, which the hero's list holds twice then: its cursor stayed there
     builtin('SetFocus(8822,0,absolute)')
     wait_for('Control.HasFocus(8822) + String.IsEqual(ListItem.ChannelName,Kdev One)')
     action('select')
     wait_for(LIVE + ' + String.IsEqual({},Kdev One)'.format(CHANNEL), timeout=15)
     action('stop')
-    wait_for('!Player.HasMedia + Window.IsActive(home) + String.IsEqual({},Kdev One)'.format(HERO), timeout=15)
+    wait_for('!Player.HasMedia + Window.IsActive(home) + String.IsEqual({},Kdev One)'.format(SPOT), timeout=15)
     builtin('SetFocus(8822,1,absolute)')
     wait_for('Control.HasFocus(8822) + String.IsEqual(ListItem.ChannelName,Kdev Two) + Control.IsVisible(8807)')
     action('select')
@@ -114,7 +188,7 @@ def test_home_page_goes_down_and_plays_a_channel(tv_page):
     # it is the one watched last now: the hero's, and its button plays it again
     action('stop')
     wait_for('!Player.HasMedia + Window.IsActive(home)', timeout=15)
-    wait_for('String.IsEqual({},Kdev Two)'.format(HERO), timeout=15)
+    wait_for('String.IsEqual({},Kdev Two)'.format(SPOT), timeout=15)
     builtin('SetFocus(8852)')
     action('select')
     wait_for(LIVE + ' + String.IsEqual({},Kdev Two)'.format(CHANNEL), timeout=15)

@@ -1730,3 +1730,19 @@ msgstr "Den här listan är tom."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Inget matchar det här filtret."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Spotlight-ordning"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Spotlight på tv-sidan."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Kanalerna i spotlighten: de senast sedda, alla eller en grupp."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "Ordningen kanalerna kommer i."

@@ -1730,3 +1730,19 @@ msgstr "Tento zoznam je prázdny."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Tomuto filtru nič nezodpovedá."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Poradie výberu"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Výber stránky TV."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Kanály, ktoré výber ukazuje: naposledy sledované, všetky alebo jedna skupina."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "Poradie, v akom kanály nasledujú."

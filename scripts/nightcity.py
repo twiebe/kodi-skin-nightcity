@@ -2228,13 +2228,17 @@ def osd_hide(current, step):
         xbmc.executebuiltin('Skin.SetString(nc.osd.hide.{},{})'.format(name, value))
 
 
-# The spotlight of Home, Movies and Shows (skin settings, rows S+11 and S+12 of make_sections.py):
+# The spotlight of Home, Movies, Shows and TV (skin settings, rows S+11 and S+12 of make_sections.py):
 # its source, chosen from a list ('' is stored as an empty string), and its change interval, a
 # slider; "off" is still. An empty interval of movies or shows follows home's (Includes_Home.xml).
 SPOTLIGHT_SOURCES = {'home': ('SpotlightSource', (('', 31003), ('unwatched', 31004), ('off', 351))),
                      'movies': ('nc.movies.spotlight', (('all', 31003), ('unwatched', 31004), ('off', 351))),
-                     'shows': ('nc.shows.spotlight', (('', 31227), ('unwatched', 31228), ('off', 351)))}
-SPOTLIGHT_INTERVALS = {'home': 'SpotlightInterval', 'movies': 'nc.movies.interval', 'shows': 'nc.shows.interval'}
+                     'shows': ('nc.shows.spotlight', (('', 31227), ('unwatched', 31228), ('off', 351))),
+                     # and the channel groups (spot_source)
+                     'tv': ('nc.tv.spotlight', (('', 568), ('all', 19287), ('off', 351)))}
+TV_ORDERS = (('', 590), ('lastplayed', 568), ('number', 549))
+SPOTLIGHT_INTERVALS = {'home': 'SpotlightInterval', 'movies': 'nc.movies.interval', 'shows': 'nc.shows.interval',
+                       'tv': 'nc.tv.interval'}
 SPOTLIGHT_STEPS = ('10', '15', '30', '60', 'off')
 SPOTLIGHT_STEP_DEFAULT = '15'
 
@@ -2244,9 +2248,38 @@ def spot_source(page):
     import xbmc
     name, values = SPOTLIGHT_SOURCES[page]
     items = [(value, xbmc.getLocalizedString(label)) for value, label in values]
-    pick = _choose(xbmc.getLocalizedString(31002), items, xbmc.getInfoLabel('Skin.String({})'.format(name)))
-    if pick is not None:
+    current = xbmc.getInfoLabel('Skin.String({})'.format(name))
+    groups = {}
+    if page == 'tv':
+        groups = {'group:' + place: (place, title) for place, title in channel_groups()}
+        items[-1:-1] = [(value, title) for value, (_, title) in groups.items()]
+        if current == 'group':
+            current = 'group:' + xbmc.getInfoLabel('Skin.String(nc.tv.group)')
+    pick = _choose(xbmc.getLocalizedString(31002), items, current)
+    if pick in groups:
+        for key, value in zip(('nc.tv.group', 'nc.tv.group.name', name), groups[pick] + ('group',)):
+            xbmc.executebuiltin('Skin.SetString({},{})'.format(key, _builtin_arg(value)))
+    elif pick is not None:
         xbmc.executebuiltin('Skin.SetString({},{})'.format(name, pick) if pick else 'Skin.Reset({})'.format(name))
+
+
+def channel_groups():
+    """[(place, name)] of the TV channel groups, the user's and the PVR client's: the place is the
+    folder in pvr://channels/tv/, the encoded name and the client's number. Not Kodi's own group
+    of all channels (client -1)."""
+    import urllib.parse
+    import xbmcvfs
+    places = [folder.rstrip('/') for folder in xbmcvfs.listdir('pvr://channels/tv/')[0]]
+    return [(place, urllib.parse.unquote(place.rpartition('@')[0])) for place in places if not place.endswith('@-1')]
+
+
+def spot_order():
+    """The order of the TV page's channels in its spotlight from a list (skin settings)."""
+    import xbmc
+    items = [(value, xbmc.getLocalizedString(label)) for value, label in TV_ORDERS]
+    pick = _choose(xbmc.getLocalizedString(31836), items, xbmc.getInfoLabel('Skin.String(nc.tv.order)'))
+    if pick is not None:
+        xbmc.executebuiltin('Skin.SetString(nc.tv.order,{})'.format(pick) if pick else 'Skin.Reset(nc.tv.order)')
 
 
 def spot_interval_values(current, step):
@@ -4510,15 +4543,58 @@ def hero_tick(kept, now):
         _keep(kept, home, container, HERO_KEY, True, now)
 
 
+# --- the spotlight of the TV page (Includes_Tv.xml, list 8800) ------------------------------------
+TV_SPOT = 'Window.IsVisible(home) + String.IsEqual(Window(Home).Property(nc.page),tv) + Integer.IsGreater(Container(8800).NumItems,1)'
+TV_ITEM = 'Container(8800).ListItemAbsolute({}).{}'
+
+
+def tv_step(titles, at, before):
+    """How far to move from the channel AT, which has no programme, to the next that has one: on,
+    or back when the move from BEFORE was a step back. 0 when none has."""
+    count = len(titles)
+    way = -1 if before is not None and (before - at) % count == 1 and count > 2 else 1
+    return next((way * n for n in range(1, count) if titles[(at + way * n) % count]), 0)
+
+
+def tv_tick(seen):
+    """One look at the TV page's spotlight: past a channel without a programme when others have one
+    (nc.tv.guide, the hero hides meanwhile), and in the order of the last watched back to the first
+    when another channel became that. Kodi keeps a list on its item when it loads anew. SEEN is kept
+    between the looks."""
+    import xbmc
+    if not xbmc.getCondVisibility(TV_SPOT):
+        return
+    first = xbmc.getInfoLabel(TV_ITEM.format(0, 'ChannelName'))
+    before, seen['first'] = seen.get('first'), first
+    at = int(xbmc.getInfoLabel('Container(8800).CurrentItem') or 1) - 1
+    if before and first and first != before and at \
+            and xbmc.getInfoLabel('Skin.String(nc.tv.order)') == 'lastplayed':
+        xbmc.executebuiltin('Control.Move(8800,{})'.format(-at))
+        seen['at'] = 0
+        return
+    was, seen['at'] = seen.get('at'), at
+    if xbmc.getInfoLabel(TV_ITEM.format(at, 'Title')):
+        return
+    count = int(xbmc.getInfoLabel('Container(8800).NumItems') or 0)
+    titles = [xbmc.getInfoLabel(TV_ITEM.format(n, 'Title')) for n in range(count)]
+    step = tv_step(titles, at, was) if at < count else 0
+    if step:
+        _home().setProperty('nc.tv.guide', '1')
+        xbmc.executebuiltin('Control.Move(8800,{})'.format(step))
+    else:
+        _home().clearProperty('nc.tv.guide')
+
+
 def hero_watch(monitor, stop):
-    """player_tick and hero_tick every HERO_POLL s until STOP, Kodi ends or the service goes."""
+    """player_tick, hero_tick and tv_tick every HERO_POLL s until STOP, Kodi ends or the service goes."""
     import time
     import xbmc
-    kept, playing = HeroRatings(), HeroRatings()
+    kept, playing, channels = HeroRatings(), HeroRatings(), {}
     while not stop.wait(HERO_POLL) and not QUIT.is_set() and not monitor.abortRequested():
         try:
             player_tick(playing, time.monotonic())
             hero_tick(kept, time.monotonic())
+            tv_tick(channels)
         except Exception as e:  # a failing look must not end the watch
             xbmc.log('nightcity: hero ratings failed: {!r}'.format(e), xbmc.LOGERROR)
             stop.wait(5)
@@ -5432,6 +5508,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key,
             'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick,
             'rewind_language': rewind_language, 'spot_source': spot_source, 'spot_interval': spot_interval,
+            'spot_order': spot_order,
             'slot_option': slot_option, 'row_wait': row_wait, 'lib_sort': lib_sort, 'video_sort': video_sort}
 
 

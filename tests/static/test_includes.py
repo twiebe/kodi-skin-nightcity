@@ -822,7 +822,10 @@ def test_spotlight_preloads_next_three():
     assert int(lst.findtext('width')) == 4 * int(item.get('width'))
     for layout in (item, lst.find('focusedlayout')):
         art = [c.findtext('texture') for c in layout.iter('control') if c.get('type') == 'image']
-        assert art == ['$INFO[ListItem.Art(fanart)]', '$INFO[ListItem.Art(poster)]', '$INFO[ListItem.Art(clearlogo)]']
+        assert art == ['$INFO[ListItem.Art(fanart)]', '$INFO[ListItem.Art(poster)]', '$PARAM[picture]']
+    # the logo; on the TV page the picture of the programme
+    picture = next(p for p in include('SpotlightList').findall('param') if p.get('name') == 'picture')
+    assert picture.get('default') == '$INFO[ListItem.Art(clearlogo)]'
 
 
 def test_search_field_skips_the_recent_terms_from_above():

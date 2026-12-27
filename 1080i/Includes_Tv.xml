@@ -1,30 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Live TV on Home: the TV page, shown only with a PVR client. The hero is the channel watched
-     last with what is on there now, or what the cursor is on; the rows are the channels watched
+<!-- Live TV on Home: the TV page, shown only with a PVR client. The spotlight goes
+     through channels with what is on there now, or shows what the cursor is on; the rows are the channels watched
      last, the channels, the recordings and the timers, each hidden while it has nothing. The
      guide's grid works in Kodi's own window only, so the channels, guide, recordings and timers
      in full are the MyPVR*.xml pages (Includes_Pvr.xml): OK on the tab and the hero's buttons. -->
 <includes>
     <expression name="TvFollows">ControlGroup(8810).HasFocus()</expression>
 
-    <!-- 8800: the hero's channel, the one watched last, else the first of all. Loaded with a PVR
-         client only: a hidden list loads nothing. Kodi takes two lists that load the same path at the
-         same time for one, sort order and limit of the second are lost: list= keeps the paths
-         apart, Kodi ignores it. Read as ListItemAbsolute(0): the cursor stays on its channel when the
-         list loads anew. -->
+    <!-- 8800: the spotlight's channels, chosen in the skin settings (source, order, interval), at most
+         30, of those watched last in the order of that the last 10. Kodi takes two lists that load
+         the same path at the same time for one, sort order and limit of the second are lost: list=
+         keeps the paths apart, Kodi ignores it. The service moves it on from a channel without a
+         programme (scripts/nightcity.py tv_tick). -->
+    <include name="TvSpotlight">
+        <param name="sortby" default=""/>
+        <param name="sortorder" default=""/>
+        <param name="limit" default="30"/>
+        <definition>
+            <include content="SpotlightList">
+                <param name="id" value="8800"/>
+                <param name="content" value="$VAR[TvSpotPath]"/>
+                <param name="sortby" value="$PARAM[sortby]"/>
+                <param name="sortorder" value="$PARAM[sortorder]"/>
+                <param name="limit" value="$PARAM[limit]"/>
+                <param name="back" value="8852"/>
+                <param name="interval" value="nc.tv.interval"/>
+                <param name="picture" value="$INFO[ListItem.EpgEventIcon]"/>
+            </include>
+        </definition>
+    </include>
+
+    <!-- Loaded with a PVR client only: a hidden list loads nothing -->
     <include name="TvLoaders">
         <control type="group">
             <visible>System.HasPVRAddon</visible>
-            <control type="list" id="8800">
-                <left>-3000</left>
-                <top>0</top>
-                <width>10</width>
-                <height>10</height>
-                <itemlayout width="1" height="1"/>
-                <focusedlayout width="1" height="1"/>
-                <content target="videos" sortby="lastplayed" sortorder="descending" limit="1">pvr://channels/tv/*?view=lastplayed&amp;list=hero</content>
-                <content target="videos" limit="1">pvr://channels/tv/*?list=hero</content>
-            </control>
+            <include content="TvSpotlight" condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off) + ![String.IsEqual(Skin.String(nc.tv.order),lastplayed) | String.IsEqual(Skin.String(nc.tv.order),number)]">
+                <param name="sortby" value="random"/>
+            </include>
+            <include content="TvSpotlight" condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off) + String.IsEqual(Skin.String(nc.tv.order),lastplayed) + String.IsEmpty(Skin.String(nc.tv.spotlight))">
+                <param name="sortby" value="lastplayed"/>
+                <param name="sortorder" value="descending"/>
+                <param name="limit" value="10"/>
+            </include>
+            <include content="TvSpotlight" condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off) + String.IsEqual(Skin.String(nc.tv.order),lastplayed) + !String.IsEmpty(Skin.String(nc.tv.spotlight))">
+                <param name="sortby" value="lastplayed"/>
+                <param name="sortorder" value="descending"/>
+            </include>
+            <include content="TvSpotlight" condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off) + String.IsEqual(Skin.String(nc.tv.order),number)">
+            </include>
+            <!-- whether the chosen channels are there: none watched yet or the group gone, the
+                 spotlight takes them all (TvSpotPath) -->
+            <include content="WidgetLoader">
+                <param name="id" value="8835"/>
+                <param name="content1" value="$VAR[TvSpotProbe]"/>
+            </include>
             <include content="WidgetLoader">
                 <param name="id" value="8831"/>
                 <param name="content1" value="pvr://channels/tv/*?view=lastplayed&amp;list=loader"/>
@@ -76,74 +105,77 @@
     </include>
 
     <include name="TvRows">
-        <include content="RowBox">
-            <param name="id" value="8821"/>
-            <param name="group" value="8811"/>
-            <param name="label" value="$LOCALIZE[568]"/>
-            <param name="header" value="NumberedRowHeader"/>
-            <param name="num" value="$VAR[RowNumber_tv_1]"/>
-            <param name="content1" value="pvr://channels/tv/*?view=lastplayed"/>
-            <param name="sortby" value="lastplayed"/>
-            <param name="sortorder" value="descending"/>
-            <param name="limit" value="15"/>
-            <param name="loader" value="8831"/>
-            <param name="up" value="8850"/>
-            <param name="down" value="8812"/>
-            <param name="card" value="TvChannelCard"/>
-            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
-            <param name="click" value="ProviderClick"/>
-        </include>
-        <include content="RowBox">
-            <param name="id" value="8822"/>
-            <param name="group" value="8812"/>
-            <param name="label" value="$LOCALIZE[19019]"/>
-            <param name="header" value="NumberedRowHeader"/>
-            <param name="num" value="$VAR[RowNumber_tv_2]"/>
-            <param name="content1" value="pvr://channels/tv/*"/>
-            <param name="sortby" value=""/>
-            <param name="sortorder" value=""/>
-            <param name="limit" value="30"/>
-            <param name="loader" value="8832"/>
-            <param name="up" value="8811"/>
-            <param name="down" value="8813"/>
-            <param name="card" value="TvChannelCard"/>
-            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
-            <param name="click" value="ProviderClick"/>
-        </include>
-        <include content="RowBox">
-            <param name="id" value="8823"/>
-            <param name="group" value="8813"/>
-            <param name="label" value="$LOCALIZE[19017]"/>
-            <param name="header" value="NumberedRowHeader"/>
-            <param name="num" value="$VAR[RowNumber_tv_3]"/>
-            <param name="content1" value="pvr://recordings/tv/active?view=flat"/>
-            <param name="sortby" value="date"/>
-            <param name="sortorder" value="descending"/>
-            <param name="limit" value="15"/>
-            <param name="loader" value="8833"/>
-            <param name="up" value="8812"/>
-            <param name="down" value="8814"/>
-            <param name="card" value="TvRecordingCard"/>
-            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
-            <param name="click" value="ProviderClick"/>
-        </include>
-        <include content="RowBox">
-            <param name="id" value="8824"/>
-            <param name="group" value="8814"/>
-            <param name="label" value="$LOCALIZE[19040]"/>
-            <param name="header" value="NumberedRowHeader"/>
-            <param name="num" value="$VAR[RowNumber_tv_4]"/>
-            <param name="content1" value="pvr://timers/tv/timers/?view=hidedisabled"/>
-            <param name="sortby" value="date"/>
-            <param name="sortorder" value="ascending"/>
-            <param name="limit" value="15"/>
-            <param name="loader" value="8834"/>
-            <param name="up" value="8813"/>
-            <param name="down" value="noop"/>
-            <param name="card" value="TvRecordingCard"/>
-            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
-            <param name="click" value="TvTimerClick"/>
-        </include>
+        <param name="up"/>
+        <definition>
+            <include content="RowBox">
+                <param name="id" value="8821"/>
+                <param name="group" value="8811"/>
+                <param name="label" value="$LOCALIZE[568]"/>
+                <param name="header" value="NumberedRowHeader"/>
+                <param name="num" value="$VAR[RowNumber_tv_1]"/>
+                <param name="content1" value="pvr://channels/tv/*?view=lastplayed"/>
+                <param name="sortby" value="lastplayed"/>
+                <param name="sortorder" value="descending"/>
+                <param name="limit" value="15"/>
+                <param name="loader" value="8831"/>
+                <param name="up" value="$PARAM[up]"/>
+                <param name="down" value="8812"/>
+                <param name="card" value="TvChannelCard"/>
+                <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+                <param name="click" value="ProviderClick"/>
+            </include>
+            <include content="RowBox">
+                <param name="id" value="8822"/>
+                <param name="group" value="8812"/>
+                <param name="label" value="$LOCALIZE[19019]"/>
+                <param name="header" value="NumberedRowHeader"/>
+                <param name="num" value="$VAR[RowNumber_tv_2]"/>
+                <param name="content1" value="pvr://channels/tv/*"/>
+                <param name="sortby" value=""/>
+                <param name="sortorder" value=""/>
+                <param name="limit" value="30"/>
+                <param name="loader" value="8832"/>
+                <param name="up" value="8811"/>
+                <param name="down" value="8813"/>
+                <param name="card" value="TvChannelCard"/>
+                <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+                <param name="click" value="ProviderClick"/>
+            </include>
+            <include content="RowBox">
+                <param name="id" value="8823"/>
+                <param name="group" value="8813"/>
+                <param name="label" value="$LOCALIZE[19017]"/>
+                <param name="header" value="NumberedRowHeader"/>
+                <param name="num" value="$VAR[RowNumber_tv_3]"/>
+                <param name="content1" value="pvr://recordings/tv/active?view=flat"/>
+                <param name="sortby" value="date"/>
+                <param name="sortorder" value="descending"/>
+                <param name="limit" value="15"/>
+                <param name="loader" value="8833"/>
+                <param name="up" value="8812"/>
+                <param name="down" value="8814"/>
+                <param name="card" value="TvRecordingCard"/>
+                <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+                <param name="click" value="ProviderClick"/>
+            </include>
+            <include content="RowBox">
+                <param name="id" value="8824"/>
+                <param name="group" value="8814"/>
+                <param name="label" value="$LOCALIZE[19040]"/>
+                <param name="header" value="NumberedRowHeader"/>
+                <param name="num" value="$VAR[RowNumber_tv_4]"/>
+                <param name="content1" value="pvr://timers/tv/timers/?view=hidedisabled"/>
+                <param name="sortby" value="date"/>
+                <param name="sortorder" value="ascending"/>
+                <param name="limit" value="15"/>
+                <param name="loader" value="8834"/>
+                <param name="up" value="8813"/>
+                <param name="down" value="noop"/>
+                <param name="card" value="TvRecordingCard"/>
+                <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+                <param name="click" value="TvTimerClick"/>
+            </include>
+        </definition>
     </include>
 
     <!-- Kodi would try to play a timer: its page has everything to do with it -->
@@ -366,19 +398,26 @@
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(nc.page),tv)</visible>
                 <include content="PageFade"/>
-                <include content="TvHeroBody">
-                    <param name="item" value="Container(8800).ListItemAbsolute(0)"/>
-                    <param name="image" value="$VAR[TvSpotImage]"/>
-                    <param name="logo" value="$INFO[Container(8800).ListItemAbsolute(0).Art(icon)]"/>
-                    <param name="name" value="$INFO[Container(8800).ListItemAbsolute(0).ChannelName]"/>
-                    <param name="kicker" value="$VAR[TvSpotKicker]"/>
-                    <param name="title" value="$VAR[TvSpotTitle]"/>
-                    <param name="sub" value="$VAR[TvSpotSub]"/>
-                    <param name="titleid" value="8860"/>
-                </include>
+                <!-- a channel without a programme, while others have one (nc.tv.guide): the service
+                     moves on within a quarter of a second (tv_tick), it does not show -->
+                <control type="group">
+                    <visible>String.IsEmpty(Window(Home).Property(nc.tv.guide)) | !String.IsEmpty(Container(8800).ListItem.Title)</visible>
+                    <animation effect="fade" start="0" end="100" time="400" condition="!Player.HasVideo">Visible</animation>
+                    <include content="TvHeroBody">
+                        <param name="item" value="Container(8800).ListItem"/>
+                        <param name="image" value="$VAR[TvSpotImage]"/>
+                        <param name="logo" value="$INFO[Container(8800).ListItem.Art(icon)]"/>
+                        <param name="name" value="$INFO[Container(8800).ListItem.ChannelName]"/>
+                        <param name="kicker" value="$VAR[TvSpotKicker]"/>
+                        <param name="title" value="$VAR[TvSpotTitle]"/>
+                        <param name="sub" value="$VAR[TvSpotSub]"/>
+                        <param name="titleid" value="8860"/>
+                    </include>
+                </control>
             </control>
         </control>
-        <!-- 8850: the channel, the guide, the recordings -->
+        <!-- 8850: the channel, the guide, the recordings. Left on the first button the channel before,
+             right on the last the next one (like the other spotlights). -->
         <control type="grouplist" id="8850">
             <left>LookMusicVideoHeroPillsLeft</left>
             <top>LookHeroPillsTop</top>
@@ -396,14 +435,16 @@
             </animation>
             <onup>9100</onup>
             <ondown>8810</ondown>
-            <onleft>8854</onleft>
-            <onright>8852</onright>
+            <onleft>Skin.TimerStart(nc_spot_hold)</onleft>
+            <onleft>Control.Move(8800,-1)</onleft>
+            <onright>Skin.TimerStart(nc_spot_hold)</onright>
+            <onright>Control.Move(8800,1)</onright>
             <include content="PillButton">
                 <param name="id" value="8852"/>
                 <param name="label" value="▶ $LOCALIZE[31010]"/>
                 <param name="color" value="accent"/>
                 <param name="textcolor" value="accent"/>
-                <param name="onclick" value="PlayMedia(&quot;$INFO[Container(8800).ListItemAbsolute(0).FileNameAndPath]&quot;)"/>
+                <param name="onclick" value="PlayMedia(&quot;$INFO[Container(8800).ListItem.FileNameAndPath]&quot;)"/>
             </include>
             <include content="PillButton">
                 <param name="id" value="8853"/>
@@ -418,7 +459,8 @@
         </control>
     </include>
 
-    <!-- The hero while the cursor is on a card. It fades like the other pages' (FollowHero). -->
+    <!-- The hero while the cursor is on a card. 8807 is what the rotation reads. It fades like the
+         other pages' (FollowHero). -->
     <include name="TvFollowHero">
         <control type="group" id="8807">
             <visible>$EXP[TvFollows]</visible>

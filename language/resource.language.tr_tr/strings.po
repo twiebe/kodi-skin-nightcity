@@ -1730,3 +1730,19 @@ msgstr "Bu liste boş."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Bu filtreyle eşleşen bir şey yok."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Vitrin sırası"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "TV sayfasının vitrini."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Vitrinin gösterdiği kanallar: son izlenenler, tümü veya bir grup."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "Kanalların geliş sırası."

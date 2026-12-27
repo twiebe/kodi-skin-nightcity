@@ -251,8 +251,13 @@ when the music library knows the artist by name, so the service picks the artist
 fanart.jpg next to the newest video, that video's fanart, its thumb, and the artist's own photo
 last.
 
-The TV page (only with a PVR client) is built like the Music videos page: the hero is the channel
-watched last with what is on there now, its buttons play it and open the guide and the recordings.
+The TV page (only with a PVR client) is built like the Music videos page: the spotlight goes through
+channels with what is on there now, its buttons play the channel and open the guide and the
+recordings. It has settings of its own (category TV): the channels watched last, all of them or one
+channel group; in random order (the default, as in the other spotlights), the last watched first or
+by number; the interval. In the order of the last watched it goes back to the first when another
+channel was watched. It passes channels without a programme as long as others have one. Without the
+chosen channels (none watched yet, the group gone) it takes them all.
 Its rows are fixed: the channels watched last, the first 30 channels, recordings, timers. A channel's
 card is its logo, for that is how a channel is found; the programme's picture is in the hero, which
 follows the cursor on every card. OK on a channel plays it, on a recording it opens its page (Kodi's

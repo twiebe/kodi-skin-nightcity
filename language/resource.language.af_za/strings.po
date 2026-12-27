@@ -1730,3 +1730,19 @@ msgstr "Hierdie lys is leeg."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Niks pas by hierdie filter nie."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Kollig-volgorde"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Kollig van die TV-blad."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Die kanale wat die kollig wys: dié wat laas gekyk is, almal of een groep."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "Die volgorde waarin die kanale kom."

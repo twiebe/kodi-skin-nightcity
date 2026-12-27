@@ -183,8 +183,8 @@
         <include>MusicFollowHero</include>
         <include>MusicVideoHero</include>
         <include>MusicVideoFollowHero</include>
-        <include>TvHero</include>
-        <include>TvFollowHero</include>
+        <include condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off)">TvHero</include>
+        <include condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off)">TvFollowHero</include>
         <include content="PageRows" condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">
             <param name="id" value="9210"/>
             <param name="page" value="String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)"/>
@@ -280,13 +280,26 @@
                 <param name="up" value="9950"/>
             </include>
         </include>
-        <include content="PageRows">
+        <include content="PageRows" condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off)">
             <param name="id" value="8810"/>
             <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),tv)"/>
             <param name="up" value="8850"/>
-            <include>TvRows</include>
+            <include content="TvRows">
+                <param name="up" value="8850"/>
+            </include>
         </include>
-        <!-- 9198: home, movies or shows with nothing on them, no hero and no row (PageEmpty) -->
+        <include content="PageRows" condition="String.IsEqual(Skin.String(nc.tv.spotlight),off)">
+            <param name="id" value="8810"/>
+            <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),tv)"/>
+            <param name="up" value="9100"/>
+            <param name="top" value="116"/>
+            <param name="height" value="936"/>
+            <param name="delay" value="0"/>
+            <include content="TvRows">
+                <param name="up" value="9100"/>
+            </include>
+        </include>
+        <!-- 9198: home, movies, shows or tv with nothing on them, no hero and no row (PageEmpty) -->
         <control type="label" id="9198">
             <left>0</left>
             <top>500</top>

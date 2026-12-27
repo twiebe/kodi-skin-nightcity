@@ -1730,3 +1730,19 @@ msgstr "Ez a lista üres."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Semmi sem felel meg ennek a szűrőnek."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Kiemelt sorrendje"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "A TV oldal kiemeltje."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "A kiemeltben látható csatornák: a legutóbb nézettek, az összes vagy egy csoport."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "A csatornák sorrendje."

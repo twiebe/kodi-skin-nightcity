@@ -65,7 +65,7 @@ def _home_state(focus_page='music', **extra):
     hidden['Library.HasContent(music)'] = True
     hidden['Library.HasContent(musicvideos)'] = False
     hidden['Player.HasAudio'] = False
-    for name in ('SpotlightSource', 'nc.movies.spotlight', 'nc.shows.spotlight'):
+    for name in ('SpotlightSource', 'nc.movies.spotlight', 'nc.shows.spotlight', 'nc.tv.spotlight'):
         hidden['String.IsEqual(Skin.String({}),off)'.format(name)] = False
     hidden.update(extra)
     return State(props={'nc.page': focus_page}, extra=hidden,

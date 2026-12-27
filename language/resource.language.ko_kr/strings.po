@@ -1730,3 +1730,19 @@ msgstr "이 목록은 비어 있습니다."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "이 필터와 일치하는 항목이 없습니다."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "스포트라이트 순서"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "TV 페이지의 스포트라이트."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "스포트라이트에 표시할 채널: 최근 시청한 채널, 모든 채널 또는 한 그룹."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "채널이 나오는 순서."

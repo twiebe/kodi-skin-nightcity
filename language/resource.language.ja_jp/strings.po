@@ -1730,3 +1730,19 @@ msgstr "このリストは空です。"
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "このフィルターに一致するものはありません。"
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "スポットライトの順序"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "テレビページのスポットライト。"
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "スポットライトに表示するチャンネル: 最後に見たもの、すべて、または1つのグループ。"
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "チャンネルが表示される順序。"

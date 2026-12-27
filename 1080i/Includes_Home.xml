@@ -33,7 +33,7 @@
     <expression name="SpotlightStillShown">[[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[SpotlightStillHome]] | [String.IsEqual(Window(Home).Property(nc.page),movies) + $EXP[SpotlightStillMovies]] | [String.IsEqual(Window(Home).Property(nc.page),shows) + $EXP[SpotlightStillShows]]</expression>
     <!-- The shown page of home, movies or shows has nothing at all: no hero and no row
          (RowCounter). It says so (Home.xml 9198) and Down has nowhere to go. -->
-    <expression name="PageEmpty">[[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + [String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + Integer.IsEqual(Container(9290).NumItems,0)] | [String.IsEqual(Window(Home).Property(nc.page),movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + Integer.IsEqual(Container(9490).NumItems,0)] | [String.IsEqual(Window(Home).Property(nc.page),shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + Integer.IsEqual(Container(9590).NumItems,0)]</expression>
+    <expression name="PageEmpty">[[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + [String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)] + Integer.IsEqual(Container(9290).NumItems,0)] | [String.IsEqual(Window(Home).Property(nc.page),movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)] + Integer.IsEqual(Container(9490).NumItems,0)] | [String.IsEqual(Window(Home).Property(nc.page),shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)] + Integer.IsEqual(Container(9590).NumItems,0)] | [String.IsEqual(Window(Home).Property(nc.page),tv) + String.IsEqual(Skin.String(nc.tv.spotlight),off) + Integer.IsEqual(Container(8890).NumItems,0)]</expression>
     <!-- The cursor is on a title card of a row, on a page whose spotlight turns: the hero shows that
          title (FollowHero) and the rotation stands. Everywhere else, also on a card that is no
          title, the spotlight is its random self. A still page shows the card in its own hero.
@@ -58,6 +58,12 @@
         <param name="follow" default="false"/>
         <!-- music for the album spotlight of the Music page -->
         <param name="target" default="videos"/>
+        <!-- the playlists of the others sort themselves -->
+        <param name="sortby" default=""/>
+        <param name="sortorder" default=""/>
+        <param name="limit" default=""/>
+        <!-- what else to load ahead -->
+        <param name="picture" default="$INFO[ListItem.Art(clearlogo)]"/>
         <definition>
             <control type="wraplist" id="$PARAM[id]">
                 <left>-3000</left>
@@ -101,7 +107,7 @@
                     <control type="image">
                         <width>10</width>
                         <height>10</height>
-                        <texture background="true" mipmap="true">$INFO[ListItem.Art(clearlogo)]</texture>
+                        <texture background="true" mipmap="true">$PARAM[picture]</texture>
                     </control>
                 </itemlayout>
                 <focusedlayout width="10" height="10">
@@ -118,20 +124,20 @@
                     <control type="image">
                         <width>10</width>
                         <height>10</height>
-                        <texture background="true" mipmap="true">$INFO[ListItem.Art(clearlogo)]</texture>
+                        <texture background="true" mipmap="true">$PARAM[picture]</texture>
                     </control>
                 </focusedlayout>
-                <content target="$PARAM[target]">$PARAM[content]</content>
+                <content target="$PARAM[target]" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" limit="$PARAM[limit]">$PARAM[content]</content>
             </control>
         </definition>
     </include>
     <include name="SpotlightAutoscroll">
         <param name="time"/>
         <definition>
-            <!-- Kodi starts the interval over whenever this turns true again. 9302, 9303 (Music), 9307 (Music videos): the
-                 hero follows a row title, the group holds the expression because $EXP is not
+            <!-- Kodi starts the interval over whenever this turns true again. 9302, 9303 (Music), 9307 (Music videos),
+                 8807 (TV): the hero follows a row title, the group holds the expression because $EXP is not
                  resolved here -->
-            <autoscroll time="$PARAM[time]">!Control.IsVisible(9302) + !Control.IsVisible(9303) + !Control.IsVisible(9307) + !Skin.TimerIsRunning(nc_spot_hold) + !Window.IsActive(fullscreenvideo) + !Window.IsActive(movieinformation) + !Window.IsActive(musicinformation) + !System.HasActiveModalDialog</autoscroll>
+            <autoscroll time="$PARAM[time]">!Control.IsVisible(9302) + !Control.IsVisible(9303) + !Control.IsVisible(9307) + !Control.IsVisible(8807) + !Skin.TimerIsRunning(nc_spot_hold) + !Window.IsActive(fullscreenvideo) + !Window.IsActive(movieinformation) + !Window.IsActive(musicinformation) + !System.HasActiveModalDialog</autoscroll>
         </definition>
     </include>
 
@@ -1278,6 +1284,7 @@
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),search)">9750</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),music)">9850</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),musicvideos)">9950</ondown>
+        <ondown condition="String.IsEqual(Window(Home).Property(nc.page),tv) + String.IsEqual(Skin.String(nc.tv.spotlight),off)">8810</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),tv)">8850</ondown>
         <ondown condition="String.IsEqual(Window(Home).Property(nc.page),movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]">9410</ondown>
         <ondown condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + [String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">9210</ondown>

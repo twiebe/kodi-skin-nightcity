@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from conftest import ROOT, parse
-from navigation import load
+from navigation import evaluate, load
 
 WINDOWS = ('MyPVRChannels.xml', 'MyPVRGuide.xml', 'MyPVRRecordings.xml', 'MyPVRTimers.xml',
            'MyPVRSearch.xml')
@@ -222,21 +222,57 @@ def test_home_lists_of_tv_load_only_with_a_client():
     group = next(g for g in load('Home.xml').iter('control') if g.get('type') == 'group'
                  and any(k.get('id') == '8800' for k in g.findall('control')))
     assert group.findtext('visible') == 'System.HasPVRAddon'
-    assert {'8800', '8831', '8832', '8833', '8834'} <= {k.get('id') for k in group.findall('control')}
+    assert {'8800', '8831', '8832', '8833', '8834', '8835'} <= {k.get('id') for k in group.findall('control')}
 
 
 def test_home_lists_of_tv_have_a_path_each():
-    """Kodi takes two lists that load the same path at once for one: the hero showed the first
-    channel of the loader's unsorted list."""
+    """Kodi takes two lists that load the same path at once for one: the spotlight showed the
+    loader's unsorted list."""
     c = controls('Home.xml')
-    paths = [e.text for i in ('8800', '8831', '8832', '8833', '8834', *ROWS.values()) for e in c[i].findall('content') if e.text]
-    assert len(paths) == 10 and len(set(paths)) == 10
+    paths = [e.text for i in ('8831', '8832', '8833', '8834', *ROWS.values()) for e in c[i].findall('content') if e.text]
+    paths += [text for name in ('TvSpotPath', 'TvSpotProbe') for _, text in variable(name)]
+    assert len(paths) == 13 and len(set(paths)) == 13
 
 
-def test_hero_of_tv_reads_the_first_channel():
-    """Not the cursor's: Kodi keeps that on its channel when another one is the last watched."""
-    for path in (ROOT / '1080i').glob('*.xml'):
-        assert 'Container(8800).ListItem.' not in path.read_text(encoding='utf-8'), path.name
+def spotlights():
+    """[(condition, params)] of the TV spotlight, one per order."""
+    loaders = next(i for i in parse(ROOT / '1080i' / 'Includes_Tv.xml').iter('include') if i.get('name') == 'TvLoaders')
+    return [(i.get('condition'), {p.get('name'): p.get('value') for p in i.findall('param')})
+            for i in loaders.iter('include') if i.get('content') == 'TvSpotlight']
+
+
+@pytest.mark.parametrize('source, order, params', [
+    ('', '', {'sortby': 'random'}), ('group', 'unknown', {'sortby': 'random'}),
+    ('', 'lastplayed', {'sortby': 'lastplayed', 'sortorder': 'descending', 'limit': '10'}),
+    ('all', 'lastplayed', {'sortby': 'lastplayed', 'sortorder': 'descending'}),
+    ('', 'number', {}), ('group', 'number', {}), ('off', '', None), ('off', 'number', None)])
+def test_spotlight_of_tv_has_one_list_for_every_choice(source, order, params):
+    skin = {'nc.tv.spotlight': source, 'nc.tv.order': order}
+    assert [p for cond, p in spotlights() if evaluate(cond, skin)] == ([] if params is None else [params])
+
+
+def test_spotlight_of_tv_takes_all_channels_without_the_chosen_ones():
+    """None watched yet, or the group is gone."""
+    assert variable('TvSpotPath')[0] == (
+        'String.IsEqual(Skin.String(nc.tv.spotlight),all) | Integer.IsEqual(Container(8835).NumItems,0)',
+        'pvr://channels/tv/*?list=hero')
+
+
+def test_spotlight_of_tv_steps_at_the_ends_of_its_buttons():
+    buttons = controls('Home.xml')['8850']
+    assert [a for _, a in actions(buttons, 'onleft')] == ['Skin.TimerStart(nc_spot_hold)', 'Control.Move(8800,-1)']
+    assert [a for _, a in actions(buttons, 'onright')] == ['Skin.TimerStart(nc_spot_hold)', 'Control.Move(8800,1)']
+
+
+def test_settings_of_the_tv_spotlight():
+    c = controls('SkinSettings.xml')
+    assert c['9013'].findtext('visible') == 'System.HasPVRAddon'
+    assert actions(c['1411']) == [('', 'NotifyAll(nightcity,spot_source:tv)')]
+    assert actions(c['1414']) == [('', 'NotifyAll(nightcity,spot_order)')]
+    # order and interval go with the spotlight
+    for cid in ('1413', '1414'):
+        assert c[cid].findtext('visible') == '!String.IsEqual(Skin.String(nc.tv.spotlight),off)'
+    assert (c['1412'].findtext('onup'), c['1412'].findtext('ondown')) == ('1414', '1411')
 
 
 def test_quick_menu_has_no_link_to_tv():
