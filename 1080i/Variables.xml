@@ -1594,23 +1594,23 @@
     <!-- the TV page of Home: its spotlight (list 8800) and what the cursor is on. The picture is the
          programme's or the recording's; without one the hero shows the logo -->
     <variable name="TvSpotImage">
-        <value condition="!String.IsEmpty(Container(8800).ListItem.EpgEventIcon)">$INFO[Container(8800).ListItem.EpgEventIcon]</value>
-        <value condition="!String.IsEmpty(Container(8800).ListItem.Art(thumb)) + !String.IsEqual(Container(8800).ListItem.Art(thumb),Container(8800).ListItem.Art(icon))">$INFO[Container(8800).ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(Container(8800).ListItemAbsolute(0).EpgEventIcon)">$INFO[Container(8800).ListItemAbsolute(0).EpgEventIcon]</value>
+        <value condition="!String.IsEmpty(Container(8800).ListItemAbsolute(0).Art(thumb)) + !String.IsEqual(Container(8800).ListItemAbsolute(0).Art(thumb),Container(8800).ListItemAbsolute(0).Art(icon))">$INFO[Container(8800).ListItemAbsolute(0).Art(thumb)]</value>
     </variable>
     <variable name="TvCardImage">
         <value condition="!String.IsEmpty(ListItem.EpgEventIcon)">$INFO[ListItem.EpgEventIcon]</value>
         <value condition="!String.IsEmpty(ListItem.Art(thumb)) + !String.IsEqual(ListItem.Art(thumb),ListItem.Art(icon))">$INFO[ListItem.Art(thumb)]</value>
     </variable>
     <variable name="TvSpotKicker">
-        <value>$INFO[Container(8800).ListItem.ChannelName]$INFO[Container(8800).ListItem.StartTime, · ]$INFO[Container(8800).ListItem.EndTime, - ]</value>
+        <value>$INFO[Container(8800).ListItemAbsolute(0).ChannelName]$INFO[Container(8800).ListItemAbsolute(0).StartTime, · ]$INFO[Container(8800).ListItemAbsolute(0).EndTime, - ]</value>
     </variable>
     <variable name="TvSpotTitle">
-        <value condition="!String.IsEmpty(Container(8800).ListItem.Title)">$INFO[Container(8800).ListItem.Title]</value>
+        <value condition="!String.IsEmpty(Container(8800).ListItemAbsolute(0).Title)">$INFO[Container(8800).ListItemAbsolute(0).Title]</value>
         <value>$LOCALIZE[19055]</value>
     </variable>
     <variable name="TvSpotSub">
-        <value condition="!String.IsEmpty(Container(8800).ListItem.EpisodeName)">$INFO[Container(8800).ListItem.EpisodeName]</value>
-        <value>$INFO[Container(8800).ListItem.Genre]</value>
+        <value condition="!String.IsEmpty(Container(8800).ListItemAbsolute(0).EpisodeName)">$INFO[Container(8800).ListItemAbsolute(0).EpisodeName]</value>
+        <value>$INFO[Container(8800).ListItemAbsolute(0).Genre]</value>
     </variable>
     <!-- a recording and a timer have a day, what is on now needs none -->
     <variable name="TvCardKicker">

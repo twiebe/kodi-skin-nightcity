@@ -10,7 +10,8 @@
     <!-- 8800: the hero's channel, the one watched last, else the first of all. Loaded with a PVR
          client only: a hidden list loads nothing. Kodi takes two lists that load the same path at the
          same time for one, sort order and limit of the second are lost: list= keeps the paths
-         apart, Kodi ignores it. -->
+         apart, Kodi ignores it. Read as ListItemAbsolute(0): the cursor stays on its channel when the
+         list loads anew. -->
     <include name="TvLoaders">
         <control type="group">
             <visible>System.HasPVRAddon</visible>
@@ -366,10 +367,10 @@
                 <visible>String.IsEqual(Window(Home).Property(nc.page),tv)</visible>
                 <include content="PageFade"/>
                 <include content="TvHeroBody">
-                    <param name="item" value="Container(8800).ListItem"/>
+                    <param name="item" value="Container(8800).ListItemAbsolute(0)"/>
                     <param name="image" value="$VAR[TvSpotImage]"/>
-                    <param name="logo" value="$INFO[Container(8800).ListItem.Art(icon)]"/>
-                    <param name="name" value="$INFO[Container(8800).ListItem.ChannelName]"/>
+                    <param name="logo" value="$INFO[Container(8800).ListItemAbsolute(0).Art(icon)]"/>
+                    <param name="name" value="$INFO[Container(8800).ListItemAbsolute(0).ChannelName]"/>
                     <param name="kicker" value="$VAR[TvSpotKicker]"/>
                     <param name="title" value="$VAR[TvSpotTitle]"/>
                     <param name="sub" value="$VAR[TvSpotSub]"/>
@@ -402,7 +403,7 @@
                 <param name="label" value="▶ $LOCALIZE[31010]"/>
                 <param name="color" value="accent"/>
                 <param name="textcolor" value="accent"/>
-                <param name="onclick" value="PlayMedia(&quot;$INFO[Container(8800).ListItem.FileNameAndPath]&quot;)"/>
+                <param name="onclick" value="PlayMedia(&quot;$INFO[Container(8800).ListItemAbsolute(0).FileNameAndPath]&quot;)"/>
             </include>
             <include content="PillButton">
                 <param name="id" value="8853"/>

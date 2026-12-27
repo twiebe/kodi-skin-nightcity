@@ -11,6 +11,8 @@
     <defaultcontrol always="true">602</defaultcontrol>
     <!-- the queue's cursor on the playing track, and whether it holds one album -->
     <onload>NotifyAll(nightcity,music_queue_select)</onload>
+    <!-- radio without timeshift has no pause button -->
+    <onload condition="PVR.IsPlayingRadio + !Player.PauseEnabled">SetFocus(603)</onload>
     <animation effect="fade" time="150">WindowOpen</animation>
     <animation effect="fade" time="150">WindowClose</animation>
     <controls>
@@ -39,6 +41,8 @@
                 <param name="label" value="$VAR[PlayPauseLabel]"/>
                 <param name="color" value="accent"/>
                 <param name="textcolor" value="accent"/>
+                <!-- radio pauses only with timeshift -->
+                <param name="visible" value="!PVR.IsPlayingRadio | Player.PauseEnabled"/>
                 <param name="onclick" value="PlayerControl(Play)"/>
             </include>
             <include content="PillButton">

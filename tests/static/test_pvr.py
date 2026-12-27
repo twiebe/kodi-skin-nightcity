@@ -113,6 +113,14 @@ def test_live_buttons_of_the_osd():
     assert ('', 'PVR.ToggleRecordPlayingChannel') in actions(c['617'])
 
 
+@pytest.mark.parametrize('osd, live, focus', [('VideoOSD.xml', LIVE, '615'), ('MusicOSD.xml', 'PVR.IsPlayingRadio', '603')])
+def test_pause_only_with_timeshift(osd, live, focus):
+    """Kodi ignores the pause of a channel without timeshift: no button, and the focus elsewhere."""
+    assert controls(osd)['602'].findtext('visible') == '!{} | Player.PauseEnabled'.format(live)
+    assert [e.text for e in load(osd).iter('onload') if e.get('condition') == live + ' + !Player.PauseEnabled'] \
+        == ['SetFocus({})'.format(focus)]
+
+
 def test_live_times_are_the_programmes():
     """The stream of a channel has no end: line, times and "ends at" follow the programme."""
     assert (LIVE, '$INFO[PVR.EpgEventFinishTime]') in variable('PlayerFinish')
@@ -201,6 +209,12 @@ def test_home_lists_of_tv_have_a_path_each():
     c = controls('Home.xml')
     paths = [e.text for i in ('8800', '8831', '8832', '8833', '8834', *ROWS.values()) for e in c[i].findall('content') if e.text]
     assert len(paths) == 10 and len(set(paths)) == 10
+
+
+def test_hero_of_tv_reads_the_first_channel():
+    """Not the cursor's: Kodi keeps that on its channel when another one is the last watched."""
+    for path in (ROOT / '1080i').glob('*.xml'):
+        assert 'Container(8800).ListItem.' not in path.read_text(encoding='utf-8'), path.name
 
 
 def test_quick_menu_has_no_link_to_tv():

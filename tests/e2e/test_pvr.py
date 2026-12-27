@@ -12,6 +12,7 @@ from conftest import KODI_DEV, action, builtin, cond, info, rpc, settle, wait_fo
 
 pytestmark = [pytest.mark.e2e, pytest.mark.pvr]
 
+HERO = 'Container(8800).ListItemAbsolute(0).ChannelName'
 LIVE = 'Player.HasVideo + VideoPlayer.Content(livetv)'
 CHANNEL = 'VideoPlayer.ChannelName'
 
@@ -99,6 +100,13 @@ def test_home_page_goes_down_and_plays_a_channel(tv_page):
     wait_for('Control.HasFocus(8852)')
     action('down')
     wait_for('ControlGroup(8810).HasFocus')
+    # from the first channel, which the hero's list holds twice then: its cursor stayed there
+    builtin('SetFocus(8822,0,absolute)')
+    wait_for('Control.HasFocus(8822) + String.IsEqual(ListItem.ChannelName,Kdev One)')
+    action('select')
+    wait_for(LIVE + ' + String.IsEqual({},Kdev One)'.format(CHANNEL), timeout=15)
+    action('stop')
+    wait_for('!Player.HasMedia + Window.IsActive(home) + String.IsEqual({},Kdev One)'.format(HERO), timeout=15)
     builtin('SetFocus(8822,1,absolute)')
     wait_for('Control.HasFocus(8822) + String.IsEqual(ListItem.ChannelName,Kdev Two) + Control.IsVisible(8807)')
     action('select')
@@ -106,7 +114,7 @@ def test_home_page_goes_down_and_plays_a_channel(tv_page):
     # it is the one watched last now: the hero's, and its button plays it again
     action('stop')
     wait_for('!Player.HasMedia + Window.IsActive(home)', timeout=15)
-    wait_for('String.IsEqual(Container(8800).ListItem.ChannelName,Kdev Two)', timeout=15)
+    wait_for('String.IsEqual({},Kdev Two)'.format(HERO), timeout=15)
     builtin('SetFocus(8852)')
     action('select')
     wait_for(LIVE + ' + String.IsEqual({},Kdev Two)'.format(CHANNEL), timeout=15)
@@ -287,11 +295,14 @@ def test_recording_pills(tv):
 
 
 def test_osd_of_live_tv(tv):
-    """Down opens the controls, channels and guide in the place of chapters; the row wraps."""
+    """Down opens the controls, channels and guide in the place of chapters; the row wraps.
+    Without timeshift there is no pause button, the focus is on the channels."""
     play()
     key('down')
-    wait_for('Window.IsActive(videoosd) + Control.HasFocus(602)')
-    assert not cond('Control.IsVisible(608)')['Control.IsVisible(608)']
+    wait_for('Window.IsActive(videoosd) + Control.HasFocus(615) + !Control.IsVisible(602) + !Control.IsVisible(608)')
+    builtin('SetFocus(601)')
+    action('right')
+    wait_for('Control.HasFocus(604)')
     action('left', 'left')
     wait_for('Control.HasFocus(616)')
     action('left')
@@ -325,3 +336,9 @@ def test_radio(tv):
     wait_for('Window.IsActive(radiochannels) + Control.HasFocus(50)')
     action('select')
     wait_for('PVR.IsPlayingRadio', timeout=15)
+    # Kodi can pause this one, a file: the button is there (PauseEnabled, else 603 has the focus)
+    builtin('ActivateWindow(visualisation)')
+    builtin('ActivateWindow(musicosd)')
+    wait_for('Window.IsActive(musicosd) + Player.PauseEnabled + Control.HasFocus(602)')
+    action('select')
+    wait_for('Player.Paused')

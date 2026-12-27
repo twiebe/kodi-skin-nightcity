@@ -15,6 +15,8 @@
     <!-- one script keeps the track panels current while the OSD is open; closing it clears the
          rows so the next file never shows the last file's tracks -->
     <onload>NotifyAll(nightcity,streams_watch)</onload>
+    <!-- live TV without timeshift has no pause button: the channels instead, not stop -->
+    <onload condition="VideoPlayer.Content(livetv) + !Player.PauseEnabled">SetFocus(615)</onload>
     <!-- back from a chain (VideoFullScreen.xml): the cast row comes up (stand-in 699) -->
     <!-- the OSD on its own (Back held out of a chain: its first button) is over the bare video;
          on the way back to the cast row the dim stays until the row opens (VideoFullScreen.xml
@@ -108,6 +110,8 @@
                 <param name="label" value="$VAR[PlayPauseLabel]"/>
                 <param name="color" value="accent"/>
                 <param name="textcolor" value="accent"/>
+                <!-- live TV pauses only with timeshift -->
+                <param name="visible" value="!VideoPlayer.Content(livetv) | Player.PauseEnabled"/>
                 <param name="onclick" value="PlayerControl(Play)"/>
             </include>
             <include content="PillButton">
