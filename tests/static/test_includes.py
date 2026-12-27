@@ -648,7 +648,7 @@ def ET_tostring(el):
 def test_spin_settings_show_minus_and_plus():
     """A setting with a value range (System > Display > Delay after change of refresh rate)
     shows - and + next to its value, focused or not."""
-    spin = settings_template('9')
+    spin = include('SettingsSpinLook')
     assert int(spin.findtext('spinwidth')) >= 20 and int(spin.findtext('spinheight')) >= 20
     for tag in ('texturedown', 'texturedownfocus', 'textureup', 'textureupfocus'):
         texture = spin.findtext(tag)
@@ -669,7 +669,7 @@ def test_focused_spin_row_shows_both_signs():
     plate. The selected one is a dark chip with the sign cut out (cyan shows through), in the
     dark ink of the focus row, not pink."""
     from PIL import Image
-    spin = settings_template('9')
+    spin = include('SettingsSpinLook')
     for sign in ('minus', 'plus'):
         tag = 'texturedown' if sign == 'minus' else 'textureup'
         normal = spin.find(tag)

@@ -4579,6 +4579,22 @@ def test_tv_spotlight_order_is_chosen_from_a_list(monkeypatch, current, pick, do
     assert fake.builtins == done
 
 
+@pytest.mark.parametrize('paths, done', [
+    (['pvr://add', 'pvr://timers/1', 'pvr://timers/2'], ['SetFocus(50,2,absolute)']),
+    (['pvr://add', 'pvr://timers/rule'], [])])
+def test_timer_of_the_tv_page_has_the_cursor_on_its_page(monkeypatch, paths, done):
+    """One of a rule is not in the list itself: the cursor stays."""
+    import time
+    labels = {'Container(8824).ListItem.FileNameAndPath': 'pvr://timers/2', 'Container(50).NumItems': str(len(paths))}
+    labels.update({'Container(50).ListItemAbsolute({}).FileNameAndPath'.format(n): path for n, path in enumerate(paths)})
+    fake, _ = _values_kodi(monkeypatch, labels, true=['Window.IsActive(tvtimers)'])
+    now = iter(range(100))
+    monkeypatch.setattr(time, 'monotonic', lambda: next(now))
+    fake.sleep = lambda ms: None
+    nightcity.COMMANDS['tv_timer']()
+    assert fake.builtins == ['ActivateWindow(TVTimers)'] + done
+
+
 @pytest.mark.parametrize('titles, at, before, step', [
     ('a.b', 1, 0, 1), ('a..b', 1, 0, 2), ('a..b', 2, 3, -2), ('.ab', 0, 1, -1), ('ab.', 2, 0, -1), ('ab.', 2, 1, 1),
     ('...', 1, 0, 0), ('a.', 1, 0, 1), ('a.b', 1, None, 1)])

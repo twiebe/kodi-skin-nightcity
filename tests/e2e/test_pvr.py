@@ -327,6 +327,41 @@ def test_recordings_open_a_folder_and_play(tv):
     wait_for('Window.IsActive(tvrecordings) + ListItem.IsFolder')
 
 
+def test_timer_of_the_home_page_has_the_cursor_on_its_page(tv_page):
+    """Two reminders: OK on the second opens the timers with the cursor on it, not on "Add timer..."."""
+    before = {t['timerid'] for t in rpc('PVR.GetTimers').get('timers', [])}
+    channel = next(c for c in rpc('PVR.GetChannels', {'channelgroupid': 'alltv'})['channels'] if c['label'] == 'Kdev One')
+    coming = [b for b in rpc('PVR.GetBroadcasts', {'channelid': channel['channelid'], 'properties': ['isactive', 'wasactive']})['broadcasts']
+              if not b['isactive'] and not b['wasactive']]
+    try:
+        for programme in coming[2:4]:
+            rpc('PVR.AddTimer', {'broadcastid': programme['broadcastid'], 'reminder': True})
+        wait_for('Integer.IsGreater(Container(8824).NumItems,1)', timeout=15)
+        builtin('SetFocus(8824,1,absolute)')
+        wait_for('Control.HasFocus(8824) + Integer.IsEqual(Container(8824).CurrentItem,2)')
+        path = info('ListItem.FileNameAndPath')['ListItem.FileNameAndPath']
+        action('select')
+        wait_for('Window.IsActive(tvtimers) + Control.HasFocus(50) + String.IsEqual(ListItem.FileNameAndPath,{})'.format(path))
+    finally:
+        for timer in rpc('PVR.GetTimers').get('timers', []):
+            if timer['timerid'] not in before:
+                rpc('PVR.DeleteTimer', {'timerid': timer['timerid']})
+
+
+def test_new_search_of_the_guide(tv):
+    builtin('ActivateWindow(TVSearch)')
+    wait_for('Window.IsActive(tvsearch) + Control.HasFocus(50)')
+    builtin('SetFocus(50,0,absolute)')
+    action('select')
+    wait_for('Window.IsActive(pvrguidesearch) + Control.HasFocus(9)')
+    action('up')
+    wait_for('Control.HasFocus(26)')
+    action('down')
+    wait_for('Control.HasFocus(9)')
+    action('up', 'select')
+    wait_for('!Window.IsActive(pvrguidesearch) + Integer.IsGreater(Container(50).NumItems,10)', timeout=15)
+
+
 def test_find_similar_lists_the_programmes(tv):
     action('info')
     wait_for('Window.IsActive(pvrguideinfo)')
@@ -369,18 +404,16 @@ def test_recording_pills(tv):
 
 
 def test_osd_of_live_tv(tv):
-    """Down opens the controls, channels and guide in the place of chapters; the row wraps.
-    Without timeshift there is no pause button, the focus is on the channels."""
+    """Down opens the controls, channels and guide first of the row on the right; the rows are a
+    ring. Without timeshift there is no pause and no skip button, the focus is on the channels."""
     play()
     key('down')
     wait_for('Window.IsActive(videoosd) + Control.HasFocus(615) + !Control.IsVisible(602) + !Control.IsVisible(608)')
-    builtin('SetFocus(601)')
-    action('right')
-    wait_for('Control.HasFocus(604)')
-    action('left', 'left')
-    wait_for('Control.HasFocus(616)')
-    action('left')
-    wait_for('Control.HasFocus(615)')
+    wait_for('!Control.IsVisible(601) + !Control.IsVisible(611)')
+    for step, button in (('left', 604), ('left', 607), ('right', 604), ('right', 615), ('right', 616), ('right', 605),
+                         ('left', 616), ('left', 615)):
+        action(step)
+        wait_for('Control.HasFocus({})'.format(button))
     action('select')
     wait_for('Window.IsActive(pvrosdchannels) + Control.HasFocus(11)')
 
@@ -397,7 +430,7 @@ def test_channels_over_the_video_switch(tv):
 def test_guide_from_the_osd(tv):
     play()
     key('down')
-    wait_for('Window.IsActive(videoosd)')
+    wait_for('Window.IsActive(videoosd) + Control.HasFocus(615)')
     builtin('SetFocus(616)')
     action('select')
     wait_for('Window.IsActive(tvguide) + !Window.IsActive(videoosd) + Player.HasVideo')

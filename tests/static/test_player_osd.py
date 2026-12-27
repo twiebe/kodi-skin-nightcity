@@ -34,9 +34,9 @@ LIVE, RECORD = 'VideoPlayer.Content(livetv)', 'PVR.CanRecordPlayingChannel'
 
 @pytest.mark.parametrize('skin, row', [({}, ['605', '606', '607', '608']),
                                        ({'nc.osd.stats': '1'}, ['605', '606', '607', '608', '609']),
-                                       ({LIVE: '1'}, ['605', '606', '607', '615', '616']),
+                                       ({LIVE: '1'}, ['615', '616', '605', '606', '607']),
                                        ({LIVE: '1', RECORD: '1', 'nc.osd.stats': '1'},
-                                        ['605', '606', '607', '615', '616', '617', '609'])])
+                                        ['615', '616', '605', '606', '607', '617', '609'])])
 def test_stats_button_follows_its_setting(skin, row):
     """One level of buttons: the "…" toggle that swapped the track buttons for stats is gone.
     Stats (Kodi's playback information) shows at the far right only with its skin setting
@@ -124,7 +124,7 @@ def test_panels_step_along_the_button_row():
     """Left and right in a panel move to the neighbouring button of the row, whose panel then
     shows; the subtitle panel's left neighbour is the last button of the left row."""
     controls = _controls(OSD)
-    for panel, left, right in (('651', '611', '606'), ('652', '605', '607'), ('653', '606', '$VAR[OsdAfterVideo]')):
+    for panel, left, right in (('651', '$VAR[OsdBeforeSubtitles]', '606'), ('652', '605', '607'), ('653', '606', '$VAR[OsdAfterVideo]')):
         assert controls[panel].findtext('onleft') == 'SetFocus({})'.format(left), panel
         assert controls[panel].findtext('onright') == 'SetFocus({})'.format(right), panel
 
@@ -253,7 +253,7 @@ def test_chapters_button_opens_the_chapter_panel():
     button is always there, also in a video without chapters."""
     osd = _controls(OSD)
     assert [c.get('id') for c in osd['620'].findall('control')] == [
-        '605', '606', '607', '608', '615', '616', '617', '609']
+        '615', '616', '605', '606', '607', '608', '617', '609']
     button = osd['608']
     assert button.findtext('label') == '$LOCALIZE[31140]'
     assert button.findtext('onclick') == 'ActivateWindow(videobookmarks)'

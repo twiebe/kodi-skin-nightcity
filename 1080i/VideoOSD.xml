@@ -98,11 +98,14 @@
             <onleft condition="Skin.HasSetting(nc.osd.stats)">609</onleft>
             <onleft condition="!Skin.HasSetting(nc.osd.stats) + !VideoPlayer.Content(livetv)">608</onleft>
             <onleft condition="!Skin.HasSetting(nc.osd.stats) + VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel">617</onleft>
-            <onleft condition="!Skin.HasSetting(nc.osd.stats) + VideoPlayer.Content(livetv) + !PVR.CanRecordPlayingChannel">616</onleft>
-            <onright>620</onright>
+            <onleft condition="!Skin.HasSetting(nc.osd.stats) + VideoPlayer.Content(livetv) + !PVR.CanRecordPlayingChannel">607</onleft>
+            <onright condition="VideoPlayer.Content(livetv)">615</onright>
+            <onright condition="!VideoPlayer.Content(livetv)">620</onright>
             <include content="PillButton">
                 <param name="id" value="601"/>
                 <param name="label" value="⏮"/>
+                <!-- live TV skips only with timeshift, to the programme before or after -->
+                <param name="visible" value="!VideoPlayer.Content(livetv) | Player.SeekEnabled"/>
                 <param name="onclick" value="PlayerControl(Previous)"/>
             </include>
             <include content="PillButton">
@@ -123,6 +126,7 @@
             <include content="PillButton">
                 <param name="id" value="611"/>
                 <param name="label" value="⏭"/>
+                <param name="visible" value="!VideoPlayer.Content(livetv) | Player.SeekEnabled"/>
                 <param name="onclick" value="PlayerControl(Next)"/>
             </include>
         </control>
@@ -134,7 +138,7 @@
             <orientation>horizontal</orientation>
             <align>right</align>
             <itemgap>-4</itemgap>
-            <!-- the same: subtitles, the first button of the row -->
+            <!-- the same: subtitles, the first button of the row (live TV: channels, onright of 600) -->
             <defaultcontrol always="true">605</defaultcontrol>
             <!-- Up closes the OSD on stats, as on the other row; the buttons with a panel above
                  them open it with their own Up -->
@@ -143,9 +147,27 @@
             <ondown condition="VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)">ActivateWindow(1141)</ondown>
             <!-- the cast row replaces the controls; the chapter panel opens above them -->
             <visible>!$EXP[OSDCastShown]</visible>
-            <onleft>600</onleft>
-            <onright>601</onright>
+            <onleft condition="!VideoPlayer.Content(livetv) | Player.SeekEnabled">600</onleft>
+            <onleft condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled">604</onleft>
+            <onright condition="!VideoPlayer.Content(livetv) | Player.SeekEnabled">601</onright>
+            <onright condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled + Player.PauseEnabled">602</onright>
+            <onright condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled + !Player.PauseEnabled">604</onright>
             <!-- no info button: the plot shows on the OSD, the page of what plays is one Back away -->
+            <!-- live TV: the channels over the video and the guide first -->
+            <include content="PillButton">
+                <param name="id" value="615"/>
+                <param name="label" value="$LOCALIZE[19019]"/>
+                <param name="visible" value="VideoPlayer.Content(livetv)"/>
+                <param name="onclick" value="Dialog.Close(videoosd,true)"/>
+                <param name="onclick2" value="ActivateWindow(pvrosdchannels)"/>
+            </include>
+            <include content="PillButton">
+                <param name="id" value="616"/>
+                <param name="label" value="$LOCALIZE[19069]"/>
+                <param name="visible" value="VideoPlayer.Content(livetv)"/>
+                <param name="onclick" value="Dialog.Close(videoosd,true)"/>
+                <param name="onclick2" value="ActivateWindow(TVGuide)"/>
+            </include>
             <include content="PillButton">
                 <param name="id" value="605"/>
                 <param name="label" value="$LOCALIZE[31053]"/>
@@ -189,21 +211,7 @@
                 <altclick>ActivateWindow(videobookmarks)</altclick>
                 <onup>ActivateWindow(videobookmarks)</onup>
             </include>
-            <!-- live TV has no chapters: the channels over the video, the guide and record instead -->
-            <include content="PillButton">
-                <param name="id" value="615"/>
-                <param name="label" value="$LOCALIZE[19019]"/>
-                <param name="visible" value="VideoPlayer.Content(livetv)"/>
-                <param name="onclick" value="Dialog.Close(videoosd,true)"/>
-                <param name="onclick2" value="ActivateWindow(pvrosdchannels)"/>
-            </include>
-            <include content="PillButton">
-                <param name="id" value="616"/>
-                <param name="label" value="$LOCALIZE[19069]"/>
-                <param name="visible" value="VideoPlayer.Content(livetv)"/>
-                <param name="onclick" value="Dialog.Close(videoosd,true)"/>
-                <param name="onclick2" value="ActivateWindow(TVGuide)"/>
-            </include>
+            <!-- live TV has no chapters: record instead -->
             <include content="PillButton">
                 <param name="id" value="617"/>
                 <param name="label" value="$VAR[PvrRecordLabel]"/>
@@ -229,7 +237,7 @@
             <param name="prefix" value="sub"/>
             <param name="heading" value="$LOCALIZE[31053]"/>
             <param name="settings" value="osdsubtitlesettings"/>
-            <param name="left" value="611"/>
+            <param name="left" value="$VAR[OsdBeforeSubtitles]"/>
             <param name="right" value="606"/>
         </include>
         <include content="TrackPanel">

@@ -2282,6 +2282,25 @@ def spot_order():
         xbmc.executebuiltin('Skin.SetString(nc.tv.order,{})'.format(pick) if pick else 'Skin.Reset(nc.tv.order)')
 
 
+def tv_timer():
+    """OK on a timer of the TV page (Home, list 8824): the timers page with the cursor on it, which
+    opens on "Add timer..." otherwise. A timer that is not in the list, as it belongs to a rule
+    there, leaves the cursor alone."""
+    import time
+    import xbmc
+    path = xbmc.getInfoLabel('Container(8824).ListItem.FileNameAndPath')
+    xbmc.executebuiltin('ActivateWindow(TVTimers)')
+    end = time.monotonic() + 3
+    while path and time.monotonic() < end:
+        xbmc.sleep(50)
+        if not xbmc.getCondVisibility('Window.IsActive(tvtimers)'):
+            continue
+        for at in range(int(xbmc.getInfoLabel('Container(50).NumItems') or 0)):
+            if xbmc.getInfoLabel('Container(50).ListItemAbsolute({}).FileNameAndPath'.format(at)) == path:
+                xbmc.executebuiltin('SetFocus(50,{},absolute)'.format(at))
+                return
+
+
 def spot_interval_values(current, step):
     """(interval, nib from, nib to) after moving the slider of the spotlight's change interval by
     STEP positions in SPOTLIGHT_STEPS from CURRENT (not a step: 15 s); the nib as
@@ -5508,7 +5527,7 @@ COMMANDS = {'news': news, 'onboard': onboard, 'onboard_skipped': onboard_skipped
             'segment_skip': segment_skip, 'play_next': play_next, 'play_key': play_key,
             'rewind_dialog': rewind_dialog, 'rewind_pick': rewind_pick, 'rewind_over_pick': rewind_over_pick,
             'rewind_language': rewind_language, 'spot_source': spot_source, 'spot_interval': spot_interval,
-            'spot_order': spot_order,
+            'spot_order': spot_order, 'tv_timer': tv_timer,
             'slot_option': slot_option, 'row_wait': row_wait, 'lib_sort': lib_sort, 'video_sort': video_sort}
 
 

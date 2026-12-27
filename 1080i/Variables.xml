@@ -1617,9 +1617,18 @@
         <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>
-    <!-- Right from the video panel of the OSD: the button after video -->
+    <!-- Left from the subtitle panel of the OSD and Right from the video panel: the button beside
+         theirs, in live TV without record and stats the first one of the row on the left -->
+    <variable name="OsdBeforeSubtitles">
+        <value condition="VideoPlayer.Content(livetv)">616</value>
+        <value>611</value>
+    </variable>
     <variable name="OsdAfterVideo">
-        <value condition="VideoPlayer.Content(livetv)">615</value>
+        <value condition="VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel">617</value>
+        <value condition="VideoPlayer.Content(livetv) + Skin.HasSetting(nc.osd.stats)">609</value>
+        <value condition="VideoPlayer.Content(livetv) + Player.SeekEnabled">601</value>
+        <value condition="VideoPlayer.Content(livetv) + Player.PauseEnabled">602</value>
+        <value condition="VideoPlayer.Content(livetv)">604</value>
         <value>608</value>
     </variable>
     <!-- the live channel in the player: record, or stop -->

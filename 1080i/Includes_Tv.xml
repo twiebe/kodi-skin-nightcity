@@ -178,9 +178,10 @@
         </definition>
     </include>
 
-    <!-- Kodi would try to play a timer: its page has everything to do with it -->
+    <!-- Kodi would try to play a timer: its page has everything to do with it, the service puts the
+         cursor on it there (tv_timer) -->
     <include name="TvTimerClick">
-        <onclick>ActivateWindow(TVTimers)</onclick>
+        <onclick>NotifyAll(nightcity,tv_timer)</onclick>
     </include>
 
     <!-- On the plate of a card: the logo as it is, never cropped; without one the name.
@@ -356,12 +357,32 @@
                 <param name="top" value="116"/>
                 <param name="width" value="707"/>
             </include>
+            <!-- a programme's title is often longer than the line: two smaller lines then. Only a text box
+                 tells (it has a next page): this one, out of sight, a line high, first of all, so the
+                 titles below know in the same frame -->
+            <control type="textbox" id="$PARAM[titleid]">
+                <left>-3000</left>
+                <width>947</width>
+                <height>120</height>
+                <font>font_hero</font>
+                <label>[UPPERCASE]$PARAM[title][/UPPERCASE]</label>
+            </control>
             <include content="GlitchTitle">
-                <param name="id" value="$PARAM[titleid]"/>
                 <param name="label" value="$PARAM[title]"/>
                 <param name="left" value="LookMusicVideoHeroLeft"/>
                 <param name="top" value="160"/>
                 <param name="width" value="947"/>
+                <param name="visible" value="!Container($PARAM[titleid]).HasNext"/>
+            </include>
+            <include content="GlitchTitle">
+                <param name="label" value="$PARAM[title]"/>
+                <param name="left" value="LookMusicVideoHeroLeft"/>
+                <param name="top" value="142"/>
+                <param name="width" value="947"/>
+                <param name="height" value="122"/>
+                <param name="font" value="font_title"/>
+                <param name="wrap" value="true"/>
+                <param name="visible" value="Container($PARAM[titleid]).HasNext"/>
             </include>
             <control type="label">
                 <left>LookMusicVideoHeroLeft</left>
@@ -371,6 +392,10 @@
                 <font>font_label</font>
                 <textcolor>state_text</textcolor>
                 <label>$PARAM[sub]</label>
+                <!-- clear of the second line of a long title -->
+                <animation type="Conditional" condition="Container($PARAM[titleid]).HasNext">
+                    <effect type="slide" end="0,10" time="0"/>
+                </animation>
             </control>
             <include content="PvrProgress">
                 <param name="item" value="$PARAM[item]"/>
@@ -455,6 +480,9 @@
                 <param name="id" value="8854"/>
                 <param name="label" value="$LOCALIZE[19017] »"/>
                 <param name="onclick" value="ActivateWindow(TVRecordings)"/>
+            </include>
+            <include content="SpotlightMore">
+                <param name="id" value="8855"/>
             </include>
         </control>
     </include>

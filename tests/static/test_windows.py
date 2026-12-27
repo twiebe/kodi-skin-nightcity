@@ -34,10 +34,10 @@ def test_required_windows_exist():
 
 def test_no_unsupported_windows():
     """Music has its library (MyMusicNav.xml, docs/music-design.md), live TV its windows
-    (test_pvr.py); no pictures, games or music playlist windows, and of PVR no search, channel and
+    (test_pvr.py); no pictures, games or music playlist windows, and of PVR no channel and
     group manager, guide controls or radio text."""
     pvr = {'MyPVRChannels.xml', 'MyPVRGuide.xml', 'MyPVRRecordings.xml', 'MyPVRTimers.xml', 'MyPVRSearch.xml',
-           'DialogPVRInfo.xml', 'DialogPVRChannelsOSD.xml', 'DialogPVRChannelGuide.xml'}
+           'DialogPVRInfo.xml', 'DialogPVRChannelsOSD.xml', 'DialogPVRChannelGuide.xml', 'DialogPVRGuideSearch.xml'}
     names = [p.name for p in (ROOT / '1080i').glob('*.xml')]
     bad = [n for n in names if n.startswith(('MyMusic', 'MyPVR', 'DialogPVR')) and n not in pvr | {'MyMusicNav.xml'}
            or n in ('MyPics.xml', 'MyGames.xml')]
@@ -112,16 +112,16 @@ def _arg(call, name):
 LIVE, RECORD = 'VideoPlayer.Content(livetv)', 'PVR.CanRecordPlayingChannel'
 
 
-@pytest.mark.parametrize('skin, last', [({}, '608'), ({'nc.osd.stats': '1'}, '609'), ({LIVE: '1'}, '616'),
+@pytest.mark.parametrize('skin, last', [({}, '608'), ({'nc.osd.stats': '1'}, '609'), ({LIVE: '1'}, '607'),
                                         ({LIVE: '1', RECORD: '1'}, '617'), ({LIVE: '1', 'nc.osd.stats': '1'}, '609')])
 def test_osd_button_rows_wrap_around(skin, last):
-    """Left on the far left control goes to the far right one and back: ⏮ always shows, far
+    """Left on the far left control goes to the far right one and back: far
     right is stats when its skin setting is on, else chapters (always shown)."""
     osd = {c.get('id'): c for c in parse(ROOT / '1080i' / 'VideoOSD.xml').iter('control')}
     lefts = [o for o in osd['600'].findall('onleft') if evaluate(o.get('condition'), skin)]
     assert lefts[0].text == last
-    assert osd['620'].findtext('onright') == '601'
-    assert _arg(_osd_buttons('600')['601'], 'visible') == ''
+    rights = [o for o in osd['620'].findall('onright') if evaluate(o.get('condition'), skin)]
+    assert rights[0].text == ('604' if LIVE in skin else '601')  # test_pvr.py
     assert _arg(_osd_buttons('620')['608'], 'visible') == '!' + LIVE
 
 
@@ -139,8 +139,8 @@ def test_osd_button_rows():
     # next episode is a prompt of its own (Custom_1151_NextEpisode.xml)
     assert list(_osd_buttons('600')) == ['601', '602', '604', '611']
     right = _osd_buttons('620')
-    # 615 to 617 are live TV's, in the place of chapters (test_pvr.py)
-    assert list(right) == ['605', '606', '607', '608', '615', '616', '617', '609']
+    # 615 to 617 are live TV's: channels and guide first, record in the place of chapters (test_pvr.py)
+    assert list(right) == ['615', '616', '605', '606', '607', '608', '617', '609']
     assert _arg(right['609'], 'visible') == 'Skin.HasSetting(nc.osd.stats)'
     assert _arg(right['609'], 'label') == '$LOCALIZE[31155]'
     for button in ('605', '606', '607'):

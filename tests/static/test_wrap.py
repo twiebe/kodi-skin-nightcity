@@ -87,6 +87,7 @@ NOT_WRAPPED = {
     # buttons under a list close its round, the list's ends lead to them (test_button_round.py)
     ('DialogAddonSettings.xml', '5'): {'onup', 'ondown'},
     ('DialogMediaSource.xml', '10'): {'onup', 'ondown'},
+    ('DialogPVRGuideSearch.xml', '9001'): {'onup', 'ondown'},
     ('DialogSelect.xml', '3'): {'onup', 'ondown'},
     ('DialogSelect.xml', '6'): {'onup', 'ondown'},
     ('DialogSettings.xml', '9098'): {'onup', 'ondown'},

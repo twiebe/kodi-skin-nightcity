@@ -257,11 +257,12 @@ recordings. It has settings of its own (category TV): the channels watched last,
 channel group; in random order (the default, as in the other spotlights), the last watched first or
 by number; the interval. In the order of the last watched it goes back to the first when another
 channel was watched. It passes channels without a programme as long as others have one. Without the
-chosen channels (none watched yet, the group gone) it takes them all.
+chosen channels (none watched yet, the group gone) it takes them all. A programme's title too long
+for the hero's line goes on two lines in font_title.
 Its rows are fixed: the channels watched last, the first 30 channels, recordings, timers. A channel's
 card is its logo, for that is how a channel is found; the programme's picture is in the hero, which
 follows the cursor on every card. OK on a channel plays it, on a recording it opens its page (Kodi's
-default select action), Info opens the page of either, OK on the tab opens the channels in full. Those pages (channels, guide, recordings, timers) are windows of
+default select action), Info opens the page of either, OK on a timer the timers with the cursor on it, OK on the tab opens the channels in full. Those pages (channels, guide, recordings, timers) are windows of
 Kodi's own, tied together by one line of tabs that switch on focus; the two that do not are TV/radio
 (it would flip on every pass) and the group (it opens a dialog).
 

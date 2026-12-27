@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 from conftest import ROOT, parse
 from focus import Page, State
-from navigation import dead_ends, load, unreachable
+from navigation import dead_ends, evaluate, load, unreachable
 
 PAGE = 'String.IsEqual(Window(Home).Property(nc.page),music)'
 SHOWN = '!Skin.HasSetting(nc.menu.hide.music) + Library.HasContent(music)'
@@ -281,7 +281,10 @@ def test_music_osd_rows_lead_to_each_other():
     goes back to its last focused child, which Up from the queue (onup 600) keeps using."""
     c = controls(load('MusicOSD.xml'))
     assert c['600'].findtext('onleft') == '622' and c['600'].findtext('onright') == '621'
-    assert c['620'].findtext('onleft') == '604' and c['620'].findtext('onright') == '601'
+    # radio without timeshift skips nothing: from stop (test_pvr.py)
+    for skin, left, right in (({}, '604', '601'), ({'PVR.IsPlayingRadio': '1'}, '603', '603')):
+        assert next(a for cond, a in actions(c['620'], 'onleft') if evaluate(cond, skin)) == left
+        assert next(a for cond, a in actions(c['620'], 'onright') if evaluate(cond, skin)) == right
     assert c['701'].findtext('onup') == '600' and c['700'].findtext('onup') == '600'
     assert c['600'].find('defaultcontrol') is None
 

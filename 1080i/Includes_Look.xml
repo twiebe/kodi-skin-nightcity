@@ -751,6 +751,7 @@
         <param name="height"/>
         <param name="font"/>
         <param name="align"/>
+        <param name="wrap" default="false"/>
         <definition>
             <control type="label">
                 <left>-2</left>
@@ -759,7 +760,7 @@
                 <font>$PARAM[font]</font>
                 <align>$PARAM[align]</align>
                 <scroll>false</scroll>
-                <wrapmultiline>false</wrapmultiline>
+                <wrapmultiline>$PARAM[wrap]</wrapmultiline>
                 <textcolor>glitch_a</textcolor>
                 <label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
             </control>
@@ -770,7 +771,7 @@
                 <font>$PARAM[font]</font>
                 <align>$PARAM[align]</align>
                 <scroll>false</scroll>
-                <wrapmultiline>false</wrapmultiline>
+                <wrapmultiline>$PARAM[wrap]</wrapmultiline>
                 <textcolor>glitch_b</textcolor>
                 <label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
             </control>

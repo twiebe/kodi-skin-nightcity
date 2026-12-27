@@ -12,7 +12,7 @@ from navigation import evaluate, load
 
 WINDOWS = ('MyPVRChannels.xml', 'MyPVRGuide.xml', 'MyPVRRecordings.xml', 'MyPVRTimers.xml',
            'MyPVRSearch.xml')
-DIALOGS = ('DialogPVRInfo.xml', 'DialogPVRChannelsOSD.xml', 'DialogPVRChannelGuide.xml')
+DIALOGS = ('DialogPVRInfo.xml', 'DialogPVRChannelsOSD.xml', 'DialogPVRChannelGuide.xml', 'DialogPVRGuideSearch.xml')
 LIVE = 'VideoPlayer.Content(livetv)'
 
 
@@ -96,9 +96,18 @@ def test_info_dialog_buttons():
         assert c[button].findtext('visible') == 'true', button
 
 
-@pytest.mark.parametrize('name', DIALOGS[1:])
+@pytest.mark.parametrize('name', DIALOGS[1:3])
 def test_lists_over_the_video(name):
     assert controls(name)['11'].get('type') == 'list'
+
+
+def test_guide_search_has_every_control_kodi_reads():
+    """Without the dialog "Edit search..." did nothing; Kodi fills and reads its rows by id."""
+    c = controls('DialogPVRGuideSearch.xml')
+    kinds = {'edit': (9, 14, 15, 16, 17), 'spincontrolex': (12, 13, 18, 21, 23), 'button': (25, 26, 28, 29),
+             'radiobutton': (10, 11, 19, 20, 22, 24, 27, 30, 31)}
+    assert {i: c[str(i)].get('type') for ids in kinds.values() for i in ids} \
+        == {i: kind for kind, ids in kinds.items() for i in ids}
 
 
 def test_live_buttons_of_the_osd():
@@ -119,6 +128,34 @@ def test_pause_only_with_timeshift(osd, live, focus):
     assert controls(osd)['602'].findtext('visible') == '!{} | Player.PauseEnabled'.format(live)
     assert [e.text for e in load(osd).iter('onload') if e.get('condition') == live + ' + !Player.PauseEnabled'] \
         == ['SetFocus({})'.format(focus)]
+
+
+@pytest.mark.parametrize('osd, live, skips', [('VideoOSD.xml', LIVE, ('601', '611')), ('MusicOSD.xml', 'PVR.IsPlayingRadio', ('601', '604'))])
+def test_skipping_only_with_timeshift(osd, live, skips):
+    """Kodi skips to the programme before or after where it can seek in what it kept; without that the
+    buttons did nothing."""
+    for button in skips:
+        assert controls(osd)[button].findtext('visible') == '!{} | Player.SeekEnabled'.format(live)
+
+
+SEEK, PAUSE, CAN_RECORD, STATS = 'Player.SeekEnabled', 'Player.PauseEnabled', 'PVR.CanRecordPlayingChannel', 'Skin.HasSetting(nc.osd.stats)'
+
+
+@pytest.mark.parametrize('has', [(), (PAUSE,), (SEEK, PAUSE), (CAN_RECORD,), (STATS,), (SEEK, PAUSE, CAN_RECORD, STATS)])
+def test_live_rows_of_the_osd_are_one_ring(has):
+    """Every step between the two rows, and out of the panels of subtitles and video, is on a button that shows."""
+    skin = {LIVE: True, **{name: name in has for name in (SEEK, PAUSE, CAN_RECORD)}, 'nc.osd.stats': '1' if STATS in has else ''}
+    c = controls('VideoOSD.xml')
+    left, right = ([b.get('id') for b in c[row].findall('control') if evaluate(b.findtext('visible') or '', skin)] for row in ('600', '620'))
+    at = lambda row, tag: next(a for cond, a in actions(c[row], tag) if evaluate(cond, skin))
+    var = lambda name: next(text for cond, text in variable(name) if evaluate(cond or '', skin))
+    assert right[:3] == ['615', '616', '605']
+    assert at('600', 'onright') == right[0] and at('600', 'onleft') == right[-1]
+    assert at('620', 'onright') == left[0]
+    # the row on the left opens on its last button (defaultcontrol)
+    assert {'600': c['600'].findtext('defaultcontrol')}.get(at('620', 'onleft'), at('620', 'onleft')) == left[-1]
+    assert var('OsdBeforeSubtitles') == '616'
+    assert var('OsdAfterVideo') == (right + left[:1])[right.index('607') + 1]
 
 
 def test_recording_without_numbers():
@@ -200,10 +237,24 @@ def test_home_page_of_tv():
     c = controls('Home.xml')
     assert ('', 'ActivateWindow(TVChannels)') in actions(c['9130'])
     assert c['8850'].findtext('onup') == '9100' and c['8850'].findtext('ondown') == '8810'
-    assert [b.get('id') for b in c['8850'].findall('control')] == ['8852', '8853', '8854']
+    assert [b.get('id') for b in c['8850'].findall('control')] == ['8852', '8853', '8854', '8855']  # 8855: the chevrons
     assert ('', 'ActivateWindow(TVGuide)') in actions(c['8853'])
     assert ('', 'ActivateWindow(TVRecordings)') in actions(c['8854'])
     assert [g.get('id') for g in c['8810'].findall('control')] == list(ROWS)
+
+
+@pytest.mark.parametrize('box', ['8860', '8861'])
+def test_long_title_of_tv_takes_two_lines(box):
+    """A text box a line high tells whether the title fits, before the titles in the page's order: a
+    condition on it is true in the same frame."""
+    order = [c for c in load('Home.xml').iter('control') if c.get('id') == box
+             or 'Container({}).HasNext'.format(box) in (c.findtext('visible') or '')]
+    assert [c.findtext('visible') for c in order] == [None, '!Container({}).HasNext'.format(box), 'Container({}).HasNext'.format(box)]
+    measure, short, long = order
+    titles = [[(t.findtext('font'), t.findtext('wrapmultiline'), t.findtext('width')) for t in g.iter('control') if t.get('type') == 'label']
+              for g in (short, long)]
+    assert set(titles[0]) == {(measure.findtext('font'), 'false', measure.findtext('width'))}
+    assert set(titles[1]) == {('font_title', 'true', measure.findtext('width'))}
 
 
 def test_home_rows_of_tv():
@@ -212,7 +263,7 @@ def test_home_rows_of_tv():
     assert paths == ['pvr://channels/tv/*?view=lastplayed', 'pvr://channels/tv/*',
                      'pvr://recordings/tv/active?view=flat', 'pvr://timers/tv/timers/?view=hidedisabled']
     # Kodi plays a channel and a recording itself; a timer it would try to play too
-    assert [actions(c[row]) for row in ROWS.values()] == [[], [], [], [('', 'ActivateWindow(TVTimers)')]]
+    assert [actions(c[row]) for row in ROWS.values()] == [[], [], [], [('', 'NotifyAll(nightcity,tv_timer)')]]
     # Kodi rebuilds the list at every change of the channels: not all of hundreds on Home
     assert all(next(e for e in c[row].findall('content') if e.text).get('limit') for row in ROWS.values())
 

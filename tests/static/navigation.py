@@ -21,7 +21,8 @@ SKIN_STRING = re.compile(r'String\.(IsEqual|IsEmpty)\((Skin\.String|Window(?:\(H
 # the library has titles of a kind: in `skin` as 'Library.HasContent(movies)', true when missing
 LIBRARY = re.compile(r'Library\.HasContent\(\w+\)$')
 # live TV in the player: in `skin` by the condition itself, false when missing
-LIVE = {'VideoPlayer.Content(livetv)', 'PVR.CanRecordPlayingChannel'}
+LIVE = {'VideoPlayer.Content(livetv)', 'PVR.CanRecordPlayingChannel', 'PVR.IsPlayingRadio', 'Player.SeekEnabled',
+        'Player.PauseEnabled'}
 
 
 def _atom(text, skin):
