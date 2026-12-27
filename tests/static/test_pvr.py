@@ -131,6 +131,18 @@ def test_recording_without_numbers():
     assert [condition for condition, _ in variable('PlayerPath')][:2] == [LIVE, 'PVR.IsPlayingRecording']
 
 
+def test_recording_shows_its_wide_picture():
+    """The guide's 16:9 still, cut to a poster, lost its sides. One with a poster keeps the poster."""
+    wide = '$EXP[PlayerWidePicture]'
+    cards = {}
+    for group in parse(ROOT / '1080i' / 'Includes_Player.xml').iter('control'):
+        for card in group.findall("include[@content='CutCard']"):
+            params = {p.get('name'): p.get('value') for p in card.findall('param')}
+            cards[params['image']] = group.findtext('visible'), params['width'], params['height']
+    assert cards['$INFO[Player.Art(thumb)]'] == (wide, '240', '135')
+    assert cards['$VAR[PlayerPoster]'] == ('!{} + !{}'.format(LIVE, wide), '240', '360')
+
+
 def test_live_times_are_the_programmes():
     """The stream of a channel has no end: line, times and "ends at" follow the programme."""
     assert (LIVE, '$INFO[PVR.EpgEventFinishTime]') in variable('PlayerFinish')

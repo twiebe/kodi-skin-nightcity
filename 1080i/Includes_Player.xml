@@ -26,6 +26,8 @@
          the info key. A seek, a jump or a pause over the bare video shows the seek line alone.
          IsVisible: also while either still fades out -->
     <expression name="PlayerDetailsAsked">Window.IsVisible(videoosd) | Window.IsVisible(fullscreeninfo) | Player.ShowInfo</expression>
+    <!-- a recording's picture comes from the guide, a 16:9 still: as a poster it lost its sides -->
+    <expression name="PlayerWidePicture">PVR.IsPlayingRecording + String.IsEmpty(Player.Art(tvshow.poster)) + String.IsEmpty(Player.Art(poster))</expression>
     <!-- after a jump in the video (a chapter, a big step, a seek; a run of them from where its
          first started) Back goes back, until 3 s after the video plays again (scripts/nightcity.py
          seek_notice, seek_tick, seek_undo; Custom_1158_PlayerBack.xml); the seek bar dialog says so
@@ -370,7 +372,7 @@
                 </control>
                 <control type="group">
                     <top>12</top>
-                    <visible>!VideoPlayer.Content(livetv)</visible>
+                    <visible>!VideoPlayer.Content(livetv) + !$EXP[PlayerWidePicture]</visible>
                     <include content="CutCard">
                         <param name="width" value="240"/>
                         <param name="height" value="360"/>
@@ -378,6 +380,18 @@
                         <param name="glowwidth" value="288"/>
                         <param name="glowheight" value="408"/>
                         <param name="image" value="$VAR[PlayerPoster]"/>
+                    </include>
+                </control>
+                <control type="group">
+                    <top>12</top>
+                    <visible>$EXP[PlayerWidePicture]</visible>
+                    <include content="CutCard">
+                        <param name="width" value="240"/>
+                        <param name="height" value="135"/>
+                        <param name="mask" value="ui/mask_240x135.png"/>
+                        <param name="glowwidth" value="288"/>
+                        <param name="glowheight" value="183"/>
+                        <param name="image" value="$INFO[Player.Art(thumb)]"/>
                     </include>
                 </control>
                 <include content="Kicker">
