@@ -362,6 +362,96 @@ def test_new_search_of_the_guide(tv):
     wait_for('!Window.IsActive(pvrguidesearch) + Integer.IsGreater(Container(50).NumItems,10)', timeout=15)
 
 
+def groups():
+    return {g['label']: g['channelgroupid'] for g in rpc('PVR.GetChannelGroups', {'channeltype': 'tv'})['channelgroups']}
+
+
+def test_a_group_of_ones_own(tv):
+    """The group manager: a new group, a channel into it and out again."""
+    builtin('ActivateWindow(pvrgroupmanager)')
+    wait_for('Window.IsActive(pvrgroupmanager) + Control.HasFocus(13)')
+    # all channels: nothing is left to add, and no channel can be taken out
+    wait_for('Integer.IsEqual(Container(11).NumItems,0) + !Control.IsEnabled(28)')
+    action('right')
+    wait_for('Control.HasFocus(12)')
+    action('right')
+    wait_for('Control.HasFocus(26)')
+    try:
+        action('select')
+        wait_for('Window.IsActive(virtualkeyboard)')
+        rpc('Input.SendText', {'text': 'Kdev Mine', 'done': True})
+        wait_for('!Window.IsActive(virtualkeyboard) + String.IsEqual(Container(13).ListItem.Label,Kdev Mine) + '
+                 'Integer.IsEqual(Container(12).NumItems,0) + Control.IsEnabled(28)')
+        action('left')
+        wait_for('Control.HasFocus(11)')
+        action('select')
+        wait_for('Integer.IsEqual(Container(12).NumItems,1)')
+        action('select')
+        wait_for('Integer.IsEqual(Container(12).NumItems,2) + Control.HasFocus(11)')
+        action('right', 'select')
+        wait_for('Integer.IsEqual(Container(12).NumItems,1) + Control.HasFocus(12)')
+        # the last one gone, the empty list still leads on
+        action('select')
+        wait_for('Integer.IsEqual(Container(12).NumItems,0)')
+        action('left')
+        wait_for('Control.HasFocus(11)')
+        action('select')
+        wait_for('Integer.IsEqual(Container(12).NumItems,1)')
+        builtin('SetFocus(29)')
+        action('select')
+        wait_for('!Window.IsActive(pvrgroupmanager)')
+        members = rpc('PVR.GetChannels', {'channelgroupid': groups()['Kdev Mine']})['channels']
+        assert len(members) == 1
+    finally:
+        if 'Kdev Mine' in groups():
+            if not cond('Window.IsActive(pvrgroupmanager)')['Window.IsActive(pvrgroupmanager)']:
+                builtin('ActivateWindow(pvrgroupmanager)')
+            wait_for('Window.IsActive(pvrgroupmanager)')
+            builtin('SetFocus(13)')
+            for _ in groups():
+                if info('Container(13).ListItem.Label')['Container(13).ListItem.Label'] == 'Kdev Mine':
+                    break
+                action('down')
+            wait_for('String.IsEqual(Container(13).ListItem.Label,Kdev Mine)')
+            builtin('SetFocus(28)')
+            action('select')
+            wait_for('Window.IsActive(yesnodialog)')
+            builtin('SendClick(yesnodialog,11)')
+            wait_for('!Window.IsActive(yesnodialog)')
+            # the group focused here is the one the channel list shows next: all channels
+            builtin('SetFocus(13)')
+            for _ in range(20):
+                if cond('Integer.IsEqual(Container(13).CurrentItem,1)')['Integer.IsEqual(Container(13).CurrentItem,1)']:
+                    break
+                action('up')
+            wait_for('Integer.IsEqual(Container(13).CurrentItem,1)')
+            builtin('SetFocus(29)')
+            action('select')
+            wait_for('!Window.IsActive(pvrgroupmanager)')
+    assert 'Kdev Mine' not in groups()
+
+
+def test_channel_manager(tv):
+    """The rows follow the focused channel; the buttons close their round; Cancel changes nothing."""
+    builtin('ActivateWindow(pvrchannelmanager)')
+    wait_for('Window.IsActive(pvrchannelmanager) + Control.HasFocus(20) + Control.IsEnabled(7)')
+    action('down')
+    wait_for('String.IsEqual(Container(20).ListItem.Property(Name),Kdev Two)')
+    action('right')
+    wait_for('Control.HasFocus(7)')
+    action('select')
+    wait_for('String.IsEqual(Container(20).ListItem.Property(ActiveChannel),false) + '
+             'String.IsEqual(Container(20).ListItem.Property(Changed),true) + Control.IsEnabled(5)')
+    action('up')
+    wait_for('ControlGroup(9002).HasFocus')
+    action('down')
+    wait_for('Control.HasFocus(7)')
+    builtin('SetFocus(6)')
+    action('select')
+    wait_for('!Window.IsActive(pvrchannelmanager)')
+    assert 'Kdev Two' in {c['label'] for c in rpc('PVR.GetChannels', {'channelgroupid': 'alltv'})['channels']}
+
+
 def test_find_similar_lists_the_programmes(tv):
     action('info')
     wait_for('Window.IsActive(pvrguideinfo)')

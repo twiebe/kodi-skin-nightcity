@@ -12,7 +12,8 @@ from navigation import evaluate, load
 
 WINDOWS = ('MyPVRChannels.xml', 'MyPVRGuide.xml', 'MyPVRRecordings.xml', 'MyPVRTimers.xml',
            'MyPVRSearch.xml')
-DIALOGS = ('DialogPVRInfo.xml', 'DialogPVRChannelsOSD.xml', 'DialogPVRChannelGuide.xml', 'DialogPVRGuideSearch.xml')
+DIALOGS = ('DialogPVRInfo.xml', 'DialogPVRChannelsOSD.xml', 'DialogPVRChannelGuide.xml', 'DialogPVRGuideSearch.xml',
+           'DialogPVRChannelManager.xml', 'DialogPVRGroupManager.xml')
 LIVE = 'VideoPlayer.Content(livetv)'
 
 
@@ -108,6 +109,31 @@ def test_guide_search_has_every_control_kodi_reads():
              'radiobutton': (10, 11, 19, 20, 22, 24, 27, 30, 31)}
     assert {i: c[str(i)].get('type') for ids in kinds.values() for i in ids} \
         == {i: kind for kind, ids in kinds.items() for i in ids}
+
+
+def test_managers_have_the_controls_kodi_reads():
+    """Without their files "Manage..." of a channel and the two entries of Kodi's settings did nothing."""
+    kinds = {'DialogPVRChannelManager.xml': {'list': (20,), 'radiobutton': (7, 12, 14), 'edit': (8,), 'button': (4, 5, 6, 9, 30, 31, 34, 35)},
+             'DialogPVRGroupManager.xml': {'list': (11, 12, 13), 'label': (21, 22), 'radiobutton': (25,), 'button': (26, 27, 28, 29, 34)}}
+    for name, wanted in kinds.items():
+        c = controls(name)
+        assert {i: c[str(i)].get('type') for ids in wanted.values() for i in ids} \
+            == {i: kind for kind, ids in wanted.items() for i in ids}, name
+
+
+@pytest.mark.parametrize('filled', [('11', '12'), ('11',), ('12',), ()])
+def test_group_manager_steps_past_an_empty_list(filled):
+    """A list without items takes no focus: Left and Right go to the next column that does."""
+    c = controls('DialogPVRGroupManager.xml')
+
+    def holds(cond):
+        for i in ('11', '12'):
+            cond = (cond or 'true').replace('Integer.IsGreater(Container({}).NumItems,0)'.format(i), str(i in filled).lower())
+        return evaluate(cond, {})
+    columns = ['13', *filled, '9000']
+    for tag, order in (('onright', columns), ('onleft', columns[::-1])):
+        for here, there in zip(order, order[1:]):
+            assert [a for cond, a in actions(c[here], tag) if holds(cond)] == [there], (tag, here)
 
 
 def test_live_buttons_of_the_osd():

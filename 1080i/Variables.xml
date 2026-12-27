@@ -1697,4 +1697,25 @@
         <value condition="Control.HasFocus(50)">focus</value>
         <value>state</value>
     </variable>
+    <!-- the channel manager: number and name, a * after a change that is not saved yet; a hidden
+         channel has the number 0 -->
+    <variable name="PvrManagerChannel">
+        <value condition="!String.IsEqual(ListItem.Property(ActiveChannel),true) + String.IsEqual(ListItem.Property(Changed),true)">$INFO[ListItem.Property(Name)] *</value>
+        <value condition="!String.IsEqual(ListItem.Property(ActiveChannel),true)">$INFO[ListItem.Property(Name)]</value>
+        <value condition="String.IsEqual(ListItem.Property(Changed),true)">$INFO[ListItem.Property(Number),,  ]$INFO[ListItem.Property(Name)] *</value>
+        <value>$INFO[ListItem.Property(Number),,  ]$INFO[ListItem.Property(Name)]</value>
+    </variable>
+    <!-- the managers of channels and groups are for TV or for radio, a button changes over -->
+    <variable name="PvrManagerTitle">
+        <value condition="String.IsEmpty(Window.Property(IsRadio))">$LOCALIZE[19199]: $LOCALIZE[19020]</value>
+        <value>$LOCALIZE[19199]: $LOCALIZE[19021]</value>
+    </variable>
+    <variable name="PvrManagerGroupsTitle">
+        <value condition="String.IsEmpty(Window.Property(IsRadio))">$LOCALIZE[19143]: $LOCALIZE[19020]</value>
+        <value>$LOCALIZE[19143]: $LOCALIZE[19021]</value>
+    </variable>
+    <variable name="PvrManagerOther">
+        <value condition="String.IsEmpty(Window.Property(IsRadio))">$LOCALIZE[19024]</value>
+        <value>$LOCALIZE[19023]</value>
+    </variable>
 </includes>

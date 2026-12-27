@@ -265,6 +265,9 @@ follows the cursor on every card. OK on a channel plays it, on a recording it op
 default select action), Info opens the page of either, OK on a timer the timers with the cursor on it, OK on the tab opens the channels in full. Those pages (channels, guide, recordings, timers) are windows of
 Kodi's own, tied together by one line of tabs that switch on focus; the two that do not are TV/radio
 (it would flip on every pass) and the group (it opens a dialog).
+Kodi's managers of channels and groups open from "Manage..." in a channel's menu. In the group manager
+OK moves a channel between the two lists, a + or - on the row says which way; none shows in a group of
+the PVR client, which Kodi does not change.
 
 Home, movies and shows each have their own spotlight, with its source and change interval. A page
 whose spotlight is off has no hero: its rows start at the top, Down from the menu goes into them, Up

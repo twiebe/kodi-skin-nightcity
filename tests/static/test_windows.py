@@ -34,10 +34,11 @@ def test_required_windows_exist():
 
 def test_no_unsupported_windows():
     """Music has its library (MyMusicNav.xml, docs/music-design.md), live TV its windows
-    (test_pvr.py); no pictures, games or music playlist windows, and of PVR no channel and
-    group manager, guide controls or radio text."""
+    (test_pvr.py); no pictures, games or music playlist windows, and of PVR no guide
+    controls or radio text."""
     pvr = {'MyPVRChannels.xml', 'MyPVRGuide.xml', 'MyPVRRecordings.xml', 'MyPVRTimers.xml', 'MyPVRSearch.xml',
-           'DialogPVRInfo.xml', 'DialogPVRChannelsOSD.xml', 'DialogPVRChannelGuide.xml', 'DialogPVRGuideSearch.xml'}
+           'DialogPVRInfo.xml', 'DialogPVRChannelsOSD.xml', 'DialogPVRChannelGuide.xml', 'DialogPVRGuideSearch.xml',
+           'DialogPVRChannelManager.xml', 'DialogPVRGroupManager.xml'}
     names = [p.name for p in (ROOT / '1080i').glob('*.xml')]
     bad = [n for n in names if n.startswith(('MyMusic', 'MyPVR', 'DialogPVR')) and n not in pvr | {'MyMusicNav.xml'}
            or n in ('MyPics.xml', 'MyGames.xml')]

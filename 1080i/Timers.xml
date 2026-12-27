@@ -212,6 +212,16 @@
         <onstart>SetProperty(nc.select.at6,$INFO[Container(6).CurrentItem],home)</onstart>
         <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_select_at),0)</stop>
     </timer>
+    <!-- The channel and the group manager start on their list, a frame after they opened: Kodi fills it
+         after the onload, and an empty list takes no focus (they start this) -->
+    <timer>
+        <name>nc_pvr_manager</name>
+        <description>Focus the list of the channel or group manager</description>
+        <start reset="true">false</start>
+        <onstart condition="Window.IsActive(pvrgroupmanager)">SetFocus(13)</onstart>
+        <onstart condition="Window.IsActive(pvrchannelmanager) + !Window.IsActive(pvrgroupmanager)">SetFocus(20)</onstart>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_pvr_manager),0)</stop>
+    </timer>
     <!-- Opens the context menu again after a dialog it led to (Includes_Dialogs.xml MenuReopen
          starts it): a TMDb title's info page has its own way to the menu (nc_info_more) -->
     <timer>

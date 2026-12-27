@@ -623,4 +623,136 @@
             </control>
         </definition>
     </include>
+    <!-- A list of the channel and the group manager (DialogPVRChannelManager.xml, DialogPVRGroupManager.xml):
+         a hidden channel is dim, one Kodi moves (its context menu) has the bar of a current value. On the
+         focused row the sign of what OK does: + adds the channel to the group, - takes it out.
+         The list reaches 10 past its rows for the glow (inset), so width is rowwidth + 20. -->
+    <include name="PvrManagerList">
+        <param name="id"/>
+        <param name="left"/>
+        <param name="top"/>
+        <param name="width"/>
+        <param name="rowwidth"/>
+        <param name="height"/>
+        <param name="textwidth"/>
+        <param name="inset" default="10"/>
+        <param name="label" default="$INFO[ListItem.Label]"/>
+        <param name="off" default="false"/>
+        <param name="sign" default="ui/spin_plus_focus.png"/>
+        <param name="signs" default="false"/>
+        <definition>
+            <control type="list" id="$PARAM[id]">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <scrolltime>200</scrolltime>
+                <onup>$PARAM[id]</onup>
+                <ondown>$PARAM[id]</ondown>
+                <nested/>
+                <itemlayout width="$PARAM[rowwidth]" height="52">
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <include content="PvrManagerCell">
+                            <param name="width" value="$PARAM[textwidth]"/>
+                            <param name="label" value="$PARAM[label]"/>
+                            <param name="color" value="text_dim"/>
+                            <param name="visible" value="![$PARAM[off]]"/>
+                        </include>
+                        <include content="PvrManagerCell">
+                            <param name="width" value="$PARAM[textwidth]"/>
+                            <param name="label" value="$PARAM[label]"/>
+                            <param name="color" value="text_mute"/>
+                            <param name="visible" value="$PARAM[off]"/>
+                        </include>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="$PARAM[rowwidth]" height="52">
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <control type="image">
+                            <left>-10</left>
+                            <right>-10</right>
+                            <top>-10</top>
+                            <height>72</height>
+                            <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
+                            <visible>Control.HasFocus($PARAM[id])</visible>
+                        </control>
+                        <control type="image">
+                            <left>6</left>
+                            <top>12</top>
+                            <width>3</width>
+                            <height>28</height>
+                            <texture colordiffuse="state">ui/white.png</texture>
+                            <visible>ListItem.IsSelected</visible>
+                        </control>
+                        <include content="PvrManagerCell">
+                            <param name="width" value="$PARAM[textwidth]"/>
+                            <param name="label" value="$PARAM[label]"/>
+                            <param name="color" value="focus_text"/>
+                            <param name="scroll" value="true"/>
+                            <param name="visible" value="Control.HasFocus($PARAM[id])"/>
+                        </include>
+                        <include content="PvrManagerCell">
+                            <param name="width" value="$PARAM[textwidth]"/>
+                            <param name="label" value="$PARAM[label]"/>
+                            <param name="color" value="text"/>
+                            <param name="visible" value="!Control.HasFocus($PARAM[id])"/>
+                        </include>
+                        <control type="image">
+                            <right>12</right>
+                            <top>9</top>
+                            <width>34</width>
+                            <height>34</height>
+                            <texture colordiffuse="focus_text">$PARAM[sign]</texture>
+                            <visible>Control.HasFocus($PARAM[id]) + $PARAM[signs]</visible>
+                        </control>
+                    </control>
+                </focusedlayout>
+            </control>
+        </definition>
+    </include>
+    <include name="PvrManagerCell">
+        <param name="width"/>
+        <param name="label"/>
+        <param name="color"/>
+        <param name="scroll" default="false"/>
+        <param name="visible"/>
+        <definition>
+            <control type="label">
+                <left>20</left>
+                <width>$PARAM[width]</width>
+                <height>52</height>
+                <aligny>center</aligny>
+                <font>font_small</font>
+                <textcolor>$PARAM[color]</textcolor>
+                <selectedcolor>$PARAM[color]</selectedcolor>
+                <scroll>$PARAM[scroll]</scroll>
+                <label>$PARAM[label]</label>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+    <!-- The heading over a column of the group manager; Kodi sets the text of two of them itself and
+         drops a label's [UPPERCASE], so the caps come from the font -->
+    <include name="PvrManagerHeading">
+        <param name="id" default="0"/>
+        <param name="left"/>
+        <param name="width"/>
+        <param name="label" default=""/>
+        <definition>
+            <control type="label" id="$PARAM[id]">
+                <left>$PARAM[left]</left>
+                <top>100</top>
+                <width>$PARAM[width]</width>
+                <height>34</height>
+                <aligny>center</aligny>
+                <font>font_caps_small_upper</font>
+                <textcolor>state_text</textcolor>
+                <label>$PARAM[label]</label>
+            </control>
+        </definition>
+    </include>
 </includes>

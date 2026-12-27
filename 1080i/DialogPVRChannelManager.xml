@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Channel manager (the settings of PVR, "Manage..." of a channel): show, rename and lock channels, the
+     way to the groups. Kodi ids: 20 channels, 7 active, 8 name, 9 logo, 12 guide, 14 locked, 30 groups,
+     31 new channel, 34 TV or radio, 35 logos anew, 4 OK, 5 apply, 6 cancel. Not here: 13, the source of
+     the guide, where Kodi knows one choice only. -->
+<window>
+    <depth>DepthDialog</depth>
+    <defaultcontrol always="true">9001</defaultcontrol>
+    <!-- then the list (Timers.xml) -->
+    <onload>Skin.TimerStart(nc_pvr_manager)</onload>
+    <controls>
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>1600</width>
+            <height>914</height>
+            <include>DialogFrame</include>
+            <include content="DialogHeading">
+                <param name="label" value="$VAR[PvrManagerTitle]"/>
+                <param name="width" value="1520"/>
+            </include>
+            <include content="PvrManagerList">
+                <param name="id" value="20"/>
+                <param name="left" value="30"/>
+                <param name="top" value="74"/>
+                <param name="width" value="720"/>
+                <param name="rowwidth" value="700"/>
+                <param name="height" value="696"/>
+                <param name="textwidth" value="660"/>
+                <param name="inset" value="10"/>
+                <param name="label" value="$VAR[PvrManagerChannel]"/>
+                <param name="off" value="!String.IsEqual(ListItem.Property(ActiveChannel),true)"/>
+                <onright>9001</onright>
+            </include>
+            <!-- the buttons under the rows close their round (DESIGN.md Navigation) -->
+            <control type="grouplist" id="9001">
+                <left>790</left>
+                <top>74</top>
+                <width>780</width>
+                <height>520</height>
+                <orientation>vertical</orientation>
+                <itemgap>-20</itemgap>
+                <onleft>20</onleft>
+                <onup>9002</onup>
+                <ondown>9002</ondown>
+                <control type="radiobutton" id="7">
+                    <width>780</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19074]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="edit" id="8">
+                    <width>780</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19201]</label>
+                </control>
+                <control type="button" id="9">
+                    <width>780</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19202]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="radiobutton" id="12">
+                    <width>780</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19206]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="radiobutton" id="14">
+                    <width>780</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19267]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="image">
+                    <width>780</width>
+                    <height>21</height>
+                    <texture colordiffuse="border_dim">ui/line_pad.png</texture>
+                </control>
+                <control type="button" id="30">
+                    <width>780</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19205]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="button" id="34">
+                    <width>780</width>
+                    <include>SettingsRowLook</include>
+                    <label>$VAR[PvrManagerOther]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="button" id="31">
+                    <width>780</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19204]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="button" id="35">
+                    <width>780</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19041]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+            </control>
+            <control type="group">
+                <left>820</left>
+                <top>620</top>
+                <visible>Integer.IsGreater(Container(20).NumItems,0)</visible>
+                <control type="image">
+                    <width>200</width>
+                    <height>125</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$INFO[Container(20).ListItem.Property(Icon)]</texture>
+                </control>
+                <control type="label">
+                    <left>240</left>
+                    <top>18</top>
+                    <width>480</width>
+                    <height>48</height>
+                    <font>font_body</font>
+                    <textcolor>text</textcolor>
+                    <label>$INFO[Container(20).ListItem.Property(Name)]</label>
+                </control>
+                <control type="label">
+                    <left>240</left>
+                    <top>62</top>
+                    <width>480</width>
+                    <height>40</height>
+                    <font>font_small</font>
+                    <textcolor>text_mute</textcolor>
+                    <label>$INFO[Container(20).ListItem.Property(ClientName)]</label>
+                </control>
+            </control>
+            <control type="group">
+                <top>820</top>
+                <control type="grouplist" id="9002">
+                    <left>30</left>
+                    <top>-10</top>
+                    <width>1540</width>
+                    <height>74</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>4</itemgap>
+                    <align>right</align>
+                    <onup>35</onup>
+                    <ondown condition="Integer.IsGreater(Container(20).NumItems,0)">7</ondown>
+                    <ondown condition="!Integer.IsGreater(Container(20).NumItems,0)">30</ondown>
+                    <include content="Button">
+                        <param name="id" value="4"/>
+                        <param name="label" value="$LOCALIZE[186]"/>
+                        <param name="width" value="260"/>
+                    </include>
+                    <include content="Button">
+                        <param name="id" value="5"/>
+                        <param name="label" value="$LOCALIZE[14070]"/>
+                        <param name="width" value="460"/>
+                    </include>
+                    <include content="Button">
+                        <param name="id" value="6"/>
+                        <param name="label" value="$LOCALIZE[222]"/>
+                        <param name="width" value="260"/>
+                    </include>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>
