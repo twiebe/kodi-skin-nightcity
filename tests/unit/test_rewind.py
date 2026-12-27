@@ -166,6 +166,7 @@ class FakeCtl:
 BLANK = {'end': None, 'before': None, 'shown': None, 'expected': None, 'set_at': 0.0, 'matched': False, 'checked': 0.0, 'path': '',
          'seen': None, 'seen_at': 0.0}
 LATER = {'path': '', 'index': None, 'left': None}
+WAIT = {'told': None, 'landed': None, 'clock': None, 'origin': None, 'target': None, 'undoing': False}
 
 
 @pytest.fixture(autouse=True)
@@ -173,9 +174,11 @@ def rewind_state(monkeypatch):
     monkeypatch.setattr(nightcity, '_language_name', names)
     nightcity.REWIND.update(BLANK)
     nightcity.REWIND_LATER.update(LATER)
+    nightcity.REWIND_WAIT.update(WAIT)
     yield
     nightcity.REWIND.update(BLANK)
     nightcity.REWIND_LATER.update(LATER)
+    nightcity.REWIND_WAIT.update(WAIT)
 
 
 def test_a_short_jump_back_shows_the_full_stream_until_past_its_start():
@@ -784,3 +787,113 @@ def test_a_late_check_while_playing_is_no_jump():
     nightcity.rewind_tick(10.0, 134.0, ctl)
     nightcity.rewind_tick(11.5, 135.5, ctl)
     assert ctl.calls == [('stream', 3), ('show', True), ('show', False)]
+
+
+# CoreELEC's Kodi (p3i T5a) seeks to its clock on a stream switch, and until a seek landed the clock has
+# the time from before: a switch sent with Kodi's report of the seek took the video back.
+
+def _watch(ctl, *steps):
+    """rewind_watch at each (now, play time); the calls after each."""
+    return [(nightcity.rewind_watch(now, playtime, ctl), list(ctl.calls))[1] for now, playtime in steps]
+
+
+def test_the_switch_waits_until_the_jump_landed():
+    ctl = FakeCtl()
+    nightcity.rewind_wait(_seek(100000, -30000), 0, False)
+    assert ctl.calls == [] and nightcity.rewind_waits()
+    # the clock from before the jump, however long; landed on a key frame before the target; settled
+    assert _watch(ctl, (0.1, 130.0), (4.0, 130.1), (4.1, 96.0), (5.0, 96.9), (5.2, 97.1)) == [
+        [], [], [], [], [('stream', 3)]]
+    assert not nightcity.rewind_waits() and nightcity.REWIND['end'] == 135.0
+    _watch(ctl, (6.0, 98.0), (45.0, 135.1))
+    assert ctl.shows() == (1, True)
+
+
+@pytest.mark.parametrize('second, landed, end', [
+    ((90000, -10000), False, 135.0),  # back, back again before the first landed
+    ((91000, -10000), True, 135.0),   # ... and after it
+    ((110000, 10000), False, 135.0),  # back, forward a little
+])
+def test_jumps_in_quick_succession_are_one(second, landed, end):
+    ctl = FakeCtl()
+    nightcity.rewind_wait(_seek(100000, -30000), 0, False)
+    now = 0.1
+    if landed:
+        _watch(ctl, (now, 100.0), (0.8, 100.7))
+        now = 1.2
+    nightcity.rewind_wait(_seek(*second), now, False)
+    _watch(ctl, (now + 0.1, second[0] / 1000), (now + 0.9, second[0] / 1000 + 0.8))
+    assert ctl.calls == []
+    _watch(ctl, (now + 1.2, second[0] / 1000 + 1.1))
+    assert ctl.calls == [('stream', 3)] and nightcity.REWIND['end'] == end
+
+
+def test_forward_and_a_little_back_runs_to_where_it_came_from():
+    ctl = FakeCtl()
+    nightcity.rewind_wait(_seek(160000, 60000), 0, False)
+    nightcity.rewind_wait(_seek(150000, -10000), 0.3, False)
+    _watch(ctl, (0.5, 100.5), (2.0, 150.0), (3.1, 151.1))
+    assert ctl.calls == [('stream', 3)] and nightcity.REWIND['end'] == 165.0
+
+
+def test_a_run_is_not_ended_while_a_jump_waits():
+    """Forward past the end: the play time alone would end it before the video settled."""
+    ctl = FakeCtl()
+    nightcity.rewind_seek(_seek(100000, -30000), 0, False, ctl)
+    nightcity.rewind_wait(_seek(200000, 95000), 5, False)
+    assert _watch(ctl, (5.1, 105.0), (5.3, 200.0), (6.0, 200.7), (6.4, 201.1)) == [
+        [('stream', 3)]] * 3 + [[('stream', 3), ('stream', 1)]]
+    assert not nightcity.rewind_active()
+
+
+def test_a_waiting_stream_goes_back_after_the_landing():
+    nightcity.REWIND_LATER.update(path='/movies/clip.mkv', index=1, left=3)
+    ctl = FakeCtl(3, False)
+    nightcity.rewind_wait(_seek(200000, 60000), 0, False)
+    assert _watch(ctl, (0.1, 140.0), (0.5, 200.0), (1.6, 201.1)) == [[], [], [('stream', 1)]]
+
+
+def test_a_seek_that_never_lands_changes_nothing():
+    ctl = FakeCtl()
+    nightcity.rewind_wait(_seek(100000, -30000), 0, False)
+    _watch(ctl, (1, 130.0), (61, 131.0))
+    assert ctl.calls == [] and not nightcity.rewind_waits() and not nightcity.rewind_active()
+
+
+def test_a_stop_drops_the_waiting_jump(stash_io):
+    class Home:
+        def clearProperty(self, key):
+            pass
+
+    nightcity.rewind_wait(_seek(100000, -30000), 0, False)
+    nightcity.rewind_watch(0.1, None, FakeCtl())
+    assert nightcity.rewind_waits()
+    nightcity.player_notice(Home(), 'Player.OnStop')
+    assert not nightcity.rewind_waits()
+
+
+def test_undo_drops_the_waiting_jump(monkeypatch):
+    import types
+
+    class Home:
+        props = {'nc.undo.time': '130.000'}
+
+        def getProperty(self, key):
+            return self.props.get(key, '')
+
+        def clearProperty(self, key):
+            self.props.pop(key, None)
+
+    fake = types.SimpleNamespace(LOGINFO=1, log=lambda *a: None, Player=lambda: types.SimpleNamespace(seekTime=lambda t: None))
+    monkeypatch.setitem(sys.modules, 'xbmc', fake)
+    monkeypatch.setattr(nightcity, '_home', Home)
+    nightcity.rewind_wait(_seek(100000, -30000), 0, False)
+    nightcity.seek_undo()
+    assert not nightcity.rewind_waits()
+
+
+def test_a_seek_without_times_waits_only_for_the_settling():
+    nightcity.REWIND_LATER.update(path='/movies/clip.mkv', index=1, left=3)
+    ctl = FakeCtl(3, False)
+    nightcity.rewind_wait(None, 0, False)
+    assert _watch(ctl, (0.1, 50.0), (1.2, 51.0)) == [[], [('stream', 1)]]
