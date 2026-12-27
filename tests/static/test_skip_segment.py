@@ -33,8 +33,16 @@ def test_button_is_a_modal_dialog_kodi_opens_by_its_condition():
     assert (root.get('type'), root.get('id'), root.get('modality')) == ('dialog', '1155', 'modal')
     assert root.findtext('defaultcontrol') == '1156'
     visible = root.findtext('visible')
-    for condition in ('Window.IsActive(fullscreenvideo)', '!Window.IsActive(videoosd)', '$EXP[SegmentSkip]'):
-        assert condition in visible, condition
+    assert visible == '$EXP[PlayerPrompts] + $EXP[SegmentSkip]'
+
+
+def test_button_and_prompt_come_up_over_the_bare_player_screen_alone():
+    """Kodi opens no window under a modal dialog: one that came up between the click on a person and
+    TMDb Helper's first page kept that page from opening."""
+    assert set(_expressions()['PlayerPrompts'].split(' + ')) == {
+        'Window.IsActive(fullscreenvideo)', '!Window.IsActive(videoosd)', '!Window.IsActive(movieinformation)',
+        'String.IsEmpty(Window(Home).Property(nc.osd.dim))', 'String.IsEmpty(Window(Home).Property(nc.chain.claim))',
+        'String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))'}
 
 
 def test_button_shows_for_the_first_10_s_of_each_segment():

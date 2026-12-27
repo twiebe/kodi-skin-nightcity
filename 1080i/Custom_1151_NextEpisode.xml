@@ -10,7 +10,7 @@
      playlist at once, while this file plays on until the next one opened, with its time and
      length meanwhile. Left and Right seek. The countdown is the time left, never below 0. -->
 <window type="dialog" id="1151" modality="modal">
-    <visible>Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) + !String.IsEmpty(Window(Home).Property(nc.seg.outro.start)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.outro.start)) + Player.HasDuration + Integer.IsGreater(Player.TimeRemaining(secs),0) + String.IsEmpty(Window(Home).Property(nc.seg.done))</visible>
+    <visible>$EXP[PlayerPrompts] + VideoPlayer.Content(episodes) + Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) + !String.IsEmpty(Window(Home).Property(nc.seg.outro.start)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.outro.start)) + Player.HasDuration + Integer.IsGreater(Player.TimeRemaining(secs),0) + String.IsEmpty(Window(Home).Property(nc.seg.done))</visible>
     <defaultcontrol always="true">1152</defaultcontrol>
     <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
     <animation effect="fade" start="100" end="0" time="200">WindowClose</animation>

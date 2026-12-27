@@ -10,7 +10,8 @@
          manager, which pushes `origin` (the page the click came from) first so Back returns to
          it. nc.chain.claim stops a second click from starting a second interpreter before the
          first one has set TMDbHelper.Instance (two interpreters starting at once crash Kodi);
-         the nc_chain_claim timer clears it. -->
+         the nc_chain_claim timer clears it. No cover over a playing video: it would hide Home when
+         the video stops before the first page is up. -->
     <include name="ChainClick">
         <param name="type"/>
         <param name="id"/>
@@ -20,7 +21,7 @@
             <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + $PARAM[condition]">SetProperty(TMDbHelper.Path.To.Add,plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=$PARAM[type]&amp;tmdb_id=$PARAM[id],home)</onclick>
             <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim)) + $PARAM[condition]">RunScript(plugin.video.themoviedb.helper,add_tmdb=$PARAM[id],tmdb_type=$PARAM[type],call_auto=1190$PARAM[origin])</onclick>
             <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim)) + $PARAM[condition]">SetProperty(nc.chain.claim,1,home)</onclick>
-            <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim)) + $PARAM[condition]">SetProperty(nc.chain.cover,1,home)</onclick>
+            <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.claim)) + !Player.HasVideo + $PARAM[condition]">SetProperty(nc.chain.cover,1,home)</onclick>
         </definition>
     </include>
 

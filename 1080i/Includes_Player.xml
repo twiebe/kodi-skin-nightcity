@@ -34,6 +34,12 @@
     <!-- the seek bubble shows (SeekBubbles); the info key's line stands in its lane and gives way
          (DialogFullScreenInfo.xml) -->
     <expression name="SeekBubbleShown">Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</expression>
+    <!-- the skip button and the next episode prompt may come up: over the player screen alone.
+         Not from the click on a person until TMDb Helper's pages are closed again: the player
+         screen is bare until the first page opens, and Kodi opens no window under a modal
+         dialog. A button up in that gap kept the pages from opening; TMDb Helper waited 30 s for
+         its window, the video dimmed and Home covered meanwhile -->
+    <expression name="PlayerPrompts">Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + !Window.IsActive(movieinformation) + String.IsEmpty(Window(Home).Property(nc.osd.dim)) + String.IsEmpty(Window(Home).Property(nc.chain.claim)) + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))</expression>
     <expression name="SegmentInIntro">!String.IsEmpty(Window(Home).Property(nc.seg.intro.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.intro.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.intro.end))</expression>
     <expression name="SegmentInRecap">!String.IsEmpty(Window(Home).Property(nc.seg.recap.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.recap.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.recap.end))</expression>
     <expression name="SegmentInPreview">!String.IsEmpty(Window(Home).Property(nc.seg.preview.end)) + Integer.IsGreaterOrEqual(Player.Time(secs),Window(Home).Property(nc.seg.preview.start)) + Integer.IsLess(Player.Time(secs),Window(Home).Property(nc.seg.preview.end))</expression>
