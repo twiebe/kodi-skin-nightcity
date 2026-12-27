@@ -341,18 +341,6 @@ def icon_quit_app():
     return _icon_done(big)
 
 
-def icon_tv():
-    """A television: a screen, two feet."""
-    big, d = _icon_canvas()
-    s, w = SCALE, round(ICON_STROKE * SCALE)
-    left, top, right, bottom = 9 * s, 13 * s, 55 * s, 45 * s
-    for a, b in (((left, top), (right, top)), ((right, top), (right, bottom)),
-                 ((right, bottom), (left, bottom)), ((left, bottom), (left, top)),
-                 ((22 * s, 53 * s), (42 * s, 53 * s))):
-        _round_line(d, a, b, w)
-    return _icon_done(big)
-
-
 # --- video calibration (SettingsScreenCalibration.xml): white, coloured in the skin
 
 def _supersampled(width, height, draw_fn):
@@ -464,7 +452,6 @@ def main():
     icon_suspend().save(UI / 'qm_standby.png')
     icon_restart_app().save(UI / 'qm_restartapp.png')
     icon_quit_app().save(UI / 'qm_quit.png')
-    icon_tv().save(UI / 'qm_tv.png')
     cal_corner().save(UI / 'cal_tl.png')
     cal_corner(flip=True).save(UI / 'cal_br.png')
     cal_ratio().save(UI / 'cal_ratio.png')

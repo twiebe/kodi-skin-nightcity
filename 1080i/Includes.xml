@@ -16,4 +16,5 @@
     <include file="Includes_Music.xml"/>
     <include file="Includes_MusicVideos.xml"/>
     <include file="Includes_Pvr.xml"/>
+    <include file="Includes_Tv.xml"/>
 </includes>

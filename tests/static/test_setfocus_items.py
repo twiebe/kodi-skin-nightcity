@@ -5,7 +5,7 @@ GUI_MSG_SETFOCUS falls back to the control itself), and the focus is lost: no ke
 So every action that sets the focus on a position of a container holds on its items
 (`Integer.IsGreater(Container(id).NumItems,0)` in its condition), or a later action of the same
 kind moves the focus on in any case (the tour's pages before its button), or the container's
-items are fixed (static content, the focused item and those before it without visible conditions). Where the condition fails nothing
+items are fixed (static content without visible conditions). Where the condition fails nothing
 runs and the focus stays where it is (the buttons under an empty list)."""
 import re
 
@@ -15,16 +15,16 @@ from conftest import window_files
 from navigation import load
 
 CONTAINERS = {'list', 'panel', 'wraplist', 'fixedlist'}
-SETFOCUS = re.compile(r'SetFocus\((\d+),(\d*)')
+SETFOCUS = re.compile(r'SetFocus\((\d+),')
 FOCUS_MOVE = re.compile(r'(\d+|SetFocus\(\d+\))$')
 
 
-def _fixed(container, position):
+def _fixed(container):
     content = container.find('content')
     if content is None or (content.text or '').strip():
         return False
     items = content.findall('item')
-    return bool(items) and position and all(i.find('visible') is None for i in items[:int(position) + 1])
+    return bool(items) and all(i.find('visible') is None for i in items)
 
 
 def _unguarded(name):
@@ -43,7 +43,7 @@ def _unguarded(name):
             if any(b.tag == act.tag and not b.get('condition') and FOCUS_MOVE.match(b.text.strip())
                    for b in kinds[i + 1:]):
                 continue
-            if _fixed(containers[cid], m.group(2)):
+            if _fixed(containers[cid]):
                 continue
             found.append((el.get('id') or el.tag, act.tag, act.text.strip()))
     return found

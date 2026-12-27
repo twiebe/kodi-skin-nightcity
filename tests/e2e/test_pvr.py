@@ -44,19 +44,21 @@ def channels():
 
 
 @pytest.fixture
-def tv(channels, home):
-    """The channel list, opened as a user does: quick menu, the last link."""
-    builtin('ActivateWindow(1170)')
-    wait_for('Window.IsActive(1170)')
-    builtin('SetFocus(1230,0,absolute)')
-    wait_for('Control.HasFocus(1230)')
-    action('left')  # wraps to the last link
-    action('select')
-    wait_for('Window.IsActive(tvchannels) + Control.HasFocus(50) + Integer.IsGreater(Container(50).NumItems,10)')
-    builtin('SetFocus(50,0,absolute)')
+def tv_page(channels, home):
+    """The TV page of Home, its tab focused."""
+    builtin('SetFocus(9130)')
+    wait_for('Control.HasFocus(9130) + Control.IsVisible(8850) + Integer.IsGreater(Container(8822).NumItems,10)', timeout=15)
     yield
     for player in rpc('Player.GetActivePlayers'):
         rpc('Player.Stop', {'playerid': player['playerid']})
+
+
+@pytest.fixture
+def tv(tv_page):
+    """The channel list, opened as a user does: the TV page of Home, OK on its tab."""
+    action('select')
+    wait_for('Window.IsActive(tvchannels) + Control.HasFocus(50) + Integer.IsGreater(Container(50).NumItems,10)')
+    builtin('SetFocus(50,0,absolute)')
 
 
 def play():
@@ -90,6 +92,43 @@ def tab(window):
     to_tab(window)
     action('down')
     wait_for('Window.IsActive({}) + Control.HasFocus(50)'.format(window))
+
+
+def test_home_page_goes_down_and_plays_a_channel(tv_page):
+    action('down')
+    wait_for('Control.HasFocus(8852)')
+    action('down')
+    wait_for('ControlGroup(8810).HasFocus')
+    builtin('SetFocus(8822,1,absolute)')
+    wait_for('Control.HasFocus(8822) + String.IsEqual(ListItem.ChannelName,Kdev Two) + Control.IsVisible(8807)')
+    action('select')
+    wait_for(LIVE + ' + String.IsEqual({},Kdev Two)'.format(CHANNEL), timeout=15)
+    # it is the one watched last now: the hero's, and its button plays it again
+    action('stop')
+    wait_for('!Player.HasMedia + Window.IsActive(home)', timeout=15)
+    wait_for('String.IsEqual(Container(8800).ListItem.ChannelName,Kdev Two)', timeout=15)
+    builtin('SetFocus(8852)')
+    action('select')
+    wait_for(LIVE + ' + String.IsEqual({},Kdev Two)'.format(CHANNEL), timeout=15)
+
+
+def test_home_page_opens_a_recording(tv_page):
+    """OK does what Kodi's default select action says, its page out of the box; play has the focus."""
+    builtin('SetFocus(8823)')
+    wait_for('Control.HasFocus(8823)')
+    action('select')
+    wait_for('Window.IsActive(pvrrecordinginfo) + Control.HasFocus(8)')
+    action('select')
+    wait_for('Player.HasVideo + PVR.IsPlayingRecording', timeout=15)
+
+
+@pytest.mark.parametrize('button, window', [('8853', 'tvguide'), ('8854', 'tvrecordings')])
+def test_home_page_opens_the_pages(tv_page, button, window):
+    builtin('SetFocus({})'.format(button))
+    action('select')
+    wait_for('Window.IsActive({})'.format(window))
+    action('back')
+    wait_for('Window.IsActive(home) + Control.HasFocus({})'.format(button))
 
 
 def test_channel_list_shows_what_is_on(tv):

@@ -19,7 +19,8 @@ HIGHEST = 0.864  # em above it: an Arabic alef with hamza
 # text scrolls; the system info, which never fills its box
 OTHERS = {('Custom_1120_Onboarding.xml', '520'), ('Custom_1180_News.xml', '666'), ('Custom_1181_Update.xml', '90'),
           ('Includes_Onboarding.xml', '64'), ('Includes_Settings.xml', '120'), ('DialogConfirm.xml', '190'),
-          ('Includes_Home.xml', '268'), ('SettingsSystemInfo.xml', '800')}
+          ('Includes_Home.xml', '268'), ('SettingsSystemInfo.xml', '800'),
+          ('Includes_Tv.xml', '$PARAM[height]')}  # a channel's name, centred
 
 
 def metrics(name, cache={}):

@@ -251,6 +251,15 @@ when the music library knows the artist by name, so the service picks the artist
 fanart.jpg next to the newest video, that video's fanart, its thumb, and the artist's own photo
 last.
 
+The TV page (only with a PVR client) is built like the Music videos page: the hero is the channel
+watched last with what is on there now, its buttons play it and open the guide and the recordings.
+Its rows are fixed: the channels watched last, the first 30 channels, recordings, timers. A channel's
+card is its logo, for that is how a channel is found; the programme's picture is in the hero, which
+follows the cursor on every card. OK on a channel plays it, on a recording it opens its page (Kodi's
+default select action), Info opens the page of either, OK on the tab opens the channels in full. Those pages (channels, guide, recordings, timers) are windows of
+Kodi's own, tied together by one line of tabs that switch on focus; the two that do not are TV/radio
+(it would flip on every pass) and the group (it opens a dialog).
+
 Home, movies and shows each have their own spotlight, with its source and change interval. A page
 whose spotlight is off has no hero: its rows start at the top, Down from the menu goes into them, Up
 from the first row back to the menu. A spotlight with nothing to show (no movies or no shows in the

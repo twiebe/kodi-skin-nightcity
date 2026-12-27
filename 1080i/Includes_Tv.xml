@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Live TV on Home: the TV page, shown only with a PVR client. The hero is the channel watched
+     last with what is on there now, or what the cursor is on; the rows are the channels watched
+     last, the channels, the recordings and the timers, each hidden while it has nothing. The
+     guide's grid works in Kodi's own window only, so the channels, guide, recordings and timers
+     in full are the MyPVR*.xml pages (Includes_Pvr.xml): OK on the tab and the hero's buttons. -->
+<includes>
+    <expression name="TvFollows">ControlGroup(8810).HasFocus()</expression>
+
+    <!-- 8800: the hero's channel, the one watched last, else the first of all. Loaded with a PVR
+         client only: a hidden list loads nothing. Kodi takes two lists that load the same path at the
+         same time for one, sort order and limit of the second are lost: list= keeps the paths
+         apart, Kodi ignores it. -->
+    <include name="TvLoaders">
+        <control type="group">
+            <visible>System.HasPVRAddon</visible>
+            <control type="list" id="8800">
+                <left>-3000</left>
+                <top>0</top>
+                <width>10</width>
+                <height>10</height>
+                <itemlayout width="1" height="1"/>
+                <focusedlayout width="1" height="1"/>
+                <content target="videos" sortby="lastplayed" sortorder="descending" limit="1">pvr://channels/tv/*?view=lastplayed&amp;list=hero</content>
+                <content target="videos" limit="1">pvr://channels/tv/*?list=hero</content>
+            </control>
+            <include content="WidgetLoader">
+                <param name="id" value="8831"/>
+                <param name="content1" value="pvr://channels/tv/*?view=lastplayed&amp;list=loader"/>
+            </include>
+            <include content="WidgetLoader">
+                <param name="id" value="8832"/>
+                <param name="content1" value="pvr://channels/tv/*?list=loader"/>
+            </include>
+            <include content="WidgetLoader">
+                <param name="id" value="8833"/>
+                <param name="content1" value="pvr://recordings/tv/active?view=flat&amp;list=loader"/>
+            </include>
+            <include content="WidgetLoader">
+                <param name="id" value="8834"/>
+                <param name="content1" value="pvr://timers/tv/timers/?view=hidedisabled&amp;list=loader"/>
+            </include>
+            <!-- the rows that show, for their numbers -->
+            <control type="list" id="8890">
+                <left>-3000</left>
+                <top>0</top>
+                <width>10</width>
+                <height>10</height>
+                <itemlayout width="1" height="1"/>
+                <focusedlayout width="1" height="1"/>
+                <content>
+                    <item>
+                        <label>slot1</label>
+                        <onclick>noop</onclick>
+                        <visible>Control.IsVisible(8811)</visible>
+                    </item>
+                    <item>
+                        <label>slot2</label>
+                        <onclick>noop</onclick>
+                        <visible>Control.IsVisible(8812)</visible>
+                    </item>
+                    <item>
+                        <label>slot3</label>
+                        <onclick>noop</onclick>
+                        <visible>Control.IsVisible(8813)</visible>
+                    </item>
+                    <item>
+                        <label>slot4</label>
+                        <onclick>noop</onclick>
+                        <visible>Control.IsVisible(8814)</visible>
+                    </item>
+                </content>
+            </control>
+        </control>
+    </include>
+
+    <include name="TvRows">
+        <include content="RowBox">
+            <param name="id" value="8821"/>
+            <param name="group" value="8811"/>
+            <param name="label" value="$LOCALIZE[568]"/>
+            <param name="header" value="NumberedRowHeader"/>
+            <param name="num" value="$VAR[RowNumber_tv_1]"/>
+            <param name="content1" value="pvr://channels/tv/*?view=lastplayed"/>
+            <param name="sortby" value="lastplayed"/>
+            <param name="sortorder" value="descending"/>
+            <param name="limit" value="15"/>
+            <param name="loader" value="8831"/>
+            <param name="up" value="8850"/>
+            <param name="down" value="8812"/>
+            <param name="card" value="TvChannelCard"/>
+            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+            <param name="click" value="ProviderClick"/>
+        </include>
+        <include content="RowBox">
+            <param name="id" value="8822"/>
+            <param name="group" value="8812"/>
+            <param name="label" value="$LOCALIZE[19019]"/>
+            <param name="header" value="NumberedRowHeader"/>
+            <param name="num" value="$VAR[RowNumber_tv_2]"/>
+            <param name="content1" value="pvr://channels/tv/*"/>
+            <param name="sortby" value=""/>
+            <param name="sortorder" value=""/>
+            <param name="limit" value="30"/>
+            <param name="loader" value="8832"/>
+            <param name="up" value="8811"/>
+            <param name="down" value="8813"/>
+            <param name="card" value="TvChannelCard"/>
+            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+            <param name="click" value="ProviderClick"/>
+        </include>
+        <include content="RowBox">
+            <param name="id" value="8823"/>
+            <param name="group" value="8813"/>
+            <param name="label" value="$LOCALIZE[19017]"/>
+            <param name="header" value="NumberedRowHeader"/>
+            <param name="num" value="$VAR[RowNumber_tv_3]"/>
+            <param name="content1" value="pvr://recordings/tv/active?view=flat"/>
+            <param name="sortby" value="date"/>
+            <param name="sortorder" value="descending"/>
+            <param name="limit" value="15"/>
+            <param name="loader" value="8833"/>
+            <param name="up" value="8812"/>
+            <param name="down" value="8814"/>
+            <param name="card" value="TvRecordingCard"/>
+            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+            <param name="click" value="ProviderClick"/>
+        </include>
+        <include content="RowBox">
+            <param name="id" value="8824"/>
+            <param name="group" value="8814"/>
+            <param name="label" value="$LOCALIZE[19040]"/>
+            <param name="header" value="NumberedRowHeader"/>
+            <param name="num" value="$VAR[RowNumber_tv_4]"/>
+            <param name="content1" value="pvr://timers/tv/timers/?view=hidedisabled"/>
+            <param name="sortby" value="date"/>
+            <param name="sortorder" value="ascending"/>
+            <param name="limit" value="15"/>
+            <param name="loader" value="8834"/>
+            <param name="up" value="8813"/>
+            <param name="down" value="noop"/>
+            <param name="card" value="TvRecordingCard"/>
+            <param name="itemwidth" value="LookRowLandscapeItemWidth"/>
+            <param name="click" value="TvTimerClick"/>
+        </include>
+    </include>
+
+    <!-- Kodi would try to play a timer: its page has everything to do with it -->
+    <include name="TvTimerClick">
+        <onclick>ActivateWindow(TVTimers)</onclick>
+    </include>
+
+    <!-- On the plate of a card: the logo as it is, never cropped; without one the name.
+         Kodi gives every channel an icon, one without a logo has its name for a path: no slash -->
+    <include name="TvLogo">
+        <param name="image"/>
+        <param name="name"/>
+        <param name="item" default="ListItem"/>
+        <param name="left" default="100"/>
+        <param name="top" default="50"/>
+        <param name="width" default="200"/>
+        <param name="height" default="125"/>
+        <param name="visible" default="true"/>
+        <definition>
+            <control type="image">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <aspectratio>keep</aspectratio>
+                <texture>$PARAM[image]</texture>
+                <visible>$PARAM[visible]</visible>
+            </control>
+            <control type="textbox">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>font_label</font>
+                <textcolor>text_dim</textcolor>
+                <label>$PARAM[name]</label>
+                <visible>[$PARAM[visible]] + !String.Contains($PARAM[item].Art(icon),%2f)</visible>
+            </control>
+        </definition>
+    </include>
+
+    <include name="TvCardText">
+        <param name="title"/>
+        <param name="sub"/>
+        <definition>
+            <control type="label">
+                <top>236</top>
+                <width>400</width>
+                <height>32</height>
+                <font>font_small</font>
+                <textcolor>text_dim</textcolor>
+                <selectedcolor>text_dim</selectedcolor>
+                <label>$PARAM[title]</label>
+            </control>
+            <control type="label">
+                <top>268</top>
+                <width>400</width>
+                <height>28</height>
+                <font>font_tiny</font>
+                <textcolor>text_mute</textcolor>
+                <selectedcolor>text_mute</selectedcolor>
+                <label>$PARAM[sub]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- A channel is found by its logo: that is its card, the programme's picture is in the hero.
+         The line is how far the programme is. -->
+    <include name="TvChannelCard">
+        <param name="image"/>
+        <param name="noart" default="false"/>
+        <param name="dim" default="false"/>
+        <param name="focused" default="false"/>
+        <definition>
+            <include content="CutCard">
+                <param name="width" value="400"/>
+                <param name="height" value="225"/>
+                <param name="mask" value="ui/mask_400x225.png"/>
+                <param name="glowwidth" value="448"/>
+                <param name="glowheight" value="273"/>
+                <param name="image" value=""/>
+                <param name="dim" value="$PARAM[dim]"/>
+                <param name="focused" value="$PARAM[focused]"/>
+                <include content="TvLogo">
+                    <param name="image" value="$INFO[ListItem.Art(icon)]"/>
+                    <param name="name" value="$INFO[ListItem.ChannelName]"/>
+                </include>
+                <include content="PvrProgress">
+                    <param name="left" value="12"/>
+                    <param name="top" value="209"/>
+                    <param name="width" value="376"/>
+                    <param name="color" value="accent"/>
+                </include>
+                <include content="TvCardText">
+                    <param name="title" value="$VAR[PvrNowTitle]"/>
+                    <param name="sub" value="$INFO[ListItem.ChannelName]"/>
+                </include>
+            </include>
+        </definition>
+    </include>
+
+    <!-- A recording or a timer: the picture of what it is, else the channel's logo -->
+    <include name="TvRecordingCard">
+        <param name="image"/>
+        <param name="noart" default="false"/>
+        <param name="dim" default="false"/>
+        <param name="focused" default="false"/>
+        <definition>
+            <include content="CutCard">
+                <param name="width" value="400"/>
+                <param name="height" value="225"/>
+                <param name="mask" value="ui/mask_400x225.png"/>
+                <param name="glowwidth" value="448"/>
+                <param name="glowheight" value="273"/>
+                <param name="image" value="$VAR[TvCardImage]"/>
+                <param name="dim" value="$PARAM[dim]"/>
+                <param name="focused" value="$PARAM[focused]"/>
+                <include content="TvLogo">
+                    <param name="image" value="$INFO[ListItem.Art(icon)]"/>
+                    <param name="name" value="$VAR[PvrInfoTitle]"/>
+                    <param name="visible" value="String.IsEmpty(ListItem.EpgEventIcon) + [String.IsEmpty(ListItem.Art(thumb)) | String.IsEqual(ListItem.Art(thumb),ListItem.Art(icon))]"/>
+                </include>
+                <include content="ProgressLine">
+                    <param name="left" value="12"/>
+                    <param name="top" value="209"/>
+                    <param name="width" value="376"/>
+                    <param name="info" value="ListItem.PercentPlayed"/>
+                    <param name="visible" value="Integer.IsGreater(ListItem.PercentPlayed,0)"/>
+                </include>
+                <include content="TvCardText">
+                    <param name="title" value="$VAR[PvrInfoTitle]"/>
+                    <param name="sub" value="$INFO[ListItem.Date]$INFO[ListItem.ChannelName, · ]"/>
+                </include>
+            </include>
+        </definition>
+    </include>
+
+    <!-- What the hero shows, on the grid of the Music videos page: the picture on the left (else the
+         logo), channel and times in the kicker, the title, how far it is, the plot -->
+    <include name="TvHeroBody">
+        <param name="item"/>
+        <param name="image"/>
+        <param name="logo"/>
+        <param name="name"/>
+        <param name="kicker"/>
+        <param name="title"/>
+        <param name="sub"/>
+        <param name="titleid"/>
+        <definition>
+            <control type="group">
+                <left>64</left>
+                <top>126</top>
+                <include content="CutCard">
+                    <param name="width" value="773"/>
+                    <param name="height" value="435"/>
+                    <param name="mask" value="ui/mask_773x435.png"/>
+                    <param name="glowwidth" value="821"/>
+                    <param name="glowheight" value="483"/>
+                    <param name="image" value="$PARAM[image]"/>
+                    <param name="fadetime" value="400"/>
+                </include>
+                <include content="TvLogo">
+                    <param name="image" value="$PARAM[logo]"/>
+                    <param name="name" value="$PARAM[name]"/>
+                    <param name="item" value="$PARAM[item]"/>
+                    <param name="left" value="186"/>
+                    <param name="top" value="92"/>
+                    <param name="width" value="400"/>
+                    <param name="height" value="250"/>
+                    <param name="visible" value="String.IsEmpty($PARAM[item].EpgEventIcon) + [String.IsEmpty($PARAM[item].Art(thumb)) | String.IsEqual($PARAM[item].Art(thumb),$PARAM[item].Art(icon))]"/>
+                </include>
+            </control>
+            <include content="Kicker">
+                <param name="label" value="$PARAM[kicker]"/>
+                <param name="left" value="LookMusicVideoHeroLeft"/>
+                <param name="top" value="116"/>
+                <param name="width" value="707"/>
+            </include>
+            <include content="GlitchTitle">
+                <param name="id" value="$PARAM[titleid]"/>
+                <param name="label" value="$PARAM[title]"/>
+                <param name="left" value="LookMusicVideoHeroLeft"/>
+                <param name="top" value="160"/>
+                <param name="width" value="947"/>
+            </include>
+            <control type="label">
+                <left>LookMusicVideoHeroLeft</left>
+                <top>252</top>
+                <width>707</width>
+                <height>36</height>
+                <font>font_label</font>
+                <textcolor>state_text</textcolor>
+                <label>$PARAM[sub]</label>
+            </control>
+            <include content="PvrProgress">
+                <param name="item" value="$PARAM[item]"/>
+                <param name="left" value="LookMusicVideoHeroLeft"/>
+                <param name="top" value="306"/>
+                <param name="width" value="707"/>
+                <param name="color" value="accent"/>
+            </include>
+            <control type="textbox">
+                <left>LookMusicVideoHeroLeft</left>
+                <top>330</top>
+                <width>707</width>
+                <height>LookPlot3Height</height>
+                <font>font_body</font>
+                <textcolor>text_dim</textcolor>
+                <label>$INFO[$PARAM[item].Plot]</label>
+            </control>
+        </definition>
+    </include>
+
+    <include name="TvHero">
+        <control type="group">
+            <visible>!$EXP[TvFollows]</visible>
+            <include>HeroSwapFade</include>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(nc.page),tv)</visible>
+                <include content="PageFade"/>
+                <include content="TvHeroBody">
+                    <param name="item" value="Container(8800).ListItem"/>
+                    <param name="image" value="$VAR[TvSpotImage]"/>
+                    <param name="logo" value="$INFO[Container(8800).ListItem.Art(icon)]"/>
+                    <param name="name" value="$INFO[Container(8800).ListItem.ChannelName]"/>
+                    <param name="kicker" value="$VAR[TvSpotKicker]"/>
+                    <param name="title" value="$VAR[TvSpotTitle]"/>
+                    <param name="sub" value="$VAR[TvSpotSub]"/>
+                    <param name="titleid" value="8860"/>
+                </include>
+            </control>
+        </control>
+        <!-- 8850: the channel, the guide, the recordings -->
+        <control type="grouplist" id="8850">
+            <left>LookMusicVideoHeroPillsLeft</left>
+            <top>LookHeroPillsTop</top>
+            <width>989</width>
+            <height>74</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-4</itemgap>
+            <visible>String.IsEqual(Window(Home).Property(nc.page),tv)</visible>
+            <include content="PageFade">
+                <param name="delay" value="FadeStep2"/>
+            </include>
+            <!-- the first acts on the hero's own channel: out of sight while the hero follows a card -->
+            <animation type="Conditional" condition="$EXP[TvFollows]">
+                <effect type="fade" start="100" end="0" time="HeroSwapTime"/>
+            </animation>
+            <onup>9100</onup>
+            <ondown>8810</ondown>
+            <onleft>8854</onleft>
+            <onright>8852</onright>
+            <include content="PillButton">
+                <param name="id" value="8852"/>
+                <param name="label" value="▶ $LOCALIZE[31010]"/>
+                <param name="color" value="accent"/>
+                <param name="textcolor" value="accent"/>
+                <param name="onclick" value="PlayMedia(&quot;$INFO[Container(8800).ListItem.FileNameAndPath]&quot;)"/>
+            </include>
+            <include content="PillButton">
+                <param name="id" value="8853"/>
+                <param name="label" value="$LOCALIZE[19069] »"/>
+                <param name="onclick" value="ActivateWindow(TVGuide)"/>
+            </include>
+            <include content="PillButton">
+                <param name="id" value="8854"/>
+                <param name="label" value="$LOCALIZE[19017] »"/>
+                <param name="onclick" value="ActivateWindow(TVRecordings)"/>
+            </include>
+        </control>
+    </include>
+
+    <!-- The hero while the cursor is on a card. It fades like the other pages' (FollowHero). -->
+    <include name="TvFollowHero">
+        <control type="group" id="8807">
+            <visible>$EXP[TvFollows]</visible>
+            <include>HeroSwapIn</include>
+            <animation type="WindowOpen" condition="!Player.HasVideo">
+                <effect type="fade" start="0" end="100" time="FadeTime"/>
+            </animation>
+            <include content="TvHeroBody">
+                <param name="item" value="ListItem"/>
+                <param name="image" value="$VAR[TvCardImage]"/>
+                <param name="logo" value="$INFO[ListItem.Art(icon)]"/>
+                <param name="name" value="$VAR[TvCardName]"/>
+                <param name="kicker" value="$VAR[TvCardKicker]"/>
+                <param name="title" value="$VAR[TvCardTitle]"/>
+                <param name="sub" value="$VAR[PvrSub]"/>
+                <param name="titleid" value="8861"/>
+            </include>
+        </control>
+    </include>
+</includes>

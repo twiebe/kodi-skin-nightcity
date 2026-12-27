@@ -73,6 +73,7 @@
         <value condition="String.IsEqual(Window(Home).Property(nc.page),search)">$LOCALIZE[31032]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),music)">$LOCALIZE[31405]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),musicvideos)">$LOCALIZE[31482]</value>
+        <value condition="String.IsEqual(Window(Home).Property(nc.page),tv)">$LOCALIZE[19020]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),system)">$LOCALIZE[31033]</value>
         <value>$LOCALIZE[31006]</value>
     </variable>
@@ -84,7 +85,7 @@
         <value condition="Control.HasFocus(9109)">$LOCALIZE[31320]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) + [String.IsEqual(Skin.String(nc.movies.spotlight),off) | !Library.HasContent(movies)]">$LOCALIZE[31224]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),shows) + [String.IsEqual(Skin.String(nc.shows.spotlight),off) | !Library.HasContent(tvshows)]">$LOCALIZE[31224]</value>
-        <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) | String.IsEqual(Window(Home).Property(nc.page),shows) | String.IsEqual(Window(Home).Property(nc.page),music) | String.IsEqual(Window(Home).Property(nc.page),musicvideos)">$LOCALIZE[31100]</value>
+        <value condition="String.IsEqual(Window(Home).Property(nc.page),movies) | String.IsEqual(Window(Home).Property(nc.page),shows) | String.IsEqual(Window(Home).Property(nc.page),music) | String.IsEqual(Window(Home).Property(nc.page),musicvideos) | String.IsEqual(Window(Home).Property(nc.page),tv)">$LOCALIZE[31100]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),search)">$LOCALIZE[31141]</value>
         <value condition="String.IsEqual(Window(Home).Property(nc.page),system)">$LOCALIZE[5]</value>
         <value condition="[String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">$LOCALIZE[31224]</value>
@@ -98,6 +99,7 @@
         <value condition="Control.HasFocus(9103)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[31102]</value>
         <value condition="Control.HasFocus(9107)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[31481]</value>
         <value condition="Control.HasFocus(9120)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[31484]</value>
+        <value condition="Control.HasFocus(9130)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[19019]</value>
         <value condition="Control.HasFocus(9109)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[5]</value>
     </variable>
     <!-- the titles of the library grid (Custom_1110_Library.xml), its filter and details dialogs -->
@@ -1587,8 +1589,59 @@
     <!-- the programme's picture, else the channel's logo -->
     <variable name="PvrChannelImage">
         <value condition="!String.IsEmpty(ListItem.EpgEventIcon)">$INFO[ListItem.EpgEventIcon]</value>
-        <value condition="!String.IsEmpty(ListItem.ChannelLogo)">$INFO[ListItem.ChannelLogo]</value>
         <value>$INFO[ListItem.Art(icon)]</value>
+    </variable>
+    <!-- the TV page of Home: its spotlight (list 8800) and what the cursor is on. The picture is the
+         programme's or the recording's; without one the hero shows the logo -->
+    <variable name="TvSpotImage">
+        <value condition="!String.IsEmpty(Container(8800).ListItem.EpgEventIcon)">$INFO[Container(8800).ListItem.EpgEventIcon]</value>
+        <value condition="!String.IsEmpty(Container(8800).ListItem.Art(thumb)) + !String.IsEqual(Container(8800).ListItem.Art(thumb),Container(8800).ListItem.Art(icon))">$INFO[Container(8800).ListItem.Art(thumb)]</value>
+    </variable>
+    <variable name="TvCardImage">
+        <value condition="!String.IsEmpty(ListItem.EpgEventIcon)">$INFO[ListItem.EpgEventIcon]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(thumb)) + !String.IsEqual(ListItem.Art(thumb),ListItem.Art(icon))">$INFO[ListItem.Art(thumb)]</value>
+    </variable>
+    <variable name="TvSpotKicker">
+        <value>$INFO[Container(8800).ListItem.ChannelName]$INFO[Container(8800).ListItem.StartTime, · ]$INFO[Container(8800).ListItem.EndTime, - ]</value>
+    </variable>
+    <variable name="TvSpotTitle">
+        <value condition="!String.IsEmpty(Container(8800).ListItem.Title)">$INFO[Container(8800).ListItem.Title]</value>
+        <value>$LOCALIZE[19055]</value>
+    </variable>
+    <variable name="TvSpotSub">
+        <value condition="!String.IsEmpty(Container(8800).ListItem.EpisodeName)">$INFO[Container(8800).ListItem.EpisodeName]</value>
+        <value>$INFO[Container(8800).ListItem.Genre]</value>
+    </variable>
+    <!-- a recording and a timer have a day, what is on now needs none -->
+    <variable name="TvCardKicker">
+        <value condition="ControlGroup(8813).HasFocus | ControlGroup(8814).HasFocus">$VAR[PvrInfoKicker]</value>
+        <value>$INFO[ListItem.ChannelName]$INFO[ListItem.StartTime, · ]$INFO[ListItem.EndTime, - ]</value>
+    </variable>
+    <variable name="TvCardName">
+        <value condition="ControlGroup(8813).HasFocus | ControlGroup(8814).HasFocus">$VAR[PvrInfoTitle]</value>
+        <value>$INFO[ListItem.ChannelName]</value>
+    </variable>
+    <variable name="TvCardTitle">
+        <value condition="ControlGroup(8813).HasFocus | ControlGroup(8814).HasFocus">$VAR[PvrInfoTitle]</value>
+        <value>$VAR[PvrNowTitle]</value>
+    </variable>
+    <variable name="RowNumber_tv_1">
+        <value>01</value>
+    </variable>
+    <variable name="RowNumber_tv_2">
+        <value condition="String.IsEqual(Container(8890).ListItemAbsolute(0).Label,slot2)">01</value>
+        <value>02</value>
+    </variable>
+    <variable name="RowNumber_tv_3">
+        <value condition="String.IsEqual(Container(8890).ListItemAbsolute(0).Label,slot3)">01</value>
+        <value condition="String.IsEqual(Container(8890).ListItemAbsolute(1).Label,slot3)">02</value>
+        <value>03</value>
+    </variable>
+    <variable name="RowNumber_tv_4">
+        <value condition="String.IsEqual(Container(8890).ListItemAbsolute(0).Label,slot4)">01</value>
+        <value condition="String.IsEqual(Container(8890).ListItemAbsolute(1).Label,slot4)">02</value>
+        <value condition="String.IsEqual(Container(8890).ListItemAbsolute(2).Label,slot4)">03</value>
+        <value>04</value>
     </variable>
     <variable name="LibraryFocusFill">
         <value condition="Control.HasFocus(50)">focus</value>

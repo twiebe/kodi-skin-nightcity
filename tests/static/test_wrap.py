@@ -37,6 +37,7 @@ NOT_WRAPPED = {
     ('Home.xml', '9710'): {'onup', 'ondown'},
     ('Home.xml', '9810'): {'onup', 'ondown'},
     ('Home.xml', '9910'): {'onup', 'ondown'},
+    ('Home.xml', '8810'): {'onup', 'ondown'},
     ('DialogMusicInfo.xml', '5400'): {'onup', 'ondown'},
     # the tracks of a music info page and the album queue of the music OSD: the column of the
     # page, Up leaves it for the buttons above, Down goes to the row below or nowhere
@@ -56,6 +57,7 @@ NOT_WRAPPED = {
     ('Home.xml', '9553'): {'onleft', 'onright'},
     ('Home.xml', '9850'): {'onleft', 'onright'},
     ('Home.xml', '9950'): {'onleft', 'onright'},
+    ('Home.xml', '8850'): {'onleft', 'onright'},
     # Home's top line wraps round over the quick menu's icon, outside the menu's grouplist
     ('Home.xml', '9100'): {'onleft', 'onright'},
     ('Home.xml', '9190'): {'onleft', 'onright'},

@@ -476,7 +476,8 @@ LOADERS = {'9000', '9001', '9002', '9003', '9721', '9722', '9723', '9724', '9725
           {'{}{}{}'.format(b, kind, n) for b in PAGES.values() for kind in (2, 7) for n in range(1, 13)} | \
           {'9290', '9490', '9590', '9890', '9990'} | \
           {'{}0{}9'.format(b, n) for b in PAGES.values() for n in range(1, 13)} | \
-          {'970{}9'.format(n) for n in range(1, 6)}  # row counters; a row's loading card (RowLoadingCard), reached while its list waits
+          {'970{}9'.format(n) for n in range(1, 6)} | {'8800', '8890'} | \
+          {'88{}'.format(n) for n in (31, 32, 33, 34, 219, 229, 239, 249)}  # row counters; a row's loading card (RowLoadingCard), reached while its list waits
 # reached by Back in the quick menu only, a numeric target that passes the focus on
 STAND_INS = {'9189'}
 

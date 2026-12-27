@@ -241,6 +241,7 @@
         <param name="width"/>
         <param name="height" default="4"/>
         <param name="color"/>
+        <param name="item" default="ListItem"/>
         <definition>
             <control type="progress">
                 <left>$PARAM[left]</left>
@@ -249,8 +250,8 @@
                 <height>$PARAM[height]</height>
                 <texturebg colordiffuse="border_dim">ui/white.png</texturebg>
                 <midtexture colordiffuse="$PARAM[color]">ui/white.png</midtexture>
-                <info>ListItem.Progress</info>
-                <visible>ListItem.HasEpg</visible>
+                <info>$PARAM[item].Progress</info>
+                <visible>$PARAM[item].HasEpg</visible>
             </control>
         </definition>
     </include>

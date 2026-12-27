@@ -45,7 +45,7 @@ The chain tests need the fork's TMDb Helper. Each pool copies it from its own te
 A test that fails in the full run but passes when run again on its own is a flake: say so in
 the report, do not hide it. A test that flakes again and again (history) is worth making sturdy.
 
-Live TV (`MyPVR*.xml`, `DialogPVR*.xml`, `Includes_Pvr.xml`, the live parts of the player) has its own e2e file on
+Live TV (`MyPVR*.xml`, `DialogPVR*.xml`, `Includes_Pvr.xml`, `Includes_Tv.xml`, the live parts of the player) has its own e2e file on
 a Kodi of its own with a PVR client; everywhere else it is skipped. Run it only for changes there
 and before a release (about 40 s):
 

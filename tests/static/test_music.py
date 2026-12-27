@@ -60,7 +60,8 @@ def test_settings_switch_for_the_music_entry():
 
 
 def _home_state(focus_page='music', **extra):
-    hidden = {'Skin.HasSetting(nc.menu.hide.{})'.format(n): False for n in ('movies', 'shows', 'music', 'musicvideos', 'search')}
+    hidden = {'Skin.HasSetting(nc.menu.hide.{})'.format(n): False for n in ('movies', 'shows', 'music', 'musicvideos', 'tv', 'search')}
+    hidden['System.HasPVRAddon'] = False
     hidden['Library.HasContent(music)'] = True
     hidden['Library.HasContent(musicvideos)'] = False
     hidden['Player.HasAudio'] = False

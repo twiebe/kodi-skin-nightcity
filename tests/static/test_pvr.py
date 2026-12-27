@@ -159,11 +159,51 @@ def test_typed_channel_number_shows(name):
     assert any(c.findtext('label') == '$INFO[PVR.ChannelNumberInput]' for c in load(name).iter('control'))
 
 
-def test_quick_menu_link():
-    """The way in: a link of the quick menu, only with a PVR client. The last one, so the others
-    keep their place (Kodi clicks a static list by position)."""
-    item = controls('Custom_1170_QuickMenu.xml')['1230'].findall('content/item')[-1]
-    assert item.findtext('visible') == 'System.HasPVRAddon'
-    assert [a for _, a in actions(item)] == ['Dialog.Close(1170,true)', 'SetProperty(nc.go,tv,home)', 'ActivateWindow(1160)']
-    loads = [(a.get('condition') or '', a.text) for a in parse(ROOT / '1080i' / 'Custom_1160_HomeKey.xml').findall('onload')]
-    assert any(text == 'ActivateWindow(TVChannels)' and 'nc.go),tv' in condition for condition, text in loads)
+# --- the TV page of Home (Includes_Tv.xml)
+
+ROWS = {'8811': '8821', '8812': '8822', '8813': '8823', '8814': '8824'}
+
+
+def test_home_page_of_tv():
+    """The way in: a page of Home, only with a PVR client. OK on its tab opens the channels, Down
+    goes to the hero's buttons, then the rows."""
+    c = controls('Home.xml')
+    assert ('', 'ActivateWindow(TVChannels)') in actions(c['9130'])
+    assert c['8850'].findtext('onup') == '9100' and c['8850'].findtext('ondown') == '8810'
+    assert [b.get('id') for b in c['8850'].findall('control')] == ['8852', '8853', '8854']
+    assert ('', 'ActivateWindow(TVGuide)') in actions(c['8853'])
+    assert ('', 'ActivateWindow(TVRecordings)') in actions(c['8854'])
+    assert [g.get('id') for g in c['8810'].findall('control')] == list(ROWS)
+
+
+def test_home_rows_of_tv():
+    c = controls('Home.xml')
+    paths = [next(e.text for e in c[row].findall('content') if e.text) for row in ROWS.values()]
+    assert paths == ['pvr://channels/tv/*?view=lastplayed', 'pvr://channels/tv/*',
+                     'pvr://recordings/tv/active?view=flat', 'pvr://timers/tv/timers/?view=hidedisabled']
+    # Kodi plays a channel and a recording itself; a timer it would try to play too
+    assert [actions(c[row]) for row in ROWS.values()] == [[], [], [], [('', 'ActivateWindow(TVTimers)')]]
+    # Kodi rebuilds the list at every change of the channels: not all of hundreds on Home
+    assert all(next(e for e in c[row].findall('content') if e.text).get('limit') for row in ROWS.values())
+
+
+def test_home_lists_of_tv_load_only_with_a_client():
+    """A list in a hidden group loads nothing."""
+    group = next(g for g in load('Home.xml').iter('control') if g.get('type') == 'group'
+                 and any(k.get('id') == '8800' for k in g.findall('control')))
+    assert group.findtext('visible') == 'System.HasPVRAddon'
+    assert {'8800', '8831', '8832', '8833', '8834'} <= {k.get('id') for k in group.findall('control')}
+
+
+def test_home_lists_of_tv_have_a_path_each():
+    """Kodi takes two lists that load the same path at once for one: the hero showed the first
+    channel of the loader's unsorted list."""
+    c = controls('Home.xml')
+    paths = [e.text for i in ('8800', '8831', '8832', '8833', '8834', *ROWS.values()) for e in c[i].findall('content') if e.text]
+    assert len(paths) == 10 and len(set(paths)) == 10
+
+
+def test_quick_menu_has_no_link_to_tv():
+    """Home has its page."""
+    for item in controls('Custom_1170_QuickMenu.xml')['1230'].findall('content/item'):
+        assert 'PVR' not in (item.findtext('visible') or '')
