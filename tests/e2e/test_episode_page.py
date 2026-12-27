@@ -10,7 +10,7 @@ import time
 
 import pytest
 
-from conftest import _data, _wait_for_service, builtin, info, kdev, rpc, wait_for
+from conftest import _data, _wait_for_service, builtin, info, kdev, rpc, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
@@ -19,6 +19,7 @@ SEASONS = [2, 1] + list(range(3, 11))
 SHOW_LIKE = 'Kdev Show'  # the show and the path to copy
 SLOW_FOR = 9.0  # s the seasons take to list
 ORIGINAL = 'nc_test_season_view'
+FIRST_AIRED = '2025-03-14'
 
 
 def _database():
@@ -69,7 +70,7 @@ def _add(connection):
             name = '{}?filename=nc{}x{}.mkv&id=nc{}&dbid={}&mode=play'.format(file_path, season, number, row, row)
             connection.execute('INSERT INTO files (idFile, idPath, strFilename) VALUES (?, ?, ?)', (row, path, name))
             values = {'idEpisode': row, 'idFile': row, 'c00': 'S{}E{}'.format(season, number), 'c12': str(season),
-                      'c13': str(number), 'c18': name, 'idShow': FROM, 'idSeason': FROM + position}
+                      'c05': FIRST_AIRED, 'c13': str(number), 'c18': name, 'idShow': FROM, 'idSeason': FROM + position}
             connection.execute('INSERT INTO episode ({}) VALUES ({})'.format(','.join(columns), ','.join('?' * len(columns))),
                                [values.get(c) for c in columns])
             if (season, number) == (10, 3):
@@ -210,3 +211,14 @@ def test_the_row_lists_the_opened_season_before_the_tabs(season_order):
     _ready()
     time.sleep(1)
     assert _page() == ('10', '10', '3', '3', '5')
+
+
+def test_the_page_shows_the_day_an_episode_first_aired(season_order):
+    """A tag with the day, in the region's format, where a film has its year."""
+    _open(season_order)
+    _ready()
+    wait_for('Integer.IsEqual(Container(5100).ListItem.Episode,3)', timeout=15)
+    day = info('Container(5100).ListItem.Premiered')['Container(5100).ListItem.Premiered']
+    assert '2025' in day and '14' in day, day
+    time.sleep(1)
+    screenshot('episode_first_aired')
