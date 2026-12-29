@@ -2459,6 +2459,7 @@ def player_notice(home, method):
         seek_forget(home)
         home.clearProperty('nc.rewind.pick')
         home.clearProperty('nc.rewind.over.pick')
+        rewind_forget()
         _rewind_notice(method)
     if method == 'Player.OnAVStart':
         _rewind_notice(method)
@@ -2549,14 +2550,10 @@ def seek_tick(home, now, caching, paused, playtime):
 
 def on_seek(home, seek):
     """A jump in the video (DATA: Player.OnSeek's JSON, or chapter_seek's): subtitles after a jump
-    back (rewind_seek), then undo (seek_notice)."""
-    import xbmc
+    back, once it landed (rewind_wait), then undo (seek_notice)."""
     now = _now()
     undoing = bool(SEEK_UNDO['undoing']) and now - SEEK_UNDO['undoing'] < 2
-    try:
-        rewind_seek(seek, now, undoing, RewindKodi())
-    except Exception as e:  # seek_notice must still run
-        xbmc.log('nightcity: rewind failed: {!r}'.format(e), xbmc.LOGERROR)
+    rewind_wait(seek, now, undoing)
     if seek is not None:
         seek_notice(home, seek, now, seek_undo_secs())
 
@@ -2682,7 +2679,7 @@ def seek_watch(monitor, stop):
                         xbmc.log('nightcity: chapter jump not seen, play time {:.1f} s'.format(playtime), xbmc.LOGINFO)
             except RuntimeError:  # nothing plays
                 CHAPTER.clear()
-        undo, run = bool(home.getProperty('nc.undo.time')), rewind_active()
+        undo, run = bool(home.getProperty('nc.undo.time')), rewind_active() or rewind_waits()
         if not undo and not run:
             continue
         try:
@@ -2694,7 +2691,7 @@ def seek_watch(monitor, stop):
                       xbmc.getCondVisibility('Player.Paused'), playtime)
         if run:
             try:
-                rewind_tick(_now(), playtime, ctl)
+                rewind_watch(_now(), playtime, ctl)
             except Exception as e:  # the run must not stop the undo's watch
                 xbmc.log('nightcity: rewind tick failed: {!r}'.format(e), xbmc.LOGERROR)
 
@@ -2707,6 +2704,7 @@ def seek_undo():
     seek_forget(home)
     if not origin:
         return
+    rewind_forget()
     if rewind_active():
         try:
             rewind_end(RewindKodi(), True, True)  # the undo's seek hides the switch
@@ -2815,7 +2813,7 @@ REWIND_LOCK = threading.Lock()
 # were off waits here, with the stream the run left, for the next seek in that file (a seek
 # blanks the picture anyway), across a stop through the stash. Until then the subtitle toggle
 # shows the run's full stream; once the user turns it on, the stream from before is dropped. A
-# run that ends at a seek puts all back at once, the switch hidden in the seek.
+# run that ends at a seek puts all back at once, right after it.
 REWIND_LATER = {'path': '', 'index': None, 'left': None}
 
 
@@ -2915,6 +2913,71 @@ def _rewind_labels(props, names):
     return {s['index']: rewind_label(s, names) for s in props.get('subtitles') or []}
 
 
+# Kodi reports a seek as it is asked for, not as it lands, and until then its clock has the time from
+# before. CoreELEC's Kodi (p3i T5a) seeks to that clock on a stream switch: one sent with the report
+# took the video back to where the jump started. So a seek waits here until the play time moved over,
+# plus REWIND_SETTLE: with a second read ahead T5a changes the subtitles without a break in playback.
+REWIND_SETTLE = 1.0    # s after the landing
+REWIND_LAND_MAX = 60.0  # s a seek may take, then it changes nothing
+# ms: clock is Kodi's until the landing, origin and target are the jump's
+REWIND_WAIT = {'told': None, 'landed': None, 'clock': None, 'origin': None, 'target': None, 'undoing': False}
+
+
+def rewind_wait(data, now, undoing):
+    """Keep a seek (rewind_seek's DATA and UNDOING) until it landed. Several before that are one jump,
+    from the furthest point one started at to where the last goes."""
+    try:
+        target, offset = _time_ms(data['player']['time']), _time_ms(data['player']['seekoffset'])
+        origin = target - offset
+    except (KeyError, TypeError, AttributeError):
+        origin = target = None
+    with REWIND_LOCK:
+        clock = origin
+        if None not in (REWIND_WAIT['told'], REWIND_WAIT['origin'], origin):
+            if REWIND_WAIT['landed'] is None:
+                clock = REWIND_WAIT['clock']
+            origin = max(origin, REWIND_WAIT['origin'])
+        REWIND_WAIT.update(told=now, landed=None, clock=clock, origin=origin, target=target, undoing=undoing)
+
+
+def rewind_waits():
+    return REWIND_WAIT['told'] is not None
+
+
+def rewind_forget():
+    """Drop the waiting seek: undone, or the file is over."""
+    with REWIND_LOCK:
+        REWIND_WAIT.update(told=None, landed=None, clock=None, origin=None, target=None, undoing=False)
+
+
+def rewind_watch(now, playtime, ctl):
+    """Often while a run is on or a seek waits (seek_watch): the seek once it landed, else the run."""
+    with REWIND_LOCK:
+        wait = dict(REWIND_WAIT)
+        if wait['told'] is not None:
+            if playtime is None:
+                return
+            if wait['landed'] is None:
+                clock, target = wait['clock'], wait['target']
+                # it may land some seconds off the target, on a key frame
+                if clock is None or abs(playtime * 1000 - target) <= abs(playtime * 1000 - clock):
+                    REWIND_WAIT['landed'] = now
+                    return
+                if now - wait['told'] < REWIND_LAND_MAX:
+                    return
+                ctl.log('nightcity: rewind drops a seek that did not land')
+            elif now - wait['landed'] < REWIND_SETTLE:
+                return
+            REWIND_WAIT.update(told=None, landed=None, clock=None, origin=None, target=None, undoing=False)
+    if wait['told'] is None:
+        rewind_tick(now, playtime, ctl)
+    elif wait['landed'] is not None:
+        data = None
+        if wait['origin'] is not None:
+            data = {'player': {'time': _ms_time(wait['target']), 'seekoffset': _ms_time(wait['target'] - wait['origin'])}}
+        rewind_seek(data, now, wait['undoing'], ctl)
+
+
 def rewind_active():
     return REWIND['end'] is not None
 
@@ -2988,7 +3051,7 @@ def _rewind_pick(ctl, props):
 
 
 def rewind_seek(data, now, undoing, ctl):
-    """Kodi's Player.OnSeek (DATA: its JSON) at NOW. UNDOING: the undo of a jump's own seek. Any
+    """Kodi's Player.OnSeek (DATA: its JSON), landed (rewind_watch), at NOW. UNDOING: the undo of a jump's own seek. Any
     seek puts back a stream waiting in REWIND_LATER, unless a run it starts takes it over."""
     with REWIND_LOCK:
         later = None
@@ -3097,7 +3160,7 @@ def _rewind_end(ctl, restore, at_seek=False):
     before the restore and loses to it. So a restore where Kodi never showed the switch sends
     the stream from before again, a reopen at no gain, but the only order that wins; with off
     before, it waits in REWIND_LATER and is dropped at the next seek if the switch never came.
-    AT_SEEK: the run ends at a seek, which hides a switch: all goes back at once."""
+    AT_SEEK: the run ends at a seek, where a switch is no surprise: all goes back at once."""
     if not rewind_active():
         return
     index, enabled = REWIND['before']

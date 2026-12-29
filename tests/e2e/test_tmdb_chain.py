@@ -825,3 +825,24 @@ def test_back_from_a_person_returns_to_a_movie_of_a_plugin_folder(matrix):
     _page(1)
     assert info('ListItem.DBID')['ListItem.DBID'] == str(matrix)
     assert _true(RUNNING)
+
+
+def test_a_skip_button_stays_away_while_a_person_opens_over_the_video(matrix):
+    """The intro begins as the OSD's cast row is up: the button came up over the bare video between
+    the click and the first page. Kodi opens no window under a modal dialog, so the page never
+    came, the video stayed dimmed and Home covered after a stop."""
+    _play(matrix)
+    _open_cast_row()
+    wait_for('String.IsEqual(Container(6599).ListItem.Property(tmdb_id),Container(6501).ListItem.Property(tmdb_id))', timeout=20)
+    try:
+        builtin('SetProperty(nc.seg.intro.start,0,home)')
+        builtin('SetProperty(nc.seg.intro.end,3000,home)')
+        time.sleep(0.6)  # its timer runs (nc_seg_intro)
+        assert _true('Integer.IsLess(Skin.TimerElapsedSecs(nc_seg_intro),5) + Skin.TimerIsRunning(nc_seg_intro)')
+        action('select', delay=0)
+        _page(1)
+        assert not _true('Window.IsVisible(1155)')
+        assert not _true('!String.IsEmpty(Window(Home).Property(nc.chain.cover))')
+    finally:
+        for name in ('start', 'end'):
+            builtin('ClearProperty(nc.seg.intro.{},home)'.format(name))

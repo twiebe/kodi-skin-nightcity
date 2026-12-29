@@ -9,7 +9,7 @@
      file has started (the credits also the next episode prompt: nc.seg.done); Left and Right
      seek. -->
 <window type="dialog" id="1155" modality="modal">
-    <visible>Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + $EXP[SegmentSkip]</visible>
+    <visible>$EXP[PlayerPrompts] + $EXP[SegmentSkip]</visible>
     <defaultcontrol always="true">1156</defaultcontrol>
     <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
     <animation effect="fade" start="100" end="0" time="200">WindowClose</animation>

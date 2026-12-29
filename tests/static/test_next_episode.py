@@ -37,7 +37,7 @@ def test_prompt_shows_only_at_the_credits_the_add_on_knows():
     visible = _root().findtext('visible')
     outro = 'Window(Home).Property(nc.seg.outro.start)'
     assert visible == ' + '.join((
-        'Window.IsActive(fullscreenvideo)', '!Window.IsActive(videoosd)', 'VideoPlayer.Content(episodes)',
+        '$EXP[PlayerPrompts]', 'VideoPlayer.Content(episodes)',
         'Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)',
         '!String.IsEmpty({})'.format(outro), 'Integer.IsGreaterOrEqual(Player.Time(secs),{})'.format(outro),
         # while Kodi switches files the length is 0: no negative countdown
