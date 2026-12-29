@@ -647,13 +647,13 @@ def home_slots():
     return nightcity.slot_values('home', [('', '')] * 8)
 
 
-def test_section_rows_mark_used_slots():
-    rows = nightcity.section_rows('home', home_slots(), 1)
+def test_section_rows_mark_the_slot_of_a_genre_row():
+    slots = home_slots()
+    slots[4] = ('genres', '')
+    rows = nightcity.section_rows('home', slots, 1)
     assert rows[0] == ('none', None) and rows[-1] == ('move', None)
-    used = dict(rows)
-    assert used['combo'] is None  # the slot itself
-    assert used['newmovies'] == 2 and used['newepisodes'] == 3 and used['nextup'] is None
-    assert used['favourites'] is None
+    assert {key: used for key, used in rows if used} == {'genres': 5}
+    assert dict(nightcity.section_rows('home', slots, 5))['genres'] is None  # the slot itself
     assert [k for k, _ in rows[1:-1]] == [k for k, _ in nightcity.CATALOGUE['home']]
 
 
@@ -663,10 +663,20 @@ def test_pick_free_section_resets_option():
     assert nightcity.apply_pick(slots, 1, 'favourites') == {1: ('favourites', '')}
 
 
-def test_pick_used_section_swaps():
+def test_a_section_fits_on_several_slots():
+    """Random movies twice, all and unwatched, or twice the same: the other slot stays."""
     slots = home_slots()
-    slots[0] = ('continue', 'movies')
-    assert nightcity.apply_pick(slots, 1, 'newepisodes') == {1: ('newepisodes', ''), 3: ('continue', 'movies')}
+    slots[3] = ('random', 'unwatched')
+    assert nightcity.apply_pick(slots, 5, 'random') == {5: ('random', '')}
+    assert nightcity.apply_pick(slots, 6, 'newmovies') == {6: ('newmovies', '')}
+
+
+def test_a_genre_row_swaps():
+    """Its tabs are there once per page."""
+    slots = home_slots()
+    slots[0], slots[2] = ('continue', 'movies'), ('genres', 'shows')
+    assert nightcity.apply_pick(slots, 1, 'genres') == {1: ('genres', 'shows'), 3: ('continue', 'movies')}
+    assert nightcity.apply_pick(slots, 6, 'genres') == {6: ('genres', 'shows'), 3: ('none', '')}
 
 
 def test_pick_empty_and_same():
@@ -676,9 +686,6 @@ def test_pick_empty_and_same():
     assert nightcity.apply_pick(slots, 5, 'none') == {}
 
 
-def test_pick_into_empty_slot_from_used_one_leaves_empty_behind():
-    slots = home_slots()
-    assert nightcity.apply_pick(slots, 6, 'newmovies') == {6: ('newmovies', ''), 2: ('none', '')}
 
 def test_chain_paths():
     """Pages pushed into TMDb Helper's window manager: library items by database id (the manager

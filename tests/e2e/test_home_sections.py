@@ -97,11 +97,31 @@ def test_choose_a_section(settings):
     screenshot('hs-home-random')
 
 
-def test_choose_a_used_section_swaps(settings):
-    pick(225, 'newmovies')
-    assert skin('nc.home.slot5') == 'newmovies' and skin('nc.home.slot2') == 'none'
-    pick(221, 'newmovies')
-    assert skin('nc.home.slot1') == 'newmovies' and skin('nc.home.slot5') == 'combo'
+def test_a_section_on_two_slots(settings):
+    """The same section twice, with its own option each."""
+    pick(225, 'random')
+    pick(226, 'random')
+    assert skin('nc.home.slot5') == skin('nc.home.slot6') == 'random'
+    builtin('SetFocus(226)')
+    wait_for('Control.HasFocus(226)')
+    action('right')
+    choose(1, focused=0)  # all, unwatched
+    wait_for('String.IsEqual(Skin.String(nc.home.slot6.opt),unwatched)')
+    assert skin('nc.home.slot5.opt') == ''
+    back_home()
+    wait_for('Integer.IsGreater(Container(9205).NumItems,0) + Integer.IsGreater(Container(9206).NumItems,0)')
+    builtin('SetFocus(9205)')
+    wait_for('Control.HasFocus(9205)')
+    screenshot('hs-home-random-twice')
+    action('down')
+    wait_for('Control.HasFocus(9206)')
+    screenshot('hs-home-random-twice-below')
+
+
+def test_a_genre_row_swaps(settings):
+    pick(225, 'genres')
+    pick(221, 'genres')
+    assert skin('nc.home.slot1') == 'genres' and skin('nc.home.slot5') == 'combo'
 
 
 def test_move_a_slot(settings):

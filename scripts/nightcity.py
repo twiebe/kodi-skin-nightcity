@@ -255,8 +255,9 @@ CATALOGUE = {
     'musicvideos': [('newmusicvideos', ()), ('mvunwatched', ()), ('mvartists', ()), ('moreby', ()),
                     ('musicgenres', (TABS, CARDS))],
 }
-# sections a page can show on several slots: a pick of one never swaps
-MULTI = ('custom',)
+# sections a page can show once only, a pick of one shown elsewhere swaps: the tabs of a genre row
+# have one set of ids per page and one chosen genre. Every other section fits on any number of slots
+UNIQUE = ('genres', 'musicgenres')
 # a custom slot keeps its folder in nc.<page>.slot<n>.path, the row's name in .label, how its
 # titles are sorted in .sort and .order (Kodi's sortby and sortorder of the row's content), at most
 # how many it shows in .limit, its cards in .style (wide: 16:9) and in .keep how long a row of an
@@ -320,20 +321,20 @@ def unwatched_writes(page, raw):
 def section_rows(page, slots, n):
     """Entries of the dialog for slot n: (value, slot that already shows it or None), empty
     first and move last."""
-    used = {key: i for i, (key, _) in enumerate(slots, 1) if key != 'none' and key not in MULTI}
+    used = {key: i for i, (key, _) in enumerate(slots, 1) if key in UNIQUE}
     rows = [('none', None)]
     rows += [(key, used[key] if used.get(key, n) != n else None) for key, _ in CATALOGUE[page]]
     return rows + [('move', None)]
 
 
 def apply_pick(slots, n, value):
-    """Slots to change when `value` is picked for slot n: {slot: (key, option)}. A section shown
-    elsewhere swaps places with slot n."""
+    """Slots to change when `value` is picked for slot n: {slot: (key, option)}. One of UNIQUE
+    shown elsewhere swaps places with slot n."""
     current = slots[n - 1]
     if value == current[0]:
         return {}
     for m, slot in enumerate(slots, 1):
-        if m != n and slot[0] == value and value != 'none' and value not in MULTI:
+        if m != n and slot[0] == value and value in UNIQUE:
             return {n: slot, m: current}
     return {n: (value, '')}
 
@@ -611,7 +612,7 @@ def mv_artists():
 
 def section_pick(page, n):
     """Section dialog of slot n in the skin settings (SkinSettings.xml): empty, the catalogue
-    (a section shown on another slot says so and swaps) and move, which grabs the slot."""
+    (a genre row shown on another slot says so and swaps) and move, which grabs the slot."""
     import xbmc
     import xbmcgui
     n = int(n)
