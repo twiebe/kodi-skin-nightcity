@@ -92,18 +92,32 @@ def page_spotlight(key, direction, expected):
             continue
     raise AssertionError('spotlight did not move {}'.format(direction))
 
-def test_manual_move_restarts_autoscroll(home_page):
-    """After a manual move the next automatic change waits a full 15 s again."""
+@pytest.fixture
+def short_interval(home_page):
+    """The spotlights change every 4 s (Includes_Home.xml SpotlightList); Home loads them anew."""
+    def load(command):
+        builtin(command)
+        builtin('ReplaceWindow(Settings)')
+        wait_for('Window.IsActive(settings)')
+        builtin('ReplaceWindow(Home)')
+        wait_for('Window.IsActive(home)')
+    load('Skin.SetString(SpotlightInterval,4)')
+    yield
+    load('Skin.Reset(SpotlightInterval)')
+
+
+def test_manual_move_restarts_autoscroll(short_interval):
+    """After a manual move the next automatic change waits the full interval again."""
     focus(9102)
     wait_for('Integer.IsGreater(Container(9003).NumItems,2)')
     focus(9012)
     key = 'Container(9003).CurrentItem'
     start = info(key)[key]
-    wait_for('!Integer.IsEqual({},{})'.format(key, start), timeout=17)  # an automatic change
-    time.sleep(9)
+    wait_for('!Integer.IsEqual({},{})'.format(key, start), timeout=8)  # an automatic change
+    time.sleep(2)
     action('right', delay=0.5)
     moved = info(key)[key]
-    time.sleep(10)
+    time.sleep(2.3)  # past the change there was without the move
     assert info(key)[key] == moved
 
 

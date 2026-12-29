@@ -76,6 +76,10 @@
                 <scrolltime>0</scrolltime>
                 <!-- the interval from the skin settings: Kodi reads the autoscroll time once and
                      reloads Home when one of these conditions changes -->
+                <!-- 4 s: no choice of the settings, the e2e tests set it to wait less -->
+                <include content="SpotlightAutoscroll" condition="String.IsEqual(Skin.String($PARAM[interval]),4) | [$PARAM[follow] + String.IsEqual(Skin.String(SpotlightInterval),4)]">
+                    <param name="time" value="4000"/>
+                </include>
                 <include content="SpotlightAutoscroll" condition="String.IsEqual(Skin.String($PARAM[interval]),10) | [$PARAM[follow] + String.IsEqual(Skin.String(SpotlightInterval),10)]">
                     <param name="time" value="10000"/>
                 </include>
@@ -86,7 +90,7 @@
                     <param name="time" value="60000"/>
                 </include>
                 <!-- 15 s: anything else but off ("still") -->
-                <include content="SpotlightAutoscroll" condition="![String.IsEqual(Skin.String($PARAM[interval]),10) | String.IsEqual(Skin.String($PARAM[interval]),30) | String.IsEqual(Skin.String($PARAM[interval]),60) | String.IsEqual(Skin.String($PARAM[interval]),off) | [$PARAM[follow] + [String.IsEqual(Skin.String(SpotlightInterval),10) | String.IsEqual(Skin.String(SpotlightInterval),30) | String.IsEqual(Skin.String(SpotlightInterval),60) | String.IsEqual(Skin.String(SpotlightInterval),off)]]]">
+                <include content="SpotlightAutoscroll" condition="![String.IsEqual(Skin.String($PARAM[interval]),4) | String.IsEqual(Skin.String($PARAM[interval]),10) | String.IsEqual(Skin.String($PARAM[interval]),30) | String.IsEqual(Skin.String($PARAM[interval]),60) | String.IsEqual(Skin.String($PARAM[interval]),off) | [$PARAM[follow] + [String.IsEqual(Skin.String(SpotlightInterval),4) | String.IsEqual(Skin.String(SpotlightInterval),10) | String.IsEqual(Skin.String(SpotlightInterval),30) | String.IsEqual(Skin.String(SpotlightInterval),60) | String.IsEqual(Skin.String(SpotlightInterval),off)]]]">
                     <param name="time" value="15000"/>
                 </include>
                 <onleft>$PARAM[back]</onleft>

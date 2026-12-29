@@ -803,10 +803,13 @@ def test_spotlight_interval_is_a_skin_setting():
     autos = spotlight_autoscrolls()
     times = {}
     for cond, time in autos.items():
-        for value in ('10', '30', '60'):
+        for value in ('4', '10', '30', '60'):
             if cond.startswith('String.IsEqual(Skin.String($PARAM[interval]),{})'.format(value)):
                 times[value] = time
-    assert times == {'10': '10000', '30': '30000', '60': '60000'}
+    # 4 s is for the e2e tests alone, no choice of the settings
+    steps = re.search(r'^SPOTLIGHT_STEPS = (.*)$', (ROOT / 'scripts' / 'nightcity.py').read_text(), re.M).group(1)
+    assert "'4'" not in steps
+    assert times == {'4': '4000', '10': '10000', '30': '30000', '60': '60000'}
     default = [t for c, t in autos.items() if c.startswith('![')]
     assert default == ['15000']
     assert 'String.IsEqual(Skin.String($PARAM[interval]),off)' in [c for c in autos if c.startswith('![')][0]

@@ -9,7 +9,7 @@ from conftest import action, builtin, cond, info, screenshot, wait_for
 
 pytestmark = pytest.mark.e2e
 
-INTERVAL = 10  # s, the shortest the settings have
+INTERVAL = 4  # s, for tests only (Includes_Home.xml SpotlightList)
 FOLLOWS = 'Control.IsVisible(9303)'
 
 
@@ -160,14 +160,14 @@ def test_timer_stands_while_following_and_starts_over(short_interval):
     focus_row(9801)
     wait_for(FOLLOWS)
     position, title = label(key), label('Container(9002).ListItem.Label')
-    time.sleep(INTERVAL + 4)
+    time.sleep(INTERVAL + 3)
     assert label(key) == position
     builtin('SetFocus(9852)')
     wait_for('Control.HasFocus(9852)')
     back = time.time()
     assert not true(FOLLOWS)
     assert label('Container(9002).ListItem.Label') == title
-    time.sleep(INTERVAL - 3)
+    time.sleep(INTERVAL - 2.5)
     assert label(key) == position  # the interval started anew
     wait_for('!Integer.IsEqual({},{})'.format(key, position), timeout=8)
     assert time.time() - back >= INTERVAL - 1

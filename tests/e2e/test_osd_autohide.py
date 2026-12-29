@@ -103,13 +103,15 @@ def test_osd_hides_while_playing_stays_while_paused(autohide, tracks):
 
 @pytest.fixture
 def autohide_off():
+    builtin('Skin.SetString(nc.osd.hide.wait,2)')  # hidden after 3 s if it were on
     builtin('Skin.SetBool(nc.osd.autohide.off)')
     yield
     builtin('Skin.Reset(nc.osd.autohide.off)')
+    builtin('Skin.Reset(nc.osd.hide.wait)')
 
 
 def test_osd_stays_while_switched_off(autohide_off, tracks):
-    time.sleep(10)
+    time.sleep(5)
     assert osd_up()
 
 

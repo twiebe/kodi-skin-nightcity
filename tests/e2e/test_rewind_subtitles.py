@@ -188,7 +188,7 @@ def test_a_short_jump_back_shows_the_full_stream(clip_playing):
     start_state(1, True)
     at(120)
     mark = log_mark()
-    _seek_to(90)
+    _seek_to(114)
     wait_state((3, True))
     past(126, timeout=50)
     wait_state((1, True), timeout=3)  # forced on, as before
@@ -265,7 +265,7 @@ def test_the_stream_shown_off_is_only_turned_on(clip_playing):
     at(60)
     origin = _secs()
     mark = log_mark()
-    _seek_to(50)
+    _seek_to(56)
     wait_state((3, True))
     past(origin + 6, timeout=30)
     wait_state((3, False), timeout=3)
@@ -274,7 +274,7 @@ def test_the_stream_shown_off_is_only_turned_on(clip_playing):
 
 def test_turning_subtitles_on_keeps_the_runs_stream(clip_playing):
     start_state(1, False)
-    origin = jump_back(60, 50)
+    origin = jump_back(60, 56)
     wait_state((3, True))
     past(origin + 6, timeout=30)
     wait_state((3, False), timeout=3)
@@ -329,7 +329,7 @@ def test_feature_off_does_nothing(clip_playing):
 def test_pause_does_not_end_the_run(clip_playing):
     over_on()
     start_state(1, True)
-    origin = jump_back(60, 50)
+    origin = jump_back(60, 56)
     wait_state((3, True))
     rpc('Player.PlayPause', {'playerid': 1, 'play': False})
     wait_for('Player.Paused')
@@ -343,7 +343,7 @@ def test_pause_does_not_end_the_run(clip_playing):
 def test_a_user_change_lets_the_run_go(clip_playing):
     over_on()
     start_state(1, True)
-    origin = jump_back(60, 50)
+    origin = jump_back(60, 56)
     wait_state((3, True))
     time.sleep(0.5)  # the run has seen its switch
     rpc('Player.SetSubtitle', {'playerid': 1, 'subtitle': 2, 'enable': True})

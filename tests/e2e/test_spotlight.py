@@ -115,9 +115,9 @@ def test_spotlight_interval_from_skin_settings(home):
         assert values == ['30', '60', 'off', 'off', '60', '30', '15', '10', '10']
         action('select')
         wait_for('String.IsEmpty(Window.Property(nc.hp.slide))')
-        builtin('Skin.SetString(SpotlightInterval,10)')
+        builtin('Skin.SetString(SpotlightInterval,4)')
         reopen_home()
-        assert 9 <= seconds_between_changes() <= 12
+        assert 3 <= seconds_between_changes() <= 6
     finally:
         builtin('Skin.Reset(SpotlightInterval)')
         reopen_home()
@@ -125,13 +125,13 @@ def test_spotlight_interval_from_skin_settings(home):
 
 def test_home_and_movies_change_at_their_own_interval(home):
     """Home and movies have a spotlight each: the movies page's interval leaves home's alone."""
-    builtin('Skin.SetString(SpotlightInterval,10)')
-    builtin('Skin.SetString(nc.movies.interval,30)')
+    builtin('Skin.SetString(SpotlightInterval,4)')
+    builtin('Skin.SetString(nc.movies.interval,10)')
     try:
         reopen_home()
-        assert 9 <= seconds_between_changes(9000) <= 12
+        assert 3 <= seconds_between_changes(9000) <= 6
         to_page('9102', 'movies')
-        assert 29 <= seconds_between_changes(9003) <= 32
+        assert 9 <= seconds_between_changes(9003) <= 12
     finally:
         builtin('Skin.Reset(SpotlightInterval)')
         builtin('Skin.Reset(nc.movies.interval)')
