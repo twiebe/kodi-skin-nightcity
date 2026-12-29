@@ -1750,3 +1750,15 @@ msgstr "L'ordine in cui arrivano i canali."
 msgctxt "#31840"
 msgid "guide"
 msgstr "guida"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "tutti i gruppi"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 registrazione"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "registrazioni"

@@ -1750,3 +1750,15 @@ msgstr "Poradie, v akom kanály nasledujú."
 msgctxt "#31840"
 msgid "guide"
 msgstr "program"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "všetky skupiny"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 nahrávka"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "nahr."

@@ -1750,3 +1750,15 @@ msgstr "Kanalite järjekord."
 msgctxt "#31840"
 msgid "guide"
 msgstr "kava"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "kõik rühmad"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 salvestis"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "salvestist"

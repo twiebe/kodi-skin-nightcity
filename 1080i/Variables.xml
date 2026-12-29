@@ -127,7 +127,7 @@
         <value condition="Control.HasFocus(9103)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[31102]</value>
         <value condition="Control.HasFocus(9107)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[31481]</value>
         <value condition="Control.HasFocus(9120)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[31484]</value>
-        <value condition="Control.HasFocus(9130)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[19019]</value>
+        <value condition="Control.HasFocus(9130)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[19020] &amp; $LOCALIZE[19017]</value>
         <value condition="Control.HasFocus(9109)">   [COLOR state_text]OK[/COLOR] $LOCALIZE[5]</value>
     </variable>
     <!-- the titles of the library grid (Custom_1110_Library.xml), its filter and details dialogs -->
@@ -143,10 +143,12 @@
     </variable>
     <!-- Up from the tabs of live TV: out of a folder of recordings, a timer rule or the saved
          searches first, then the window before -->
+    <variable name="HintPvrFolder">
+        <value condition="String.StartsWith(Container.FolderPath,pvr://recordings/)">$LOCALIZE[31841]</value>
+        <value>$LOCALIZE[31480]</value>
+    </variable>
     <variable name="HintPvrBack">
-        <value condition="String.StartsWith(Container.FolderPath,pvr://recordings/) + !String.EndsWith(Container.FolderPath,/active/) + !String.EndsWith(Container.FolderPath,/deleted/)">$LOCALIZE[31480]</value>
-        <value condition="String.StartsWith(Container.FolderPath,pvr://timers/) + !String.EndsWith(Container.FolderPath,/timers) + !String.EndsWith(Container.FolderPath,/timers/)">$LOCALIZE[31480]</value>
-        <value condition="String.StartsWith(Container.FolderPath,pvr://search/) + String.Contains(Container.FolderPath,savedsearches)">$LOCALIZE[31480]</value>
+        <value condition="$EXP[PvrInFolder]">$VAR[HintPvrFolder]</value>
         <value>$VAR[HintWindowBack]</value>
     </variable>
     <!-- Left on a list where it is Back (the add-on browser, the file manager's left pane): a
@@ -1581,7 +1583,11 @@
         <value condition="ListItem.IsFolder">+</value>
         <value condition="Integer.IsGreater(ListItem.PlayCount,0)">▪</value>
     </variable>
+    <!-- a group says how many it holds: Kodi's own words have no singular; languages with several
+         plurals have an abbreviation in 31843 -->
     <variable name="PvrRecordingRight">
+        <value condition="ListItem.IsFolder + Integer.IsEqual(ListItem.Property(totalepisodes),1)">$LOCALIZE[31842]</value>
+        <value condition="ListItem.IsFolder + Integer.IsGreater(ListItem.Property(totalepisodes),1)">$INFO[ListItem.Property(totalepisodes)] $LOCALIZE[31843]</value>
         <value condition="!ListItem.IsFolder">$INFO[ListItem.StartDate]$INFO[ListItem.Duration,    ]</value>
     </variable>
     <variable name="PvrRecordingKicker">
@@ -1589,7 +1595,15 @@
         <value condition="!String.IsEmpty(ListItem.ChannelName)">$INFO[ListItem.ChannelName]$INFO[ListItem.StartTime, · ]</value>
         <value>$INFO[ListItem.StartDate]$INFO[ListItem.StartTime, · ]</value>
     </variable>
+    <!-- a folder has no picture: its newest recording's (list 9072) -->
+    <variable name="PvrRecordingFolder">
+        <value condition="ListItem.IsFolder + !ListItem.IsParentFolder">$INFO[ListItem.FolderPath]</value>
+    </variable>
     <variable name="PvrRecordingImage">
+        <value condition="ListItem.IsFolder + Container(9072).IsUpdating"></value>
+        <value condition="ListItem.IsFolder + !String.IsEmpty(Container(9072).ListItem(0).Art(thumb))">$INFO[Container(9072).ListItem(0).Art(thumb)]</value>
+        <value condition="ListItem.IsFolder + !String.IsEmpty(Container(9072).ListItem(0).Art(poster))">$INFO[Container(9072).ListItem(0).Art(poster)]</value>
+        <value condition="ListItem.IsFolder + !String.IsEmpty(Container(9072).ListItem(0).Icon)">$INFO[Container(9072).ListItem(0).Icon]</value>
         <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
         <value>$VAR[PvrChannelImage]</value>

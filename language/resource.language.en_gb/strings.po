@@ -1752,3 +1752,15 @@ msgstr ""
 msgctxt "#31840"
 msgid "guide"
 msgstr ""
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr ""
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr ""
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr ""

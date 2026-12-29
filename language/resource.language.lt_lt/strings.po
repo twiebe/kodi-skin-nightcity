@@ -1750,3 +1750,15 @@ msgstr "Tvarka, kuria rodomi kanalai."
 msgctxt "#31840"
 msgid "guide"
 msgstr "gidas"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "visos grupės"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 įrašas"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "įraš."

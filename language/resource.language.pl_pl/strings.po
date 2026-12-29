@@ -1750,3 +1750,15 @@ msgstr "Kolejność, w jakiej pojawiają się kanały."
 msgctxt "#31840"
 msgid "guide"
 msgstr "program"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "wszystkie grupy"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 nagranie"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "nagr."

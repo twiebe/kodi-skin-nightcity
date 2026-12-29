@@ -1750,3 +1750,15 @@ msgstr "Redoslijed kojim kanali dolaze."
 msgctxt "#31840"
 msgid "guide"
 msgstr "vodič"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "sve grupe"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 snimka"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "snim."

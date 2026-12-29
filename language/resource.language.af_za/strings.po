@@ -1750,3 +1750,15 @@ msgstr "Die volgorde waarin die kanale kom."
 msgctxt "#31840"
 msgid "guide"
 msgstr "gids"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "alle groepe"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 opname"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "opnames"

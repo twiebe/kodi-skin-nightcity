@@ -705,7 +705,7 @@ def test_home_footer_names_ok_on_the_tabs_and_the_icon():
         ('Control.HasFocus(9103)', '   {} $LOCALIZE[31102]'.format(KEY.format(OK))),
         ('Control.HasFocus(9107)', '   {} $LOCALIZE[31481]'.format(KEY.format(OK))),
         ('Control.HasFocus(9120)', '   {} $LOCALIZE[31484]'.format(KEY.format(OK))),
-        ('Control.HasFocus(9130)', '   {} $LOCALIZE[19019]'.format(KEY.format(OK))),
+        ('Control.HasFocus(9130)', '   {} $LOCALIZE[19020] & $LOCALIZE[19017]'.format(KEY.format(OK))),
         ('Control.HasFocus(9109)', '   {} $LOCALIZE[5]'.format(KEY.format(OK)))]
     assert (_string('31101'), _string('31102'), _string('31481'), _string('31484')) == (
         'all movies', 'all shows', 'all albums', 'all music videos')

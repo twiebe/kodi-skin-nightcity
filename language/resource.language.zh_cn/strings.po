@@ -1750,3 +1750,15 @@ msgstr "频道出现的顺序。"
 msgctxt "#31840"
 msgid "guide"
 msgstr "指南"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "所有分组"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 个录像"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "个录像"

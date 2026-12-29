@@ -341,7 +341,10 @@
         </definition>
     </include>
 
-    <!-- The list of a page: the rows 10 px in for the glow, their contents nested by name -->
+    <!-- in a folder: grouped recordings, the timers of a rule, the saved searches -->
+    <expression name="PvrInFolder">[String.StartsWith(Container.FolderPath,pvr://recordings/) + !String.EndsWith(Container.FolderPath,/active/) + !String.EndsWith(Container.FolderPath,/deleted/)] | [String.StartsWith(Container.FolderPath,pvr://timers/) + !String.EndsWith(Container.FolderPath,/timers) + !String.EndsWith(Container.FolderPath,/timers/)] | [String.StartsWith(Container.FolderPath,pvr://search/) + String.Contains(Container.FolderPath,savedsearches)]</expression>
+    <!-- The list of a page: the rows 10 px in for the glow, their contents nested by name. In a
+         folder Left goes up, out of it, and its hint says so. -->
     <include name="PvrList">
         <param name="row"/>
         <param name="mark" default=""/>
@@ -356,6 +359,7 @@
                 <viewtype label="535">list</viewtype>
                 <scrolltime tween="quadratic">200</scrolltime>
                 <onup>9060</onup>
+                <onleft condition="$EXP[PvrInFolder]">Action(ParentDir)</onleft>
                 <onright>$PARAM[onright]</onright>
                 <pagecontrol>5900</pagecontrol>
                 <itemlayout width="1240" height="56">
@@ -391,6 +395,12 @@
                     </control>
                 </focusedlayout>
             </control>
+            <include content="LevelHintLeft">
+                <param name="id" value="9058"/>
+                <param name="label" value="$VAR[HintPvrFolder]"/>
+                <param name="visible" value="$EXP[PvrInFolder] + !System.HasActiveModalDialog"/>
+                <param name="animate" value="!Player.HasVideo"/>
+            </include>
             <include>PvrRail</include>
             <include>PvrEmpty</include>
         </definition>

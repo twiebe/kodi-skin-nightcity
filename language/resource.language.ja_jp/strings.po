@@ -1750,3 +1750,15 @@ msgstr "チャンネルが表示される順序。"
 msgctxt "#31840"
 msgid "guide"
 msgstr "番組表"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "すべてのグループ"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 件の録画"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "件の録画"

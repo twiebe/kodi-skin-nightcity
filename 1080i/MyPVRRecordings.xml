@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Recordings: Kodi groups the ones of a series in folders (19270 switches that). OK plays or
-     opens the folder, Info opens the recording's page, the context menu deletes. Right leads to the
+     opens the folder, Left leaves it, Info opens the recording's page, the context menu deletes. Right leads to the
      pills: sort, direction, what to show, grouping. -->
 <window>
     <include>PvrPageFocus</include>
@@ -19,6 +19,15 @@
                 <param name="right" value="$VAR[PvrRecordingRight]"/>
                 <param name="onright" value="9070"/>
             </include>
+            <!-- off the screen: the newest recording of the focused folder, for its picture -->
+            <control type="list" id="9072">
+                <left>-3000</left>
+                <width>10</width>
+                <height>10</height>
+                <itemlayout width="10" height="10"/>
+                <focusedlayout width="10" height="10"/>
+                <content sortby="date" sortorder="descending" limit="1">$VAR[PvrRecordingFolder]</content>
+            </control>
             <control type="group">
                 <left>1431</left>
                 <top>150</top>

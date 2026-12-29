@@ -1750,3 +1750,15 @@ msgstr "Järjestys, jossa kanavat tulevat."
 msgctxt "#31840"
 msgid "guide"
 msgstr "opas"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "kaikki ryhmät"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 tallenne"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "tallennetta"

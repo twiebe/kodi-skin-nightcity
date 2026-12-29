@@ -1750,3 +1750,15 @@ msgstr "Порядок, в котором идут каналы."
 msgctxt "#31840"
 msgid "guide"
 msgstr "гид"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "все группы"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 запись"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "зап."

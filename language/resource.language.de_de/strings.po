@@ -1750,3 +1750,15 @@ msgstr "In welcher Reihenfolge die Sender kommen."
 msgctxt "#31840"
 msgid "guide"
 msgstr "Programm"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "Alle Gruppen"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 Aufnahme"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "Aufnahmen"

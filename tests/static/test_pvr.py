@@ -270,8 +270,25 @@ def test_channel_without_a_programme_shows_no_times_of_one():
 
 def test_up_from_the_tabs_names_the_folder_above():
     assert variable('HintPvrBack')[-1] == (None, '$VAR[HintWindowBack]')
-    assert any('pvr://recordings/' in (condition or '') and text == '$LOCALIZE[31480]'
-               for condition, text in variable('HintPvrBack'))
+    assert variable('HintPvrBack')[0] == ('$EXP[PvrInFolder]', '$VAR[HintPvrFolder]')
+    assert variable('HintPvrFolder') == [('String.StartsWith(Container.FolderPath,pvr://recordings/)', '$LOCALIZE[31841]'),
+                                         (None, '$LOCALIZE[31480]')]
+
+
+def test_left_goes_out_of_a_folder():
+    """Grouped recordings, the timers of a rule, saved searches; on their first level Left stays."""
+    pvr = parse(ROOT / '1080i' / 'Includes_Pvr.xml')
+    folder = next(e.text for e in pvr.iter('expression') if e.get('name') == 'PvrInFolder')
+    for part in ('pvr://recordings/', 'pvr://timers/', 'pvr://search/', '!String.EndsWith(Container.FolderPath,/active/)'):
+        assert part in folder
+    rows = next(i for i in pvr.iter('include') if i.get('name') == 'PvrList').find(".//control[@id='50']")
+    assert actions(rows, 'onleft') == [('$EXP[PvrInFolder]', 'Action(ParentDir)')]
+
+
+def test_a_folder_of_recordings_shows_the_newest_one():
+    newest = controls('MyPVRRecordings.xml')['9072'].find('content')
+    assert (newest.get('sortby'), newest.get('sortorder'), newest.get('limit')) == ('date', 'descending', '1')
+    assert newest.text == '$VAR[PvrRecordingFolder]'
 
 
 def test_live_keys():

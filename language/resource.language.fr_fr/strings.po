@@ -1750,3 +1750,15 @@ msgstr "L'ordre dans lequel les chaînes se suivent."
 msgctxt "#31840"
 msgid "guide"
 msgstr "guide"
+
+msgctxt "#31841"
+msgid "all groups"
+msgstr "tous les groupes"
+
+msgctxt "#31842"
+msgid "1 recording"
+msgstr "1 enregistrement"
+
+msgctxt "#31843"
+msgid "recordings"
+msgstr "enregistrements"

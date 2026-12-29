@@ -310,6 +310,10 @@ def test_recordings_open_a_folder_and_play(tv):
     tab('tvrecordings')
     builtin('SetFocus(50,0,absolute)')
     wait_for('ListItem.IsFolder')
+    wait_for('String.IsEqual(ListItem.Property(totalepisodes),2)')
+    # the picture of its newest recording
+    wait_for('!Container(9072).IsUpdating + String.Contains(Container(9072).ListItem(0).Label,Harbour)')
+    assert 'programme' in info('Container(9072).ListItem(0).Icon')['Container(9072).ListItem(0).Icon']
     action('select')
     wait_for('String.Contains(ListItem.Label,Harbour) + !ListItem.IsFolder | ListItem.IsParentFolder')
     if cond('ListItem.IsParentFolder')['ListItem.IsParentFolder']:
@@ -323,8 +327,13 @@ def test_recordings_open_a_folder_and_play(tv):
     wait_for('Player.HasVideo + PVR.IsPlayingRecording', timeout=15)
     action('stop')
     wait_for('!Player.HasMedia + Window.IsActive(tvrecordings)', timeout=15)
-    action('back')  # out of the folder: Kodi opens the window in it again
-    wait_for('Window.IsActive(tvrecordings) + ListItem.IsFolder')
+    # still in the folder: Kodi opens the window in it again
+    wait_for('Control.HasFocus(50) + Control.IsVisible(9058)')
+    action('left')  # out of it, onto it
+    wait_for('Window.IsActive(tvrecordings) + ListItem.IsFolder + !Control.IsVisible(9058)')
+    folder = info('Container.FolderPath')
+    action('left')
+    assert info('Container.FolderPath') == folder
 
 
 def test_timer_of_the_home_page_has_the_cursor_on_its_page(tv_page):
