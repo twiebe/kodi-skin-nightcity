@@ -467,7 +467,8 @@ def combos():
                 skin['nc.{}.slot{}'.format(page, n)] = key
             if page in SPOTLIGHT:
                 skin[SPOTLIGHT[page]] = rnd.choice(['', 'unwatched', 'off'])
-        for name in ('SpotlightInterval', 'nc.movies.interval', 'nc.shows.interval'):
+        skin['nc.tv.spotlight'] = rnd.choice(['', 'all', 'group', 'off'])
+        for name in ('SpotlightInterval', 'nc.movies.interval', 'nc.shows.interval', 'nc.tv.interval'):
             skin[name] = rnd.choice(['', '30', 'off'])
         yield skin
 
@@ -476,7 +477,8 @@ LOADERS = {'9000', '9001', '9002', '9003', '9721', '9722', '9723', '9724', '9725
           {'{}{}{}'.format(b, kind, n) for b in PAGES.values() for kind in (2, 7) for n in range(1, 13)} | \
           {'9290', '9490', '9590', '9890', '9990'} | \
           {'{}0{}9'.format(b, n) for b in PAGES.values() for n in range(1, 13)} | \
-          {'970{}9'.format(n) for n in range(1, 6)}  # row counters; a row's loading card (RowLoadingCard), reached while its list waits
+          {'970{}9'.format(n) for n in range(1, 6)} | {'8800', '8890'} | \
+          {'88{}'.format(n) for n in (31, 32, 33, 34, 35, 219, 229, 239, 249)}  # row counters; a row's loading card (RowLoadingCard), reached while its list waits
 # reached by Back in the quick menu only, a numeric target that passes the focus on
 STAND_INS = {'9189'}
 
@@ -492,6 +494,7 @@ def test_home_navigation_for_any_combination(skin):
 # category button -> (label, tab, first control on the right)
 CATEGORIES = {'9005': (31264, 'menu', '500'), '9002': (10000, 'home', '200'), '9003': (342, 'movies', '300'),
               '9004': (20343, 'shows', '400'), '9009': (2, 'music', '1021'), '9010': (20389, 'musicvideos', '1321'),
+              '9013': (19020, 'tv', '1411'),
               '9007': (31445, 'ratings', '800'), '9006': (14200, 'player', '700'),
               '9008': (31726, 'news', '900')}
 CATEGORY = {'home': '9002', 'movies': '9003', 'shows': '9004', 'music': '9009', 'musicvideos': '9010'}

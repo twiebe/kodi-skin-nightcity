@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TV and radio channels: number, logo, name and what is on, the focused channel's programme beside
+     the list. OK plays the channel, Info opens the programme's page, the context menu has the rest
+     (Kodi). The tabs on top lead to the guide, the recordings and the timers (PvrTop,
+     Includes_Pvr.xml). -->
+<window>
+    <include>PvrPageFocus</include>
+    <views>50</views>
+    <controls>
+        <include>Background</include>
+        <include content="PvrTop">
+            <param name="tab" value="9061"/>
+            <param name="name" value="$LOCALIZE[19019]"/>
+            <param name="group" value="true"/>
+        </include>
+        <control type="group">
+            <include>WindowFade</include>
+            <include content="PvrList">
+                <param name="row" value="PvrChannelRow"/>
+            </include>
+            <control type="group">
+                <left>1431</left>
+                <top>150</top>
+                <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+                <include content="PvrDetail">
+                    <param name="image" value="$VAR[PvrChannelImage]"/>
+                    <param name="kicker" value="$VAR[PvrNowTimes]"/>
+                    <param name="title" value="$VAR[PvrNowTitle]"/>
+                    <param name="sub" value="$VAR[PvrSub]"/>
+                </include>
+                <control type="group">
+                    <top>772</top>
+                    <visible>!String.IsEmpty(ListItem.NextTitle)</visible>
+                    <include content="RowHeader">
+                        <param name="label" value="$LOCALIZE[19031] $INFO[ListItem.NextStartTime]"/>
+                        <param name="width" value="425"/>
+                    </include>
+                    <control type="label">
+                        <top>34</top>
+                        <width>425</width>
+                        <height>40</height>
+                        <font>font_body</font>
+                        <textcolor>text_dim</textcolor>
+                        <label>$INFO[ListItem.NextTitle]</label>
+                    </control>
+                </control>
+            </control>
+        </control>
+        <include>PvrNumberInput</include>
+    </controls>
+</window>

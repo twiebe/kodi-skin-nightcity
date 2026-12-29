@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Channel groups (the settings of PVR, "Manage..." of a channel, the channel manager): the focused group's
+     channels on the right, the others left of them; OK adds one or takes it out. A group of the
+     PVR client keeps its channels, only one made here can be deleted (28), which tells them apart.
+     Kodi ids: 13 groups, 11 the other channels, 12 the group's, 21 and 22 their headings, 26 new, 27
+     rename, 28 delete, 25 hide, 34 TV or radio, 29 OK, which saves. Not here: 20, the group's
+     name, and 35, its picture anew, which the skin shows nowhere. -->
+<window>
+    <depth>DepthDialog</depth>
+    <defaultcontrol always="true">9000</defaultcontrol>
+    <!-- then the list (Timers.xml) -->
+    <onload>Skin.TimerStart(nc_pvr_manager)</onload>
+    <controls>
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>1800</width>
+            <height>912</height>
+            <include>DialogFrame</include>
+            <include content="DialogHeading">
+                <param name="label" value="$VAR[PvrManagerGroupsTitle]"/>
+                <param name="width" value="1720"/>
+            </include>
+            <include content="PvrManagerHeading">
+                <param name="left" value="60"/>
+                <param name="width" value="360"/>
+                <param name="label" value="$LOCALIZE[19146]"/>
+            </include>
+            <include content="PvrManagerList">
+                <param name="id" value="13"/>
+                <param name="left" value="30"/>
+                <param name="top" value="134"/>
+                <param name="width" value="420"/>
+                <param name="rowwidth" value="400"/>
+                <param name="height" value="748"/>
+                <param name="textwidth" value="360"/>
+                <param name="inset" value="10"/>
+                <onright condition="Integer.IsGreater(Container(11).NumItems,0)">11</onright>
+                <onright condition="!Integer.IsGreater(Container(11).NumItems,0) + Integer.IsGreater(Container(12).NumItems,0)">12</onright>
+                <onright condition="!Integer.IsGreater(Container(11).NumItems,0) + !Integer.IsGreater(Container(12).NumItems,0)">9000</onright>
+            </include>
+            <include content="PvrManagerHeading">
+                <param name="id" value="21"/>
+                <param name="left" value="500"/>
+                <param name="width" value="380"/>
+            </include>
+            <include content="PvrManagerList">
+                <param name="id" value="11"/>
+                <param name="left" value="470"/>
+                <param name="top" value="134"/>
+                <param name="width" value="440"/>
+                <param name="rowwidth" value="420"/>
+                <param name="height" value="748"/>
+                <param name="textwidth" value="340"/>
+                <param name="inset" value="10"/>
+                <param name="signs" value="Control.IsEnabled(28)"/>
+                <onleft>13</onleft>
+                <onright condition="Integer.IsGreater(Container(12).NumItems,0)">12</onright>
+                <onright condition="!Integer.IsGreater(Container(12).NumItems,0)">9000</onright>
+            </include>
+            <include content="PvrManagerHeading">
+                <param name="id" value="22"/>
+                <param name="left" value="960"/>
+                <param name="width" value="380"/>
+            </include>
+            <include content="PvrManagerList">
+                <param name="id" value="12"/>
+                <param name="left" value="930"/>
+                <param name="top" value="134"/>
+                <param name="width" value="440"/>
+                <param name="rowwidth" value="420"/>
+                <param name="height" value="748"/>
+                <param name="textwidth" value="340"/>
+                <param name="inset" value="10"/>
+                <param name="sign" value="ui/spin_minus_focus.png"/>
+                <param name="signs" value="Control.IsEnabled(28)"/>
+                <onleft condition="Integer.IsGreater(Container(11).NumItems,0)">11</onleft>
+                <onleft condition="!Integer.IsGreater(Container(11).NumItems,0)">13</onleft>
+                <onright>9000</onright>
+            </include>
+            <include content="PvrManagerHeading">
+                <param name="left" value="1420"/>
+                <param name="width" value="320"/>
+                <param name="label" value="$LOCALIZE[19141]"/>
+            </include>
+            <control type="grouplist" id="9000">
+                <left>1390</left>
+                <top>134</top>
+                <width>380</width>
+                <height>332</height>
+                <orientation>vertical</orientation>
+                <itemgap>-20</itemgap>
+                <onup>9000</onup>
+                <ondown>9000</ondown>
+                <onleft condition="Integer.IsGreater(Container(12).NumItems,0)">12</onleft>
+                <onleft condition="!Integer.IsGreater(Container(12).NumItems,0) + Integer.IsGreater(Container(11).NumItems,0)">11</onleft>
+                <onleft condition="!Integer.IsGreater(Container(12).NumItems,0) + !Integer.IsGreater(Container(11).NumItems,0)">13</onleft>
+                <control type="button" id="26">
+                    <width>380</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[15019]</label>
+                </control>
+                <control type="button" id="27">
+                    <width>380</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[118]</label>
+                </control>
+                <control type="button" id="28">
+                    <width>380</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[117]</label>
+                </control>
+                <control type="radiobutton" id="25">
+                    <width>380</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19289]</label>
+                </control>
+                <control type="button" id="34">
+                    <width>380</width>
+                    <include>SettingsRowLook</include>
+                    <label>$VAR[PvrManagerOther]</label>
+                </control>
+                <control type="button" id="29">
+                    <width>380</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[186]</label>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

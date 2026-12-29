@@ -425,7 +425,7 @@ msgstr "niet beschikbaar op dit apparaat"
 
 msgctxt "#31155"
 msgid "stats"
-msgstr "statistieken"
+msgstr "stats"
 
 msgctxt "#31159"
 msgid "Playback & media"
@@ -1730,3 +1730,23 @@ msgstr "Deze lijst is leeg."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Niets past bij dit filter."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Spotlight-volgorde"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Spotlight van de tv-pagina."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "De zenders in de spotlight: de laatst bekeken, allemaal of één groep."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "De volgorde waarin de zenders komen."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "gids"

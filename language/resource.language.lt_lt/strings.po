@@ -425,7 +425,7 @@ msgstr "šiame įrenginyje neprieinama"
 
 msgctxt "#31155"
 msgid "stats"
-msgstr "statistika"
+msgstr "stat."
 
 msgctxt "#31159"
 msgid "Playback & media"
@@ -1730,3 +1730,23 @@ msgstr "Šis sąrašas tuščias."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Šiam filtrui nieko neatitinka."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Akcentų tvarka"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "TV puslapio akcentai."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Kanalai, kuriuos rodo akcentai: paskutiniai žiūrėti, visi arba viena grupė."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "Tvarka, kuria rodomi kanalai."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "gidas"

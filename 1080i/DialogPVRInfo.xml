@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The page of a programme (pvrguideinfo) or of a recording (pvrrecordinginfo): Kodi loads this file
+     for both. Kodi ids: 4 find similar, 5 switch to the channel, 6 record, stop or delete the timer
+     (Kodi labels it), 7 close, 8 play the recording, 9 add a timer rule, 10 play the programme, 11
+     set a reminder. Of a programme Kodi hides what does not apply; for a recording it leaves that to
+     the skin. -->
+<window>
+    <depth>DepthDialog</depth>
+    <defaultcontrol always="true">9000</defaultcontrol>
+    <controls>
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>1600</width>
+            <height>780</height>
+            <include>DialogFrame</include>
+            <control type="image">
+                <left>40</left>
+                <top>40</top>
+                <width>480</width>
+                <height>270</height>
+                <aspectratio align="left" aligny="top">keep</aspectratio>
+                <texture background="true">$VAR[PvrRecordingImage]</texture>
+            </control>
+            <include content="Kicker">
+                <param name="label" value="$VAR[PvrInfoKicker]"/>
+                <param name="left" value="560"/>
+                <param name="top" value="36"/>
+                <param name="width" value="1000"/>
+            </include>
+            <control type="textbox">
+                <left>560</left>
+                <top>66</top>
+                <width>1000</width>
+                <height>124</height>
+                <font>font_title</font>
+                <textcolor>text</textcolor>
+                <label>$VAR[PvrInfoTitle]</label>
+            </control>
+            <control type="label">
+                <left>560</left>
+                <top>194</top>
+                <width>1000</width>
+                <height>40</height>
+                <aligny>center</aligny>
+                <font>font_small</font>
+                <textcolor>state_text</textcolor>
+                <label>$VAR[PvrFacts]</label>
+            </control>
+            <control type="textbox" id="9010">
+                <left>560</left>
+                <top>246</top>
+                <width>980</width>
+                <height>LookPlot10Height</height>
+                <font>font_body</font>
+                <textcolor>text_dim</textcolor>
+                <pagecontrol>60</pagecontrol>
+                <label>$INFO[ListItem.Plot]</label>
+            </control>
+            <!-- a long text: Up from the buttons onto its scrollbar, Up and Down page it -->
+            <control type="scrollbar" id="60">
+                <left>1550</left>
+                <top>246</top>
+                <width>10</width>
+                <height>400</height>
+                <orientation>vertical</orientation>
+                <showonepage>false</showonepage>
+                <texturesliderbackground colordiffuse="surface_alt">ui/white.png</texturesliderbackground>
+                <texturesliderbar colordiffuse="text_mute">ui/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="focus">ui/white.png</texturesliderbarfocus>
+                <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(60)"/></include>
+                <onup>Action(Back)</onup>
+                <ondown>9000</ondown>
+                <onleft>9000</onleft>
+                <onright>9000</onright>
+            </control>
+            <control type="grouplist" id="9000">
+                <left>30</left>
+                <top>676</top>
+                <width>1540</width>
+                <height>74</height>
+                <orientation>horizontal</orientation>
+                <itemgap>-4</itemgap>
+                <onup condition="Control.IsVisible(60)">60</onup>
+                <onup condition="!Control.IsVisible(60)">Action(Back)</onup>
+                <ondown>noop</ondown>
+                <include content="PillButton">
+                    <param name="id" value="5"/>
+                    <param name="label" value="▶ $LOCALIZE[19165]"/>
+                    <param name="visible" value="Window.IsActive(pvrguideinfo)"/>
+                    <param name="color" value="accent"/>
+                    <param name="textcolor" value="accent"/>
+                </include>
+                <include content="PillButton">
+                    <param name="id" value="10"/>
+                    <param name="label" value="▶ $LOCALIZE[19190]"/>
+                    <param name="visible" value="Window.IsActive(pvrguideinfo)"/>
+                </include>
+                <include content="PillButton">
+                    <param name="id" value="8"/>
+                    <param name="label" value="▶ $LOCALIZE[19687]"/>
+                    <param name="visible" value="true"/>
+                </include>
+                <include content="PillButton">
+                    <param name="id" value="6"/>
+                    <param name="visible" value="Window.IsActive(pvrguideinfo)"/>
+                </include>
+                <include content="PillButton">
+                    <param name="id" value="11"/>
+                    <param name="label" value="$LOCALIZE[826]"/>
+                    <param name="visible" value="Window.IsActive(pvrguideinfo)"/>
+                </include>
+                <include content="PillButton">
+                    <param name="id" value="9"/>
+                    <param name="label" value="$LOCALIZE[19061]"/>
+                    <param name="visible" value="Window.IsActive(pvrguideinfo)"/>
+                </include>
+                <include content="PillButton">
+                    <param name="id" value="4"/>
+                    <param name="label" value="$LOCALIZE[19003]"/>
+                    <param name="visible" value="true"/>
+                </include>
+            </control>
+        </control>
+    </controls>
+</window>

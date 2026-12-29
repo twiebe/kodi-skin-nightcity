@@ -1730,3 +1730,23 @@ msgstr "Aquesta llista és buida."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Res no coincideix amb aquest filtre."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Ordre del destacat"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Destacat de la pàgina de TV."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Els canals que mostra el destacat: els últims vistos, tots o un grup."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "L'ordre en què surten els canals."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "guia"

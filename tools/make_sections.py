@@ -37,8 +37,8 @@ _spec.loader.exec_module(nightcity)
 VIDEO_PAGES = ('home', 'movies', 'shows')
 PAGES = VIDEO_PAGES + ('music', 'musicvideos')
 BASE = {'home': '92', 'movies': '94', 'shows': '95', 'music': '98', 'musicvideos': '99'}
-SETTINGS = {'home': 200, 'movies': 300, 'shows': 400, 'music': 1000, 'musicvideos': 1300}
-CATEGORY = {'home': 9002, 'movies': 9003, 'shows': 9004, 'music': 9009, 'musicvideos': 9010}
+SETTINGS = {'home': 200, 'movies': 300, 'shows': 400, 'music': 1000, 'musicvideos': 1300, 'tv': 1400}
+CATEGORY = {'home': 9002, 'movies': 9003, 'shows': 9004, 'music': 9009, 'musicvideos': 9010, 'tv': 9013}
 # what a section without options shows on the movies and shows pages
 IMPLICIT = {'home': '', 'movies': 'movies', 'shows': 'shows', 'music': '', 'musicvideos': ''}
 PAGE_SHOWN = {
@@ -524,7 +524,7 @@ def settings_defaults():
         out.append('        <onload condition="{} + {}">Skin.SetString({},15)</onload>'.format(empty, home, name))
         out.append('        <onload condition="{} + !{}">Skin.SetString({},$INFO[Skin.String(SpotlightInterval)])</onload>'.format(empty, home, name))
     # the nib of each interval slider where its interval is (script spot_interval), after the defaults
-    for page in VIDEO_PAGES:
+    for page in VIDEO_PAGES + ('tv',):
         out.append('        <onload>NotifyAll(nightcity,spot_interval:{}:0)</onload>'.format(page))
     out.append('    </include>')
     return out
@@ -613,12 +613,25 @@ def settings_slots(page):
 # interval; their skin strings are nightcity.SPOTLIGHT_SOURCES and SPOTLIGHT_INTERVALS
 LABELS = {'home': ('SpotlightSourceLabel', 'SpotlightIntervalLabel'),
           'movies': ('MoviesSpotlightLabel', 'MoviesIntervalLabel'),
-          'shows': ('ShowsSpotlightLabel', 'ShowsIntervalLabel')}
+          'shows': ('ShowsSpotlightLabel', 'ShowsIntervalLabel'),
+          'tv': ('TvSpotlightLabel', 'TvIntervalLabel')}
 
 
 def settings_header(page):
     base = SETTINGS[page]
     source, interval = base + 11, base + 12
+    # TV: a row for the order between the two, and no slots below them
+    order = base + 14 if page == 'tv' else None
+    order_row = [] if not order else [
+        '        <control type="button" id="{}">'.format(order),
+        '            <include>HomePagesRow</include>',
+        '            <label>$LOCALIZE[31836]</label>',
+        '            <label2>$VAR[TvOrderLabel]  ›</label2>',
+        '            ' + action('onleft', str(CATEGORY[page])),
+        '            ' + action('onclick', 'NotifyAll(nightcity,spot_order)'),
+        '            ' + action('onright', 'Action(Select)'),
+        '            <visible>!String.IsEqual(Skin.String({}),off)</visible>'.format(nightcity.SPOTLIGHT_SOURCES[page][0]),
+        '        </control>']
     slide = 'String.IsEmpty(Window.Property(nc.hp.slide))'
     step = 'NotifyAll(nightcity,spot_interval:{}:{{}})'.format(page)
     return ['    <!-- Spotlight rows of the {} category: the source opens the list of its values'.format(page),
@@ -637,7 +650,7 @@ def settings_header(page):
             '            ' + action('onleft', str(CATEGORY[page])),
             '            ' + action('onclick', 'NotifyAll(nightcity,spot_source:{})'.format(page)),
             '            ' + action('onright', 'Action(Select)'),
-            '        </control>',
+            '        </control>'] + order_row + [
             '        <control type="group" id="{}">'.format(base + 13),
             '            <width>1260</width>',
             '            <height>72</height>',
@@ -652,8 +665,8 @@ def settings_header(page):
             '                ' + action('onleft', str(CATEGORY[page])),
             '                ' + action('onright', step.format(1), '!' + slide),
             '                ' + action('onright', 'Action(Select)', slide),
-            '                ' + action('onup', str(source)),
-            '                ' + action('ondown', str(base + 21)),
+            '                ' + action('onup', str(order or source)),
+            '                ' + action('ondown', str(source if order else base + 21)),
             '                ' + action('onunfocus', 'ClearProperty(nc.hp.slide)'),
             '            </control>',
             '            <control type="label">',
@@ -948,7 +961,7 @@ def render():
     for page in PAGES:
         out += slot_include(page) + loader_include(page) + slots_include(page) + counter_include(page)
     out += row_numbers() + trending_variables() + custom_variables() + settings_defaults()
-    for page in VIDEO_PAGES:
+    for page in VIDEO_PAGES + ('tv',):
         out += settings_header(page)
     for page in PAGES:
         out += settings_slots(page)

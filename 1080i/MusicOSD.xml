@@ -11,6 +11,8 @@
     <defaultcontrol always="true">602</defaultcontrol>
     <!-- the queue's cursor on the playing track, and whether it holds one album -->
     <onload>NotifyAll(nightcity,music_queue_select)</onload>
+    <!-- radio without timeshift has no pause button -->
+    <onload condition="PVR.IsPlayingRadio + !Player.PauseEnabled">SetFocus(603)</onload>
     <animation effect="fade" time="150">WindowOpen</animation>
     <animation effect="fade" time="150">WindowClose</animation>
     <controls>
@@ -32,6 +34,8 @@
             <include content="PillButton">
                 <param name="id" value="601"/>
                 <param name="label" value="⏮"/>
+                <!-- radio skips and pauses only with timeshift -->
+                <param name="visible" value="!PVR.IsPlayingRadio | Player.SeekEnabled"/>
                 <param name="onclick" value="PlayerControl(Previous)"/>
             </include>
             <include content="PillButton">
@@ -39,6 +43,7 @@
                 <param name="label" value="$VAR[PlayPauseLabel]"/>
                 <param name="color" value="accent"/>
                 <param name="textcolor" value="accent"/>
+                <param name="visible" value="!PVR.IsPlayingRadio | Player.PauseEnabled"/>
                 <param name="onclick" value="PlayerControl(Play)"/>
             </include>
             <include content="PillButton">
@@ -49,6 +54,7 @@
             <include content="PillButton">
                 <param name="id" value="604"/>
                 <param name="label" value="⏭"/>
+                <param name="visible" value="!PVR.IsPlayingRadio | Player.SeekEnabled"/>
                 <param name="onclick" value="PlayerControl(Next)"/>
             </include>
         </control>
@@ -61,8 +67,11 @@
             <align>right</align>
             <itemgap>-4</itemgap>
             <onup>Dialog.Close(musicosd)</onup>
-            <onleft>604</onleft>
-            <onright>601</onright>
+            <onleft condition="!PVR.IsPlayingRadio | Player.SeekEnabled">604</onleft>
+            <onleft condition="PVR.IsPlayingRadio + !Player.SeekEnabled">603</onleft>
+            <onright condition="!PVR.IsPlayingRadio | Player.SeekEnabled">601</onright>
+            <onright condition="PVR.IsPlayingRadio + !Player.SeekEnabled + Player.PauseEnabled">602</onright>
+            <onright condition="PVR.IsPlayingRadio + !Player.SeekEnabled + !Player.PauseEnabled">603</onright>
             <ondown condition="Control.IsVisible(701)">701</ondown>
             <ondown condition="Control.IsVisible(700)">700</ondown>
             <ondown>noop</ondown>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What to search the guide for ("Edit search..." and "New search..." of MyPVRSearch.xml); without this file
+     the two do nothing. Kodi ids: 9 term, 10 to 24, 27, 30 and 31 the rows, 25 cancel, 26 search,
+     28 defaults, 29 save. The rows look like those of the settings dialog (DialogSettings.xml). -->
+<window>
+    <depth>DepthDialog</depth>
+    <defaultcontrol always="true">9</defaultcontrol>
+    <controls>
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>1400</width>
+            <height>914</height>
+            <include>DialogFrame</include>
+            <include content="DialogHeading">
+                <param name="label" value="$LOCALIZE[19142]"/>
+                <param name="width" value="1320"/>
+            </include>
+            <!-- the buttons under the rows close their round (DESIGN.md Navigation) -->
+            <control type="grouplist" id="9001">
+                <left>30</left>
+                <top>74</top>
+                <width>1340</width>
+                <height>696</height>
+                <orientation>vertical</orientation>
+                <itemgap>-20</itemgap>
+                <onup>9002</onup>
+                <ondown>9002</ondown>
+                <control type="edit" id="9">
+                    <width>1340</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19133]</label>
+                </control>
+                <control type="radiobutton" id="10">
+                    <width>1340</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19134]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="radiobutton" id="11">
+                    <width>1340</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19135]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="spincontrolex" id="18">
+                    <width>1340</width>
+                    <include>SettingsSpinLook</include>
+                    <label>$LOCALIZE[515]</label>
+                </control>
+                <control type="radiobutton" id="20">
+                    <width>1340</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19132]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="spincontrolex" id="21">
+                    <width>1340</width>
+                    <include>SettingsSpinLook</include>
+                    <label>$LOCALIZE[19141]</label>
+                </control>
+                <control type="spincontrolex" id="23">
+                    <width>1340</width>
+                    <include>SettingsSpinLook</include>
+                    <label>$LOCALIZE[19148]</label>
+                </control>
+                <control type="edit" id="14">
+                    <width>1340</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19128]</label>
+                </control>
+                <control type="edit" id="16">
+                    <width>1340</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19126]</label>
+                </control>
+                <control type="edit" id="15">
+                    <width>1340</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19129]</label>
+                </control>
+                <control type="edit" id="17">
+                    <width>1340</width>
+                    <include>SettingsRowLook</include>
+                    <label>$LOCALIZE[19127]</label>
+                </control>
+                <control type="spincontrolex" id="12">
+                    <width>1340</width>
+                    <include>SettingsSpinLook</include>
+                    <label>$LOCALIZE[19130]</label>
+                </control>
+                <control type="spincontrolex" id="13">
+                    <width>1340</width>
+                    <include>SettingsSpinLook</include>
+                    <label>$LOCALIZE[19131]</label>
+                </control>
+                <control type="radiobutton" id="30">
+                    <width>1340</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19339]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="radiobutton" id="31">
+                    <width>1340</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19340]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="radiobutton" id="19">
+                    <width>1340</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19121]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="radiobutton" id="24">
+                    <width>1340</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19124]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="radiobutton" id="27">
+                    <width>1340</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19125]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+                <control type="radiobutton" id="22">
+                    <width>1340</width>
+                    <include>SettingsToggleLook</include>
+                    <label>$LOCALIZE[19123]</label>
+                    <onright>Action(Select)</onright>
+                </control>
+            </control>
+            <control type="group">
+                <top>820</top>
+                <control type="grouplist" id="9002">
+                    <left>30</left>
+                    <top>-10</top>
+                    <width>1340</width>
+                    <height>74</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>4</itemgap>
+                    <align>right</align>
+                    <onup>22</onup>
+                    <ondown>9</ondown>
+                    <include content="Button">
+                        <param name="id" value="26"/>
+                        <param name="label" value="$LOCALIZE[137]"/>
+                        <param name="width" value="260"/>
+                    </include>
+                    <include content="Button">
+                        <param name="id" value="29"/>
+                        <param name="label" value="$LOCALIZE[190]"/>
+                        <param name="width" value="260"/>
+                    </include>
+                    <include content="Button">
+                        <param name="id" value="25"/>
+                        <param name="label" value="$LOCALIZE[222]"/>
+                        <param name="width" value="260"/>
+                    </include>
+                    <include content="Button">
+                        <param name="id" value="28"/>
+                        <param name="label" value="$LOCALIZE[13007]"/>
+                        <param name="width" value="260"/>
+                    </include>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

@@ -1,5 +1,6 @@
 import sys
 import threading
+import types
 import pytest
 import importlib.util
 import json
@@ -897,7 +898,7 @@ def test_back_keymap_turns_previous_menu_into_back_on_info_pages():
     root = ET.fromstring(nightcity.BACK_KEYMAP)
     # the library grid: test_library_bar.py; the player's chapter and cast rows: Back held only
     assert [w.tag for w in root] == ['movieinformation', 'videobookmarks', 'videoosd', 'window1141', 'window1110', 'home', 'music',
-                                     'videos', 'fullscreenvideo'] + SETTINGS_WINDOWS
+                                     'videos', 'fullscreenvideo', 'fullscreenlivetv'] + SETTINGS_WINDOWS
     keys = {(device.tag, key.tag, key.get('mod')): key.text for device in root.find('movieinformation') for key in device}
     assert {k: v for k, v in keys.items() if not k[2] and 'play_key' not in v} == {
         ('keyboard', 'escape', None): 'Back', ('gamepad', 'back', None): 'Back', ('mouse', 'rightclick', None): 'Back'}
@@ -4550,6 +4551,87 @@ def test_spotlight_source_is_chosen_from_a_list(monkeypatch, page, name, current
     nightcity.COMMANDS['spot_source'](page)
     titles = ['#31227', '#31228', '#351'] if page == 'shows' else ['#31003', '#31004', '#351']
     assert picked == [('#31002', titles, at)]
+    assert fake.builtins == done
+
+
+@pytest.mark.parametrize('current, group, pick, at, done', [
+    ('', '', 3, 0, ['Skin.SetString(nc.tv.group,"Kino%2c%20Serien@2")', 'Skin.SetString(nc.tv.group.name,"Kino, Serien")',
+                    'Skin.SetString(nc.tv.spotlight,"group")']),
+    ('group', 'News@2', 1, 2, ['Skin.SetString(nc.tv.spotlight,all)']),
+    ('group', 'News@2', 2, 2, []), ('group', 'Gone@2', -1, 0, []),
+    ('all', '', 0, 1, ['Skin.Reset(nc.tv.spotlight)']), ('', '', 4, 0, ['Skin.SetString(nc.tv.spotlight,off)'])])
+def test_tv_spotlight_source_lists_the_channel_groups(monkeypatch, current, group, pick, at, done):
+    """Between all channels and off; without Kodi's own group of all channels."""
+    fake, picked = _values_kodi(monkeypatch, {'Skin.String(nc.tv.spotlight)': current, 'Skin.String(nc.tv.group)': group}, pick=pick)
+    vfs = types.SimpleNamespace(listdir=lambda path: (['All%20channels@-1', 'News@2', 'Kino%2c%20Serien@2'], []))
+    monkeypatch.setitem(sys.modules, 'xbmcvfs', vfs)
+    nightcity.COMMANDS['spot_source']('tv')
+    assert picked == [('#31002', ['#568', '#19287', 'News', 'Kino, Serien', '#351'], at)]
+    assert fake.builtins == done
+
+
+@pytest.mark.parametrize('current, pick, done', [
+    ('', 1, ['Skin.SetString(nc.tv.order,lastplayed)']), ('number', 0, ['Skin.Reset(nc.tv.order)']), ('', -1, [])])
+def test_tv_spotlight_order_is_chosen_from_a_list(monkeypatch, current, pick, done):
+    fake, picked = _values_kodi(monkeypatch, {'Skin.String(nc.tv.order)': current}, pick=pick)
+    nightcity.COMMANDS['spot_order']()
+    assert [(heading, items) for heading, items, _ in picked] == [('#31836', ['#590', '#568', '#549'])]
+    assert fake.builtins == done
+
+
+@pytest.mark.parametrize('paths, done', [
+    (['pvr://add', 'pvr://timers/1', 'pvr://timers/2'], ['SetFocus(50,2,absolute)']),
+    (['pvr://add', 'pvr://timers/rule'], [])])
+def test_timer_of_the_tv_page_has_the_cursor_on_its_page(monkeypatch, paths, done):
+    """One of a rule is not in the list itself: the cursor stays."""
+    import time
+    labels = {'Container(8824).ListItem.FileNameAndPath': 'pvr://timers/2', 'Container(50).NumItems': str(len(paths))}
+    labels.update({'Container(50).ListItemAbsolute({}).FileNameAndPath'.format(n): path for n, path in enumerate(paths)})
+    fake, _ = _values_kodi(monkeypatch, labels, true=['Window.IsActive(tvtimers)'])
+    now = iter(range(100))
+    monkeypatch.setattr(time, 'monotonic', lambda: next(now))
+    fake.sleep = lambda ms: None
+    nightcity.COMMANDS['tv_timer']()
+    assert fake.builtins == ['ActivateWindow(TVTimers)'] + done
+
+
+@pytest.mark.parametrize('titles, at, before, step', [
+    ('a.b', 1, 0, 1), ('a..b', 1, 0, 2), ('a..b', 2, 3, -2), ('.ab', 0, 1, -1), ('ab.', 2, 0, -1), ('ab.', 2, 1, 1),
+    ('...', 1, 0, 0), ('a.', 1, 0, 1), ('a.b', 1, None, 1)])
+def test_tv_spotlight_passes_channels_without_a_programme(titles, at, before, step):
+    """On in the direction of the last move (a dot has none)."""
+    assert nightcity.tv_step([t.strip('.') for t in titles], at, before) == step
+
+
+def _tv_kodi(monkeypatch, titles, at, order=''):
+    labels = {'Container(8800).CurrentItem': str(at + 1), 'Container(8800).NumItems': str(len(titles)),
+              'Skin.String(nc.tv.order)': order}
+    for n, title in enumerate(titles):
+        labels[nightcity.TV_ITEM.format(n, 'Title')] = title
+        labels[nightcity.TV_ITEM.format(n, 'ChannelName')] = 'Channel ' + title
+    fake, _ = _values_kodi(monkeypatch, labels, true=[nightcity.TV_SPOT])
+    home = FakeHome()
+    monkeypatch.setattr(nightcity, '_home', lambda: home)
+    return fake, home
+
+
+def test_tv_spotlight_moves_on_and_says_that_others_have_a_programme(monkeypatch):
+    fake, home = _tv_kodi(monkeypatch, ['a', '', 'b'], 1)
+    nightcity.tv_tick({'at': 0})
+    assert fake.builtins == ['Control.Move(8800,1)'] and home.getProperty('nc.tv.guide') == '1'
+    fake, home = _tv_kodi(monkeypatch, ['', '', ''], 1)
+    home.setProperty('nc.tv.guide', '1')
+    nightcity.tv_tick({'at': 0})
+    assert fake.builtins == [] and not home.getProperty('nc.tv.guide')
+
+
+@pytest.mark.parametrize('order, first, done', [
+    ('lastplayed', 'Channel b', ['Control.Move(8800,-1)']), ('lastplayed', 'Channel a', []), ('lastplayed', None, []),
+    ('', 'Channel b', [])])
+def test_tv_spotlight_goes_back_to_a_newly_watched_channel(monkeypatch, order, first, done):
+    """Kodi keeps the list on its item when another channel comes first; a random order has no first."""
+    fake, _ = _tv_kodi(monkeypatch, ['a', 'b'], 1, order)
+    nightcity.tv_tick({'first': first} if first else {})
     assert fake.builtins == done
 
 

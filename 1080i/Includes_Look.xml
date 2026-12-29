@@ -49,6 +49,7 @@
     <constant name="LookPlot3Height">122</constant>
     <constant name="LookPlot4Height">161</constant>
     <constant name="LookPlot5Height">199</constant>
+    <constant name="LookPlot10Height">390</constant>
     <constant name="LookHeroFocusTop">507</constant>
     <constant name="LookHeroPillsLeft">384</constant>
     <constant name="LookHeroPillsTop">497</constant>
@@ -397,8 +398,11 @@
         <param name="rest" default="border_dim"/>
         <!-- the plate without the focus: a button that hides passes no colour (alpha 0) -->
         <param name="plate" default="surface_alt"/>
+        <param name="fill" default="$VAR[FocusFillColor]"/>
         <definition>
-            <include>LookButtonFill</include>
+            <include content="LookButtonFill">
+                <param name="fill" value="$PARAM[fill]"/>
+            </include>
             <include content="LookButtonOutline">
                 <param name="color" value="$PARAM[color]"/>
                 <param name="plate" value="$PARAM[plate]"/>
@@ -406,9 +410,12 @@
         </definition>
     </include>
     <include name="LookButtonFill">
-        <!-- the control's colour, which dims under a dialog (FocusFillColor, Variables.xml) -->
-        <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
-        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
+        <param name="fill" default="$VAR[FocusFillColor]"/>
+        <definition>
+            <!-- the control's colour, which dims under a dialog (FocusFillColor, Variables.xml) -->
+            <colordiffuse>$PARAM[fill]</colordiffuse>
+            <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
+        </definition>
     </include>
     <!-- A button without the focus: a dark plate, light text on it (a primary one cyan); only the
          tags are outlines. The name stays from when it was the outline. -->
@@ -750,6 +757,7 @@
         <param name="height"/>
         <param name="font"/>
         <param name="align"/>
+        <param name="wrap" default="false"/>
         <definition>
             <control type="label">
                 <left>-2</left>
@@ -758,7 +766,7 @@
                 <font>$PARAM[font]</font>
                 <align>$PARAM[align]</align>
                 <scroll>false</scroll>
-                <wrapmultiline>false</wrapmultiline>
+                <wrapmultiline>$PARAM[wrap]</wrapmultiline>
                 <textcolor>glitch_a</textcolor>
                 <label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
             </control>
@@ -769,7 +777,7 @@
                 <font>$PARAM[font]</font>
                 <align>$PARAM[align]</align>
                 <scroll>false</scroll>
-                <wrapmultiline>false</wrapmultiline>
+                <wrapmultiline>$PARAM[wrap]</wrapmultiline>
                 <textcolor>glitch_b</textcolor>
                 <label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
             </control>

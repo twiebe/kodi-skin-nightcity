@@ -362,18 +362,7 @@
             </control>
             <control type="spincontrolex" id="9">
                 <width>$PARAM[width]</width>
-                <include>SettingsRowLook</include>
-                <spinposx>22</spinposx>
-                <spinwidth>34</spinwidth>
-                <spinheight>34</spinheight>
-                <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
-                <texturenofocus/>
-                <texturedown colordiffuse="text_dim">ui/spin_minus.png</texturedown>
-                <texturedownfocus colordiffuse="focus_text">ui/spin_minus_focus.png</texturedownfocus>
-                <texturedowndisabled colordiffuse="text_mute">ui/spin_minus.png</texturedowndisabled>
-                <textureup colordiffuse="text_dim">ui/spin_plus.png</textureup>
-                <textureupfocus colordiffuse="focus_text">ui/spin_plus_focus.png</textureupfocus>
-                <textureupdisabled colordiffuse="text_mute">ui/spin_plus.png</textureupdisabled>
+                <include>SettingsSpinLook</include>
             </control>
             <control type="image" id="11">
                 <width>$PARAM[width]</width>
@@ -453,6 +442,22 @@
         <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
         <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>
+    </include>
+
+    <!-- A settings row with a value between minus and plus -->
+    <include name="SettingsSpinLook">
+        <include>SettingsRowLook</include>
+        <spinposx>22</spinposx>
+        <spinwidth>34</spinwidth>
+        <spinheight>34</spinheight>
+        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
+        <texturenofocus/>
+        <texturedown colordiffuse="text_dim">ui/spin_minus.png</texturedown>
+        <texturedownfocus colordiffuse="focus_text">ui/spin_minus_focus.png</texturedownfocus>
+        <texturedowndisabled colordiffuse="text_mute">ui/spin_minus.png</texturedowndisabled>
+        <textureup colordiffuse="text_dim">ui/spin_plus.png</textureup>
+        <textureupfocus colordiffuse="focus_text">ui/spin_plus_focus.png</textureupfocus>
+        <textureupdisabled colordiffuse="text_mute">ui/spin_plus.png</textureupdisabled>
     </include>
 
     <!-- A settings row with a check box on the right -->

@@ -42,6 +42,7 @@ def test_rotation_stands_while_following():
     autoscroll tag, so it reads the group that has the expression."""
     autoscroll = re.search(r'<autoscroll[^>]*>(.*?)</autoscroll>', _include('SpotlightAutoscroll')).group(1)
     assert '!Control.IsVisible(9302)' in autoscroll
+    assert '!Control.IsVisible(8807)' in autoscroll  # TV (Includes_Tv.xml TvFollowHero)
 
 
 def test_followed_hero_is_a_group_of_its_own_on_home():

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The channels over the video (pvrosdchannels): OK switches, the picture stays beside the list.
+     Kodi puts the focus on the channel that plays. -->
+<window>
+    <depth>DepthDialog</depth>
+    <defaultcontrol always="true">11</defaultcontrol>
+    <include>DialogFade</include>
+    <controls>
+        <include content="PvrOsdList">
+            <param name="heading" value="$LOCALIZE[19019]"/>
+            <param name="row" value="PvrOsdChannel"/>
+        </include>
+        <!-- beside the list, which covers the player's own -->
+        <include content="PvrNumberInput">
+            <param name="left" value="992"/>
+        </include>
+    </controls>
+</window>

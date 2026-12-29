@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Home: menu and clock in the top line, a hero and one row at a time, one page per menu
-     entry (home, movies, shows, music, music videos, search, system). The fanart of the spotlight title, or of the
+     entry (home, movies, shows, music, music videos, tv, search, system). The fanart of the spotlight title, or of the
      focused row card, lies faintly behind the page. The page follows the focused menu tab
      (Window(Home).Property(nc.page)); hidden pages keep their containers idle. The power
      commands are in the quick menu (Custom_1170_QuickMenu.xml).
@@ -26,6 +26,7 @@
     <onload condition="String.IsEqual(Window(Home).Property(nc.page),search) + Skin.HasSetting(nc.menu.hide.search)">SetProperty(nc.page,home,home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(nc.page),music) + [Skin.HasSetting(nc.menu.hide.music) | !Library.HasContent(music)]">SetProperty(nc.page,home,home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(nc.page),musicvideos) + !$EXP[PageShownMusicVideos]">SetProperty(nc.page,home,home)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(nc.page),tv) + !$EXP[PageShownTv]">SetProperty(nc.page,home,home)</onload>
     <!-- without the home page (hidden too) the first page shown takes its place: its tab, whose
          focus makes it the page, and the page at once for what draws before the focus moves -->
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstMovies]">SetFocus(9102)</onload>
@@ -36,6 +37,8 @@
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstMusic]">SetProperty(nc.page,music,home)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstMusicVideos]">SetFocus(9120)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstMusicVideos]">SetProperty(nc.page,musicvideos,home)</onload>
+    <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstTv]">SetFocus(9130)</onload>
+    <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstTv]">SetProperty(nc.page,tv,home)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetFocus(9104)</onload>
     <onload condition="[String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)] + $EXP[PageFirstSearch]">SetProperty(nc.page,search,home)</onload>
     <!-- what Home was built with: a spotlight needs titles of its kind (Includes_Home.xml), the
@@ -160,6 +163,7 @@
         </include>
         <include condition="Library.HasContent(music)">MusicSlotLoaders</include>
         <include condition="Library.HasContent(musicvideos)">MusicvideosSlotLoaders</include>
+        <include>TvLoaders</include>
         <include>HomeSlotLoaders</include>
         <include>MoviesSlotLoaders</include>
         <include>ShowsSlotLoaders</include>
@@ -179,6 +183,8 @@
         <include>MusicFollowHero</include>
         <include>MusicVideoHero</include>
         <include>MusicVideoFollowHero</include>
+        <include condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off)">TvHero</include>
+        <include condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off)">TvFollowHero</include>
         <include content="PageRows" condition="![String.IsEqual(Skin.String(SpotlightSource),off) | !Library.HasContent(movies)]">
             <param name="id" value="9210"/>
             <param name="page" value="String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)"/>
@@ -274,7 +280,26 @@
                 <param name="up" value="9950"/>
             </include>
         </include>
-        <!-- 9198: home, movies or shows with nothing on them, no hero and no row (PageEmpty) -->
+        <include content="PageRows" condition="!String.IsEqual(Skin.String(nc.tv.spotlight),off)">
+            <param name="id" value="8810"/>
+            <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),tv)"/>
+            <param name="up" value="8850"/>
+            <include content="TvRows">
+                <param name="up" value="8850"/>
+            </include>
+        </include>
+        <include content="PageRows" condition="String.IsEqual(Skin.String(nc.tv.spotlight),off)">
+            <param name="id" value="8810"/>
+            <param name="page" value="String.IsEqual(Window(Home).Property(nc.page),tv)"/>
+            <param name="up" value="9100"/>
+            <param name="top" value="116"/>
+            <param name="height" value="936"/>
+            <param name="delay" value="0"/>
+            <include content="TvRows">
+                <param name="up" value="9100"/>
+            </include>
+        </include>
+        <!-- 9198: home, movies, shows or tv with nothing on them, no hero and no row (PageEmpty) -->
         <control type="label" id="9198">
             <left>0</left>
             <top>500</top>

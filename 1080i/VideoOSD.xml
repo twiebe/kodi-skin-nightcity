@@ -15,6 +15,8 @@
     <!-- one script keeps the track panels current while the OSD is open; closing it clears the
          rows so the next file never shows the last file's tracks -->
     <onload>NotifyAll(nightcity,streams_watch)</onload>
+    <!-- live TV without timeshift has no pause button: the channels instead, not stop -->
+    <onload condition="VideoPlayer.Content(livetv) + !Player.PauseEnabled">SetFocus(615)</onload>
     <!-- back from a chain (VideoFullScreen.xml): the cast row comes up (stand-in 699) -->
     <!-- the OSD on its own (Back held out of a chain: its first button) is over the bare video;
          on the way back to the cast row the dim stays until the row opens (VideoFullScreen.xml
@@ -62,6 +64,18 @@
             <textcolor>text</textcolor>
             <label>[UPPERCASE]$VAR[PlayerState][/UPPERCASE]</label>
         </control>
+        <!-- under the clock while the channel is being recorded, also by a timer -->
+        <control type="label" id="654">
+            <left>1056</left>
+            <top>74</top>
+            <width>800</width>
+            <height>36</height>
+            <align>right</align>
+            <font>font_caps_small</font>
+            <textcolor>accent2</textcolor>
+            <label>● [UPPERCASE]$LOCALIZE[19043][/UPPERCASE]</label>
+            <visible>VideoPlayer.Content(livetv) + PVR.IsRecordingPlayingChannel</visible>
+        </control>
         <control type="label" id="650">
             <left>64</left>
             <top>886</top>
@@ -70,14 +84,14 @@
             <align>right</align>
             <font>font_caps_small</font>
             <textcolor>text_dim</textcolor>
-            <label>[UPPERCASE]$LOCALIZE[31059][/UPPERCASE] [COLOR text]$INFO[Player.FinishTime][/COLOR]</label>
-            <!-- the chapter panel covers it -->
-            <visible>!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown]</visible>
+            <label>[UPPERCASE]$LOCALIZE[31059][/UPPERCASE] [COLOR text]$VAR[PlayerFinish][/COLOR]</label>
+            <!-- the chapter panel covers it; a channel without a programme has no end -->
+            <visible>!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + ![VideoPlayer.Content(livetv) + !VideoPlayer.HasEpg]</visible>
         </control>
         <control type="grouplist" id="600">
             <left>54</left>
             <top>942</top>
-            <width>780</width>
+            <width>763</width>
             <height>74</height>
             <orientation>horizontal</orientation>
             <itemgap>-4</itemgap>
@@ -94,11 +108,15 @@
             <!-- the two rows wrap around: far left and far right lead to each other; far right is
                  stats when it is switched on, else chapters -->
             <onleft condition="Skin.HasSetting(nc.osd.stats)">609</onleft>
-            <onleft condition="!Skin.HasSetting(nc.osd.stats)">608</onleft>
-            <onright>620</onright>
+            <onleft condition="!Skin.HasSetting(nc.osd.stats) + !VideoPlayer.Content(livetv)">608</onleft>
+            <onleft condition="!Skin.HasSetting(nc.osd.stats) + VideoPlayer.Content(livetv)">607</onleft>
+            <onright condition="VideoPlayer.Content(livetv)">615</onright>
+            <onright condition="!VideoPlayer.Content(livetv)">620</onright>
             <include content="PillButton">
                 <param name="id" value="601"/>
                 <param name="label" value="⏮"/>
+                <!-- live TV skips only with timeshift, to the programme before or after -->
+                <param name="visible" value="!VideoPlayer.Content(livetv) | Player.SeekEnabled"/>
                 <param name="onclick" value="PlayerControl(Previous)"/>
             </include>
             <include content="PillButton">
@@ -106,7 +124,18 @@
                 <param name="label" value="$VAR[PlayPauseLabel]"/>
                 <param name="color" value="accent"/>
                 <param name="textcolor" value="accent"/>
+                <!-- live TV pauses only with timeshift -->
+                <param name="visible" value="!VideoPlayer.Content(livetv) | Player.PauseEnabled"/>
                 <param name="onclick" value="PlayerControl(Play)"/>
+            </include>
+            <!-- live TV: record on and off, pink while it records, with the focus too -->
+            <include content="PillButton">
+                <param name="id" value="617"/>
+                <param name="label" value="● Rec"/>
+                <param name="textcolor" value="$VAR[RecordTextColor]"/>
+                <param name="fill" value="$VAR[RecordFillColor]"/>
+                <param name="visible" value="VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel"/>
+                <param name="onclick" value="PVR.ToggleRecordPlayingChannel"/>
             </include>
             <include content="PillButton">
                 <param name="id" value="604"/>
@@ -117,18 +146,20 @@
             <include content="PillButton">
                 <param name="id" value="611"/>
                 <param name="label" value="⏭"/>
+                <param name="visible" value="!VideoPlayer.Content(livetv) | Player.SeekEnabled"/>
                 <param name="onclick" value="PlayerControl(Next)"/>
             </include>
         </control>
         <control type="grouplist" id="620">
-            <left>846</left>
+            <!-- the widest live TV rows with stats just fit (tests/static/test_pvr.py) -->
+            <left>817</left>
             <top>942</top>
-            <width>1020</width>
+            <width>1049</width>
             <height>74</height>
             <orientation>horizontal</orientation>
             <align>right</align>
             <itemgap>-4</itemgap>
-            <!-- the same: subtitles, the first button of the row -->
+            <!-- the same: subtitles, the first button of the row (live TV: channels, onright of 600) -->
             <defaultcontrol always="true">605</defaultcontrol>
             <!-- Up closes the OSD on stats, as on the other row; the buttons with a panel above
                  them open it with their own Up -->
@@ -137,9 +168,28 @@
             <ondown condition="VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)">ActivateWindow(1141)</ondown>
             <!-- the cast row replaces the controls; the chapter panel opens above them -->
             <visible>!$EXP[OSDCastShown]</visible>
-            <onleft>600</onleft>
-            <onright>601</onright>
+            <onleft condition="!VideoPlayer.Content(livetv) | Player.SeekEnabled">600</onleft>
+            <onleft condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled">604</onleft>
+            <onright condition="!VideoPlayer.Content(livetv) | Player.SeekEnabled">601</onright>
+            <onright condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled + Player.PauseEnabled">602</onright>
+            <onright condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled + !Player.PauseEnabled + PVR.CanRecordPlayingChannel">617</onright>
+            <onright condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled + !Player.PauseEnabled + !PVR.CanRecordPlayingChannel">604</onright>
             <!-- no info button: the plot shows on the OSD, the page of what plays is one Back away -->
+            <!-- live TV: the channels over the video and the guide first -->
+            <include content="PillButton">
+                <param name="id" value="615"/>
+                <param name="label" value="$LOCALIZE[19019]"/>
+                <param name="visible" value="VideoPlayer.Content(livetv)"/>
+                <param name="onclick" value="Dialog.Close(videoosd,true)"/>
+                <param name="onclick2" value="ActivateWindow(pvrosdchannels)"/>
+            </include>
+            <include content="PillButton">
+                <param name="id" value="616"/>
+                <param name="label" value="$LOCALIZE[31840]"/>
+                <param name="visible" value="VideoPlayer.Content(livetv)"/>
+                <param name="onclick" value="Dialog.Close(videoosd,true)"/>
+                <param name="onclick2" value="ActivateWindow(TVGuide)"/>
+            </include>
             <include content="PillButton">
                 <param name="id" value="605"/>
                 <param name="label" value="$LOCALIZE[31053]"/>
@@ -169,6 +219,7 @@
             <include content="PillButton">
                 <param name="id" value="608"/>
                 <param name="label" value="$LOCALIZE[31140]"/>
+                <param name="visible" value="!VideoPlayer.Content(livetv)"/>
                 <param name="onfocus" value="ActivateWindow(videobookmarks)"/>
                 <param name="onclick" value="ActivateWindow(videobookmarks)"/>
                 <!-- it keeps the focus while a key is in the panel (nc.osd.inchapters), but looks
@@ -201,7 +252,7 @@
             <param name="prefix" value="sub"/>
             <param name="heading" value="$LOCALIZE[31053]"/>
             <param name="settings" value="osdsubtitlesettings"/>
-            <param name="left" value="611"/>
+            <param name="left" value="$VAR[OsdBeforeSubtitles]"/>
             <param name="right" value="606"/>
         </include>
         <include content="TrackPanel">
@@ -217,7 +268,7 @@
             <param name="id" value="653"/>
             <param name="button" value="607"/>
             <param name="left" value="606"/>
-            <param name="right" value="608"/>
+            <param name="right" value="$VAR[OsdAfterVideo]"/>
         </include>
         <!-- back from a chain: its focus actions wait until the OSD is up, then the cast row
              opens (onload above, once: nc.osd.rows), whose lists wait for TMDb Helper's manager
@@ -249,7 +300,7 @@
             <param name="label" value="$VAR[HintOsdUp]"/>
             <param name="top" value="30"/>
             <param name="align" value="center"/>
-            <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611) | Control.HasFocus(609)]"/>
+            <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(617) | Control.HasFocus(604) | Control.HasFocus(611) | Control.HasFocus(609)]"/>
         </include>
         <!-- Down from the bar, the bottom of the controls: the cast row of a library title; also
              while a panel above a button is open (per page, not per element) -->

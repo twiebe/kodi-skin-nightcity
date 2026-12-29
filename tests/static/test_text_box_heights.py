@@ -12,14 +12,15 @@ from fontTools.ttLib import TTFont
 from conftest import ROOT, layout_files, parse, px
 from test_confuse_look import font_defs, skin_twin
 
-LINES = {'LookHeroPlotHeight': 3, 'LookPlot3Height': 3, 'LookPlot4Height': 4, 'LookPlot5Height': 5}
+LINES = {'LookHeroPlotHeight': 3, 'LookPlot3Height': 3, 'LookPlot4Height': 4, 'LookPlot5Height': 5, 'LookPlot10Height': 10}
 LOWEST = 0.395  # em under the baseline: the dots of an Arabic yeh; Thai vowels and Hebrew points 0.32
 HIGHEST = 0.864  # em above it: an Arabic alef with hamza
 # only the skin's own strings, in languages that have nothing that deep; Kodi's yes/no dialog, whose
 # text scrolls; the system info, which never fills its box
 OTHERS = {('Custom_1120_Onboarding.xml', '520'), ('Custom_1180_News.xml', '666'), ('Custom_1181_Update.xml', '90'),
           ('Includes_Onboarding.xml', '64'), ('Includes_Settings.xml', '120'), ('DialogConfirm.xml', '190'),
-          ('Includes_Home.xml', '268'), ('SettingsSystemInfo.xml', '800')}
+          ('Includes_Home.xml', '268'), ('SettingsSystemInfo.xml', '800'),
+          ('Includes_Tv.xml', '$PARAM[height]')}  # a channel's name, centred
 
 
 def metrics(name, cache={}):

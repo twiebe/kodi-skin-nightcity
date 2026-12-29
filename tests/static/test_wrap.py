@@ -21,6 +21,11 @@ NOT_WRAPPED = {
     # the tour's pages are a sequence with a first and a last page, its buttons with them
     ('Custom_1120_Onboarding.xml', '1121'): {'onleft', 'onright'},
     ('Custom_1120_Onboarding.xml', '1140'): {'onleft', 'onright'},
+    # live TV: Up from the first row is the tabs, Down wraps
+    ('MyPVRChannels.xml', '50'): {'onup'},
+    ('MyPVRRecordings.xml', '50'): {'onup'},
+    ('MyPVRTimers.xml', '50'): {'onup'},
+    ('MyPVRSearch.xml', '50'): {'onup'},
     # the quick menu's tiles: Up and Down are its levels (the icon, the links)
     ('Custom_1170_QuickMenu.xml', '1220'): {'onup', 'ondown'},
     ('Home.xml', '1220'): {'onup', 'ondown'},
@@ -32,6 +37,7 @@ NOT_WRAPPED = {
     ('Home.xml', '9710'): {'onup', 'ondown'},
     ('Home.xml', '9810'): {'onup', 'ondown'},
     ('Home.xml', '9910'): {'onup', 'ondown'},
+    ('Home.xml', '8810'): {'onup', 'ondown'},
     ('DialogMusicInfo.xml', '5400'): {'onup', 'ondown'},
     # the tracks of a music info page and the album queue of the music OSD: the column of the
     # page, Up leaves it for the buttons above, Down goes to the row below or nowhere
@@ -43,6 +49,7 @@ NOT_WRAPPED = {
     ('Home.xml', '9002'): {'onleft', 'onright'},
     ('Home.xml', '9003'): {'onleft', 'onright'},
     ('Home.xml', '9005'): {'onleft', 'onright'},
+    ('Home.xml', '8800'): {'onleft', 'onright'},
     ('Home.xml', '9010'): {'onleft', 'onright'},
     ('Home.xml', '9011'): {'onleft', 'onright'},
     ('Home.xml', '9012'): {'onleft', 'onright'},
@@ -51,6 +58,7 @@ NOT_WRAPPED = {
     ('Home.xml', '9553'): {'onleft', 'onright'},
     ('Home.xml', '9850'): {'onleft', 'onright'},
     ('Home.xml', '9950'): {'onleft', 'onright'},
+    ('Home.xml', '8850'): {'onleft', 'onright'},
     # Home's top line wraps round over the quick menu's icon, outside the menu's grouplist
     ('Home.xml', '9100'): {'onleft', 'onright'},
     ('Home.xml', '9190'): {'onleft', 'onright'},
@@ -63,6 +71,7 @@ NOT_WRAPPED = {
     ('SkinSettings.xml', '200'): {'onup', 'ondown'},
     ('SkinSettings.xml', '300'): {'onup', 'ondown'},
     ('SkinSettings.xml', '400'): {'onup', 'ondown'},
+    ('SkinSettings.xml', '1400'): {'onup', 'ondown'},
     ('SkinSettings.xml', '500'): {'onup', 'ondown'},
     ('SkinSettings.xml', '700'): {'onup', 'ondown'},
     ('SkinSettings.xml', '800'): {'onup', 'ondown'},
@@ -78,6 +87,8 @@ NOT_WRAPPED = {
     # buttons under a list close its round, the list's ends lead to them (test_button_round.py)
     ('DialogAddonSettings.xml', '5'): {'onup', 'ondown'},
     ('DialogMediaSource.xml', '10'): {'onup', 'ondown'},
+    ('DialogPVRChannelManager.xml', '9001'): {'onup', 'ondown'},
+    ('DialogPVRGuideSearch.xml', '9001'): {'onup', 'ondown'},
     ('DialogSelect.xml', '3'): {'onup', 'ondown'},
     ('DialogSelect.xml', '6'): {'onup', 'ondown'},
     ('DialogSettings.xml', '9098'): {'onup', 'ondown'},

@@ -147,6 +147,24 @@ def test_the_playlist_rule_round():
     assert _actions(controls['9000'], 'ondown') == [('', '15')]
 
 
+def test_the_guide_search_round():
+    controls = _controls('DialogPVRGuideSearch.xml')
+    rows = [c.get('id') for c in controls['9001'].findall('control')]
+    assert _actions(controls['9001'], 'ondown') == _actions(controls['9001'], 'onup') == [('', '9002')]
+    assert _actions(controls['9002'], 'onup') == [('', rows[-1])]
+    assert _actions(controls['9002'], 'ondown') == [('', rows[0])]
+
+
+def test_the_channel_manager_round():
+    controls = _controls('DialogPVRChannelManager.xml')
+    rows = [c.get('id') for c in controls['9001'].findall('control') if c.get('id')]
+    items = 'Integer.IsGreater(Container(20).NumItems,0)'
+    assert _actions(controls['9001'], 'ondown') == _actions(controls['9001'], 'onup') == [('', '9002')]
+    assert _actions(controls['9002'], 'onup') == [('', rows[-1])]
+    # without channels Kodi disables the first rows, which are about one
+    assert _actions(controls['9002'], 'ondown') == [(items, rows[0]), ('!' + items, '30')]
+
+
 def test_the_media_source_round():
     """Paths, name, buttons: a vertical chain made round."""
     controls = _controls('DialogMediaSource.xml')

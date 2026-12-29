@@ -1730,3 +1730,23 @@ msgstr "Questo elenco è vuoto."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Nessun risultato per questo filtro."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Ordine della vetrina"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Vetrina della pagina TV."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "I canali mostrati nella vetrina: gli ultimi visti, tutti o un gruppo."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "L'ordine in cui arrivano i canali."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "guida"

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What the playing channel shows today (pvrchannelguide), over the video; OK opens the programme's
+     page. -->
+<window>
+    <depth>DepthDialog</depth>
+    <defaultcontrol always="true">11</defaultcontrol>
+    <include>DialogFade</include>
+    <controls>
+        <include content="PvrOsdList">
+            <param name="heading" value="$INFO[VideoPlayer.ChannelName]"/>
+            <param name="row" value="PvrOsdProgramme"/>
+        </include>
+    </controls>
+</window>

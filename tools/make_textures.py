@@ -150,7 +150,7 @@ def radial_glow(width, height, cx, cy, radius):
 
 
 # sizes of the CutCard artwork: poster, big poster, hero poster, episode still, cast photo
-CARD_SIZES = [(200, 300), (270, 405), (290, 435), (360, 540), (320, 180), (400, 225), (160, 220), (200, 200), (240, 360), (290, 290), (360, 360), (290, 163), (435, 435), (773, 435)]
+CARD_SIZES = [(200, 300), (270, 405), (290, 435), (360, 540), (320, 180), (400, 225), (160, 220), (200, 200), (240, 360), (240, 135), (290, 290), (360, 360), (290, 163), (435, 435), (773, 435)]
 
 
 def hamburger(size, bar=5, gap=8):
@@ -469,6 +469,10 @@ def main():
     padded(cut(64, 14), GLOW_PAD).save(UI / 'cut_fill_pad.png')
     # a fill that does not glow (the shown settings category) in a padded control
     padded(cut(48, 10, corners=('tr',)), GLOW_PAD).save(UI / 'cut_btn_fill_pad.png')
+    # the guide's past: a veil at a tenth, its last 3 px the line of now (MyPVRGuide.xml)
+    now = Image.new('RGBA', (12, 8), (255, 255, 255, 26))
+    now.paste((255, 255, 255, 255), (9, 0, 12, 8))
+    now.save(UI / 'epg_now.png')
     # separator of the padded settings rows: the 1 px line in the middle of GLOW_PAD px above
     # and below
     sep = Image.new('RGBA', (4, 2 * GLOW_PAD + 1), (255, 255, 255, 0))

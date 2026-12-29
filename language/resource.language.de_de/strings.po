@@ -425,7 +425,7 @@ msgstr "auf diesem Gerät nicht verfügbar"
 
 msgctxt "#31155"
 msgid "stats"
-msgstr "Statistik"
+msgstr "Stats"
 
 msgctxt "#31159"
 msgid "Playback & media"
@@ -1730,3 +1730,23 @@ msgstr "Diese Liste ist leer."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Keine Treffer für diesen Filter."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Spotlight-Reihenfolge"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Spotlight der TV-Seite."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Welche Sender das Spotlight zeigt: die zuletzt gesehenen, alle oder eine Gruppe."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "In welcher Reihenfolge die Sender kommen."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "Programm"

@@ -30,6 +30,8 @@ DIALOGS = {
     'FileBrowser.xml': '9000',
     'SmartPlaylistRule.xml': '9000',
     'DialogSettings.xml': '9002',
+    'DialogPVRChannelManager.xml': '9002',
+    'DialogPVRGuideSearch.xml': '9002',
     'DialogAddonSettings.xml': '9002',
     'DialogKeyboard.xml': '9006',
     'DialogSubtitles.xml': '9003',

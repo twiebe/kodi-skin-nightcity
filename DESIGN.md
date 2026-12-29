@@ -251,6 +251,24 @@ when the music library knows the artist by name, so the service picks the artist
 fanart.jpg next to the newest video, that video's fanart, its thumb, and the artist's own photo
 last.
 
+The TV page (only with a PVR client) is built like the Music videos page: the spotlight goes through
+channels with what is on there now, its buttons play the channel and open the guide and the
+recordings. It has settings of its own (category TV): the channels watched last, all of them or one
+channel group; in random order (the default, as in the other spotlights), the last watched first or
+by number; the interval. In the order of the last watched it goes back to the first when another
+channel was watched. It passes channels without a programme as long as others have one. Without the
+chosen channels (none watched yet, the group gone) it takes them all. A programme's title too long
+for the hero's line goes on two lines in font_title.
+Its rows are fixed: the channels watched last, the first 30 channels, recordings, timers. A channel's
+card is its logo, for that is how a channel is found; the programme's picture is in the hero, which
+follows the cursor on every card. OK on a channel plays it, on a recording it opens its page (Kodi's
+default select action), Info opens the page of either, OK on a timer the timers with the cursor on it, OK on the tab opens the channels in full. Those pages (channels, guide, recordings, timers) are windows of
+Kodi's own, tied together by one line of tabs that switch on focus; the two that do not are TV/radio
+(it would flip on every pass) and the group (it opens a dialog).
+Kodi's managers of channels and groups open from "Manage..." in a channel's menu. In the group manager
+OK moves a channel between the two lists, a + or - on the row says which way; none shows in a group of
+the PVR client, which Kodi does not change.
+
 Home, movies and shows each have their own spotlight, with its source and change interval. A page
 whose spotlight is off has no hero: its rows start at the top, Down from the menu goes into them, Up
 from the first row back to the menu. A spotlight with nothing to show (no movies or no shows in the
@@ -511,6 +529,8 @@ line (title and tags) fades out while the bubble shows. `tests/static/test_windo
 | Yellow (`accent3`/`warn`) | warnings only | notifications that warn about something |
 
 - Pink never shows state or cursor; that is the dimmed blue. At most one pink element per area.
+  The one exception is a running recording in the player: ● Recording under the clock and the Rec
+  button, whose focus fill turns pink too, so pressing it shows at once.
 - Row numbers count the rows that are shown on a page of Home (home, movies, shows, music):
   01, 02, ... without gaps, a hidden row (empty slot, nothing in it) takes no number. The
   spotlight is 00 and has no heading, so the first row is 01 also on a page without spotlight;

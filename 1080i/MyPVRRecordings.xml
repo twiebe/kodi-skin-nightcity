@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Recordings: Kodi groups the ones of a series in folders (19270 switches that). OK plays or
+     opens the folder, Info opens the recording's page, the context menu deletes. Right leads to the
+     pills: sort, direction, what to show, grouping. -->
+<window>
+    <include>PvrPageFocus</include>
+    <views>50</views>
+    <controls>
+        <include>Background</include>
+        <include content="PvrTop">
+            <param name="tab" value="9063"/>
+            <param name="name" value="$LOCALIZE[19017]"/>
+        </include>
+        <control type="group">
+            <include>WindowFade</include>
+            <include content="PvrList">
+                <param name="row" value="PvrRow"/>
+                <param name="mark" value="$VAR[PvrRecordingMark]"/>
+                <param name="right" value="$VAR[PvrRecordingRight]"/>
+                <param name="onright" value="9070"/>
+            </include>
+            <control type="group">
+                <left>1431</left>
+                <top>150</top>
+                <visible>Integer.IsGreater(Container(50).NumItems,0) + !ListItem.IsParentFolder</visible>
+                <include content="PvrDetail">
+                    <param name="image" value="$VAR[PvrRecordingImage]"/>
+                    <param name="kicker" value="$VAR[PvrRecordingKicker]"/>
+                    <param name="title" value="$VAR[PvrInfoTitle]"/>
+                    <param name="sub" value="$VAR[PvrSub]"/>
+                    <param name="plotheight" value="150"/>
+                </include>
+            </control>
+            <control type="grouplist" id="9070">
+                <left>1421</left>
+                <top>736</top>
+                <width>459</width>
+                <height>284</height>
+                <orientation>vertical</orientation>
+                <align>right</align>
+                <itemgap>-4</itemgap>
+                <onleft>50</onleft>
+                <onright>noop</onright>
+                <include content="PillButton">
+                    <param name="id" value="3"/>
+                    <param name="width" value="459"/>
+                </include>
+                <include content="PillButton">
+                    <param name="id" value="4"/>
+                    <param name="width" value="459"/>
+                    <param name="label" value="$VAR[VideoNavDirectionLabel]"/>
+                </include>
+                <!-- Kodi steps through all, unwatched and watched, and sets the label -->
+                <include content="PillButton">
+                    <param name="id" value="10"/>
+                    <param name="width" value="459"/>
+                </include>
+                <include content="PillButton">
+                    <param name="id" value="9071"/>
+                    <param name="width" value="459"/>
+                    <param name="label" value="$VAR[PvrGroupItems]"/>
+                    <param name="onclick" value="SendClick(5)"/>
+                </include>
+            </control>
+            <!-- Kodi marks its button pressed while it groups: hidden, the pill clicks it -->
+            <control type="radiobutton" id="5">
+                <visible>false</visible>
+                <enable>false</enable>
+            </control>
+        </control>
+    </controls>
+</window>

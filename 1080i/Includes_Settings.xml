@@ -597,9 +597,11 @@
         <param name="id"/>
         <param name="tab"/>
         <param name="label"/>
+        <param name="visible" default="true"/>
         <definition>
             <control type="togglebutton" id="$PARAM[id]">
                 <include>SettingsCategoryLook</include>
+                <visible>$PARAM[visible]</visible>
                 <label>$PARAM[label]</label>
                 <usealttexture>String.IsEqual(Window.Property(nc.hp.tab),$PARAM[tab])</usealttexture>
                 <onfocus>SetProperty(nc.hp.tab,$PARAM[tab])</onfocus>

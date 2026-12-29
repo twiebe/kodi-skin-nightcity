@@ -159,7 +159,8 @@ def test_pill_button_fill_only_on_focus():
     focus, nofocus = button.find('texturefocus'), button.find('texturenofocus')
     # the fill in the control's colour, which dims under a dialog (test_one_cursor.py)
     assert focus.text == 'ui/cut_btn_glow.png' and not focus.get('colordiffuse')
-    assert button.findtext('colordiffuse') == '$VAR[FocusFillColor]'
+    assert button.findtext('colordiffuse') == '$PARAM[fill]'
+    assert params(include('PillButton'))['fill'] == '$VAR[FocusFillColor]'
     assert nofocus.text == 'ui/cut_btn_fill_pad.png' and nofocus.get('colordiffuse') == '$PARAM[plate]'
     assert params(include('PillButton'))['plate'] == 'surface_alt'
     assert button.findtext('textcolor') == '$PARAM[textcolor]'
@@ -648,7 +649,7 @@ def ET_tostring(el):
 def test_spin_settings_show_minus_and_plus():
     """A setting with a value range (System > Display > Delay after change of refresh rate)
     shows - and + next to its value, focused or not."""
-    spin = settings_template('9')
+    spin = include('SettingsSpinLook')
     assert int(spin.findtext('spinwidth')) >= 20 and int(spin.findtext('spinheight')) >= 20
     for tag in ('texturedown', 'texturedownfocus', 'textureup', 'textureupfocus'):
         texture = spin.findtext(tag)
@@ -669,7 +670,7 @@ def test_focused_spin_row_shows_both_signs():
     plate. The selected one is a dark chip with the sign cut out (cyan shows through), in the
     dark ink of the focus row, not pink."""
     from PIL import Image
-    spin = settings_template('9')
+    spin = include('SettingsSpinLook')
     for sign in ('minus', 'plus'):
         tag = 'texturedown' if sign == 'minus' else 'textureup'
         normal = spin.find(tag)
@@ -822,7 +823,10 @@ def test_spotlight_preloads_next_three():
     assert int(lst.findtext('width')) == 4 * int(item.get('width'))
     for layout in (item, lst.find('focusedlayout')):
         art = [c.findtext('texture') for c in layout.iter('control') if c.get('type') == 'image']
-        assert art == ['$INFO[ListItem.Art(fanart)]', '$INFO[ListItem.Art(poster)]', '$INFO[ListItem.Art(clearlogo)]']
+        assert art == ['$INFO[ListItem.Art(fanart)]', '$INFO[ListItem.Art(poster)]', '$PARAM[picture]']
+    # the logo; on the TV page the picture of the programme
+    picture = next(p for p in include('SpotlightList').findall('param') if p.get('name') == 'picture')
+    assert picture.get('default') == '$INFO[ListItem.Art(clearlogo)]'
 
 
 def test_search_field_skips_the_recent_terms_from_above():

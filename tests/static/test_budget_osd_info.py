@@ -38,12 +38,12 @@ def test_strings():
 
 
 def test_no_info_button_in_the_player():
-    """The player's controls start with subtitles: the plot shows on the OSD, the page of what
+    """The player's controls start with subtitles, in live TV with channels and guide: the plot shows on the OSD, the page of what
     plays is one Back away. The info button (612) and its script command are gone."""
     row = next(g for g in parse(SKIN / 'VideoOSD.xml').iter('control') if g.get('id') == '620')
     pills = [i for i in row.findall('include') if i.get('content') == 'PillButton']
     ids = [next(p.get('value') for p in i.findall('param') if p.get('name') == 'id') for i in pills]
-    assert ids[0] == '605' and '612' not in ids
+    assert ids[:3] == ['615', '616', '605'] and '612' not in ids  # live TV's buttons are 615 and 616
     assert 'player_info' not in (ROOT / 'scripts' / 'nightcity.py').read_text(encoding='utf-8')
 
 

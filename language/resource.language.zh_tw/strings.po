@@ -1730,3 +1730,23 @@ msgstr "此清單是空的。"
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "沒有符合此篩選條件的內容。"
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "精選順序"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "電視頁的精選。"
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "精選顯示的頻道：最近觀看的、全部或一個群組。"
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "頻道出現的順序。"
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "節目表"

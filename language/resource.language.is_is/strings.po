@@ -425,7 +425,7 @@ msgstr "ekki tiltækt á þessu tæki"
 
 msgctxt "#31155"
 msgid "stats"
-msgstr "tölfræði"
+msgstr "tölur"
 
 msgctxt "#31159"
 msgid "Playback & media"
@@ -1730,3 +1730,23 @@ msgstr "Þessi listi er tómur."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Ekkert passar við þessa síu."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Röð kastljóss"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Kastljós sjónvarpssíðunnar."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Rásirnar sem kastljósið sýnir: þær sem síðast var horft á, allar eða einn hópur."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "Röðin sem rásirnar koma í."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "dagskrá"

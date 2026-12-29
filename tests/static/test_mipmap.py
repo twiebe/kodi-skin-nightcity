@@ -32,7 +32,9 @@ def test_spotlight_poster_and_logo_are_mipmapped_and_preloaded_so():
             assert t.get('mipmap') == 'true', art
         if 'Art(fanart)' in art:
             assert t.get('mipmap') is None, art
-    assert sum('Art(clearlogo)' in (t.text or '') for t in textures) == 3
+    # the logo by the parameter of the list (picture)
+    assert sum('Art(clearlogo)' in (t.text or '') for t in textures) == 1
+    assert [t.get('mipmap') for t in textures if t.text == '$PARAM[picture]'] == ['true', 'true']
 
 
 def test_backdrops_are_not_mipmapped():

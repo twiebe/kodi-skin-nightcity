@@ -280,7 +280,7 @@ def test_menu_and_ratings_groups_have_headings_with_ids():
     window = page()
     area = controls(window)['500']
     ids = [k.get('id') for k in area.findall('control')]
-    assert ids[:8] == ['7311', '510', '511', '512', '516', '517', '513', '514']
+    assert ids[:9] == ['7311', '510', '511', '512', '516', '517', '518', '513', '514']
     assert '7312' not in ids
     ratings = controls(window)['800']
     assert [k.get('id') for k in ratings.findall('control')][:3] == ['7321', '621', '622']

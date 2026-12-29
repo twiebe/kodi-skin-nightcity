@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Timers and reminders. Kodi puts "Add timer..." on top; OK opens a timer's settings
+     (DialogSettings.xml), a rule opens the timers it made, the context menu switches off or
+     deletes. -->
+<window>
+    <include>PvrPageFocus</include>
+    <views>50</views>
+    <controls>
+        <include>Background</include>
+        <include content="PvrTop">
+            <param name="tab" value="9064"/>
+            <param name="name" value="$LOCALIZE[19040]"/>
+        </include>
+        <control type="group">
+            <include>WindowFade</include>
+            <include content="PvrList">
+                <param name="row" value="PvrRow"/>
+                <param name="mark" value="$VAR[PvrTimerMark]"/>
+                <param name="right" value="$INFO[ListItem.Label2]"/>
+            </include>
+            <control type="group">
+                <left>1431</left>
+                <top>150</top>
+                <visible>!String.IsEmpty(ListItem.TimerType)</visible>
+                <include content="PvrDetail">
+                    <param name="image" value="$VAR[PvrChannelImage]"/>
+                    <param name="kicker" value="$VAR[PvrTimerKicker]"/>
+                    <param name="title" value="$INFO[ListItem.Label]"/>
+                    <param name="sub" value="$INFO[ListItem.TimerType]"/>
+                </include>
+            </control>
+        </control>
+    </controls>
+</window>

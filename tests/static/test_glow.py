@@ -57,6 +57,13 @@ BEFORE = {
     ('DialogNumeric.xml', '9012'): ('40', '296', '400', '56', '20'),
     ('DialogNumeric.xml', '9013'): ('40', '364', '400', '56', '20'),
     ('DialogNumeric.xml', '9014'): ('480', '160', '180', '300', '20'),
+    ('DialogPVRChannelManager.xml', '9001'): ('800', '84', '760', '500', '0'),
+    ('DialogPVRChannelManager.xml', '9002'): ('40', '0', '1520', '54', '24'),
+    ('DialogPVRGroupManager.xml', '9000'): ('1400', '144', '360', '312', '0'),
+    ('DialogPVRGuideSearch.xml', '9001'): ('40', '84', '1320', '676', '0'),
+    ('DialogPVRGuideSearch.xml', '9002'): ('40', '0', '1320', '54', '24'),
+    ('DialogPVRInfo.xml', '9000'): ('40', '686', '1520', '54', '16'),
+    ('MyPVRRecordings.xml', '9070'): ('1431', '746', '439', '264', '16'),
     ('DialogSelect.xml', '9001'): ('40', '740', '1020', '54', '24'),
     # Kodi's list and the jump back picks flow in 9098, so the picks follow however many rows Kodi adds
     ('DialogSettings.xml', '9098'): ('40', '84', '1320', '600', '20'),
@@ -73,6 +80,7 @@ BEFORE = {
     ('Includes_Home.xml', '9100'): ('-8', '22', '1500', '44', '0'),
     ('Includes_Music.xml', '9850'): ('539', '507', '1245', '54', '16'),
     ('Includes_MusicVideos.xml', '9950'): ('877', '507', '969', '54', '16'),
+    ('Includes_Tv.xml', '8850'): ('877', '507', '969', '54', '16'),
     ('Includes_Player.xml', '#2'): ('12', '56', '576', '364', '0'),
     ('Includes_Settings.xml', '$PARAM[id]'): ('560', '100', '1240', '$PARAM[height]', '0'),
     ('MusicOSD.xml', '600'): ('64', '590', '1000', '54', '16'),
@@ -91,8 +99,8 @@ BEFORE = {
     ('SmartPlaylistEditor.xml', '9002'): ('940', '84', '420', '760', '12'),
     ('SmartPlaylistRule.xml', '9001'): ('40', '84', '920', '200', '0'),
     ('SmartPlaylistRule.xml', '9000'): ('40', '360', '920', '54', '24'),
-    ('VideoOSD.xml', '600'): ('64', '952', '760', '54', '16'),
-    ('VideoOSD.xml', '620'): ('856', '952', '1000', '54', '16'),
+    ('VideoOSD.xml', '600'): ('64', '952', '743', '54', '16'),
+    ('VideoOSD.xml', '620'): ('827', '952', '1029', '54', '16'),
     ('VideoOSDBookmarks.xml', '9000'): ('836', '454', '1000', '54', '12'),
 }
 # The top line of Home only grows up and down: its entries keep their widths and gap (a glow
@@ -283,6 +291,8 @@ CONTAINERS = {
     ('Includes_Home.xml', '1230'): (40, 680, 384, 76),
     ('Includes_Player.xml', '$PARAM[id]'): (0, 56, 600, 416),
     ('MusicOSD.xml', '701'): (64, 44, 1792, 336),
+    ('Includes_Pvr.xml', '50'): (120, 150, 1240, 840),
+    ('Includes_Pvr.xml', '11'): (40, 100, 584, 840),
     ('MyMusicNav.xml', '50'): (120, 128, 1240, 896),
     ('MyVideoNav.xml', '50'): (50, 128, 1348, 896),
 }

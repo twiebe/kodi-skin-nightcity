@@ -1730,3 +1730,23 @@ msgstr "Daftar ini kosong."
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "Tidak ada yang cocok dengan filter ini."
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "Urutan sorotan"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "Sorotan halaman TV."
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "Saluran yang ditampilkan sorotan: yang terakhir ditonton, semua, atau satu grup."
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "Urutan munculnya saluran."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "panduan"

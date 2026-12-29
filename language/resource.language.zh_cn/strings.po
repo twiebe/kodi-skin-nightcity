@@ -1730,3 +1730,23 @@ msgstr "此列表为空。"
 msgctxt "#31835"
 msgid "Nothing matches this filter."
 msgstr "没有符合此筛选条件的内容。"
+
+msgctxt "#31836"
+msgid "Spotlight order"
+msgstr "精选顺序"
+
+msgctxt "#31837"
+msgid "Spotlight of the TV page."
+msgstr "电视页的精选。"
+
+msgctxt "#31838"
+msgid "The channels the spotlight shows: those watched last, all of them or one group."
+msgstr "精选显示的频道：最近观看的、全部或一个分组。"
+
+msgctxt "#31839"
+msgid "The order the channels come in."
+msgstr "频道出现的顺序。"
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "指南"
