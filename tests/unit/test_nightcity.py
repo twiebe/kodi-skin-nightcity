@@ -1891,7 +1891,9 @@ def test_info_back_enters_the_list_on_the_item_left(monkeypatch):
               'System.CurrentControlId': '9001'}
     true = {'Window.IsActive(movieinformation)', 'Control.HasFocus(5500)'}
     fake, home = _back_env(monkeypatch, true, labels, nightcity.return_point('5500', '4', '', '603', ''))
+    home.props['nc.first.id'] = '6384'  # the page's lists start on their first item (ListToStartOnload)
     nightcity.info_back()
+    assert 'nc.first.id' not in home.props  # not this one: nc_first_5500 would move it off the item left
     assert home.props['nc.info.enter.from'] == '9098' and home.props['nc.info.enter'] == '5500'
     # out of sight first, not a second on the buttons
     assert fake.builtins == ['SetFocus(9098)', 'SetFocus(5500,3,absolute)']

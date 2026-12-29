@@ -1352,6 +1352,9 @@ def info_back():
         return
     home.clearProperty(key)
     home.setProperty('nc.info.back', '1')
+    # the way back says where the list goes: without this nc_first_5500 (Timers.xml) sent it to the
+    # start when the person left was also the first one of the cast shown before
+    home.clearProperty('nc.first.id')
     try:
         _focus('SetFocus({})'.format(INFO_STAND_IN))
         _info_back(home, point)
@@ -1393,6 +1396,7 @@ def osd_back(item, tab):
     if _wait('Window.IsActive(1141) + !Container(6501).IsUpdating + Integer.IsGreater(Container(6501).NumItems,{})'
              ' + String.IsEqual(Container(6501).ListItem(0).Property(param.info),{})'.format(index, tab or 'cast'), 20.0):
         if xbmc.getCondVisibility('Window.IsActive(1141) + Control.HasFocus(6501)'):
+            _home().clearProperty('nc.first.id')  # as in info_back
             _home().setProperty('nc.osd.back', str(index))
 
 
