@@ -222,6 +222,14 @@ def param(name, value):
     return '<param name="{}" value="{}"/>'.format(name, value)
 
 
+def row_title(key, value):
+    """The section's name; a row of unwatched titles only says so, as the same section with all of
+    them can stand next to it."""
+    title = '$LOCALIZE[{}]'.format(nightcity.SECTIONS[key][0])
+    name, label = nightcity.UNWATCHED
+    return title + ' · $LOCALIZE[{}]'.format(label) if value == name else title
+
+
 def slot_include(page):
     base = BASE[page]
     out = ['    <!-- One slot of the {} page: the row of its section (n, num, up and down from {}Slots) -->'.format(page, page.capitalize()),
@@ -239,7 +247,7 @@ def slot_include(page):
         loader = base + '2$PARAM[n]' if row.get('wait') else base + '0$PARAM[n]'
         params = [param('id', base + '0$PARAM[n]'), param('group', base + '1$PARAM[n]'),
                   param('up', base + '30' if row.get('genres') else '$PARAM[up]'), param('down', '$PARAM[down]'),
-                  param('label', row.get('label') or '$LOCALIZE[{}]'.format(nightcity.SECTIONS[key][0])),
+                  param('label', row.get('label') or row_title(key, value)),
                   param('header', 'RowNumber' if row.get('genres') else 'NumberedRowHeader'),
                   param('num', '$PARAM[num]'),
                   param('content1', row['content'][0])]

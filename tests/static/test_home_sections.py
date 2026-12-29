@@ -980,3 +980,11 @@ def test_custom_row_sorts_limits_and_has_two_styles():
     for look in (ROOT / '1080i' / 'Includes_Look.xml',):  # Confuse paused
         names = {i.get('name') for i in parse(look).iter('include')} | {c.get('name') for c in parse(look).iter('constant')}
         assert {'LookRowLandscapeCard', 'LookRowLandscapeItemWidth'} <= names
+
+
+def test_a_row_of_unwatched_titles_says_so():
+    """The same section fits on several slots: all and unwatched tell apart by their title."""
+    text = (ROOT / '1080i' / 'Includes_Sections.xml').read_text(encoding='utf-8')
+    for string_id in (31235, 31236, 31237):
+        assert 'name="label" value="$LOCALIZE[{}]"'.format(string_id) in text
+        assert 'name="label" value="$LOCALIZE[{}] · $LOCALIZE[16101]"'.format(string_id) in text

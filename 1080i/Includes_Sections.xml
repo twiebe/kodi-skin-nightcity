@@ -153,7 +153,7 @@
                 <param name="group" value="921$PARAM[n]"/>
                 <param name="up" value="$PARAM[up]"/>
                 <param name="down" value="$PARAM[down]"/>
-                <param name="label" value="$LOCALIZE[31235]"/>
+                <param name="label" value="$LOCALIZE[31235] · $LOCALIZE[16101]"/>
                 <param name="header" value="NumberedRowHeader"/>
                 <param name="num" value="$PARAM[num]"/>
                 <param name="content1" value="special://skin/playlists/WidgetNewMoviesUnwatched.xsp"/>
@@ -177,7 +177,7 @@
                 <param name="group" value="921$PARAM[n]"/>
                 <param name="up" value="$PARAM[up]"/>
                 <param name="down" value="$PARAM[down]"/>
-                <param name="label" value="$LOCALIZE[31236]"/>
+                <param name="label" value="$LOCALIZE[31236] · $LOCALIZE[16101]"/>
                 <param name="header" value="NumberedRowHeader"/>
                 <param name="num" value="$PARAM[num]"/>
                 <param name="content1" value="special://skin/playlists/WidgetNewShowsUnwatched.xsp"/>
@@ -253,7 +253,7 @@
                 <param name="group" value="921$PARAM[n]"/>
                 <param name="up" value="$PARAM[up]"/>
                 <param name="down" value="$PARAM[down]"/>
-                <param name="label" value="$LOCALIZE[31237]"/>
+                <param name="label" value="$LOCALIZE[31237] · $LOCALIZE[16101]"/>
                 <param name="header" value="NumberedRowHeader"/>
                 <param name="num" value="$PARAM[num]"/>
                 <param name="content1" value="special://skin/playlists/WidgetRandomMoviesUnwatched.xsp"/>
@@ -775,7 +775,7 @@
                 <param name="group" value="941$PARAM[n]"/>
                 <param name="up" value="$PARAM[up]"/>
                 <param name="down" value="$PARAM[down]"/>
-                <param name="label" value="$LOCALIZE[31235]"/>
+                <param name="label" value="$LOCALIZE[31235] · $LOCALIZE[16101]"/>
                 <param name="header" value="NumberedRowHeader"/>
                 <param name="num" value="$PARAM[num]"/>
                 <param name="content1" value="special://skin/playlists/WidgetNewMoviesUnwatched.xsp"/>
@@ -799,7 +799,7 @@
                 <param name="group" value="941$PARAM[n]"/>
                 <param name="up" value="$PARAM[up]"/>
                 <param name="down" value="$PARAM[down]"/>
-                <param name="label" value="$LOCALIZE[31237]"/>
+                <param name="label" value="$LOCALIZE[31237] · $LOCALIZE[16101]"/>
                 <param name="header" value="NumberedRowHeader"/>
                 <param name="num" value="$PARAM[num]"/>
                 <param name="content1" value="special://skin/playlists/WidgetRandomMoviesUnwatched.xsp"/>
@@ -1244,7 +1244,7 @@
                 <param name="group" value="951$PARAM[n]"/>
                 <param name="up" value="$PARAM[up]"/>
                 <param name="down" value="$PARAM[down]"/>
-                <param name="label" value="$LOCALIZE[31236]"/>
+                <param name="label" value="$LOCALIZE[31236] · $LOCALIZE[16101]"/>
                 <param name="header" value="NumberedRowHeader"/>
                 <param name="num" value="$PARAM[num]"/>
                 <param name="content1" value="special://skin/playlists/WidgetNewShowsUnwatched.xsp"/>
