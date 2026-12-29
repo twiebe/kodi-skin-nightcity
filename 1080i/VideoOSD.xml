@@ -91,7 +91,7 @@
         <control type="grouplist" id="600">
             <left>54</left>
             <top>942</top>
-            <width>780</width>
+            <width>763</width>
             <height>74</height>
             <orientation>horizontal</orientation>
             <itemgap>-4</itemgap>
@@ -151,9 +151,10 @@
             </include>
         </control>
         <control type="grouplist" id="620">
-            <left>846</left>
+            <!-- the widest live TV rows with stats just fit (tests/static/test_pvr.py) -->
+            <left>817</left>
             <top>942</top>
-            <width>1020</width>
+            <width>1049</width>
             <height>74</height>
             <orientation>horizontal</orientation>
             <align>right</align>
@@ -184,7 +185,7 @@
             </include>
             <include content="PillButton">
                 <param name="id" value="616"/>
-                <param name="label" value="$LOCALIZE[19069]"/>
+                <param name="label" value="$LOCALIZE[31840]"/>
                 <param name="visible" value="VideoPlayer.Content(livetv)"/>
                 <param name="onclick" value="Dialog.Close(videoosd,true)"/>
                 <param name="onclick2" value="ActivateWindow(TVGuide)"/>

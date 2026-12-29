@@ -1746,3 +1746,7 @@ msgstr "Kanalid, mida esiletõst näitab: viimati vaadatud, kõik või üks rüh
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "Kanalite järjekord."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "kava"

@@ -1746,3 +1746,7 @@ msgstr "精選顯示的頻道：最近觀看的、全部或一個群組。"
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "頻道出現的順序。"
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "節目表"

@@ -1746,3 +1746,7 @@ msgstr "Die kanale wat die kollig wys: dié wat laas gekyk is, almal of een groe
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "Die volgorde waarin die kanale kom."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "gids"

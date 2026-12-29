@@ -1746,3 +1746,7 @@ msgstr "Kanály, které výběr ukazuje: naposledy sledované, všechny nebo jed
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "Pořadí, v jakém kanály následují."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "program"

@@ -425,7 +425,7 @@ msgstr "ezen az eszközön nem érhető el"
 
 msgctxt "#31155"
 msgid "stats"
-msgstr "statisztika"
+msgstr "stat."
 
 msgctxt "#31159"
 msgid "Playback & media"
@@ -1746,3 +1746,7 @@ msgstr "A kiemeltben látható csatornák: a legutóbb nézettek, az összes vag
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "A csatornák sorrendje."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "műsor"

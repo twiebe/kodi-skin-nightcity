@@ -87,7 +87,7 @@
                 </include>
                 <include content="PvrTab">
                     <param name="id" value="9062"/>
-                    <param name="label" value="$LOCALIZE[19069]"/>
+                    <param name="label" value="$LOCALIZE[31840]"/>
                     <param name="file" value="MyPVRGuide.xml"/>
                     <param name="window" value="$VAR[PvrGuideWindow]"/>
                 </include>

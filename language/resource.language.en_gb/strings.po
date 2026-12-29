@@ -1748,3 +1748,7 @@ msgstr ""
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr ""
+
+msgctxt "#31840"
+msgid "guide"
+msgstr ""

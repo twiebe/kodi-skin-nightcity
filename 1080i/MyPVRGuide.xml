@@ -10,7 +10,7 @@
         <include>Background</include>
         <include content="PvrTop">
             <param name="tab" value="9062"/>
-            <param name="name" value="$LOCALIZE[19069]"/>
+            <param name="name" value="$LOCALIZE[31840]"/>
             <param name="group" value="true"/>
             <param name="weather" value="true"/>
             <param name="counter" value="[COLOR text]$INFO[System.Time][/COLOR]"/>

@@ -425,7 +425,7 @@ msgstr "недоступно на цьому пристрої"
 
 msgctxt "#31155"
 msgid "stats"
-msgstr "статистика"
+msgstr "стат."
 
 msgctxt "#31159"
 msgid "Playback & media"
@@ -1746,3 +1746,7 @@ msgstr "Канали, які показує вітрина: останні пе�
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "Порядок, у якому йдуть канали."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "гід"

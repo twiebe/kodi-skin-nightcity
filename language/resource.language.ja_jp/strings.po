@@ -1746,3 +1746,7 @@ msgstr "スポットライトに表示するチャンネル: 最後に見たも�
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "チャンネルが表示される順序。"
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "番組表"

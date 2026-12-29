@@ -99,8 +99,8 @@ BEFORE = {
     ('SmartPlaylistEditor.xml', '9002'): ('940', '84', '420', '760', '12'),
     ('SmartPlaylistRule.xml', '9001'): ('40', '84', '920', '200', '0'),
     ('SmartPlaylistRule.xml', '9000'): ('40', '360', '920', '54', '24'),
-    ('VideoOSD.xml', '600'): ('64', '952', '760', '54', '16'),
-    ('VideoOSD.xml', '620'): ('856', '952', '1000', '54', '16'),
+    ('VideoOSD.xml', '600'): ('64', '952', '743', '54', '16'),
+    ('VideoOSD.xml', '620'): ('827', '952', '1029', '54', '16'),
     ('VideoOSDBookmarks.xml', '9000'): ('836', '454', '1000', '54', '12'),
 }
 # The top line of Home only grows up and down: its entries keep their widths and gap (a glow

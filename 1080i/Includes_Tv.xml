@@ -473,7 +473,7 @@
             </include>
             <include content="PillButton">
                 <param name="id" value="8853"/>
-                <param name="label" value="$LOCALIZE[19069] »"/>
+                <param name="label" value="$LOCALIZE[31840] »"/>
                 <param name="onclick" value="ActivateWindow(TVGuide)"/>
             </include>
             <include content="PillButton">

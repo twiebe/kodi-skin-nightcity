@@ -1746,3 +1746,7 @@ msgstr "Kanały pokazywane w wyróżnionych: ostatnio oglądane, wszystkie lub j
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "Kolejność, w jakiej pojawiają się kanały."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "program"

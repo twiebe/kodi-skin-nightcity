@@ -1746,3 +1746,7 @@ msgstr "스포트라이트에 표시할 채널: 최근 시청한 채널, 모든 
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "채널이 나오는 순서."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "편성표"

@@ -1746,3 +1746,7 @@ msgstr "精选显示的频道：最近观看的、全部或一个分组。"
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "频道出现的顺序。"
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "指南"

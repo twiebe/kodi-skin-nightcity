@@ -1746,3 +1746,7 @@ msgstr "Vitrinin gösterdiği kanallar: son izlenenler, tümü veya bir grup."
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "Kanalların geliş sırası."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "rehber"

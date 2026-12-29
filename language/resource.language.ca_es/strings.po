@@ -1746,3 +1746,7 @@ msgstr "Els canals que mostra el destacat: els últims vistos, tots o un grup."
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "L'ordre en què surten els canals."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "guia"

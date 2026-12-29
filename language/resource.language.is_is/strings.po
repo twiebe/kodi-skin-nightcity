@@ -425,7 +425,7 @@ msgstr "ekki tiltækt á þessu tæki"
 
 msgctxt "#31155"
 msgid "stats"
-msgstr "tölfræði"
+msgstr "tölur"
 
 msgctxt "#31159"
 msgid "Playback & media"
@@ -1746,3 +1746,7 @@ msgstr "Rásirnar sem kastljósið sýnir: þær sem síðast var horft á, alla
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "Röðin sem rásirnar koma í."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "dagskrá"

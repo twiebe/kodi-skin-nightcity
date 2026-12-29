@@ -3,9 +3,11 @@
 Kodi has no fallback for a window file a skin lacks: an empty page opens. The windows are the same for TV
 and radio (Kodi loads the file twice, e.g. as tvchannels and radiochannels)."""
 import importlib.util
+import re
 import xml.etree.ElementTree as ET
 
 import pytest
+from PIL import ImageFont
 
 from conftest import ROOT, parse
 from navigation import evaluate, load
@@ -193,6 +195,32 @@ def test_live_rows_of_the_osd_are_one_ring(has):
     assert {'600': c['600'].findtext('defaultcontrol')}.get(at('620', 'onleft'), at('620', 'onleft')) == left[-1]
     assert var('OsdBeforeSubtitles') == '616'
     assert var('OsdAfterVideo') == (right + left[:1])[right.index('607') + 1]
+
+
+# Kodi's word for channels (19019) in the languages of the skin
+CHANNELS = {
+    'af_za': 'Kanale', 'be_by': 'Каналы', 'ca_es': 'Canals', 'cs_cz': 'Kanály', 'da_dk': 'Kanaler', 'de_de': 'Sender',
+    'en_gb': 'Channels', 'es_es': 'Canales', 'es_mx': 'Canales', 'et_ee': 'Kanalid', 'fi_fi': 'Kanavat', 'fr_fr': 'Chaînes',
+    'hr_hr': 'Programi', 'hu_hu': 'Csatornák', 'id_id': 'Saluran', 'is_is': 'Rásir', 'it_it': 'Canali', 'ja_jp': 'チャンネル',
+    'ko_kr': '채널', 'lt_lt': 'Kanalai', 'nl_nl': 'Kanalen', 'pl_pl': 'Kanały', 'pt_br': 'Canais', 'ru_ru': 'Каналы',
+    'sk_sk': 'Kanály', 'sv_se': 'Kanaler', 'tr_tr': 'Kanallar', 'uk_ua': 'Канали', 'zh_cn': '频道', 'zh_tw': '頻道'}
+
+
+@pytest.mark.parametrize('language', CHANNELS)
+def test_live_rows_of_the_osd_fit(language):
+    """With every button on, stats and timeshift too, neither row scrolls. Chinese, Japanese and Korean are
+    drawn in another font, but with a few signs per word they are far from the edge."""
+    po = (ROOT / 'language' / 'resource.language.{}'.format(language) / 'strings.po').read_text(encoding='utf-8')
+    words = {n: msgstr or msgid for n, msgid, msgstr in re.findall(r'msgctxt "#(\d+)"\nmsgid "(.*)"\nmsgstr "(.*)"', po)}
+    font = ImageFont.truetype(str(ROOT / 'fonts' / 'RetroUIWide-SemiBold.ttf'), 26)
+    c = controls('VideoOSD.xml')
+    for row, labels in (('600', ('⏮', '❚❚ ' + words['31051'], '● Rec', '■ ' + words['31052'], '⏭')),
+                        ('620', (CHANNELS[language], *(words[n] for n in ('31840', '31053', '31054', '31055', '31155'))))):
+        gap = int(c[row].findtext('itemgap'))
+        width = sum(font.getlength(label.upper()) + 2 * 34 for label in labels) + gap * (len(labels) - 1)
+        assert width <= int(c[row].findtext('width')), row
+    left, right = c['600'], c['620']
+    assert int(left.findtext('left')) + int(left.findtext('width')) <= int(right.findtext('left'))
 
 
 def test_recording_without_numbers():

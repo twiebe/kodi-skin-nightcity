@@ -1746,3 +1746,7 @@ msgstr "Os canais que o destaque mostra: os últimos assistidos, todos ou um gru
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "A ordem em que os canais aparecem."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "guia"

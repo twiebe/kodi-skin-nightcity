@@ -1746,3 +1746,7 @@ msgstr "Saluran yang ditampilkan sorotan: yang terakhir ditonton, semua, atau sa
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "Urutan munculnya saluran."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "panduan"

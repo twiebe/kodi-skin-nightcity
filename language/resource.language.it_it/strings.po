@@ -1746,3 +1746,7 @@ msgstr "I canali mostrati nella vetrina: gli ultimi visti, tutti o un gruppo."
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "L'ordine in cui arrivano i canali."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "guida"

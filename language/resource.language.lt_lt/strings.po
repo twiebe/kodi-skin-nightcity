@@ -425,7 +425,7 @@ msgstr "šiame įrenginyje neprieinama"
 
 msgctxt "#31155"
 msgid "stats"
-msgstr "statistika"
+msgstr "stat."
 
 msgctxt "#31159"
 msgid "Playback & media"
@@ -1746,3 +1746,7 @@ msgstr "Kanalai, kuriuos rodo akcentai: paskutiniai žiūrėti, visi arba viena 
 msgctxt "#31839"
 msgid "The order the channels come in."
 msgstr "Tvarka, kuria rodomi kanalai."
+
+msgctxt "#31840"
+msgid "guide"
+msgstr "gidas"
