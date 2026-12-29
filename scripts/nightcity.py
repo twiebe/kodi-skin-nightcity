@@ -4560,6 +4560,31 @@ def bar_month(value):
     return '{} {}'.format(BAR_MONTHS[int(match.group(3)) - 1], match.group(2))
 
 
+def bar_local_month(value, order):
+    """Month of a date in the language's short format; ORDER is its fields as in 'dmy' (bar_date_order)."""
+    numbers = re.findall(r'\d+', value or '')
+    if len(numbers) != 3 or sorted(order) != ['d', 'm', 'y']:
+        return BAR_NONE
+    parts = dict(zip(order, numbers))
+    return bar_month('20{:0>2}-{:0>2}-'.format(parts['y'][-2:], parts['m']))
+
+
+def bar_date_order(region):
+    """The order of day, month and year in Kodi's short date format (%d/%m/%Y): dmy."""
+    return ''.join(dict.fromkeys(re.findall('[dmy]', region.lower())))
+
+
+def bar_date(value):
+    import xbmc
+    return bar_local_month(value, bar_date_order(xbmc.getRegion('dateshort')))
+
+
+def bar_pages(count, size):
+    """The page of every line, for a list its sort has no groups for: 3/12."""
+    pages = (count + size - 1) // size
+    return ['{}/{}'.format(index // size + 1, pages) for index in range(count)]
+
+
 def bar_runtime(minutes):
     """Half hours of a runtime in minutes, as a clock: 95 is 1:30."""
     try:
@@ -4580,10 +4605,11 @@ def bar_rating(value):
 
 # Container.SortMethod(id): (the item's info label, what makes its group of it). The letter follows
 # the sort: Kodi labels the items by it. Any other sort (track, duration...) has no groups to name.
-# A plugin's video list (Kodi's SortBy): none is the plugin's own order, which has no sort label
+# A plugin's video list (Kodi's SortBy): none is the plugin's own order, which has no sort label;
+# 40 and 41 are the dates added and last played. Any other sort goes by pages (_video_page)
 VIDEO_BAR_SORTS = {0: ('Label', bar_letter), 1: ('SortLetter', bar_letter), 7: ('SortLetter', bar_letter),
                    29: ('SortLetter', bar_letter), 16: ('Year', bar_year), 17: ('Rating', bar_rating),
-                   9: ('Duration(mins)', bar_runtime)}
+                   9: ('Duration(mins)', bar_runtime), 40: ('DateAdded', bar_date), 41: ('LastPlayed', bar_date)}
 MUSIC_BAR_SORTS = {7: ('SortLetter', bar_letter), 10: ('SortLetter', bar_letter), 11: ('SortLetter', bar_letter),
                    12: ('SortLetter', bar_letter), 14: ('SortLetter', bar_letter), 16: ('Year', bar_year)}
 
@@ -4629,11 +4655,12 @@ def bar_glide_step(y, goal):
 
 class LibBar:
     """What the bar knows of the grid. Each press is a thread of its own, hence the lock.
-    GRID and KEYS are functions: the music library has two views, whichever shows."""
+    GRID and KEYS are functions: the music library has two views, whichever shows. PAGE, a function
+    too, is the number of lines on a page: with it a list of too few groups goes by pages."""
 
-    def __init__(self, window, window_python, menu, grid, keys, menu_buttons=()):
+    def __init__(self, window, window_python, menu, grid, keys, menu_buttons=(), page=None):
         self.window, self.window_python, self.menu, self.grid, self.keys_now = window, window_python, menu, grid, keys
-        self.menu_buttons = menu_buttons
+        self.menu_buttons, self.page = menu_buttons, page
         self.lock = threading.Lock()
         self.glide_lock = threading.Lock()
         self.gliding = False
@@ -4714,7 +4741,14 @@ class LibBar:
         strings until it ends."""
         self.keys = self.keys_now()
         self.groups = bar_groups(self.keys)
-        if len(self.groups) >= BAR_MIN_GROUPS:
+        if len(self.groups) < BAR_MIN_GROUPS:
+            self.groups = []
+            if self.page:
+                keys = bar_pages(len(self.keys), self.page())
+                pages = bar_groups(keys)
+                if len(pages) > 1:
+                    self.keys, self.groups = keys, pages
+        if self.groups:
             _home().setProperty('nc.lib.bar', '1')
         else:
             _home().clearProperty('nc.lib.bar')
@@ -4722,7 +4756,7 @@ class LibBar:
     def enter(self):
         import xbmc
         self.prepare()
-        if len(self.groups) < BAR_MIN_GROUPS:
+        if not self.groups:
             xbmc.executebuiltin(self.menu() if callable(self.menu) else self.menu)
             return
         self._menu_width(BAR_MENU_NARROW)
@@ -4806,13 +4840,26 @@ def _video_grid():
     return VIDEO_WALL if xbmc.getCondVisibility('Control.IsVisible({})'.format(VIDEO_WALL)) else VIDEO_LIST
 
 
+# lines on a page of MyVideoNav.xml's views, as Kodi counts them (whole rows): the list's row of
+# films and shows is higher than the plain one, the wall's cards of music videos are wider
+VIDEO_PAGES = {(VIDEO_LIST, True): 15, (VIDEO_LIST, False): 16, (VIDEO_WALL, True): 9, (VIDEO_WALL, False): 12}
+
+
+def _video_page():
+    import xbmc
+    grid = _video_grid()
+    special = ('Container.Content(movies) | Container.Content(tvshows)' if grid == VIDEO_LIST
+               else 'Container.Content(musicvideos)')
+    return VIDEO_PAGES[grid, bool(xbmc.getCondVisibility(special))]
+
+
 def _video_menu():
     import xbmc
     return 'SetFocus(9070)' if xbmc.getCondVisibility('Control.IsVisible(9070)') else 'SetFocus(9060)'
 
 
 def _video_keys():
-    """As _music_keys, for a plugin's list only: Kodi's own video lists have the library window."""
+    """As _music_keys, for a plugin's list; Kodi's own (episodes, files) go by pages."""
     import xbmc
     grid = 'Container({})'.format(_video_grid())
     count = int(xbmc.getInfoLabel(grid + '.NumAllItems') or 0)
@@ -4829,7 +4876,8 @@ def _video_keys():
 
 _lib_bar = LibBar(LIB_WINDOW, LIB_WINDOW_PYTHON, LIB_MENU_BUTTON, lambda: LIB_GRID, _library_keys, BAR_MENU_BUTTONS)
 _music_bar = LibBar(MUSIC_WINDOW, MUSIC_WINDOW, MUSIC_MENU_BUTTON, _music_grid, _music_keys, MUSIC_MENU_BUTTONS)
-_video_bar = LibBar(VIDEO_WINDOW, VIDEO_WINDOW, _video_menu, _video_grid, _video_keys, VIDEO_MENU_BUTTONS)
+_video_bar = LibBar(VIDEO_WINDOW, VIDEO_WINDOW, _video_menu, _video_grid, _video_keys, VIDEO_MENU_BUTTONS,
+                    _video_page)
 
 
 # --- the filter of the library grid ---------------------------------------------------------------

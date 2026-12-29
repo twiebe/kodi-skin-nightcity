@@ -1,5 +1,5 @@
 """Folders that filter themselves as docs/plugin-filter.md says: ?folder=movies (watched, genre,
-res, studio), ?folder=episodes (watched), ?folder=albums (genre) and ?folder=mixed (no filter).
+res, studio), ?folder=episodes (watched), ?folder=albums (genre), ?folder=mixed and ?folder=long (no filter).
 Each takes its filter as query parameters, values of a key or, keys and. Nothing plays.
 lib/movies is the movies folder at a path, as Jellybear's folders are (browse/<cid>/<id>): the
 parents of its path (lib/) are no folders, the add-on fails them."""
@@ -76,6 +76,19 @@ if folder == 'movies':
         xbmcplugin.addDirectoryItem(HANDLE, BASE + '?play=' + name.replace(' ', '_'), item, isFolder=False)
     xbmcplugin.addSortMethod(HANDLE, xbmcplugin.SORT_METHOD_LABEL)
     xbmcplugin.addSortMethod(HANDLE, xbmcplugin.SORT_METHOD_VIDEO_YEAR)
+elif folder == 'long':  # titles of one letter, 10 a month added from January 2026 on, never played
+    xbmcplugin.setContent(HANDLE, 'movies')
+    for number in range(40):
+        name = 'Bulk {:02}'.format(number)
+        item = xbmcgui.ListItem(name)
+        tag = item.getVideoInfoTag()
+        tag.setTitle(name)
+        tag.setDateAdded('2026-{:02}-{:02} 10:00:00'.format(number // 10 + 1, number % 10 + 11))
+        tag.setMediaType('movie')
+        item.setProperty('IsPlayable', 'true')
+        xbmcplugin.addDirectoryItem(HANDLE, BASE + '?play=' + name.replace(' ', '_'), item, isFolder=False)
+    xbmcplugin.addSortMethod(HANDLE, xbmcplugin.SORT_METHOD_LABEL)
+    xbmcplugin.addSortMethod(HANDLE, xbmcplugin.SORT_METHOD_DATEADDED)
 elif folder == 'episodes':
     xbmcplugin.setContent(HANDLE, 'episodes')
     offer(['watched'])
