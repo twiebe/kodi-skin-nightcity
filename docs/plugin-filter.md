@@ -36,7 +36,8 @@ the key repeated for several. The values of one group are OR, the groups AND.
 - The header and the pill name the choice while its folder shows (Home's
   `nc.pluginfilter.path` and `.label`, the music window's `nc.musicfilter.*`).
 - The jump bar of the music library also works on a plugin's video list (`video_bar`), for
-  the sorts it can name (`VIDEO_BAR_SORTS`).
+  the sorts it can name (`VIDEO_BAR_SORTS`), and by pages for any other sort or fewer than
+  three groups.
 
 tests/e2e/fixtures/plugin.video.nightcity.filter is a minimal plugin that implements the
 contract for the e2e tests.

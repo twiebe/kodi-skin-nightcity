@@ -21,6 +21,7 @@ MOVIES = ROOT_URL + '?folder=movies'
 EPISODES = ROOT_URL + '?folder=episodes'
 ALBUMS = ROOT_URL + '?folder=albums'
 MIXED = ROOT_URL + '?folder=mixed'
+LONG = ROOT_URL + '?folder=long'
 COLUMN_FILTER, MENU_FILTER = 9075, 9061
 BAR = 5200
 READY = '!String.IsEmpty(Window(Home).Property(nc.lib.bar))'
@@ -197,19 +198,19 @@ def test_the_music_window_filters_a_plugins_albums_by_genre(clean):
     screenshot('plugin-filter-albums')
 
 
-def _sort_by_label():
+def _sort_by(method=1):
     for _ in range(5):
-        if _holds('Container.SortMethod(1)'):
+        if _holds('Container.SortMethod({})'.format(method)):
             return
         builtin('Container.NextSortMethod')
         time.sleep(0.5)
-    raise AssertionError('no sort by label')
+    raise AssertionError('no sort {}'.format(method))
 
 
 def test_the_jump_bar_of_a_plugins_list(clean):
     """Six titles, six letters: Right from the column's pills is the bar, Down a letter."""
     _open('Videos', MOVIES, 6)
-    _sort_by_label()
+    _sort_by()
     builtin('SetFocus(50,0,absolute)')
     wait_for('Control.HasFocus(50)')
     action('right')
@@ -224,3 +225,36 @@ def test_the_jump_bar_of_a_plugins_list(clean):
     screenshot('plugin-bar')
     action('select')
     wait_for('Control.HasFocus(50) + String.IsEqual(Container(50).ListItem.Label,Crimson Line)', timeout=5)
+
+
+def _long_bar(sort):
+    _open('Videos', LONG, 40)
+    _sort_by(sort)
+    builtin('SetFocus(50,1,absolute)')
+    wait_for('Control.HasFocus(50)')
+    action('right')
+    wait_for('ControlGroup(9070).HasFocus')
+    wait_for(READY, timeout=10)
+    action('right')
+    wait_for('Control.HasFocus({})'.format(BAR))
+
+
+def test_titles_of_one_letter_go_by_pages(clean):
+    """41 lines with the parent folder, 15 on a page."""
+    _long_bar(1)
+    wait_for('String.IsEqual({},1/3)'.format(LABEL))
+    action('down')
+    wait_for('String.IsEqual({},2/3)'.format(LABEL))
+    screenshot('plugin-bar-pages')
+    action('select')
+    wait_for('Control.HasFocus(50) + String.IsEqual(Container(50).ListItem.Label,Bulk 14)', timeout=5)
+
+
+def test_the_date_added_goes_by_months(clean):
+    _long_bar(40)
+    wait_for('String.Contains({}, 26)'.format(LABEL))
+    first = info(LABEL)[LABEL]
+    action('down')
+    wait_for('!String.IsEqual({},{})'.format(LABEL, first))
+    assert (first, info(LABEL)[LABEL]) in (('Jan 26', 'Feb 26'), ('Apr 26', 'Mar 26'))
+    screenshot('plugin-bar-months')
