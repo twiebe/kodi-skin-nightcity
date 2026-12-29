@@ -110,6 +110,7 @@ def test_nightcity_fixed_width_labels_fit(lang):
     def width(font_name, text, lang=None):
         filename, size = font_defs(ROOT)[font_name]
         font = ImageFont.truetype(str(font_file(ROOT, filename, lang)), size)
+        text = re.sub(r'\[/?(?:LOWER|UPPER)CASE\]', '', text)  # tags, not drawn
         return max(font.getlength(text), font.getlength(text.upper()))
 
     english = list(fixed_width_buttons(ROOT))

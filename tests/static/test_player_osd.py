@@ -1,5 +1,7 @@
 """Player OSD: skip buttons, chapter marks, panels that step along the button row, the video
 panel, the seek delta and the OSD on pause."""
+import re
+
 import pytest
 
 from conftest import ROOT, parse
@@ -474,3 +476,17 @@ def test_chapter_cards_fill_the_panel_evenly():
     inset_left = left + card_left - frame_left
     last_card_right = left + width - item + card_left + card_width
     assert frame_left + frame_width - last_card_right == inset_left
+
+
+def test_the_panels_over_the_buttons_write_small():
+    """Subtitles, audio and video in one case: track names, language codes, all settings and the
+    names of the video facts, whatever case Kodi, the file or a translation has."""
+    includes = {i.get('name'): i for i in parse(ROOT / '1080i' / 'Includes_Player.xml').findall('include')}
+    small = re.compile(r'\[LOWERCASE\].*\[/LOWERCASE\]$')
+    rows = [c.findtext('label') for name in ('itemlayout', 'focusedlayout') for layout in includes['TrackPanel'].iter(name)
+            for c in layout.iter('control') if c.get('type') == 'label']
+    assert {t for t in rows if 'ListItem' in t} == {'[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]',
+                                                  '[LOWERCASE]$INFO[ListItem.Property(tag)][/LOWERCASE]'}
+    button = next(c for c in includes['VideoPanel'].iter('control') if c.get('type') == 'button')
+    assert small.match(button.findtext('label'))
+    assert small.match(next(includes['VideoFact'].iter('label')).text)

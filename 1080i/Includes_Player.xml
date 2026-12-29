@@ -574,7 +574,7 @@
                         <font>font_small</font>
                         <textcolor>text_dim</textcolor>
                         <selectedcolor>text_dim</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
+                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
                         <visible>!String.IsEqual(ListItem.Property(current),1)</visible>
                     </control>
                     <control type="label">
@@ -585,7 +585,7 @@
                         <font>font_small</font>
                         <textcolor>state_text</textcolor>
                         <selectedcolor>state_text</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
+                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
                         <visible>String.IsEqual(ListItem.Property(current),1)</visible>
                     </control>
                     <control type="label">
@@ -597,7 +597,7 @@
                         <font>font_small</font>
                         <textcolor>text_mute</textcolor>
                         <selectedcolor>text_mute</selectedcolor>
-                        <label>$INFO[ListItem.Property(tag)]</label>
+                        <label>[LOWERCASE]$INFO[ListItem.Property(tag)][/LOWERCASE]</label>
                         <visible>true</visible>
                     </control>
                         </control>
@@ -632,7 +632,7 @@
                         <font>font_small</font>
                         <textcolor>focus_text</textcolor>
                         <selectedcolor>focus_text</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
+                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
                         <visible>!String.IsEqual(ListItem.Property(current),1) + Control.HasFocus($PARAM[id])</visible>
                     </control>
                     <control type="label">
@@ -643,7 +643,7 @@
                         <font>font_small</font>
                         <textcolor>text_dim</textcolor>
                         <selectedcolor>text_dim</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
+                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
                         <visible>!String.IsEqual(ListItem.Property(current),1) + !Control.HasFocus($PARAM[id])</visible>
                     </control>
                     <control type="label">
@@ -654,7 +654,7 @@
                         <font>font_small</font>
                         <textcolor>focus_text</textcolor>
                         <selectedcolor>focus_text</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
+                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
                         <visible>String.IsEqual(ListItem.Property(current),1) + Control.HasFocus($PARAM[id])</visible>
                     </control>
                     <control type="label">
@@ -665,7 +665,7 @@
                         <font>font_small</font>
                         <textcolor>state_text</textcolor>
                         <selectedcolor>state_text</selectedcolor>
-                        <label>$INFO[ListItem.Label]</label>
+                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
                         <visible>String.IsEqual(ListItem.Property(current),1) + !Control.HasFocus($PARAM[id])</visible>
                     </control>
                     <control type="label">
@@ -677,7 +677,7 @@
                         <font>font_small</font>
                         <textcolor>focus_text</textcolor>
                         <selectedcolor>focus_text</selectedcolor>
-                        <label>$INFO[ListItem.Property(tag)]</label>
+                        <label>[LOWERCASE]$INFO[ListItem.Property(tag)][/LOWERCASE]</label>
                         <visible>Control.HasFocus($PARAM[id])</visible>
                     </control>
                     <control type="label">
@@ -689,7 +689,7 @@
                         <font>font_small</font>
                         <textcolor>text_mute</textcolor>
                         <selectedcolor>text_mute</selectedcolor>
-                        <label>$INFO[ListItem.Property(tag)]</label>
+                        <label>[LOWERCASE]$INFO[ListItem.Property(tag)][/LOWERCASE]</label>
                         <visible>!Control.HasFocus($PARAM[id])</visible>
                     </control>
                         </control>
@@ -855,7 +855,7 @@
                     <control type="button" id="$PARAM[id]">
                         <width>596</width>
                         <height>72</height>
-                        <label>… $LOCALIZE[31139]</label>
+                        <label>[LOWERCASE]… $LOCALIZE[31139][/LOWERCASE]</label>
                         <font>font_small</font>
                         <textoffsetx>22</textoffsetx>
                         <aligny>center</aligny>
