@@ -158,6 +158,10 @@ def test_episode_credits_load_once_the_focus_rested():
     onstops = [(o.get('condition') or '', o.text) for o in timer.findall('onstop')]
     same = 'Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(nc.info.ep.pending),{})'.format(FOCUSED_EP)
     assert onstops == [
+        # its people from the first on
+        (same + ' + Integer.IsGreater(Container(5500).CurrentItem,1)', 'Control.Move(5500,-$INFO[Container(5500).CurrentItem])'),
+        (same + ' + Integer.IsGreater(Container(5500).CurrentItem,1)', 'Control.Move(5500,1)'),
+        (same, 'SetProperty(nc.first.id,$INFO[Container(5500).ListItem.Property(tmdb_id)],home)'),
         (same, 'SetProperty(nc.info.ep.query,season=$INFO[Container(5100).ListItem.Season]&episode=$INFO[Container(5100).ListItem.Episode],home)'),
         (same, 'SetProperty(nc.info.ep.id,$INFO[Window(Home).Property(nc.info.ep.pending)],home)'),
     ]

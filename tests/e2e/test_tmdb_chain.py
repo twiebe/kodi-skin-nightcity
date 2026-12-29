@@ -245,6 +245,74 @@ def test_the_crew_over_the_video_starts_with_writing_and_directing(matrix):
     screenshot('tmdb-osd-crew')
 
 
+def _twelfth(control):
+    """The focus on the twelfth person of a list, the way a press moves it."""
+    wait_for('Integer.IsGreater(Container({0}).NumItems,12) + !Container({0}).IsUpdating'.format(control), timeout=20)
+    time.sleep(0.5)
+    builtin('SetFocus({},11,absolute)'.format(control))
+    wait_for('Integer.IsEqual(Container({}).CurrentItem,12)'.format(control))
+
+
+def _first(control, tab):
+    wait_for('String.IsEqual(Container({0}).ListItem(0).Property(param.info),{1}) + !Container({0}).IsUpdating + '
+             'Integer.IsEqual(Container({0}).CurrentItem,1)'.format(control, tab), timeout=20)
+    time.sleep(1)  # and it stays there
+    assert _true('Integer.IsEqual(Container({}).CurrentItem,1)'.format(control))
+
+
+@pytest.fixture
+def second(matrix):
+    """Kdev Alpha as a film TMDb Helper finds: The Matrix's first person is further back in it."""
+    alpha = next(m for m in rpc('VideoLibrary.GetMovies')['movies'] if m['label'] == 'Kdev Alpha')['movieid']
+    rpc('VideoLibrary.SetMovieDetails', {'movieid': alpha, 'title': 'Much Ado About Nothing', 'year': 1993})
+    yield alpha
+    rpc('VideoLibrary.SetMovieDetails', {'movieid': alpha, 'title': 'Kdev Alpha', 'year': 2001})
+
+
+def test_the_cast_over_the_video_starts_with_the_first_person(matrix, second):
+    """Kodi keeps the place of a list for the next title. The same video keeps it: controls and
+    back; a tab starts anew."""
+    _play(matrix)
+    _open_cast_row()
+    _twelfth(6501)
+    action('back')
+    wait_for('!Window.IsActive(1141) + Window.IsActive(videoosd)')
+    time.sleep(1)
+    action('down')
+    wait_for('Window.IsActive(1141)')
+    time.sleep(2)
+    assert _true('Integer.IsEqual(Container(6501).CurrentItem,12)')
+    builtin('SetFocus(6522)')
+    _first(6501, 'crew')
+    assert _true('Control.HasFocus(6522)')  # the tab keeps the focus
+    builtin('SetFocus(6521)')
+    _first(6501, 'cast')
+    builtin('SetFocus(6501)')
+    _twelfth(6501)
+    rpc('Player.Stop', {'playerid': 1})
+    wait_for('!Player.HasMedia', timeout=20)
+    _play(second)
+    _open_cast_row()
+    wait_for('!String.IsEqual(Container(6501).ListItem(0).Property(param.tmdb_id),603)', timeout=20)  # not The Matrix's
+    _first(6501, 'cast')
+    assert 'Keanu Reeves' != info('Container(6501).ListItem.Label')['Container(6501).ListItem.Label']
+
+
+def test_the_cast_of_the_next_info_page_starts_with_the_first_person(matrix, second):
+    for movie in (matrix, second):
+        builtin('NotifyAll(nightcity,info:movie:{})'.format(movie))
+        wait_for('Window.IsActive(movieinformation)', timeout=20)
+        if movie == second:
+            wait_for('String.IsEqual(Container(5500).ListItem(0).Property(param.query),Much Ado About Nothing)', timeout=20)
+        _first(5500, 'cast')
+        keanu = info('Container(5500).ListItem.Label')['Container(5500).ListItem.Label'] == 'Keanu Reeves'
+        assert keanu == (movie == matrix)
+        assert _true('ControlGroup(9000).HasFocus()')  # the buttons keep the focus
+        _twelfth(5500)
+        action('back')
+        wait_for('!Window.IsActive(movieinformation)', timeout=20)
+
+
 def test_osd_chain_keeps_the_video_playing_smoothly(matrix):
     """A person page opened from the OSD cast row replaces the player screen. Without a
     videowindow under it Kodi rendered no frame, and every 10 s the audio stalled and the

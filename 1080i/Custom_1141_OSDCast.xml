@@ -15,6 +15,13 @@
     <onload condition="String.IsEmpty(Window(Home).Property(nc.osd.ret))">ClearProperty(nc.osd.credits,home)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(nc.osd.ret))">SetProperty(nc.osd.credits,$INFO[Window(Home).Property(nc.osd.ret.tab)],home)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(nc.osd.ret))">NotifyAll(nightcity,osd_back:$INFO[Window(Home).Property(nc.osd.ret)]:$INFO[Window(Home).Property(nc.osd.ret.tab)])</onload>
+    <!-- the first time over a video it starts with the first person; later on, controls and back,
+         it stays where it was. scripts/nightcity.py clears nc.osd.first as a video starts -->
+    <include content="ListToStartOnload">
+        <param name="list" value="6501"/>
+        <param name="condition" value="String.IsEmpty(Window(Home).Property(nc.osd.first)) + String.IsEmpty(Window(Home).Property(nc.osd.ret))"/>
+    </include>
+    <onload>SetProperty(nc.osd.first,1,home)</onload>
     <onload>ClearProperty(nc.osd.bio.id,home)</onload>
     <onload>ClearProperty(nc.osd.bio.pending,home)</onload>
     <onload>ClearProperty(nc.osd.click,home)</onload>

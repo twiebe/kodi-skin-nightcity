@@ -138,7 +138,12 @@ def test_a_tab_applies_on_focus_one_list_at_a_time():
     exprs = {e.get('name'): e.text for e in parse(SKIN / 'Includes_Tmdb.xml').iter('expression')}
     assert exprs['TmdbBusy'] == BUSY
     tab = _include('CreditsTab')
+    other, first = '![$PARAM[active]]', ' + Integer.IsGreater(Container($PARAM[list]).CurrentItem,1)'
     assert [(o.get('condition'), o.text) for o in tab.iter('onfocus')] == [
+        # its first item first (test_rows_focus.py)
+        (other + first, 'Control.Move($PARAM[list],-$INFO[Container($PARAM[list]).CurrentItem])'),
+        (other + first, 'Control.Move($PARAM[list],1)'),
+        (other, 'SetProperty(nc.first.id,$INFO[Container($PARAM[list]).ListItem.Property(tmdb_id)],home)'),
         ('!$EXP[TmdbBusy]', 'SetProperty($PARAM[property],$PARAM[value],home)'),
         ('!$EXP[TmdbBusy]', 'ClearProperty(nc.tab.want.id,home)'),
         ('$EXP[TmdbBusy]', 'SetProperty(nc.tab.want.prop,$PARAM[property],home)'),

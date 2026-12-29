@@ -51,6 +51,21 @@
          the chain's first, not over the playing video (that way leads back to the video) -->
     <expression name="ChainStepBack">!String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + Integer.IsGreater(Window(Home).Property(TMDbHelper.Position),1) + !Player.HasVideo</expression>
 
+    <!-- Puts a credits list on its first item as the window opens: Kodi keeps the
+         place of a list over its window's close and over new content, so the cast of the next
+         title stood where the last one was left. Control.Move leaves the focus where it is: one
+         step more than there are before the item goes round to the last, the step back to the
+         first. nc.first.id: see nc_first_5500 (Timers.xml) -->
+    <include name="ListToStartOnload">
+        <param name="list"/>
+        <param name="condition" default="true"/>
+        <definition>
+            <onload condition="[$PARAM[condition]] + Integer.IsGreater(Container($PARAM[list]).CurrentItem,1)">Control.Move($PARAM[list],-$INFO[Container($PARAM[list]).CurrentItem])</onload>
+            <onload condition="[$PARAM[condition]] + Integer.IsGreater(Container($PARAM[list]).CurrentItem,1)">Control.Move($PARAM[list],1)</onload>
+            <onload condition="$PARAM[condition]">SetProperty(nc.first.id,$INFO[Container($PARAM[list]).ListItem.Property(tmdb_id)],home)</onload>
+        </definition>
+    </include>
+
     <!-- Tab above a TMDb credits list (cast / crew, films / shows / crew). The focus chooses it
          (DESIGN.md: focus applies): the list's content follows `property` (Home). While a TMDb
          list loads the choice waits for it (nc.tab.want.*, nc_credits_tab in Timers.xml), so
@@ -78,6 +93,10 @@
                 </include>
                 <include>LookTabTextures</include>
                 <usealttexture>$PARAM[active]</usealttexture>
+                <!-- another tab starts with its first item (ListToStartOnload) -->
+                <onfocus condition="![$PARAM[active]] + Integer.IsGreater(Container($PARAM[list]).CurrentItem,1)">Control.Move($PARAM[list],-$INFO[Container($PARAM[list]).CurrentItem])</onfocus>
+                <onfocus condition="![$PARAM[active]] + Integer.IsGreater(Container($PARAM[list]).CurrentItem,1)">Control.Move($PARAM[list],1)</onfocus>
+                <onfocus condition="![$PARAM[active]]">SetProperty(nc.first.id,$INFO[Container($PARAM[list]).ListItem.Property(tmdb_id)],home)</onfocus>
                 <onfocus condition="!$EXP[TmdbBusy]">SetProperty($PARAM[property],$PARAM[value],home)</onfocus>
                 <onfocus condition="!$EXP[TmdbBusy]">ClearProperty(nc.tab.want.id,home)</onfocus>
                 <onfocus condition="$EXP[TmdbBusy]">SetProperty(nc.tab.want.prop,$PARAM[property],home)</onfocus>

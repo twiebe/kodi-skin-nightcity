@@ -26,6 +26,15 @@
     <onload>ClearProperty(nc.trailer.back,home)</onload>
     <!-- the tab of the credits row starts on cast (films for a person) on every page -->
     <onload>ClearProperty(nc.info.tab,home)</onload>
+    <!-- the credits start with their first item on every page: people, or a person's titles -->
+    <include content="ListToStartOnload">
+        <param name="list" value="5500"/>
+        <param name="condition" value="!String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+    </include>
+    <include content="ListToStartOnload">
+        <param name="list" value="5510"/>
+        <param name="condition" value="String.IsEqual(ListItem.Property(tmdb_type),person)"/>
+    </include>
     <!-- a move that waits for its list (nc_info_enter, Timers.xml) belongs to the page before -->
     <onload>ClearProperty(nc.info.enter,home)</onload>
     <!-- TMDb Helper reads this page's TMDbHelper.WidgetContainer (TMDbHelper.UseLocalWidgetContainer,

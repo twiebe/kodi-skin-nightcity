@@ -120,3 +120,25 @@ def test_the_timer_moves_the_focus_once_the_list_is_in():
 def test_a_new_page_forgets_a_waiting_move():
     onloads = [o.text for o in parse(SKIN / 'DialogVideoInfo.xml').findall('onload')]
     assert 'ClearProperty(nc.info.enter,home)' in onloads
+
+
+def test_a_credits_list_starts_with_its_first_item():
+    """Kodi keeps the place of a list for the next title. Every info page, a video the first time
+    and every other tab put it on its start, without moving the focus."""
+    start = _include('ListToStartOnload').findall('definition/onload')
+    assert [o.text for o in start] == [
+        'Control.Move($PARAM[list],-$INFO[Container($PARAM[list]).CurrentItem])', 'Control.Move($PARAM[list],1)',
+        'SetProperty(nc.first.id,$INFO[Container($PARAM[list]).ListItem.Property(tmdb_id)],home)']
+
+    def uses(window):
+        return {p.get('value') for i in parse(SKIN / window).findall('include') if i.get('content') == 'ListToStartOnload'
+                for p in i.findall('param') if p.get('name') == 'list'}
+    assert uses('DialogVideoInfo.xml') == {'5500', '5510'} and uses('Custom_1141_OSDCast.xml') == {'6501'}
+    # Kodi takes the focus along to the same person in the new list: only then, a key press stays
+    for cid in ('5500', '5510', '6501'):
+        timer = _timer('nc_first_' + cid)
+        assert _written_out('$EXP[TmdbFresh{}]'.format(cid)) in timer.findtext('start')
+        moves = [o for o in timer.findall('onstop') if o.text.startswith('Control.Move')]
+        assert len(moves) == 2
+        for move in moves:
+            assert 'String.IsEqual(Container({}).ListItem.Property(tmdb_id),Window(Home).Property(nc.first.id))'.format(cid) in move.get('condition')

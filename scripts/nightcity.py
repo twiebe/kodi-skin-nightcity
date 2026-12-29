@@ -2650,6 +2650,8 @@ def seek_watch(monitor, stop):
 
         def onAVStarted(self):
             CHAPTER.clear()
+            # the cast row over the video starts with its first person (Custom_1141_OSDCast.xml)
+            home.clearProperty('nc.osd.first')
 
     player = Player()
     CHAPTER.clear()

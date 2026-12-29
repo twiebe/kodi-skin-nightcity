@@ -252,6 +252,10 @@
         <start reset="true">Window.IsActive(movieinformation) + String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(Window(Home).Property(nc.info.ready)) + !String.IsEmpty(Container(5100).ListItem.DBID) + !String.IsEqual(Window(Home).Property(nc.info.ep.id),Container(5100).ListItem.DBID)</start>
         <onstart>SetProperty(nc.info.ep.pending,$INFO[Container(5100).ListItem.DBID],home)</onstart>
         <stop>!Window.IsActive(movieinformation) | !String.IsEqual(Window(Home).Property(nc.info.ep.pending),Container(5100).ListItem.DBID) | [Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_info_ep),1) + !Container(5500).IsUpdating]</stop>
+        <!-- another episode: its people from the first on (ListToStart) -->
+        <onstop condition="Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(nc.info.ep.pending),Container(5100).ListItem.DBID) + Integer.IsGreater(Container(5500).CurrentItem,1)">Control.Move(5500,-$INFO[Container(5500).CurrentItem])</onstop>
+        <onstop condition="Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(nc.info.ep.pending),Container(5100).ListItem.DBID) + Integer.IsGreater(Container(5500).CurrentItem,1)">Control.Move(5500,1)</onstop>
+        <onstop condition="Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(nc.info.ep.pending),Container(5100).ListItem.DBID)">SetProperty(nc.first.id,$INFO[Container(5500).ListItem.Property(tmdb_id)],home)</onstop>
         <onstop condition="Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(nc.info.ep.pending),Container(5100).ListItem.DBID)">SetProperty(nc.info.ep.query,season=$INFO[Container(5100).ListItem.Season]&amp;episode=$INFO[Container(5100).ListItem.Episode],home)</onstop>
         <onstop condition="Window.IsActive(movieinformation) + String.IsEqual(Window(Home).Property(nc.info.ep.pending),Container(5100).ListItem.DBID)">SetProperty(nc.info.ep.id,$INFO[Window(Home).Property(nc.info.ep.pending)],home)</onstop>
     </timer>
@@ -300,6 +304,39 @@
         <onstop condition="String.IsEqual(Window(Home).Property(nc.info.enter),5510) + [!String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEqual(Container(5510).ListItem(0).Property(param.tmdb_id),ListItem.Property(tmdb_id)) + [[String.IsEqual(Window(Home).Property(nc.info.tab),tv) + !String.IsEmpty(Window(Home).Property(nc.info.live)) + String.IsEqual(Container(5510).ListItem(0).Property(param.info),stars_in_tvshows)] | [String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live)) + String.IsEqual(Container(5510).ListItem(0).Property(param.info),crew_in_both)] | [![String.IsEqual(Window(Home).Property(nc.info.tab),tv) + !String.IsEmpty(Window(Home).Property(nc.info.live))] + ![String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live))] + String.IsEqual(Container(5510).ListItem(0).Property(param.info),stars_in_movies)]]] + !Container(5510).IsUpdating + Integer.IsGreater(Container(5510).NumItems,0) + String.IsEqual(System.CurrentControlId,Window(Home).Property(nc.info.enter.from))">SetFocus(5510)</onstop>
         <onstop>ClearProperty(nc.info.enter,home)</onstop>
         <onstop>ClearProperty(nc.info.enter.from,home)</onstop>
+    </timer>
+    <!-- A credits list put on its first item (ListToStart, Includes_Tmdb.xml) while it still held
+         the title before: Kodi looks for the focused item in the new content and goes along with
+         it, so the first of one cast took the focus to her place in the next. nc.first.id is who
+         that was: still focused once the list is in, but further back, it goes to the start.
+         Anyone else has the focus by a key press and keeps it, for timers run only twice a second.
+         The TmdbFresh<list> expressions are written out as above. -->
+    <timer>
+        <name>nc_first_5500</name>
+        <description>Keep a credits list on its first item when it loads another title</description>
+        <start>!String.IsEmpty(Window(Home).Property(nc.first.id)) + Window.IsActive(movieinformation) + [[[String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live)) + String.IsEqual(Container(5500).ListItem(0).Property(param.info),crew)] | [![String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live))] + String.IsEqual(Container(5500).ListItem(0).Property(param.info),cast)]] + [[!String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEqual(Container(5500).ListItem(0).Property(param.tmdb_id),ListItem.Property(tmdb_id))] | [String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEqual(ListItem.DBType,episode) + String.IsEqual(Container(5500).ListItem(0).Property(param.query),ListItem.TVShowTitle) + String.IsEqual(Container(5500).ListItem(0).Property(param.season),Container(5100).ListItem.Season) + String.IsEqual(Container(5500).ListItem(0).Property(param.episode),Container(5100).ListItem.Episode)] | [String.IsEmpty(ListItem.Property(tmdb_id)) + !String.IsEqual(ListItem.DBType,episode) + [[!String.IsEmpty(ListItem.IMDBNumber) + String.IsEqual(Container(5500).ListItem(0).Property(param.imdb_id),ListItem.IMDBNumber)] | [!String.IsEmpty(ListItem.Title) + String.IsEqual(Container(5500).ListItem(0).Property(param.query),ListItem.Title)]]]]] + !Container(5500).IsUpdating</start>
+        <stop>true</stop>
+        <onstop condition="Integer.IsGreater(Container(5500).CurrentItem,1) + String.IsEqual(Container(5500).ListItem.Property(tmdb_id),Window(Home).Property(nc.first.id))">Control.Move(5500,-$INFO[Container(5500).CurrentItem])</onstop>
+        <onstop condition="Integer.IsGreater(Container(5500).CurrentItem,1) + String.IsEqual(Container(5500).ListItem.Property(tmdb_id),Window(Home).Property(nc.first.id))">Control.Move(5500,1)</onstop>
+        <onstop>ClearProperty(nc.first.id,home)</onstop>
+    </timer>
+    <timer>
+        <name>nc_first_5510</name>
+        <description>Keep a credits list on its first item when it loads another title</description>
+        <start>!String.IsEmpty(Window(Home).Property(nc.first.id)) + Window.IsActive(movieinformation) + [!String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEqual(Container(5510).ListItem(0).Property(param.tmdb_id),ListItem.Property(tmdb_id)) + [[String.IsEqual(Window(Home).Property(nc.info.tab),tv) + !String.IsEmpty(Window(Home).Property(nc.info.live)) + String.IsEqual(Container(5510).ListItem(0).Property(param.info),stars_in_tvshows)] | [String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live)) + String.IsEqual(Container(5510).ListItem(0).Property(param.info),crew_in_both)] | [![String.IsEqual(Window(Home).Property(nc.info.tab),tv) + !String.IsEmpty(Window(Home).Property(nc.info.live))] + ![String.IsEqual(Window(Home).Property(nc.info.tab),crew) + !String.IsEmpty(Window(Home).Property(nc.info.live))] + String.IsEqual(Container(5510).ListItem(0).Property(param.info),stars_in_movies)]]] + !Container(5510).IsUpdating</start>
+        <stop>true</stop>
+        <onstop condition="Integer.IsGreater(Container(5510).CurrentItem,1) + String.IsEqual(Container(5510).ListItem.Property(tmdb_id),Window(Home).Property(nc.first.id))">Control.Move(5510,-$INFO[Container(5510).CurrentItem])</onstop>
+        <onstop condition="Integer.IsGreater(Container(5510).CurrentItem,1) + String.IsEqual(Container(5510).ListItem.Property(tmdb_id),Window(Home).Property(nc.first.id))">Control.Move(5510,1)</onstop>
+        <onstop>ClearProperty(nc.first.id,home)</onstop>
+    </timer>
+    <timer>
+        <name>nc_first_6501</name>
+        <description>Keep a credits list on its first item when it loads another title</description>
+        <start>!String.IsEmpty(Window(Home).Property(nc.first.id)) + Window.IsActive(1141) + [[[String.IsEqual(Window(Home).Property(nc.osd.credits),crew) + String.IsEqual(Container(6501).ListItem(0).Property(param.info),crew)] | [!String.IsEqual(Window(Home).Property(nc.osd.credits),crew) + String.IsEqual(Container(6501).ListItem(0).Property(param.info),cast)]] + [[!String.IsEmpty(VideoPlayer.TVShowTitle) + [[!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.tvshow.tmdb_id)) + String.IsEqual(Container(6501).ListItem(0).Property(param.tmdb_id),Window(Home).Property(TMDbHelper.Player.tvshow.tmdb_id))] | String.IsEqual(Container(6501).ListItem(0).Property(param.query),VideoPlayer.TVShowTitle)] + String.IsEqual(Container(6501).ListItem(0).Property(param.season),VideoPlayer.Season) + String.IsEqual(Container(6501).ListItem(0).Property(param.episode),VideoPlayer.Episode)] | [String.IsEmpty(VideoPlayer.TVShowTitle) + [[!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.TMDb_ID)) + String.IsEqual(Container(6501).ListItem(0).Property(param.tmdb_id),Window(Home).Property(TMDbHelper.Player.TMDb_ID))] | [!String.IsEmpty(VideoPlayer.IMDBNumber) + String.IsEqual(Container(6501).ListItem(0).Property(param.imdb_id),VideoPlayer.IMDBNumber)] | [!String.IsEmpty(VideoPlayer.Title) + String.IsEqual(Container(6501).ListItem(0).Property(param.query),VideoPlayer.Title)]]]]] + !Container(6501).IsUpdating</start>
+        <stop>true</stop>
+        <onstop condition="Integer.IsGreater(Container(6501).CurrentItem,1) + String.IsEqual(Container(6501).ListItem.Property(tmdb_id),Window(Home).Property(nc.first.id))">Control.Move(6501,-$INFO[Container(6501).CurrentItem])</onstop>
+        <onstop condition="Integer.IsGreater(Container(6501).CurrentItem,1) + String.IsEqual(Container(6501).ListItem.Property(tmdb_id),Window(Home).Property(nc.first.id))">Control.Move(6501,1)</onstop>
+        <onstop>ClearProperty(nc.first.id,home)</onstop>
     </timer>
     <!-- A credits tab focused while a TMDb list loads (CreditsTab, Includes_Tmdb.xml): its choice
          applies once nothing loads, if the focus stayed on it. -->
