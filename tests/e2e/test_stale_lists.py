@@ -82,6 +82,7 @@ def test_next_film_never_shows_the_film_before(matrix):
     if content('5500') != before['5500']:
         # Kodi emptied the row with the page, or it loaded already: nothing stale can show
         pytest.skip('the cast row did not hold the first film: nothing to test')
+    wait_for('Control.IsVisible(5500)')  # the page is still opening: Kodi drops a focus on a hidden list
     builtin('SetFocus(5500)')
     wait_for('Control.HasFocus(5500)')
     time.sleep(0.4)  # the rows scroll
