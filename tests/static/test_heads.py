@@ -294,3 +294,17 @@ def test_no_track_row_of_the_album_page_crosses_the_screen_bottom(slide):
     rows = height // item
     assert rows == 6, rows
     assert top + GLOW + (rows - 1) * item + 56 <= top + height <= 1080, (top, height)
+
+
+def test_an_episode_has_its_first_aired_day_where_a_film_has_its_year():
+    """HeroBody: the day where the library knows it, else the year, never both."""
+    body = next(i for i in parse(ROOT / '1080i' / 'Includes_Home.xml').iter('include') if i.get('name') == 'HeroBody')
+    tags = {}
+    for tag in body.iter('include'):
+        if tag.get('content') == 'Tag':
+            tags.update({tag.find("param[@name='label']").get('value'): tag.find("param[@name='visible']").get('value')})
+    item = '$PARAM[item]'
+    assert tags['$INFO[{}.Premiered]'.format(item)] == (
+        'String.IsEqual({0}.DBType,episode) + !String.IsEmpty({0}.Premiered)'.format(item))
+    assert tags['$INFO[{}.Year]'.format(item)] == (
+        '!String.IsEmpty({0}.Year) + [!String.IsEqual({0}.DBType,episode) | String.IsEmpty({0}.Premiered)]'.format(item))

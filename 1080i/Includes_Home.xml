@@ -416,9 +416,15 @@
                         <height>36</height>
                         <orientation>horizontal</orientation>
                         <itemgap>10</itemgap>
+                        <!-- the day an episode first aired, in the region's format; the year where
+                             the library knows no day -->
+                        <include content="Tag">
+                            <param name="label" value="$INFO[$PARAM[item].Premiered]"/>
+                            <param name="visible" value="String.IsEqual($PARAM[item].DBType,episode) + !String.IsEmpty($PARAM[item].Premiered)"/>
+                        </include>
                         <include content="Tag">
                             <param name="label" value="$INFO[$PARAM[item].Year]"/>
-                            <param name="visible" value="!String.IsEmpty($PARAM[item].Year)"/>
+                            <param name="visible" value="!String.IsEmpty($PARAM[item].Year) + [!String.IsEqual($PARAM[item].DBType,episode) | String.IsEmpty($PARAM[item].Premiered)]"/>
                         </include>
                         <include content="Tag">
                             <param name="label" value="$INFO[$PARAM[item].Duration(mins)] $LOCALIZE[31012]"/>
