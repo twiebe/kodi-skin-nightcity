@@ -15,6 +15,7 @@
     <onload>ClearProperty(nc.select.at3,home)</onload>
     <onload>ClearProperty(nc.select.at6,home)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(nc.menu.held))">Skin.TimerStart(nc_select_at)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(nc.menu.held))">NotifyAll(nightcity,menu_opened)</onload>
     <onunload>ClearProperty(nc.select.menu,home)</onunload>
     <include>MenuReopen</include>
     <controls>
@@ -60,9 +61,11 @@
                          dialogs (Window(Home).Property(nc.select.ok)) to their one OK (not Clear left of it),
                          in the folder dialogs of a custom row (scripts/nightcity.py folder_pick) to Cancel -->
                     <!-- opened with Right from the context menu: not while that Right is held, which
-                         another choice than the first focused one rules out -->
+                         another choice than the first focused one rules out, and pressing Right again
+                         (scripts/nightcity.py MenuRight) -->
                     <onright condition="!$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.select.menu)) + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | [!String.IsEmpty(Window(Home).Property(nc.select.at3)) + !String.IsEqual(Container(3).CurrentItem,Window(Home).Property(nc.select.at3))]]">SetProperty(nc.menu.held,1,home)</onright>
                     <onright condition="!$EXP[SelectMulti] + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | [!String.IsEmpty(Window(Home).Property(nc.select.at3)) + !String.IsEqual(Container(3).CurrentItem,Window(Home).Property(nc.select.at3))]]">Action(Select)</onright>
+                    <onright condition="!$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.menu.held)) + ![!String.IsEmpty(Window(Home).Property(nc.select.at3)) + !String.IsEqual(Container(3).CurrentItem,Window(Home).Property(nc.select.at3))]">NotifyAll(nightcity,menu_right)</onright>
                     <onleft condition="$EXP[SelectMulti]">SendClick(12000,5)</onleft>
                     <onleft condition="!$EXP[SelectMulti]">Action(Back)</onleft>
                     <!-- Kodi closes the dialog after it -->
@@ -92,9 +95,11 @@
                          dialogs (Window(Home).Property(nc.select.ok)) to their one OK (not Clear left of it),
                          in the folder dialogs of a custom row (scripts/nightcity.py folder_pick) to Cancel -->
                     <!-- opened with Right from the context menu: not while that Right is held, which
-                         another choice than the first focused one rules out -->
+                         another choice than the first focused one rules out, and pressing Right again
+                         (scripts/nightcity.py MenuRight) -->
                     <onright condition="!$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.select.menu)) + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | [!String.IsEmpty(Window(Home).Property(nc.select.at6)) + !String.IsEqual(Container(6).CurrentItem,Window(Home).Property(nc.select.at6))]]">SetProperty(nc.menu.held,1,home)</onright>
                     <onright condition="!$EXP[SelectMulti] + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | [!String.IsEmpty(Window(Home).Property(nc.select.at6)) + !String.IsEqual(Container(6).CurrentItem,Window(Home).Property(nc.select.at6))]]">Action(Select)</onright>
+                    <onright condition="!$EXP[SelectMulti] + !String.IsEmpty(Window(Home).Property(nc.menu.held)) + ![!String.IsEmpty(Window(Home).Property(nc.select.at6)) + !String.IsEqual(Container(6).CurrentItem,Window(Home).Property(nc.select.at6))]">NotifyAll(nightcity,menu_right)</onright>
                     <onleft condition="$EXP[SelectMulti]">SendClick(12000,5)</onleft>
                     <onleft condition="!$EXP[SelectMulti]">Action(Back)</onleft>
                     <!-- Kodi closes the dialog after it -->

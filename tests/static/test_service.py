@@ -31,6 +31,9 @@ def test_the_script_starts_only_as_the_service():
          'RunScript({},service,startup)'.format(SCRIPT))]
 
 
+LISTENS = {'menu_opened', 'menu_right'}  # what the service takes itself, in order (MenuRight)
+
+
 def test_every_message_is_a_command_of_the_service():
     messages = [text for _, _, text in _actions() if 'NotifyAll(nightcity,' in text]
     assert len(messages) > 40
@@ -38,7 +41,7 @@ def test_every_message_is_a_command_of_the_service():
         message = re.fullmatch(r'NotifyAll\(nightcity,(.+)\)', text).group(1)
         assert ',' not in message, text  # arguments go with colons
         command = message.split(':')[0]
-        assert command.startswith('$PARAM[') or nightcity.parse_message('nightcity', 'Other.' + command), text
+        assert command in LISTENS or command.startswith('$PARAM[') or nightcity.parse_message('nightcity', 'Other.' + command), text
 
 
 def test_picks_send_their_arguments_with_colons():

@@ -17,7 +17,8 @@
        nc.select.menu in DialogSelect.xml: the entry it was opened from
        nc.menu.back   Left or Back in one of the two: the menu opens again, on this entry
        nc.menu.held   Right chose the entry: while it is held it does not act in the next dialog
-                      (Timers.xml nc_menu_held); any other key ends that -->
+                      (Timers.xml nc_menu_held); any other key ends that, and so does pressing Right
+                      again (scripts/nightcity.py MenuRight) -->
 <window>
     <depth>DepthDialog</depth>
     <!-- not always: Kodi focuses the first entry (or the one the caller asks for), the grouplist
@@ -29,6 +30,7 @@
     <onload>ClearProperty(nc.menu.from,home)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(nc.menu.back))">SetFocus($INFO[Window(Home).Property(nc.menu.back)])</onload>
     <onload>ClearProperty(nc.menu.back,home)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(nc.menu.held))">NotifyAll(nightcity,menu_opened)</onload>
     <include>MenuReopen</include>
     <coordinates>
         <left>0</left>
@@ -187,6 +189,8 @@
             <!-- Right takes the entry as OK, once it was let go of since the menu before -->
             <onright condition="String.IsEmpty(Window(Home).Property(nc.menu.held))">SetProperty(nc.menu.held,1,home)</onright>
             <onright condition="String.IsEmpty(Window(Home).Property(nc.menu.held))">Action(Select)</onright>
+            <!-- held or pressed again: the skin's service tells (scripts/nightcity.py MenuRight) -->
+            <onright condition="!String.IsEmpty(Window(Home).Property(nc.menu.held))">NotifyAll(nightcity,menu_right)</onright>
             <include content="ListButton">
                 <param name="id" value="1000"/>
                 <param name="label" value=""/>

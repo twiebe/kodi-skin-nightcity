@@ -196,7 +196,8 @@ begun, so Left and Back just close it. A multi-select keeps its keys: Left takes
 only Back returns to the menu.
 
 A held Right stops at the dialog it opened: it acts there again once it was let go (no key for a
-second, or any other key).
+second, or any other key). Pressed again before that it acts too: a held key repeats, a new press has
+none after it (`MenuRight` in `scripts/nightcity.py`).
 
 The menu is closed by the time the add-on opens its dialog, so the skin remembers the entry
 (`nc.menu.from` and the others in `DialogContextMenu.xml`) and forgets it on the next key, over a

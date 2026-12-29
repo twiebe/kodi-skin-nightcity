@@ -85,7 +85,7 @@ def test_right_takes_the_choice_in_every_select():
     held from the context menu waits (test_context_levels.py)."""
     controls = _controls('DialogSelect.xml')
     for lid in ('3', '6'):
-        (_, held), (condition, right) = _actions(controls[lid], 'onright')
+        (_, held), (condition, right), _ = _actions(controls[lid], 'onright')
         assert held == 'SetProperty(nc.menu.held,1,home)' and right == 'Action(Select)', lid
         assert condition.startswith('!$EXP[SelectMulti] + [String.IsEmpty(Window(Home).Property(nc.menu.held)) | '), lid
 
