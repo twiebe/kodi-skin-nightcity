@@ -230,6 +230,21 @@ def test_osd_cast_row_to_person_and_up_returns_to_the_row(matrix):
     assert _true('Player.Playing')
 
 
+def test_the_crew_over_the_video_starts_with_writing_and_directing(matrix):
+    """In the skin's own order, like on the info page (scripts/listorder.py)."""
+    _play(matrix)
+    _open_cast_row()
+    builtin('SetFocus(6522)')  # crew: applies on focus
+    wait_for('String.IsEqual(Container(6501).ListItem(0).Property(param.info),crew) + !Container(6501).IsUpdating + '
+             'Integer.IsGreater(Container(6501).NumItems,20)', timeout=20)
+    names = ['Container(6501).ListItemAbsolute({}).Property(role)'.format(i) for i in range(4)]
+    roles = info(*names)
+    assert any('Writer' in roles[n] or 'Director' in roles[n] for n in names[:2]), roles
+    assert all(any(job in roles[n] for job in ('Writer', 'Screenplay', 'Story', 'Director', 'Producer', 'Characters'))
+               for n in names), roles
+    screenshot('tmdb-osd-crew')
+
+
 def test_osd_chain_keeps_the_video_playing_smoothly(matrix):
     """A person page opened from the OSD cast row replaces the player screen. Without a
     videowindow under it Kodi rendered no frame, and every 10 s the audio stalled and the

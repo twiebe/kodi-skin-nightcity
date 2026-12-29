@@ -134,6 +134,12 @@ def test_crew_lists_go_through_the_skins_list_order():
     assert 'plugin://skin.nightcity/?order=crew&amp;path=' in look
 
 
+def test_the_crew_over_the_video_has_the_same_order():
+    paths = [t for _, t in _values('OSDCreditsPath')]
+    assert paths and all(t.startswith('$VAR[OSDCreditsOrder]plugin://') for t in paths)
+    assert _values('OSDCreditsOrder') == [('String.IsEqual(Window(Home).Property(nc.osd.credits),crew)', '$VAR[CrewOrder]')]
+
+
 def test_episode_credits_load_once_the_focus_rested():
     """Moving along the episode list starts no plugin: the credits follow the selected episode
     a second after it stopped changing, once info_select is done and no list loads."""
