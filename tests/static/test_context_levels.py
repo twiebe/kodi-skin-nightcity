@@ -23,8 +23,24 @@ def _timer(name):
 def test_right_takes_the_entry_as_ok():
     entries = _control(load('DialogContextMenu.xml'), '996')
     free = 'String.IsEmpty({})'.format(PROP.format('nc.menu.held'))
-    assert _actions(entries, 'onright') == [(free, 'SetProperty(nc.menu.held,1,home)'), (free, 'Action(Select)')]
+    assert _actions(entries, 'onright') == [(free, 'SetProperty(nc.menu.held,1,home)'), (free, 'Action(Select)'),
+                                            ('!' + free, 'NotifyAll(nightcity,menu_right)')]
     assert _actions(entries, 'onleft') == [('', 'Action(Back)')]
+
+
+def test_right_acts_or_tells_the_service():
+    """A Right the dialog does not act on, as it may still be held, goes to the service (MenuRight), which
+    tells a new press from a held key."""
+    root, held = load('DialogSelect.xml'), PROP.format('nc.menu.held')
+    for cid in ('3', '6'):
+        acts, tells = _actions(_control(root, cid), 'onright')[1:]
+        assert tells[1] == 'NotifyAll(nightcity,menu_right)'
+        locked = 'String.IsEmpty({})'.format(held)
+        moved = acts[0].split(' | ')[1][:-1]
+        assert acts[0] == '!$EXP[SelectMulti] + [{} | {}]'.format(locked, moved)
+        assert tells[0] == '!$EXP[SelectMulti] + !{} + !{}'.format(locked, moved)
+    for name in ('DialogContextMenu.xml', 'DialogSelect.xml'):
+        assert ('!String.IsEmpty({})'.format(held), 'NotifyAll(nightcity,menu_opened)') in _actions(load(name), 'onload')
 
 
 def test_a_chosen_entry_is_remembered():

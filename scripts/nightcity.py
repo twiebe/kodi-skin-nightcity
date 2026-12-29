@@ -4096,6 +4096,34 @@ class Debounce:
             self.action()
 
 
+class MenuRight:
+    """Right in a dialog that Right opened from the context menu (nc.menu.held, DialogContextMenu.xml).
+    The key may still be held, so the skin does not act on it and tells here. A held key repeats: one
+    press with none after it for QUIET s is a new one, and Right is sent again without the lock. A
+    press sooner after the dialog opened than anyone reacts (REACT s) is the last one of a held key."""
+    QUIET, REACT = 0.25, 0.2
+
+    def __init__(self):
+        self.since, self.presses = 0, 0
+        self.settle = Debounce(self._settled, self.QUIET)
+
+    def opened(self):
+        import time
+        self.since, self.presses = time.monotonic(), 0
+
+    def pressed(self):
+        import time
+        self.presses += 1 if self.presses or time.monotonic() - self.since >= self.REACT else 2
+        self.settle.changed()
+
+    def _settled(self):
+        import xbmc
+        presses, self.presses = self.presses, 0
+        if presses == 1 and xbmc.getCondVisibility('Window.IsActive(selectdialog) | Window.IsActive(contextmenu)'):
+            _home().clearProperty('nc.menu.held')
+            xbmc.executebuiltin('Action(Right)')
+
+
 MUSIC_QUEUE_ALBUM = 'nc.music.queue.album'  # set while the music queue holds one album
 MUSIC_QUEUE_LISTS = ('700', '701')  # the music OSD's queue: cards, lines
 _music_queue_lock = threading.Lock()  # music_queue runs in several threads
@@ -5529,6 +5557,7 @@ def service(*first):
     library_watch = Debounce(lambda: (run_command('combo', []), run_command('mv_artists', [])), COMBO_DELAY)
     # one for both libraries: a sync of videos and music opens Home again once
     home_watch = Debounce(lambda: run_command('home_library', []), COMBO_DELAY)
+    menu_right = MenuRight()
     stop = threading.Event()
 
     class Listener(xbmc.Monitor):
@@ -5560,6 +5589,11 @@ def service(*first):
                 library_watch.changed()
             if sender == 'xbmc' and method in LIBRARY_CHANGES + MUSIC_CHANGES and not stop.is_set():
                 home_watch.changed()
+            # in order and at once, not as commands: how fast they follow each other counts
+            if sender == SENDER and method == 'Other.menu_opened':
+                menu_right.opened()
+            if sender == SENDER and method == 'Other.menu_right' and not stop.is_set():
+                menu_right.pressed()
             message = parse_message(sender, method)
             if message and not stop.is_set():
                 run_command(*message)

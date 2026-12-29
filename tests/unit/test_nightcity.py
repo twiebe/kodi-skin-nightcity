@@ -1,5 +1,6 @@
 import sys
 import threading
+import types
 import pytest
 import importlib.util
 import json
@@ -2227,6 +2228,31 @@ def test_debounce_runs_once_after_a_burst():
         debounce.changed()
     time.sleep(0.2)
     assert runs == [1]
+
+
+@pytest.mark.parametrize('after, presses, taken', [
+    (0.5, (0,), True),             # let go of and pressed again
+    (0.5, (0, 0.1, 0.2), False),   # held: it repeats
+    (0.05, (0,), False),           # the last repeat of a key held while the dialog opened
+])
+def test_right_again_or_still_held(monkeypatch, after, presses, taken):
+    """The dialog Right opened from the context menu locks Right while the key may be held (MenuRight)."""
+    now, sent, home = [100.0], [], FakeWindow()
+    home.setProperty('nc.menu.held', '1')
+    home.clearProperty = lambda key: home.props.pop(key, None)
+    monkeypatch.setattr('time.monotonic', lambda: now[0])
+    monkeypatch.setitem(sys.modules, 'xbmc', types.SimpleNamespace(
+        getCondVisibility=lambda c: True, executebuiltin=sent.append))
+    monkeypatch.setattr(nightcity, '_home', lambda: home)
+    right = nightcity.MenuRight()
+    right.settle = types.SimpleNamespace(changed=lambda: None)
+    right.opened()
+    for at in presses:
+        now[0] = 100.0 + after + at
+        right.pressed()
+    right._settled()
+    assert sent == (['Action(Right)'] if taken else [])
+    assert home.getProperty('nc.menu.held') == ('' if taken else '1')
 
 
 # --- ratings kept per title (hero_tick) ---------------------------------------------------------
