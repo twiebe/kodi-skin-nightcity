@@ -102,6 +102,8 @@ The e2e suite runs in parallel on a kodi-dev pool (several environments, each wi
 KDEV_POOL=1 .venv/bin/python -m pytest tests/e2e -q -m e2e -n auto --dist loadfile
 ```
 
+Before a release `tools/e2e.py --core [FILE ...]` is enough: the core tests (`CORE` in it, under two minutes on five Kodis) and the files named, those of what changed. Without `--core` it runs the whole suite.
+
 The suite runs against Kodi 21 by default. Kodi 22 is tested by hand, on a pool of its own that kodi-dev builds from source (`KDEV_KODI=22`): `--kodi 22` tells the run which Kodi it expects, and a run stops when the pool runs another. The skin imports `xbmc.gui` 5.17.0, which Kodi 22 still accepts (5.18.0, abi 5.17.0), so one release serves both; what only 22 has sits behind the `KodiPiers` expression (`1080i/Includes_Base.xml`). `tools/e2e.py --kodi 22` runs only the files that depend on Kodi itself (player, library, windows, live TV; the list `KODI22` in it), `--all` the whole suite.
 
 ```

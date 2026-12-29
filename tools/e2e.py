@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The e2e suite in two rounds: python tools/e2e.py [-n N] [--kodi 22 [--all]] [PYTEST ARGS ...]
+"""The e2e suite in two rounds: python tools/e2e.py [-n N] [--core] [--kodi 22 [--all]] [PYTEST ARGS ...]
 
 Round one runs the suite on the kodi-dev pool (KDEV_POOL, default 1) with N workers (default
 auto: every worker whose Kodi answers). What fails there runs again on its own: one worker, one
@@ -11,6 +11,7 @@ Every run adds a line to _build/e2e/history.jsonl (time, length, counts, flakes,
 crashes); the report ends with the tests that flaked most often there. Exit status 0 when nothing failed
 twice. PYTEST ARGS narrow the run (files, -k, -m ...); without them it is the whole suite, on
 Kodi 22 only the files of KODI22: what depends on Kodi itself. --all runs everything there too.
+--core is the run before a release: the tests of CORE and the ones named, those of what changed.
 """
 import argparse
 import collections
@@ -44,6 +45,43 @@ KODI22 = [
     'plugin_filter', 'update_prompt', 'weather', 'spotlight',
     # live TV
     'pvr',
+]
+
+# The run before a release (--core): one or two tests per thing people use every day. The tests of
+# what the release changed go with it, as PYTEST ARGS.
+CORE = [
+    'skin_loads',
+    'home_pages::test_spotlight_prev_next',
+    'home_pages::test_rows_one_at_a_time',
+    'widgets::test_widgets_filled',
+    'widgets::test_continue_opens_next_episode',
+    'info::test_resume_button',
+    'info::test_stop_returns_to_episode',
+    'info::test_play_never_shows_home',
+    'playback::test_fullscreen_after_play',
+    'playback::test_osd_opens',
+    'playback::test_audio_panel_switches_track',
+    'playback::test_subtitle_panel_off_and_on',
+    'player_osd::test_pause_opens_the_osd_once',
+    'player_osd::test_back_over_the_bare_video_stops_it',
+    'osd_autohide::test_osd_hides_while_playing_stays_while_paused',
+    'rewind_subtitles::test_off_before_is_off_after',
+    'segments::test_skip_intro_shows_in_the_intro_and_seeks_to_its_end',
+    'segments::test_next_episode_comes_up_at_the_outro',
+    'library_list::test_posters_by_default_down_stays_in_the_row',
+    'library_list::test_the_filter_dialog_narrows_the_grid_and_the_header_says_so',
+    'library_bar::test_down_moves_a_group_and_the_grid_follows_without_the_focus',
+    'context_menu::test_context_menu_on_card_shows_every_entry',
+    'context_levels::test_right_opens_the_entry',
+    'tmdb_chain::test_info_cast_opens_person_then_movie_and_back',
+    'tmdb_chain::test_back_held_returns_to_the_page_the_chain_started_from',
+    'custom_rows::test_pick_a_folder_of_an_add_on',
+    'quick_menu::test_home_held_opens_and_closes',
+    'settings_console::test_right_and_left_walk_the_levels',
+    'music::test_a_track_plays_the_album_from_there',
+    'play_key::test_play_on_a_movie_of_home_starts_it',
+    'dialogs::test_dialogs_open',
+    'dialogs::test_no_skin_errors_in_log',
 ]
 
 CRASHES = re.compile(r'Kodi crashes in this run: (\d+)')
@@ -105,7 +143,9 @@ def main():
     parser.add_argument('-n', dest='workers', default='auto')
     parser.add_argument('--kodi', default='21', choices=('21', '22'))
     parser.add_argument('--all', action='store_true', help='the whole suite on Kodi 22 too')
+    parser.add_argument('--core', action='store_true', help='the core tests and the ones named')
     options, rest = parser.parse_known_args()
+    core = ['tests/e2e/test_{}'.format(n.replace('::', '.py::') if '::' in n else n + '.py') for n in CORE] if options.core else []
     # options alone (-k, --durations ...) keep the default files
     if any(a.startswith('tests/') for a in rest):
         selection = rest
@@ -113,6 +153,8 @@ def main():
         selection = ['tests/e2e/test_{}.py'.format(name) for name in KODI22] + rest
     else:
         selection = ['tests/e2e', *rest]
+    if core:
+        selection = core + rest
     kodi = ['--kodi', options.kodi]
     OUT.mkdir(parents=True, exist_ok=True)
     start = time.time()

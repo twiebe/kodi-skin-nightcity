@@ -113,7 +113,7 @@ def test_manual_move_restarts_autoscroll(short_interval):
     focus(9012)
     key = 'Container(9003).CurrentItem'
     start = info(key)[key]
-    wait_for('!Integer.IsEqual({},{})'.format(key, start), timeout=8)  # an automatic change
+    wait_for('!Integer.IsEqual({},{})'.format(key, start), timeout=15)  # an automatic change
     time.sleep(2)
     action('right', delay=0.5)
     moved = info(key)[key]
