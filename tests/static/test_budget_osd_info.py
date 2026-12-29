@@ -43,7 +43,7 @@ def test_no_info_button_in_the_player():
     row = next(g for g in parse(SKIN / 'VideoOSD.xml').iter('control') if g.get('id') == '620')
     pills = [i for i in row.findall('include') if i.get('content') == 'PillButton']
     ids = [next(p.get('value') for p in i.findall('param') if p.get('name') == 'id') for i in pills]
-    assert ids[:3] == ['615', '616', '605'] and '612' not in ids  # live TV's buttons are 615 to 617
+    assert ids[:3] == ['615', '616', '605'] and '612' not in ids  # live TV's buttons are 615 and 616
     assert 'player_info' not in (ROOT / 'scripts' / 'nightcity.py').read_text(encoding='utf-8')
 
 

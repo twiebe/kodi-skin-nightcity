@@ -36,7 +36,7 @@ LIVE, RECORD = 'VideoPlayer.Content(livetv)', 'PVR.CanRecordPlayingChannel'
                                        ({'nc.osd.stats': '1'}, ['605', '606', '607', '608', '609']),
                                        ({LIVE: '1'}, ['615', '616', '605', '606', '607']),
                                        ({LIVE: '1', RECORD: '1', 'nc.osd.stats': '1'},
-                                        ['615', '616', '605', '606', '607', '617', '609'])])
+                                        ['615', '616', '605', '606', '607', '609'])])
 def test_stats_button_follows_its_setting(skin, row):
     """One level of buttons: the "…" toggle that swapped the track buttons for stats is gone.
     Stats (Kodi's playback information) shows at the far right only with its skin setting
@@ -253,7 +253,7 @@ def test_chapters_button_opens_the_chapter_panel():
     button is always there, also in a video without chapters."""
     osd = _controls(OSD)
     assert [c.get('id') for c in osd['620'].findall('control')] == [
-        '615', '616', '605', '606', '607', '608', '617', '609']
+        '615', '616', '605', '606', '607', '608', '609']
     button = osd['608']
     assert button.findtext('label') == '$LOCALIZE[31140]'
     assert button.findtext('onclick') == 'ActivateWindow(videobookmarks)'

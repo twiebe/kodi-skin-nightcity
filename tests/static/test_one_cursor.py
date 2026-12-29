@@ -15,7 +15,7 @@ import pytest
 from conftest import ROOT, parse, window_files
 from navigation import load
 
-FILL_VARS = {'$VAR[FocusFillColor]', '$VAR[AccentFillColor]', '$VAR[HomePagesFocusColor]'}
+FILL_VARS = {'$VAR[FocusFillColor]', '$VAR[AccentFillColor]', '$VAR[HomePagesFocusColor]', '$VAR[RecordFillColor]'}
 FOCUS = {'focus', 'accent'}
 FOCUS_TAGS = ('texturefocus', 'alttexturefocus', 'texturesliderbarfocus', 'textureslidernibfocus')
 LAYOUTS = ('itemlayout', 'focusedlayout')
@@ -222,6 +222,7 @@ def test_no_texture_asks_for_the_dialog():
     ('AccentFillColor', 'accent_dim', 'accent'),
     ('FocusTextColor', 'text', 'focus_text'),
     ('HomePagesFocusColor', 'focus_dim', 'focus'),
+    ('RecordFillColor', 'focus_dim', 'focus'),
 ])
 def test_dims_under_a_dialog_first(name, dim, full):
     values = variables()[name]

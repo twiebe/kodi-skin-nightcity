@@ -740,7 +740,7 @@ def test_osd_up_hint_on_the_play_controls():
     path = next(i for i in parse(ROOT / '1080i' / 'VideoOSD.xml').iter('include') if i.get('content') == 'PathLine')
     assert {p.get('name'): p.get('value') for p in path.findall('param')}['pathwidth'] == '780'
     assert visible == ('!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + '
-                       '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611)'
+                       '[Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(617) | Control.HasFocus(604) | Control.HasFocus(611)'
                        ' | Control.HasFocus(609)]')
     assert [v for _, v in _variable('HintOsdUp')] == ['$LOCALIZE[20338]', '$LOCALIZE[20359]', '$LOCALIZE[31055]']
 

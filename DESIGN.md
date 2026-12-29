@@ -529,6 +529,8 @@ line (title and tags) fades out while the bubble shows. `tests/static/test_windo
 | Yellow (`accent3`/`warn`) | warnings only | notifications that warn about something |
 
 - Pink never shows state or cursor; that is the dimmed blue. At most one pink element per area.
+  The one exception is a running recording in the player: ● Recording under the clock and the Rec
+  button, whose focus fill turns pink too, so pressing it shows at once.
 - Row numbers count the rows that are shown on a page of Home (home, movies, shows, music):
   01, 02, ... without gaps, a hidden row (empty slot, nothing in it) takes no number. The
   spotlight is 00 and has no heading, so the first row is 01 also on a page without spotlight;

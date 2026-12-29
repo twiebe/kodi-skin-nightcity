@@ -165,9 +165,10 @@ def test_pink_is_order_and_identity():
     the colours say"): the kicker over a title, dialog headings, the settings rail numbers, the
     system tile numbers, the row numbers on Home, the add-on news heading, the notification heading
     (the user liked it better than white, like the progress toasts), and the clock of the startup
-    screen (the user's wish: pink there, the other clocks stay white)."""
+    screen (the user's wish: pink there, the other clocks stay white). The exception is a running
+    recording in the player (test_pvr.py)."""
     assert _uses('accent2') == {'Includes_Look.xml': 4, 'Includes_Settings.xml': 1, 'Includes_Home.xml': 1,
-                                'Variables.xml': 1, 'DialogVideoManager.xml': 1, 'DialogSlider.xml': 1,
+                                'Variables.xml': 3, 'VideoOSD.xml': 1, 'DialogVideoManager.xml': 1, 'DialogSlider.xml': 1,
                                 'DialogExtendedProgressBar.xml': 1, 'DialogKeyboard.xml': 1, 'DialogSelect.xml': 1,
                                 'DialogSubtitles.xml': 1, 'DialogAddonInfo.xml': 1,
                                 'DialogNotification.xml': 1,

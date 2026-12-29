@@ -1618,23 +1618,28 @@
         <value>$INFO[ListItem.Label]</value>
     </variable>
     <!-- Left from the subtitle panel of the OSD and Right from the video panel: the button beside
-         theirs, in live TV without record and stats the first one of the row on the left -->
+         theirs, in live TV without stats the first one of the row on the left -->
     <variable name="OsdBeforeSubtitles">
         <value condition="VideoPlayer.Content(livetv)">616</value>
         <value>611</value>
     </variable>
     <variable name="OsdAfterVideo">
-        <value condition="VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel">617</value>
         <value condition="VideoPlayer.Content(livetv) + Skin.HasSetting(nc.osd.stats)">609</value>
         <value condition="VideoPlayer.Content(livetv) + Player.SeekEnabled">601</value>
         <value condition="VideoPlayer.Content(livetv) + Player.PauseEnabled">602</value>
+        <value condition="VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel">617</value>
         <value condition="VideoPlayer.Content(livetv)">604</value>
         <value>608</value>
     </variable>
-    <!-- the live channel in the player: record, or stop -->
-    <variable name="PvrRecordLabel">
-        <value condition="PVR.IsRecordingPlayingChannel">■ $LOCALIZE[264]</value>
-        <value>● $LOCALIZE[264]</value>
+    <!-- the record button of live TV in the player: pink while the channel is being recorded -->
+    <variable name="RecordTextColor">
+        <value condition="PVR.IsRecordingPlayingChannel">accent2</value>
+        <value>text</value>
+    </variable>
+    <variable name="RecordFillColor">
+        <value condition="$EXP[FocusUnderDialog]">focus_dim</value>
+        <value condition="PVR.IsRecordingPlayingChannel">accent2</value>
+        <value>focus</value>
     </variable>
     <!-- the programme's picture, else the channel's logo -->
     <variable name="PvrChannelImage">

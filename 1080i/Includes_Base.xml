@@ -1033,6 +1033,8 @@
         <!-- the colour without the focus in a look that ignores `color`: for a button that hides -->
         <param name="rest" default="border_dim"/>
         <param name="plate" default="surface_alt"/>
+        <!-- the fill with the focus: a $VAR that dims under a dialog, as FocusFillColor -->
+        <param name="fill" default="$VAR[FocusFillColor]"/>
         <!-- togglebutton for a pill that keeps the focus while it looks unfocused: its alt textures
              (nested) and its text with the focus (the OSD's chapters button) -->
         <param name="type" default="button"/>
@@ -1056,6 +1058,7 @@
                     <param name="color" value="$PARAM[color]"/>
                     <param name="rest" value="$PARAM[rest]"/>
                     <param name="plate" value="$PARAM[plate]"/>
+                    <param name="fill" value="$PARAM[fill]"/>
                 </include>
                 <onclick>$PARAM[onclick]</onclick>
                 <onclick>$PARAM[onclick2]</onclick>

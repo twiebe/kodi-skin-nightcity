@@ -137,7 +137,7 @@ def test_group_manager_steps_past_an_empty_list(filled):
 
 
 def test_live_buttons_of_the_osd():
-    """Live TV has no chapters: their button gives way to channels, guide and record."""
+    """Live TV has no chapters: their button gives way to channels and guide."""
     c = controls('VideoOSD.xml')
     assert c['608'].findtext('visible') == '!' + LIVE
     for button in ('615', '616'):
@@ -146,6 +146,17 @@ def test_live_buttons_of_the_osd():
     assert actions(c['615'])[-1][1] == 'ActivateWindow(pvrosdchannels)'
     assert actions(c['616'])[-1][1] == 'ActivateWindow(TVGuide)'
     assert ('', 'PVR.ToggleRecordPlayingChannel') in actions(c['617'])
+
+
+def test_a_running_recording_shows():
+    """In the colour of the record button, focused or not, and under the clock."""
+    c, recording = controls('VideoOSD.xml'), 'PVR.IsRecordingPlayingChannel'
+    row = [b.get('id') for b in c['600'].findall('control')]
+    assert row[row.index('617') - 1:row.index('617') + 2] == ['602', '617', '604']
+    assert c['617'].findtext('textcolor') == '$VAR[RecordTextColor]' and c['617'].findtext('colordiffuse') == '$VAR[RecordFillColor]'
+    assert variable('RecordTextColor')[0] == variable('RecordFillColor')[1] == (recording, 'accent2')
+    assert c['654'].findtext('textcolor') == 'accent2'
+    assert c['654'].findtext('visible') == LIVE + ' + ' + recording
 
 
 @pytest.mark.parametrize('osd, live, focus', [('VideoOSD.xml', LIVE, '615'), ('MusicOSD.xml', 'PVR.IsPlayingRadio', '603')])

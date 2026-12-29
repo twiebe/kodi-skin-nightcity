@@ -64,6 +64,18 @@
             <textcolor>text</textcolor>
             <label>[UPPERCASE]$VAR[PlayerState][/UPPERCASE]</label>
         </control>
+        <!-- under the clock while the channel is being recorded, also by a timer -->
+        <control type="label" id="654">
+            <left>1056</left>
+            <top>74</top>
+            <width>800</width>
+            <height>36</height>
+            <align>right</align>
+            <font>font_caps_small</font>
+            <textcolor>accent2</textcolor>
+            <label>● [UPPERCASE]$LOCALIZE[19043][/UPPERCASE]</label>
+            <visible>VideoPlayer.Content(livetv) + PVR.IsRecordingPlayingChannel</visible>
+        </control>
         <control type="label" id="650">
             <left>64</left>
             <top>886</top>
@@ -97,8 +109,7 @@
                  stats when it is switched on, else chapters -->
             <onleft condition="Skin.HasSetting(nc.osd.stats)">609</onleft>
             <onleft condition="!Skin.HasSetting(nc.osd.stats) + !VideoPlayer.Content(livetv)">608</onleft>
-            <onleft condition="!Skin.HasSetting(nc.osd.stats) + VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel">617</onleft>
-            <onleft condition="!Skin.HasSetting(nc.osd.stats) + VideoPlayer.Content(livetv) + !PVR.CanRecordPlayingChannel">607</onleft>
+            <onleft condition="!Skin.HasSetting(nc.osd.stats) + VideoPlayer.Content(livetv)">607</onleft>
             <onright condition="VideoPlayer.Content(livetv)">615</onright>
             <onright condition="!VideoPlayer.Content(livetv)">620</onright>
             <include content="PillButton">
@@ -116,6 +127,15 @@
                 <!-- live TV pauses only with timeshift -->
                 <param name="visible" value="!VideoPlayer.Content(livetv) | Player.PauseEnabled"/>
                 <param name="onclick" value="PlayerControl(Play)"/>
+            </include>
+            <!-- live TV: record on and off, pink while it records, with the focus too -->
+            <include content="PillButton">
+                <param name="id" value="617"/>
+                <param name="label" value="● Rec"/>
+                <param name="textcolor" value="$VAR[RecordTextColor]"/>
+                <param name="fill" value="$VAR[RecordFillColor]"/>
+                <param name="visible" value="VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel"/>
+                <param name="onclick" value="PVR.ToggleRecordPlayingChannel"/>
             </include>
             <include content="PillButton">
                 <param name="id" value="604"/>
@@ -151,7 +171,8 @@
             <onleft condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled">604</onleft>
             <onright condition="!VideoPlayer.Content(livetv) | Player.SeekEnabled">601</onright>
             <onright condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled + Player.PauseEnabled">602</onright>
-            <onright condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled + !Player.PauseEnabled">604</onright>
+            <onright condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled + !Player.PauseEnabled + PVR.CanRecordPlayingChannel">617</onright>
+            <onright condition="VideoPlayer.Content(livetv) + !Player.SeekEnabled + !Player.PauseEnabled + !PVR.CanRecordPlayingChannel">604</onright>
             <!-- no info button: the plot shows on the OSD, the page of what plays is one Back away -->
             <!-- live TV: the channels over the video and the guide first -->
             <include content="PillButton">
@@ -210,13 +231,6 @@
                 <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
                 <altclick>ActivateWindow(videobookmarks)</altclick>
                 <onup>ActivateWindow(videobookmarks)</onup>
-            </include>
-            <!-- live TV has no chapters: record instead -->
-            <include content="PillButton">
-                <param name="id" value="617"/>
-                <param name="label" value="$VAR[PvrRecordLabel]"/>
-                <param name="visible" value="VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel"/>
-                <param name="onclick" value="PVR.ToggleRecordPlayingChannel"/>
             </include>
             <!-- Kodi's playback information, only with its skin setting (off by default): shown
                  while the button has the focus, as a track panel (StatsForNerds below); OK keeps
@@ -285,7 +299,7 @@
             <param name="label" value="$VAR[HintOsdUp]"/>
             <param name="top" value="30"/>
             <param name="align" value="center"/>
-            <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(604) | Control.HasFocus(611) | Control.HasFocus(609)]"/>
+            <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(617) | Control.HasFocus(604) | Control.HasFocus(611) | Control.HasFocus(609)]"/>
         </include>
         <!-- Down from the bar, the bottom of the controls: the cast row of a library title; also
              while a panel above a button is open (per page, not per element) -->

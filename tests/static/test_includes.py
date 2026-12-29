@@ -159,7 +159,8 @@ def test_pill_button_fill_only_on_focus():
     focus, nofocus = button.find('texturefocus'), button.find('texturenofocus')
     # the fill in the control's colour, which dims under a dialog (test_one_cursor.py)
     assert focus.text == 'ui/cut_btn_glow.png' and not focus.get('colordiffuse')
-    assert button.findtext('colordiffuse') == '$VAR[FocusFillColor]'
+    assert button.findtext('colordiffuse') == '$PARAM[fill]'
+    assert params(include('PillButton'))['fill'] == '$VAR[FocusFillColor]'
     assert nofocus.text == 'ui/cut_btn_fill_pad.png' and nofocus.get('colordiffuse') == '$PARAM[plate]'
     assert params(include('PillButton'))['plate'] == 'surface_alt'
     assert button.findtext('textcolor') == '$PARAM[textcolor]'

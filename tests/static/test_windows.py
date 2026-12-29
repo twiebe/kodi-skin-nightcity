@@ -114,7 +114,7 @@ LIVE, RECORD = 'VideoPlayer.Content(livetv)', 'PVR.CanRecordPlayingChannel'
 
 
 @pytest.mark.parametrize('skin, last', [({}, '608'), ({'nc.osd.stats': '1'}, '609'), ({LIVE: '1'}, '607'),
-                                        ({LIVE: '1', RECORD: '1'}, '617'), ({LIVE: '1', 'nc.osd.stats': '1'}, '609')])
+                                        ({LIVE: '1', RECORD: '1'}, '607'), ({LIVE: '1', 'nc.osd.stats': '1'}, '609')])
 def test_osd_button_rows_wrap_around(skin, last):
     """Left on the far left control goes to the far right one and back: far
     right is stats when its skin setting is on, else chapters (always shown)."""
@@ -122,7 +122,7 @@ def test_osd_button_rows_wrap_around(skin, last):
     lefts = [o for o in osd['600'].findall('onleft') if evaluate(o.get('condition'), skin)]
     assert lefts[0].text == last
     rights = [o for o in osd['620'].findall('onright') if evaluate(o.get('condition'), skin)]
-    assert rights[0].text == ('604' if LIVE in skin else '601')  # test_pvr.py
+    assert rights[0].text == ('617' if RECORD in skin else '604' if LIVE in skin else '601')  # test_pvr.py
     assert _arg(_osd_buttons('620')['608'], 'visible') == '!' + LIVE
 
 
@@ -138,10 +138,10 @@ def test_osd_button_rows():
     """Play controls, stop and skip forward left; subtitles, audio, video, chapters and, with
     its skin setting, stats right. No second level: the "…" toggle is gone."""
     # next episode is a prompt of its own (Custom_1151_NextEpisode.xml)
-    assert list(_osd_buttons('600')) == ['601', '602', '604', '611']
+    assert list(_osd_buttons('600')) == ['601', '602', '617', '604', '611']
     right = _osd_buttons('620')
-    # 615 to 617 are live TV's: channels and guide first, record in the place of chapters (test_pvr.py)
-    assert list(right) == ['615', '616', '605', '606', '607', '608', '617', '609']
+    # 615 to 617 are live TV's: channels and guide first here, record between pause and stop (test_pvr.py)
+    assert list(right) == ['615', '616', '605', '606', '607', '608', '609']
     assert _arg(right['609'], 'visible') == 'Skin.HasSetting(nc.osd.stats)'
     assert _arg(right['609'], 'label') == '$LOCALIZE[31155]'
     for button in ('605', '606', '607'):
