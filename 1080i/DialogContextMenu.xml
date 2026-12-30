@@ -193,6 +193,9 @@
             <onright condition="!String.IsEmpty(Window(Home).Property(nc.menu.held))">NotifyAll(nightcity,menu_right)</onright>
             <include content="ListButton">
                 <param name="id" value="1000"/>
+                <!-- no fade in: Kodi clones the button under ids of its own, and the only animation
+                     that needs no id would hold back its onfocus (Includes_Raised.xml) -->
+                <param name="look" value="LookListFocusStill"/>
                 <param name="label" value=""/>
                 <param name="width" value="660"/>
                 <param name="font" value="font_small"/>

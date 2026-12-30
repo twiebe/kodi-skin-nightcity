@@ -45,30 +45,30 @@
                 <ondown>9002</ondown>
                 <control type="radiobutton" id="7">
                     <width>780</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="7"/></include>
                     <label>$LOCALIZE[19074]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="edit" id="8">
                     <width>780</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="8"/></include>
                     <label>$LOCALIZE[19201]</label>
                 </control>
                 <control type="button" id="9">
                     <width>780</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="9"/></include>
                     <label>$LOCALIZE[19202]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="radiobutton" id="12">
                     <width>780</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="12"/></include>
                     <label>$LOCALIZE[19206]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="radiobutton" id="14">
                     <width>780</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="14"/></include>
                     <label>$LOCALIZE[19267]</label>
                     <onright>Action(Select)</onright>
                 </control>
@@ -79,25 +79,25 @@
                 </control>
                 <control type="button" id="30">
                     <width>780</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="30"/></include>
                     <label>$LOCALIZE[19205]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="button" id="34">
                     <width>780</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="34"/></include>
                     <label>$VAR[PvrManagerOther]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="button" id="31">
                     <width>780</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="31"/></include>
                     <label>$LOCALIZE[19204]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="button" id="35">
                     <width>780</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="35"/></include>
                     <label>$LOCALIZE[19041]</label>
                     <onright>Action(Select)</onright>
                 </control>

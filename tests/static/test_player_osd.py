@@ -341,8 +341,8 @@ def test_chapters_button_looks_unfocused_while_a_key_is_in_its_panel():
     assert button.findtext('usealttexture') == inside
     for tag in ('alttexturefocus', 'alttexturenofocus'):
         alt = button.find(tag)
-        assert (alt.text, alt.get('colordiffuse')) == ('ui/cut_btn_fill_pad.png', 'surface_alt'), tag
-    assert button.find('texturefocus').text == 'ui/cut_btn_glow.png'
+        assert (alt.text, alt.get('colordiffuse')) == ('ui/look/defaults/button_plate.png', 'art_plain'), tag
+    assert button.find('texturefocus').text == 'ui/look/defaults/button_in.apng'
     assert button.findtext('focusedcolor') == '$VAR[ChaptersFocusText]'
     # under another dialog the dimmed fill takes a light label (test_one_cursor.py)
     assert _variable('ChaptersFocusText') == [('$EXP[FocusUnderDialog]', 'text'), (inside, 'text'), (None, 'focus_text')]

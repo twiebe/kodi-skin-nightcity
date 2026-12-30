@@ -20,6 +20,8 @@ ATOM = re.compile(r'[A-Za-z][\w.]*(?:\((?:[^()]|\([^()]*\))*\))?')
 SKIN_STRING = re.compile(r'String\.(IsEqual|IsEmpty)\((Skin\.String|Window(?:\(Home\))?\.Property)\(([^)]+)\)(?:,([^)]*))?\)$')
 # the library has titles of a kind: in `skin` as 'Library.HasContent(movies)', true when missing
 LIBRARY = re.compile(r'Library\.HasContent\(\w+\)$')
+# the colour scheme, the default one when missing
+COLOUR_SCHEME = re.compile(r'String\.IsEqual\(Skin\.CurrentColourTheme,(\w+)\)$')
 # live TV in the player: in `skin` by the condition itself, false when missing
 LIVE = {'VideoPlayer.Content(livetv)', 'PVR.CanRecordPlayingChannel', 'PVR.IsPlayingRadio', 'Player.SeekEnabled',
         'Player.PauseEnabled'}
@@ -40,6 +42,9 @@ def _atom(text, skin):
         return skin.get(text, True)
     if text in LIVE:
         return bool(skin.get(text))
+    m = COLOUR_SCHEME.match(text)
+    if m:
+        return skin.get('Skin.CurrentColourTheme', 'SKINDEFAULT') == m.group(1)
     raise ValueError('cannot evaluate include condition ' + text)
 
 
@@ -64,6 +69,8 @@ def _needed(condition):
             names.add(h.group(1))
         elif LIBRARY.match(m.group(0)) or m.group(0) in LIVE:
             names.add(m.group(0))
+        elif COLOUR_SCHEME.match(m.group(0)):
+            names.add('Skin.CurrentColourTheme')
     return names
 
 
@@ -109,6 +116,8 @@ def _expand(el, params, defs, skin):
             if child.get('condition') and not evaluate(_subst(child.get('condition'), params), skin):
                 continue
             name = _subst(child.get('content') or (child.text or '').strip(), params)
+            if name not in defs and '$PARAM[' in name:
+                continue  # the caller names it (_KeepParams)
             definition = defs[name]
             body = definition.find('definition')
             values = dict(params) if body is None else {}

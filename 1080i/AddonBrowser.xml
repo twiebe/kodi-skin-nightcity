@@ -43,12 +43,12 @@
                 <onleft>50</onleft>
                 <control type="radiobutton" id="7">
                     <width>420</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="7"/></include>
                     <label>$LOCALIZE[31090]</label>
                 </control>
                 <control type="radiobutton" id="8">
                     <width>420</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="8"/></include>
                     <label>$LOCALIZE[31091]</label>
                 </control>
                 <include content="ListButton">

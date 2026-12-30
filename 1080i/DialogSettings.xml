@@ -61,7 +61,7 @@
                         <ondown>9002</ondown>
                         <control type="button" id="9101">
                             <width>1340</width>
-                            <include>SettingsRowLook</include>
+                            <include content="SettingsRowLook"><param name="id" value="9101"/></include>
                             <label>$LOCALIZE[31823]</label>
                             <label2>$INFO[Window(Home).Property(nc.rewind.row.pick)]</label2>
                             <onclick>NotifyAll(nightcity,rewind_pick)</onclick>
@@ -69,7 +69,7 @@
                         </control>
                         <control type="button" id="9102">
                             <width>1340</width>
-                            <include>SettingsRowLook</include>
+                            <include content="SettingsRowLook"><param name="id" value="9102"/></include>
                             <label>$LOCALIZE[31825]</label>
                             <label2>$INFO[Window(Home).Property(nc.rewind.row.over)]</label2>
                             <onclick>NotifyAll(nightcity,rewind_over_pick)</onclick>

@@ -18,6 +18,8 @@
         <param name="id"/>
         <param name="label" default=""/>
         <param name="width" default="620"/>
+        <!-- the context menu's take LookListFocusStill -->
+        <param name="look" default="LookListFocusButton"/>
         <param name="font" default="font_label"/>
         <param name="onclick" default="noop"/>
         <param name="onclick2" default="noop"/>
@@ -34,9 +36,7 @@
                 <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
                 <!-- e.g. clear in an empty event log -->
                 <disabledcolor>text_mute</disabledcolor>
-                <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
-                <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
-                <texturenofocus/>
+                <include content="$PARAM[look]"><param name="id" value="$PARAM[id]"/></include>
                 <onclick>$PARAM[onclick]</onclick>
                 <onclick>$PARAM[onclick2]</onclick>
                 <visible>$PARAM[visible]</visible>
@@ -249,7 +249,7 @@
                             <right>-10</right>
                             <top>-10</top>
                             <height>72</height>
-                            <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
+                            <include>LookListFocus</include>
                             <visible>Control.HasFocus($PARAM[id])</visible>
                         </control>
                         <!-- the current value's bar, dark blue also on the cursor's fill -->
@@ -351,18 +351,18 @@
                  Kodi's left and right for their value, an edit row its cursor -->
             <control type="button" id="7">
                 <width>$PARAM[width]</width>
-                <include>SettingsRowLook</include>
+                <include content="SettingsRowLook"><param name="id" value="7"/><param name="fade" value="RaisedCloneFade"/></include>
                 <label2/>
                 <onright>Action(Select)</onright>
             </control>
             <control type="radiobutton" id="8">
                 <width>$PARAM[width]</width>
-                <include>SettingsToggleLook</include>
+                <include content="SettingsToggleLook"><param name="id" value="8"/><param name="fade" value="RaisedCloneFade"/></include>
                 <onright>Action(Select)</onright>
             </control>
             <control type="spincontrolex" id="9">
                 <width>$PARAM[width]</width>
-                <include>SettingsSpinLook</include>
+                <include content="SettingsSpinLook"><param name="id" value="9"/><param name="fade" value="RaisedCloneFade"/></include>
             </control>
             <control type="image" id="11">
                 <width>$PARAM[width]</width>
@@ -371,11 +371,11 @@
             </control>
             <control type="edit" id="12">
                 <width>$PARAM[width]</width>
-                <include>SettingsRowLook</include>
+                <include content="SettingsRowLook"><param name="id" value="12"/><param name="fade" value="RaisedCloneFade"/></include>
             </control>
             <control type="sliderex" id="13">
                 <width>$PARAM[width]</width>
-                <include>SettingsRowLook</include>
+                <include content="SettingsRowLook"><param name="id" value="13"/><param name="fade" value="RaisedCloneFade"/></include>
                 <sliderwidth>300</sliderwidth>
                 <sliderheight>12</sliderheight>
                 <texturesliderbar colordiffuse="surface_alt">ui/white.png</texturesliderbar>
@@ -392,7 +392,7 @@
             </control>
             <control type="colorbutton" id="15">
                 <width>$PARAM[width]</width>
-                <include>SettingsRowLook</include>
+                <include content="SettingsRowLook"><param name="id" value="15"/><param name="fade" value="RaisedCloneFade"/></include>
                 <colorwidth>48</colorwidth>
                 <colorheight>24</colorheight>
                 <colorposx>-70</colorposx>
@@ -405,69 +405,77 @@
          with this template and no list 3, Kodi builds no settings at all. -->
     <include name="SettingsCategoryTemplate">
         <control type="button" id="10">
-            <include>SettingsCategoryLook</include>
+            <include content="SettingsCategoryLook"><param name="id" value="10"/><param name="fade" value="RaisedCloneFade"/></include>
         </control>
     </include>
 
     <!-- A category button: the focused one a cyan cut fill, the shown one (alt texture) grey;
          padded for the glow like the setting rows. Their fill takes the control's colour, which
-         dims under a dialog (FocusFillColor); Kodi clones the rows and buttons of a settings
+         dims under a dialog (RaisedColor); Kodi clones the rows and buttons of a settings
          window under ids of their own, so no fade could ask for their focus. -->
     <include name="SettingsCategoryLook">
-        <width>420</width>
-        <height>72</height>
-        <font>font_label</font>
-        <textoffsetx>30</textoffsetx>
-        <aligny>center</aligny>
-        <textcolor>text_dim</textcolor>
-        <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
-        <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
-        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
-        <texturenofocus/>
-        <alttexturefocus border="22">ui/cut_btn_glow.png</alttexturefocus>
-        <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
+        <param name="id"/>
+        <param name="fade" default="RaisedRowFade"/>
+        <definition>
+            <width>420</width>
+            <height>72</height>
+            <font>font_label</font>
+            <textoffsetx>30</textoffsetx>
+            <aligny>center</aligny>
+            <textcolor>text_dim</textcolor>
+            <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
+            <include content="LookListFocusButton"><param name="id" value="$PARAM[id]"/><param name="fade" value="$PARAM[fade]"/></include>
+        </definition>
     </include>
 
     <!-- A setting row, 10 px larger on each side than the row it shows for the glow of the
          focused fill: in a grouplist 20 px wider than the row and 20 px closer to the next; a
          row placed by left and top stands 10 px further out -->
     <include name="SettingsRowLook">
-        <height>72</height>
-        <font>font_label</font>
-        <textoffsetx>30</textoffsetx>
-        <aligny>center</aligny>
-        <textcolor>text</textcolor>
-        <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
-        <disabledcolor>text_mute</disabledcolor>
-        <colordiffuse>$VAR[FocusFillColor]</colordiffuse>
-        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
-        <texturenofocus/>
+        <param name="id"/>
+        <param name="fade" default="RaisedRowFade"/>
+        <definition>
+            <height>72</height>
+            <font>font_label</font>
+            <textoffsetx>30</textoffsetx>
+            <aligny>center</aligny>
+            <textcolor>text</textcolor>
+            <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
+            <disabledcolor>text_mute</disabledcolor>
+            <include content="LookListFocusButton"><param name="id" value="$PARAM[id]"/><param name="fade" value="$PARAM[fade]"/></include>
+        </definition>
     </include>
 
     <!-- A settings row with a value between minus and plus -->
     <include name="SettingsSpinLook">
-        <include>SettingsRowLook</include>
-        <spinposx>22</spinposx>
-        <spinwidth>34</spinwidth>
-        <spinheight>34</spinheight>
-        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
-        <texturenofocus/>
-        <texturedown colordiffuse="text_dim">ui/spin_minus.png</texturedown>
-        <texturedownfocus colordiffuse="focus_text">ui/spin_minus_focus.png</texturedownfocus>
-        <texturedowndisabled colordiffuse="text_mute">ui/spin_minus.png</texturedowndisabled>
-        <textureup colordiffuse="text_dim">ui/spin_plus.png</textureup>
-        <textureupfocus colordiffuse="focus_text">ui/spin_plus_focus.png</textureupfocus>
-        <textureupdisabled colordiffuse="text_mute">ui/spin_plus.png</textureupdisabled>
+        <param name="id"/>
+        <param name="fade" default="RaisedRowFade"/>
+        <definition>
+            <include content="SettingsRowLook"><param name="id" value="$PARAM[id]"/><param name="fade" value="$PARAM[fade]"/></include>
+            <spinposx>22</spinposx>
+            <spinwidth>34</spinwidth>
+            <spinheight>34</spinheight>
+            <texturedown colordiffuse="text_dim">ui/spin_minus.png</texturedown>
+            <texturedownfocus colordiffuse="focus_text">ui/spin_minus_focus.png</texturedownfocus>
+            <texturedowndisabled colordiffuse="text_mute">ui/spin_minus.png</texturedowndisabled>
+            <textureup colordiffuse="text_dim">ui/spin_plus.png</textureup>
+            <textureupfocus colordiffuse="focus_text">ui/spin_plus_focus.png</textureupfocus>
+            <textureupdisabled colordiffuse="text_mute">ui/spin_plus.png</textureupdisabled>
+        </definition>
     </include>
 
     <!-- A settings row with a check box on the right -->
     <include name="SettingsToggleLook">
-        <include>SettingsRowLook</include>
-        <radiowidth>42</radiowidth>
-        <radioheight>32</radioheight>
-        <textureradioonfocus colordiffuse="focus_text">ui/check_on_pad.png</textureradioonfocus>
-        <textureradioonnofocus colordiffuse="state_text">ui/check_on_pad.png</textureradioonnofocus>
-        <textureradiooffnofocus colordiffuse="text_mute">ui/check_off_pad.png</textureradiooffnofocus>
-        <textureradioofffocus colordiffuse="focus_text">ui/check_off_pad.png</textureradioofffocus>
+        <param name="id"/>
+        <param name="fade" default="RaisedRowFade"/>
+        <definition>
+            <include content="SettingsRowLook"><param name="id" value="$PARAM[id]"/><param name="fade" value="$PARAM[fade]"/></include>
+            <radiowidth>42</radiowidth>
+            <radioheight>32</radioheight>
+            <textureradioonfocus colordiffuse="focus_text">ui/check_on_pad.png</textureradioonfocus>
+            <textureradioonnofocus colordiffuse="state_text">ui/check_on_pad.png</textureradioonnofocus>
+            <textureradiooffnofocus colordiffuse="text_mute">ui/check_off_pad.png</textureradiooffnofocus>
+            <textureradioofffocus colordiffuse="focus_text">ui/check_off_pad.png</textureradioofffocus>
+        </definition>
     </include>
 </includes>

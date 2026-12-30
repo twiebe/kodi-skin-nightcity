@@ -3073,7 +3073,7 @@
     </variable>
     <include name="HomePagesHeaderHome">
         <control type="button" id="211">
-            <include>HomePagesRow</include>
+            <include content="HomePagesRow"><param name="id" value="211"/></include>
             <label>$LOCALIZE[31002]</label>
             <label2>$VAR[SpotlightSourceLabel]  ›</label2>
             <onleft>9002</onleft>
@@ -3085,7 +3085,7 @@
             <height>72</height>
             <visible>!String.IsEqual(Skin.String(SpotlightSource),off)</visible>
             <control type="button" id="212">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="212"/></include>
                 <label>$LOCALIZE[31221]</label>
                 <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
                 <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
@@ -3131,7 +3131,7 @@
     </variable>
     <include name="HomePagesHeaderMovies">
         <control type="button" id="311">
-            <include>HomePagesRow</include>
+            <include content="HomePagesRow"><param name="id" value="311"/></include>
             <label>$LOCALIZE[31002]</label>
             <label2>$VAR[MoviesSpotlightLabel]  ›</label2>
             <onleft>9003</onleft>
@@ -3143,7 +3143,7 @@
             <height>72</height>
             <visible>!String.IsEqual(Skin.String(nc.movies.spotlight),off)</visible>
             <control type="button" id="312">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="312"/></include>
                 <label>$LOCALIZE[31221]</label>
                 <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
                 <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
@@ -3189,7 +3189,7 @@
     </variable>
     <include name="HomePagesHeaderShows">
         <control type="button" id="411">
-            <include>HomePagesRow</include>
+            <include content="HomePagesRow"><param name="id" value="411"/></include>
             <label>$LOCALIZE[31002]</label>
             <label2>$VAR[ShowsSpotlightLabel]  ›</label2>
             <onleft>9004</onleft>
@@ -3201,7 +3201,7 @@
             <height>72</height>
             <visible>!String.IsEqual(Skin.String(nc.shows.spotlight),off)</visible>
             <control type="button" id="412">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="412"/></include>
                 <label>$LOCALIZE[31221]</label>
                 <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
                 <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
@@ -3247,7 +3247,7 @@
     </variable>
     <include name="HomePagesHeaderTv">
         <control type="button" id="1411">
-            <include>HomePagesRow</include>
+            <include content="HomePagesRow"><param name="id" value="1411"/></include>
             <label>$LOCALIZE[31002]</label>
             <label2>$VAR[TvSpotlightLabel]  ›</label2>
             <onleft>9013</onleft>
@@ -3255,7 +3255,7 @@
             <onright>Action(Select)</onright>
         </control>
         <control type="button" id="1414">
-            <include>HomePagesRow</include>
+            <include content="HomePagesRow"><param name="id" value="1414"/></include>
             <label>$LOCALIZE[31836]</label>
             <label2>$VAR[TvOrderLabel]  ›</label2>
             <onleft>9013</onleft>
@@ -3268,7 +3268,7 @@
             <height>72</height>
             <visible>!String.IsEqual(Skin.String(nc.tv.spotlight),off)</visible>
             <control type="button" id="1412">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1412"/></include>
                 <label>$LOCALIZE[31221]</label>
                 <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
                 <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
@@ -3318,7 +3318,7 @@
             <animation effect="slide" start="0,0" end="0,-52" time="0" condition="String.IsEqual(Skin.String(SpotlightSource),off)">Conditional</animation>
             <include>HomePagesRowsHeading</include>
             <control type="button" id="221">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="221"/></include>
                 <top>53</top>
                 <label>01   $VAR[HomePagesName_home_1]</label>
                 <label2>$VAR[HomePagesOpt_home_1]</label2>
@@ -3361,7 +3361,7 @@
                 <ondown>222</ondown>
             </control>
             <control type="button" id="222">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="222"/></include>
                 <top>105</top>
                 <label>02   $VAR[HomePagesName_home_2]</label>
                 <label2>$VAR[HomePagesOpt_home_2]</label2>
@@ -3431,7 +3431,7 @@
                 <ondown>223</ondown>
             </control>
             <control type="button" id="223">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="223"/></include>
                 <top>157</top>
                 <label>03   $VAR[HomePagesName_home_3]</label>
                 <label2>$VAR[HomePagesOpt_home_3]</label2>
@@ -3501,7 +3501,7 @@
                 <ondown>224</ondown>
             </control>
             <control type="button" id="224">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="224"/></include>
                 <top>209</top>
                 <label>04   $VAR[HomePagesName_home_4]</label>
                 <label2>$VAR[HomePagesOpt_home_4]</label2>
@@ -3571,7 +3571,7 @@
                 <ondown>225</ondown>
             </control>
             <control type="button" id="225">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="225"/></include>
                 <top>261</top>
                 <label>05   $VAR[HomePagesName_home_5]</label>
                 <label2>$VAR[HomePagesOpt_home_5]</label2>
@@ -3641,7 +3641,7 @@
                 <ondown>226</ondown>
             </control>
             <control type="button" id="226">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="226"/></include>
                 <top>313</top>
                 <label>06   $VAR[HomePagesName_home_6]</label>
                 <label2>$VAR[HomePagesOpt_home_6]</label2>
@@ -3711,7 +3711,7 @@
                 <ondown>227</ondown>
             </control>
             <control type="button" id="227">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="227"/></include>
                 <top>365</top>
                 <label>07   $VAR[HomePagesName_home_7]</label>
                 <label2>$VAR[HomePagesOpt_home_7]</label2>
@@ -3781,7 +3781,7 @@
                 <ondown>228</ondown>
             </control>
             <control type="button" id="228">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="228"/></include>
                 <top>417</top>
                 <label>08   $VAR[HomePagesName_home_8]</label>
                 <label2>$VAR[HomePagesOpt_home_8]</label2>
@@ -3851,7 +3851,7 @@
                 <ondown>229</ondown>
             </control>
             <control type="button" id="229">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="229"/></include>
                 <top>469</top>
                 <label>09   $VAR[HomePagesName_home_9]</label>
                 <label2>$VAR[HomePagesOpt_home_9]</label2>
@@ -3921,7 +3921,7 @@
                 <ondown>230</ondown>
             </control>
             <control type="button" id="230">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="230"/></include>
                 <top>521</top>
                 <label>10   $VAR[HomePagesName_home_10]</label>
                 <label2>$VAR[HomePagesOpt_home_10]</label2>
@@ -3991,7 +3991,7 @@
                 <ondown>231</ondown>
             </control>
             <control type="button" id="231">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="231"/></include>
                 <top>573</top>
                 <label>11   $VAR[HomePagesName_home_11]</label>
                 <label2>$VAR[HomePagesOpt_home_11]</label2>
@@ -4061,7 +4061,7 @@
                 <ondown>232</ondown>
             </control>
             <control type="button" id="232">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="232"/></include>
                 <top>625</top>
                 <label>12   $VAR[HomePagesName_home_12]</label>
                 <label2>$VAR[HomePagesOpt_home_12]</label2>
@@ -4119,7 +4119,7 @@
             <animation effect="slide" start="0,0" end="0,-52" time="0" condition="String.IsEqual(Skin.String(nc.movies.spotlight),off)">Conditional</animation>
             <include>HomePagesRowsHeading</include>
             <control type="button" id="321">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="321"/></include>
                 <top>53</top>
                 <label>01   $VAR[HomePagesName_movies_1]</label>
                 <label2>$VAR[HomePagesOpt_movies_1]</label2>
@@ -4162,7 +4162,7 @@
                 <ondown>322</ondown>
             </control>
             <control type="button" id="322">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="322"/></include>
                 <top>105</top>
                 <label>02   $VAR[HomePagesName_movies_2]</label>
                 <label2>$VAR[HomePagesOpt_movies_2]</label2>
@@ -4232,7 +4232,7 @@
                 <ondown>323</ondown>
             </control>
             <control type="button" id="323">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="323"/></include>
                 <top>157</top>
                 <label>03   $VAR[HomePagesName_movies_3]</label>
                 <label2>$VAR[HomePagesOpt_movies_3]</label2>
@@ -4302,7 +4302,7 @@
                 <ondown>324</ondown>
             </control>
             <control type="button" id="324">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="324"/></include>
                 <top>209</top>
                 <label>04   $VAR[HomePagesName_movies_4]</label>
                 <label2>$VAR[HomePagesOpt_movies_4]</label2>
@@ -4372,7 +4372,7 @@
                 <ondown>325</ondown>
             </control>
             <control type="button" id="325">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="325"/></include>
                 <top>261</top>
                 <label>05   $VAR[HomePagesName_movies_5]</label>
                 <label2>$VAR[HomePagesOpt_movies_5]</label2>
@@ -4442,7 +4442,7 @@
                 <ondown>326</ondown>
             </control>
             <control type="button" id="326">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="326"/></include>
                 <top>313</top>
                 <label>06   $VAR[HomePagesName_movies_6]</label>
                 <label2>$VAR[HomePagesOpt_movies_6]</label2>
@@ -4512,7 +4512,7 @@
                 <ondown>327</ondown>
             </control>
             <control type="button" id="327">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="327"/></include>
                 <top>365</top>
                 <label>07   $VAR[HomePagesName_movies_7]</label>
                 <label2>$VAR[HomePagesOpt_movies_7]</label2>
@@ -4582,7 +4582,7 @@
                 <ondown>328</ondown>
             </control>
             <control type="button" id="328">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="328"/></include>
                 <top>417</top>
                 <label>08   $VAR[HomePagesName_movies_8]</label>
                 <label2>$VAR[HomePagesOpt_movies_8]</label2>
@@ -4652,7 +4652,7 @@
                 <ondown>329</ondown>
             </control>
             <control type="button" id="329">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="329"/></include>
                 <top>469</top>
                 <label>09   $VAR[HomePagesName_movies_9]</label>
                 <label2>$VAR[HomePagesOpt_movies_9]</label2>
@@ -4722,7 +4722,7 @@
                 <ondown>330</ondown>
             </control>
             <control type="button" id="330">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="330"/></include>
                 <top>521</top>
                 <label>10   $VAR[HomePagesName_movies_10]</label>
                 <label2>$VAR[HomePagesOpt_movies_10]</label2>
@@ -4792,7 +4792,7 @@
                 <ondown>331</ondown>
             </control>
             <control type="button" id="331">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="331"/></include>
                 <top>573</top>
                 <label>11   $VAR[HomePagesName_movies_11]</label>
                 <label2>$VAR[HomePagesOpt_movies_11]</label2>
@@ -4862,7 +4862,7 @@
                 <ondown>332</ondown>
             </control>
             <control type="button" id="332">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="332"/></include>
                 <top>625</top>
                 <label>12   $VAR[HomePagesName_movies_12]</label>
                 <label2>$VAR[HomePagesOpt_movies_12]</label2>
@@ -4920,7 +4920,7 @@
             <animation effect="slide" start="0,0" end="0,-52" time="0" condition="String.IsEqual(Skin.String(nc.shows.spotlight),off)">Conditional</animation>
             <include>HomePagesRowsHeading</include>
             <control type="button" id="421">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="421"/></include>
                 <top>53</top>
                 <label>01   $VAR[HomePagesName_shows_1]</label>
                 <label2>$VAR[HomePagesOpt_shows_1]</label2>
@@ -4963,7 +4963,7 @@
                 <ondown>422</ondown>
             </control>
             <control type="button" id="422">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="422"/></include>
                 <top>105</top>
                 <label>02   $VAR[HomePagesName_shows_2]</label>
                 <label2>$VAR[HomePagesOpt_shows_2]</label2>
@@ -5033,7 +5033,7 @@
                 <ondown>423</ondown>
             </control>
             <control type="button" id="423">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="423"/></include>
                 <top>157</top>
                 <label>03   $VAR[HomePagesName_shows_3]</label>
                 <label2>$VAR[HomePagesOpt_shows_3]</label2>
@@ -5103,7 +5103,7 @@
                 <ondown>424</ondown>
             </control>
             <control type="button" id="424">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="424"/></include>
                 <top>209</top>
                 <label>04   $VAR[HomePagesName_shows_4]</label>
                 <label2>$VAR[HomePagesOpt_shows_4]</label2>
@@ -5173,7 +5173,7 @@
                 <ondown>425</ondown>
             </control>
             <control type="button" id="425">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="425"/></include>
                 <top>261</top>
                 <label>05   $VAR[HomePagesName_shows_5]</label>
                 <label2>$VAR[HomePagesOpt_shows_5]</label2>
@@ -5243,7 +5243,7 @@
                 <ondown>426</ondown>
             </control>
             <control type="button" id="426">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="426"/></include>
                 <top>313</top>
                 <label>06   $VAR[HomePagesName_shows_6]</label>
                 <label2>$VAR[HomePagesOpt_shows_6]</label2>
@@ -5313,7 +5313,7 @@
                 <ondown>427</ondown>
             </control>
             <control type="button" id="427">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="427"/></include>
                 <top>365</top>
                 <label>07   $VAR[HomePagesName_shows_7]</label>
                 <label2>$VAR[HomePagesOpt_shows_7]</label2>
@@ -5383,7 +5383,7 @@
                 <ondown>428</ondown>
             </control>
             <control type="button" id="428">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="428"/></include>
                 <top>417</top>
                 <label>08   $VAR[HomePagesName_shows_8]</label>
                 <label2>$VAR[HomePagesOpt_shows_8]</label2>
@@ -5453,7 +5453,7 @@
                 <ondown>429</ondown>
             </control>
             <control type="button" id="429">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="429"/></include>
                 <top>469</top>
                 <label>09   $VAR[HomePagesName_shows_9]</label>
                 <label2>$VAR[HomePagesOpt_shows_9]</label2>
@@ -5523,7 +5523,7 @@
                 <ondown>430</ondown>
             </control>
             <control type="button" id="430">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="430"/></include>
                 <top>521</top>
                 <label>10   $VAR[HomePagesName_shows_10]</label>
                 <label2>$VAR[HomePagesOpt_shows_10]</label2>
@@ -5593,7 +5593,7 @@
                 <ondown>431</ondown>
             </control>
             <control type="button" id="431">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="431"/></include>
                 <top>573</top>
                 <label>11   $VAR[HomePagesName_shows_11]</label>
                 <label2>$VAR[HomePagesOpt_shows_11]</label2>
@@ -5663,7 +5663,7 @@
                 <ondown>432</ondown>
             </control>
             <control type="button" id="432">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="432"/></include>
                 <top>625</top>
                 <label>12   $VAR[HomePagesName_shows_12]</label>
                 <label2>$VAR[HomePagesOpt_shows_12]</label2>
@@ -5719,7 +5719,7 @@
             <visible>String.IsEqual(Window.Property(nc.hp.tab),music)</visible>
             <include>HomePagesRowsHeadingTop</include>
             <control type="button" id="1021">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1021"/></include>
                 <top>53</top>
                 <label>01   $VAR[HomePagesName_music_1]</label>
                 <label2>$VAR[HomePagesOpt_music_1]</label2>
@@ -5741,7 +5741,7 @@
                 <ondown>1022</ondown>
             </control>
             <control type="button" id="1022">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1022"/></include>
                 <top>105</top>
                 <label>02   $VAR[HomePagesName_music_2]</label>
                 <label2>$VAR[HomePagesOpt_music_2]</label2>
@@ -5769,7 +5769,7 @@
                 <ondown>1023</ondown>
             </control>
             <control type="button" id="1023">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1023"/></include>
                 <top>157</top>
                 <label>03   $VAR[HomePagesName_music_3]</label>
                 <label2>$VAR[HomePagesOpt_music_3]</label2>
@@ -5797,7 +5797,7 @@
                 <ondown>1024</ondown>
             </control>
             <control type="button" id="1024">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1024"/></include>
                 <top>209</top>
                 <label>04   $VAR[HomePagesName_music_4]</label>
                 <label2>$VAR[HomePagesOpt_music_4]</label2>
@@ -5825,7 +5825,7 @@
                 <ondown>1025</ondown>
             </control>
             <control type="button" id="1025">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1025"/></include>
                 <top>261</top>
                 <label>05   $VAR[HomePagesName_music_5]</label>
                 <label2>$VAR[HomePagesOpt_music_5]</label2>
@@ -5853,7 +5853,7 @@
                 <ondown>1026</ondown>
             </control>
             <control type="button" id="1026">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1026"/></include>
                 <top>313</top>
                 <label>06   $VAR[HomePagesName_music_6]</label>
                 <label2>$VAR[HomePagesOpt_music_6]</label2>
@@ -5881,7 +5881,7 @@
                 <ondown>1027</ondown>
             </control>
             <control type="button" id="1027">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1027"/></include>
                 <top>365</top>
                 <label>07   $VAR[HomePagesName_music_7]</label>
                 <label2>$VAR[HomePagesOpt_music_7]</label2>
@@ -5909,7 +5909,7 @@
                 <ondown>1028</ondown>
             </control>
             <control type="button" id="1028">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1028"/></include>
                 <top>417</top>
                 <label>08   $VAR[HomePagesName_music_8]</label>
                 <label2>$VAR[HomePagesOpt_music_8]</label2>
@@ -5937,7 +5937,7 @@
                 <ondown>1029</ondown>
             </control>
             <control type="button" id="1029">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1029"/></include>
                 <top>469</top>
                 <label>09   $VAR[HomePagesName_music_9]</label>
                 <label2>$VAR[HomePagesOpt_music_9]</label2>
@@ -5965,7 +5965,7 @@
                 <ondown>1030</ondown>
             </control>
             <control type="button" id="1030">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1030"/></include>
                 <top>521</top>
                 <label>10   $VAR[HomePagesName_music_10]</label>
                 <label2>$VAR[HomePagesOpt_music_10]</label2>
@@ -5993,7 +5993,7 @@
                 <ondown>1031</ondown>
             </control>
             <control type="button" id="1031">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1031"/></include>
                 <top>573</top>
                 <label>11   $VAR[HomePagesName_music_11]</label>
                 <label2>$VAR[HomePagesOpt_music_11]</label2>
@@ -6021,7 +6021,7 @@
                 <ondown>1032</ondown>
             </control>
             <control type="button" id="1032">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1032"/></include>
                 <top>625</top>
                 <label>12   $VAR[HomePagesName_music_12]</label>
                 <label2>$VAR[HomePagesOpt_music_12]</label2>
@@ -6056,7 +6056,7 @@
             <visible>String.IsEqual(Window.Property(nc.hp.tab),musicvideos)</visible>
             <include>HomePagesRowsHeadingTop</include>
             <control type="button" id="1321">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1321"/></include>
                 <top>53</top>
                 <label>01   $VAR[HomePagesName_musicvideos_1]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_1]</label2>
@@ -6078,7 +6078,7 @@
                 <ondown>1322</ondown>
             </control>
             <control type="button" id="1322">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1322"/></include>
                 <top>105</top>
                 <label>02   $VAR[HomePagesName_musicvideos_2]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_2]</label2>
@@ -6106,7 +6106,7 @@
                 <ondown>1323</ondown>
             </control>
             <control type="button" id="1323">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1323"/></include>
                 <top>157</top>
                 <label>03   $VAR[HomePagesName_musicvideos_3]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_3]</label2>
@@ -6134,7 +6134,7 @@
                 <ondown>1324</ondown>
             </control>
             <control type="button" id="1324">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1324"/></include>
                 <top>209</top>
                 <label>04   $VAR[HomePagesName_musicvideos_4]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_4]</label2>
@@ -6162,7 +6162,7 @@
                 <ondown>1325</ondown>
             </control>
             <control type="button" id="1325">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1325"/></include>
                 <top>261</top>
                 <label>05   $VAR[HomePagesName_musicvideos_5]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_5]</label2>
@@ -6190,7 +6190,7 @@
                 <ondown>1326</ondown>
             </control>
             <control type="button" id="1326">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1326"/></include>
                 <top>313</top>
                 <label>06   $VAR[HomePagesName_musicvideos_6]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_6]</label2>
@@ -6218,7 +6218,7 @@
                 <ondown>1327</ondown>
             </control>
             <control type="button" id="1327">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1327"/></include>
                 <top>365</top>
                 <label>07   $VAR[HomePagesName_musicvideos_7]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_7]</label2>
@@ -6246,7 +6246,7 @@
                 <ondown>1328</ondown>
             </control>
             <control type="button" id="1328">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1328"/></include>
                 <top>417</top>
                 <label>08   $VAR[HomePagesName_musicvideos_8]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_8]</label2>
@@ -6274,7 +6274,7 @@
                 <ondown>1329</ondown>
             </control>
             <control type="button" id="1329">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1329"/></include>
                 <top>469</top>
                 <label>09   $VAR[HomePagesName_musicvideos_9]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_9]</label2>
@@ -6302,7 +6302,7 @@
                 <ondown>1330</ondown>
             </control>
             <control type="button" id="1330">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1330"/></include>
                 <top>521</top>
                 <label>10   $VAR[HomePagesName_musicvideos_10]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_10]</label2>
@@ -6330,7 +6330,7 @@
                 <ondown>1331</ondown>
             </control>
             <control type="button" id="1331">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1331"/></include>
                 <top>573</top>
                 <label>11   $VAR[HomePagesName_musicvideos_11]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_11]</label2>
@@ -6358,7 +6358,7 @@
                 <ondown>1332</ondown>
             </control>
             <control type="button" id="1332">
-                <include>HomePagesRow</include>
+                <include content="HomePagesRow"><param name="id" value="1332"/></include>
                 <top>625</top>
                 <label>12   $VAR[HomePagesName_musicvideos_12]</label>
                 <label2>$VAR[HomePagesOpt_musicvideos_12]</label2>

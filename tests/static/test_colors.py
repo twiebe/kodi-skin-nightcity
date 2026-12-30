@@ -168,7 +168,7 @@ def test_pink_is_order_and_identity():
     screen (the user's wish: pink there, the other clocks stay white). The exception is a running
     recording in the player (test_pvr.py)."""
     assert _uses('accent2') == {'Includes_Look.xml': 4, 'Includes_Settings.xml': 1, 'Includes_Home.xml': 1,
-                                'Variables.xml': 3, 'VideoOSD.xml': 1, 'DialogVideoManager.xml': 1, 'DialogSlider.xml': 1,
+                                'Variables.xml': 2, 'VideoOSD.xml': 1, 'DialogVideoManager.xml': 1, 'DialogSlider.xml': 1,
                                 'DialogExtendedProgressBar.xml': 1, 'DialogKeyboard.xml': 1, 'DialogSelect.xml': 1,
                                 'DialogSubtitles.xml': 1, 'DialogAddonInfo.xml': 1,
                                 'DialogNotification.xml': 1,

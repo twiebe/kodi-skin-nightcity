@@ -1032,9 +1032,7 @@
         <param name="textoffsetx" default="34"/>
         <!-- the colour without the focus in a look that ignores `color`: for a button that hides -->
         <param name="rest" default="border_dim"/>
-        <param name="plate" default="surface_alt"/>
-        <!-- the fill with the focus: a $VAR that dims under a dialog, as FocusFillColor -->
-        <param name="fill" default="$VAR[FocusFillColor]"/>
+        <param name="plate" default="art_plain"/>
         <!-- togglebutton for a pill that keeps the focus while it looks unfocused: its alt textures
              (nested) and its text with the focus (the OSD's chapters button) -->
         <param name="type" default="button"/>
@@ -1055,10 +1053,10 @@
                     <param name="color" value="text_mute"/>
                 </include>
                 <include content="LookButtonTextures">
+                    <param name="id" value="$PARAM[id]"/>
                     <param name="color" value="$PARAM[color]"/>
                     <param name="rest" value="$PARAM[rest]"/>
                     <param name="plate" value="$PARAM[plate]"/>
-                    <param name="fill" value="$PARAM[fill]"/>
                 </include>
                 <onclick>$PARAM[onclick]</onclick>
                 <onclick>$PARAM[onclick2]</onclick>
@@ -1073,7 +1071,6 @@
     <include name="MorePill">
         <param name="texture"/>
         <param name="color"/>
-        <param name="plate"/>
         <param name="textcolor"/>
         <param name="visible" default="true"/>
         <definition>
@@ -1085,7 +1082,6 @@
                     <include content="LookMorePill">
                         <param name="texture" value="$PARAM[texture]"/>
                         <param name="color" value="$PARAM[color]"/>
-                        <param name="plate" value="$PARAM[plate]"/>
                     </include>
                 </control>
                 <control type="label">
@@ -1513,7 +1509,7 @@
                 <include content="LookMenuText">
                     <param name="label" value="$PARAM[label]"/>
                 </include>
-                <include>LookMenuTextures</include>
+                <include content="LookMenuTextures"><param name="id" value="$PARAM[id]"/></include>
                 <usealttexture>$PARAM[active]</usealttexture>
                 <onfocus>$PARAM[onfocus]</onfocus>
                 <onclick>$PARAM[onclick]</onclick>

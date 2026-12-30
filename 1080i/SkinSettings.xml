@@ -235,7 +235,7 @@
                 </include>
                 <control type="button" id="515">
                     <width>1260</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="515"/></include>
                     <label>$LOCALIZE[31338]</label>
                     <visible>!String.IsEmpty(Window(Home).Property(nc.search.recent.1))</visible>
                     <onclick>NotifyAll(nightcity,search_clear)</onclick>
@@ -264,7 +264,7 @@
                     <control type="button" id="602">
                         <top>53</top>
                         <width>1260</width>
-                        <include>SettingsRowLook</include>
+                        <include content="SettingsRowLook"><param name="id" value="602"/></include>
                         <label>$LOCALIZE[14078]</label>
                         <label2>$VAR[ColourSchemeLabel]</label2>
                         <onclick>NotifyAll(nightcity,colours)</onclick>
@@ -280,7 +280,7 @@
                         <!-- 52 below the colours: the step of the grouplist rows (72, itemgap -20) -->
                         <top>105</top>
                         <width>1260</width>
-                        <include>SettingsRowLook</include>
+                        <include content="SettingsRowLook"><param name="id" value="606"/></include>
                         <visible>$EXP[LookAllScripts]</visible>
                         <enable>$EXP[ArtTintable]</enable>
                         <label>$LOCALIZE[31787]</label>
@@ -296,7 +296,7 @@
                     <control type="radiobutton" id="607">
                         <top>LookHintsRowTop</top>
                         <width>1260</width>
-                        <include>SettingsToggleLook</include>
+                        <include content="SettingsToggleLook"><param name="id" value="607"/></include>
                         <label>$LOCALIZE[31799]</label>
                         <selected>!Skin.HasSetting(nc.hints.off)</selected>
                         <onclick>Skin.ToggleSetting(nc.hints.off)</onclick>
@@ -312,7 +312,7 @@
                     <control type="button" id="605">
                         <top>209</top>
                         <width>1260</width>
-                        <include>SettingsRowLook</include>
+                        <include content="SettingsRowLook"><param name="id" value="605"/></include>
                         <visible>$EXP[LookAllScripts]</visible>
                         <label>$LOCALIZE[31810]</label>
                         <label2>$VAR[HanFormLabel]</label2>
@@ -367,7 +367,7 @@
                     <control type="radiobutton" id="631">
                         <top>53</top>
                         <width>1260</width>
-                        <include>SettingsToggleLook</include>
+                        <include content="SettingsToggleLook"><param name="id" value="631"/></include>
                         <label>$LOCALIZE[31450]</label>
                         <selected>!Skin.HasSetting(nc.ratings.hide.imdb)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.hide.imdb)</onclick>
@@ -379,7 +379,7 @@
                     <control type="radiobutton" id="632">
                         <top>105</top>
                         <width>1260</width>
-                        <include>SettingsToggleLook</include>
+                        <include content="SettingsToggleLook"><param name="id" value="632"/></include>
                         <label>$LOCALIZE[31451]</label>
                         <selected>Skin.HasSetting(nc.ratings.show.tmdb)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.show.tmdb)</onclick>
@@ -391,7 +391,7 @@
                     <control type="radiobutton" id="633">
                         <top>157</top>
                         <width>1260</width>
-                        <include>SettingsToggleLook</include>
+                        <include content="SettingsToggleLook"><param name="id" value="633"/></include>
                         <label>$LOCALIZE[31452]</label>
                         <selected>!Skin.HasSetting(nc.ratings.hide.rt)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.hide.rt)</onclick>
@@ -403,7 +403,7 @@
                     <control type="radiobutton" id="634">
                         <top>209</top>
                         <width>1260</width>
-                        <include>SettingsToggleLook</include>
+                        <include content="SettingsToggleLook"><param name="id" value="634"/></include>
                         <label>$LOCALIZE[31453]</label>
                         <selected>Skin.HasSetting(nc.ratings.show.rtu)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.show.rtu)</onclick>
@@ -415,7 +415,7 @@
                     <control type="radiobutton" id="635">
                         <top>261</top>
                         <width>1260</width>
-                        <include>SettingsToggleLook</include>
+                        <include content="SettingsToggleLook"><param name="id" value="635"/></include>
                         <label>$LOCALIZE[31454]</label>
                         <selected>Skin.HasSetting(nc.ratings.show.mc)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.show.mc)</onclick>
@@ -427,7 +427,7 @@
                     <control type="radiobutton" id="636">
                         <top>313</top>
                         <width>1260</width>
-                        <include>SettingsToggleLook</include>
+                        <include content="SettingsToggleLook"><param name="id" value="636"/></include>
                         <label>$LOCALIZE[31455]</label>
                         <selected>Skin.HasSetting(nc.ratings.show.trakt)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.show.trakt)</onclick>
@@ -439,7 +439,7 @@
                     <control type="radiobutton" id="637">
                         <top>365</top>
                         <width>1260</width>
-                        <include>SettingsToggleLook</include>
+                        <include content="SettingsToggleLook"><param name="id" value="637"/></include>
                         <label>$LOCALIZE[31456]</label>
                         <selected>Skin.HasSetting(nc.ratings.show.lb)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.show.lb)</onclick>
@@ -451,7 +451,7 @@
                     <control type="radiobutton" id="638">
                         <top>417</top>
                         <width>1260</width>
-                        <include>SettingsToggleLook</include>
+                        <include content="SettingsToggleLook"><param name="id" value="638"/></include>
                         <label>$LOCALIZE[31457]</label>
                         <selected>Skin.HasSetting(nc.ratings.show.mdb)</selected>
                         <onclick>Skin.ToggleSetting(nc.ratings.show.mdb)</onclick>
@@ -493,7 +493,7 @@
                     <visible>!Skin.HasSetting(nc.osd.autohide.off)</visible>
                     <control type="button" id="712">
                         <width>1260</width>
-                        <include>SettingsRowLook</include>
+                        <include content="SettingsRowLook"><param name="id" value="712"/></include>
                         <label>$LOCALIZE[31362]</label>
                         <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
                         <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
@@ -555,7 +555,7 @@
                     <height>72</height>
                     <control type="button" id="715">
                         <width>1260</width>
-                        <include>SettingsRowLook</include>
+                        <include content="SettingsRowLook"><param name="id" value="715"/></include>
                         <label>$LOCALIZE[31813]</label>
                         <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
                         <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
@@ -608,7 +608,7 @@
                     <height>72</height>
                     <control type="button" id="717">
                         <width>1260</width>
-                        <include>SettingsRowLook</include>
+                        <include content="SettingsRowLook"><param name="id" value="717"/></include>
                         <label>$LOCALIZE[31817]</label>
                         <onclick>NotifyAll(nightcity,rewind_language)</onclick>
                         <onright>Action(Select)</onright>
@@ -634,7 +634,7 @@
                     <height>72</height>
                     <control type="button" id="718">
                         <width>1260</width>
-                        <include>SettingsRowLook</include>
+                        <include content="SettingsRowLook"><param name="id" value="718"/></include>
                         <label>$LOCALIZE[31821]</label>
                         <onclick condition="String.IsEmpty(Window.Property(nc.hp.slide))">SetProperty(nc.hp.slide,1)</onclick>
                         <onclick condition="!String.IsEmpty(Window.Property(nc.hp.slide))">ClearProperty(nc.hp.slide)</onclick>
@@ -692,7 +692,7 @@
                 </include>
                 <control type="button" id="912">
                     <width>1260</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="912"/></include>
                     <label>$LOCALIZE[31730]</label>
                     <onclick>NotifyAll(nightcity,news)</onclick>
                     <onright>Action(Select)</onright>
@@ -700,7 +700,7 @@
                 <!-- the tour of the first start, any time (Custom_1120_Onboarding.xml) -->
                 <control type="button" id="913">
                     <width>1260</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="913"/></include>
                     <label>$LOCALIZE[31740]</label>
                     <onclick>NotifyAll(nightcity,onboard)</onclick>
                     <onright>Action(Select)</onright>

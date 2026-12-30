@@ -795,11 +795,12 @@ def test_music_slots_wrap():
 
 
 def test_grab_turns_the_slot_dark_blue():
-    variables = {v.get('name'): v for v in parse(ROOT / '1080i' / 'Variables.xml').iter('variable')}
+    variables = {v.get('name'): v for v in parse(ROOT / '1080i' / 'Includes_Look.xml').iter('variable')}
     values = [(v.get('condition') or '', v.text) for v in variables['HomePagesFocusColor'].findall('value')]
+    # the fill carries its colour (Includes_Raised.xml), so a darker layer over it makes the dark blue;
     # under a dialog the focused slot dims like every setting row (test_one_cursor.py)
-    assert values == [('$EXP[FocusUnderDialog]', 'focus_dim'),
-                      ('!String.IsEmpty(Window.Property(nc.hp.grab))', 'state_text'), ('', 'focus')]
+    assert values == [('$EXP[FocusUnderDialog]', '4DFFFFFF'),
+                      ('!String.IsEmpty(Window.Property(nc.hp.grab))', 'FF9E9E9E'), ('', 'FFFFFFFF')]
     button = slot_button('home', 1)
     assert button.findtext('colordiffuse') == '$VAR[HomePagesFocusColor]'
     assert not button.find('texturefocus').get('colordiffuse')

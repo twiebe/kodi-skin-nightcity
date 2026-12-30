@@ -1,0 +1,136 @@
+"""The raised buttons (Includes_Raised.xml, DESIGN.md): a set of textures per colour scheme, rendered
+by tools/make_button_textures.py from the scheme's own colours."""
+import pytest
+from PIL import Image
+
+from conftest import ROOT, parse, window_files
+from navigation import load
+
+LOOK = ROOT / 'media' / 'ui' / 'look'
+SCHEMES = sorted(p.stem for p in (ROOT / 'colors').glob('*.xml'))
+FILES = {'button_in.apng', 'button_out.apng', 'button_plate.png', 'record_in.apng', 'row_fill.png', 'row_in.apng',
+         'tile_frame.png', 'tile_in.apng', 'tile_out.apng'}
+FADES = sorted(name for name in FILES if name.endswith('.apng'))
+
+
+def colors(scheme):
+    return {c.get('name'): tuple(int(c.text[i:i + 2], 16) for i in (2, 4, 6))
+            for c in parse(ROOT / 'colors' / (scheme + '.xml')).iter('color')}
+
+
+def frames(path):
+    image = Image.open(path)
+    out = []
+    for n in range(image.n_frames):
+        image.seek(n)
+        out.append((image.convert('RGBA'), image.info['duration']))
+    return out
+
+
+def luminance(rgb):
+    parts = [v / 255 / 12.92 if v / 255 <= .03928 else ((v / 255 + .055) / 1.055) ** 2.4 for v in rgb[:3]]
+    return .2126 * parts[0] + .7152 * parts[1] + .0722 * parts[2]
+
+
+def contrast(a, b):
+    high, low = sorted((luminance(a), luminance(b)), reverse=True)
+    return (high + .05) / (low + .05)
+
+
+def middle(image):
+    """The pixels behind a label: the band in the middle of the stretched part."""
+    band = image.convert('RGB').crop((24, 27, image.width - 24, 47))
+    return [band.getpixel((x, y)) for x in range(0, band.width, 4) for y in range(0, band.height, 4)]
+
+
+def test_every_scheme_has_its_set():
+    assert sorted(p.name for p in LOOK.iterdir()) == SCHEMES
+    for scheme in SCHEMES:
+        assert {p.name for p in (LOOK / scheme).iterdir()} == FILES, scheme
+
+
+@pytest.mark.parametrize('scheme', SCHEMES)
+def test_a_window_takes_the_set_of_its_scheme(scheme):
+    """One set and no other, for each scheme; a scheme without a condition would show the default's."""
+    skin = {'Skin.CurrentColourTheme': 'SKINDEFAULT' if scheme == 'defaults' else scheme}
+    found = {(el.text or '').split('/')[2] for el in load('VideoOSD.xml', skin).iter() if 'ui/look/' in (el.text or '')}
+    assert found == {scheme}
+
+
+@pytest.mark.parametrize('scheme', SCHEMES)
+def test_fill_and_plate_have_the_colours_of_the_scheme(scheme):
+    c = colors(scheme)
+    for name, color in (('row_fill.png', c['focus']), ('button_plate.png', c['surface_alt'])):
+        pixels = middle(Image.open(LOOK / scheme / name))
+        mean = [sum(p[i] for p in pixels) / len(pixels) for i in range(3)]
+        assert all(abs(a - b) < 40 for a, b in zip(mean, color)), (name, mean, color)
+
+
+@pytest.mark.parametrize('scheme', SCHEMES)
+def test_labels_stay_readable(scheme):
+    c = colors(scheme)
+    for name, color in (('row_fill.png', c['focus_text']), ('button_plate.png', c['text'])):
+        assert min(contrast(p, color) for p in middle(Image.open(LOOK / scheme / name))) >= 4.5, name
+
+
+@pytest.mark.parametrize('name', FADES)
+def test_fades_are_short_and_end_for_good(name):
+    """33 ms a frame, since Kodi draws at most one per picture (24 Hz), and a last frame that
+    stands: Kodi loops a loose file for ever."""
+    all_frames = frames(LOOK / 'defaults' / name)
+    assert {round(d) for _, d in all_frames[:-1]} == {33} and len(all_frames) <= 8
+    assert all_frames[-1][1] >= 3600 * 1000
+
+
+@pytest.mark.parametrize('scheme', SCHEMES)
+def test_fades_end_where_the_still_ones_stand(scheme):
+    folder = LOOK / scheme
+    for fade, still in (('row_in.apng', 'row_fill.png'), ('button_out.apng', 'button_plate.png')):
+        assert frames(folder / fade)[-1][0].tobytes() == Image.open(folder / still).convert('RGBA').tobytes(), fade
+
+
+def test_settings_rows_have_no_fade_out():
+    """Kodi makes the rows of a settings window anew with each category: a texture that fades out
+    would light all of them up."""
+    window = load('SettingsCategory.xml')
+    rows = [c for c in window.iter('control') if (c.findtext('texturefocus') or '').endswith('row_in.apng')]
+    assert rows and not [c.get('id') for c in rows if c.findtext('texturenofocus')]
+
+
+def test_animations_outlast_the_fades():
+    """A button asks for the next frame of its texture only while an animation runs, at 24 Hz too."""
+    longest = max(len(frames(LOOK / 'defaults' / name)) for name in FADES)
+    root = parse(ROOT / '1080i' / 'Includes_Raised.xml')
+    times = [int(el.get('time')) for name in ('RaisedButtonFade', 'RaisedRowFade', 'RaisedCloneFade') for el in
+             next(i for i in root.iter('include') if i.get('name') == name).iter() if el.get('start') == '98']
+    assert len(times) == 6 and min(times) >= longest * 1000 / 24
+
+
+def raised_controls():
+    for path in window_files():
+        for c in load(path.name).iter('control'):
+            if any('ui/look/' in (el.text or '') for el in c if el.tag == 'texturefocus'):
+                yield path.name, c
+
+
+def test_animations_run_with_the_controls_own_focus():
+    """Each raised control names itself in the condition, or the fade would stand at its first frame;
+    a template Kodi clones under other ids has the Focus animation."""
+    seen = 0
+    for name, c in raised_controls():
+        kinds = [(a.text or '').strip() for a in c.findall('animation')]
+        own = [a for a in c.findall('animation') if a.get('condition') == 'Control.HasFocus({})'.format(c.get('id'))]
+        # a spotlight pill, a layer that takes no focus; a fill that does not fade (LookListFocusStill)
+        still = c.get('id') is None or not c.findtext('texturefocus').endswith('.apng')
+        assert still or own or 'Focus' in kinds, (name, c.get('id'))
+        seen += 1
+    assert seen > 200
+
+
+def test_no_focus_animation_holds_an_action_back():
+    """Kodi runs a control's onfocus and onunfocus only once its Focus or Unfocus animation is over
+    (GUIControl.cpp, UpdateStates): a category would show its rows a third of a second late."""
+    bad = [(path.name, c.get('id')) for path in window_files() for c in load(path.name).iter('control')
+           if {(a.text or a.get('type') or '').strip() for a in c.findall('animation')} & {'Focus', 'Unfocus'}
+           and any((el.text or 'noop').strip() != 'noop' for tag in ('onfocus', 'onunfocus') for el in c.findall(tag))]
+    assert bad == []

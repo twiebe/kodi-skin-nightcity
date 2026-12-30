@@ -133,9 +133,13 @@
                 <param name="id" value="617"/>
                 <param name="label" value="● Rec"/>
                 <param name="textcolor" value="$VAR[RecordTextColor]"/>
-                <param name="fill" value="$VAR[RecordFillColor]"/>
                 <param name="visible" value="VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel"/>
                 <param name="onclick" value="PVR.ToggleRecordPlayingChannel"/>
+                <!-- the pink fill as its alt texture -->
+                <param name="type" value="togglebutton"/>
+                <usealttexture>PVR.IsRecordingPlayingChannel</usealttexture>
+                <include>LookButtonAltRecord</include>
+                <altclick>PVR.ToggleRecordPlayingChannel</altclick>
             </include>
             <include content="PillButton">
                 <param name="id" value="604"/>
@@ -228,8 +232,7 @@
                 <param name="type" value="togglebutton"/>
                 <param name="focustext" value="$VAR[ChaptersFocusText]"/>
                 <usealttexture>Window.IsActive(videobookmarks) + !String.IsEmpty(Window(Home).Property(nc.osd.inchapters))</usealttexture>
-                <alttexturefocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturefocus>
-                <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
+                <include>LookButtonAltPlate</include>
                 <altclick>ActivateWindow(videobookmarks)</altclick>
                 <onup>ActivateWindow(videobookmarks)</onup>
             </include>

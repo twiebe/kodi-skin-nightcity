@@ -27,6 +27,12 @@ def animations(control, kind):
             if (a.get('type') or a.text or '').strip().lower() == kind.lower()]
 
 
+def entrance(control):
+    """The control's own fades are a raised button's (RaisedButtonFade): they keep the picture going
+    while its textures fade, over a video too, and are no page fade."""
+    return any('ui/look/' in (el.text or '') for el in control if el.tag.startswith('texture'))
+
+
 def effects(anim):
     """(type, start, end, delay, time) of each effect, old or new layout."""
     nodes = anim.findall('effect') or [anim]
@@ -136,6 +142,8 @@ def test_fading_blocks_are_not_inside_the_page(page):
 def home_and_settings_animations():
     for name in ('Home.xml',) + SETTINGS_WINDOWS:
         for c, ancestors in walk(load(name).find('controls')):
+            if entrance(c):
+                continue
             for kind in ('Visible', 'Hidden', 'WindowOpen', 'WindowClose'):
                 for anim in animations(c, kind):
                     yield name, c, ancestors, kind, anim
@@ -230,7 +238,7 @@ def test_settings_windows_fade_in(name):
     """A settings window fades its content in when it opens; background and status line stay, so
     going from one settings page to the next does not flash."""
     window = load(name)
-    fading = [(c, anc) for c, anc in walk(window.find('controls')) if fade_in(c, 'WindowOpen')]
+    fading = [(c, anc) for c, anc in walk(window.find('controls')) if fade_in(c, 'WindowOpen') and not entrance(c)]
     assert fading, name
     top = window.find('controls').findall('control')
     for c, ancestors in fading:

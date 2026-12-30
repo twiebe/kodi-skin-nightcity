@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!-- The raised buttons (DESIGN.md, What the colours say): a dark plate whose edge catches
+         light at the top, and on the focused one a luminous fill that fades in and out. The textures carry the colours of their
+         scheme (media/ui/look/SCHEME, tools/make_button_textures.py): a colordiffuse only
+         multiplies, so it gives no edge lighter than itself. Kodi reads a button's texture files
+         once, not as $VAR; it picks an include by its condition when it builds a window, and
+         builds all of them anew with a new scheme. Includes_Look.xml uses these. -->
+
+    <!-- What the control lays over its textures' own colours: nothing, or the dimmed focus of a
+         window under a dialog (FocusUnderDialog, Includes_Base.xml), as focus_dim -->
+    <variable name="RaisedColor">
+        <value condition="$EXP[FocusUnderDialog]">4DFFFFFF</value>
+        <value>FFFFFFFF</value>
+    </variable>
+
+    <!-- One of the includes below with the textures of the shown colour scheme; `plate` colours the
+         plate: a button that hides passes no colour (alpha 0) -->
+    <include name="RaisedSet">
+        <param name="set"/>
+        <param name="plate" default="art_plain"/>
+        <definition>
+            <include content="$PARAM[set]" condition="String.IsEqual(Skin.CurrentColourTheme,amberphosphor)">
+                <param name="scheme" value="amberphosphor"/>
+                <param name="plate" value="$PARAM[plate]"/>
+            </include>
+            <include content="$PARAM[set]" condition="String.IsEqual(Skin.CurrentColourTheme,catppuccin)">
+                <param name="scheme" value="catppuccin"/>
+                <param name="plate" value="$PARAM[plate]"/>
+            </include>
+            <include content="$PARAM[set]" condition="String.IsEqual(Skin.CurrentColourTheme,greenphosphor)">
+                <param name="scheme" value="greenphosphor"/>
+                <param name="plate" value="$PARAM[plate]"/>
+            </include>
+            <include content="$PARAM[set]" condition="String.IsEqual(Skin.CurrentColourTheme,tokyonight)">
+                <param name="scheme" value="tokyonight"/>
+                <param name="plate" value="$PARAM[plate]"/>
+            </include>
+            <include content="$PARAM[set]" condition="![String.IsEqual(Skin.CurrentColourTheme,amberphosphor) | String.IsEqual(Skin.CurrentColourTheme,catppuccin) | String.IsEqual(Skin.CurrentColourTheme,greenphosphor) | String.IsEqual(Skin.CurrentColourTheme,tokyonight)]">
+                <param name="scheme" value="defaults"/>
+                <param name="plate" value="$PARAM[plate]"/>
+            </include>
+        </definition>
+    </include>
+
+    <!-- A button does not ask to be drawn again for the next frame of its texture, an animation
+         does: these run as long as a fade of the textures (at 24 Hz too) and are too weak to see.
+         Conditional, not Focus and Unfocus: Kodi holds a button's onfocus and onunfocus back until
+         such an animation is over. A new button starts with the fade out of a focus it never had:
+         it comes up once that is over. -->
+    <include name="RaisedButtonFade">
+        <param name="id"/>
+        <definition>
+            <animation effect="fade" start="98" end="100" time="360" reversible="false" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+            <animation effect="fade" start="98" end="100" time="360" reversible="false" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
+            <animation type="WindowOpen" reversible="false">
+                <effect type="fade" start="0" end="100" delay="120" time="120"/>
+                <effect type="fade" start="98" end="100" time="360"/>
+            </animation>
+            <animation type="Visible" reversible="false">
+                <effect type="fade" start="0" end="100" delay="120" time="120"/>
+                <effect type="fade" start="98" end="100" time="360"/>
+            </animation>
+        </definition>
+    </include>
+    <!-- A row of a settings window has no fade out: Kodi makes these rows anew with each category,
+         and all of them would light up -->
+    <include name="RaisedRowFade">
+        <param name="id"/>
+        <definition>
+            <animation effect="fade" start="98" end="100" time="360" reversible="false" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+        </definition>
+    </include>
+    <!-- The same for a row Kodi clones for its settings: its id is not known here, and it has no
+         onfocus to hold back -->
+    <include name="RaisedCloneFade">
+        <param name="id"/>
+        <definition>
+            <animation effect="fade" start="98" end="100" time="360" reversible="false">Focus</animation>
+        </definition>
+    </include>
+
+    <include name="RaisedButtonFocus">
+        <param name="scheme"/>
+        <definition>
+            <texturefocus border="22">ui/look/$PARAM[scheme]/button_in.apng</texturefocus>
+        </definition>
+    </include>
+    <include name="RaisedButtonRest">
+        <param name="scheme"/>
+        <param name="plate"/>
+        <definition>
+            <texturenofocus border="22" colordiffuse="$PARAM[plate]">ui/look/$PARAM[scheme]/button_out.apng</texturenofocus>
+        </definition>
+    </include>
+    <include name="RaisedButtonPlate">
+        <param name="scheme"/>
+        <param name="plate"/>
+        <definition>
+            <texturenofocus border="22" colordiffuse="$PARAM[plate]">ui/look/$PARAM[scheme]/button_plate.png</texturenofocus>
+        </definition>
+    </include>
+    <include name="RaisedButtonLit">
+        <param name="scheme"/>
+        <definition>
+            <texturenofocus border="22">ui/look/$PARAM[scheme]/row_fill.png</texturenofocus>
+        </definition>
+    </include>
+    <!-- as alt textures: a button that keeps the focus but looks as without it; one that records -->
+    <include name="RaisedButtonAltPlate">
+        <param name="scheme"/>
+        <definition>
+            <alttexturefocus border="22" colordiffuse="art_plain">ui/look/$PARAM[scheme]/button_plate.png</alttexturefocus>
+            <alttexturenofocus border="22" colordiffuse="art_plain">ui/look/$PARAM[scheme]/button_plate.png</alttexturenofocus>
+        </definition>
+    </include>
+    <include name="RaisedButtonAltRecord">
+        <param name="scheme"/>
+        <definition>
+            <alttexturefocus border="22">ui/look/$PARAM[scheme]/record_in.apng</alttexturefocus>
+            <alttexturenofocus border="22" colordiffuse="art_plain">ui/look/$PARAM[scheme]/button_plate.png</alttexturenofocus>
+        </definition>
+    </include>
+    <!-- a row that is a button; its alt texture for the shown page or category -->
+    <include name="RaisedRowButton">
+        <param name="scheme"/>
+        <definition>
+            <texturefocus border="22">ui/look/$PARAM[scheme]/row_in.apng</texturefocus>
+            <texturenofocus/>
+            <alttexturefocus border="22">ui/look/$PARAM[scheme]/row_in.apng</alttexturefocus>
+            <alttexturenofocus border="22" colordiffuse="art_plain">ui/look/$PARAM[scheme]/button_plate.png</alttexturenofocus>
+        </definition>
+    </include>
+    <include name="RaisedRowStill">
+        <param name="scheme"/>
+        <definition>
+            <texturefocus border="22">ui/look/$PARAM[scheme]/row_fill.png</texturefocus>
+            <texturenofocus/>
+        </definition>
+    </include>
+    <!-- as images -->
+    <include name="RaisedRow">
+        <param name="scheme"/>
+        <definition>
+            <texture border="22">ui/look/$PARAM[scheme]/row_in.apng</texture>
+        </definition>
+    </include>
+    <include name="RaisedImagePlate">
+        <param name="scheme"/>
+        <definition>
+            <texture border="22">ui/look/$PARAM[scheme]/button_plate.png</texture>
+        </definition>
+    </include>
+    <include name="RaisedImageFocus">
+        <param name="scheme"/>
+        <definition>
+            <texture border="22">ui/look/$PARAM[scheme]/button_in.apng</texture>
+        </definition>
+    </include>
+    <include name="RaisedTileFrame">
+        <param name="scheme"/>
+        <definition>
+            <texture border="16">ui/look/$PARAM[scheme]/tile_frame.png</texture>
+        </definition>
+    </include>
+    <include name="RaisedTileFocus">
+        <param name="scheme"/>
+        <definition>
+            <texture border="26">ui/look/$PARAM[scheme]/tile_in.apng</texture>
+        </definition>
+    </include>
+    <include name="RaisedTileButton">
+        <param name="scheme"/>
+        <definition>
+            <texturenofocus border="26">ui/look/$PARAM[scheme]/tile_out.apng</texturenofocus>
+            <texturefocus border="26">ui/look/$PARAM[scheme]/tile_in.apng</texturefocus>
+        </definition>
+    </include>
+</includes>

@@ -39,7 +39,7 @@ def test_slides_in_from_the_top_right():
     panel = controls(root)['1200']
     assert int(panel.findtext('left')) + int(panel.findtext('width')) == 1856
     assert panel.findtext('top') == '96'
-    opens = [a for a in panel.iter('animation') if (a.get('type') or a.text) == 'WindowOpen']
+    opens = [a for a in panel.findall('animation') if (a.get('type') or a.text) == 'WindowOpen']
     assert {a.get('effect') for a in opens} == {'slide', 'fade'}
     slide = next(a for a in opens if a.get('effect') == 'slide')
     x, y = (int(v) for v in slide.get('start').split(','))

@@ -3,6 +3,7 @@
     <include file="Defaults.xml"/>
     <include file="Variables.xml"/>
     <include file="Includes_Look.xml"/>
+    <include file="Includes_Raised.xml"/>
     <include file="Includes_Base.xml"/>
     <include file="Includes_Home.xml"/>
     <include file="Includes_Player.xml"/>

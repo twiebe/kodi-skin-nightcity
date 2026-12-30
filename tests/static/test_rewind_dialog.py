@@ -33,7 +33,7 @@ def test_the_rows_look_like_kodis_and_name_their_values():
     for row, label, value, command in (('9101', '31823', 'nc.rewind.row.pick', 'rewind_pick'),
                                        ('9102', '31825', 'nc.rewind.row.over', 'rewind_over_pick')):
         el = controls[row]
-        assert el.findtext('include') == 'SettingsRowLook'
+        assert el.find('include').get('content') == 'SettingsRowLook'
         assert el.findtext('label') == '$LOCALIZE[{}]'.format(label)
         assert value in el.findtext('label2')
         assert el.findtext('onclick') == 'NotifyAll(nightcity,{})'.format(command)

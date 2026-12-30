@@ -158,11 +158,10 @@ def test_pill_button_fill_only_on_focus():
     button = include('PillButton').find('.//control')
     focus, nofocus = button.find('texturefocus'), button.find('texturenofocus')
     # the fill in the control's colour, which dims under a dialog (test_one_cursor.py)
-    assert focus.text == 'ui/cut_btn_glow.png' and not focus.get('colordiffuse')
-    assert button.findtext('colordiffuse') == '$PARAM[fill]'
-    assert params(include('PillButton'))['fill'] == '$VAR[FocusFillColor]'
-    assert nofocus.text == 'ui/cut_btn_fill_pad.png' and nofocus.get('colordiffuse') == '$PARAM[plate]'
-    assert params(include('PillButton'))['plate'] == 'surface_alt'
+    assert focus.text == 'ui/look/defaults/button_in.apng' and not focus.get('colordiffuse')
+    assert button.findtext('colordiffuse') == '$VAR[RaisedColor]'
+    assert nofocus.text == 'ui/look/defaults/button_out.apng' and nofocus.get('colordiffuse') == '$PARAM[plate]'
+    assert params(include('PillButton'))['plate'] == 'art_plain'
     assert button.findtext('textcolor') == '$PARAM[textcolor]'
     assert button.findtext('focusedcolor') == '$PARAM[focustext]'
     assert params(include('PillButton'))['focustext'] == '$VAR[FocusTextColor]'
@@ -327,8 +326,8 @@ def test_dialog_frame_is_opaque():
 def test_toggle_settings_use_check():
     """Kodi's toggle settings (template 8) and the skin's own share one look."""
     template = next(c for c in include('SettingsTemplates').iter('control') if c.get('id') == '8')
-    assert template.findtext('include') == 'SettingsToggleLook'
-    radio = include('SettingsToggleLook')
+    assert template.find('include').get('content') == 'SettingsToggleLook'
+    radio = include('SettingsToggleLook').find('definition')
     # the box with clear room on its right: the padded row's edge is 10 px further out
     # (test_glow.py)
     assert radio.findtext('textureradioonnofocus') == 'ui/check_on_pad.png'
@@ -578,15 +577,15 @@ def test_system_facts_in_columns():
 
 def test_main_menu_entries_are_buttons():
     """The top menu: the focused entry is a filled accent button with dark text, the shown page
-    a plate like a button's (surface_alt); no underline, no ◢. Padded for the glow (test_glow.py)."""
+    a plate like a button's; no underline, no ◢. Padded for the glow (test_glow.py)."""
     calls = [c for c in include('MainMenu').iter('include') if c.get('content') in ('TabButton', 'MenuButton')]
     assert calls and all(c.get('content') == 'MenuButton' for c in calls)
     button = include('MenuButton').find('.//control')
     # the fill in the control's colour, which dims under a dialog (test_one_cursor.py)
-    assert button.find('texturefocus').text == 'ui/cut_btn_glow.png' and not button.find('texturefocus').get('colordiffuse')
-    assert button.findtext('colordiffuse') == '$VAR[AccentFillColor]'
-    assert button.find('alttexturefocus').text == 'ui/cut_btn_glow.png'
-    assert button.find('alttexturenofocus').text == 'ui/cut_btn_fill_pad.png' and button.find('alttexturenofocus').get('colordiffuse') == 'surface_alt'
+    assert button.find('texturefocus').text == 'ui/look/defaults/row_in.apng' and not button.find('texturefocus').get('colordiffuse')
+    assert button.findtext('colordiffuse') == '$VAR[RaisedColor]'
+    assert button.find('alttexturefocus').text == 'ui/look/defaults/row_in.apng'
+    assert button.find('alttexturenofocus').text == 'ui/look/defaults/button_plate.png' and button.find('alttexturenofocus').get('colordiffuse') == 'art_plain'
     assert not button.find('texturenofocus').text
     assert button.findtext('focusedcolor') == '$VAR[FocusTextColor]'
     assert '◢' not in button.findtext('altlabel') and 'tab_line' not in ''.join(button.itertext())
@@ -636,7 +635,7 @@ def settings_template(control_id):
 def test_toggle_box_inside_the_row():
     """Kodi puts the toggle box at the row's left + radioposx when it is set: a negative value
     drew it left of the row, off the panel, and the toggles looked like plain buttons."""
-    radio = include('SettingsToggleLook')
+    radio = include('SettingsToggleLook').find('definition')
     assert float(radio.findtext('radioposx') or 0) >= 0
     assert int(radio.findtext('radiowidth')) >= 24
 
@@ -649,7 +648,7 @@ def ET_tostring(el):
 def test_spin_settings_show_minus_and_plus():
     """A setting with a value range (System > Display > Delay after change of refresh rate)
     shows - and + next to its value, focused or not."""
-    spin = include('SettingsSpinLook')
+    spin = include('SettingsSpinLook').find('definition')
     assert int(spin.findtext('spinwidth')) >= 20 and int(spin.findtext('spinheight')) >= 20
     for tag in ('texturedown', 'texturedownfocus', 'textureup', 'textureupfocus'):
         texture = spin.findtext(tag)
@@ -670,7 +669,7 @@ def test_focused_spin_row_shows_both_signs():
     plate. The selected one is a dark chip with the sign cut out (cyan shows through), in the
     dark ink of the focus row, not pink."""
     from PIL import Image
-    spin = include('SettingsSpinLook')
+    spin = include('SettingsSpinLook').find('definition')
     for sign in ('minus', 'plus'):
         tag = 'texturedown' if sign == 'minus' else 'textureup'
         normal = spin.find(tag)

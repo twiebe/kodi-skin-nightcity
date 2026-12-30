@@ -53,7 +53,7 @@
                             <top>-10</top>
                             <width>980</width>
                             <height>76</height>
-                            <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
+                            <include>LookListFocus</include>
                             <visible>Control.HasFocus(50)</visible>
                         </control>
                         <control type="label">

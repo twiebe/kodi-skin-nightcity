@@ -71,7 +71,7 @@
                             <top>-10</top>
                             <width>440</width>
                             <height>72</height>
-                            <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
+                            <include>LookListFocus</include>
                             <visible>Control.HasFocus(150)</visible>
                         </control>
                         <control type="label">
@@ -122,7 +122,7 @@
                             <top>-10</top>
                             <width>1080</width>
                             <height>72</height>
-                            <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
+                            <include>LookListFocus</include>
                             <visible>Control.HasFocus(120)</visible>
                         </control>
                         <control type="label">

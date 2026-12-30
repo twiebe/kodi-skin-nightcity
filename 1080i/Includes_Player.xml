@@ -861,7 +861,7 @@
                         <aligny>center</aligny>
                         <textcolor>text_dim</textcolor>
                         <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
-                        <include>LookListFocusButton</include>
+                        <include content="LookListFocusButton"><param name="id" value="$PARAM[id]"/></include>
                         <onclick>ActivateWindow(osdvideosettings)</onclick>
                         <!-- as in a track panel: back onto the button -->
                         <onback>$PARAM[button]</onback>

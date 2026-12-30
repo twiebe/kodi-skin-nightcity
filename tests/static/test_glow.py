@@ -17,13 +17,14 @@ from navigation import with_look
 GLOW = 10
 UI = ROOT / 'media' / 'ui'
 FOCUS = {'focus', 'accent', '$VAR[HomePagesFocusColor]'}
+RAISED = 'ui/look/defaults/'
+# the raised textures and their borders, all padded but the tile's plate, an image of its own
+RAISED_BORDERS = {'button_in.apng': 22, 'button_out.apng': 22, 'button_plate.png': 22, 'row_in.apng': 22, 'row_fill.png': 22,
+                  'record_in.apng': 22, 'tile_in.apng': 26, 'tile_out.apng': 26, 'tile_frame.png': 16}
 # plain texture: its padded twin and the plain one's border
-PADDED = {'ui/cut_btn_fill.png': ('ui/cut_btn_glow.png', 12),
-          'ui/cut_fill.png': ('ui/cut_fill_glow.png', 16)}
-# plates that do not glow (a button or tile without the focus, the shown page) in a padded
-# control, and their plain borders
-PLAIN_PADS = {'ui/cut_btn_fill_pad.png': 12, 'ui/cut_fill_pad.png': 16}
-PADDED_NAMES = {padded for padded, _ in PADDED.values()} | set(PLAIN_PADS)
+PADDED = {'ui/cut_fill.png': ('ui/cut_fill_glow.png', 16)}
+PADDED_NAMES = ({padded for padded, _ in PADDED.values()}
+                | {RAISED + name for name in RAISED_BORDERS if name != 'tile_frame.png'})
 TEXTURE_TAGS = ('texture', 'texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus')
 
 # Grouplists of glowing entries as they were before the glow: (left, top, width, height,
@@ -188,19 +189,17 @@ def test_focus_fills_glow():
              if texture in ('ui/cut_btn_fill.png', 'ui/cut_fill.png') and color in FOCUS]
     assert plain == []
     glowing = [path.name for path in layout_files() for _, texture, _, color in textures(path)
-               if texture in ('ui/cut_btn_glow.png', 'ui/cut_fill_glow.png') and color in FOCUS]
+               if (texture or '').startswith(RAISED) and texture.endswith('_in.apng')]
     assert len(glowing) >= 30
 
 
 def test_padded_textures_have_a_wider_border():
     """The margin is part of the texture's border, so the corner keeps its size."""
     border = {padded: str(plain + GLOW) for padded, plain in PADDED.values()}
-    border.update({name: str(plain + GLOW) for name, plain in PLAIN_PADS.items()})
+    border.update({RAISED + name: str(size) for name, size in RAISED_BORDERS.items()})
     bad = [(path.name, texture, b) for path in layout_files() for tag, texture, b, _ in textures(path)
            if tag != 'param' and texture in border and b != border[texture]]
     assert bad == []
-    include = with_look(definitions()['MorePill'])
-    assert include.find('.//texture').get('border') == str(12 + GLOW)
 
 
 def test_padded_controls_have_no_plain_texture():

@@ -585,7 +585,7 @@ def settings_slots(page):
         cid = base + 20 + n
         grab = 'String.IsEqual(Window.Property(nc.hp.grab),{}.{})'.format(page, n)
         out.append('            <control type="button" id="{}">'.format(cid))
-        out.append('                <include>HomePagesRow</include>')
+        out.append('                <include content="HomePagesRow"><param name="id" value="{}"/></include>'.format(cid))
         out.append('                <top>{}</top>'.format(1 + n * 52))
         out.append('                <label>{:02d}   $VAR[HomePagesName_{}_{}]</label>'.format(n, page, n))
         out.append('                <label2>$VAR[HomePagesOpt_{}_{}]</label2>'.format(page, n))
@@ -632,7 +632,7 @@ def settings_header(page):
     order = base + 14 if page == 'tv' else None
     order_row = [] if not order else [
         '        <control type="button" id="{}">'.format(order),
-        '            <include>HomePagesRow</include>',
+        '            <include content="HomePagesRow"><param name="id" value="{}"/></include>'.format(order),
         '            <label>$LOCALIZE[31836]</label>',
         '            <label2>$VAR[TvOrderLabel]  ›</label2>',
         '            ' + action('onleft', str(CATEGORY[page])),
@@ -652,7 +652,7 @@ def settings_header(page):
             '    </variable>',
             '    <include name="HomePagesHeader{}">'.format(page.capitalize()),
             '        <control type="button" id="{}">'.format(source),
-            '            <include>HomePagesRow</include>',
+            '            <include content="HomePagesRow"><param name="id" value="{}"/></include>'.format(source),
             '            <label>$LOCALIZE[31002]</label>',
             '            <label2>$VAR[{}]  ›</label2>'.format(LABELS[page][0]),
             '            ' + action('onleft', str(CATEGORY[page])),
@@ -664,7 +664,7 @@ def settings_header(page):
             '            <height>72</height>',
             '            <visible>!String.IsEqual(Skin.String({}),off)</visible>'.format(nightcity.SPOTLIGHT_SOURCES[page][0]),
             '            <control type="button" id="{}">'.format(interval),
-            '                <include>HomePagesRow</include>',
+            '                <include content="HomePagesRow"><param name="id" value="{}"/></include>'.format(interval),
             '                <label>$LOCALIZE[31221]</label>',
             '                ' + action('onclick', 'SetProperty(nc.hp.slide,1)', slide),
             '                ' + action('onclick', 'ClearProperty(nc.hp.slide)', '!' + slide),

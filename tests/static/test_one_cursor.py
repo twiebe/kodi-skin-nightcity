@@ -7,15 +7,15 @@ dialog, false in that dialog itself, and false while the topmost one is a dialog
 (Kodi's busy dialog is modal). Kodi works out a texture's colordiffuse without the window it
 stands in, so the condition can't sit there. A control with a label takes its fill colour from
 the control's own colordiffuse, which knows its window and reaches every texture without a colour
-of its own: FocusFillColor or AccentFillColor turn to focus_dim or accent_dim, and the label to
-`text`. A control without a label fades while it has the focus (FocusDimFade); a fade would dim a
+of its own: RaisedColor lets a raised button's fill through at the same 30 %, FocusFillColor or
+AccentFillColor turn to focus_dim or accent_dim, and the label to `text`. A control without a label fades while it has the focus (FocusDimFade); a fade would dim a
 label with it."""
 import pytest
 
 from conftest import ROOT, parse, window_files
 from navigation import load
 
-FILL_VARS = {'$VAR[FocusFillColor]', '$VAR[AccentFillColor]', '$VAR[HomePagesFocusColor]', '$VAR[RecordFillColor]'}
+FILL_VARS = {'$VAR[FocusFillColor]', '$VAR[AccentFillColor]', '$VAR[HomePagesFocusColor]', '$VAR[RaisedColor]'}
 FOCUS = {'focus', 'accent'}
 FOCUS_TAGS = ('texturefocus', 'alttexturefocus', 'texturesliderbarfocus', 'textureslidernibfocus')
 LAYOUTS = ('itemlayout', 'focusedlayout')
@@ -37,7 +37,8 @@ def expression(name='FocusUnderDialog'):
 
 def variables():
     return {el.get('name'): [(v.get('condition'), v.text) for v in el.findall('value')]
-            for el in parse(ROOT / '1080i' / 'Variables.xml').iter('variable')}
+            for name in ('Variables.xml', 'Includes_Look.xml', 'Includes_Raised.xml')
+            for el in parse(ROOT / '1080i' / name).iter('variable')}
 
 
 def dialogs():
@@ -221,8 +222,8 @@ def test_no_texture_asks_for_the_dialog():
     ('FocusFillColor', 'focus_dim', 'focus'),
     ('AccentFillColor', 'accent_dim', 'accent'),
     ('FocusTextColor', 'text', 'focus_text'),
-    ('HomePagesFocusColor', 'focus_dim', 'focus'),
-    ('RecordFillColor', 'focus_dim', 'focus'),
+    ('HomePagesFocusColor', '4DFFFFFF', 'FFFFFFFF'),
+    ('RaisedColor', '4DFFFFFF', 'FFFFFFFF'),
 ])
 def test_dims_under_a_dialog_first(name, dim, full):
     values = variables()[name]

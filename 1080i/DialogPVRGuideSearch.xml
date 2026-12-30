@@ -28,105 +28,105 @@
                 <ondown>9002</ondown>
                 <control type="edit" id="9">
                     <width>1340</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="9"/></include>
                     <label>$LOCALIZE[19133]</label>
                 </control>
                 <control type="radiobutton" id="10">
                     <width>1340</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="10"/></include>
                     <label>$LOCALIZE[19134]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="radiobutton" id="11">
                     <width>1340</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="11"/></include>
                     <label>$LOCALIZE[19135]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="spincontrolex" id="18">
                     <width>1340</width>
-                    <include>SettingsSpinLook</include>
+                    <include content="SettingsSpinLook"><param name="id" value="18"/></include>
                     <label>$LOCALIZE[515]</label>
                 </control>
                 <control type="radiobutton" id="20">
                     <width>1340</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="20"/></include>
                     <label>$LOCALIZE[19132]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="spincontrolex" id="21">
                     <width>1340</width>
-                    <include>SettingsSpinLook</include>
+                    <include content="SettingsSpinLook"><param name="id" value="21"/></include>
                     <label>$LOCALIZE[19141]</label>
                 </control>
                 <control type="spincontrolex" id="23">
                     <width>1340</width>
-                    <include>SettingsSpinLook</include>
+                    <include content="SettingsSpinLook"><param name="id" value="23"/></include>
                     <label>$LOCALIZE[19148]</label>
                 </control>
                 <control type="edit" id="14">
                     <width>1340</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="14"/></include>
                     <label>$LOCALIZE[19128]</label>
                 </control>
                 <control type="edit" id="16">
                     <width>1340</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="16"/></include>
                     <label>$LOCALIZE[19126]</label>
                 </control>
                 <control type="edit" id="15">
                     <width>1340</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="15"/></include>
                     <label>$LOCALIZE[19129]</label>
                 </control>
                 <control type="edit" id="17">
                     <width>1340</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="17"/></include>
                     <label>$LOCALIZE[19127]</label>
                 </control>
                 <control type="spincontrolex" id="12">
                     <width>1340</width>
-                    <include>SettingsSpinLook</include>
+                    <include content="SettingsSpinLook"><param name="id" value="12"/></include>
                     <label>$LOCALIZE[19130]</label>
                 </control>
                 <control type="spincontrolex" id="13">
                     <width>1340</width>
-                    <include>SettingsSpinLook</include>
+                    <include content="SettingsSpinLook"><param name="id" value="13"/></include>
                     <label>$LOCALIZE[19131]</label>
                 </control>
                 <control type="radiobutton" id="30">
                     <width>1340</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="30"/></include>
                     <label>$LOCALIZE[19339]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="radiobutton" id="31">
                     <width>1340</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="31"/></include>
                     <label>$LOCALIZE[19340]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="radiobutton" id="19">
                     <width>1340</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="19"/></include>
                     <label>$LOCALIZE[19121]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="radiobutton" id="24">
                     <width>1340</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="24"/></include>
                     <label>$LOCALIZE[19124]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="radiobutton" id="27">
                     <width>1340</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="27"/></include>
                     <label>$LOCALIZE[19125]</label>
                     <onright>Action(Select)</onright>
                 </control>
                 <control type="radiobutton" id="22">
                     <width>1340</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="22"/></include>
                     <label>$LOCALIZE[19123]</label>
                     <onright>Action(Select)</onright>
                 </control>

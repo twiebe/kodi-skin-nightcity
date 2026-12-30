@@ -62,7 +62,7 @@ def _last_row_bottom(root):
     layout = next(f for f in lst.findall('focusedlayout') if f.get('condition') is None)
     rows = _number(lst, 'height') // int(layout.get('height'))
     glow = next(i for i in layout.iter('control') if i.get('type') == 'image'
-                and 'cut_btn_glow' in (i.findtext('texture') or ''))
+                and 'row_in' in (i.findtext('texture') or ''))
     trail_top = 0
     parents = _parents(layout)
     el = glow

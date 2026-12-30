@@ -25,19 +25,19 @@
                 <itemgap>-20</itemgap>
                 <control type="button" id="15">
                     <width>940</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="15"/></include>
                     <font>font_small</font>
                     <label>$LOCALIZE[21424]</label>
                 </control>
                 <control type="button" id="16">
                     <width>940</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="16"/></include>
                     <font>font_small</font>
                     <label></label>
                 </control>
                 <control type="edit" id="17">
                     <width>940</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="17"/></include>
                     <font>font_small</font>
                     <label></label>
                 </control>

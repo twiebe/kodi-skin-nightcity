@@ -97,32 +97,32 @@
                 <onleft condition="!Integer.IsGreater(Container(12).NumItems,0) + !Integer.IsGreater(Container(11).NumItems,0)">13</onleft>
                 <control type="button" id="26">
                     <width>380</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="26"/></include>
                     <label>$LOCALIZE[15019]</label>
                 </control>
                 <control type="button" id="27">
                     <width>380</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="27"/></include>
                     <label>$LOCALIZE[118]</label>
                 </control>
                 <control type="button" id="28">
                     <width>380</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="28"/></include>
                     <label>$LOCALIZE[117]</label>
                 </control>
                 <control type="radiobutton" id="25">
                     <width>380</width>
-                    <include>SettingsToggleLook</include>
+                    <include content="SettingsToggleLook"><param name="id" value="25"/></include>
                     <label>$LOCALIZE[19289]</label>
                 </control>
                 <control type="button" id="34">
                     <width>380</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="34"/></include>
                     <label>$VAR[PvrManagerOther]</label>
                 </control>
                 <control type="button" id="29">
                     <width>380</width>
-                    <include>SettingsRowLook</include>
+                    <include content="SettingsRowLook"><param name="id" value="29"/></include>
                     <label>$LOCALIZE[186]</label>
                 </control>
             </control>

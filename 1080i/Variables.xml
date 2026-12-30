@@ -251,13 +251,8 @@
         <value condition="$EXP[FocusUnderDialog]">text</value>
         <value>accent</value>
     </variable>
-    <!-- Skin settings: a grabbed slot is dark blue; the keys of the rows of the page categories
+    <!-- Skin settings: the keys of the rows of the page categories
          (ids 211 to 428, Music 1021 to 1032, Music videos 1321 to 1332) show under the description -->
-    <variable name="HomePagesFocusColor">
-        <value condition="$EXP[FocusUnderDialog]">focus_dim</value>
-        <value condition="!String.IsEmpty(Window.Property(nc.hp.grab))">state_text</value>
-        <value>focus</value>
-    </variable>
     <variable name="HomePagesHint">
         <value condition="!String.IsEmpty(Window.Property(nc.hp.grab))">$LOCALIZE[31261]</value>
         <value condition="[Integer.IsGreater(System.CurrentControlID,220) + Integer.IsLess(System.CurrentControlID,233)] | [Integer.IsGreater(System.CurrentControlID,320) + Integer.IsLess(System.CurrentControlID,333)] | [Integer.IsGreater(System.CurrentControlID,420) + Integer.IsLess(System.CurrentControlID,433)] | [Integer.IsGreater(System.CurrentControlID,1020) + Integer.IsLess(System.CurrentControlID,1033)] | [Integer.IsGreater(System.CurrentControlID,1320) + Integer.IsLess(System.CurrentControlID,1333)]">$LOCALIZE[31260]</value>
@@ -1653,11 +1648,6 @@
     <variable name="RecordTextColor">
         <value condition="PVR.IsRecordingPlayingChannel">accent2</value>
         <value>text</value>
-    </variable>
-    <variable name="RecordFillColor">
-        <value condition="$EXP[FocusUnderDialog]">focus_dim</value>
-        <value condition="PVR.IsRecordingPlayingChannel">accent2</value>
-        <value>focus</value>
     </variable>
     <!-- the programme's picture, else the channel's logo -->
     <variable name="PvrChannelImage">

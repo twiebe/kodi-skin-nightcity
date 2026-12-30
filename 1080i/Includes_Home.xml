@@ -627,7 +627,7 @@
         <param name="button"/>
         <param name="color"/>
         <definition>
-            <animation effect="fade" start="100" end="0" time="0" condition="Control.HasFocus($PARAM[button])">Conditional</animation>
+            <animation effect="fade" start="100" end="0" time="130" condition="Control.HasFocus($PARAM[button])">Conditional</animation>
             <include content="LookButtonOutline">
                 <param name="color" value="$PARAM[color]"/>
             </include>
@@ -637,7 +637,7 @@
         <param name="button"/>
         <param name="color"/>
         <definition>
-            <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
+            <animation effect="fade" start="100" end="0" time="130" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
             <include>LookButtonFillNoFocus</include>
         </definition>
     </include>
@@ -1113,6 +1113,7 @@
                 <textcolor>text</textcolor>
                 <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
                 <include content="LookButtonTextures">
+                    <param name="id" value="9750"/>
                     <param name="color" value="accent"/>
                 </include>
                 <onclick>NotifyAll(nightcity,search)</onclick>
@@ -2207,7 +2208,7 @@
             <width>580</width>
             <height>132</height>
             <label/>
-            <include>LookTileButtonTextures</include>
+            <include content="LookTileButtonTextures"><param name="id" value="1210"/></include>
             <include content="FocusDimFade"><param name="focused" value="Control.HasFocus(1210)"/></include>
             <!-- Kodi opens no window while a modal dialog is open -->
             <onclick>Dialog.Close(1170,true)</onclick>

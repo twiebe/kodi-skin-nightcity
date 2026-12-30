@@ -600,7 +600,7 @@
         <param name="visible" default="true"/>
         <definition>
             <control type="togglebutton" id="$PARAM[id]">
-                <include>SettingsCategoryLook</include>
+                <include content="SettingsCategoryLook"><param name="id" value="$PARAM[id]"/></include>
                 <visible>$PARAM[visible]</visible>
                 <label>$PARAM[label]</label>
                 <usealttexture>String.IsEqual(Window.Property(nc.hp.tab),$PARAM[tab])</usealttexture>
@@ -712,17 +712,18 @@
     <!-- A setting row: label left, value right, the focused row a cut fill (dark blue while grabbed),
          padded for its glow like SettingsRowLook -->
     <include name="HomePagesRow">
-        <width>1260</width>
-        <height>72</height>
-        <font>font_label</font>
-        <textoffsetx>30</textoffsetx>
-        <aligny>center</aligny>
-        <textcolor>text</textcolor>
-        <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
-        <disabledcolor>text_mute</disabledcolor>
-        <colordiffuse>$VAR[HomePagesFocusColor]</colordiffuse>
-        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
-        <texturenofocus/>
+        <param name="id"/>
+        <definition>
+            <width>1260</width>
+            <height>72</height>
+            <font>font_label</font>
+            <textoffsetx>30</textoffsetx>
+            <aligny>center</aligny>
+            <textcolor>text</textcolor>
+            <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
+            <disabledcolor>text_mute</disabledcolor>
+            <include content="LookGrabRowTextures"><param name="id" value="$PARAM[id]"/></include>
+        </definition>
     </include>
 
     <!-- A check box row: on while the skin setting is not set (e.g. nc.menu.hide.x) -->
@@ -736,7 +737,7 @@
         <definition>
             <control type="radiobutton" id="$PARAM[id]">
                 <width>1260</width>
-                <include>SettingsToggleLook</include>
+                <include content="SettingsToggleLook"><param name="id" value="$PARAM[id]"/></include>
                 <label>$PARAM[label]</label>
                 <selected>!Skin.HasSetting($PARAM[setting])</selected>
                 <onclick condition="$PARAM[changeable]">Skin.ToggleSetting($PARAM[setting])</onclick>
@@ -754,7 +755,7 @@
         <definition>
             <control type="radiobutton" id="$PARAM[id]">
                 <width>1260</width>
-                <include>SettingsToggleLook</include>
+                <include content="SettingsToggleLook"><param name="id" value="$PARAM[id]"/></include>
                 <label>$PARAM[label]</label>
                 <selected>Skin.HasSetting($PARAM[setting])</selected>
                 <onclick>Skin.ToggleSetting($PARAM[setting])</onclick>

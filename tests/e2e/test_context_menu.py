@@ -53,7 +53,8 @@ def bars(path):
     scale = w / 1920
 
     def near(c):
-        return all(abs(a - b) <= 6 for a, b in zip(c, FOCUS))
+        # the lit fill, brighter in the middle than at its rim: cyan, whatever its strength
+        return min(c[1:]) > 120 and min(c[1:]) - c[0] > 40
 
     rows = []
     for y in range(h):

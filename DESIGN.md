@@ -562,12 +562,20 @@ line (title and tags) fades out while the bubble shows. `tests/static/test_windo
 - The cursor glows: a soft cyan halo around the focused card, button, pill, row or tile. Kodi
   draws a control only inside its own rect, so a glowing button is 10 px larger on each side
   than it looks (padded textures, `tests/static/test_glow.py`).
+- **Buttons are raised, the focused one is lit.** Without the focus a button, a tile and the chosen
+  category of the settings are a flat dark plate whose fine edge catches light at the top (a
+  gradient on the plate looked too heavy); the focus fills it with light, brightest in the middle, and that light fades in (~130 ms, its halo ~200) and out
+  (~200 ms). Tags, cards and the rows of a list stay flat, so what has an edge can be pressed. A
+  settings row has no fade out: Kodi makes the rows anew with each category, and all of them would
+  light up. The textures are per colour scheme (`tools/make_button_textures.py`,
+  `Includes_Raised.xml`, `tests/static/test_raised_buttons.py`): a new scheme needs its set, its
+  condition in `RaisedSet` and a place in the exception for the default one.
 - One cursor on screen. While a modal dialog is open over a page, the page's focus dims to 30 %,
   so only the dialog's focus reads as the cursor; the rest of the page stays as it is. The dialog
   on top keeps its focus, and Kodi's busy spinner dims nothing. The dimmed focus keeps its label
   readable: the fill dims (`focus_dim`, `accent_dim`) and the label turns to `text`, at least
-  4.5:1 on it. A control with a label takes the fill from its own colour (`FocusFillColor`,
-  `AccentFillColor`, `FocusTextColor`), one without a label fades (`FocusDimFade`), both on
+  4.5:1 on it. A control with a label takes the fill from its own colour (`RaisedColor`,
+  `FocusFillColor`, `AccentFillColor`, `FocusTextColor`), one without a label fades (`FocusDimFade`), both on
   `FocusUnderDialog` (`tests/static/test_one_cursor.py`). Kodi gives no window to what a list
   draws in its rows, so the focus inside a list doesn't dim.
 - A button Kodi disables (the add-on dialog's Configure, Uninstall, Dependencies where the add-on

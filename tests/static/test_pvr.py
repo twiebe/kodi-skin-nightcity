@@ -155,8 +155,11 @@ def test_a_running_recording_shows():
     c, recording = controls('VideoOSD.xml'), 'PVR.IsRecordingPlayingChannel'
     row = [b.get('id') for b in c['600'].findall('control')]
     assert row[row.index('617') - 1:row.index('617') + 2] == ['602', '617', '604']
-    assert c['617'].findtext('textcolor') == '$VAR[RecordTextColor]' and c['617'].findtext('colordiffuse') == '$VAR[RecordFillColor]'
-    assert variable('RecordTextColor')[0] == variable('RecordFillColor')[1] == (recording, 'accent2')
+    assert c['617'].findtext('textcolor') == '$VAR[RecordTextColor]' and c['617'].findtext('usealttexture') == 'PVR.IsRecordingPlayingChannel'
+    assert c['617'].find('alttexturefocus').text == 'ui/look/defaults/record_in.apng'
+    # a togglebutton does its altclick while the alt texture shows
+    assert c['617'].findtext('altclick') == 'PVR.ToggleRecordPlayingChannel'
+    assert variable('RecordTextColor')[0] == (recording, 'accent2')
     assert c['654'].findtext('textcolor') == 'accent2'
     assert c['654'].findtext('visible') == LIVE + ' + ' + recording
 

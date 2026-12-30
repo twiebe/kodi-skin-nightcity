@@ -514,6 +514,8 @@
     <include name="LookListFocusButton">
         <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>
+        <alttexturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</alttexturefocus>
+        <alttexturenofocus border="22" colordiffuse="surface_alt">ui/cut_btn_fill_pad.png</alttexturenofocus>
     </include>
 
     <!-- The plate of the time bubble over the seek line, 260 x 50 px: no outline in this look -->
@@ -526,6 +528,28 @@
     </include>
 
     <!-- The fill behind the quick menu's icon in the top line while it has the focus -->
+    <include name="LookButtonAltPlate">
+        <alttexturefocus border="37" colordiffuse="border_dim">ui/pill_pad.png</alttexturefocus>
+        <alttexturenofocus border="37" colordiffuse="border_dim">ui/pill_pad.png</alttexturenofocus>
+    </include>
+    <include name="LookButtonAltRecord">
+        <alttexturefocus border="37" colordiffuse="accent2">ui/pill_halo.png</alttexturefocus>
+        <alttexturenofocus border="37" colordiffuse="border_dim">ui/pill_pad.png</alttexturenofocus>
+    </include>
+    <variable name="HomePagesFocusColor">
+        <value condition="$EXP[FocusUnderDialog]">focus_dim</value>
+        <value condition="!String.IsEmpty(Window.Property(nc.hp.grab))">state_text</value>
+        <value>focus</value>
+    </variable>
+    <include name="LookGrabRowTextures">
+        <colordiffuse>$VAR[HomePagesFocusColor]</colordiffuse>
+        <texturefocus border="22">ui/cut_btn_glow.png</texturefocus>
+        <texturenofocus/>
+    </include>
+    <include name="LookListFocusStill">
+        <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
+        <texturenofocus/>
+    </include>
     <include name="LookMenuIconFocus">
         <texture border="32" colordiffuse="accent">ui/pill_menu.png</texture>
     </include>
