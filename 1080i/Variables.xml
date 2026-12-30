@@ -534,14 +534,15 @@
     <variable name="MusicNextLine">
         <value condition="MusicPlayer.HasNext">[COLOR state_text]$LOCALIZE[31410][/COLOR]  $INFO[MusicPlayer.offset(1).Title]$INFO[MusicPlayer.offset(1).Artist,  ·  ]</value>
     </variable>
+    <!-- each as wide as its widest label (PlayPauseLabel) -->
     <variable name="MusicShuffleLabel">
         <value condition="Playlist.IsRandom">[COLOR state_text]●[/COLOR] $LOCALIZE[31411]</value>
-        <value>$LOCALIZE[31411]</value>
+        <value>[COLOR 00FFFFFF]● $LOCALIZE[31411][/COLOR][CR]$LOCALIZE[31411][CR][COLOR 00FFFFFF]● $LOCALIZE[31411][/COLOR]</value>
     </variable>
     <variable name="MusicRepeatLabel">
-        <value condition="Playlist.IsRepeat">[COLOR state_text]●[/COLOR] $LOCALIZE[31413]</value>
-        <value condition="Playlist.IsRepeatOne">[COLOR state_text]●[/COLOR] $LOCALIZE[31414]</value>
-        <value>$LOCALIZE[31412]</value>
+        <value condition="Playlist.IsRepeat">[COLOR 00FFFFFF]● $LOCALIZE[31413][/COLOR][CR][COLOR state_text]●[/COLOR] $LOCALIZE[31413][CR][COLOR 00FFFFFF]● $LOCALIZE[31414][/COLOR]</value>
+        <value condition="Playlist.IsRepeatOne">[COLOR 00FFFFFF]● $LOCALIZE[31413][/COLOR][CR][COLOR state_text]●[/COLOR] $LOCALIZE[31414][CR][COLOR 00FFFFFF]● $LOCALIZE[31414][/COLOR]</value>
+        <value>[COLOR 00FFFFFF]● $LOCALIZE[31413][/COLOR][CR]$LOCALIZE[31412][CR][COLOR 00FFFFFF]● $LOCALIZE[31414][/COLOR]</value>
     </variable>
     <!-- Focused row of list 50: dark text on the focus fill while the list has the focus -->
     <variable name="MusicRowFocusAccent">
@@ -1042,9 +1043,12 @@
         <value condition="VideoPlayer.Content(livetv)">$INFO[PVR.EpgEventFinishTime]</value>
         <value>$INFO[Player.FinishTime]</value>
     </variable>
+    <!-- A button whose label changes as it is pressed keeps the width of its widest label: Kodi
+         measures the longest line, so the other labels stand unseen, one line above and one below
+         the shown one, which keeps it in the middle. Never more: a button of 74 px draws three -->
     <variable name="PlayPauseLabel">
-        <value condition="Player.Paused">▶ $LOCALIZE[31043]</value>
-        <value>❚❚ $LOCALIZE[31051]</value>
+        <value condition="Player.Paused">[COLOR 00FFFFFF]❚❚ $LOCALIZE[31051][/COLOR][CR]▶ $LOCALIZE[31043][CR][COLOR 00FFFFFF]❚❚ $LOCALIZE[31051][/COLOR]</value>
+        <value>[COLOR 00FFFFFF]▶ $LOCALIZE[31043][/COLOR][CR]❚❚ $LOCALIZE[31051][CR][COLOR 00FFFFFF]▶ $LOCALIZE[31043][/COLOR]</value>
     </variable>
     <variable name="VolumeLabel">
         <value condition="Player.Muted">$LOCALIZE[31095]</value>
