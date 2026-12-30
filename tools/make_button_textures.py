@@ -65,9 +65,9 @@ def light(color, geometry):
 
 
 def plate(surface, color, geometry):
-    """The same shape without light: the scheme's surface_alt, flat, with a fine even edge."""
-    fill, line = shape(*geometry)[:2]
-    return mix(surface, mix(surface, color, .16), line[..., None]), fill * .96
+    """The same shape without light: the scheme's surface_alt, flat, with no edge."""
+    fill = shape(*geometry)[0]
+    return np.broadcast_to(surface, (*fill.shape, 3)), fill * .96
 
 
 # (strength of the fill, of its edge line and halo) per frame. The label changes its colour with
