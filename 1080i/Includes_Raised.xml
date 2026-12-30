@@ -110,7 +110,7 @@
     <include name="RaisedPillFill">
         <param name="scheme"/>
         <definition>
-            <texturenofocus border="22">ui/look/$PARAM[scheme]/pill_fill.png</texturenofocus>
+            <texturenofocus border="22">ui/look/$PARAM[scheme]/row_fill.png</texturenofocus>
         </definition>
     </include>
     <!-- as alt textures: a button that keeps the focus but looks as without it; one that records -->

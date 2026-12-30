@@ -981,7 +981,7 @@ def test_card_zoom_is_a_constant():
     grow, shrink = zooms[::2], zooms[1::2]
     assert len(zooms) == 4 and {(a.get('end'), a.get('time')) for a in grow} == {('LookCardFocusZoom', 'LookCardFocusTime')}
     assert {(a.get('start'), a.get('end'), a.get('time')) for a in shrink} == {('LookCardFocusZoom', '100', 'LookFocusOut')}
-    assert (look_constants()['LookCardFocusZoom'], look_constants()['LookCardFocusTime']) == ('106', '150')
+    assert (look_constants()['LookCardFocusZoom'], look_constants()['LookCardFocusTime']) == ('106', '100')
 
 
 def test_row_gap_is_a_constant():

@@ -69,23 +69,20 @@ def plate(surface, color, geometry):
     return mix(surface, mix(surface, color, .16), line[..., None]), fill * .96
 
 
-def ease(t):
-    return 1 - (1 - min(max(t, 0), 1)) ** 2
-
-
 # (strength of the fill, of its edge line and halo) per frame. The label changes its colour with
-# the focus at once, so the fill does most of its change at once too: dark text never stands on
-# a dim fill, nor light text on a bright one. The line and the halo carry the fade.
-FADE_IN = [(.8 + .2 * ease(i * FRAME / 130), ease((i + 1) * FRAME / 230)) for i in range(6)] + [(1, 1)]
-FADE_OUT = [(.25 * (1 - ease(i * FRAME / 170)), .9 * (1 - i * FRAME / 200) ** 1.5) for i in range(6)] + [(0, 0)]
+# the focus at once, so dark text never stands on a dim fill, nor light text on a bright one. Fill,
+# line and halo go out as one: on the way out all three drop to AFTERGLOW, the most that light text
+# can be read on in every scheme, and are gone in 130 ms. A line that stayed bright was an empty frame.
+AFTERGLOW = .36
+FADE_IN = [(.8, .6), (.93, .85), (1, 1)]
+FADE_OUT = [(AFTERGLOW * (1 - i / 4),) * 2 for i in range(4)] + [(0, 0)]
 
 
-def render(lit, base, fill, glow, halo=None):
-    """One picture: the light at the given strengths over the plate, or over nothing. The halo is
-    as strong as the edge line unless it is given."""
+def render(lit, base, fill, glow):
+    """One picture: the light at the given strengths over the plate, or over nothing."""
     rgb, shape_alpha, line, halo_alpha = lit
     under, under_alpha = base if base else (rgb, np.zeros_like(shape_alpha))
-    a = shape_alpha * fill + line * max(glow - fill, 0) + halo_alpha * (glow if halo is None else halo)
+    a = shape_alpha * fill + line * max(glow - fill, 0) + halo_alpha * glow
     out = a + under_alpha * (1 - a)
     mixed = (rgb * a[..., None] + under * (under_alpha * (1 - a))[..., None]) / np.maximum(out, 1e-4)[..., None]
     pixels = np.dstack([np.clip(mixed, 0, 255), np.clip(out, 0, 1) * 255]).round().astype('uint8')
@@ -136,15 +133,13 @@ def main():
         tag = Image.fromarray(np.dstack([rgb, alpha * 255]).round().astype('uint8'), 'RGBA')
         tag.crop((GLOW_PAD, GLOW_PAD, tag.width - GLOW_PAD, tag.height - GLOW_PAD)).save(out / 'tag_plate.png', optimize=True)
         # what glows on after the focus on a tile, over its plate
-        Image.fromarray(render(light(colors['focus'], TILE), None, .25, 1), 'RGBA').save(out / 'tile_glow.png', optimize=True)
+        Image.fromarray(render(light(colors['focus'], TILE), None, AFTERGLOW, AFTERGLOW), 'RGBA').save(out / 'tile_glow.png', optimize=True)
         base, lit = None, light(colors['focus'], BUTTON)
         save_animation([render(lit, base, *step) for step in FADE_OUT], out / 'row_out.apng')
         save_animation([render(lit, base, *step) for step in FADE_IN], out / 'row_in.apng')
         Image.fromarray(render(lit, base, 1, 1), 'RGBA').save(out / 'row_fill.png', optimize=True)
-        # the spotlight's pills on Home, layers Kodi fades itself: the fill without its halo, and what
-        # glows on after it
-        Image.fromarray(render(lit, base, 1, 1, 0), 'RGBA').save(out / 'pill_fill.png', optimize=True)
-        Image.fromarray(render(lit, base, .25, 1), 'RGBA').save(out / 'pill_glow.png', optimize=True)
+        # the same afterglow for a layer Kodi fades itself
+        Image.fromarray(render(lit, base, AFTERGLOW, AFTERGLOW), 'RGBA').save(out / 'pill_glow.png', optimize=True)
         # the record button while it records
         base, lit = plate(colors['surface_alt'], colors['focus'], BUTTON), light(colors['accent2'], BUTTON)
         save_animation([render(lit, base, *step) for step in FADE_IN], out / 'record_in.apng')

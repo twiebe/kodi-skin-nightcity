@@ -236,10 +236,10 @@
 
     <!-- how far a focused card grows and how long it takes -->
     <constant name="LookCardFocusZoom">106</constant>
-    <constant name="LookCardFocusTime">150</constant>
+    <constant name="LookCardFocusTime">100</constant>
     <!-- how long a card's glow fades in, and any list item's light out -->
-    <constant name="LookFocusIn">200</constant>
-    <constant name="LookFocusOut">200</constant>
+    <constant name="LookFocusIn">80</constant>
+    <constant name="LookFocusOut">120</constant>
     <!-- the space between the rows of a page of Home -->
     <constant name="LookRowGap">0</constant>
     <!-- The list of a row and the room around a card in it, for what a focused card draws past its
@@ -429,7 +429,7 @@
         <colordiffuse>$VAR[RaisedColor]</colordiffuse>
         <include content="RaisedSet"><param name="set" value="RaisedPillFill"/></include>
     </include>
-    <!-- its halo, under the fill and on for a moment after it -->
+    <!-- what glows on after it for a moment -->
     <include name="LookButtonGlowNoFocus">
         <colordiffuse>$VAR[RaisedColor]</colordiffuse>
         <include content="RaisedSet"><param name="set" value="RaisedPillGlow"/></include>

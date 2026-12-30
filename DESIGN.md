@@ -566,10 +566,11 @@ line (title and tags) fades out while the bubble shows. `tests/static/test_windo
   than it looks (padded textures, `tests/static/test_glow.py`).
 - **Buttons are raised, the focused one is lit.** Without the focus a button, a tile and the chosen
   category of the settings are a flat dark plate with a fine even edge (a gradient on the
-  plate looked too heavy); the focus fills it with light, brightest in the middle. Label and fill change over at once, the edge and the halo
-  fade in and out (~200 ms): a label halfway through a fade is hard to read. Tags, cards and the rows of a list stay flat, so what has an edge can be pressed. The same
-  goes for rows, tiles, the top menu and the frame and glow of cards: in 200 ms the light is in or out, wherever the
-  cursor moves. A list draws its focused layout until the fade is over, so that layout has three
+  plate looked too heavy); the focus fills it with light, brightest in the middle. The label changes over at once: halfway
+  through a fade it is hard to read. The light comes up in 80 ms and goes out in 120, fill, edge and
+  halo as one: an edge that outlasts its fill is an empty frame, and anything slower drags. Tags, cards and the rows of a list stay flat, so what has an edge can be pressed. The same
+  goes for rows, tiles, the top menu and the frame and glow of cards: the same times wherever the cursor
+  moves, a card shrinks back with its light. A list draws its focused layout until the fade is over, so that layout has three
   layers (`FocusRest`, `FocusGlow`, `FocusLit`). The context menu alone changes at once: Kodi takes
   its chosen entry when the fade ends. The textures are per colour scheme (`tools/make_button_textures.py`,
   `Includes_Raised.xml`, `tests/static/test_raised_buttons.py`): a new scheme needs its set, its

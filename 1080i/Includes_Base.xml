@@ -53,7 +53,7 @@
         <param name="list"/>
         <definition>
             <animation effect="fade" start="0" end="0" time="360" reversible="false">Focus</animation>
-            <animation effect="fade" start="90" end="0" time="LookFocusOut" reversible="false">Unfocus</animation>
+            <animation effect="fade" start="100" end="0" time="LookFocusOut" reversible="false">Unfocus</animation>
             <animation effect="fade" start="100" end="0" time="LookFocusOut" reversible="false" condition="!Player.HasVideo">Hidden</animation>
             <visible>Control.HasFocus($PARAM[list])</visible>
         </definition>
@@ -64,11 +64,12 @@
             <animation effect="fade" start="0" end="0" time="0" reversible="false" condition="Control.HasFocus($PARAM[list])">Unfocus</animation>
         </definition>
     </include>
-    <!-- Glow and frame of a focused card: they fade in as it grows, and out -->
+    <!-- Glow and frame of a focused card: they fade in as it grows, and go out with its size. The way
+         out starts lower, like the light of a button: a bright frame would stand there alone -->
     <include name="FocusCardFade">
         <animation effect="fade" start="0" end="100" time="LookFocusIn" reversible="false">Focus</animation>
-        <animation effect="fade" start="100" end="0" time="LookFocusOut" reversible="false">Unfocus</animation>
-        <animation effect="fade" start="100" end="0" time="LookFocusOut" reversible="false" condition="!Player.HasVideo">Hidden</animation>
+        <animation effect="fade" start="60" end="0" time="LookFocusOut" reversible="false">Unfocus</animation>
+        <animation effect="fade" start="60" end="0" time="LookFocusOut" reversible="false" condition="!Player.HasVideo">Hidden</animation>
     </include>
 
     <!-- Startup.xml: online once the startup script is done, but not before a second ahead of
@@ -1581,7 +1582,7 @@
                 </include>
                 <animation effect="fade" start="100" end="0" time="0" condition="$PARAM[active]">Conditional</animation>
                 <animation effect="fade" start="100" end="0" time="0" condition="Control.HasFocus($PARAM[button])">Conditional</animation>
-                <animation effect="fade" start="90" end="0" time="LookFocusOut" reversible="false" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
+                <animation effect="fade" start="100" end="0" time="LookFocusOut" reversible="false" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
                 <visible>$PARAM[visible]</visible>
             </control>
         </definition>
