@@ -237,6 +237,9 @@
     <!-- how far a focused card grows and how long it takes -->
     <constant name="LookCardFocusZoom">106</constant>
     <constant name="LookCardFocusTime">150</constant>
+    <!-- how long a card's glow fades in, and any list item's light out -->
+    <constant name="LookFocusIn">200</constant>
+    <constant name="LookFocusOut">200</constant>
     <!-- the space between the rows of a page of Home -->
     <constant name="LookRowGap">0</constant>
     <!-- The list of a row and the room around a card in it, for what a focused card draws past its
@@ -340,6 +343,7 @@
                 <height>$PARAM[glowheight]</height>
                 <texture border="40" colordiffuse="focus">ui/cut_glow.png</texture>
                 <visible>$PARAM[focused]</visible>
+                <include>FocusCardFade</include>
                 <!-- a card outside a list (RowLoadingCard): the page's focus, dimmed under a dialog -->
                 <include content="FocusDimFade"><param name="focused" value="$PARAM[dimfocus]"/></include>
             </control>
@@ -359,6 +363,7 @@
                 <height>$PARAM[height]</height>
                 <texture border="16" colordiffuse="focus">ui/cut.png</texture>
                 <visible>$PARAM[focused]</visible>
+                <include>FocusCardFade</include>
                 <include content="FocusDimFade"><param name="focused" value="$PARAM[dimfocus]"/></include>
             </control>
             <!-- the current one (the episode the page is about): the focus frame without the glow -->
@@ -438,12 +443,32 @@
         <include content="RaisedSet"><param name="set" value="RaisedButtonAltRecord"/></include>
     </include>
 
-    <!-- No fade out in a list: Kodi draws the row with its dark label until such an animation is over.
+    <!-- No fade out here: Kodi draws the row with its dark label until such an animation is over; the
+         glow under it fades (LookListGlow, FocusGlow in Includes_Base.xml).
          The focused row of a list: the fill as an image of the row, and as the textures of a row
          that is a button (its alt texture: the settings category that is shown) -->
     <include name="LookListFocus">
         <include content="RaisedSet"><param name="set" value="RaisedRow"/></include>
     </include>
+    <include name="LookListGlow">
+        <include content="RaisedSet"><param name="set" value="RaisedRowGlow"/></include>
+    </include>
+    <!-- The colour of a row's afterglow. Rows come up anew with each category, all of them with the
+         fade out of a focus they never had: they draw it only while the focus is among the rows, and
+         none of it comes up then -->
+    <variable name="NoColor">
+        <value>00FFFFFF</value>
+    </variable>
+    <variable name="RowRest">
+        <value condition="Window.IsActive(SkinSettings.xml) + !ControlGroup(9000).HasFocus()">FFFFFFFF</value>
+        <value condition="Window.IsActive(SettingsCategory.xml) + ControlGroup(5).HasFocus()">FFFFFFFF</value>
+        <value>00FFFFFF</value>
+    </variable>
+    <variable name="RailRest">
+        <value condition="Window.IsActive(SkinSettings.xml) + ControlGroup(9000).HasFocus()">FFFFFFFF</value>
+        <value condition="Window.IsActive(SettingsCategory.xml) + ControlGroup(3).HasFocus()">FFFFFFFF</value>
+        <value>00FFFFFF</value>
+    </variable>
     <!-- a programme of the guide: the plate of the buttons -->
     <include name="LookGuideCell">
         <include content="RaisedSet"><param name="set" value="RaisedImagePlate"/></include>
@@ -452,10 +477,11 @@
         <param name="id"/>
         <!-- RaisedCloneFade for a row Kodi clones under ids of its own -->
         <param name="fade" default="RaisedRowFade"/>
+        <param name="rest" default="$VAR[RowRest]"/>
         <definition>
             <include content="$PARAM[fade]"><param name="id" value="$PARAM[id]"/></include>
             <colordiffuse>$VAR[RaisedColor]</colordiffuse>
-            <include content="RaisedSet"><param name="set" value="RaisedRowButton"/></include>
+            <include content="RaisedSet"><param name="set" value="RaisedRowButton"/><param name="plate" value="$PARAM[rest]"/></include>
         </definition>
     </include>
     <!-- the fill at once, for a button Kodi clones that has an onfocus (the context menu's) -->
@@ -477,7 +503,7 @@
         <definition>
             <include content="RaisedRowFade"><param name="id" value="$PARAM[id]"/></include>
             <colordiffuse>$VAR[HomePagesFocusColor]</colordiffuse>
-            <include content="RaisedSet"><param name="set" value="RaisedRowButton"/></include>
+            <include content="RaisedSet"><param name="set" value="RaisedRowButton"/><param name="plate" value="$VAR[RowRest]"/></include>
         </definition>
     </include>
 
@@ -507,6 +533,9 @@
     </include>
     <include name="LookTileFocus">
         <include content="RaisedSet"><param name="set" value="RaisedTileFocus"/></include>
+    </include>
+    <include name="LookTileGlow">
+        <include content="RaisedSet"><param name="set" value="RaisedTileGlow"/></include>
     </include>
     <include name="LookTileButtonTextures">
         <param name="id"/>
@@ -611,13 +640,21 @@
         </definition>
     </include>
 
+    <!-- the afterglow of an entry in a layer of its own; its label only gives it its width -->
+    <include name="LookMenuGlow">
+        <textcolor>$VAR[NoColor]</textcolor>
+        <disabledcolor>$VAR[NoColor]</disabledcolor>
+        <include>LookButtonGlowNoFocus</include>
+    </include>
     <!-- An entry of the top menu: focused a filled accent button, the shown page a dark blue plate -->
     <include name="LookMenuTextures">
         <param name="id"/>
+        <!-- the colour of its afterglow; none in the menu, which has a layer for it (MenuGlow) -->
+        <param name="rest" default="$VAR[NoColor]"/>
         <definition>
             <include content="RaisedRowFade"><param name="id" value="$PARAM[id]"/></include>
             <colordiffuse>$VAR[RaisedColor]</colordiffuse>
-            <include content="RaisedSet"><param name="set" value="RaisedRowButton"/></include>
+            <include content="RaisedSet"><param name="set" value="RaisedRowButton"/><param name="plate" value="$PARAM[rest]"/></include>
         </definition>
     </include>
 

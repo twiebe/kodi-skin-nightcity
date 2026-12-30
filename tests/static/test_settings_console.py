@@ -4,7 +4,7 @@ an event log window."""
 import re
 
 from conftest import ROOT, parse
-from navigation import load
+from navigation import lit, load
 
 # Kodi 21.3 system/settings/settings.xml: window -> [(category id, label id)] of the categories a
 # user can see (no internal level 4, no visible false), in Kodi's order
@@ -106,7 +106,7 @@ def test_system_page_tiles_fit_the_row():
         lay = layouts[0]
         assert 5 * int(lay.get('width')) <= width, tag
         # the tiles 10 px in: the list reaches past them for the glow (test_glow.py)
-        inset = lay.findall('control')
+        inset = lit(lay).findall('control')
         assert len(inset) == 1 and inset[0].findtext('left') == '10', tag
         calls = inset[0].findall('include')
         assert [c.get('content') for c in calls] == ['SystemTile'], tag

@@ -179,7 +179,7 @@ def test_dimmed_label_stays_readable(skin, request):
             continue
         # a pill that shows another one's focus never has it: its label is in its textcolor
         color = control.findtext('textcolor' if mirrors(control) else 'focusedcolor')
-        if color == '00FFFFFF':
+        if color in ('00FFFFFF', '$VAR[NoColor]'):
             continue  # the halo of a spotlight pill: its label only gives it its width
         if faded(control) or not readable(color, names):
             bad.append((name, control.get('type'), control.get('id'), color))

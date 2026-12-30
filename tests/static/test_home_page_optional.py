@@ -108,7 +108,7 @@ def test_gaps_stay_even_without_home():
     """One gap between two tabs, never two: the leading gaps, then tab, gap, tab ... and the
     trailing one."""
     items = [(i.get('content'), {p.get('name'): p.get('value') for p in i.findall('param')})
-             for i in main_menu().find('control').findall('include') if i.get('content') in ('MenuButton', 'TabGap')]
+             for i in main_menu().find("control[@id='9100']").findall('include') if i.get('content') in ('MenuButton', 'TabGap')]
     for skin, shown in states():
         seq = ['gap' if kind == 'TabGap' else 'tab' for kind, p in items if holds(p.get('visible'), skin)]
         inner = ''.join('g' if s == 'gap' else 't' for s in seq).strip('g')

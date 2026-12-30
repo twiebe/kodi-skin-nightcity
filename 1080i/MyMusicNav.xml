@@ -71,7 +71,45 @@
                 </control>
             </itemlayout>
             <focusedlayout width="1240" height="56">
-                <!-- the item 10 px in: its glow reaches past it -->
+                <control type="group">
+                    <include content="FocusRest"><param name="list" value="50"/></include>
+                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <control type="label">
+                            <left>20</left>
+                            <width>40</width>
+                            <height>56</height>
+                            <aligny>center</aligny>
+                            <font>font_label</font>
+                            <textcolor>state_text</textcolor>
+                            <selectedcolor>state_text</selectedcolor>
+                            <label>$VAR[MusicNavMark]</label>
+                        </control>
+                        <control type="label">
+                            <left>76</left>
+                            <width>708</width>
+                            <height>56</height>
+                            <aligny>center</aligny>
+                            <font>font_label</font>
+                            <textcolor>text_dim</textcolor>
+                            <selectedcolor>text_dim</selectedcolor>
+                            <label>$VAR[MusicTrackTitle]</label>
+                        </control>
+                        <control type="label">
+                            <left>800</left>
+                            <width>420</width>
+                            <height>56</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>text_mute</textcolor>
+                            <selectedcolor>text_mute</selectedcolor>
+                            <label>$VAR[MusicNavRight]</label>
+                        </control>
+                    </control>
+                </control>
                 <control type="group">
                     <left>10</left>
                     <top>10</top>
@@ -80,40 +118,56 @@
                         <top>-10</top>
                         <width>1260</width>
                         <height>76</height>
-                        <include>LookListFocus</include>
-                        <visible>Control.HasFocus(50)</visible>
+                        <include>LookListGlow</include>
+                        <include content="FocusGlow"><param name="list" value="50"/></include>
                     </control>
-                    <control type="label">
-                        <left>20</left>
-                        <width>40</width>
-                        <height>56</height>
-                        <aligny>center</aligny>
-                        <font>font_label</font>
-                        <textcolor>$VAR[MusicRowFocusAccent]</textcolor>
-                        <selectedcolor>$VAR[MusicRowFocusAccent]</selectedcolor>
-                        <label>$VAR[MusicNavMark]</label>
-                    </control>
-                    <control type="label">
-                        <left>76</left>
-                        <width>708</width>
-                        <height>56</height>
-                        <aligny>center</aligny>
-                        <font>font_label</font>
-                        <textcolor>$VAR[LibraryFocusColor]</textcolor>
-                        <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
-                        <scroll>Control.HasFocus(50)</scroll>
-                        <label>$VAR[MusicTrackTitle]</label>
-                    </control>
-                    <control type="label">
-                        <left>800</left>
-                        <width>420</width>
-                        <height>56</height>
-                        <align>right</align>
-                        <aligny>center</aligny>
-                        <font>font_small</font>
-                        <textcolor>$VAR[LibraryFocusColor]</textcolor>
-                        <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
-                        <label>$VAR[MusicNavRight]</label>
+                </control>
+                <control type="group">
+                    <include content="FocusLit"><param name="list" value="50"/></include>
+                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <control type="image">
+                            <left>-10</left>
+                            <top>-10</top>
+                            <width>1260</width>
+                            <height>76</height>
+                            <include>LookListFocus</include>
+                            <visible>Control.HasFocus(50)</visible>
+                        </control>
+                        <control type="label">
+                            <left>20</left>
+                            <width>40</width>
+                            <height>56</height>
+                            <aligny>center</aligny>
+                            <font>font_label</font>
+                            <textcolor>$VAR[MusicRowFocusAccent]</textcolor>
+                            <selectedcolor>$VAR[MusicRowFocusAccent]</selectedcolor>
+                            <label>$VAR[MusicNavMark]</label>
+                        </control>
+                        <control type="label">
+                            <left>76</left>
+                            <width>708</width>
+                            <height>56</height>
+                            <aligny>center</aligny>
+                            <font>font_label</font>
+                            <textcolor>$VAR[LibraryFocusColor]</textcolor>
+                            <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
+                            <scroll>Control.HasFocus(50)</scroll>
+                            <label>$VAR[MusicTrackTitle]</label>
+                        </control>
+                        <control type="label">
+                            <left>800</left>
+                            <width>420</width>
+                            <height>56</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>$VAR[LibraryFocusColor]</textcolor>
+                            <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
+                            <label>$VAR[MusicNavRight]</label>
+                        </control>
                     </control>
                 </control>
             </focusedlayout>

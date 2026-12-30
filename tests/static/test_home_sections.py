@@ -84,7 +84,7 @@ def test_every_section_builds_in_any_slot(page, key, opt):
     found = rows(page, skin)
     assert found[5][0] == base + '06' and found[5][1], (page, key, opt)
     window = load('Home.xml', skin)
-    ids = [c.get('id') for c in window.iter('control') if c.get('id') not in (None, '0')]
+    ids = [c.get('id') for c in window.iter('control') if c.get('id') not in (None, '', '0')]
     assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
 
 

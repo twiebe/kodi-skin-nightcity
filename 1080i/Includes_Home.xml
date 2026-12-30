@@ -192,6 +192,7 @@
                     <include>LookMenuIconFocus</include>
                     <include content="FocusDimFade"><param name="focused" value="true"/></include>
                     <visible>Control.HasFocus(9109)</visible>
+                    <animation effect="fade" start="100" end="0" time="LookFocusOut" reversible="false" condition="!Player.HasVideo">Hidden</animation>
                 </control>
                 <!-- the icon is the radio texture: a button has no room for an icon -->
                 <control type="radiobutton" id="9109">
@@ -1341,6 +1342,107 @@
     </include>
 
     <include name="MainMenu">
+        <!-- under the menu: the same entries without a task, each only the light it leaves when the
+             focus moves on. Not the texture of the entry itself: Kodi gives a toggle button that
+             came up as the shown page a wrong width once another page is shown -->
+        <control type="grouplist">
+            <left>LookMenuLeft</left>
+            <top>12</top>
+            <width>LookMenuWidth</width>
+            <height>64</height>
+            <orientation>horizontal</orientation>
+            <itemgap>-20</itemgap>
+            <include>LookMenuAlign</include>
+            <include>QuickMenuFade</include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+            </include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+            </include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+            </include>
+            <include content="MenuGlow">
+                <param name="button" value="9101"/>
+                <param name="label" value="$LOCALIZE[31006]"/>
+                <param name="active" value="String.IsEmpty(Window(Home).Property(nc.page)) | String.IsEqual(Window(Home).Property(nc.page),home)"/>
+                <param name="visible" value="$EXP[PageShownHome]"/>
+            </include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+                <param name="visible" value="$EXP[PageShownMovies] + $EXP[PageShownHome]"/>
+            </include>
+            <include content="MenuGlow">
+                <param name="button" value="9102"/>
+                <param name="label" value="$LOCALIZE[31030]"/>
+                <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),movies)"/>
+                <param name="visible" value="!Skin.HasSetting(nc.menu.hide.movies)"/>
+            </include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+                <param name="visible" value="$EXP[PageShownShows] + [$EXP[PageShownHome] | $EXP[PageShownMovies]]"/>
+            </include>
+            <include content="MenuGlow">
+                <param name="button" value="9103"/>
+                <param name="label" value="$LOCALIZE[31031]"/>
+                <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),shows)"/>
+                <param name="visible" value="!Skin.HasSetting(nc.menu.hide.shows)"/>
+            </include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+                <param name="visible" value="$EXP[PageShownMusic] + [$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows]]"/>
+            </include>
+            <include content="MenuGlow">
+                <param name="button" value="9107"/>
+                <param name="label" value="$LOCALIZE[31405]"/>
+                <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),music)"/>
+                <param name="visible" value="!Skin.HasSetting(nc.menu.hide.music) + Library.HasContent(music)"/>
+            </include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+                <param name="visible" value="$EXP[PageShownMusicVideos] + [$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic]]"/>
+            </include>
+            <include content="MenuGlow">
+                <param name="button" value="9120"/>
+                <param name="label" value="$LOCALIZE[31482]"/>
+                <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),musicvideos)"/>
+                <param name="visible" value="$EXP[PageShownMusicVideos]"/>
+            </include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+                <param name="visible" value="$EXP[PageShownTv] + [$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownMusicVideos]]"/>
+            </include>
+            <include content="MenuGlow">
+                <param name="button" value="9130"/>
+                <param name="label" value="$LOCALIZE[19020]"/>
+                <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),tv)"/>
+                <param name="visible" value="$EXP[PageShownTv]"/>
+            </include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+                <param name="visible" value="$EXP[PageShownSearch] + [$EXP[PageShownHome] | $EXP[PageShownMovies] | $EXP[PageShownShows] | $EXP[PageShownMusic] | $EXP[PageShownMusicVideos] | $EXP[PageShownTv]]"/>
+            </include>
+            <include content="MenuGlow">
+                <param name="button" value="9104"/>
+                <param name="label" value="$LOCALIZE[31032]"/>
+                <param name="active" value="String.IsEqual(Window(Home).Property(nc.page),search)"/>
+                <param name="visible" value="!Skin.HasSetting(nc.menu.hide.search)"/>
+            </include>
+            <include content="TabGap">
+                <param name="width" value="44"/>
+                <param name="height" value="64"/>
+            </include>
+        </control>
         <control type="grouplist" id="9100">
             <left>LookMenuLeft</left>
             <top>12</top>
@@ -2091,21 +2193,48 @@
                     </control>
                 </itemlayout>
                 <focusedlayout width="360" height="210">
-                    <!-- the item 10 px in: its glow reaches past it -->
                     <control type="group">
-                        <left>10</left>
-                        <top>10</top>
-                        <include content="SystemTile">
-                            <param name="width" value="360"/>
-                            <param name="focused" value="true"/>
-                            <param name="tilewidth" value="336"/>
-                            <param name="glowwidth" value="356"/>
-                            <param name="textwidth" value="290"/>
-                            <param name="subwidth" value="296"/>
-                            <param name="numcolor" value="$VAR[SystemTileNumColor]"/>
-                            <param name="color" value="$VAR[SystemTileColor]"/>
-                            <param name="subcolor" value="$VAR[SystemTileSubColor]"/>
-                        </include>
+                        <include content="FocusRest"><param name="list" value="9601"/></include>
+                        <!-- the item 10 px in: its glow reaches past it -->
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <include content="SystemTile">
+                                <param name="width" value="360"/>
+                                <param name="focused" value="false"/>
+                                <param name="tilewidth" value="336"/>
+                                <param name="glowwidth" value="356"/>
+                                <param name="textwidth" value="290"/>
+                                <param name="subwidth" value="296"/>
+                            </include>
+                        </control>
+                    </control>
+                    <control type="image">
+                        <left>24</left>
+                        <top>20</top>
+                        <width>356</width>
+                        <height>190</height>
+                        <include>LookTileGlow</include>
+                        <include content="FocusGlow"><param name="list" value="9601"/></include>
+                    </control>
+                    <control type="group">
+                        <include content="FocusLit"><param name="list" value="9601"/></include>
+                        <!-- the item 10 px in: its glow reaches past it -->
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <include content="SystemTile">
+                                <param name="width" value="360"/>
+                                <param name="focused" value="true"/>
+                                <param name="tilewidth" value="336"/>
+                                <param name="glowwidth" value="356"/>
+                                <param name="textwidth" value="290"/>
+                                <param name="subwidth" value="296"/>
+                                <param name="numcolor" value="$VAR[SystemTileNumColor]"/>
+                                <param name="color" value="$VAR[SystemTileColor]"/>
+                                <param name="subcolor" value="$VAR[SystemTileSubColor]"/>
+                            </include>
+                        </control>
                     </control>
                 </focusedlayout>
                 <!-- no visible conditions before the last item: Kodi clicks a static list by position -->
@@ -2352,13 +2481,36 @@
                 </control>
             </itemlayout>
             <focusedlayout width="192" height="146">
-                <!-- the item 10 px in: its glow reaches past it -->
                 <control type="group">
-                    <left>10</left>
-                    <top>10</top>
-                    <include content="QuickTile">
-                        <param name="list" value="1220"/>
-                    </include>
+                    <include content="FocusRest"><param name="list" value="1220"/></include>
+                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <include content="QuickTile">
+                            <param name="list" value="1220"/>
+                            <param name="focused" value="false"/>
+                        </include>
+                    </control>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>198</width>
+                    <height>152</height>
+                    <include>LookTileGlow</include>
+                    <include content="FocusGlow"><param name="list" value="1220"/></include>
+                </control>
+                <control type="group">
+                    <include content="FocusLit"><param name="list" value="1220"/></include>
+                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <include content="QuickTile">
+                            <param name="list" value="1220"/>
+                        </include>
+                    </control>
                 </control>
             </focusedlayout>
             <content>
@@ -2437,11 +2589,33 @@
                 </control>
             </itemlayout>
             <focusedlayout width="192" height="72">
-                <!-- the item 10 px in: its glow reaches past it -->
                 <control type="group">
-                    <left>10</left>
-                    <top>10</top>
-                    <include content="QuickLink"/>
+                    <include content="FocusRest"><param name="list" value="1230"/></include>
+                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <include content="QuickLink">
+                            <param name="focused" value="false"/>
+                        </include>
+                    </control>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>198</width>
+                    <height>92</height>
+                    <include>LookTileGlow</include>
+                    <include content="FocusGlow"><param name="list" value="1230"/></include>
+                </control>
+                <control type="group">
+                    <include content="FocusLit"><param name="list" value="1230"/></include>
+                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <left>10</left>
+                        <top>10</top>
+                        <include content="QuickLink"/>
+                    </control>
                 </control>
             </focusedlayout>
             <content>

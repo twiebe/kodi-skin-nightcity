@@ -319,6 +319,8 @@
     <!-- how far a focused card grows and how long it takes -->
     <constant name="LookCardFocusZoom">108</constant>
     <constant name="LookCardFocusTime">120</constant>
+    <constant name="LookFocusIn">200</constant>
+    <constant name="LookFocusOut">200</constant>
     <!-- the space between the rows of a page of Home -->
     <constant name="LookRowGap">0</constant>
     <!-- The list of a row and the room around a card in it, for what a focused card draws past its
@@ -511,6 +513,21 @@
     <include name="LookListFocus">
         <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
     </include>
+    <include name="LookListGlow">
+        <texture/>
+    </include>
+    <include name="LookTileGlow">
+        <texture/>
+    </include>
+    <variable name="NoColor">
+        <value>00FFFFFF</value>
+    </variable>
+    <variable name="RowRest">
+        <value>00FFFFFF</value>
+    </variable>
+    <variable name="RailRest">
+        <value>00FFFFFF</value>
+    </variable>
     <include name="LookGuideCell">
         <texture border="22" colordiffuse="surface_alt">ui/cut_btn_glow.png</texture>
     </include>
@@ -637,6 +654,11 @@
 
     <!-- An entry of the top menu, 64 px high with a 44 px pill: the shown page white, with the focus
          the accent. The focus shows its page at once, so every other entry stays plain text. -->
+    <include name="LookMenuGlow">
+        <textcolor>$VAR[NoColor]</textcolor>
+        <disabledcolor>$VAR[NoColor]</disabledcolor>
+        <texturenofocus/>
+    </include>
     <include name="LookMenuTextures">
         <texturefocus border="32" colordiffuse="accent">ui/pill_menu.png</texturefocus>
         <texturenofocus/>

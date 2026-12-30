@@ -48,23 +48,45 @@
             </itemlayout>
             <focusedlayout width="1368" height="60" condition="[Container.Content(movies) | Container.Content(tvshows)] + $EXP[LibraryLayoutReady]">
                 <control type="group">
-                    <top>-14</top>
+                    <include content="FocusRest"><param name="list" value="50"/></include>
+                    <control type="group">
+                        <top>-14</top>
+                        <include content="LibraryRow">
+                            <param name="color" value="text_dim"/>
+                            <param name="mute" value="text_mute"/>
+                            <param name="mark" value="state_text"/>
+                        </include>
+                    </control>
+                </control>
                     <control type="image">
                         <left>14</left>
                         <top>14</top>
                         <width>1340</width>
                         <height>76</height>
-                        <include>LookListFocus</include>
-                        <visible>Control.HasFocus(50)</visible>
+                        <include>LookListGlow</include>
+                        <include content="FocusGlow"><param name="list" value="50"/></include>
                     </control>
-                    <include content="LibraryRow">
-                        <param name="color" value="$VAR[LibraryFocusColor]"/>
-                        <param name="mute" value="$VAR[LibraryFocusColor]"/>
-                        <param name="mark" value="$VAR[LibraryFocusColor]"/>
-                        <param name="tag" value="$VAR[LibraryRowTag]"/>
-                        <param name="tagtext" value="$VAR[LibraryRowTagText]"/>
-                        <param name="scroll" value="Control.HasFocus(50)"/>
-                    </include>
+                <control type="group">
+                    <include content="FocusLit"><param name="list" value="50"/></include>
+                    <control type="group">
+                        <top>-14</top>
+                        <control type="image">
+                            <left>14</left>
+                            <top>14</top>
+                            <width>1340</width>
+                            <height>76</height>
+                            <include>LookListFocus</include>
+                            <visible>Control.HasFocus(50)</visible>
+                        </control>
+                        <include content="LibraryRow">
+                            <param name="color" value="$VAR[LibraryFocusColor]"/>
+                            <param name="mute" value="$VAR[LibraryFocusColor]"/>
+                            <param name="mark" value="$VAR[LibraryFocusColor]"/>
+                            <param name="tag" value="$VAR[LibraryRowTag]"/>
+                            <param name="tagtext" value="$VAR[LibraryRowTagText]"/>
+                            <param name="scroll" value="Control.HasFocus(50)"/>
+                        </include>
+                    </control>
                 </control>
             </focusedlayout>
             <itemlayout width="1310" height="56">
@@ -106,49 +128,103 @@
                 </control>
             </itemlayout>
             <focusedlayout width="1310" height="56">
-                <!-- the item 10 px in: its glow reaches past it -->
+                <control type="group">
+                    <include content="FocusRest"><param name="list" value="50"/></include>
+                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <left>80</left>
+                        <top>10</top>
+                        <control type="label">
+                            <left>20</left>
+                            <width>40</width>
+                            <height>56</height>
+                            <aligny>center</aligny>
+                            <font>font_label</font>
+                            <textcolor>state_text</textcolor>
+                            <selectedcolor>state_text</selectedcolor>
+                            <label>$VAR[LibraryMark]</label>
+                        </control>
+                        <control type="label">
+                            <left>64</left>
+                            <width>880</width>
+                            <height>56</height>
+                            <aligny>center</aligny>
+                            <font>font_label</font>
+                            <textcolor>text_dim</textcolor>
+                            <selectedcolor>text_dim</selectedcolor>
+                            <label>$VAR[VideoNavLabel]</label>
+                        </control>
+                        <control type="label">
+                            <left>960</left>
+                            <width>260</width>
+                            <height>56</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>text_mute</textcolor>
+                            <selectedcolor>text_mute</selectedcolor>
+                            <label>$VAR[LibraryRight]</label>
+                        </control>
+                    </control>
+                </control>
                 <control type="group">
                     <left>80</left>
-                    <top>10</top>
+                    <top>80</top>
                     <control type="image">
                         <left>-10</left>
                         <top>-10</top>
                         <width>1260</width>
                         <height>76</height>
-                        <include>LookListFocus</include>
-                        <visible>Control.HasFocus(50)</visible>
+                        <include>LookListGlow</include>
+                        <include content="FocusGlow"><param name="list" value="50"/></include>
                     </control>
-                    <control type="label">
-                        <left>20</left>
-                        <width>40</width>
-                        <height>56</height>
-                        <aligny>center</aligny>
-                        <font>font_label</font>
-                        <textcolor>$VAR[LibraryFocusColor]</textcolor>
-                        <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
-                        <label>$VAR[LibraryMark]</label>
-                    </control>
-                    <control type="label">
-                        <left>64</left>
-                        <width>880</width>
-                        <height>56</height>
-                        <aligny>center</aligny>
-                        <font>font_label</font>
-                        <textcolor>$VAR[LibraryFocusColor]</textcolor>
-                        <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
-                        <scroll>Control.HasFocus(50)</scroll>
-                        <label>$VAR[VideoNavLabel]</label>
-                    </control>
-                    <control type="label">
-                        <left>960</left>
-                        <width>260</width>
-                        <height>56</height>
-                        <align>right</align>
-                        <aligny>center</aligny>
-                        <font>font_small</font>
-                        <textcolor>$VAR[LibraryFocusColor]</textcolor>
-                        <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
-                        <label>$VAR[LibraryRight]</label>
+                </control>
+                <control type="group">
+                    <include content="FocusLit"><param name="list" value="50"/></include>
+                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <left>80</left>
+                        <top>10</top>
+                        <control type="image">
+                            <left>-10</left>
+                            <top>-10</top>
+                            <width>1260</width>
+                            <height>76</height>
+                            <include>LookListFocus</include>
+                            <visible>Control.HasFocus(50)</visible>
+                        </control>
+                        <control type="label">
+                            <left>20</left>
+                            <width>40</width>
+                            <height>56</height>
+                            <aligny>center</aligny>
+                            <font>font_label</font>
+                            <textcolor>$VAR[LibraryFocusColor]</textcolor>
+                            <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
+                            <label>$VAR[LibraryMark]</label>
+                        </control>
+                        <control type="label">
+                            <left>64</left>
+                            <width>880</width>
+                            <height>56</height>
+                            <aligny>center</aligny>
+                            <font>font_label</font>
+                            <textcolor>$VAR[LibraryFocusColor]</textcolor>
+                            <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
+                            <scroll>Control.HasFocus(50)</scroll>
+                            <label>$VAR[VideoNavLabel]</label>
+                        </control>
+                        <control type="label">
+                            <left>960</left>
+                            <width>260</width>
+                            <height>56</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>$VAR[LibraryFocusColor]</textcolor>
+                            <selectedcolor>$VAR[LibraryFocusColor]</selectedcolor>
+                            <label>$VAR[LibraryRight]</label>
+                        </control>
                     </control>
                 </control>
             </focusedlayout>

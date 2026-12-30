@@ -142,7 +142,8 @@ def test_fading_blocks_are_not_inside_the_page(page):
 def home_and_settings_animations():
     for name in ('Home.xml',) + SETTINGS_WINDOWS:
         for c, ancestors in walk(load(name).find('controls')):
-            if entrance(c):
+            # the light a list item or a menu entry leaves is no page fade
+            if entrance(c) or animations(c, 'Unfocus') or c.findtext('disabledcolor') == '$VAR[NoColor]':
                 continue
             for kind in ('Visible', 'Hidden', 'WindowOpen', 'WindowClose'):
                 for anim in animations(c, kind):

@@ -290,16 +290,36 @@
                             </control>
                         </itemlayout>
                         <focusedlayout width="920" height="60">
-                            <!-- the item 10 px in: its glow reaches past it -->
                             <control type="group">
-                                <left>10</left>
-                                <top>10</top>
-                                <include content="MusicTrackRow">
-                                    <param name="focused" value="Control.HasFocus(5050)"/>
-                                    <param name="accent" value="$VAR[MusicRowFocusAccent]"/>
-                                    <param name="text" value="$VAR[MusicRowFocusText]"/>
-                                    <param name="mute" value="$VAR[MusicRowFocusMute]"/>
-                                </include>
+                                <include content="FocusRest"><param name="list" value="5050"/></include>
+                                <!-- the item 10 px in: its glow reaches past it -->
+                                <control type="group">
+                                    <left>10</left>
+                                    <top>10</top>
+                                    <include content="MusicTrackRow"/>
+                                </control>
+                            </control>
+                            <control type="image">
+                                <left>24</left>
+                                <top>0</top>
+                                <width>916</width>
+                                <height>76</height>
+                                <include>LookListGlow</include>
+                                <include content="FocusGlow"><param name="list" value="5050"/></include>
+                            </control>
+                            <control type="group">
+                                <include content="FocusLit"><param name="list" value="5050"/></include>
+                                <!-- the item 10 px in: its glow reaches past it -->
+                                <control type="group">
+                                    <left>10</left>
+                                    <top>10</top>
+                                    <include content="MusicTrackRow">
+                                        <param name="focused" value="Control.HasFocus(5050)"/>
+                                        <param name="accent" value="$VAR[MusicRowFocusAccent]"/>
+                                        <param name="text" value="$VAR[MusicRowFocusText]"/>
+                                        <param name="mute" value="$VAR[MusicRowFocusMute]"/>
+                                    </include>
+                                </control>
                             </control>
                         </focusedlayout>
                     </control>

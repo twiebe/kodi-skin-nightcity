@@ -240,99 +240,164 @@
                 </itemlayout>
                 <focusedlayout width="$PARAM[rowwidth]" height="52">
                     <control type="group">
+                        <include content="FocusRest"><param name="list" value="$PARAM[id]"/></include>
+                        <control type="group">
+                            <left>$PARAM[inset]</left>
+                            <top>$PARAM[inset]</top>
+                            <control type="label">
+                                <left>20</left>
+                                <width>$PARAM[rowwidth]</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>$PARAM[font]</font>
+                                <textcolor>text_dim</textcolor>
+                                <selectedcolor>text_dim</selectedcolor>
+                                <label>$PARAM[label]</label>
+                                <visible>!ListItem.IsSelected</visible>
+                            </control>
+                            <!-- the current value: a dark blue bar before the text, which stays in place, and the text in state_text -->
+                            <control type="image">
+                                <left>6</left>
+                                <top>12</top>
+                                <width>3</width>
+                                <height>28</height>
+                                <texture colordiffuse="state">ui/white.png</texture>
+                                <visible>ListItem.IsSelected</visible>
+                            </control>
+                            <!-- the current value: state_text -->
+                            <control type="label">
+                                <left>20</left>
+                                <width>$PARAM[rowwidth]</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>$PARAM[font]</font>
+                                <textcolor>state_text</textcolor>
+                                <selectedcolor>state_text</selectedcolor>
+                                <label>$PARAM[label]</label>
+                                <visible>ListItem.IsSelected</visible>
+                            </control>
+                            <control type="label">
+                                <right>20</right>
+                                <width>$PARAM[rowwidth]</width>
+                                <height>52</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <font>$PARAM[font]</font>
+                                <textcolor>text_mute</textcolor>
+                                <selectedcolor>text_mute</selectedcolor>
+                                <label>$PARAM[label2]</label>
+                            </control>
+                        </control>
+                    </control>
+                    <control type="group">
                         <left>$PARAM[inset]</left>
                         <top>$PARAM[inset]</top>
-                        <!-- the fill with its glow, 10 px out on each side: left and right set the
-                             width, the row's + 20 -->
                         <control type="image">
                             <left>-10</left>
                             <right>-10</right>
                             <top>-10</top>
                             <height>72</height>
-                            <include>LookListFocus</include>
-                            <visible>Control.HasFocus($PARAM[id])</visible>
+                            <include>LookListGlow</include>
+                            <include content="FocusGlow"><param name="list" value="$PARAM[id]"/></include>
                         </control>
-                        <!-- the current value's bar, dark blue also on the cursor's fill -->
-                        <control type="image">
-                            <left>6</left>
-                            <top>12</top>
-                            <width>3</width>
-                            <height>28</height>
-                            <texture colordiffuse="state">ui/white.png</texture>
-                            <visible>ListItem.IsSelected</visible>
-                        </control>
-                        <!-- labels in a list ignore focusedcolor: one label per focus state -->
-                        <control type="label">
-                            <left>20</left>
-                            <width>$PARAM[rowwidth]</width>
-                            <height>52</height>
-                            <aligny>center</aligny>
-                            <font>$PARAM[font]</font>
-                            <textcolor>focus_text</textcolor>
-                            <selectedcolor>focus_text</selectedcolor>
-                            <scroll>Control.HasFocus($PARAM[id])</scroll>
-                            <label>$PARAM[label]</label>
-                            <visible>!ListItem.IsSelected + Control.HasFocus($PARAM[id])</visible>
-                        </control>
-                        <control type="label">
-                            <left>20</left>
-                            <width>$PARAM[rowwidth]</width>
-                            <height>52</height>
-                            <aligny>center</aligny>
-                            <font>$PARAM[font]</font>
-                            <textcolor>text</textcolor>
-                            <selectedcolor>text</selectedcolor>
-                            <scroll>Control.HasFocus($PARAM[id])</scroll>
-                            <label>$PARAM[label]</label>
-                            <visible>!ListItem.IsSelected + !Control.HasFocus($PARAM[id])</visible>
-                        </control>
-                        <control type="label">
-                            <left>20</left>
-                            <width>$PARAM[rowwidth]</width>
-                            <height>52</height>
-                            <aligny>center</aligny>
-                            <font>$PARAM[font]</font>
-                            <textcolor>focus_text</textcolor>
-                            <selectedcolor>focus_text</selectedcolor>
-                            <scroll>Control.HasFocus($PARAM[id])</scroll>
-                            <label>$PARAM[label]</label>
-                            <visible>ListItem.IsSelected + Control.HasFocus($PARAM[id])</visible>
-                        </control>
-                        <control type="label">
-                            <left>20</left>
-                            <width>$PARAM[rowwidth]</width>
-                            <height>52</height>
-                            <aligny>center</aligny>
-                            <font>$PARAM[font]</font>
-                            <textcolor>state_text</textcolor>
-                            <selectedcolor>state_text</selectedcolor>
-                            <scroll>Control.HasFocus($PARAM[id])</scroll>
-                            <label>$PARAM[label]</label>
-                            <visible>ListItem.IsSelected + !Control.HasFocus($PARAM[id])</visible>
-                        </control>
-                        <control type="label">
-                            <right>20</right>
-                            <width>$PARAM[rowwidth]</width>
-                            <height>52</height>
-                            <align>right</align>
-                            <aligny>center</aligny>
-                            <font>$PARAM[font]</font>
-                            <textcolor>focus_text</textcolor>
-                            <selectedcolor>focus_text</selectedcolor>
-                            <label>$PARAM[label2]</label>
-                            <visible>Control.HasFocus($PARAM[id])</visible>
-                        </control>
-                        <control type="label">
-                            <right>20</right>
-                            <width>$PARAM[rowwidth]</width>
-                            <height>52</height>
-                            <align>right</align>
-                            <aligny>center</aligny>
-                            <font>$PARAM[font]</font>
-                            <textcolor>text_dim</textcolor>
-                            <selectedcolor>text_dim</selectedcolor>
-                            <label>$PARAM[label2]</label>
-                            <visible>!Control.HasFocus($PARAM[id])</visible>
+                    </control>
+                    <control type="group">
+                        <include content="FocusLit"><param name="list" value="$PARAM[id]"/></include>
+                        <control type="group">
+                            <left>$PARAM[inset]</left>
+                            <top>$PARAM[inset]</top>
+                            <!-- the fill with its glow, 10 px out on each side: left and right set the
+                                 width, the row's + 20 -->
+                            <control type="image">
+                                <left>-10</left>
+                                <right>-10</right>
+                                <top>-10</top>
+                                <height>72</height>
+                                <include>LookListFocus</include>
+                                <visible>Control.HasFocus($PARAM[id])</visible>
+                            </control>
+                            <!-- the current value's bar, dark blue also on the cursor's fill -->
+                            <control type="image">
+                                <left>6</left>
+                                <top>12</top>
+                                <width>3</width>
+                                <height>28</height>
+                                <texture colordiffuse="state">ui/white.png</texture>
+                                <visible>ListItem.IsSelected</visible>
+                            </control>
+                            <!-- labels in a list ignore focusedcolor: one label per focus state -->
+                            <control type="label">
+                                <left>20</left>
+                                <width>$PARAM[rowwidth]</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>$PARAM[font]</font>
+                                <textcolor>focus_text</textcolor>
+                                <selectedcolor>focus_text</selectedcolor>
+                                <scroll>Control.HasFocus($PARAM[id])</scroll>
+                                <label>$PARAM[label]</label>
+                                <visible>!ListItem.IsSelected + Control.HasFocus($PARAM[id])</visible>
+                            </control>
+                            <control type="label">
+                                <left>20</left>
+                                <width>$PARAM[rowwidth]</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>$PARAM[font]</font>
+                                <textcolor>text</textcolor>
+                                <selectedcolor>text</selectedcolor>
+                                <scroll>Control.HasFocus($PARAM[id])</scroll>
+                                <label>$PARAM[label]</label>
+                                <visible>!ListItem.IsSelected + !Control.HasFocus($PARAM[id])</visible>
+                            </control>
+                            <control type="label">
+                                <left>20</left>
+                                <width>$PARAM[rowwidth]</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>$PARAM[font]</font>
+                                <textcolor>focus_text</textcolor>
+                                <selectedcolor>focus_text</selectedcolor>
+                                <scroll>Control.HasFocus($PARAM[id])</scroll>
+                                <label>$PARAM[label]</label>
+                                <visible>ListItem.IsSelected + Control.HasFocus($PARAM[id])</visible>
+                            </control>
+                            <control type="label">
+                                <left>20</left>
+                                <width>$PARAM[rowwidth]</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>$PARAM[font]</font>
+                                <textcolor>state_text</textcolor>
+                                <selectedcolor>state_text</selectedcolor>
+                                <scroll>Control.HasFocus($PARAM[id])</scroll>
+                                <label>$PARAM[label]</label>
+                                <visible>ListItem.IsSelected + !Control.HasFocus($PARAM[id])</visible>
+                            </control>
+                            <control type="label">
+                                <right>20</right>
+                                <width>$PARAM[rowwidth]</width>
+                                <height>52</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <font>$PARAM[font]</font>
+                                <textcolor>focus_text</textcolor>
+                                <selectedcolor>focus_text</selectedcolor>
+                                <label>$PARAM[label2]</label>
+                                <visible>Control.HasFocus($PARAM[id])</visible>
+                            </control>
+                            <control type="label">
+                                <right>20</right>
+                                <width>$PARAM[rowwidth]</width>
+                                <height>52</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <font>$PARAM[font]</font>
+                                <textcolor>text_dim</textcolor>
+                                <selectedcolor>text_dim</selectedcolor>
+                                <label>$PARAM[label2]</label>
+                                <visible>!Control.HasFocus($PARAM[id])</visible>
+                            </control>
                         </control>
                     </control>
                 </focusedlayout>
@@ -424,7 +489,7 @@
             <aligny>center</aligny>
             <textcolor>text_dim</textcolor>
             <focusedcolor>$VAR[FocusTextColor]</focusedcolor>
-            <include content="LookListFocusButton"><param name="id" value="$PARAM[id]"/><param name="fade" value="$PARAM[fade]"/></include>
+            <include content="LookListFocusButton"><param name="id" value="$PARAM[id]"/><param name="fade" value="$PARAM[fade]"/><param name="rest" value="$VAR[RailRest]"/></include>
         </definition>
     </include>
 

@@ -94,11 +94,24 @@
                         <top>-10</top>
                         <width>76</width>
                         <height>80</height>
+                        <include>LookListGlow</include>
+                        <include content="FocusGlow"><param name="list" value="50"/></include>
+                    </control>
+                    <include content="PvrGuideText">
+                        <param name="motion" value="FocusRest"/>
+                    </include>
+                    <control type="image" id="2">
+                        <left>-10</left>
+                        <top>-10</top>
+                        <width>76</width>
+                        <height>80</height>
                         <include>LookListFocus</include>
+                        <include content="FocusLit"><param name="list" value="50"/></include>
                         <visible>Control.HasFocus(50)</visible>
                     </control>
                     <include content="PvrGuideText">
                         <param name="color" value="$VAR[LibraryFocusColor]"/>
+                        <param name="motion" value="FocusLit"/>
                     </include>
                 </focusedlayout>
             </control>

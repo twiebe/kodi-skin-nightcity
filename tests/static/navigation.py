@@ -310,3 +310,10 @@ def unreachable(name, skin=None):
 def dead_ends(name, skin=None):
     """Ids of reachable controls from which a D-pad never gets back to where the window started."""
     return analyze(name, skin)[1]
+
+
+def lit(layout):
+    """The lit layer of a focused layout with a fade out (rest, glow, lit: FocusRest in
+    Includes_Base.xml), any other layout itself."""
+    kids = layout.findall('control')
+    return kids[2] if len(kids) == 3 and kids[2].get('type') == 'group' else layout

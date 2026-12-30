@@ -62,7 +62,24 @@
                     </control>
                 </itemlayout>
                 <focusedlayout width="420" height="52">
-                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <include content="FocusRest"><param name="list" value="150"/></include>
+                        <!-- the item 10 px in: its glow reaches past it -->
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <control type="label">
+                                <left>16</left>
+                                <width>388</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>font_small</font>
+                                <textcolor>text_dim</textcolor>
+                                <selectedcolor>text_dim</selectedcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </control>
+                    </control>
                     <control type="group">
                         <left>10</left>
                         <top>10</top>
@@ -71,19 +88,35 @@
                             <top>-10</top>
                             <width>440</width>
                             <height>72</height>
-                            <include>LookListFocus</include>
-                            <visible>Control.HasFocus(150)</visible>
+                            <include>LookListGlow</include>
+                            <include content="FocusGlow"><param name="list" value="150"/></include>
                         </control>
-                        <control type="label">
-                            <left>16</left>
-                            <width>388</width>
-                            <height>52</height>
-                            <aligny>center</aligny>
-                            <font>font_small</font>
-                            <textcolor>text</textcolor>
-                            <selectedcolor>text</selectedcolor>
-                            <focusedcolor>focus_text</focusedcolor>
-                            <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="group">
+                        <include content="FocusLit"><param name="list" value="150"/></include>
+                        <!-- the item 10 px in: its glow reaches past it -->
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <control type="image">
+                                <left>-10</left>
+                                <top>-10</top>
+                                <width>440</width>
+                                <height>72</height>
+                                <include>LookListFocus</include>
+                                <visible>Control.HasFocus(150)</visible>
+                            </control>
+                            <control type="label">
+                                <left>16</left>
+                                <width>388</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>font_small</font>
+                                <textcolor>text</textcolor>
+                                <selectedcolor>text</selectedcolor>
+                                <focusedcolor>focus_text</focusedcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
                         </control>
                     </control>
                 </focusedlayout>
@@ -113,7 +146,24 @@
                     </control>
                 </itemlayout>
                 <focusedlayout width="1060" height="52">
-                    <!-- the item 10 px in: its glow reaches past it -->
+                    <control type="group">
+                        <include content="FocusRest"><param name="list" value="120"/></include>
+                        <!-- the item 10 px in: its glow reaches past it -->
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <control type="label">
+                                <left>16</left>
+                                <width>1028</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>font_small</font>
+                                <textcolor>text_dim</textcolor>
+                                <selectedcolor>text_dim</selectedcolor>
+                                <label>[COLOR state_text]$INFO[ListItem.Label][/COLOR]  $INFO[ListItem.Label2]$INFO[ListItem.Property(sync), [COLOR text_mute]sync ,[/COLOR]]</label>
+                            </control>
+                        </control>
+                    </control>
                     <control type="group">
                         <left>10</left>
                         <top>10</top>
@@ -122,19 +172,35 @@
                             <top>-10</top>
                             <width>1080</width>
                             <height>72</height>
-                            <include>LookListFocus</include>
-                            <visible>Control.HasFocus(120)</visible>
+                            <include>LookListGlow</include>
+                            <include content="FocusGlow"><param name="list" value="120"/></include>
                         </control>
-                        <control type="label">
-                            <left>16</left>
-                            <width>1028</width>
-                            <height>52</height>
-                            <aligny>center</aligny>
-                            <font>font_small</font>
-                            <textcolor>text</textcolor>
-                            <selectedcolor>text</selectedcolor>
-                            <focusedcolor>focus_text</focusedcolor>
-                            <label>[COLOR state_text]$INFO[ListItem.Label][/COLOR]  $INFO[ListItem.Label2]$INFO[ListItem.Property(sync), [COLOR text_mute]sync ,[/COLOR]]</label>
+                    </control>
+                    <control type="group">
+                        <include content="FocusLit"><param name="list" value="120"/></include>
+                        <!-- the item 10 px in: its glow reaches past it -->
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <control type="image">
+                                <left>-10</left>
+                                <top>-10</top>
+                                <width>1080</width>
+                                <height>72</height>
+                                <include>LookListFocus</include>
+                                <visible>Control.HasFocus(120)</visible>
+                            </control>
+                            <control type="label">
+                                <left>16</left>
+                                <width>1028</width>
+                                <height>52</height>
+                                <aligny>center</aligny>
+                                <font>font_small</font>
+                                <textcolor>text</textcolor>
+                                <selectedcolor>text</selectedcolor>
+                                <focusedcolor>focus_text</focusedcolor>
+                                <label>[COLOR state_text]$INFO[ListItem.Label][/COLOR]  $INFO[ListItem.Label2]$INFO[ListItem.Property(sync), [COLOR text_mute]sync ,[/COLOR]]</label>
+                            </control>
                         </control>
                     </control>
                 </focusedlayout>

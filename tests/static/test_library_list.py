@@ -6,6 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from conftest import ROOT, parse
+from navigation import lit
 
 WINDOW = 'Custom_1110_Library.xml'
 READY = '$EXP[LibraryLayoutReady]'
@@ -86,7 +87,8 @@ def test_a_row_names_the_title_and_the_chosen_details():
     base = parse(ROOT / '1080i' / 'Includes_Base.xml')
     row = next(i for i in base.iter('include') if i.get('name') == 'LibraryRow')
     for layout in rows:
-        assert [i.get('content') for i in layout.iter('include') if i.get('content')] == ['LibraryRow']
+        assert [i.get('content') for i in lit(layout).iter('include')
+                if i.get('content') and i.get('content') != 'FocusLit'] == ['LibraryRow']
         labels = ' '.join(c.findtext('label') or '' for c in row.iter('control'))
         assert '$INFO[ListItem.Label]' in labels
         assert '$VAR[LibraryRowYear]' in labels  # the tags: tests/static/test_library_details.py

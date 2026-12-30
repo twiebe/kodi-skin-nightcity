@@ -32,6 +32,45 @@
             <animation effect="fade" start="100" end="30" time="200" condition="$EXP[FocusUnderDialog] + $PARAM[focused]">Conditional</animation>
         </definition>
     </include>
+    <!-- The focused item of a list fades out when the list moves on. Kodi draws its focused layout
+         until its last Unfocus animation is over, dark label and all. So that layout has three
+         layers: the item as without the focus (FocusRest), out of sight while it has it; a glow
+         (FocusGlow), seen only as it fades; the lit item (FocusLit), gone at once. `list`: the
+         list's id. When the focus leaves the list, the lit layer stays: it knows by its own
+         conditions how the chosen item looks then. -->
+    <include name="FocusRest">
+        <param name="list"/>
+        <definition>
+            <!-- out of sight until the list moves on. Not hidden by a condition on the list's focus: the
+                 selection also moves without it (the library's letters), onto an item whose lit layer
+                 went out before, and that row came up empty. Moved by a slide, not by its place:
+                 Kodi clips a label at the place it has without the slide -->
+            <animation effect="slide" start="0,-3000" end="0,-3000" time="0" condition="true">Conditional</animation>
+            <animation effect="slide" start="0,3000" end="0,3000" time="0" reversible="false" condition="Control.HasFocus($PARAM[list])">Unfocus</animation>
+        </definition>
+    </include>
+    <include name="FocusGlow">
+        <param name="list"/>
+        <definition>
+            <animation effect="fade" start="0" end="0" time="360" reversible="false">Focus</animation>
+            <animation effect="fade" start="90" end="0" time="LookFocusOut" reversible="false">Unfocus</animation>
+            <animation effect="fade" start="100" end="0" time="LookFocusOut" reversible="false" condition="!Player.HasVideo">Hidden</animation>
+            <visible>Control.HasFocus($PARAM[list])</visible>
+        </definition>
+    </include>
+    <include name="FocusLit">
+        <param name="list"/>
+        <definition>
+            <animation effect="fade" start="0" end="0" time="0" reversible="false" condition="Control.HasFocus($PARAM[list])">Unfocus</animation>
+        </definition>
+    </include>
+    <!-- Glow and frame of a focused card: they fade in as it grows, and out -->
+    <include name="FocusCardFade">
+        <animation effect="fade" start="0" end="100" time="LookFocusIn" reversible="false">Focus</animation>
+        <animation effect="fade" start="100" end="0" time="LookFocusOut" reversible="false">Unfocus</animation>
+        <animation effect="fade" start="100" end="0" time="LookFocusOut" reversible="false" condition="!Player.HasVideo">Hidden</animation>
+    </include>
+
     <!-- Startup.xml: online once the startup script is done, but not before a second ahead of
          the hand-over to Home (nc_startup in Timers.xml, 4 s minimum) -->
     <expression name="StartupOnline">!String.IsEmpty(Window(Home).Property(nc.startup.ready)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nc_startup),2)</expression>
@@ -1264,7 +1303,9 @@
         <definition>
             <control type="group">
                 <animation effect="zoom" end="LookCardFocusZoom" center="auto" time="LookCardFocusTime" condition="$PARAM[focused]">$PARAM[zoom]</animation>
+                <animation effect="zoom" start="LookCardFocusZoom" end="100" center="auto" time="LookFocusOut" reversible="false">Unfocus</animation>
                 <animation effect="fade" start="100" end="75" time="150" condition="$PARAM[dim]">Conditional</animation>
+                <animation effect="fade" start="100" end="75" time="LookFocusOut" reversible="false" condition="$PARAM[focused]">Unfocus</animation>
                 <include content="LookCardFocus">
                     <param name="glowwidth" value="$PARAM[glowwidth]"/>
                     <param name="glowheight" value="$PARAM[glowheight]"/>
@@ -1313,6 +1354,7 @@
             <!-- beside the card, not inside it: the card's dimming must not reach the dog-ear -->
             <control type="group">
                 <animation effect="zoom" end="LookCardFocusZoom" center="auto" time="LookCardFocusTime" condition="$PARAM[focused]">$PARAM[zoom]</animation>
+                <animation effect="zoom" start="LookCardFocusZoom" end="100" center="auto" time="LookFocusOut" reversible="false">Unfocus</animation>
                 <!-- unwatched, never started: a cyan dog-ear (the focus colour) in the bottom right corner (no cut
                      there), bigger than the frame's cut so it reads from the sofa. A show: no episode
                      watched or started; its PlayCount stays 0 until all are watched. Only where the state is
@@ -1516,6 +1558,30 @@
                 <onclick>$PARAM[onclick2]</onclick>
                 <altclick>$PARAM[onclick]</altclick>
                 <altclick>$PARAM[onclick2]</altclick>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!-- The light a menu entry leaves; the shown page's plate has its own (LookMenuTextures) -->
+    <include name="MenuGlow">
+        <param name="button"/>
+        <param name="label"/>
+        <param name="active"/>
+        <param name="visible" default="true"/>
+        <definition>
+            <control type="button">
+                <width>auto</width>
+                <height>64</height>
+                <enable>false</enable>
+                <!-- first: Kodi takes the first of two colours -->
+                <include>LookMenuGlow</include>
+                <include content="LookMenuText">
+                    <param name="label" value="$PARAM[label]"/>
+                </include>
+                <animation effect="fade" start="100" end="0" time="0" condition="$PARAM[active]">Conditional</animation>
+                <animation effect="fade" start="100" end="0" time="0" condition="Control.HasFocus($PARAM[button])">Conditional</animation>
+                <animation effect="fade" start="90" end="0" time="LookFocusOut" reversible="false" condition="!Control.HasFocus($PARAM[button])">Conditional</animation>
                 <visible>$PARAM[visible]</visible>
             </control>
         </definition>

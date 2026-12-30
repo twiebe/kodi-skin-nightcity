@@ -78,22 +78,41 @@
                 </include>
             </itemlayout>
             <focusedlayout width="1368" height="60" condition="$EXP[LibraryLayoutReady] + $EXP[LibraryAsList]">
+                <control type="group">
+                    <include content="FocusRest"><param name="list" value="5000"/></include>
+                    <include content="LibraryRow">
+                        <param name="color" value="text_dim"/>
+                        <param name="mute" value="text_mute"/>
+                        <param name="mark" value="state_text"/>
+                    </include>
+                </control>
                 <control type="image">
                     <left>14</left>
                     <top>14</top>
                     <width>1340</width>
                     <height>76</height>
-                    <include>LookListFocus</include>
-                    <visible>Control.HasFocus(5000)</visible>
+                    <include>LookListGlow</include>
+                    <include content="FocusGlow"><param name="list" value="5000"/></include>
                 </control>
-                <include content="LibraryRow">
-                    <param name="color" value="$VAR[LibraryGridFocusColor]"/>
-                    <param name="mute" value="$VAR[LibraryGridFocusColor]"/>
-                    <param name="mark" value="$VAR[LibraryGridFocusColor]"/>
-                    <param name="tag" value="$VAR[LibraryRowTag]"/>
-                    <param name="tagtext" value="$VAR[LibraryRowTagText]"/>
-                    <param name="scroll" value="Control.HasFocus(5000)"/>
-                </include>
+                <control type="group">
+                    <include content="FocusLit"><param name="list" value="5000"/></include>
+                    <control type="image">
+                        <left>14</left>
+                        <top>14</top>
+                        <width>1340</width>
+                        <height>76</height>
+                        <include>LookListFocus</include>
+                        <visible>Control.HasFocus(5000)</visible>
+                    </control>
+                    <include content="LibraryRow">
+                        <param name="color" value="$VAR[LibraryGridFocusColor]"/>
+                        <param name="mute" value="$VAR[LibraryGridFocusColor]"/>
+                        <param name="mark" value="$VAR[LibraryGridFocusColor]"/>
+                        <param name="tag" value="$VAR[LibraryRowTag]"/>
+                        <param name="tagtext" value="$VAR[LibraryRowTagText]"/>
+                        <param name="scroll" value="Control.HasFocus(5000)"/>
+                    </include>
+                </control>
             </focusedlayout>
             <content target="videos" sortby="$VAR[LibrarySortMethod]" sortorder="$VAR[LibrarySortDirection]">$VAR[LibraryPath]</content>
         </control>

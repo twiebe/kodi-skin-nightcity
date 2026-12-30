@@ -135,7 +135,10 @@ def main():
         rgb, alpha = plate(colors['surface_alt'], colors['focus'], BUTTON)
         tag = Image.fromarray(np.dstack([rgb, alpha * 255]).round().astype('uint8'), 'RGBA')
         tag.crop((GLOW_PAD, GLOW_PAD, tag.width - GLOW_PAD, tag.height - GLOW_PAD)).save(out / 'tag_plate.png', optimize=True)
+        # what glows on after the focus on a tile, over its plate
+        Image.fromarray(render(light(colors['focus'], TILE), None, .25, 1), 'RGBA').save(out / 'tile_glow.png', optimize=True)
         base, lit = None, light(colors['focus'], BUTTON)
+        save_animation([render(lit, base, *step) for step in FADE_OUT], out / 'row_out.apng')
         save_animation([render(lit, base, *step) for step in FADE_IN], out / 'row_in.apng')
         Image.fromarray(render(lit, base, 1, 1), 'RGBA').save(out / 'row_fill.png', optimize=True)
         # the spotlight's pills on Home, layers Kodi fades itself: the fill without its halo, and what

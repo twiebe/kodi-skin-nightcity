@@ -2,7 +2,7 @@ import pytest
 import re
 
 from conftest import ROOT, layout_files, parse
-from navigation import with_look
+from navigation import lit, with_look
 
 VAR = re.compile(r'\$VAR\[([^\],]+)')
 ART = re.compile(r'Art\(')
@@ -276,8 +276,7 @@ def check_current_mark(lst, selected):
     as the other rows (nothing in front that moves it), and a slim pink bar at the row's left
     edge, before the text, shown only for that row, also over the cursor's fill."""
     for tag in ('itemlayout', 'focusedlayout'):
-        lay = layout(lst, tag)
-        controls = lay.findall('control')
+        controls = lit(layout(lst, tag)).findall('control')
         # a list whose focused row glows draws its rows in a group GLOW px in (test_glow.py)
         if len(controls) == 1 and controls[0].get('type') == 'group':
             controls = controls[0].findall('control')
@@ -585,8 +584,9 @@ def test_main_menu_entries_are_buttons():
     assert button.find('texturefocus').text == 'ui/look/defaults/row_in.apng' and not button.find('texturefocus').get('colordiffuse')
     assert button.findtext('colordiffuse') == '$VAR[RaisedColor]'
     assert button.find('alttexturefocus').text == 'ui/look/defaults/row_in.apng'
-    assert button.find('alttexturenofocus').text == 'ui/look/defaults/button_plate.png' and button.find('alttexturenofocus').get('colordiffuse') == 'art_plain'
-    assert not button.find('texturenofocus').text
+    assert button.find('alttexturenofocus').text == 'ui/look/defaults/button_out.apng' and button.find('alttexturenofocus').get('colordiffuse') == 'art_plain'
+    # nothing without the focus: its light fades in a layer under the menu (MenuGlow)
+    assert button.find('texturenofocus').get('colordiffuse') == '$VAR[NoColor]'
     assert button.findtext('focusedcolor') == '$VAR[FocusTextColor]'
     assert '◢' not in button.findtext('altlabel') and 'tab_line' not in ''.join(button.itertext())
 
@@ -956,11 +956,31 @@ def test_button_text_is_look(name, look):
     assert with_look(raw).find('.//focusedcolor') is not None, name
 
 
+def test_the_glow_layer_lines_up_with_the_menu():
+    """Both layers of the top menu hold the same entries and gaps, or a light falls beside its entry."""
+    glow, menu = include('MainMenu').findall('.//control')[:2] if include('MainMenu').find('definition') is not None \
+        else include('MainMenu').findall('control')[:2]
+
+    def entries(layer):
+        out = []
+        for call in layer.findall('include'):
+            params = {p.get('name'): p.get('value') for p in call.findall('param')}
+            if call.get('content') in ('MenuButton', 'MenuGlow'):
+                out.append((params.get('id') or params.get('button'), params['label'], params['active'], params.get('visible')))
+            elif call.get('content') == 'TabGap':
+                out.append((params['width'], params['height'], params.get('visible')))
+        return out
+    assert len(entries(menu)) > 10 and entries(glow) == entries(menu)
+    for tag in ('left', 'top', 'width', 'height', 'itemgap'):
+        assert glow.findtext(tag) == menu.findtext(tag), tag
+
+
 def test_card_zoom_is_a_constant():
     inc = include('CutCard')
     zooms = [a for a in inc.iter('animation') if a.get('effect') == 'zoom']
-    assert len(zooms) == 2 and {a.get('end') for a in zooms} == {'LookCardFocusZoom'}
-    assert {a.get('time') for a in zooms} == {'LookCardFocusTime'}
+    grow, shrink = zooms[::2], zooms[1::2]
+    assert len(zooms) == 4 and {(a.get('end'), a.get('time')) for a in grow} == {('LookCardFocusZoom', 'LookCardFocusTime')}
+    assert {(a.get('start'), a.get('end'), a.get('time')) for a in shrink} == {('LookCardFocusZoom', '100', 'LookFocusOut')}
     assert (look_constants()['LookCardFocusZoom'], look_constants()['LookCardFocusTime']) == ('106', '150')
 
 

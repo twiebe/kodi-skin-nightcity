@@ -12,14 +12,14 @@ import pytest
 from PIL import Image
 
 from conftest import ROOT, layout_files, parse
-from navigation import with_look
+from navigation import lit, with_look
 
 GLOW = 10
 UI = ROOT / 'media' / 'ui'
 FOCUS = {'focus', 'accent', '$VAR[HomePagesFocusColor]'}
 RAISED = 'ui/look/defaults/'
 # the raised textures and their borders, all padded but the tile's plate, an image of its own
-RAISED_BORDERS = {'button_in.apng': 22, 'button_out.apng': 22, 'button_plate.png': 22, 'row_in.apng': 22, 'row_fill.png': 22, 'tag_plate.png': 12, 'pill_fill.png': 22, 'pill_glow.png': 22,
+RAISED_BORDERS = {'button_in.apng': 22, 'button_out.apng': 22, 'button_plate.png': 22, 'row_in.apng': 22, 'row_fill.png': 22, 'tag_plate.png': 12, 'pill_fill.png': 22, 'pill_glow.png': 22, 'row_out.apng': 22, 'tile_glow.png': 26,
                   'record_in.apng': 22, 'tile_in.apng': 26, 'tile_out.apng': 26, 'tile_frame.png': 16}
 # plain texture: its padded twin and the plain one's border
 PADDED = {'ui/cut_fill.png': ('ui/cut_fill_glow.png', 16)}
@@ -307,7 +307,7 @@ def _container(name, cid):
 
 def _inset(layout, extra=0):
     """The layout holds one group, GLOW px in (and EXTRA px more from the left)."""
-    kids = layout.findall('control')
+    kids = lit(layout).findall('control')
     return len(kids) == 1 and kids[0].get('type') == 'group' and \
         (kids[0].findtext('left'), kids[0].findtext('top')) == (str(GLOW + extra), str(GLOW))
 
@@ -362,7 +362,7 @@ def test_dialog_list_reaches_past_its_rows():
     for tag in ('itemlayout', 'focusedlayout'):
         layout = lst.find(tag)
         assert layout.get('width') == '$PARAM[rowwidth]', tag
-        kids = layout.findall('control')
+        kids = lit(layout).findall('control')
         assert len(kids) == 1 and [kids[0].findtext('left'), kids[0].findtext('top')] == ['$PARAM[inset]'] * 2, tag
     for (name, cid), (left, top, width, height) in DIALOG_LISTS.items():
         params = _dialog_list_params(name, cid)

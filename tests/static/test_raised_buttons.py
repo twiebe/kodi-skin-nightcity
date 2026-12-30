@@ -8,7 +8,7 @@ from navigation import load
 
 LOOK = ROOT / 'media' / 'ui' / 'look'
 SCHEMES = sorted(p.stem for p in (ROOT / 'colors').glob('*.xml'))
-FILES = {'tag_plate.png', 'pill_fill.png', 'pill_glow.png', 'button_in.apng', 'button_out.apng', 'button_plate.png', 'record_in.apng', 'row_fill.png', 'row_in.apng',
+FILES = {'tag_plate.png', 'row_out.apng', 'tile_glow.png', 'pill_fill.png', 'pill_glow.png', 'button_in.apng', 'button_out.apng', 'button_plate.png', 'record_in.apng', 'row_fill.png', 'row_in.apng',
          'tile_frame.png', 'tile_in.apng', 'tile_out.apng'}
 FADES = sorted(name for name in FILES if name.endswith('.apng'))
 
@@ -105,12 +105,36 @@ def test_fades_end_where_the_still_ones_stand(scheme):
         assert frames(folder / fade)[-1][0].tobytes() == Image.open(folder / still).convert('RGBA').tobytes(), fade
 
 
-def test_settings_rows_have_no_fade_out():
-    """Kodi makes the rows of a settings window anew with each category: a texture that fades out
-    would light all of them up."""
+def test_new_settings_rows_do_not_light_up():
+    """Kodi makes the rows of a settings window anew with each category, each with the fade out of a
+    focus it never had: they draw it only while the focus is among the rows (RowRest)."""
     window = load('SettingsCategory.xml')
     rows = [c for c in window.iter('control') if (c.findtext('texturefocus') or '').endswith('row_in.apng')]
-    assert rows and not [c.get('id') for c in rows if c.findtext('texturenofocus')]
+    assert rows and {c.find('texturenofocus').get('colordiffuse') for c in rows} == {'$VAR[RowRest]', '$VAR[RailRest]'}
+    look = parse(ROOT / '1080i' / 'Includes_Look.xml')
+    for name, group in (('RowRest', '5'), ('RailRest', '3')):
+        values = [(v.get('condition'), v.text) for v in next(v for v in look.iter('variable') if v.get('name') == name)]
+        assert ('Window.IsActive(SettingsCategory.xml) + ControlGroup({}).HasFocus()'.format(group), 'FFFFFFFF') in values
+        assert values[-1] == (None, '00FFFFFF')
+
+
+def test_every_lit_list_row_fades_out():
+    """A focused layout with a fill has the three layers, all of the same list."""
+    seen = 0
+    for path in sorted((ROOT / '1080i').glob('*.xml')):
+        for layout in parse(path).iter('focusedlayout'):
+            names = {i.get('content') or (i.text or '').strip() for i in layout.iter('include')}
+            if not names & {'LookListFocus', 'QuickTile', 'QuickLink', 'SystemTile', 'MusicTrackRow', 'MusicQueueRow'}:
+                continue
+            motion = [(i.get('content'), i.find('param').get('value')) for i in layout.iter('include')
+                      if i.get('content') in ('FocusRest', 'FocusGlow', 'FocusLit')]
+            if path.name == 'MyPVRGuide.xml':  # on the controls themselves
+                assert [m[0] for m in motion] == ['FocusGlow', 'FocusLit']
+            else:
+                assert [m[0] for m in motion] == ['FocusRest', 'FocusGlow', 'FocusLit'], path.name
+            assert len({m[1] for m in motion}) == 1, path.name
+            seen += 1
+    assert seen >= 17
 
 
 def test_animations_outlast_the_fades():
@@ -119,7 +143,7 @@ def test_animations_outlast_the_fades():
     root = parse(ROOT / '1080i' / 'Includes_Raised.xml')
     times = [int(el.get('time')) for name in ('RaisedButtonFade', 'RaisedRowFade', 'RaisedCloneFade') for el in
              next(i for i in root.iter('include') if i.get('name') == name).iter() if el.get('start') == '98']
-    assert len(times) == 6 and min(times) >= longest * 1000 / 24
+    assert len(times) == 8 and min(times) >= longest * 1000 / 24
 
 
 def raised_controls():
@@ -156,3 +180,12 @@ def test_no_focus_animation_holds_an_action_back():
 def test_tags_stay_readable(scheme):
     c = colors(scheme)
     assert min(contrast(p, c['text']) for p in middle(Image.open(LOOK / scheme / 'tag_plate.png'))) >= 4.5
+
+
+def test_a_row_chosen_without_the_focus_is_not_empty():
+    """The library's letters move the selection while the list has no focus. The lit layer of a row
+    the cursor had left stays out then, so the layer under it must not wait for that focus."""
+    rest = next(i for i in parse(ROOT / '1080i' / 'Includes_Base.xml').iter('include') if i.get('name') == 'FocusRest')
+    assert rest.find('.//visible') is None
+    moves = {(a.text, a.get('start'), a.get('end')) for a in rest.iter('animation')}
+    assert moves == {('Conditional', '0,-3000', '0,-3000'), ('Unfocus', '0,3000', '0,3000')}

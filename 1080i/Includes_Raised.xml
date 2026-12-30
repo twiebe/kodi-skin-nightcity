@@ -63,12 +63,12 @@
             </animation>
         </definition>
     </include>
-    <!-- A row of a settings window has no fade out: Kodi makes these rows anew with each category,
-         and all of them would light up -->
+    <!-- The same for a row; its afterglow is only drawn where RowRest allows it -->
     <include name="RaisedRowFade">
         <param name="id"/>
         <definition>
             <animation effect="fade" start="98" end="100" time="360" reversible="false" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+            <animation effect="fade" start="98" end="100" time="360" reversible="false" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
         </definition>
     </include>
     <!-- The same for a row Kodi clones for its settings: its id is not known here, and it has no
@@ -77,6 +77,7 @@
         <param name="id"/>
         <definition>
             <animation effect="fade" start="98" end="100" time="360" reversible="false">Focus</animation>
+            <animation effect="fade" start="98" end="100" time="360" reversible="false">Unfocus</animation>
         </definition>
     </include>
 
@@ -130,11 +131,12 @@
     <!-- a row that is a button; its alt texture for the shown page or category -->
     <include name="RaisedRowButton">
         <param name="scheme"/>
+        <param name="plate"/>
         <definition>
             <texturefocus border="22">ui/look/$PARAM[scheme]/row_in.apng</texturefocus>
-            <texturenofocus/>
+            <texturenofocus border="22" colordiffuse="$PARAM[plate]">ui/look/$PARAM[scheme]/row_out.apng</texturenofocus>
             <alttexturefocus border="22">ui/look/$PARAM[scheme]/row_in.apng</alttexturefocus>
-            <alttexturenofocus border="22" colordiffuse="art_plain">ui/look/$PARAM[scheme]/button_plate.png</alttexturenofocus>
+            <alttexturenofocus border="22" colordiffuse="art_plain">ui/look/$PARAM[scheme]/button_out.apng</alttexturenofocus>
         </definition>
     </include>
     <include name="RaisedRowStill">
@@ -164,6 +166,18 @@
         </definition>
     </include>
     <!-- a tag, as a button and as an image; `plate` darkens it on a lit row -->
+    <include name="RaisedRowGlow">
+        <param name="scheme"/>
+        <definition>
+            <texture border="22">ui/look/$PARAM[scheme]/pill_glow.png</texture>
+        </definition>
+    </include>
+    <include name="RaisedTileGlow">
+        <param name="scheme"/>
+        <definition>
+            <texture border="26">ui/look/$PARAM[scheme]/tile_glow.png</texture>
+        </definition>
+    </include>
     <include name="RaisedTagButton">
         <param name="scheme"/>
         <definition>

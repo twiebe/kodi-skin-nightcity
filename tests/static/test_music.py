@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 from conftest import ROOT, parse
 from focus import Page, State
-from navigation import dead_ends, evaluate, load, unreachable
+from navigation import dead_ends, evaluate, lit, load, unreachable
 
 PAGE = 'String.IsEqual(Window(Home).Property(nc.page),music)'
 SHOWN = '!Skin.HasSetting(nc.menu.hide.music) + Library.HasContent(music)'
@@ -328,7 +328,7 @@ def test_music_queue_marks_the_playing_track():
     c = controls(load('MusicOSD.xml'))
     for list_id in ('700', '701'):
         for layout in ('itemlayout', 'focusedlayout'):
-            controls_in = list(c[list_id].find(layout).iter('control'))
+            controls_in = list(lit(c[list_id].find(layout)).iter('control'))
             assert not [p for p in controls_in if p.get('type') == 'progress']
             bars = [i for i in controls_in if i.get('type') == 'image'
                     and (i.findtext('visible') or '').strip() == 'ListItem.IsPlaying']

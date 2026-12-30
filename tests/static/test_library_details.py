@@ -8,7 +8,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from conftest import ROOT, parse, parse_shared
-from navigation import _evaluate
+from navigation import _evaluate, lit
 
 WINDOW = 'Custom_1110_Library.xml'
 SHOWS = 'String.IsEqual(Window(Home).Property(nc.library),tvshows)'
@@ -156,7 +156,7 @@ def test_the_tags_line_up_from_row_to_row():
 def test_the_focused_row_turns_its_tags_dark():
     row = [layout for layout in ET.parse(ROOT / '1080i' / 'Custom_1110_Library.xml').getroot().iter('focusedlayout')
            if (layout.get('condition') or '').endswith(' + $EXP[LibraryAsList]')][0]
-    inc = next(i for i in row.iter('include') if i.get('content') == 'LibraryRow')
+    inc = next(i for i in lit(row).iter('include') if i.get('content') == 'LibraryRow')
     params = {p.get('name'): p.get('value') for p in inc.findall('param')}
     assert params['tag'] == '$VAR[LibraryRowTag]' and params['tagtext'] == '$VAR[LibraryRowTagText]'
     # each look its own: Nightcity the plates of its buttons, Confuse filled chips
@@ -373,9 +373,9 @@ def test_a_plugin_list_of_movies_or_shows_has_the_rows_of_the_library():
         assert not list(layouts[(tag, NAV_ROWS + ' + !$EXP[LibraryLayoutReady]')])
         row = layouts[(tag, NAV_ROWS + ' + $EXP[LibraryLayoutReady]')]
         assert row.get('width') == '1368' and row.get('height') == '60'
-        assert [i.get('content') for i in row.iter('include') if i.get('content') == 'LibraryRow'] == ['LibraryRow']
+        assert [i.get('content') for i in lit(row).iter('include') if i.get('content') == 'LibraryRow'] == ['LibraryRow']
         assert any(t == tag and c is None for t, c in layouts), tag  # the plain row for the rest
-    focused = next(i for i in layouts[('focusedlayout', NAV_ROWS + ' + $EXP[LibraryLayoutReady]')].iter('include')
+    focused = next(i for i in lit(layouts[('focusedlayout', NAV_ROWS + ' + $EXP[LibraryLayoutReady]')]).iter('include')
                    if i.get('content') == 'LibraryRow')
     params = _params(focused)
     assert params['tag'] == '$VAR[LibraryRowTag]' and params['tagtext'] == '$VAR[LibraryRowTagText]'

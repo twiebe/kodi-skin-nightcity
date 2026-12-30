@@ -603,95 +603,161 @@
                         </control>
                     </itemlayout>
                     <focusedlayout width="600" height="52">
-                        <!-- the item 10 px in: its glow reaches past it -->
+                        <control type="group">
+                            <include content="FocusRest"><param name="list" value="$PARAM[id]"/></include>
+                            <!-- the item 10 px in: its glow reaches past it -->
+                            <control type="group">
+                                <left>10</left>
+                                <top>10</top>
+                        <!-- the playing track: a dark blue bar before the text, which stays in place -->
+                        <control type="image">
+                            <left>15</left>
+                            <top>12</top>
+                            <width>3</width>
+                            <height>28</height>
+                            <texture colordiffuse="state">ui/white.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(current),1)</visible>
+                        </control>
+                        <control type="label">
+                            <left>24</left>
+                            <width>440</width>
+                            <height>52</height>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>text_dim</textcolor>
+                            <selectedcolor>text_dim</selectedcolor>
+                            <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
+                            <visible>!String.IsEqual(ListItem.Property(current),1)</visible>
+                        </control>
+                        <control type="label">
+                            <left>24</left>
+                            <width>440</width>
+                            <height>52</height>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>state_text</textcolor>
+                            <selectedcolor>state_text</selectedcolor>
+                            <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
+                            <visible>String.IsEqual(ListItem.Property(current),1)</visible>
+                        </control>
+                        <control type="label">
+                            <left>456</left>
+                            <width>120</width>
+                            <height>52</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>text_mute</textcolor>
+                            <selectedcolor>text_mute</selectedcolor>
+                            <label>[LOWERCASE]$INFO[ListItem.Property(tag)][/LOWERCASE]</label>
+                            <visible>true</visible>
+                        </control>
+                            </control>
+                        </control>
                         <control type="group">
                             <left>10</left>
                             <top>10</top>
-                    <control type="image">
-                        <top>-10</top>
-                        <left>2</left>
-                        <width>596</width>
-                        <height>72</height>
-                        <include>LookListFocus</include>
-                        <visible>Control.HasFocus($PARAM[id])</visible>
-                    </control>
-                    <!-- the playing track's bar, dark blue also on the cursor's fill -->
-                    <control type="image">
-                        <left>15</left>
-                        <top>12</top>
-                        <width>3</width>
-                        <height>28</height>
-                        <texture colordiffuse="state">ui/white.png</texture>
-                        <visible>String.IsEqual(ListItem.Property(current),1)</visible>
-                    </control>
-                    <control type="label">
-                        <left>24</left>
-                        <width>440</width>
-                        <height>52</height>
-                        <aligny>center</aligny>
-                        <font>font_small</font>
-                        <textcolor>focus_text</textcolor>
-                        <selectedcolor>focus_text</selectedcolor>
-                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
-                        <visible>!String.IsEqual(ListItem.Property(current),1) + Control.HasFocus($PARAM[id])</visible>
-                    </control>
-                    <control type="label">
-                        <left>24</left>
-                        <width>440</width>
-                        <height>52</height>
-                        <aligny>center</aligny>
-                        <font>font_small</font>
-                        <textcolor>text_dim</textcolor>
-                        <selectedcolor>text_dim</selectedcolor>
-                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
-                        <visible>!String.IsEqual(ListItem.Property(current),1) + !Control.HasFocus($PARAM[id])</visible>
-                    </control>
-                    <control type="label">
-                        <left>24</left>
-                        <width>440</width>
-                        <height>52</height>
-                        <aligny>center</aligny>
-                        <font>font_small</font>
-                        <textcolor>focus_text</textcolor>
-                        <selectedcolor>focus_text</selectedcolor>
-                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
-                        <visible>String.IsEqual(ListItem.Property(current),1) + Control.HasFocus($PARAM[id])</visible>
-                    </control>
-                    <control type="label">
-                        <left>24</left>
-                        <width>440</width>
-                        <height>52</height>
-                        <aligny>center</aligny>
-                        <font>font_small</font>
-                        <textcolor>state_text</textcolor>
-                        <selectedcolor>state_text</selectedcolor>
-                        <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
-                        <visible>String.IsEqual(ListItem.Property(current),1) + !Control.HasFocus($PARAM[id])</visible>
-                    </control>
-                    <control type="label">
-                        <left>456</left>
-                        <width>120</width>
-                        <height>52</height>
-                        <align>right</align>
-                        <aligny>center</aligny>
-                        <font>font_small</font>
-                        <textcolor>focus_text</textcolor>
-                        <selectedcolor>focus_text</selectedcolor>
-                        <label>[LOWERCASE]$INFO[ListItem.Property(tag)][/LOWERCASE]</label>
-                        <visible>Control.HasFocus($PARAM[id])</visible>
-                    </control>
-                    <control type="label">
-                        <left>456</left>
-                        <width>120</width>
-                        <height>52</height>
-                        <align>right</align>
-                        <aligny>center</aligny>
-                        <font>font_small</font>
-                        <textcolor>text_mute</textcolor>
-                        <selectedcolor>text_mute</selectedcolor>
-                        <label>[LOWERCASE]$INFO[ListItem.Property(tag)][/LOWERCASE]</label>
-                        <visible>!Control.HasFocus($PARAM[id])</visible>
-                    </control>
+                            <control type="image">
+                                <top>-10</top>
+                                <left>2</left>
+                                <width>596</width>
+                                <height>72</height>
+                                <include>LookListGlow</include>
+                                <include content="FocusGlow"><param name="list" value="$PARAM[id]"/></include>
+                            </control>
+                        </control>
+                        <control type="group">
+                            <include content="FocusLit"><param name="list" value="$PARAM[id]"/></include>
+                            <!-- the item 10 px in: its glow reaches past it -->
+                            <control type="group">
+                                <left>10</left>
+                                <top>10</top>
+                        <control type="image">
+                            <top>-10</top>
+                            <left>2</left>
+                            <width>596</width>
+                            <height>72</height>
+                            <include>LookListFocus</include>
+                            <visible>Control.HasFocus($PARAM[id])</visible>
+                        </control>
+                        <!-- the playing track's bar, dark blue also on the cursor's fill -->
+                        <control type="image">
+                            <left>15</left>
+                            <top>12</top>
+                            <width>3</width>
+                            <height>28</height>
+                            <texture colordiffuse="state">ui/white.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(current),1)</visible>
+                        </control>
+                        <control type="label">
+                            <left>24</left>
+                            <width>440</width>
+                            <height>52</height>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>focus_text</textcolor>
+                            <selectedcolor>focus_text</selectedcolor>
+                            <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
+                            <visible>!String.IsEqual(ListItem.Property(current),1) + Control.HasFocus($PARAM[id])</visible>
+                        </control>
+                        <control type="label">
+                            <left>24</left>
+                            <width>440</width>
+                            <height>52</height>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>text_dim</textcolor>
+                            <selectedcolor>text_dim</selectedcolor>
+                            <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
+                            <visible>!String.IsEqual(ListItem.Property(current),1) + !Control.HasFocus($PARAM[id])</visible>
+                        </control>
+                        <control type="label">
+                            <left>24</left>
+                            <width>440</width>
+                            <height>52</height>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>focus_text</textcolor>
+                            <selectedcolor>focus_text</selectedcolor>
+                            <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
+                            <visible>String.IsEqual(ListItem.Property(current),1) + Control.HasFocus($PARAM[id])</visible>
+                        </control>
+                        <control type="label">
+                            <left>24</left>
+                            <width>440</width>
+                            <height>52</height>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>state_text</textcolor>
+                            <selectedcolor>state_text</selectedcolor>
+                            <label>[LOWERCASE]$INFO[ListItem.Label][/LOWERCASE]</label>
+                            <visible>String.IsEqual(ListItem.Property(current),1) + !Control.HasFocus($PARAM[id])</visible>
+                        </control>
+                        <control type="label">
+                            <left>456</left>
+                            <width>120</width>
+                            <height>52</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>focus_text</textcolor>
+                            <selectedcolor>focus_text</selectedcolor>
+                            <label>[LOWERCASE]$INFO[ListItem.Property(tag)][/LOWERCASE]</label>
+                            <visible>Control.HasFocus($PARAM[id])</visible>
+                        </control>
+                        <control type="label">
+                            <left>456</left>
+                            <width>120</width>
+                            <height>52</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <font>font_small</font>
+                            <textcolor>text_mute</textcolor>
+                            <selectedcolor>text_mute</selectedcolor>
+                            <label>[LOWERCASE]$INFO[ListItem.Property(tag)][/LOWERCASE]</label>
+                            <visible>!Control.HasFocus($PARAM[id])</visible>
+                        </control>
+                            </control>
                         </control>
                     </focusedlayout>
                     <!-- rows come from the script, so no hidden row sits before a shown one (Kodi

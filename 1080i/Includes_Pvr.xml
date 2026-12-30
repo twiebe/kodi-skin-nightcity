@@ -374,6 +374,17 @@
                 </itemlayout>
                 <focusedlayout width="1240" height="56">
                     <control type="group">
+                        <include content="FocusRest"><param name="list" value="50"/></include>
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <include content="$PARAM[row]">
+                                <param name="mark" value="$PARAM[mark]"/>
+                                <param name="right" value="$PARAM[right]"/>
+                            </include>
+                        </control>
+                    </control>
+                    <control type="group">
                         <left>10</left>
                         <top>10</top>
                         <control type="image">
@@ -381,17 +392,32 @@
                             <top>-10</top>
                             <width>1260</width>
                             <height>76</height>
-                            <include>LookListFocus</include>
-                            <visible>Control.HasFocus(50)</visible>
+                            <include>LookListGlow</include>
+                            <include content="FocusGlow"><param name="list" value="50"/></include>
                         </control>
-                        <include content="$PARAM[row]">
-                            <param name="mark" value="$PARAM[mark]"/>
-                            <param name="right" value="$PARAM[right]"/>
-                            <param name="color" value="$VAR[LibraryFocusColor]"/>
-                            <param name="sub" value="$VAR[LibraryFocusColor]"/>
-                            <param name="line" value="$VAR[LibraryFocusColor]"/>
-                            <param name="scroll" value="Control.HasFocus(50)"/>
-                        </include>
+                    </control>
+                    <control type="group">
+                        <include content="FocusLit"><param name="list" value="50"/></include>
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <control type="image">
+                                <left>-10</left>
+                                <top>-10</top>
+                                <width>1260</width>
+                                <height>76</height>
+                                <include>LookListFocus</include>
+                                <visible>Control.HasFocus(50)</visible>
+                            </control>
+                            <include content="$PARAM[row]">
+                                <param name="mark" value="$PARAM[mark]"/>
+                                <param name="right" value="$PARAM[right]"/>
+                                <param name="color" value="$VAR[LibraryFocusColor]"/>
+                                <param name="sub" value="$VAR[LibraryFocusColor]"/>
+                                <param name="line" value="$VAR[LibraryFocusColor]"/>
+                                <param name="scroll" value="Control.HasFocus(50)"/>
+                            </include>
+                        </control>
                     </control>
                 </focusedlayout>
             </control>
@@ -438,8 +464,15 @@
             </include>
         </definition>
     </include>
+    <include name="PvrGuideStill">
+        <param name="list"/>
+        <definition/>
+    </include>
     <include name="PvrGuideText">
         <param name="color" default="text_dim"/>
+        <!-- FocusRest and FocusLit in the focused layout. On the label itself: Kodi widens the controls
+             with an id only at the top of a layout -->
+        <param name="motion" default="PvrGuideStill"/>
         <definition>
             <control type="label" id="1">
                 <left>14</left>
@@ -450,6 +483,7 @@
                 <textcolor>$PARAM[color]</textcolor>
                 <selectedcolor>$PARAM[color]</selectedcolor>
                 <label>$VAR[PvrMark,, ]$INFO[ListItem.Title]</label>
+                <include content="$PARAM[motion]"><param name="list" value="50"/></include>
             </control>
         </definition>
     </include>
@@ -535,6 +569,14 @@
                     </itemlayout>
                     <focusedlayout width="604" height="84">
                         <control type="group">
+                            <include content="FocusRest"><param name="list" value="11"/></include>
+                            <control type="group">
+                                <left>10</left>
+                                <top>10</top>
+                                <include content="$PARAM[row]"/>
+                            </control>
+                        </control>
+                        <control type="group">
                             <left>10</left>
                             <top>10</top>
                             <control type="image">
@@ -542,13 +584,29 @@
                                 <top>-10</top>
                                 <width>604</width>
                                 <height>104</height>
-                                <include>LookListFocus</include>
+                                <include>LookListGlow</include>
+                                <include content="FocusGlow"><param name="list" value="11"/></include>
                             </control>
-                            <include content="$PARAM[row]">
-                                <param name="color" value="focus_text"/>
-                                <param name="sub" value="focus_text"/>
-                                <param name="line" value="focus_text"/>
-                            </include>
+                        </control>
+                        <control type="group">
+                            <include content="FocusLit"><param name="list" value="11"/></include>
+                            <control type="group">
+                                <left>10</left>
+                                <top>10</top>
+                                <control type="image">
+                                    <left>-10</left>
+                                    <top>-10</top>
+                                    <width>604</width>
+                                    <height>104</height>
+                                    <include>LookListFocus</include>
+                                    <visible>Control.HasFocus(11)</visible>
+                                </control>
+                                <include content="$PARAM[row]">
+                                    <param name="color" value="focus_text"/>
+                                    <param name="sub" value="focus_text"/>
+                                    <param name="line" value="focus_text"/>
+                                </include>
+                            </control>
                         </control>
                     </focusedlayout>
                 </control>
@@ -680,6 +738,25 @@
                 </itemlayout>
                 <focusedlayout width="$PARAM[rowwidth]" height="52">
                     <control type="group">
+                        <include content="FocusRest"><param name="list" value="$PARAM[id]"/></include>
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <include content="PvrManagerCell">
+                                <param name="width" value="$PARAM[textwidth]"/>
+                                <param name="label" value="$PARAM[label]"/>
+                                <param name="color" value="text_dim"/>
+                                <param name="visible" value="![$PARAM[off]]"/>
+                            </include>
+                            <include content="PvrManagerCell">
+                                <param name="width" value="$PARAM[textwidth]"/>
+                                <param name="label" value="$PARAM[label]"/>
+                                <param name="color" value="text_mute"/>
+                                <param name="visible" value="$PARAM[off]"/>
+                            </include>
+                        </control>
+                    </control>
+                    <control type="group">
                         <left>10</left>
                         <top>10</top>
                         <control type="image">
@@ -687,37 +764,52 @@
                             <right>-10</right>
                             <top>-10</top>
                             <height>72</height>
-                            <include>LookListFocus</include>
-                            <visible>Control.HasFocus($PARAM[id])</visible>
+                            <include>LookListGlow</include>
+                            <include content="FocusGlow"><param name="list" value="$PARAM[id]"/></include>
                         </control>
-                        <control type="image">
-                            <left>6</left>
-                            <top>12</top>
-                            <width>3</width>
-                            <height>28</height>
-                            <texture colordiffuse="state">ui/white.png</texture>
-                            <visible>ListItem.IsSelected</visible>
-                        </control>
-                        <include content="PvrManagerCell">
-                            <param name="width" value="$PARAM[textwidth]"/>
-                            <param name="label" value="$PARAM[label]"/>
-                            <param name="color" value="focus_text"/>
-                            <param name="scroll" value="true"/>
-                            <param name="visible" value="Control.HasFocus($PARAM[id])"/>
-                        </include>
-                        <include content="PvrManagerCell">
-                            <param name="width" value="$PARAM[textwidth]"/>
-                            <param name="label" value="$PARAM[label]"/>
-                            <param name="color" value="text"/>
-                            <param name="visible" value="!Control.HasFocus($PARAM[id])"/>
-                        </include>
-                        <control type="image">
-                            <right>12</right>
-                            <top>9</top>
-                            <width>34</width>
-                            <height>34</height>
-                            <texture colordiffuse="focus_text">$PARAM[sign]</texture>
-                            <visible>Control.HasFocus($PARAM[id]) + $PARAM[signs]</visible>
+                    </control>
+                    <control type="group">
+                        <include content="FocusLit"><param name="list" value="$PARAM[id]"/></include>
+                        <control type="group">
+                            <left>10</left>
+                            <top>10</top>
+                            <control type="image">
+                                <left>-10</left>
+                                <right>-10</right>
+                                <top>-10</top>
+                                <height>72</height>
+                                <include>LookListFocus</include>
+                                <visible>Control.HasFocus($PARAM[id])</visible>
+                            </control>
+                            <control type="image">
+                                <left>6</left>
+                                <top>12</top>
+                                <width>3</width>
+                                <height>28</height>
+                                <texture colordiffuse="state">ui/white.png</texture>
+                                <visible>ListItem.IsSelected</visible>
+                            </control>
+                            <include content="PvrManagerCell">
+                                <param name="width" value="$PARAM[textwidth]"/>
+                                <param name="label" value="$PARAM[label]"/>
+                                <param name="color" value="focus_text"/>
+                                <param name="scroll" value="true"/>
+                                <param name="visible" value="Control.HasFocus($PARAM[id])"/>
+                            </include>
+                            <include content="PvrManagerCell">
+                                <param name="width" value="$PARAM[textwidth]"/>
+                                <param name="label" value="$PARAM[label]"/>
+                                <param name="color" value="text"/>
+                                <param name="visible" value="!Control.HasFocus($PARAM[id])"/>
+                            </include>
+                            <control type="image">
+                                <right>12</right>
+                                <top>9</top>
+                                <width>34</width>
+                                <height>34</height>
+                                <texture colordiffuse="focus_text">$PARAM[sign]</texture>
+                                <visible>Control.HasFocus($PARAM[id]) + $PARAM[signs]</visible>
+                            </control>
                         </control>
                     </control>
                 </focusedlayout>
