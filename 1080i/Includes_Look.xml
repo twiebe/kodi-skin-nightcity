@@ -358,12 +358,6 @@
         <param name="current"/>
         <param name="unfocused"/>
         <definition>
-            <!-- the fine edge every card has, under the bright one: it is there when that one has faded -->
-            <control type="image">
-                <width>$PARAM[width]</width>
-                <height>$PARAM[height]</height>
-                <texture border="16" colordiffuse="border_dim">ui/cut.png</texture>
-            </control>
             <control type="image">
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
