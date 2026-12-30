@@ -150,3 +150,9 @@ def test_no_focus_animation_holds_an_action_back():
            if {(a.text or a.get('type') or '').strip() for a in c.findall('animation')} & {'Focus', 'Unfocus'}
            and any((el.text or 'noop').strip() != 'noop' for tag in ('onfocus', 'onunfocus') for el in c.findall(tag))]
     assert bad == []
+
+
+@pytest.mark.parametrize('scheme', SCHEMES)
+def test_tags_stay_readable(scheme):
+    c = colors(scheme)
+    assert contrast(c['tag'], c['text']) >= 4.5

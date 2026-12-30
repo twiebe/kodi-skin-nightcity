@@ -511,6 +511,9 @@
     <include name="LookListFocus">
         <texture border="22" colordiffuse="focus">ui/cut_btn_glow.png</texture>
     </include>
+    <include name="LookGuideCell">
+        <texture border="22" colordiffuse="surface_alt">ui/cut_btn_glow.png</texture>
+    </include>
     <include name="LookListFocusButton">
         <texturefocus border="22" colordiffuse="focus">ui/cut_btn_glow.png</texturefocus>
         <texturenofocus/>

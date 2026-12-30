@@ -5,6 +5,7 @@
     <color name="petrol">FF151A28</color>
     <color name="surface">FF171B28</color>
     <color name="surface_alt">F020253A</color>
+    <color name="tag">F020253A</color>
     <color name="border">FFFF7A59</color>
     <color name="border_dim">26FFFFFF</color>
     <color name="state">FF282D42</color>

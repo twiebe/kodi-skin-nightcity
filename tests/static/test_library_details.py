@@ -162,7 +162,7 @@ def test_the_focused_row_turns_its_tags_dark():
     # each look its own: Nightcity the plates of its buttons, Confuse filled chips
     look = ROOT / '1080i' / 'Includes_Look.xml'
     focus = 'Control.HasFocus(5000) | Control.HasFocus(50)'  # the library's list, a plugin's
-    assert _variable('LibraryRowTag', look) == [(focus, 'focus_text'), (None, 'surface_alt')]
+    assert _variable('LibraryRowTag', look) == [(focus, 'focus_text'), (None, 'tag')]
     assert _variable('LibraryRowTagText', look) == [(focus, 'focus'), (None, 'text')]
     # the other rows: the colours without the focus (Confuse paused)
     for path in (look,):

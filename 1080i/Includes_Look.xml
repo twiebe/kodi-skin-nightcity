@@ -444,6 +444,10 @@
     <include name="LookListFocus">
         <include content="RaisedSet"><param name="set" value="RaisedRow"/></include>
     </include>
+    <!-- a programme of the guide: the plate of the buttons -->
+    <include name="LookGuideCell">
+        <include content="RaisedSet"><param name="set" value="RaisedImagePlate"/></include>
+    </include>
     <include name="LookListFocusButton">
         <param name="id"/>
         <!-- RaisedCloneFade for a row Kodi clones under ids of its own -->
@@ -707,13 +711,13 @@
         </definition>
     </include>
 
-    <!-- A tag for one technical fact: the plate of the buttons (surface_alt), light text on it -->
+    <!-- A tag for one technical fact: lighter than the plate of a button and without its edge, light text on it -->
     <include name="LookTag">
         <param name="label"/>
         <definition>
             <font>font_caps_small</font>
-            <texturenofocus border="12" colordiffuse="surface_alt">ui/cut_btn_fill.png</texturenofocus>
-            <texturefocus border="12" colordiffuse="surface_alt">ui/cut_btn_fill.png</texturefocus>
+            <texturenofocus border="12" colordiffuse="tag">ui/cut_btn_fill.png</texturenofocus>
+            <texturefocus border="12" colordiffuse="tag">ui/cut_btn_fill.png</texturefocus>
             <label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
         </definition>
     </include>
@@ -722,14 +726,14 @@
          focus, the other rows' (Rest) -->
     <variable name="LibraryRowTag">
         <value condition="Control.HasFocus(5000) | Control.HasFocus(50)">focus_text</value>
-        <value>surface_alt</value>
+        <value>tag</value>
     </variable>
     <variable name="LibraryRowTagText">
         <value condition="Control.HasFocus(5000) | Control.HasFocus(50)">focus</value>
         <value>text</value>
     </variable>
     <variable name="LibraryRowTagRest">
-        <value>surface_alt</value>
+        <value>tag</value>
     </variable>
     <variable name="LibraryRowTagTextRest">
         <value>text</value>
@@ -738,7 +742,7 @@
     <!-- The plate of a tag as an image, for a list row (no buttons there) -->
     <include name="LookTagImage">
         <param name="width"/>
-        <param name="color" default="surface_alt"/>
+        <param name="color" default="tag"/>
         <definition>
             <control type="image">
                 <width>$PARAM[width]</width>

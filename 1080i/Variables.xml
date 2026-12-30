@@ -1706,10 +1706,6 @@
         <value condition="String.IsEqual(Container(8890).ListItemAbsolute(2).Label,slot4)">03</value>
         <value>04</value>
     </variable>
-    <variable name="LibraryFocusFill">
-        <value condition="Control.HasFocus(50)">focus</value>
-        <value>state</value>
-    </variable>
     <!-- the channel manager: number and name, a * after a change that is not saved yet; a hidden
          channel has the number 0 -->
     <variable name="PvrManagerChannel">
