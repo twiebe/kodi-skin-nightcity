@@ -51,15 +51,15 @@ def shape(width, height, corner, corners):
 
 
 def light(color, geometry):
-    """The focused fill: brightest in the middle, darker to the rim, an edge line a little
-    lighter than its colour (near white it stood out as a frame, most of all on pink), a halo."""
+    """The focused fill: brightest in the middle, darker to the rim, an edge line in the
+    plain colour (a lighter one stood out as a frame, most of all on pink), a halo."""
     width, height = geometry[:2]
     fill, line, halo, x, y = shape(*geometry)
     d = np.sqrt((((x - fill.shape[1] / 2) / (width / 2)) ** 2 * .75) + (((y - fill.shape[0] / 2) / (height / 2)) ** 2 * .45))
     core = np.clip(1 - d, 0, 1)[..., None]
     body = color * (.78 + .22 * np.clip(core * 1.8, 0, 1))
     body = mix(body, WHITE, .22 * core)
-    rgb = mix(body, mix(color, WHITE, .25), line[..., None])
+    rgb = mix(body, color, line[..., None])
     rgb = np.where(fill[..., None] > .02, rgb, color)
     return rgb, fill, line * fill, np.clip(halo * .85 - fill, 0, 1)
 
