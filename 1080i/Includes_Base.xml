@@ -1305,8 +1305,6 @@
             <control type="group">
                 <animation effect="zoom" end="LookCardFocusZoom" center="auto" time="LookCardFocusTime" condition="$PARAM[focused]">$PARAM[zoom]</animation>
                 <animation effect="zoom" start="LookCardFocusZoom" end="100" center="auto" time="LookFocusOut" reversible="false">Unfocus</animation>
-                <animation effect="fade" start="100" end="75" time="150" condition="$PARAM[dim]">Conditional</animation>
-                <animation effect="fade" start="100" end="75" time="LookFocusOut" reversible="false" condition="$PARAM[focused]">Unfocus</animation>
                 <include content="LookCardFocus">
                     <param name="glowwidth" value="$PARAM[glowwidth]"/>
                     <param name="glowheight" value="$PARAM[glowheight]"/>
