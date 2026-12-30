@@ -132,6 +132,9 @@ def main():
             if name == 'tile':  # an image of its own under the focused one, without the margin
                 still = still.crop((GLOW_PAD, GLOW_PAD, still.width - GLOW_PAD, still.height - GLOW_PAD))
             still.save(out / {'button': 'button_plate.png', 'tile': 'tile_frame.png'}[name], optimize=True)
+        rgb, alpha = plate(colors['surface_alt'], colors['focus'], BUTTON)
+        tag = Image.fromarray(np.dstack([rgb, alpha * 255]).round().astype('uint8'), 'RGBA')
+        tag.crop((GLOW_PAD, GLOW_PAD, tag.width - GLOW_PAD, tag.height - GLOW_PAD)).save(out / 'tag_plate.png', optimize=True)
         base, lit = None, light(colors['focus'], BUTTON)
         save_animation([render(lit, base, *step) for step in FADE_IN], out / 'row_in.apng')
         Image.fromarray(render(lit, base, 1, 1), 'RGBA').save(out / 'row_fill.png', optimize=True)

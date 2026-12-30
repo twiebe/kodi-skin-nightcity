@@ -8,7 +8,7 @@ from navigation import load
 
 LOOK = ROOT / 'media' / 'ui' / 'look'
 SCHEMES = sorted(p.stem for p in (ROOT / 'colors').glob('*.xml'))
-FILES = {'pill_fill.png', 'pill_glow.png', 'button_in.apng', 'button_out.apng', 'button_plate.png', 'record_in.apng', 'row_fill.png', 'row_in.apng',
+FILES = {'tag_plate.png', 'pill_fill.png', 'pill_glow.png', 'button_in.apng', 'button_out.apng', 'button_plate.png', 'record_in.apng', 'row_fill.png', 'row_in.apng',
          'tile_frame.png', 'tile_in.apng', 'tile_out.apng'}
 FADES = sorted(name for name in FILES if name.endswith('.apng'))
 
@@ -155,4 +155,4 @@ def test_no_focus_animation_holds_an_action_back():
 @pytest.mark.parametrize('scheme', SCHEMES)
 def test_tags_stay_readable(scheme):
     c = colors(scheme)
-    assert contrast(c['tag'], c['text']) >= 4.5
+    assert min(contrast(p, c['text']) for p in middle(Image.open(LOOK / scheme / 'tag_plate.png'))) >= 4.5

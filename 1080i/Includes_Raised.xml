@@ -163,6 +163,21 @@
             <texture border="22">ui/look/$PARAM[scheme]/button_in.apng</texture>
         </definition>
     </include>
+    <!-- a tag, as a button and as an image; `plate` darkens it on a lit row -->
+    <include name="RaisedTagButton">
+        <param name="scheme"/>
+        <definition>
+            <texturenofocus border="12">ui/look/$PARAM[scheme]/tag_plate.png</texturenofocus>
+            <texturefocus border="12">ui/look/$PARAM[scheme]/tag_plate.png</texturefocus>
+        </definition>
+    </include>
+    <include name="RaisedTagImage">
+        <param name="scheme"/>
+        <param name="plate"/>
+        <definition>
+            <texture border="12" colordiffuse="$PARAM[plate]">ui/look/$PARAM[scheme]/tag_plate.png</texture>
+        </definition>
+    </include>
     <include name="RaisedTileFrame">
         <param name="scheme"/>
         <definition>

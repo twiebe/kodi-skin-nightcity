@@ -529,8 +529,8 @@ line (title and tags) fades out while the bubble shows. `tests/static/test_windo
 | Pink (`accent2`) | order and identity: names or numbers something, never changes with input | the kicker line over titles, dialog headings, the numbering in the settings (rail numbers), of the rows on the pages of Home and on the system page (tile numbers), the heading of a notification |
 | Yellow (`accent3`/`warn`) | warnings only | notifications that warn about something |
 
-- A tag (year, runtime, resolution) is a flat plate a step lighter than a button's (`tag`) and has no
-  edge: an edge says that OK does something here.
+- A tag (year, runtime, resolution) is the plate of a button with its edge, only smaller: without the
+  edge it sank into the page beside the buttons, a lighter plate stood out more than they do.
 - Pink never shows state or cursor; that is the dimmed blue. At most one pink element per area.
   The one exception is a running recording in the player: ● Recording under the clock and the Rec
   button, whose focus fill turns pink too, so pressing it shows at once.
