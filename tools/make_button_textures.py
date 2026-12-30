@@ -64,13 +64,9 @@ def light(color, geometry):
 
 
 def plate(surface, color, geometry):
-    """The same shape without light: the scheme's surface_alt, flat, and an edge that catches the
-    light from above and runs out to the bottom."""
-    height = geometry[1]
-    fill, line, _, _, y = shape(*geometry)
-    down = np.clip((y - GLOW_PAD) / height, 0, 1)[..., None]
-    edge = mix(mix(surface, color, .34), mix(surface, color, .04), down)
-    return mix(surface, edge, line[..., None]), fill * .96
+    """The same shape without light: the scheme's surface_alt, flat, with a fine even edge."""
+    fill, line = shape(*geometry)[:2]
+    return mix(surface, mix(surface, color, .16), line[..., None]), fill * .96
 
 
 def ease(t):
