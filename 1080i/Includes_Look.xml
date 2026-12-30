@@ -396,7 +396,7 @@
         </definition>
     </include>
 
-    <!-- A button (Includes_Raised.xml): a raised dark plate, light text on it (a primary one cyan);
+    <!-- A button (Includes_Raised.xml): a flat dark plate, light text on it (a primary one cyan);
          with the focus a luminous fill with its glow, fading in and out. Only the tags are flat. -->
     <include name="LookButtonTextures">
         <param name="id"/>
@@ -748,7 +748,7 @@
         </definition>
     </include>
 
-    <!-- A tag for one technical fact: the plate of the buttons with its edge, light text on it -->
+    <!-- A tag for one technical fact: the plate of the buttons, light text on it -->
     <include name="LookTag">
         <param name="label"/>
         <definition>

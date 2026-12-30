@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <!-- The raised buttons (DESIGN.md, What the colours say): a dark plate with a fine edge, and
+    <!-- The raised buttons (DESIGN.md, What the colours say): a flat dark plate, and
          on the focused one a luminous fill that fades in and out. The textures carry the colours of their
          scheme (media/ui/look/SCHEME, tools/make_button_textures.py): a colordiffuse only
          multiplies, so it gives no edge lighter than itself. Kodi reads a button's texture files
