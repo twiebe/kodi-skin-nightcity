@@ -560,7 +560,7 @@ line (title and tags) fades out while the bubble shows. `tests/static/test_windo
   playing time, and the dog-ear of an unwatched title. The seek line's chapter marks are the
   colour of its track (`border_dim`).
 - Every card has the cut corners, the netrunner shape, focused or not. An unfocused card has a
-  faint frame in `border_dim`; the focus brings the bright cyan frame and the glow.
+  faint frame in `border_dim` and is as bright as the focused one; the focus brings the bright cyan frame and the glow.
 - The cursor glows: a soft cyan halo around the focused card, button, pill, row or tile. Kodi
   draws a control only inside its own rect, so a glowing button is 10 px larger on each side
   than it looks (padded textures, `tests/static/test_glow.py`).
@@ -568,7 +568,8 @@ line (title and tags) fades out while the bubble shows. `tests/static/test_windo
   category of the settings are a flat dark plate with a fine even edge (a gradient on the
   plate looked too heavy); the focus fills it with light, brightest in the middle. The label changes over at once: halfway
   through a fade it is hard to read. The light comes up in 80 ms and goes out in 120, fill, edge and
-  halo as one: an edge that outlasts its fill is an empty frame, and anything slower drags. Tags, cards and the rows of a list stay flat, so what has an edge can be pressed. The same
+  halo as one: an edge that outlasts its fill is an empty frame, and anything slower drags. The rows of a list stay flat. Tags and cards have the same fine edge: a dark poster or a card
+  without a picture ran into the page. The same
   goes for rows, tiles, the top menu and the frame and glow of cards: the same times wherever the cursor
   moves, a card shrinks back with its light. A list draws its focused layout until the fade is over, so that layout has three
   layers (`FocusRest`, `FocusGlow`, `FocusLit`). The context menu alone changes at once: Kodi takes
