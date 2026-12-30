@@ -194,7 +194,6 @@
                     <left>14</left>
                     <top>24</top>
                     <include content="MusicCard">
-                        <param name="dim" value="Control.HasFocus(51)"/>
                     </include>
                 </control>
             </itemlayout>

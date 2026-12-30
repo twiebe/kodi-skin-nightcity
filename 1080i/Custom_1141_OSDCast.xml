@@ -147,7 +147,6 @@
             <onclick>noop</onclick>
             <itemlayout width="188" height="340">
                 <include content="CastCard">
-                    <param name="dim" value="Control.HasFocus(6501)"/>
                 </include>
             </itemlayout>
             <focusedlayout width="188" height="340">

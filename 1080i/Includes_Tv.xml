@@ -250,7 +250,6 @@
     <include name="TvChannelCard">
         <param name="image"/>
         <param name="noart" default="false"/>
-        <param name="dim" default="false"/>
         <param name="focused" default="false"/>
         <definition>
             <include content="CutCard">
@@ -260,7 +259,6 @@
                 <param name="glowwidth" value="448"/>
                 <param name="glowheight" value="273"/>
                 <param name="image" value=""/>
-                <param name="dim" value="$PARAM[dim]"/>
                 <param name="focused" value="$PARAM[focused]"/>
                 <include content="TvLogo">
                     <param name="image" value="$INFO[ListItem.Art(icon)]"/>
@@ -284,7 +282,6 @@
     <include name="TvRecordingCard">
         <param name="image"/>
         <param name="noart" default="false"/>
-        <param name="dim" default="false"/>
         <param name="focused" default="false"/>
         <definition>
             <include content="CutCard">
@@ -294,7 +291,6 @@
                 <param name="glowwidth" value="448"/>
                 <param name="glowheight" value="273"/>
                 <param name="image" value="$VAR[TvCardImage]"/>
-                <param name="dim" value="$PARAM[dim]"/>
                 <param name="focused" value="$PARAM[focused]"/>
                 <include content="TvLogo">
                     <param name="image" value="$INFO[ListItem.Art(icon)]"/>

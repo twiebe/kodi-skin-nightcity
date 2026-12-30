@@ -131,7 +131,6 @@
                         <left>14</left>
                         <top>24</top>
                         <include content="MusicCard">
-                            <param name="dim" value="Control.HasFocus(700)"/>
                         </include>
                         <!-- the playing track: a dark blue line a little above its cover, like
                              the current episode of an episode page (EpisodeCard) -->

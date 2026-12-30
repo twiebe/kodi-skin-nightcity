@@ -1781,7 +1781,6 @@
                             <include content="$PARAM[card]">
                                 <param name="image" value="$PARAM[art]"/>
                                 <param name="noart" value="$PARAM[noart]"/>
-                                <param name="dim" value="Control.HasFocus($PARAM[id])"/>
                             </include>
                             <include content="$PARAM[split]">
                                 <param name="visible" value="Integer.IsEqual(ListItem.CurrentItem,Container($PARAM[splitloader]).NumItems) + Integer.IsGreater(Container($PARAM[splitloader]).NumItems,1)"/>

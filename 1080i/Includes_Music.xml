@@ -7,7 +7,6 @@
          under the card -->
     <include name="MusicCard">
         <param name="focused" default="false"/>
-        <param name="dim" default="false"/>
         <param name="labels" default="true"/>
         <!-- the title's colour: accent for the cursor, also while its list has no focus -->
         <param name="titlecolor" default="text_dim"/>
@@ -20,7 +19,6 @@
                     <param name="glowheight" value="248"/>
                     <param name="image" value="$INFO[ListItem.Art(thumb)]"/>
                     <param name="focused" value="$PARAM[focused]"/>
-                    <param name="dim" value="$PARAM[dim]"/>
                     <control type="textbox">
                         <left>16</left>
                         <top>16</top>
@@ -216,7 +214,6 @@
                             <left>24</left>
                             <top>34</top>
                             <include content="MusicCard">
-                                <param name="dim" value="Control.HasFocus($PARAM[id])"/>
                             </include>
                         </control>
                     </itemlayout>

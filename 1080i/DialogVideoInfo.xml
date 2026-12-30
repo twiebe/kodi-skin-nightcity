@@ -755,7 +755,6 @@
                     <onclick condition="$EXP[InfoPlaying]">SetFocus(9000)</onclick>
                     <itemlayout width="352" height="300">
                         <include content="EpisodeCard">
-                            <param name="dim" value="Control.HasFocus(5100)"/>
                         </include>
                     </itemlayout>
                     <focusedlayout width="352" height="300">
@@ -900,7 +899,6 @@
                     <onclick>noop</onclick>
                     <itemlayout width="188" height="424">
                         <include content="CastCard">
-                            <param name="dim" value="Control.HasFocus(5500)"/>
                         </include>
                     </itemlayout>
                     <focusedlayout width="188" height="424">
@@ -941,7 +939,6 @@
                             <top>34</top>
                             <include content="CutCard">
                                 <param name="image" value="$VAR[CardArt]"/>
-                                <param name="dim" value="Control.HasFocus(5510)"/>
                                 <include>CardExtras</include>
                             </include>
                         </control>
@@ -987,7 +984,6 @@
                     <ondown>Action(Select)</ondown>
                     <itemlayout width="188" height="424">
                         <include content="CastCard">
-                            <param name="dim" value="Control.HasFocus(50)"/>
                         </include>
                     </itemlayout>
                     <focusedlayout width="188" height="424">

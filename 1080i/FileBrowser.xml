@@ -53,7 +53,6 @@
                         <left>24</left>
                         <top>24</top>
                         <include content="ImageCard">
-                            <param name="dim" value="Control.HasFocus(451)"/>
                         </include>
                     </control>
                 </itemlayout>

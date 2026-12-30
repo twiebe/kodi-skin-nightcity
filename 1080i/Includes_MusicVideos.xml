@@ -10,7 +10,6 @@
          symbol, as every card. -->
     <include name="MusicVideoCard">
         <param name="image"/>
-        <param name="dim" default="false"/>
         <param name="focused" default="false"/>
         <param name="noart" default="String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart))"/>
         <definition>
@@ -21,7 +20,6 @@
                 <param name="glowwidth" value="448"/>
                 <param name="glowheight" value="273"/>
                 <param name="image" value="$PARAM[image]"/>
-                <param name="dim" value="$PARAM[dim]"/>
                 <param name="focused" value="$PARAM[focused]"/>
                 <include content="CardExtras">
                     <param name="textwidth" value="368"/>
@@ -121,7 +119,6 @@
                             <include content="MusicVideoCard">
                                 <param name="image" value="$INFO[ListItem.Art(thumb)]"/>
                                 <param name="noart" value="String.IsEmpty(ListItem.Art(thumb))"/>
-                                <param name="dim" value="Control.HasFocus($PARAM[id])"/>
                             </include>
                         </control>
                     </itemlayout>

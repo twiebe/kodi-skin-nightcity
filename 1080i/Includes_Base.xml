@@ -1274,7 +1274,7 @@
     </include>
 
     <!-- Poster or thumb with cut corners. When `focused` holds it gets a cyan outline and glow
-         and grows a little; `dim` darkens it (unfocused cards of a focused row). -->
+         and grows a little; the others stay as bright. -->
     <include name="CutCard">
         <param name="width" default="200"/>
         <param name="height" default="300"/>
@@ -1285,7 +1285,6 @@
         <param name="glowwidth" default="248"/>
         <param name="glowheight" default="348"/>
         <param name="focused" default="false"/>
-        <param name="dim" default="false"/>
         <!-- the card stands for what the page is about (the current episode): a stronger frame
              than the others while it has no focus -->
         <param name="current" default="false"/>

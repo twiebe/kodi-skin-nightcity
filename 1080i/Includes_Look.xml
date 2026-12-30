@@ -102,13 +102,11 @@
     </variable>
     <include name="LookRowWideCard">
         <param name="image"/>
-        <param name="dim" default="false"/>
         <param name="focused" default="false"/>
         <param name="noart" default="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster))"/>
         <definition>
             <include content="CutCard">
                 <param name="image" value="$PARAM[image]"/>
-                <param name="dim" value="$PARAM[dim]"/>
                 <param name="focused" value="$PARAM[focused]"/>
                 <include content="CardExtras">
                     <param name="noart" value="$PARAM[noart]"/>
@@ -122,7 +120,6 @@
     <constant name="LookRowLandscapeItemWidth">428</constant>
     <include name="LookRowLandscapeCard">
         <param name="image"/>
-        <param name="dim" default="false"/>
         <param name="focused" default="false"/>
         <param name="noart" default="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster))"/>
         <definition>
@@ -133,7 +130,6 @@
                 <param name="glowwidth" value="448"/>
                 <param name="glowheight" value="273"/>
                 <param name="image" value="$PARAM[image]"/>
-                <param name="dim" value="$PARAM[dim]"/>
                 <param name="focused" value="$PARAM[focused]"/>
                 <include content="CardExtras">
                     <param name="textwidth" value="368"/>
@@ -219,13 +215,11 @@
     </variable>
     <include name="LookRowCard">
         <param name="image"/>
-        <param name="dim" default="false"/>
         <param name="focused" default="false"/>
         <param name="noart" default="String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster))"/>
         <definition>
             <include content="CutCard">
                 <param name="image" value="$PARAM[image]"/>
-                <param name="dim" value="$PARAM[dim]"/>
                 <param name="focused" value="$PARAM[focused]"/>
                 <include content="CardExtras">
                     <param name="noart" value="$PARAM[noart]"/>

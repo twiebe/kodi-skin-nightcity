@@ -130,7 +130,6 @@
             <onback>90</onback>
             <itemlayout width="356" height="300">
                 <include content="ChapterCard">
-                    <param name="dim" value="Control.HasFocus(11)"/>
                 </include>
             </itemlayout>
             <focusedlayout width="356" height="300">

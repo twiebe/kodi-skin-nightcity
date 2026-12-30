@@ -282,7 +282,6 @@
          chapter images, else Kodi's own (ChapterThumb). -->
     <include name="ChapterCard">
         <param name="focused" default="false"/>
-        <param name="dim" default="false"/>
         <definition>
             <control type="group">
                 <left>24</left>
@@ -295,7 +294,6 @@
                     <param name="glowwidth" value="368"/>
                     <param name="glowheight" value="228"/>
                     <param name="focused" value="$PARAM[focused]"/>
-                    <param name="dim" value="$PARAM[dim]"/>
                 </include>
                 <control type="label">
                     <top>192</top>

@@ -330,7 +330,6 @@
                     <top>36</top>
                     <include content="MusicVideoCard">
                         <param name="image" value="$VAR[MusicVideoArt]"/>
-                        <param name="dim" value="Control.HasFocus(51)"/>
                     </include>
                 </control>
             </itemlayout>
@@ -350,7 +349,6 @@
                     <top>36</top>
                     <include content="CutCard">
                         <param name="image" value="$VAR[CardArt]"/>
-                        <param name="dim" value="Control.HasFocus(51)"/>
                         <include>CardExtras</include>
                     </include>
                 </control>
