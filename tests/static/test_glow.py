@@ -19,7 +19,7 @@ UI = ROOT / 'media' / 'ui'
 FOCUS = {'focus', 'accent', '$VAR[HomePagesFocusColor]'}
 RAISED = 'ui/look/defaults/'
 # the raised textures and their borders, all padded but the tile's plate, an image of its own
-RAISED_BORDERS = {'button_in.apng': 22, 'button_out.apng': 22, 'button_plate.png': 22, 'row_in.apng': 22, 'row_fill.png': 22,
+RAISED_BORDERS = {'button_in.apng': 22, 'button_out.apng': 22, 'button_plate.png': 22, 'row_in.apng': 22, 'row_fill.png': 22, 'pill_fill.png': 22, 'pill_glow.png': 22,
                   'record_in.apng': 22, 'tile_in.apng': 26, 'tile_out.apng': 26, 'tile_frame.png': 16}
 # plain texture: its padded twin and the plain one's border
 PADDED = {'ui/cut_fill.png': ('ui/cut_fill_glow.png', 16)}

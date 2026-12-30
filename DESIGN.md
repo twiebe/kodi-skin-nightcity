@@ -564,10 +564,10 @@ line (title and tags) fades out while the bubble shows. `tests/static/test_windo
   than it looks (padded textures, `tests/static/test_glow.py`).
 - **Buttons are raised, the focused one is lit.** Without the focus a button, a tile and the chosen
   category of the settings are a flat dark plate whose fine edge catches light at the top (a
-  gradient on the plate looked too heavy); the focus fills it with light, brightest in the middle, and that light fades in (~130 ms, its halo ~200) and out
-  (~200 ms). Tags, cards and the rows of a list stay flat, so what has an edge can be pressed. A
-  settings row has no fade out: Kodi makes the rows anew with each category, and all of them would
-  light up. The textures are per colour scheme (`tools/make_button_textures.py`,
+  gradient on the plate looked too heavy); the focus fills it with light, brightest in the middle. Label and fill change over at once, the edge and the halo
+  fade in and out (~200 ms): a label halfway through a fade is hard to read. Tags, cards and the rows of a list stay flat, so what has an edge can be pressed. A
+  row or tile has no fade out: a settings row is made anew with each category, and all of them
+  would light up; a list keeps the dark label until the fade is over. The textures are per colour scheme (`tools/make_button_textures.py`,
   `Includes_Raised.xml`, `tests/static/test_raised_buttons.py`): a new scheme needs its set, its
   condition in `RaisedSet` and a place in the exception for the default one.
 - One cursor on screen. While a modal dialog is open over a page, the page's focus dims to 30 %,

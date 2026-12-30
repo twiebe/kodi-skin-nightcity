@@ -528,6 +528,9 @@
     </include>
 
     <!-- The fill behind the quick menu's icon in the top line while it has the focus -->
+    <include name="LookButtonGlowNoFocus">
+        <texturenofocus/>
+    </include>
     <include name="LookButtonAltPlate">
         <alttexturefocus border="37" colordiffuse="border_dim">ui/pill_pad.png</alttexturefocus>
         <alttexturenofocus border="37" colordiffuse="border_dim">ui/pill_pad.png</alttexturenofocus>

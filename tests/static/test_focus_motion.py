@@ -30,9 +30,9 @@ def test_spotlight_pills_hide_by_fade_not_visibility():
         assert 'HasFocus' not in visible, visible
     for layer, cond in (('SpotlightPillPlate', 'Control.HasFocus'), ('SpotlightPillFill', '!Control.HasFocus')):
         body = _include(layer, 'Includes_Home.xml')
-        assert re.search(r'<animation effect="fade" start="100" end="0" time="130" condition="{}\(\$PARAM\[button\]\)">Conditional</animation>'.format(re.escape(cond)), body), layer
+        assert re.search(r'<animation effect="fade" start="100" end="0" time="0"(?: reversible="false")? condition="{}\(\$PARAM\[button\]\)">Conditional</animation>'.format(re.escape(cond)), body), layer
     pills = _include('SpotlightPills', 'Includes_Home.xml')
-    plates, fills = re.findall(r'<control type="grouplist">(.*?)</control>', pills, re.S)
+    plates, glows, fills = re.findall(r'<control type="grouplist">(.*?)</control>', pills, re.S)
     strip = lambda g: re.sub(r'\s*<param name="(layer|color|textcolor)" value="[^"]*"/>|\s*<include>SpotlightMore</include>', '', g)
     # the same pills in both layers, so each fill stands on its plate
-    assert strip(plates) == strip(fills)
+    assert strip(plates) == strip(glows) == strip(fills)

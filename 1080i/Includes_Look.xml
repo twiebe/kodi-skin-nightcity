@@ -422,7 +422,12 @@
     <!-- The fill for a button that shows another one's focus: it has no focus itself -->
     <include name="LookButtonFillNoFocus">
         <colordiffuse>$VAR[RaisedColor]</colordiffuse>
-        <include content="RaisedSet"><param name="set" value="RaisedButtonLit"/></include>
+        <include content="RaisedSet"><param name="set" value="RaisedPillFill"/></include>
+    </include>
+    <!-- its halo, under the fill and on for a moment after it -->
+    <include name="LookButtonGlowNoFocus">
+        <colordiffuse>$VAR[RaisedColor]</colordiffuse>
+        <include content="RaisedSet"><param name="set" value="RaisedPillGlow"/></include>
     </include>
     <!-- The alt textures of a button that keeps the focus but looks as without it (the OSD's
          chapters), and of the record button while it records -->
@@ -433,10 +438,10 @@
         <include content="RaisedSet"><param name="set" value="RaisedButtonAltRecord"/></include>
     </include>
 
-    <!-- The focused row of a list: the fill as an image of the row, and as the textures of a row
+    <!-- No fade out in a list: Kodi draws the row with its dark label until such an animation is over.
+         The focused row of a list: the fill as an image of the row, and as the textures of a row
          that is a button (its alt texture: the settings category that is shown) -->
     <include name="LookListFocus">
-        <animation effect="fade" start="100" end="0" time="130" reversible="false">Unfocus</animation>
         <include content="RaisedSet"><param name="set" value="RaisedRow"/></include>
     </include>
     <include name="LookListFocusButton">
@@ -488,7 +493,6 @@
 
     <!-- The fill behind the quick menu's icon in the top line while it has the focus -->
     <include name="LookMenuIconFocus">
-        <animation effect="fade" start="100" end="0" time="130">Hidden</animation>
         <include content="RaisedSet"><param name="set" value="RaisedRow"/></include>
     </include>
 
@@ -498,7 +502,6 @@
         <include content="RaisedSet"><param name="set" value="RaisedTileFrame"/></include>
     </include>
     <include name="LookTileFocus">
-        <animation effect="fade" start="100" end="0" time="130" reversible="false">Unfocus</animation>
         <include content="RaisedSet"><param name="set" value="RaisedTileFocus"/></include>
     </include>
     <include name="LookTileButtonTextures">

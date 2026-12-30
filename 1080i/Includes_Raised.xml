@@ -100,10 +100,16 @@
             <texturenofocus border="22" colordiffuse="$PARAM[plate]">ui/look/$PARAM[scheme]/button_plate.png</texturenofocus>
         </definition>
     </include>
-    <include name="RaisedButtonLit">
+    <include name="RaisedPillGlow">
         <param name="scheme"/>
         <definition>
-            <texturenofocus border="22">ui/look/$PARAM[scheme]/row_fill.png</texturenofocus>
+            <texturenofocus border="22">ui/look/$PARAM[scheme]/pill_glow.png</texturenofocus>
+        </definition>
+    </include>
+    <include name="RaisedPillFill">
+        <param name="scheme"/>
+        <definition>
+            <texturenofocus border="22">ui/look/$PARAM[scheme]/pill_fill.png</texturenofocus>
         </definition>
     </include>
     <!-- as alt textures: a button that keeps the focus but looks as without it; one that records -->

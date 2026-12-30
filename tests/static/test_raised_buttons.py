@@ -8,7 +8,7 @@ from navigation import load
 
 LOOK = ROOT / 'media' / 'ui' / 'look'
 SCHEMES = sorted(p.stem for p in (ROOT / 'colors').glob('*.xml'))
-FILES = {'button_in.apng', 'button_out.apng', 'button_plate.png', 'record_in.apng', 'row_fill.png', 'row_in.apng',
+FILES = {'pill_fill.png', 'pill_glow.png', 'button_in.apng', 'button_out.apng', 'button_plate.png', 'record_in.apng', 'row_fill.png', 'row_in.apng',
          'tile_frame.png', 'tile_in.apng', 'tile_out.apng'}
 FADES = sorted(name for name in FILES if name.endswith('.apng'))
 
@@ -71,6 +71,22 @@ def test_labels_stay_readable(scheme):
     c = colors(scheme)
     for name, color in (('row_fill.png', c['focus_text']), ('button_plate.png', c['text'])):
         assert min(contrast(p, color) for p in middle(Image.open(LOOK / scheme / name))) >= 4.5, name
+
+
+@pytest.mark.parametrize('scheme', SCHEMES)
+def test_labels_stay_readable_while_the_fill_fades(scheme):
+    """Kodi changes the label's colour with the focus, at the first frame of the fade."""
+    c = colors(scheme)
+    for name, color in (('button_in.apng', c['focus_text']), ('button_out.apng', c['text'])):
+        first = frames(LOOK / scheme / name)[0][0]
+        assert min(contrast(p, color) for p in middle(first)) >= 3, name
+
+
+def test_no_fade_out_in_a_list():
+    """Kodi draws the focused layout, dark label and all, until an Unfocus animation is over."""
+    look = parse(ROOT / '1080i' / 'Includes_Look.xml')
+    for name in ('LookListFocus', 'LookTileFocus'):
+        assert next(i for i in look.iter('include') if i.get('name') == name).find('animation') is None, name
 
 
 @pytest.mark.parametrize('name', FADES)
