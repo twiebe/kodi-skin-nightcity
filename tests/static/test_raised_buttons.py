@@ -153,7 +153,7 @@ def test_animations_outlast_the_fades():
     root = parse(ROOT / '1080i' / 'Includes_Raised.xml')
     times = [int(el.get('time')) for name in ('RaisedButtonFade', 'RaisedRowFade', 'RaisedCloneFade') for el in
              next(i for i in root.iter('include') if i.get('name') == name).iter() if el.get('start') == '98']
-    assert len(times) == 8 and min(times) >= longest * 1000 / 24
+    assert len(times) == 10 and min(times) >= longest * 1000 / 24
 
 
 def raised_controls():
@@ -199,3 +199,15 @@ def test_a_row_chosen_without_the_focus_is_not_empty():
     assert rest.find('.//visible') is None
     moves = {(a.text, a.get('start'), a.get('end')) for a in rest.iter('animation')}
     assert moves == {('Conditional', '0,-3000', '0,-3000'), ('Unfocus', '0,3000', '0,3000')}
+
+
+@pytest.mark.parametrize('name', ['RaisedButtonFade', 'RaisedRowFade', 'RaisedCloneFade'])
+def test_a_new_control_draws_its_fade_out_to_the_end(name):
+    """A control Kodi builds anew (the skin loaded for another scheme) starts with the fade out of a
+    focus it never had. Kodi draws no further frame of it unless an animation runs: without this one
+    all categories of Skin settings stayed lit until the cursor moved."""
+    root = parse(ROOT / '1080i' / 'Includes_Raised.xml')
+    fade = next(i for i in root.iter('include') if i.get('name') == name)
+    opening = [a for a in fade.iter('animation') if (a.get('type') or a.text) == 'WindowOpen']
+    assert opening, name
+    assert max(int(e.get('time')) for a in opening for e in ([a] if a.get('time') else a.iter('effect'))) >= 360

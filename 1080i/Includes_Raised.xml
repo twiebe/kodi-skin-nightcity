@@ -63,12 +63,15 @@
             </animation>
         </definition>
     </include>
-    <!-- The same for a row; its afterglow is only drawn where RowRest allows it -->
+    <!-- The same for a row; its afterglow is only drawn where RowRest allows it. WindowOpen: without it
+         nothing draws a new row again (the skin loaded anew for another scheme), and the first
+         picture of the fade stands on the screen until the cursor moves -->
     <include name="RaisedRowFade">
         <param name="id"/>
         <definition>
             <animation effect="fade" start="98" end="100" time="360" reversible="false" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
             <animation effect="fade" start="98" end="100" time="360" reversible="false" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
+            <animation effect="fade" start="98" end="100" time="360" reversible="false">WindowOpen</animation>
         </definition>
     </include>
     <!-- The same for a row Kodi clones for its settings: its id is not known here, and it has no
@@ -78,6 +81,7 @@
         <definition>
             <animation effect="fade" start="98" end="100" time="360" reversible="false">Focus</animation>
             <animation effect="fade" start="98" end="100" time="360" reversible="false">Unfocus</animation>
+            <animation effect="fade" start="98" end="100" time="360" reversible="false">WindowOpen</animation>
         </definition>
     </include>
 
