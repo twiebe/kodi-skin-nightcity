@@ -135,8 +135,9 @@ def test_the_settings_categories_round():
     assert _actions(controls['3'], 'ondown') == [('', '20')]
     assert _actions(controls['3'], 'onup') == [('', '20')]
     level = controls['9003']
-    assert _actions(level, 'onup') == rows_last('3')
-    assert _actions(level, 'ondown') == rows_first('3')
+    leave = [('', 'ClearProperty(nc.level.changed)')]  # the categories may glow again (RailRest)
+    assert _actions(level, 'onup') == leave + rows_last('3')
+    assert _actions(level, 'ondown') == leave + rows_first('3')
 
 
 def test_the_playlist_rule_round():

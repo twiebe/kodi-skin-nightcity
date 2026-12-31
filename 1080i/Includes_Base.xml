@@ -58,6 +58,13 @@
             <visible>Control.HasFocus($PARAM[list])</visible>
         </definition>
     </include>
+    <!-- Not visible for Kodi (Control.IsVisible) until its delay is over, which is
+         longer than the fade out of a row (RowRest and RailRest, Includes_Look.xml) -->
+    <include name="RestReady">
+        <control type="group" id="9097">
+            <animation effect="fade" start="100" end="100" delay="400" time="0" reversible="false">WindowOpen</animation>
+        </control>
+    </include>
     <include name="FocusLit">
         <param name="list"/>
         <definition>

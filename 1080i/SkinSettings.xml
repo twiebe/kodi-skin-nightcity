@@ -22,6 +22,7 @@
     <include>HomePagesDefaults</include>
     <controls>
         <include>Background</include>
+        <include>RestReady</include>
         <include content="StatusBar">
             <param name="title" value="$LOCALIZE[166]"/>
         </include>

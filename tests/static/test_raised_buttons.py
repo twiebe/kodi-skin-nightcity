@@ -124,7 +124,8 @@ def test_new_settings_rows_do_not_light_up():
     look = parse(ROOT / '1080i' / 'Includes_Look.xml')
     for name, group in (('RowRest', '5'), ('RailRest', '3')):
         values = [(v.get('condition'), v.text) for v in next(v for v in look.iter('variable') if v.get('name') == name)]
-        assert ('Window.IsActive(SettingsCategory.xml) + ControlGroup({}).HasFocus()'.format(group), 'FFFFFFFF') in values
+        assert any(c and c.startswith('Window.IsActive(SettingsCategory.xml) + ControlGroup({}).HasFocus() + '.format(group))
+                   and color == 'FFFFFFFF' for c, color in values)
         assert values[-1] == (None, '00FFFFFF')
 
 
@@ -211,3 +212,34 @@ def test_a_new_control_draws_its_fade_out_to_the_end(name):
     opening = [a for a in fade.iter('animation') if (a.get('type') or a.text) == 'WindowOpen']
     assert opening, name
     assert max(int(e.get('time')) for a in opening for e in ([a] if a.get('time') else a.iter('effect'))) >= 360
+
+
+@pytest.mark.parametrize('window', ['SettingsCategory.xml', 'SkinSettings.xml'])
+def test_new_rows_do_not_light_up(window):
+    """Rows come up with the fade out of a focus they never had. The colour of that light waits for a
+    control Kodi takes as hidden until the fade is over, so a page opens without all of them flashing."""
+    look = parse(ROOT / '1080i' / 'Includes_Look.xml')
+    for name in ('RowRest', 'RailRest'):
+        variable = next(v for v in look.iter('variable') if v.get('name') == name)
+        lit = [v for v in variable if v.text != '00FFFFFF']
+        assert lit and all('Control.IsVisible(9097)' in v.get('condition') for v in lit), name
+    ready = next(i for i in parse(ROOT / '1080i' / 'Includes_Base.xml').iter('include') if i.get('name') == 'RestReady')
+    assert int(ready.find('.//animation').get('delay')) > 360
+    controls = parse(ROOT / '1080i' / window).find('controls')
+    assert 'RestReady' in [i.text for i in controls.findall('include')]
+
+
+def test_a_new_settings_level_does_not_light_up_the_categories():
+    """Kodi builds the categories anew when the level button changes the level: no glow until the
+    button is left. Not cleared by onunfocus, which Kodi runs while it builds them."""
+    window = parse(ROOT / '1080i' / 'SettingsCategory.xml')
+    button = next(i for i in window.iter('include') if i.get('content') == 'ListButton'
+                  and i.find('param').get('value') == '20')
+    assert [c.text for c in button.findall('onclick')] == ['SetProperty(nc.level.changed,1)']
+    assert not button.findall('onunfocus')
+    group = next(c for c in window.iter('control') if c.get('id') == '9003')
+    for tag in ('onup', 'ondown'):
+        assert group.findall(tag)[0].text == 'ClearProperty(nc.level.changed)'
+    look = parse(ROOT / '1080i' / 'Includes_Look.xml')
+    rail = next(v for v in look.iter('variable') if v.get('name') == 'RailRest')
+    assert any('nc.level.changed' in (v.get('condition') or '') for v in rail)

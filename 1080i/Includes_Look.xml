@@ -449,18 +449,18 @@
     </include>
     <!-- The colour of a row's afterglow. Rows come up anew with each category, all of them with the
          fade out of a focus they never had: they draw it only while the focus is among the rows, and
-         none of it comes up then -->
+         not before that fade is over in a window that opens (RestReady) -->
     <variable name="NoColor">
         <value>00FFFFFF</value>
     </variable>
     <variable name="RowRest">
-        <value condition="Window.IsActive(SkinSettings.xml) + !ControlGroup(9000).HasFocus()">FFFFFFFF</value>
-        <value condition="Window.IsActive(SettingsCategory.xml) + ControlGroup(5).HasFocus()">FFFFFFFF</value>
+        <value condition="Window.IsActive(SkinSettings.xml) + !ControlGroup(9000).HasFocus() + Control.IsVisible(9097)">FFFFFFFF</value>
+        <value condition="Window.IsActive(SettingsCategory.xml) + ControlGroup(5).HasFocus() + Control.IsVisible(9097) + [String.IsEmpty(Window.Property(nc.level.changed)) | !Control.HasFocus(20)]">FFFFFFFF</value>
         <value>00FFFFFF</value>
     </variable>
     <variable name="RailRest">
-        <value condition="Window.IsActive(SkinSettings.xml) + ControlGroup(9000).HasFocus()">FFFFFFFF</value>
-        <value condition="Window.IsActive(SettingsCategory.xml) + ControlGroup(3).HasFocus()">FFFFFFFF</value>
+        <value condition="Window.IsActive(SkinSettings.xml) + ControlGroup(9000).HasFocus() + Control.IsVisible(9097)">FFFFFFFF</value>
+        <value condition="Window.IsActive(SettingsCategory.xml) + ControlGroup(3).HasFocus() + Control.IsVisible(9097) + [String.IsEmpty(Window.Property(nc.level.changed)) | !Control.HasFocus(20)]">FFFFFFFF</value>
         <value>00FFFFFF</value>
     </variable>
     <!-- a programme of the guide: the plate of the buttons -->
