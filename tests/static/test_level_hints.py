@@ -1,6 +1,6 @@
 """Key hints (DESIGN.md, Key hints): where a key leads to another level and the screen does not
 show it, one quiet line names the key, an arrow or OK in the dimmed blue of a hint, and the level it
-leads to, muted. Where it stands follows its key: Up at the top (the path line, top 30),
+leads to, muted. Where it stands follows its key: Up at the top (the path line, top 27),
 Left up the left edge, written bottom to top (LevelHintLeft), Down
 and OK in the footer line at the bottom (centred, top 1030), where the keys of the focused row
 may stand together.
@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 from conftest import ROOT, layout_files, parse
 from navigation import load
 
-BOTTOM, PATH = '1030', '30'
+BOTTOM, PATH = '1030', '27'
 CAST = 'VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)'
 CONTROLS = '$LOCALIZE[31478]'
 # OK is the word on the remote's key, as on Kodi's own dialogs; the arrows are glyphs

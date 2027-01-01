@@ -39,7 +39,7 @@
             <param name="id" value="9026"/>
             <param name="path" value="$LOCALIZE[31405] [COLOR state_text]·[/COLOR] $LOCALIZE[31406]"/>
             <param name="left" value="64"/>
-            <param name="top" value="30"/>
+            <param name="top" value="27"/>
             <param name="width" value="1792"/>
             <!-- left of the middle, where the music OSD's Up hint stands -->
             <param name="pathwidth" value="780"/>

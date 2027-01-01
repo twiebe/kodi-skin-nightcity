@@ -38,7 +38,7 @@
             <param name="id" value="9026"/>
             <param name="path" value="$VAR[MusicInfoPath]"/>
             <param name="left" value="64"/>
-            <param name="top" value="30"/>
+            <param name="top" value="27"/>
             <param name="width" value="1792"/>
             <param name="pathwidth" value="780"/>
         </include>
@@ -48,7 +48,7 @@
             <param name="id" value="9059"/>
             <param name="key" value="↑"/>
             <param name="label" value="$VAR[HintInfoBack]"/>
-            <param name="top" value="30"/>
+            <param name="top" value="27"/>
             <param name="left" value="0"/>
             <param name="width" value="1920"/>
             <param name="align" value="center"/>

@@ -51,7 +51,7 @@
             <param name="id" value="9026"/>
             <param name="path" value="$VAR[PlayerPath]"/>
             <param name="left" value="64"/>
-            <param name="top" value="30"/>
+            <param name="top" value="27"/>
             <param name="width" value="1792"/>
             <param name="pathwidth" value="780"/>
         </include>
@@ -301,7 +301,7 @@
             <param name="id" value="695"/>
             <param name="key" value="↑"/>
             <param name="label" value="$VAR[HintOsdUp]"/>
-            <param name="top" value="30"/>
+            <param name="top" value="27"/>
             <param name="align" value="center"/>
             <param name="visible" value="!$EXP[OSDCastShown] + !$EXP[OSDChaptersShown] + [Control.HasFocus(601) | Control.HasFocus(602) | Control.HasFocus(617) | Control.HasFocus(604) | Control.HasFocus(611) | Control.HasFocus(609)]"/>
         </include>

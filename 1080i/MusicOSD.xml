@@ -232,7 +232,7 @@
             <param name="key" value="↑"/>
             <param name="label" value="$LOCALIZE[250]"/>
             <param name="visible" value="ControlGroup(600).HasFocus() | ControlGroup(620).HasFocus()"/>
-            <param name="top" value="30"/>
+            <param name="top" value="27"/>
             <param name="align" value="center"/>
         </include>
     </controls>

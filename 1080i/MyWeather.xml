@@ -23,7 +23,7 @@
             <param name="id" value="9059"/>
             <param name="key" value="↑"/>
             <param name="label" value="$VAR[HintWindowBack]"/>
-            <param name="top" value="30"/>
+            <param name="top" value="27"/>
             <param name="visible" value="!System.HasActiveModalDialog"/>
             <param name="animate" value="!Player.HasVideo"/>
             <param name="left" value="0"/>
