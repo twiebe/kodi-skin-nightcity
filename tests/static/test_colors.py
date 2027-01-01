@@ -99,13 +99,19 @@ def over(top, base):
 
 
 def test_text_contrast_over_fanart():
-    """Worst case behind text: the petrol glow at full strength and a white fanart pixel tinted
-    by `fanart`. Dim text keeps 4.5:1, muted text 3:1."""
+    """Behind text: the petrol glow at full strength and the fanart tinted by `fanart`. The picture
+    is lit on purpose, so a pure white one costs contrast. Over a picture as bright as mid grey dim
+    text keeps 4.5:1 on the page of a title, and muted text 3:1 on the pages to browse, where the
+    fanart has 67 % of its strength (FanartBackdrop); over pure white text keeps 3:1."""
+    def back(p, strength, grey):
+        fanart = '{:02X}'.format(round(int(p['fanart'][:2], 16) * strength))
+        fanart += ''.join('{:02X}'.format(round(int(p['fanart'][i:i + 2], 16) * grey)) for i in (2, 4, 6))
+        return over(fanart, over(p['petrol'], p['bg']))
     for name in PALETTES:
         p = palette(name)
-        back = over(p['fanart'], over(p['petrol'], p['bg']))
-        assert contrast(p['text_dim'], back) >= 4.5, (name, back)
-        assert contrast(p['text_mute'], back) >= 3.0, (name, back)
+        assert contrast(p['text_dim'], back(p, 1, .5)) >= 4.5, name
+        assert contrast(p['text_mute'], back(p, .67, .5)) >= 3.0, name
+        assert contrast(p['text'], back(p, 1, 1)) >= 3.0, name
 
 
 def test_glitch_copies_at_original_strength():

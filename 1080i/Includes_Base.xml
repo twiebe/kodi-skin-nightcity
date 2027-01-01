@@ -209,11 +209,21 @@
             <include>Background</include>
             <include content="FanartBackdrop">
                 <param name="art" value="Window(Home).Property(nc.chain.fanart)"/>
+                <param name="full" value="true"/>
             </include>
             <visible>!String.IsEmpty(Window(Home).Property(nc.chain.cover)) + [!String.IsEmpty(Window(Home).Property(nc.chain.claim)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))] + !Player.HasVideo</visible>
         </control>
     </include>
 
+    <!-- The fanart has its full strength (colour fanart) on the page of a title and two thirds of it
+         on the pages to browse, where the text changes over it. One slow fade between both: the
+         picture under an opening page rises with the page's own (FanartRise), and sinks once the
+         page is gone. -->
+    <expression name="FanartFull">Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)</expression>
+    <!-- not from page to page in a chain, where the backdrop stands -->
+    <include name="FanartRise">
+        <animation effect="fade" start="67" end="100" time="600" condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Instance)) + String.IsEmpty(Window(Home).Property(nc.chain.reopen))">WindowOpen</animation>
+    </include>
     <!-- Fanart of the focused title behind the page: faint, tinted, fading out to the left.
          `art` is an infolabel such as ListItem.Art(fanart). -->
     <include name="FanartBackdrop">
@@ -223,9 +233,12 @@
         <param name="fadetime" default="200"/>
         <!-- shown: also hidden where this is not the backdrop that shows (a still spotlight's rows) -->
         <param name="shown" default="true"/>
+        <!-- full: at full strength -->
+        <param name="full" default="$EXP[FanartFull]"/>
         <definition>
             <control type="image">
                 <description>fanart backdrop</description>
+                <animation effect="fade" start="100" end="67" time="600" condition="![$PARAM[full]]">Conditional</animation>
                 <left>0</left>
                 <top>0</top>
                 <width>1920</width>

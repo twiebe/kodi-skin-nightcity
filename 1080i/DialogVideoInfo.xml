@@ -126,12 +126,14 @@
         <control type="group">
             <!-- over a playing video the video is the backdrop (InfoBackground) -->
             <visible>$EXP[InfoEpisodeLists] + !$EXP[InfoOverVideo]</visible>
+            <include>FanartRise</include>
             <include content="FanartBackdrop">
                 <param name="art" value="Container(5100).ListItem.Art(fanart)"/>
             </include>
         </control>
         <control type="group">
             <visible>$EXP[InfoOwnHead] + !$EXP[InfoOverVideo]</visible>
+            <include>FanartRise</include>
             <include content="FanartBackdrop">
                 <param name="art" value="ListItem.Art(fanart)"/>
             </include>
@@ -414,7 +416,7 @@
                         <width>150</width>
                         <height>40</height>
                         <font>font_caps_small</font>
-                        <textcolor>text_mute</textcolor>
+                        <textcolor>text_dim</textcolor>
                         <label>[UPPERCASE]$LOCALIZE[31828][/UPPERCASE]</label>
                     </control>
                     <control type="label" id="9048">

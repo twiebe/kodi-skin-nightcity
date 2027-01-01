@@ -55,7 +55,7 @@
                     <width>$PARAM[keywidth]</width>
                     <height>40</height>
                     <font>font_caps_small</font>
-                    <textcolor>text_mute</textcolor>
+                    <textcolor>text_dim</textcolor>
                     <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
                 </control>
                 <control type="label">
@@ -87,7 +87,7 @@
                     <width>$PARAM[keywidth]</width>
                     <height>40</height>
                     <font>font_caps_small</font>
-                    <textcolor>text_mute</textcolor>
+                    <textcolor>text_dim</textcolor>
                     <label>[UPPERCASE]$PARAM[key][/UPPERCASE]</label>
                 </control>
                 <control type="image">

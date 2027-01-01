@@ -19,13 +19,19 @@
     <onload condition="!String.IsEqual(ListItem.DBType,album)">ClearProperty(nc.music.album,home)</onload>
     <controls>
         <include>Background</include>
-        <include content="FanartBackdrop">
-            <param name="art" value="ListItem.Art(fanart)"/>
-        </include>
+        <control type="group">
+            <include>FanartRise</include>
+            <include content="FanartBackdrop">
+                <param name="art" value="ListItem.Art(fanart)"/>
+                <param name="full" value="true"/>
+            </include>
+        </control>
         <control type="group">
             <visible>String.IsEmpty(ListItem.Art(fanart))</visible>
+            <include>FanartRise</include>
             <include content="FanartBackdrop">
                 <param name="art" value="ListItem.Art(artist.fanart)"/>
+                <param name="full" value="true"/>
             </include>
         </control>
         <include content="PathLine">

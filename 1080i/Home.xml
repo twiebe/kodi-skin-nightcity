@@ -343,6 +343,7 @@
             <include>Background</include>
             <include content="FanartBackdrop">
                 <param name="art" value="Window(Home).Property(nc.returning.fanart)"/>
+                <param name="full" value="true"/>
             </include>
             <visible>!String.IsEmpty(Window(Home).Property(nc.returning)) + !Player.HasVideo</visible>
         </control>

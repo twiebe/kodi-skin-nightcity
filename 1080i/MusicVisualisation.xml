@@ -12,11 +12,13 @@
         <include>Background</include>
         <include content="FanartBackdrop">
             <param name="art" value="Player.Art(fanart)"/>
+            <param name="full" value="true"/>
         </include>
         <control type="group">
             <visible>String.IsEmpty(Player.Art(fanart))</visible>
             <include content="FanartBackdrop">
                 <param name="art" value="Player.Art(artist.fanart)"/>
+                <param name="full" value="true"/>
             </include>
         </control>
         <control type="visualisation" id="2">
