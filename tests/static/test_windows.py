@@ -458,7 +458,7 @@ def test_an_info_page_over_a_playing_video_shows_the_video_dimmed():
     assert scrim.findtext('visible') == '$EXP[InfoOverVideo]'
     info = parse(ROOT / '1080i' / 'DialogVideoInfo.xml').find('controls')
     assert info[0].tag == 'include' and info[0].text == 'InfoBackground'
-    fanart = [g for g in info.findall('control') if g.find('include[@content="FanartBackdrop"]') is not None]
+    fanart = [g for g in info.findall('control') if 'FanartRise' in [i.text for i in g.findall('include')]]
     assert len(fanart) == 2
     assert all(g.findtext('visible').endswith(' + !$EXP[InfoOverVideo]') for g in fanart)
 

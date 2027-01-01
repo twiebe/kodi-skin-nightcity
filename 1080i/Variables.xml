@@ -1448,6 +1448,12 @@
         <value condition="String.IsEqual(Window(Home).Property(nc.chain.from),library)">$LOCALIZE[31335]</value>
         <value>$LOCALIZE[31301]</value>
     </variable>
+    <!-- an episode's backdrop: the opened item's until the page has its own episode list -->
+    <variable name="InfoFanartEpisode">
+        <value condition="$EXP[InfoEpisodesStale] + !String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value condition="$EXP[InfoEpisodesStale]">$INFO[ListItem.Art(fanart)]</value>
+        <value>$INFO[Container(5100).ListItem.Art(fanart)]</value>
+    </variable>
     <!-- the page's backdrop for TMDb Helper's window under it (ChainBackground); a person has none -->
     <variable name="ChainFanart">
         <value condition="String.IsEqual(ListItem.Property(tmdb_type),person)"></value>

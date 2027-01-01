@@ -379,10 +379,10 @@
     <!-- Top line of a page: "FILME · METROPOLIS" on the left, a counter (dark blue) or the clock (white) right;
          weather="false" with a counter: the weather stands only next to the clock; pathwidth
          keeps a long path left of a hint in the middle (LevelHint) -->
-    <include name="PathLine">
-        <param name="id" default="0"/>
     <!-- Level with the bar of Home (HomeTop): at top 27 the path stands as its menu, the weather and
          the clock a pixel lower as its own, so nothing moves from one page to the other. -->
+    <include name="PathLine">
+        <param name="id" default="0"/>
         <param name="path"/>
         <param name="counter" default="[COLOR text]$INFO[System.Time][/COLOR]"/>
         <param name="counterid" default="0"/>
@@ -420,14 +420,14 @@
                     <param name="icon" value="$PARAM[weathericon]"/>
                     <param name="icontop" value="3"/>
                     <param name="height" value="36"/>
+                    <param name="top" value="1"/>
                     <param name="aligny" value="top"/>
                     <param name="visible" value="$PARAM[weather]"/>
-                    <param name="top" value="1"/>
                 </include>
                 <control type="label" id="$PARAM[counterid]">
+                    <top>1</top>
                     <width>auto</width>
                     <height>36</height>
-                    <top>1</top>
                     <font>$PARAM[counterfont]</font>
                     <textcolor>state_text</textcolor>
                     <label>$PARAM[counter]</label>
@@ -591,9 +591,9 @@
         <param name="font" default="font_num"/>
         <param name="icon" default="28"/>
         <param name="icontop" default="8"/>
+        <param name="top" default="0"/>
         <param name="height" default="44"/>
         <param name="aligny" default="center"/>
-        <param name="top" default="0"/>
         <param name="visible" default="true"/>
         <definition>
             <control type="image">
@@ -606,9 +606,9 @@
                 <include>QuickMenuFade</include>
             </control>
             <control type="label">
+                <top>$PARAM[top]</top>
                 <width>auto</width>
                 <height>$PARAM[height]</height>
-                <top>$PARAM[top]</top>
                 <aligny>$PARAM[aligny]</aligny>
                 <font>$PARAM[font]</font>
                 <textcolor>text</textcolor>

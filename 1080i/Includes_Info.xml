@@ -239,6 +239,12 @@
          shows the item itself (InfoOwnHead), as on a movie's page, and the lists stay hidden. -->
     <expression name="InfoForeignEpisode">String.IsEqual(ListItem.DBType,episode) + String.IsEmpty(ListItem.DBID) + String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(Window(Home).Property(TMDbHelper.Instance))</expression>
     <expression name="InfoEpisodeLists">String.IsEqual(ListItem.DBType,episode) + !$EXP[InfoForeignEpisode]</expression>
+    <!-- The episode list (5100) keeps the episodes of the page before until its own are in: another
+         show's, which the page must not draw. Over at the latest once info_select is done. -->
+    <expression name="InfoEpisodesStale">String.IsEmpty(Window(Home).Property(nc.info.ready)) + !String.IsEqual(Container(5100).ListItem.TVShowTitle,ListItem.TVShowTitle)</expression>
+    <include name="InfoEpisodesFresh">
+        <animation effect="fade" start="100" end="0" time="0" condition="$EXP[InfoEpisodesStale]">Conditional</animation>
+    </include>
     <expression name="InfoOwnHead">[!String.IsEqual(ListItem.DBType,episode) | [$EXP[InfoForeignEpisode] + !String.IsEmpty(Window(Home).Property(nc.info.own))]] + !String.IsEqual(ListItem.Property(tmdb_type),person)</expression>
     <!-- A movie's or show's page with a poster: its head stands low (InfoLowHeadSlide); Down onto
          the credits (InfoPosterDown) brings it up to where the other pages have it, the credits

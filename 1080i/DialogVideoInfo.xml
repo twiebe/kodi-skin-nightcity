@@ -91,6 +91,8 @@
     <onunload>ClearProperty(nc.info.more,home)</onunload>
     <onunload>ClearProperty(nc.info.down,home)</onunload>
     <onunload>ClearProperty(nc.info.more.load,home)</onunload>
+    <!-- the next page's episode list counts as this page's (InfoEpisodesStale) until info_select is done -->
+    <onunload>ClearProperty(nc.info.ready,home)</onunload>
     <onload condition="String.IsEqual(ListItem.DBType,episode)">NotifyAll(nightcity,info_select)</onload>
     <!-- reopened on the way back in a chain: the tab and the item it was left from -->
     <onload>ClearProperty(nc.info.down,home)</onload>
@@ -127,9 +129,18 @@
             <!-- over a playing video the video is the backdrop (InfoBackground) -->
             <visible>$EXP[InfoEpisodeLists] + !$EXP[InfoOverVideo]</visible>
             <include>FanartRise</include>
-            <include content="FanartBackdrop">
-                <param name="art" value="Container(5100).ListItem.Art(fanart)"/>
-            </include>
+            <!-- FanartBackdrop, with the picture from a variable -->
+            <control type="image">
+                <description>fanart backdrop</description>
+                <left>0</left>
+                <top>0</top>
+                <width>1920</width>
+                <height>1080</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>200</fadetime>
+                <texture colordiffuse="fanart" diffuse="ui/fade_r.png" background="true">$VAR[InfoFanartEpisode]</texture>
+                <visible>!String.IsEmpty(Container(5100).ListItem.Art(fanart)) | $EXP[InfoEpisodesStale]</visible>
+            </control>
         </control>
         <control type="group">
             <visible>$EXP[InfoOwnHead] + !$EXP[InfoOverVideo]</visible>
@@ -176,6 +187,7 @@
         <!-- head: episode (follows the episode list), cast on the right -->
         <control type="group" id="9019">
             <visible>$EXP[InfoEpisodeLists]</visible>
+            <include>InfoEpisodesFresh</include>
             <include content="HeroBody">
                 <param name="item" value="Container(5100).ListItem"/>
                 <param name="kicker" value="$INFO[ListItem.TVShowTitle] · $LOCALIZE[31131] $INFO[Container(5100).ListItem.Season] · $LOCALIZE[31132] $INFO[Container(5100).ListItem.Episode]"/>
@@ -696,6 +708,7 @@
             <control type="group" id="5199">
                 <height>468</height>
                 <visible>$EXP[InfoEpisodeLists]</visible>
+                <include>InfoEpisodesFresh</include>
                 <control type="label">
                     <left>64</left>
                     <top>0</top>
