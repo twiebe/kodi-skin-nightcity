@@ -27,6 +27,7 @@
          IsVisible: also while either still fades out -->
     <expression name="PlayerDetailsAsked">Window.IsVisible(videoosd) | Window.IsVisible(fullscreeninfo) | Player.ShowInfo</expression>
     <!-- a recording's picture comes from the guide, a 16:9 still: as a poster it lost its sides -->
+    <expression name="PlayerLogo">VideoPlayer.Content(movies) + !String.IsEmpty(Player.Art(clearlogo))</expression>
     <expression name="PlayerWidePicture">PVR.IsPlayingRecording + String.IsEmpty(Player.Art(tvshow.poster)) + String.IsEmpty(Player.Art(poster))</expression>
     <!-- after a jump in the video (a chapter, a big step, a seek; a run of them from where its
          first started) Back goes back, until 3 s after the video plays again (scripts/nightcity.py
@@ -403,6 +404,17 @@
                     <param name="left" value="272"/>
                     <param name="width" value="900"/>
                 </include>
+                <!-- a film's logo in place of its title, as in the heroes; an episode, a music video
+                     and live TV keep the title: their logo is the show's, the artist's or none -->
+                <control type="image" id="422">
+                    <left>272</left>
+                    <top>46</top>
+                    <width>600</width>
+                    <height>48</height>
+                    <aspectratio aligny="center" align="left">keep</aspectratio>
+                    <texture colordiffuse="$VAR[ArtTint]" background="true" mipmap="true">$INFO[Player.Art(clearlogo)]</texture>
+                    <visible>$EXP[PlayerLogo]</visible>
+                </control>
                 <include content="GlitchTitle">
                     <param name="label" value="$INFO[VideoPlayer.Title]"/>
                     <param name="left" value="272"/>
@@ -410,6 +422,7 @@
                     <param name="width" value="900"/>
                     <param name="height" value="60"/>
                     <param name="font" value="font_title"/>
+                    <param name="visible" value="!$EXP[PlayerLogo]"/>
                 </include>
                 <control type="grouplist">
                     <left>272</left>

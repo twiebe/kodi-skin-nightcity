@@ -475,3 +475,16 @@ def test_a_slider_lies_on_its_side():
                 found += 1
                 assert control.findtext('orientation') == 'horizontal', path.name
     assert found >= 1
+
+
+def test_the_player_shows_a_films_logo_or_its_title():
+    """A film's logo stands in place of its title in the player's details, never both. Only a
+    film's: an episode's logo is its show's, a music video's its artist's."""
+    root = parse(ROOT / '1080i' / 'Includes_Player.xml')
+    shown = next(e for e in root.iter('expression') if e.get('name') == 'PlayerLogo').text
+    assert shown == 'VideoPlayer.Content(movies) + !String.IsEmpty(Player.Art(clearlogo))'
+    details = next(i for i in root.iter('include') if i.get('name') == 'PlayerDetails')
+    logo = next(c for c in details.iter('control') if c.findtext('texture') == '$INFO[Player.Art(clearlogo)]')
+    assert logo.findtext('visible') == '$EXP[PlayerLogo]'
+    title = next(i for i in details.iter('include') if i.get('content') == 'GlitchTitle')
+    assert next(p for p in title if p.get('name') == 'visible').get('value') == '!$EXP[PlayerLogo]'
